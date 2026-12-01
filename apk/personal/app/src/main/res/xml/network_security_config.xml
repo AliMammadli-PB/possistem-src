@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The till answers on the restaurant LAN over plain HTTP (192.168.x.x:43180); every call is HMAC-signed. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+    <domain-config cleartextTrafficPermitted="false"><domain includeSubdomains="true">possistem.az</domain></domain-config>
+</network-security-config>

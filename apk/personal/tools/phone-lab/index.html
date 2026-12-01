@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POSSİSTEM Personal · Yerli sınaq</title>
+<link rel="stylesheet" href="/lab/lab.css">
+<script src="/lab/scenarios.js" defer></script>
+</head>
+<body class="showcase">
+<main class="showcase-layout">
+  <aside class="showcase-copy">
+    <div class="lab-brand"><span><img src="/assets/logo.png" alt=""></span><div><b>POSSİSTEM</b><small>Personal</small></div></div>
+    <p class="showcase-tag"><i></i> Yerli restoran</p>
+    <h1>Bir restoran.<br>Altı iş ekranı.</h1>
+    <p>Masadan mətbəxə, kassadan günün hesabatına. Hər rol eyni test restoranında işləyir.</p>
+    <div class="showcase-guide">
+      <p><b>Test PIN-i</b><strong>123456</strong></p>
+      <ol><li>Ofisiantla bir masaya sifariş yazın</li><li>Mətbəxdə yeməyi hazır edin</li><li>Kassirdə hesabı ödəyin</li></ol>
+      <a href="/phone/" target="_blank" rel="noopener">Yeni telefon aç <span aria-hidden="true">↗</span></a>
+      <a href="/lab/architecture.html" target="_blank" rel="noopener">Arxitektura diaqramı <span aria-hidden="true">↗</span></a>
+    </div>
+    <details class="lab-scenarios">
+      <summary>Sınaq ssenariləri</summary>
+      <p>Bağlantı seçimi açıq brauzer telefonlarının hamısına tətbiq olunur.</p>
+      <div>
+        <button type="button" data-scenario="offline">Əlaqəni kəs</button>
+        <button type="button" data-scenario="online">Əlaqəni bərpa et</button>
+        <button type="button" data-scenario="drop-accept">Növbəti sifarişin cavabını itir</button>
+        <button type="button" data-scenario="price">Limonadın qiymətini dəyiş</button>
+        <button type="button" data-scenario="alerts">Sahibkar xəbərdarlıqlarını hazırla</button>
+      </div>
+      <p role="status" id="scenario-status"></p>
+    </details>
+  </aside>
+  <iframe class="phone-frame" title="POSSİSTEM Personal telefon sınağı" src="/phone/"></iframe>
+</main>
+</body>
+</html>

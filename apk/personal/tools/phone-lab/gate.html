@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personal · Növbəyə giriş</title>
+<link rel="stylesheet" href="/lab/lab.css">
+<script src="/lab/gate.js" defer></script>
+</head>
+<body class="lab-gate">
+<main class="gate-shell">
+  <header class="gate-header">
+    <div class="lab-brand"><span><img src="/assets/logo.png" alt=""></span><div><b>POSSİSTEM</b><small>Personal</small></div></div>
+    <span class="test-label"><i></i> Yerli sınaq</span>
+  </header>
+  <section id="login-panel" class="gate-login">
+    <img class="gate-image" src="/assets/service-pass.webp" alt="" width="960" height="369">
+    <div class="gate-heading"><h1>Növbəyə giriş</h1><p>Dadlı Restoran · Test PIN-i <b>123456</b></p></div>
+    <div class="code-row" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="keys" class="gate-keys" aria-label="PIN klaviaturası"></div>
+  </section>
+  <section id="roles-panel" class="gate-roles" hidden>
+    <div class="gate-heading"><h1 tabindex="-1">Rolu seçin</h1><p>Bu telefonda hansı iş ekranına baxmaq istəyirsiniz?</p></div>
+    <div id="roles" class="role-list"></div>
+    <button id="back-to-pin" class="gate-back" type="button">PIN ekranına qayıt</button>
+  </section>
+  <p id="gate-status" class="gate-status" role="status"></p>
+</main>
+</body>
+</html>
