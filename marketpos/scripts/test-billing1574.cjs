@@ -35,3 +35,16 @@ test('the latest moment survives a restart and the server clock corrects it',()=
  assert.equal(policy.paid({mode:'active',validUntil:real()+D}),true);
  policy=fresh();policy.observeServerTime('not a date');assert.ok(policy.lastSeen()<=real()+1000);
 });
+
+test('warehouse reads remain available after expiry, with stock and cash changes denied', () => {
+ const policy = fresh(), expired = { mode: 'expired' };
+ for (const method of ['__session', 'settings.getAll', 'inventory.levels', 'cashAccounts.list', 'reports.export']) {
+  assert.equal(policy.canInvokeOps(expired, method), true, method);
+ }
+ for (const method of ['inventory.adjust', 'goods.prices', 'purchases.invoice', 'cashAccounts.transfer']) {
+  assert.equal(policy.canInvokeOps(expired, method), false, method);
+ }
+ assert.equal(policy.canInvokeOps(expired, 'business.call', { action: 'transfer.targets' }), true);
+ assert.equal(policy.canInvokeOps(expired, 'business.call', { action: 'transfer.receive' }), false);
+ assert.equal(policy.canInvokeOps({ mode: 'active', validUntil: Date.now() + D }, 'purchases.invoice'), true);
+});

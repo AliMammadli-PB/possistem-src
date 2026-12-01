@@ -1,0 +1,139 @@
+/* Market's warehouse workspace, applied to the local and remote Market frames. */
+body .ps-admin-workspace[data-page="/operations"] { background: #f2f5f9; }
+html.ps-market-embed .pm-operations .pm-operation-heading { display: none; }
+body .ps-admin-workspace .pm-operations .ps-stock-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+body .ps-admin-workspace .pm-operations .ps-stock-metric,
+body .ps-admin-workspace .pm-operations .ps-stock-metric:last-child {
+  min-height: 84px;
+  padding: 10px 12px;
+  border: 1px solid #d3dfed;
+  border-radius: 8px;
+  background: #fff;
+}
+body .ps-admin-workspace .pm-operations .ps-stock-metric p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-transform: none;
+}
+body .ps-admin-workspace .pm-operations .ps-stock-metric > p:nth-child(2) {
+  margin-block: 4px;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* The stock value labels already describe their calculations. */
+body .ps-admin-workspace .pm-operations[data-module="stock"] .ps-stock-metric:nth-child(n+2):nth-child(-n+3) > p:last-child { display: none; }
+
+body .ps-admin-workspace .pm-operations :is(.ps-period-chip, .ps-business-tabs button, .ps-ops-button) {
+  min-height: 48px;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  letter-spacing: 0;
+  touch-action: manipulation;
+}
+body .ps-admin-workspace .pm-operations .ps-ops-button--gold {
+  color: #fff;
+  background: #174f9c;
+  border-color: #174f9c;
+}
+body .ps-admin-workspace .pm-operations .ps-ops-button--gold:hover:not(:disabled) { background: #133d79; }
+body .ps-admin-workspace .pm-operations :is(.ps-ops-button--quiet, .ps-period-chip) {
+  color: #364e6b;
+  background: #fff;
+  border: 1px solid #c9d7e9;
+}
+body .ps-admin-workspace .pm-operations :is(.ps-period-chip.is-on, .ps-period-chip[aria-pressed="true"]) {
+  color: #174f9c;
+  background: #e7effc;
+  border-color: #a9c3eb;
+}
+body .ps-admin-workspace .pm-operations :is(button, input, select):focus-visible {
+  outline: 2px solid #2b6bc0;
+  outline-offset: 2px;
+}
+body .ps-admin-workspace .pm-operations .ps-ops-table {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d3dfed;
+  border-radius: 8px;
+  background: #fff;
+}
+body .ps-admin-workspace .pm-operations .ps-ops-table th {
+  padding: 12px;
+  background: #eaf0f8;
+  color: #3c5574;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+body .ps-admin-workspace .pm-operations .ps-ops-table td { padding: 8px 12px; font-variant-numeric: tabular-nums; }
+body .ps-admin-workspace .pm-operations .ps-ops-table tbody tr:hover { background: #f5f8fc; }
+
+@media (max-width: 600px) {
+  html.ps-market-ops .ps-operations-page { padding: 10px !important; }
+  body .ps-admin-workspace .pm-operations .ps-stock-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body .ps-admin-workspace .pm-operations .ps-stock-metric,
+  body .ps-admin-workspace .pm-operations .ps-stock-metric:last-child { min-height: 68px; padding: 8px; }
+  body .ps-admin-workspace .pm-operations .ps-stock-metric > p:nth-child(2) { font-size: 17px; }
+  body .ps-admin-workspace .pm-operations .ps-ops-table table { min-width: 420px; }
+}
+
+.mp-goods-workspace { display: grid; gap: 12px; color: #162c47; }
+.mp-goods-controls { display: grid; gap: 8px; padding: 12px; background: white; border: 1px solid #cddbea; border-radius: 10px; }
+.mp-goods-command { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mp-goods-command input[type="search"] { flex: 1 1 240px; width: 100%; min-width: 0; }
+.mp-goods-command > button { flex: none; }
+.mp-goods-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.mp-goods-filters select { flex: 0 1 204px; min-width: 0; border-radius: 8px; background: #f5f8fc; }
+.mp-goods-menu { position: relative; }
+.mp-goods-menu summary, .mp-goods-summary summary { display: flex; align-items: center; gap: 8px; min-height: 48px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 650; }
+.mp-goods-menu summary::-webkit-details-marker, .mp-goods-summary summary::-webkit-details-marker { display: none; }
+.mp-goods-menu summary::after, .mp-goods-summary summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg) translateY(-2px); }
+.mp-goods-menu[open] summary::after, .mp-goods-summary[open] summary::after { transform: rotate(225deg); }
+.mp-goods-menu summary { padding: 0 12px; border: 1px solid #c9d7e9; border-radius: 8px; }
+.mp-goods-menu > div { position: absolute; inset: 52px 0 auto auto; display: grid; gap: 4px; z-index: 3; width: max-content; min-width: 168px; padding: 8px; border: 1px solid #c9d7e9; border-radius: 8px; background: #fff; }
+.mp-goods-menu > div button { text-align: start; }
+
+.mp-goods-list { min-width: 0; border: 1px solid #cddbea; border-radius: 10px; background: #fff; }
+.mp-goods-list-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; }
+.mp-goods-list-head h2 { margin: 0; font-size: 16px; font-weight: 750; }
+.mp-goods-list-head span { color: #49617c; font-variant-numeric: tabular-nums; }
+body .ps-admin-workspace .pm-operations .mp-goods-list .ps-ops-table { border-width: 1px 0 0; border-radius: 0; }
+.mp-goods-workspace[data-financial="no"] .ps-ops-table :is(th, td):nth-child(n+6):nth-child(-n+9) { display: none; }
+body .ps-admin-workspace .pm-operations .mp-goods-list td:last-child > span {
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+}
+body .ps-admin-workspace .pm-operations .mp-goods-list td :is(.ps-ops-button--quiet, .ps-ops-button--danger) {
+  border-color: transparent;
+  background: transparent;
+  font-size: 13px;
+}
+body .ps-admin-workspace .pm-operations .mp-goods-list td .ps-ops-button--quiet:hover { background: #e7effc; }
+body .ps-admin-workspace .pm-operations .mp-goods-list td .ps-ops-button--danger:hover { background: #fff0ef; }
+.mp-goods-list .ps-market-goods-pager { padding: 8px 12px; }
+.mp-goods-empty { display: flex; align-items: center; gap: 20px; padding: 16px; border-top: 1px solid #d3dfed; color: #435a75; }
+.mp-goods-empty p { margin: 0; font-size: 15px; }
+.mp-goods-empty-photo { width: 92px; height: 92px; flex: 0 0 auto; background: url('/assets/modules/market-ops-goods.webp') center / contain no-repeat; }
+.mp-goods-summary { border: 1px solid #cddbea; border-radius: 10px; padding: 0 12px; background: #fff; }
+.mp-goods-summary .ps-stock-metrics { padding-top: 4px; }
+.mp-goods-summary .ps-stock-metric p { font-weight: 550; }
+.mp-goods-financial { display: flex; align-items: center; gap: 8px; padding: 12px 0; min-height: 48px; font-size: 13px; }
+.mp-goods-financial input[type="checkbox"] { width: 20px; height: 20px; accent-color: #174f9c; }
+@media (max-width: 600px) {
+  .mp-goods-controls { padding: 8px; }
+  .mp-goods-command input[type="search"] { flex-basis: 100%; }
+  .mp-goods-filters select { flex: 1 1 100%; }
+  .mp-goods-empty-photo { width: 64px; height: 64px; }
+}

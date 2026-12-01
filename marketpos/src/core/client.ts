@@ -58,6 +58,7 @@ export const marketCoreClient = {
   importLegacy: (snapshot: PersistedState) => call<PersistedState>('state.importLegacy', { snapshot }),
   products: {
     list: (activeOnly = false) => call<Product[]>('product.list', { activeOnly }),
+    get: (id: string) => call<Product>('product.get', { id }),
     save: (product: ProductDraft, actorId?: string) => call<Product>('product.update', { product, actorId }),
     create: (product: ProductDraft, actorId?: string) => call<Product>('product.create', { product, actorId }),
     importPreview: (rows: unknown[]) => call('product.importPreview', { rows }),
@@ -65,7 +66,7 @@ export const marketCoreClient = {
       call('product.importCommit', { rows, actorId, role, dryRun }),
   },
   barcode: {
-    resolve: (barcode: string) => call<Record<string, unknown>>('barcode.resolve', { barcode }),
+    resolve: (barcode: string) => call<Product | { scale: true; productId: string; qtyMilli: number }>('barcode.resolve', { barcode }),
   },
   cart: {
     state: () => call<any>('cart.state'),

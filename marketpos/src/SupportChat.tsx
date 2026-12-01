@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { Lang } from './types';
 import { tr } from './i18n';
 
@@ -71,12 +72,12 @@ function AttachmentView({ a, c, onZoom, onShown }: { a: SupportAttachment; c: ty
 
 const cleanError = (e: unknown) => String((e as Error)?.message ?? e).replace(/^Error invoking remote method '[^']+':\s*(?:Error:\s*)?/, '');
 
-export function SupportChat({ lang, onClose }: { lang: Lang; onClose: () => void }) {
+export function SupportChat({ lang, onClose, initialDraft = '' }: { lang: Lang; onClose: () => void; initialDraft?: string }) {
   const c = COPY[lang] ?? COPY.az;
   const [ticket, setTicket] = useState<SupportTicket | null>(null);
   const [signin, setSignin] = useState(false);
   const [messages, setMessages] = useState<SupportMessage[]>([]);
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useState(initialDraft);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [zoom, setZoom] = useState<{ src: string; name: string } | null>(null);
@@ -151,9 +152,17 @@ export function SupportChat({ lang, onClose }: { lang: Lang; onClose: () => void
 }
 
 /** "Texniki dəstək" button with an unread badge; checks for support replies every 30 s while closed. */
-export function SupportButton({ lang, variant }: { lang: Lang; variant: 'gate' | 'top' }) {
+export function SupportButton({ lang, variant }: { lang: Lang; variant: 'gate' | 'rail' }) {
   const [open, setOpen] = useState(false);
   const [unread, setUnread] = useState(false);
+  // 1.5.85: other screens open support with a prepared message (Parametrlər → İnteqrasiyalar → "Müraciət et").
+  const [prefill, setPrefill] = useState('');
+  useEffect(() => {
+    if (variant !== 'rail') return;
+    const onOpen = (event: Event) => { setPrefill(String((event as CustomEvent<{ text?: string }>).detail?.text ?? '')); setOpen(true); setUnread(false); };
+    window.addEventListener('mp-support-open', onOpen);
+    return () => window.removeEventListener('mp-support-open', onOpen);
+  }, [variant]);
   useEffect(() => {
     if (open || !api()) return;
     const check = () => api()!.active().then((active) => {
@@ -168,12 +177,12 @@ export function SupportButton({ lang, variant }: { lang: Lang; variant: 'gate' |
   if (!api()) return null;
   return (
     <>
-      <button type="button" className={`mp-support-btn mp-support-btn--${variant}`} onClick={() => { setOpen(true); setUnread(false); }}>
+      <button type="button" aria-label={tr(lang, 'techSupport')} className={`mp-support-btn mp-support-btn--${variant}`} onClick={() => { setOpen(true); setUnread(false); }}>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
         <span>{tr(lang, 'techSupport')}</span>
         {unread && <i className="mp-support-dot" aria-label="new" />}
       </button>
-      {open && <SupportChat lang={lang} onClose={() => setOpen(false)} />}
+      {open && createPortal(<SupportChat lang={lang} initialDraft={prefill} onClose={() => { setOpen(false); setPrefill(''); }} />, document.body)}
     </>
   );
 }

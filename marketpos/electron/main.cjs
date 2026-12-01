@@ -47,6 +47,46 @@ function resolveControlApiBase() {
 }
 
 const CONTROL_URL = resolveControlApiBase();
+// 1.5.84: the possistem.az admin panel publishes a banner to a store; it arrives with the heartbeat
+// ({ads:[{id,imageUrl,title}]}). The image is fetched here (only from possistem.az; the page CSP blocks
+// remote images) and kept as a data URL on disk, so the sale screen shows it offline too.
+let marketAds;
+function readMarketAds() {
+  if (marketAds === undefined) {
+    try { const saved = JSON.parse(readFileSync(userDataFile('market-ad.json'), 'utf8')); marketAds = Array.isArray(saved) ? saved : saved?.id ? [saved] : []; }
+    catch { marketAds = []; }
+  }
+  return marketAds;
+}
+function storeMarketAds(list) { marketAds = list; try { ensureUserData(); writeFileSync(userDataFile('market-ad.json'), JSON.stringify(list)); } catch { /* memory copy still shows them */ } }
+async function fetchMarketAdImage(ad) {
+  const url = new URL(String(ad.imageUrl || ''), CONTROL_URL);
+  if (url.protocol !== 'https:' || url.hostname !== 'possistem.az') return null;
+  const response = await fetch(url, { signal: AbortSignal.timeout(20000), redirect: 'error' });
+  const type = String(response.headers.get('content-type') || '').split(';')[0].trim();
+  if (!response.ok || !/^image\/(png|jpeg|webp|gif)$/.test(type)) return null;
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (bytes.length < 100 || bytes.length > 4 * 1024 * 1024) return null;
+  return `data:${type};base64,${bytes.toString('base64')}`;
+}
+let marketAdBusy = false;
+// 1.5.85: a store can have its own banners and the "all stores" ones; up to 3 arrive and the sale screen rotates them.
+async function refreshMarketAds(list) {
+  if (marketAdBusy) return; marketAdBusy = true;
+  try {
+    const wanted = (Array.isArray(list) ? list : []).filter(ad => ad && typeof ad.id === 'string').slice(0, 3);
+    const have = new Map(readMarketAds().map(ad => [ad.id, ad]));
+    const next = [];
+    for (const ad of wanted) {
+      const cached = have.get(ad.id);
+      const dataUrl = cached?.dataUrl || await fetchMarketAdImage(ad).catch(() => null);
+      if (dataUrl) next.push({ id: ad.id, title: String(ad.title || '').slice(0, 120), dataUrl });
+      else if (cached) next.push(cached);
+    }
+    if (JSON.stringify(next.map(ad => ad.id)) !== JSON.stringify(readMarketAds().map(ad => ad.id))) storeMarketAds(next);
+  } finally { marketAdBusy = false; }
+}
+
 function controlApi(pathname) {
   const suffix = pathname.startsWith('/') ? pathname : `/${pathname}`;
   return `${CONTROL_URL}${suffix}`;
@@ -146,6 +186,7 @@ function startOps(customerId) {
 }
 let syncService = null;
 let printerProvider = null;
+let receiptPrinterSync = Promise.resolve();
 
 const {
   DEFAULT_STAFF,
@@ -249,7 +290,7 @@ function normalizeActivation(state) {
     dirty = true;
   }
   // Migrate unbound installs to stable Market HWID (do not break already-redeemed bindings).
-  if (state.activation.mode !== 'active') {
+  if (!state.activation.serverDeviceId) {
     const nextFp = deviceFingerprint(MARKET_INSTALLATION_ID);
     if (state.activation.deviceId !== nextFp) {
       state.activation.deviceId = nextFp;
@@ -980,9 +1021,13 @@ function verifyOnlineLicense(body, state, allowEnded=false) {
   const branding = features.branding && typeof features.branding === 'object' ? features.branding : null;
   const customerName = String(branding?.productName || body.restaurant?.name || 'Market').slice(0, 120);
   state.pinnedLicenseKey = { keyId, publicKeyHex: key.publicKeyHex };
+  const previous = state.activation;
+  const sameDevice = previous.serverDeviceId === body.device.id && previous.customerId === envelope.payload.customerId;
   state.activation = {
-    mode: validUntil<=billingPolicy.now()?'expired':'active',
+    ...(sameDevice ? { cloudBranchId: previous.cloudBranchId, cloudBranchName: previous.cloudBranchName, branchScopeKnown: previous.branchScopeKnown } : {}),
+    mode: envelope.payload.status === 'expired' || validUntil <= billingPolicy.now() ? 'expired' : 'active',
     billingManaged:features.billingManaged===true,
+    billingAccessMode: typeof features.billingAccessMode === 'string' ? features.billingAccessMode : undefined,
     customerName,
     deviceId: state.activation.deviceId,
     serverDeviceId: body.device.id,
@@ -1004,22 +1049,52 @@ function verifyOnlineLicense(body, state, allowEnded=false) {
   return state.activation;
 }
 
-/**
- * A renewal made on the website, carried by the heartbeat. Checked exactly like
- * an activation; only a later end date is taken, so the till never shortens
- * itself or rewrites its state on every heartbeat.
- */
+/** Apply a verified website grant to the existing device, including access-mode changes. */
 function applyLicenseRefresh(state, refresh) {
-  const next = Date.parse(String(refresh?.license?.validUntil || ''));
-  if (!refresh?.signedLicense || !Number.isFinite(next)) return false;
-  if (state.activation.mode === 'active' && next <= state.activation.validUntil && refresh.signedLicense.payload?.features?.billingManaged!==true) return false;
-  if(next===state.activation.validUntil&&state.activation.billingManaged===true)return false;
-  const customer = state.activation.customer || {};
+  const signed = refresh?.signedLicense;
+  const payload = signed?.payload;
+  if (!payload) return false;
+  const fresh = loadSecureState();
+  const current = fresh.activation;
+  if (!current.serverDeviceId || payload.deviceId !== current.serverDeviceId ||
+      payload.customerId !== current.customerId || payload.deviceFingerprint !== current.deviceId) return false;
+  const old = current.licenseProof?.signedLicense;
+  const managed = payload.features?.billingManaged === true;
+  const next = Number(payload.expiresAt) || Date.parse(String(payload.validUntil || ''));
+  if (current.mode === 'active' && !managed && !(next > current.validUntil)) return false;
+  if (old?.signature === signed.signature && current.mode === payload.status) return false;
+  if (current.mode === 'active' && payload.status === 'active' && current.billingAccessMode === 'free' &&
+      payload.features?.billingAccessMode === 'free' && next >= current.validUntil && next - current.validUntil < 300_000 &&
+      JSON.stringify(old?.payload?.features) === JSON.stringify(payload.features)) return false;
+  const customer = current.customer || {};
   verifyOnlineLicense({
     ...refresh,
-    restaurant: { name: customer.legalName || state.activation.customerName, address: customer.address, phone: customer.phone, taxId: customer.taxId },
-  }, state,refresh.signedLicense.payload?.features?.billingManaged===true);
+    restaurant: { name: customer.legalName || current.customerName, address: customer.address, phone: customer.phone, taxId: customer.taxId },
+  }, fresh, managed);
+  state.activation = fresh.activation;
+  state.pinnedLicenseKey = fresh.pinnedLicenseKey;
   return true;
+}
+
+function reconcileHeartbeatAccess(state, response, payload) {
+  if (payload?.licenseRefresh) {
+    try { applyLicenseRefresh(state, payload.licenseRefresh); }
+    catch (error) { console.warn('[market] license refresh rejected', error?.message || error); }
+  }
+  const code = payload?.code;
+  const denied = response.status === 401 || code === 'LICENSE_REVOKED' || payload?.status === 'revoked';
+  const paymentRequired = code === 'PAYMENT_REQUIRED' || payload?.status === 'expired' ||
+    (response.status === 403 && payload?.error === 'License inactive or expired');
+  if (!denied && !paymentRequired) return false;
+  const current = loadSecureState();
+  if (current.activation.serverDeviceId !== state.activation.serverDeviceId || current.activation.customerId !== state.activation.customerId) return false;
+  const mode = denied ? 'revoked' : 'expired';
+  if (current.activation.mode !== mode) {
+    current.activation.mode = mode;
+    saveSecureState(current);
+  }
+  state.activation = current.activation;
+  return !denied && paymentRequired && current.activation.billingAccessMode !== 'free';
 }
 
 async function redeemMarketActivation(state, activationKey) {
@@ -1100,10 +1175,17 @@ async function forgetPreviousAccount(state) {
 
 function registerIpc() {
   require('./ipc-budget.cjs').install(ipcMain);
+  ipcMain.handle('market:ads:current', (event) => { assertTrusted(event); const ad = readMarketAds()[0]; return ad ? { id: ad.id, title: ad.title, dataUrl: ad.dataUrl } : null; });
+  ipcMain.handle('market:ads:list', (event) => { assertTrusted(event); return readMarketAds().map(ad => ({ id: ad.id, title: ad.title, dataUrl: ad.dataUrl })); });
   ipcMain.handle('market:billing:status',async (event,verify=false)=>{
     assertTrusted(event);const state=loadSecureState();if(!state.tenant?.token)throw Error('Hesaba daxil olun');
-    const response=await fetch(controlApi('/billing/desktop/status'),{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+state.tenant.token},body:JSON.stringify({product:'market',refresh:!!verify,...(state.activation?.deviceId?{deviceId:state.activation.deviceId}:{})}),signal:AbortSignal.timeout(15000)});
-    const data=await response.json();if(!response.ok)throw Error(data.error||'Ödəniş məlumatı alınmadı');return data;
+    const response=await fetch(controlApi('/billing/desktop/status'),{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+state.tenant.token},body:JSON.stringify({product:'market',refresh:!!verify,...(state.activation?.serverDeviceId?{deviceId:state.activation.serverDeviceId}:{})}),signal:AbortSignal.timeout(15000)});
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error||'İcazə məlumatı alınmadı');
+    billingPolicy.observeServerTime(response.headers.get('date'));
+    if(data.licenseRefresh)applyLicenseRefresh(state,data.licenseRefresh);
+    const { licenseRefresh: _proof, ...status } = data;
+    return {...status, activationMode: loadSecureState().activation.mode};
   });
   ipcMain.handle('market:billing:open',async (event,mode='manual')=>{
     if(!['manual','automatic'].includes(mode))throw Error('Ödəniş üsulu düzgün deyil');
@@ -1529,32 +1611,13 @@ function registerIpc() {
         signal: AbortSignal.timeout(8000),
       });
       billingPolicy.observeServerTime(response.headers.get('date'));
-      if (response.status === 401 || response.status === 404) {
-        state.activation.mode = 'revoked';
-        saveSecureState(state);
-        return state.activation;
-      }
-      if (response.status === 403) {
-        // The licence, not the device: an unpaid one can come back after renewal.
-        const refused = await response.json().catch(() => ({}));
-        state.activation.mode = refused?.code === 'LICENSE_REVOKED' ? 'revoked' : 'expired';
-        saveSecureState(state);
-        return state.activation;
-      }
-      if (response.ok) {
-        const payload = await response.json().catch(() => ({}));
-        if (payload?.licenseRefresh) {
-          try { applyLicenseRefresh(state, payload.licenseRefresh); } catch (error) { console.warn('[market] license refresh rejected', error?.message || error); }
-        }
-        if (payload?.active === false || payload?.status === 'revoked' || payload?.status === 'expired') {
-          state.activation.mode = payload.status === 'expired' ? 'expired' : 'revoked';
-          saveSecureState(state);
-        }
-      }
+      const payload = await response.json().catch(() => null);
+      const paymentRequired = reconcileHeartbeatAccess(state, response, payload);
+      if (!response.ok && ![401, 403].includes(response.status)) return {...state.activation, refreshError: 'network'};
+      return { ...state.activation, paymentRequired };
     } catch {
-      // Offline: keep local license state
+      return {...state.activation, refreshError: 'network'};
     }
-    return state.activation;
   });
   ipcMain.handle('market:activation:activate', async (event, input) => {
     assertTrusted(event);
@@ -1639,11 +1702,10 @@ function registerIpc() {
       billingPolicy.observeServerTime(response.headers.get('date'));
       // The heartbeat is the till's regular word with the server, so the role
       // policy rides along with it rather than needing a timer of its own.
-      const payload = response.ok ? await response.json().catch(() => ({})) : {};
+      const payload = await response.json().catch(() => ({}));
+      reconcileHeartbeatAccess(state, response, payload);
       if (response.ok) { void syncRolePolicy(state); void syncStaff(state); }
-      if (response.ok && payload?.licenseRefresh) {
-        try { applyLicenseRefresh(state, payload.licenseRefresh); } catch (error) { console.warn('[market] license refresh rejected', error?.message || error); }
-      }
+      if (response.ok && Array.isArray(payload?.ads)) void refreshMarketAds(payload.ads).catch(() => undefined);
       if (response.ok && Number.isInteger(payload?.config?.loyaltyRateBps)) {
         await coreSupervisor.invoke('settings.setValue', {
           key: 'loyaltyRateBps',
@@ -1827,7 +1889,24 @@ function registerIpc() {
   ipcMain.handle('market:branches:manage',async(event,input)=>{assertTrusted(event);requireSuperAdmin(input?.sessionToken);return cloudBranches.manage(input.operation);});
   ipcMain.handle('market:branches:assign',async(event,input)=>{assertTrusted(event);requireSuperAdmin(input?.sessionToken);const result=await cloudBranches.assign(input.deviceId,input.name);const state=loadSecureState();if(input.deviceId===state.activation.serverDeviceId){state.activation.cloudBranchId=result.branchId;state.activation.cloudBranchName=result.name;state.activation.branchScopeKnown=true;saveSecureState(state);}return result;});
   ipcMain.handle('market:branches:list',async(event,input)=>{assertTrusted(event);requireSession(input?.sessionToken,['manager']);return cloudBranches.list();});
-  ipcMain.handle('market:branches:rpc',async(event,input)=>{assertTrusted(event);const actor=requireSession(input?.sessionToken,['manager']);const rights=await rightsOf(actor);for(const call of Array.isArray(input.calls)?input.calls:[]){if(!actor.superAdmin&&!(await require('./operation-access.cjs').allowsOperation(call.method,call.payload||{},async key=>rights.includes(key))))throw Error('Bu filial əməliyyatına icazəniz yoxdur');}if(Array.isArray(input.calls)&&input.calls.some(call=>require('./operation-access.cjs').isDestructive(call.method,call.payload))){const approval=await operationApproval(input,actor,'branches.rpc');if(!approval.success)return approval;}return cloudBranches.rpc(input.deviceId,input.calls);});
+  ipcMain.handle('market:branches:rpc', async (event, input) => {
+    assertTrusted(event);
+    const actor = requireSession(input?.sessionToken, ['manager']);
+    const rights = await rightsOf(actor);
+    const calls = Array.isArray(input?.calls) ? input.calls : [];
+    const { allowsOperation, isDestructive, branchSessionRights } = require('./operation-access.cjs');
+    for (const call of calls) {
+      if (!actor.superAdmin && !(await allowsOperation(call.method, call.payload || {}, async key => rights.includes(key)))) {
+        throw Error('Bu filial əməliyyatına icazəniz yoxdur');
+      }
+    }
+    if (calls.some(call => isDestructive(call.method, call.payload))) {
+      const approval = await operationApproval(input, actor, 'branches.rpc');
+      if (!approval.success) return approval;
+    }
+    const result = await cloudBranches.rpc(input?.deviceId, calls);
+    return branchSessionRights(result, calls, rights);
+  });
   ipcMain.handle('market:branch:context', async (event, input) => {
     assertTrusted(event);
     requireSession(input?.sessionToken, ['manager', 'head_cashier', 'cashier', 'warehouse']);
@@ -1840,17 +1919,28 @@ function registerIpc() {
     assertTrusted(event);
     let staff;
     try { staff = requireSession(input?.sessionToken); } catch (error) { return opsFail('E_FORBIDDEN', error instanceof Error ? error.message : String(error)); }
-    const can = async (permission) => {
-      if (staff.superAdmin) return true;
-      const check = await coreSupervisor.invoke('auth.checkPermission', { actorId: staff.id, role: staff.role, permission });
-      return Boolean(check?.success && check.data?.allowed);
+    const method = String(input?.method || '');
+    const checks = new Map();
+    const can = (permission) => {
+      if (staff.superAdmin) return Promise.resolve(true);
+      if (!checks.has(permission)) checks.set(permission,
+        coreSupervisor.invoke('auth.checkPermission', { actorId: staff.id, role: staff.role, permission })
+          .then(check => Boolean(check?.success && check.data?.allowed)));
+      return checks.get(permission);
     };
-    // Əməliyyatlar is the manager's and the storekeeper's; anyone else POSSISTEM
-    // gave a document right (Qaimələrə baxmaq / düzəliş / silmək) gets in too.
-    const opsRole = (await Promise.all(require('./operation-access.cjs').SECTION_KEYS.map(can))).some(Boolean);
+    const payload = input?.payload || {};
+    const probingPrinter = method === 'print.detect' && payload.probe !== false;
+    const settingsWrite = ['settings.set', 'print.setPrinter', 'receiptLogo.apply', 'receiptLogo.clear'].includes(method)
+      || method === 'print.enqueue' && payload.kind === 'test_page' || probingPrinter;
+    const settingsRequest = settingsWrite || ['__session', 'permissions.list', 'settings.getAll', 'print.printers', 'print.detect', 'print.previewTest'].includes(method);
+    const settingsAccess = settingsRequest && await can('MANAGE_SETTINGS');
+    if (settingsWrite && !settingsAccess) return opsFail('E_FORBIDDEN', 'Çap ayarlarına icazəniz yoxdur');
+    // Hardware preferences have their own grant, independent from warehouse tabs.
+    const opsRole = settingsAccess || (await Promise.all(require('./operation-access.cjs').SECTION_KEYS.map(can))).some(Boolean);
     const docsOnly = !opsRole && (await can('DOCS_VIEW') || await can('DOCS_CREATE') || await can('DOCS_EDIT') || await can('DOCS_DELETE') || await can('MANAGE_USERS') || await can('EDIT_STOCK') || await can('RECEIVE_PURCHASE') || await can('STOCK_ADJUSTMENT'));
     if (!opsRole && !docsOnly) return opsFail('E_FORBIDDEN', 'Əməliyyatlara icazəniz yoxdur');
-    if (!(await require('./operation-access.cjs').allowsOperation(String(input?.method || ''), input?.payload || {}, can))) return opsFail('E_FORBIDDEN', 'Bu əməliyyat üçün icazəniz yoxdur');
+    if (!(await require('./operation-access.cjs').allowsOperation(method, input?.payload || {}, can))) return opsFail('E_FORBIDDEN', 'Bu əməliyyat üçün icazəniz yoxdur');
+    if (!billingPolicy.canInvokeOps(loadSecureState().activation, method, input?.payload)) return opsFail('E_SUBSCRIPTION_EXPIRED', 'Market POS icazəsini internetə qoşulub yeniləyin. Məlumatlara baxmaq mümkündür.');
     if (opsEngine.core.state !== 'ready') {
       try { await opsEngine.start(loadSecureState().activation?.customerId || '_default'); }
       catch (error) { return opsFail('E_CORE_DOWN', error?.message || 'Anbar sistemi açıla bilmədi'); }
@@ -1859,7 +1949,6 @@ function registerIpc() {
     if(staff.objectId&&staff.objectId===staff.branchId&&staff.branchId===loadSecureState().activation.cloudBranchId){
       const local=await opsEngine.branchContext();staff={...staff,objectId:local.objectId||staff.objectId};
     }
-    const method = String(input?.method || '');
     if (method === '__session') {
       try { const result=await opsEngine.session(staff, await rightsOf(staff));if(result.success)Object.assign(result.data,{canBranchCatalog:staff.role==='manager'&&await can('CREATE_PRODUCT')&&await can('DOCS_CREATE'),canDocsCreate:await can('DOCS_CREATE'),canDocsEdit:await can('DOCS_EDIT'),canDocsDelete:await can('DOCS_DELETE'),canDocsView:await can('DOCS_VIEW')});return result; } catch (error) { return opsFail('E_CORE_DOWN', error instanceof Error ? error.message : String(error)); }
     }
@@ -1885,7 +1974,7 @@ function registerIpc() {
       catch(error){return opsFail('E_CUSTOMER_DOCUMENT',error.message);}
     }
     if(businessAction.startsWith('transfer.')&&!['transfer.list','transfer.get'].includes(businessAction)&&!(await can('TRANSFER_STOCK')))return opsFail('E_FORBIDDEN','Yerdəyişmə icazəniz yoxdur');
-    if (!opsEngine.allowed(method, require('./operation-access.cjs').operationRights(method, input?.payload || {}).length ? 'manager' : staff.role, docsOnly, input?.payload || {})) return opsFail('E_FORBIDDEN', 'Buna icazəniz yoxdur');
+    if (!opsEngine.allowed(method, settingsAccess || require('./operation-access.cjs').operationRights(method, input?.payload || {}).length ? 'manager' : staff.role, docsOnly, input?.payload || {})) return opsFail('E_FORBIDDEN', 'Buna icazəniz yoxdur');
     // Qaimələr: everyone in here may look at all of them; changing or deleting
     // one needs the right (role grants + the super admin's per-worker overrides).
     const docNeed = require('./ops-engine.cjs').docPermission(method, input?.payload);
@@ -1926,12 +2015,27 @@ function registerIpc() {
         return { ...result, syncWarning: true };
       }
     }
-    // Parametrlər → Printer is the warehouse system's screen; the Market receipt
-    // must go to the printer chosen there, not wait for a second setting.
-    if (method === 'print.setPrinter' && result.success && (input?.payload?.target || 'receipt') === 'receipt') {
-      const name = String(input?.payload?.printerName || 'auto');
-      printerProvider?.forgetTarget?.();
-      await coreSupervisor.invoke('printer.setTarget', { role: 'manager', actorId: 'system', target: name === 'virtual' ? 'auto' : name }).catch(() => undefined);
+    // The shared wizard saves printer roles in kitchen.stations. Read the
+    // committed receipt target because this can also clear an old assignment.
+    const receiptTargetChanged = method === 'settings.set' && ['printer.receipt', 'kitchen.stations'].includes(payload.key)
+      || method === 'print.setPrinter' && result.data?.applied?.['printer.receipt'] !== undefined
+      || probingPrinter && (payload.target || 'receipt') === 'receipt' && result.data?.chosen;
+    if (result.success && receiptTargetChanged) {
+      const sync = receiptPrinterSync.then(async () => {
+        if (!printerProvider) throw new Error('Printer hazır deyil');
+        const settings = await opsEngine.invoke('settings.getAll', {}, { timeoutMs: 3000 });
+        if (!settings.success) throw new Error(settings.error?.message || 'Printer ayarları oxunmadı');
+        const target = settings.data.settings['printer.receipt'];
+        await printerProvider.setTarget(target && target !== 'virtual' ? target : 'auto');
+      });
+      receiptPrinterSync = sync.catch(() => {});
+      try {
+        await sync;
+      } catch {
+        // The Restaurant-side preference committed. Report the pending till binding
+        // separately so the operator can fix it without replaying other writes.
+        return { ...result, printerSyncWarning: true };
+      }
     }
     if (method === 'cashAccounts.list' && result.success && opsEngine.cashCurrentRegisterId) {
       const current = `market-${opsEngine.cashCurrentRegisterId}`;

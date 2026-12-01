@@ -54,8 +54,8 @@ export function patchGoodsEditing(source) {
     s=s.replace('label: "Minimum qalıq",','label: psAdminText("Minimum qalıq (xəbərdarlıq)", "Minimum stok (uyarı)", "Low-stock alert threshold"),');
     const field='    objects.length ? h("div", { className: "ps-price-box" },';
     if(!s.includes(field))throw Error('Goods stock field insertion missing');
-    s=s.replace(field,`    // 1.5.47: a new product starts at zero; stock arrives by Alış (purchase) or Sayım.
-    canAdjustStock && form.id ? h("div", { className: "ps-price-box ps-good-stock-receive", style: { padding: 16, borderRadius: 14, border: "1px solid #c9ddf4", background: "#f1f7ff" } },
+    s=s.replace(field,`    // 1.5.84 (owner 2026-11-27): stock can be entered while creating the product, not only by reopening it.
+    canAdjustStock ? h("div", { className: "ps-price-box ps-good-stock-receive", style: { padding: 16, borderRadius: 14, border: "1px solid #c9ddf4", background: "#f1f7ff" } },
       h("h3", { style: { fontSize: 17, fontWeight: 700 } }, psAdminText("Anbara qalıq əlavə et", "Depoya stok ekle", "Add warehouse stock")),
       h("p", { style: { fontSize: 14, margin: "8px 0 14px", color: "#536985" } }, psAdminText("Bu miqdar mövcud qalığa əlavə olunur. Minimum qalıq yalnız xəbərdarlıq üçündür, stok yaratmır.", "Bu miktar mevcut stoğa eklenir. Minimum stok yalnızca uyarı içindir.", "This quantity is added to existing stock. The alert threshold does not add stock.")),
       h("div", { className: "grid gap-2 sm:grid-cols-2" },
@@ -63,6 +63,18 @@ export function patchGoodsEditing(source) {
         psLabeled(psAdminText("Anbar", "Depo", "Warehouse"), h("select", { className: psField, value: form.stockWarehouseId || activeWarehouses[0]?.id || "", onChange: e => set({ stockWarehouseId: e.target.value }) }, activeWarehouses.map(w => h("option", { key: w.id, value: w.id }, w.name)))))
     ) : null,
 `+field);
+    // 1.5.84: no category yet? Create one right here instead of leaving the form.
+    const catField='      psLabeled("Kateqoriya", psCategorySelect(categories, form.categoryId, (v) => set({ categoryId: v }), { all: "— Kateqoriyasız —", className: psField })),';
+    if(!s.includes(catField))throw Error('Goods category field missing');
+    s=s.replace(catField,`      psLabeled("Kateqoriya", h("span", { className: "flex gap-1" },
+        psCategorySelect(psCats, form.categoryId, (v) => set({ categoryId: v }), { all: psCats.length ? "— Kateqoriyasız —" : "Hələ kateqoriya yoxdur", className: psField }),
+        h("button", { type: "button", className: "ps-mini-btn ps-new-cat-btn", title: "Yeni kateqoriya", onClick: () => setPsNewCat("") }, psCats.length ? "+" : "+ Yarat"))),
+      psNewCat !== null ? h("div", { className: "flex gap-2", style: { gridColumn: "1 / -1" } },
+        h("input", { autoFocus: true, className: psField, placeholder: "Yeni kateqoriyanın adı (məs. İçkilər)", value: psNewCat, maxLength: 80,
+          onChange: (e) => setPsNewCat(e.target.value), onKeyDown: (e) => { if (e.key === "Enter") { e.preventDefault(); void psSaveCat(); } if (e.key === "Escape") setPsNewCat(null); } }),
+        h("button", { type: "button", className: "ps-mini-btn", disabled: !String(psNewCat).trim(), onClick: () => void psSaveCat() }, "Kateqoriya yarat"),
+        h("button", { type: "button", className: "ps-mini-btn", onClick: () => setPsNewCat(null) }, "Ləğv")) : null,`);
+    s=s.replace('  const submission = reactExports.useRef("");','  const [psNewCat, setPsNewCat] = reactExports.useState(null), [psAddedCats, setPsAddedCats] = reactExports.useState([]);\n  const psCats = [...(categories || []), ...psAddedCats];\n  const psSaveCat = async () => { const name = String(psNewCat || "").trim(); if (!name) return; const r = await psErp("categories.save", { name, parentId: "" }); if (!r.success) { toast(r.error.message, "danger"); return; } setPsAddedCats((l) => [...l, { id: r.data.id, name, parentId: "" }]); setForm((f) => f ? { ...f, categoryId: r.data.id } : f); setPsNewCat(null); toast("Kateqoriya yaradıldı", "success"); };\n  const submission = reactExports.useRef("");');
     s=s.replace('onClick: save, children: "Yadda saxla"','onClick: save, children: busy ? psAdminText("Saxlanılır…", "Kaydediliyor…", "Saving…") : "Yadda saxla"');
     return s;
   });

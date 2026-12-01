@@ -1,23 +1,37 @@
+import { SaleDisplaySettings } from './SaleDisplaySettings';
+import { IntegrationsCatalog } from './IntegrationsCatalog';
 import { useEffect, useState } from 'react';
-import { Barcode, Building2, Scale, Check, CreditCard, Download, ImagePlus, KeyRound, Monitor, Printer, ReceiptText, RefreshCw, ShieldCheck, Store, ShoppingBag, Boxes, X, DatabaseBackup } from 'lucide-react';
+import { ArrowLeft, Barcode, Building2, Plug, Scale, Check, CreditCard, Download, ImagePlus, KeyRound, Languages, Monitor, Printer, ReceiptText, RefreshCw, ShieldCheck, Store, ShoppingBag, Boxes, X, DatabaseBackup } from 'lucide-react';
 import type { ActivationStatus, Lang, PersistedState, Product, SessionUser, StoreSettings, UpdateStatus } from './types';
+import { MarketBilling } from './MarketBilling';
 import { Field } from './forms';
 import { tr } from './i18n';
+import { MarketDirectory, SectionVisual } from './MarketDirectory';
 import { settingsText } from './settingsText';
-import { HardwareSettingsCard } from './RetailOpsPanels';
+import { FiscalBadge, HardwareSettingsCard } from './RetailOpsPanels';
 import { KitchenStationsCard } from './KitchenStations';
 import { BarcodeSettings } from './BarcodeSettings';
 import { ScaleSettings } from './ScaleSettings';
 import { BackupSettings } from './BackupSettings';
 import { XprinterNetworkCard } from './XprinterNetwork';
-import { OpsFrame, ReceiptDesignCard } from './OpsFrame';
+import { ReceiptDesignCard } from './OpsFrame';
 
-export function SettingsPage({ state, session, lang, coreReady, notify, onSettings, onBarcodeProduct, deviceInfo = [], extra = null }: { deviceInfo?: Array<[string, string]>; extra?: React.ReactNode; state: PersistedState; session: SessionUser; lang: Lang; coreReady: boolean; notify: (text: string) => void; onBarcodeProduct?: (p: Product) => void; onSettings: (settings: StoreSettings) => Promise<void> }) {
-  const [section, setSection] = useState('store');
+export function SettingsPage({ state, session, lang, coreReady, notify, onSettings, onOpenCatalog, onBarcodeProduct, deviceInfo = [], extra = null, initialSection = '', onLanguage, onSaleProducts }: { onSaleProducts: (ids: string[]) => Promise<void>; onLanguage: (lang: Lang) => void; initialSection?: string; deviceInfo?: Array<[string, string]>; extra?: React.ReactNode; state: PersistedState; session: SessionUser; lang: Lang; coreReady: boolean; notify: (text: string) => void; onBarcodeProduct?: (p: Product) => void; onOpenCatalog?: () => void; onSettings: (settings: StoreSettings) => Promise<void> }) {
+  const [section, setSection] = useState(initialSection);
   const [saving, setSaving] = useState(false);
   const [draft, setDraft] = useState(state.settings); const [display, setDisplay] = useState<{ prefs: { mode: 'fullscreen' | 'windowed'; width: number; height: number; zoomFactor: number }; presets: Array<{ id: string; label: string; mode: 'fullscreen' | 'windowed'; width: number; height: number }> } | null>(null);
   const [activation, setActivation] = useState<ActivationStatus | null>(null); const [activationKey, setActivationKey] = useState(''); const [update, setUpdate] = useState<UpdateStatus>({ state: 'idle' }); const [info, setInfo] = useState<{ version: string; updateUrl: string; controlUrl: string; packaged: boolean } | null>(null); const [message, setMessage] = useState(''); const [checkingUpdate, setCheckingUpdate] = useState(false);
-  useEffect(() => { if (!window.marketSystem) return; void window.marketSystem.display.get().then(setDisplay); void window.marketSystem.activation.status().then(setActivation); void window.marketSystem.update.status().then(setUpdate); void window.marketSystem.app.info().then(setInfo); return window.marketSystem.update.onChanged(setUpdate); }, []);
+  const [checkingAccess, setCheckingAccess] = useState(false);
+  useEffect(() => {
+    const system = window.marketSystem;
+    if (!system) return;
+    if (section === 'store' || section === 'license') void system.activation.status().then(setActivation).catch(() => undefined);
+    if (section === 'display') void system.display.get().then(setDisplay).catch(() => undefined);
+    if (section !== 'update') return;
+    void system.update.status().then(setUpdate).catch(() => undefined);
+    void system.app.info().then(setInfo).catch(() => undefined);
+    return system.update.onChanged(setUpdate);
+  }, [section]);
   useEffect(() => {
     if (activation?.mode !== 'active') return;
     const branded: StoreSettings = {
@@ -37,33 +51,57 @@ export function SettingsPage({ state, session, lang, coreReady, notify, onSettin
   const checkUpdate = async () => { if (checkingUpdate) return; setCheckingUpdate(true); setMessage(''); try { if (!window.marketSystem) { setUpdate({ state: 'disabled', message: 'Yeniləmə masaüstü Setup versiyasında işləyir' }); return; } setUpdate({ state: 'checking' }); const status = await window.marketSystem.update.check(session.sessionToken); setUpdate(status); } catch { setUpdate({ state: 'error', message: 'Yeniləmə serverinə qoşulmaq mümkün olmadı' }); setMessage('İnternet bağlantısını yoxlayın və yenidən cəhd edin'); } finally { setCheckingUpdate(false); } };
   const updateText = update.state === 'idle' ? 'Yoxlanılmayıb' : update.state === 'checking' ? 'Yoxlanılır...' : update.state === 'not_available' ? 'Son versiyadır' : update.state === 'available' ? `v${update.version} tapıldı` : update.state === 'downloading' ? `${update.percent}% yüklənir` : update.state === 'downloaded' ? `v${update.version} hazırdır` : update.message;
   const text = (az: string, ru: string, en: string) => settingsText(lang, az, ru, en);
+  const refreshAccess = async () => {
+    if (checkingAccess || !window.marketSystem) return;
+    setCheckingAccess(true);
+    setMessage('');
+    try {
+      const info = await window.marketSystem.billing.status();
+      const next = await window.marketSystem.activation.status();
+      setActivation(next);
+      if (next.mode === 'revoked') setMessage(text('Cihaz deaktivdir.', 'Устройство отключено.', 'This device is deactivated.'));
+      else if (next.mode === 'active' && info.subscriptions[0]?.accessStatus === 'free') setMessage(text('Pulsuz istifadə aktivdir.', 'Бесплатный доступ активен.', 'Free access is active.'));
+      else if (next.mode === 'active') setMessage(text('İstifadə icazəsi aktivdir.', 'Доступ активен.', 'Access is active.'));
+      else setMessage(text('Aktiv istifadə icazəsi yoxdur.', 'Доступ не активен.', 'Access is unavailable.'));
+    } catch {
+      setMessage(text('İcazəni yeniləmək alınmadı. Bağlantını yoxlayın.', 'Не удалось обновить доступ. Проверьте соединение.', 'Could not refresh access. Check your connection.'));
+    } finally {
+      setCheckingAccess(false);
+    }
+  };
   const saveStore = async () => {
     if (saving) return; setSaving(true); setMessage('');
     try { await onSettings({ ...draft, kitchenStations: state.settings.kitchenStations }); setMessage(text('Mağaza məlumatları saxlanıldı', 'Данные магазина сохранены', 'Store details saved')); }
     catch (error) { setMessage(error instanceof Error ? error.message : text('Saxlanılmadı', 'Не удалось сохранить', 'Could not save')); }
     finally { setSaving(false); }
   };
-  const sections = [
-    { id: 'store', icon: Store, name: text('Mağaza', 'Магазин', 'Store'), hint: text('Ad və əlaqə məlumatları', 'Название и контакты', 'Name and contact details') },
-    { id: 'catalog', icon: ShoppingBag, name: text('Kataloq', 'Каталог', 'Catalog'), hint: text('Məhsullar və kateqoriyalar', 'Товары и категории', 'Products and categories') },
-    { id: 'printer', icon: Printer, name: text('Printer', 'Принтер', 'Printer'), hint: text('Tapın, seçin və yoxlayın', 'Поиск, выбор и проверка', 'Find, select and test') },
-    { id: 'barcode', icon: Barcode, name: text('Barkod və etiket', 'Штрихкоды и этикетки', 'Barcodes and labels'), hint: text('Etiket printeri və kod yaratma', 'Принтер этикеток и создание кодов', 'Label printer and code generation') },
-    { id: 'scale', icon: Scale, name: text('Tərəzi', 'Весы', 'Scale'), hint: text('Tərəzi barkodu və etiketi', 'Штрихкод и этикетка весов', 'Scale barcode and label') },
-    { id: 'receipt', icon: ReceiptText, name: text('Çek dizaynı', 'Дизайн чека', 'Receipt design'), hint: text('Loqo, QR və önizləmə', 'Логотип, QR и просмотр', 'Logo, QR and preview') },
-    { id: 'stations', icon: Boxes, name: text('Stansiyalar', 'Станции', 'Stations'), hint: text('Əlavə çap nöqtələri', 'Дополнительная печать', 'Additional print stations') },
-    { id: 'sunmi', icon: CreditCard, name: text('İnteqrasiyalar', 'Интеграции', 'Integrations'), hint: text('E-kassa və bonus', 'E-kassa и бонусы', 'E-kassa and bonus') },
-    { id: 'hardware', icon: CreditCard, name: text('Ödəniş cihazları', 'Платёжные устройства', 'Payment devices'), hint: text('Terminal, pul qutusu və fiskal', 'Терминал, ящик и фискализация', 'Terminal, drawer and fiscal') },
-    { id: 'display', icon: Monitor, name: text('Ekran', 'Экран', 'Display'), hint: text('Ölçü və miqyas', 'Размер и масштаб', 'Size and scale') },
-    { id: 'backup', icon: DatabaseBackup, name: 'Backup', hint: text('Flaşa yaz və geri yüklə', 'Копия на флешку и восстановление', 'Copy to flash drive and restore') },
-    { id: 'license', icon: ShieldCheck, name: text('Lisenziya', 'Лицензия', 'Licence'), hint: text('Hesab və aktivasiya', 'Аккаунт и активация', 'Account and activation') },
-    { id: 'update', icon: RefreshCw, name: text('Yeniləmələr', 'Обновления', 'Updates'), hint: text('Proqramın son versiyası', 'Последняя версия', 'Latest application version') },
-  ];
-  const selected = sections.find((item) => item.id === section)!;
-  return <div className="market-settings">
-    <header className="settings-hero"><div><span className="settings-eyebrow">MARKET POS / {text('İDARƏETMƏ', 'УПРАВЛЕНИЕ', 'MANAGEMENT')}</span><h2>{text('İş yerinizə uyğun ayarlar', 'Настройки вашего магазина', 'Set up your workspace')}</h2><p>{text('Mağaza, cihaz və çek ayarları bir yerdə.', 'Магазин, устройства и чеки в одном месте.', 'Store, devices and receipt settings in one place.')}</p></div><div className="settings-device"><Monitor/><span>{state.settings.terminalName}<small>{info?.version ? `v${info.version}` : 'Market POS'}</small></span></div></header>
-    <div className="settings-layout"><nav className="settings-rail" aria-label={text('Parametr bölmələri', 'Разделы настроек', 'Settings sections')}>
-      {sections.map((item) => <button key={item.id} type="button" aria-current={section === item.id ? 'page' : undefined} className={section === item.id ? 'active' : ''} onClick={() => setSection(item.id)}><item.icon/><span><b>{item.name}</b><small>{item.hint}</small></span></button>)}
-    </nav><div className="settings-content"><div className="settings-content-heading"><div><h3>{selected.name}</h3><p>{selected.hint}</p></div><selected.icon/></div>
+  const sections = settingsSectionList(lang);
+  const selected = sections.find(item => item.id === section);
+  if (!selected) {
+    const settingsGroup = (id: string) => ['store', 'catalog', 'display', 'language', 'sale-display'].includes(id)
+      ? text('Mağaza', 'Магазин', 'Store')
+      : ['backup', 'license', 'update'].includes(id)
+      ? text('Sistem', 'Система', 'System')
+      : text('Çap və cihazlar', 'Печать и устройства', 'Printing and devices');
+    const entries = sections.filter(item => item.id !== 'catalog' || onOpenCatalog).map(item => ({
+      id: item.id, label: item.name, hint: item.hint, image: ['language', 'sale-display'].includes(item.id) ? '' : 'market-setting-' + item.id, icon: item.icon,
+      group: settingsGroup(item.id), open: item.id === 'catalog' && onOpenCatalog ? onOpenCatalog : () => setSection(item.id),
+    }));
+    return <MarketDirectory showTitle={false} lang={lang} title={tr(lang, 'settings')} description={text('Mağaza, cihazlar və çap', 'Магазин, устройства и печать', 'Store, devices and printing')} entries={entries}/>;
+  }
+  return <div className={`market-settings market-settings-detail${section === 'sale-display' ? ' market-sale-settings' : ''}`}>
+    <header className="market-settings-heading">
+      <button className="market-settings-back" type="button" onClick={() => { setMessage(''); setSection(''); }}>
+        <ArrowLeft size={18}/>{tr(lang, 'settings')}
+      </button>
+      <div className="settings-content-heading">
+        <SectionVisual name={['language', 'sale-display'].includes(selected.id) ? '' : 'market-setting-' + selected.id} icon={selected.icon}/>
+        <div><h2>{selected.name}</h2><p>{selected.hint}</p></div>
+      </div>
+    </header>
+    <div className="settings-content">
+      {section === 'sale-display' && <SaleDisplaySettings products={state.products} selection={state.settings.saleProductIds} lang={lang} onSave={onSaleProducts}/>}
+      {section === 'language' && <LanguageSettings lang={lang} onChange={onLanguage}/> }
       {section === 'store' && deviceInfo.length > 0 && <section className="panel-card settings-card"><dl className="settings-device-info">{deviceInfo.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section>}
       {section === 'store' && extra}
       {section === 'store' && (
@@ -93,20 +131,19 @@ export function SettingsPage({ state, session, lang, coreReady, notify, onSettin
         </button>
       </section>
       )}
-      {section === 'catalog' && <div className="settings-embedded"><OpsFrame lang={lang} catalogOnly session={session} notify={notify}/></div>}
       {(section === 'printer' || section === 'receipt') && <ReceiptDesignCard key={section} session={session} lang={lang} panel={section}/>}
       {section === 'printer' && <XprinterNetworkCard session={session} lang={lang} notify={setMessage}/>}
       {section === 'scale' && <ScaleSettings session={session} lang={lang} products={state.products} notify={notify}/>}
       {section === 'barcode' && <BarcodeSettings session={session} lang={lang} notify={notify} onProduct={onBarcodeProduct}/>}
       {section === 'stations' && <KitchenStationsCard settings={state.settings} products={state.products} session={session} lang={lang} notify={notify} onSave={(kitchenStations) => { void onSettings({ ...state.settings, kitchenStations }).then(() => notify(text('Saxlanıldı', 'Сохранено', 'Saved'))).catch((error: Error) => notify(error.message)); }}/>}
-      {section === 'sunmi' && <div data-sunmi-settings=""/>}
-      {section === 'hardware' && <HardwareSettingsCard includePrinter={false} session={session} lang={lang} notify={notify}/>}
+      {section === 'sunmi' && <><IntegrationsCatalog lang={lang} onOpen={setSection}/><div data-sunmi-settings=""/></>}
+      {section === 'hardware' && <><FiscalBadge coreReady={coreReady}/><HardwareSettingsCard includePrinter={false} session={session} lang={lang} notify={notify}/></>}
       {section === 'display' && (
       <section className="panel-card settings-card"><div className="panel-title">
           <h3>{tr(lang, 'display')}</h3>
           <Monitor />
         </div>
-        <label className="sale-images-setting"><input type="checkbox" checked={draft.showProductImages === true} onChange={event => setDraft({ ...draft, showProductImages: event.target.checked })}/><span><b>{text('Satışda məhsul şəkilləri', 'Изображения товаров при продаже', 'Product images in sales')}</b><small>{text('Standart olaraq bağlıdır. Məhsul adı, barkod, qiymət və stok görünür.', 'По умолчанию выключены. Название, штрихкод, цена и остаток видны.', 'Off by default. Names, barcodes, prices and stock remain visible.')}</small></span></label>
+        <label className="sale-images-setting"><input type="checkbox" checked={draft.showProductImages === true} onChange={event => setDraft({ ...draft, showProductImages: event.target.checked })}/><span><b>{text('Satışda məhsul şəkilləri', 'Изображения товаров при продаже', 'Product images in sales')}</b><small>{text('Seçilmiş məhsulların kartlarında şəkilləri göstərir.', 'Показывает фотографии на карточках выбранных товаров.', 'Show photos on selected product cards.')}</small></span></label>
         <button type="button" className="modal-primary" disabled={saving} onClick={() => void saveStore()}><Check/>{tr(lang, 'save')}</button>
         <div className="preset-grid">
           {display?.presets.map((preset) => (
@@ -144,6 +181,7 @@ export function SettingsPage({ state, session, lang, coreReady, notify, onSettin
       </section>
       )}
       {section === 'backup' && <BackupSettings session={session} lang={lang} notify={setMessage}/>}
+      {section === 'license' && <MarketBilling lang={lang}/>}
       {section === 'license' && (
       <section className="panel-card settings-card"><div className="panel-title">
           <h3>{tr(lang, 'activation')}</h3>
@@ -158,6 +196,12 @@ export function SettingsPage({ state, session, lang, coreReady, notify, onSettin
             <p>Bitmə: {activation ? new Date(activation.validUntil).toLocaleDateString() : '...'}</p>
           </div>
         </div>
+        {activation?.serverDeviceId && <div className="button-row">
+          <button type="button" disabled={checkingAccess} onClick={() => void refreshAccess()}>
+            <RefreshCw className={checkingAccess ? 'spin' : ''}/>
+            {checkingAccess ? text('Yoxlanılır…', 'Проверка…', 'Checking…') : text('İcazəni yenilə', 'Обновить доступ', 'Refresh access')}
+          </button>
+        </div>}
         <label className="activation-input">
           Aktivasiya açarı
           <input value={activationKey} onChange={(event) => setActivationKey(event.target.value)} placeholder="MPOS-XXXX-XXXX-XXXX" />
@@ -208,7 +252,41 @@ export function SettingsPage({ state, session, lang, coreReady, notify, onSettin
         <p className="hint">Setup ilə qurulan proqram hər 30 dəqiqədə serveri yoxlayır, yeniləməni avtomatik yükləyir və təhlükəsiz çıxışda quraşdırır.</p>
       </section>
       )}
-    </div></div>
+    </div>
     {message && <div className="settings-message" role="status"><Check/>{message}<button type="button" aria-label={text('Bildirişi bağla', 'Закрыть уведомление', 'Dismiss notification')} onClick={() => setMessage('')}><X/></button></div>}
   </div>;
+}
+
+export function LanguageSettings({ lang, onChange }: { lang: Lang; onChange: (lang: Lang) => void }) {
+  return <section className="market-language-settings panel-card">
+    <h2>{settingsText(lang, 'Proqramın dili', 'Язык программы', 'Application language')}</h2>
+    <div className="market-language-options">
+      {(['az', 'ru', 'en'] as const).map((code, index) => <button key={code} type="button" lang={code}
+        aria-pressed={lang === code} onClick={() => onChange(code)}>
+        {['Azərbaycan dili', 'Русский', 'English'][index]}{lang === code && <Check size={18} aria-hidden="true"/>}
+      </button>)}
+    </div>
+  </section>;
+}
+
+/** 1.5.85: one list for the settings page and the İdarə search (owner: typing "yeniləmə" there found nothing). */
+export function settingsSectionList(lang: Lang) {
+  const text = (az: string, ru: string, en: string) => settingsText(lang, az, ru, en);
+  return [
+    { id: 'store', icon: Store, name: text('Mağaza', 'Магазин', 'Store'), hint: text('Ad və əlaqə məlumatları', 'Название и контакты', 'Name and contact details') },
+    { id: 'language', icon: Languages, name: text('Dil', 'Язык', 'Language'), hint: text('Proqramın dili', 'Язык программы', 'Application language') },
+    { id: 'sale-display', icon: ShoppingBag, name: text('Satış ekranı', 'Экран продажи', 'Sales screen'), hint: text('Kassada görünəcək məhsulları seçin', 'Выберите товары для кассы', 'Choose which products appear at the till') },
+    { id: 'catalog', icon: ShoppingBag, name: text('Kataloq', 'Каталог', 'Catalog'), hint: text('Məhsullar və kateqoriyalar', 'Товары и категории', 'Products and categories') },
+    { id: 'printer', icon: Printer, name: text('Printer', 'Принтер', 'Printer'), hint: text('Tapın, seçin və yoxlayın', 'Поиск, выбор и проверка', 'Find, select and test') },
+    { id: 'barcode', icon: Barcode, name: text('Barkod və etiket', 'Штрихкоды и этикетки', 'Barcodes and labels'), hint: text('Etiket printeri və kod yaratma', 'Принтер этикеток и создание кодов', 'Label printer and code generation') },
+    { id: 'scale', icon: Scale, name: text('Tərəzi', 'Весы', 'Scale'), hint: text('Tərəzi barkodu və etiketi', 'Штрихкод и этикетка весов', 'Scale barcode and label') },
+    { id: 'receipt', icon: ReceiptText, name: text('Çek dizaynı', 'Дизайн чека', 'Receipt design'), hint: text('Loqo, QR və önizləmə', 'Логотип, QR и просмотр', 'Logo, QR and preview') },
+    { id: 'stations', icon: Boxes, name: text('Stansiyalar', 'Станции', 'Stations'), hint: text('Əlavə çap nöqtələri', 'Дополнительная печать', 'Additional print stations') },
+    { id: 'sunmi', icon: Plug, name: text('İnteqrasiyalar', 'Интеграции', 'Integrations'), hint: text('E-kassa və bonus', 'E-kassa и бонусы', 'E-kassa and bonus') },
+    { id: 'hardware', icon: CreditCard, name: text('Ödəniş cihazları', 'Платёжные устройства', 'Payment devices'), hint: text('Terminal, pul qutusu və fiskal', 'Терминал, ящик и фискализация', 'Terminal, drawer and fiscal') },
+    { id: 'display', icon: Monitor, name: text('Ekran', 'Экран', 'Display'), hint: text('Ölçü və miqyas', 'Размер и масштаб', 'Size and scale') },
+    { id: 'backup', icon: DatabaseBackup, name: text('Yedəkləmə', 'Резервная копия', 'Backup'), hint: text('Flaşa yaz və geri yüklə', 'Копия на флешку и восстановление', 'Copy to flash drive and restore') },
+    { id: 'license', icon: ShieldCheck, name: text('Lisenziya', 'Лицензия', 'Licence'), hint: text('Hesab və aktivasiya', 'Аккаунт и активация', 'Account and activation') },
+    { id: 'update', icon: RefreshCw, name: text('Yeniləmələr', 'Обновления', 'Updates'), hint: text('Proqramın son versiyası', 'Последняя версия', 'Latest application version') },
+  ];
 }

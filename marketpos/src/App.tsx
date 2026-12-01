@@ -1,12 +1,13 @@
+import { settingsText } from './settingsText';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Activity, BarChart3, Boxes, Check,
+  Activity, Boxes, Check, KeyRound, LayoutGrid,
   ChevronRight, CircleDollarSign, Cloud, CloudOff,
-  Expand, FileClock, LockKeyhole, LogOut, Minus,
+  Expand, FileClock, LogOut, Minus,
   PackageSearch, Pause, Plus, ReceiptText,
-  RotateCcw, Settings, ShieldCheck, ShoppingBag,
-  ShoppingBasket, Smartphone, Store, Trash2, TriangleAlert, Users,
-  WalletCards, X,
+  Settings, ShieldCheck, ShoppingBag,
+  ShoppingBasket, Smartphone, Store, Trash2, TriangleAlert,
+  WalletCards, X, ScanBarcode,
 } from 'lucide-react';
 
 import { createInitialState, readPersistedState } from './data';
@@ -18,14 +19,15 @@ import { auditActionLabel, auditDetailLabel, roleLabel, tr, unitLabel, viewLabel
 import { marketCoreClient } from './core/client';
 import { ProductVisual } from './ProductVisual';
 import { RolePermissionsPanel } from './RolePermissionsPanel';
-import { SaleCatalog } from './SaleCatalog';
+import { SaleProductGrid } from './SaleProductGrid';
+import { readSaleProductIds } from './SaleDisplaySettings';
+import { useBarcodeScanner } from './useBarcodeScanner';
 import { PaymentModal, checkoutErrorMessage } from './PaymentModal';
 import {useCartApproval} from './useCartApproval';
 import {
-  CustomersPage, FiscalBadge, PlatformStubsPage,
+  CustomersPage,
   RegistersOpsPage, ReportsOpsPage,
 } from './RetailOpsPanels';
-import { ProductWorkPage } from './ProductWorkPage';
 import { OperationsWorkspace } from './OperationsWorkspace';
 import { ManagementPage } from './ManagementPage';
 import { ReturnsPage } from './ReturnsPage';
@@ -37,13 +39,13 @@ import { SupportButton } from './SupportChat';
 import type { RemoteObject } from './OperationsWorkspace';
 import { BranchAdmin } from './BranchAdmin';
 import type { BranchStockMode } from './BranchStockView';
-import { SettingsPage } from './SettingsPage';
+import { LanguageSettings, SettingsPage } from './SettingsPage';
 import type { ActivationStatus, CartLine, HeldCart, Lang, Payment, PersistedState, Product, Register, Role, Sale, SessionUser, StaffProfile, TenantStatus, View } from './types';
 
 import { marketBooks, stockLines } from './books';
 import { longDate, money, newId } from './format';
 import { ACK_KEY, FAIL_KEY, ACK_PENDING_KEY, FAIL_PENDING_KEY, applyMarketCommand, clearPending, failedCommandReasons, productFromCard, readCommandIds, rememberCommandId, rememberFailure } from './portalCommands';
-import { RegisterModal, RoleAvatar, Kpi } from './forms';
+import { Modal, RegisterModal, RoleAvatar, Kpi } from './forms';
 const STORE_KEY = 'possistem.market.pos.v2';
 const LEGACY_MIGRATED_KEY = 'possistem.market.pos.core-migrated';
 const CATALOG_SYNC_KEY = 'possistem.market.pos.catalog-sync';
@@ -127,9 +129,12 @@ function narrowByStation(access: string[] | null, station: string | undefined): 
 
 
 export default function App() {
+  const [railOpen, setRailOpen] = useState(false);
+  const [railHover, setRailHover] = useState(false);
   const [subscriptionPrompt,setSubscriptionPrompt]=useState(false);
-  const promptedExpiry=useRef(0);
+  const promptedExpiry=useRef<number | null>(null);
   const [operationsInitial,setOperationsInitial]=useState('catalog');
+  const [settingsRoute, setSettingsRoute] = useState({ section: '', revision: 0 });
   const [legacyState] = useState(() => readPersistedState(localStorage, STORE_KEY));
   const [state, setState] = useState<PersistedState>(() => (marketCoreClient.available() ? null : legacyState) ?? createInitialState());
   const [coreReady, setCoreReady] = useState(false);
@@ -137,7 +142,16 @@ export default function App() {
   const [staff, setStaff] = useState<StaffProfile[]>([]);
   const [session, setSession] = useState<SessionUser | null>(null);
   const [objectSession,setObjectSession]=useState<string|null>(null);
-  const [lang, setLang] = useState<Lang>('az');
+  const [lang, setLang] = useState<Lang>(() => {
+    try {
+      const saved = localStorage.getItem('marketpos.language');
+      return saved === 'ru' || saved === 'en' ? saved : 'az';
+    } catch { return 'az'; }
+  });
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('marketpos.language', lang); } catch { /* storage unavailable */ }
+  }, [lang]);
   const [view, setView] = useState<View>('dashboard');
   const [branch, setBranch] = useState<{ registerId: string; branchName: string } | null>(null);
   useEffect(() => {
@@ -146,32 +160,39 @@ export default function App() {
     setBranch(null); refresh();
     const timer = window.setInterval(refresh, 30000);
     return () => { live = false; window.clearInterval(timer); };
-  }, [session?.sessionToken, coreReady, state.settings.defaultRegisterId, view]);
+  }, [session?.sessionToken, coreReady, state.settings.defaultRegisterId]);
   // The owner's objects for the top-bar switch: another object's Əməliyyatlar
   // opens here over the internet (its till answers), this one's stays local.
   type Till = { deviceId: string; branchId?: string | null; online?: boolean; onlineUntil?:number; supported?: boolean; local?: boolean; product?: string };
   const [places, setPlaces] = useState<{ objects: { id: string; name: string }[]; tills: Till[] } | null>(null);
-  const [remote, setRemote] = useState<RemoteObject | null>(null);
-  // Read-only stock: every branch summed, or a branch's last copy (offline too).
-  const [stockView, setStockView] = useState<BranchStockMode | null>(null);
+  const [selectedBranch, setSelectedBranch] = useState('local');
+  const activeOperation = useRef('');
   const [placesTick, setPlacesTick] = useState(0);
   useEffect(() => {
     const branches = window.marketSystem?.branches;
-    setRemote(null);
     if (!session || session.role !== 'manager' || !branches) { setPlaces(null); return; }
     let live = true;
     const load = () => branches.list(session.sessionToken).then((data) => {
       const d = data as { objects?: { id: string; name: string }[]; branches?: Till[] };
       if (live) setPlaces({ objects: d.objects ?? [], tills: d.branches ?? [] });
-    }).catch(() => { if (live) setPlaces(null); });
+    }).catch(() => { if (live) setPlaces(previous => previous && { ...previous, tills: previous.tills.map(till => ({ ...till, online: false, onlineUntil: undefined })) }); });
     void load();
     const timer = window.setInterval(load, 20000);
-    const presenceTimer=window.setInterval(()=>setPlaces(p=>p?{...p,tills:p.tills.map(d=>Number.isFinite(d.onlineUntil)?{...d,online:Date.now()<d.onlineUntil!}:d)}:p),1000);
+    const presenceTimer = window.setInterval(() => setPlaces(previous => {
+      if (!previous) return previous;
+      const now = Date.now();
+      const tills = previous.tills.map(till => {
+        if (!Number.isFinite(till.onlineUntil)) return till;
+        const online = now < till.onlineUntil!;
+        return online === till.online ? till : { ...till, online };
+      });
+      return tills.every((till, index) => till === previous.tills[index]) ? previous : { ...previous, tills };
+    }), 1000);
     // The remote screens reach the other till through this (cloud-branches/remote).
     (window as unknown as { cloudBranches?: unknown }).cloudBranches = { rpc: (id: string, calls: unknown[]) => branches.rpc(session.sessionToken, id, calls) };
     return () => { live = false; window.clearInterval(timer);window.clearInterval(presenceTimer); };
   }, [session?.sessionToken, session?.role, placesTick]);
-  useEffect(() => { if (view !== 'ops') { setRemote(null); setStockView(null); } }, [view]);
+  useEffect(() => { if (view !== 'ops' || !session) setSelectedBranch('local'); }, [view, session?.sessionToken]);
 
   const [cart, setCart] = useState<CartLine[]>([]);
   const syncInputs = useRef({state,staff,branch});
@@ -513,7 +534,7 @@ export default function App() {
       }
       setObjectSession(null);
       setSession(user);
-      const first = ROLE_VIEWS[user.role][0] ?? 'dashboard';
+      const first = user.role === 'cashier' ? 'sale' : 'management';
       setView(first);
       setNotice(`${user.name} · ${roleLabel(user.role, lang)}`);
     } catch (error) {
@@ -535,8 +556,18 @@ export default function App() {
         const status = await window.marketSystem!.activation.refresh();
         if (!alive) return;
         if ((status as ActivationStatus & { inventory?: boolean }).inventory === false) setInventoryOn(false);
-        if(status.mode==='active'){promptedExpiry.current=0;setSubscriptionPrompt(false);}
-        if(status.mode==='expired'){if(promptedExpiry.current!==status.validUntil){promptedExpiry.current=status.validUntil;setSubscriptionPrompt(true);}setNotice('Abunəlik müddəti bitib. Məlumatlara baxış açıqdır; yeni əməliyyat üçün ödəniş edin.');return;}
+        if(status.mode==='active'){promptedExpiry.current=null;setSubscriptionPrompt(false);}
+        if (status.mode === 'expired') {
+          if (!status.paymentRequired) {
+            setSubscriptionPrompt(false);
+            promptedExpiry.current = null;
+            setNotice(settingsText(lang, 'İcazəni yeniləmək üçün internet bağlantısını yoxlayın.', 'Проверьте соединение для обновления доступа.', 'Check your connection to refresh access.'));
+            return;
+          }
+          if (promptedExpiry.current !== status.validUntil) { promptedExpiry.current = status.validUntil; setSubscriptionPrompt(true); }
+          setNotice(settingsText(lang, 'Ödəniş tələb olunur. Məlumatlara baxmaq mümkündür.', 'Требуется оплата. Просмотр данных доступен.', 'Payment required. You can still view data.'));
+          return;
+        }
         if (status.mode === 'revoked') {
           if (session) await window.marketSystem!.auth.logout(session.sessionToken).catch(() => false);
           setSession(null);
@@ -552,12 +583,13 @@ export default function App() {
   }, [session?.sessionToken, lang]);
 
   useEffect(() => {
-    if (!session) return;
+    if (!session || view === 'management' || view === 'settings') return;
     if (!inventoryOn && STOCK_VIEWS.has(view)) {
-      setView('dashboard');
+      setView('management');
       return;
     }
-    if (marketAccess && !marketAccess.includes(view)) {
+    if (marketAccess && view !== 'branches' && !marketAccess.includes(view)
+      && !(view === 'ops' && ['inventory', 'warehouses', 'purchases', 'stocktake'].some(area => marketAccess.includes(area)))) {
       const next = ROLE_VIEWS[session.role].find((id) => marketAccess.includes(id) && (inventoryOn || !STOCK_VIEWS.has(id)));
       if (next) setView(next);
     }
@@ -617,35 +649,53 @@ export default function App() {
   // POSSISTEM's own user (10-digit PIN) may do everything, objects included.
   const superAdmin = Boolean(session.superAdmin) || Boolean(rights?.includes('SUPER_ADMIN'));
   const has = (keys: string[]) => superAdmin || (rights == null ? session.role === 'manager' : keys.some((key) => rights.includes(key)));
-  // A screen whose rights POSSISTEM did not give this user (role or worker) is not shown.
-  const rightOk = (id: View) => !VIEW_RIGHTS[id] || has(VIEW_RIGHTS[id]!);
-  const viewAllowed = (id: View): boolean => id === 'management' ? (['branches', 'returns', 'reports', 'ops'] as View[]).some((v) => v !== 'management' && allowedViews.includes(v)) : id === 'branches' ? session.role === 'manager' || superAdmin : rightOk(id) && (inventoryOn || !STOCK_VIEWS.has(id)) && (marketAccess == null || marketAccess.includes(id)
-    || (id === 'ops' && ['inventory', 'warehouses', 'purchases', 'stocktake'].some((area) => marketAccess.includes(area))));
+  const viewAllowed = (id: View): boolean => {
+    if (id === 'management' || id === 'settings') return true;
+    if (id === 'branches') return session.role === 'manager' || superAdmin;
+    if (id === 'platform') return false;
+    return (!VIEW_RIGHTS[id] || has(VIEW_RIGHTS[id]!)) && (inventoryOn || !STOCK_VIEWS.has(id))
+      && (marketAccess == null || marketAccess.includes(id)
+        || id === 'ops' && ['inventory', 'warehouses', 'purchases', 'stocktake'].some(area => marketAccess.includes(area)));
+  };
   const userAdmin = has(['MANAGE_USERS']);
-  // A right from POSSISTEM opens its screen for a role that would not see it.
-  const extraViews: View[] = (Object.keys(VIEW_RIGHTS) as View[]).filter((id) => !ROLE_VIEWS[session.role].includes(id) && rights != null && has(VIEW_RIGHTS[id]!));
-  const allowedViews: View[] = [...ROLE_VIEWS[session.role], ...extraViews].filter((id) => id === 'management' || viewAllowed(id));
-  if (allowedViews.includes('management') && !viewAllowed('management')) allowedViews.splice(allowedViews.indexOf('management'), 1);
-  // Another object's Əməliyyatlar over the internet, chosen at the right of its tab row.
-  const objectSwitch = (session.role === 'manager' || superAdmin) && (places && places.objects.length > 1 ? (() => {
-                const ownId = places.tills.find((d) => d.local)?.branchId ?? '';
-                const ownName = (branch?.registerId === state.settings.defaultRegisterId && branch.branchName) || places.objects.find((o) => o.id === ownId)?.name || state.settings.branchName || '—';
-                const reachable = (id: string) => places.tills.find((d) => d.branchId === id && !d.local && d.online && d.supported);
-                // Online branch: its screens live. Offline branch: its last copy. All: every branch summed.
-                const value = remote?.objectId ?? (stockView?.kind === 'all' ? '__all' : stockView?.kind === 'branch' ? stockView.branchId : 'local');
-                return <select aria-label="Filial" value={value} onChange={(event) => {
-                  const id = event.target.value, till = reachable(id), name = places.objects.find((o) => o.id === id)?.name ?? id;
-                  setRemote(null); setStockView(null);
-                  if (id === '__all') setStockView({ kind: 'all' });
-                  else if (id !== 'local' && till) setRemote({ objectId: id, deviceId: till.deviceId, name, product: till.product === 'restaurant' ? 'restaurant' : 'market' });
-                  else if (id !== 'local') setStockView({ kind: 'branch', branchId: id, name });
-                  if (id !== 'local') safeSetView('ops');
-                }}>
-                  <option value="local">{ownName}</option>
-                  <option value="__all">{lang === 'ru' ? 'Все филиалы' : lang === 'en' ? 'All branches' : 'Bütün filiallar'}</option>
-                  {places.objects.filter((o) => o.id !== ownId).map((o) => <option key={o.id} value={o.id}>{o.name}{reachable(o.id) ? '' : lang === 'ru' ? ' · офлайн' : lang === 'en' ? ' · offline' : ' · oflayn'}</option>)}
-                </select>;
-              })() : null);
+  const canManageSettings = has(['MANAGE_SETTINGS']) && (marketAccess == null || marketAccess.includes('settings'));
+  const allowedViews = Array.from(new Set<View>([
+    ...ROLE_VIEWS[session.role], 'management', 'settings',
+    ...(Object.keys(VIEW_RIGHTS) as View[]).filter(id => rights != null && has(VIEW_RIGHTS[id]!)),
+  ])).filter(viewAllowed);
+  const ownId = places?.tills.find(till => till.local)?.branchId;
+  const ownName = (branch?.registerId === state.settings.defaultRegisterId && branch.branchName)
+    || places?.objects.find(object => object.id === ownId)?.name || state.settings.branchName || '—';
+  const branchTills = (id: string) => places?.tills.filter(till => till.branchId === id && !till.local) ?? [];
+  const selectedTills = branchTills(selectedBranch);
+  const liveTill = selectedTills.find(till => till.online && till.supported);
+  const selectedName = places?.objects.find(object => object.id === selectedBranch)?.name ?? selectedBranch;
+  const remote: RemoteObject | null = liveTill
+    ? { objectId: selectedBranch, deviceId: liveTill.deviceId, name: selectedName, product: liveTill.product === 'restaurant' ? 'restaurant' : 'market' }
+    : null;
+  const stockView: BranchStockMode | null = selectedBranch === '__all' ? { kind: 'all' }
+    : selectedBranch !== 'local' && !remote
+      ? { kind: 'branch', branchId: selectedBranch, name: selectedName,
+        connection: !selectedTills.length ? 'unassigned' : selectedTills.some(till => till.supported) ? 'offline' : 'unsupported',
+        deviceIds: selectedTills.filter(till => till.supported && till.product === 'market').map(till => till.deviceId) }
+      : null;
+  const scopeLabel = (az: string, ru: string, en: string) => settingsText(lang, az, ru, en);
+  const objectSwitch = (session.role === 'manager' || superAdmin) && places && (places.objects.length > 1 || selectedBranch !== 'local') &&
+    <select aria-label={scopeLabel('Filial', 'Филиал', 'Branch')} value={selectedBranch} onChange={event => {
+      setOperationsInitial(activeOperation.current || 'catalog');
+      setSelectedBranch(event.target.value);
+    }}>
+      <option value="local">{ownName}</option>
+      <option value="__all">{scopeLabel('Bütün filiallar', 'Все филиалы', 'All branches')}</option>
+      {places.objects.filter(object => object.id !== ownId).map(object => {
+        const tills = branchTills(object.id);
+        const status = !tills.length ? scopeLabel('kassa bağlı deyil', 'касса не подключена', 'no till assigned')
+          : tills.some(till => till.online && till.supported) ? ''
+          : tills.some(till => till.supported) ? scopeLabel('oflayn', 'офлайн', 'offline')
+          : scopeLabel('yeniləmə tələb olunur', 'нужно обновление', 'update required');
+        return <option key={object.id} value={object.id}>{object.name}{status && ` · ${status}`}</option>;
+      })}
+    </select>;
   const ownObjectName = (branch?.registerId === state.settings.defaultRegisterId && branch.branchName) || state.settings.branchName || (lang === 'ru' ? 'Не указан' : lang === 'en' ? 'Not assigned' : 'Təyin edilməyib');
   // POSSISTEM's user renames or removes this PC's filial from Parametrlər.
   const ownBranch = places?.tills.find((d) => d.local)?.branchId ?? '';
@@ -656,15 +706,15 @@ export default function App() {
     [lang === 'ru' ? 'Филиал' : lang === 'en' ? 'Branch' : 'Filial', ownObjectName],
     [lang === 'ru' ? 'Терминал' : lang === 'en' ? 'Terminal' : 'Terminal', `${state.settings.terminalName}${state.registers.find((row) => row.id === state.settings.defaultRegisterId) ? ` · ${state.registers.find((row) => row.id === state.settings.defaultRegisterId)!.name}` : ''}`],
   ];
-  const safeSetView = (next: View) => {
+  const safeSetView = (next: View, firstOperation = 'catalog') => {
     const request = ++navigationRequest.current;
-    if (!(canAccess(session.role, next) || extraViews.includes(next)) || !viewAllowed(next)) { deny(); return; }
+    if (!allowedViews.includes(next)) { deny(); return; }
     // The selling screen opens at once. Coming from Əməliyyatlar the warehouse's
     // latest quantities are pulled in behind it (the core announces the change
     // and the screen refreshes) - waiting for that here is what made Satış open
     // late, or not at all when the sync failed.
-    if((next==='settings'||next==='management')&&viewAllowed('ops')){setOperationsInitial(next);setView('ops');return;}
-    if(next==='ops')setOperationsInitial('catalog');
+    if(next==='ops')setOperationsInitial(firstOperation);
+    if (next === 'settings') setSettingsRoute(previous => ({ section: firstOperation === 'catalog' ? '' : firstOperation, revision: previous.revision + 1 }));
     setView(next);
     if (next !== 'sale' || view === 'sale' || !coreReady) return;
     void (async () => {
@@ -681,14 +731,10 @@ export default function App() {
       } catch { if (request === navigationRequest.current) setNotice(tr(lang, 'inventorySyncFailed')); }
     })();
   };
-  const allNav: Array<{ id: View; icon: typeof Store }> = [
-    { id: 'dashboard', icon: Activity }, { id: 'sale', icon: ShoppingBasket }, { id: 'ops', icon: Boxes },
-    { id: 'returns', icon: RotateCcw }, { id: 'management', icon: Boxes }, { id: 'reports', icon: BarChart3 }, { id: 'registers', icon: Store },
-    { id: 'customers', icon: Users }, { id: 'platform', icon: Cloud },
-    { id: 'staff', icon: Users }, { id: 'mobile', icon: Smartphone }, { id: 'settings', icon: Settings },
+  const nav = [
+    { id: 'sale' as const, icon: ShoppingBasket, active: view === 'sale' },
+    { id: 'management' as const, icon: LayoutGrid, active: view !== 'sale' },
   ];
-  // Every screen stays in the sidebar; the locked ones are dimmed and refuse.
-  const nav = allNav.filter(item => item.id !== 'registers' && item.id !== 'staff');
 
   const refundSale = async (sale: Sale) => {
     if (coreReady && marketCoreClient.available()) {
@@ -711,67 +757,100 @@ export default function App() {
     setNotice(lang === 'ru' ? 'Возврат сохранён' : lang === 'en' ? 'Return saved' : 'Geri qaytarma saxlanıldı');
   };
 
-  const toggleRegister = async (register: Register) => {
-      try {
-        if (coreReady && marketCoreClient.available()) {
-          if (register.status === 'closed') await marketCoreClient.cash.open(register.id, session.id, register.openingFloatMinor || 0);
-          else await marketCoreClient.cash.close(register.id, session.id);
-          await refreshFromCore();
-        } else {
-          mutate((previous) => ({ ...previous, registers: previous.registers.map((row) => row.id === register.id ? { ...row, status: row.status === 'open' ? 'closed' : 'open', openedAt: row.status === 'closed' ? Date.now() : undefined, operatorId: row.status === 'closed' ? session.id : undefined } : row) }), 'REGISTER_TOGGLE', register.code);
-        }
-      } catch (err) {
-        setNotice(err instanceof Error ? err.message : String(err));
-      }
+  const changeRegisterShift = async (register: Register) => {
+    const opening = register.status === 'closed';
+    const status: Register['status'] = opening ? 'open' : 'closed';
+    const update = (previous: PersistedState): PersistedState => ({
+      ...previous,
+      registers: previous.registers.map(row => row.id === register.id
+        ? { ...row, status, openedAt: opening ? Date.now() : undefined, operatorId: opening ? session.id : undefined }
+        : row),
+    });
+    if (marketCoreClient.available()) {
+      if (!coreReady) throw new Error(settingsText(lang,
+        'Kassa sistemi hazır deyil. Bir az sonra yenidən sınayın.', 'Кассовая система не готова. Попробуйте позже.', 'The till is not ready. Try again shortly.'));
+      if (opening) await marketCoreClient.cash.open(register.id, session.id, register.openingFloatMinor || 0);
+      else await marketCoreClient.cash.close(register.id, session.id);
+      // The change committed even if a subsequent refresh cannot read the till.
+      setState(update);
+      await refreshFromCore().catch(() => setNotice(settingsText(lang,
+        'Növbə saxlanıldı. Kassa məlumatı yenilənmədi.', 'Смена сохранена. Не удалось обновить данные кассы.', 'Shift saved. Till details could not be refreshed.')));
+      return;
+    }
+    mutate(update, 'REGISTER_TOGGLE', register.code);
   };
 
+  const toggleRegister = async (register: Register) => {
+    try { await changeRegisterShift(register); }
+    catch (error) { setNotice(error instanceof Error ? error.message : String(error)); }
+  };
+
+  const registerPage = <RegistersOpsPage state={state} staff={staff} session={session} lang={lang} coreReady={coreReady} onAdd={() => setRegisterModal(true)} onToggle={toggleRegister} onRefresh={refreshFromCore} notify={setNotice}/>;
+
   return (
-    <div className="market-shell">
-      {subscriptionPrompt&&<SubscriptionPaymentScreen lang={lang} onClose={()=>setSubscriptionPrompt(false)} onCheck={()=>{void window.marketSystem?.activation.refresh().then(status=>{if(status.mode==='active'&&status.validUntil>Date.now()){setSubscriptionPrompt(false);setNotice('Ödəniş təsdiqləndi. Satışa davam edə bilərsiniz.');}else setNotice('Ödəniş hələ təsdiqlənməyib.');}).catch(()=>setNotice('Bağlantını yoxlayıb yenidən sınayın.'));}}/>}
-      <aside className="rail">
-        <button className="brand-mark" onClick={() => safeSetView('dashboard')} aria-label="MarketPos ana səhifə"><span className="ps-brand-mark"><img src="./assets/brand-mark.png" alt="" /></span><span>MarketPos</span></button>
-        <nav>{nav.filter(({ id }) => !['settings','management'].includes(id) && (allowedViews.includes(id) || id === 'returns' && allowedViews.includes('sale'))).map(({ id, icon: Icon }) => <button key={id} data-view={id} className={view === id || (id === 'management' && view === 'branches') ? 'active' : ''} onClick={() => safeSetView(id)} title={viewLabel(id, lang)}><Icon /><span>{viewLabel(id, lang)}</span></button>)}</nav>
-        <button className="rail-user" type="button" onClick={() => void logout()} title={t('logout')} aria-label={t('logout')}>
-          <RoleAvatar role={session.role} name={session.name} compact />
-          <span><b>{session.name}</b><small>{t('logout')}</small></span>
-          <LogOut />
+    <div className={`market-shell${railOpen ? ' rail-is-open' : ''}${railHover ? ' rail-is-hovered' : ''}`}>
+      {subscriptionPrompt&&<SubscriptionPaymentScreen lang={lang} onClose={()=>setSubscriptionPrompt(false)} onCheck={()=>{void window.marketSystem?.activation.status().then(status=>{if(status.mode==='active'&&status.validUntil>Date.now()){setSubscriptionPrompt(false);setNotice(settingsText(lang, 'İstifadə icazəsi aktivdir.', 'Доступ активен.', 'Access is active.'));}}).catch(()=>setNotice('Bağlantını yoxlayıb yenidən sınayın.'));}}/>}
+      <aside className="rail" onPointerEnter={event => { if (event.pointerType === 'mouse') setRailHover(true); }}
+        onPointerLeave={() => setRailHover(false)} onKeyDown={event => {
+          if (event.key === 'Escape') { setRailOpen(false); setRailHover(false); event.currentTarget.querySelector<HTMLButtonElement>('button.rail-toggle')?.focus(); }
+        }}>
+        <button className="brand-mark" type="button" onClick={() => safeSetView('management')} aria-label="Market POS">
+          <img src="./assets/brand-mark.png" alt=""/><span className="market-brand-wide"><strong>possistem</strong><small>MARKET POS</small></span>
         </button>
+        <nav aria-label={scopeLabel('Əsas menyu', 'Основное меню', 'Main menu')}>
+          {nav.filter(item => allowedViews.includes(item.id)).map(({ id, icon: Icon, active }) => <button key={id} type="button"
+            aria-label={viewLabel(id, lang)} data-view={id} className={active ? 'active' : ''}
+            onClick={() => { safeSetView(id); setRailOpen(false); }} aria-current={active ? 'page' : undefined}>
+            <Icon aria-hidden="true"/><span>{viewLabel(id, lang)}</span>
+          </button>)}
+        </nav>
+        <div className="rail-footer">
+          <SupportButton lang={lang} variant="rail"/>
+          <button className="rail-user" type="button" onClick={() => void logout()} title={t('logout')} aria-label={t('logout')}>
+            <RoleAvatar role={session.role} name={session.name} compact />
+            <span><b>{session.name}</b><small>{t('logout')}</small></span>
+            <LogOut />
+          </button>
+        </div>
       </aside>
 
       <section className="workspace">
         <header className="topbar">
-          <div className="store-title">{state.settings.logoUrl ? <img src={state.settings.logoUrl} alt="" /> : <span className="ps-brand-mark store-mini"><img src="./assets/brand-mark.png" alt="" /></span>}<div><p>MARKETPOS · RETAIL OS</p><h1>{viewLabel(view, lang)}</h1></div></div>
+          <div className="store-title">{state.settings.logoUrl && <img className="market-shop-logo" src={state.settings.logoUrl} alt="" />}
+            <div><h1>{view === 'management' ? state.settings.storeName || 'Market POS' : viewLabel(view, lang)}</h1>{view !== 'management' && <p>{state.settings.storeName || 'Market POS'}</p>}</div></div>
           <div className="top-actions">
-            <SupportButton lang={lang} variant="top" />
-            <FiscalBadge coreReady={coreReady} />
-            <select value={lang} onChange={(event) => setLang(event.target.value as Lang)} aria-label="Language"><option value="az">AZ</option><option value="ru">RU</option><option value="en">EN</option></select>
             <button className="icon-button" onClick={() => void window.marketSystem?.display.toggleFullscreen()} title="F11"><Expand /></button>
           </div>
         </header>
-        <MarketBilling compact={view!=='settings'} lang={lang} onManage={()=>setSubscriptionPrompt(true)}/>
+        <MarketBilling compact lang={lang} onManage={()=>setSubscriptionPrompt(true)}/>
 
-        <main className={`page-area${view==='branches'||view==='ops'&&remote?' branch-page-area':''}`}>
+        <main className={`page-area${['management','settings','ops'].includes(view) ? ' market-admin-area' : ''}${view==='branches'||view==='ops'&&remote?' branch-page-area':''}`}>
           <LockedArea locked={!viewAllowed(view)} onDenied={deny}>
           {view === 'dashboard' && <Dashboard state={state} staff={staff} session={session} lang={lang} onView={safeSetView} />}
-          {view === 'sale' && <SalePage canDiscount={has(['SALE_DISCOUNT'])} state={state} setState={setState} session={session} lang={lang} cart={cart} setCart={setCart} cloudConnected={cloudConnected} notify={setNotice} coreReady={coreReady} onRefresh={refreshFromCore} audit={mutate} />}
-          {view === 'management' && <ManagementPage lang={lang} views={allowedViews} onView={safeSetView}/> }
+          {view === 'sale' && <SalePage onOpenShift={changeRegisterShift} canDiscount={has(['SALE_DISCOUNT'])} state={state} setState={setState} session={session} lang={lang} cart={cart} setCart={setCart} notify={setNotice} coreReady={coreReady} onRefresh={refreshFromCore} audit={mutate} />}
+          {view === 'management' && <ManagementPage lang={lang} views={allowedViews} canManageSettings={canManageSettings} can={has} canUsers={userAdmin || superAdmin} onView={safeSetView}/> }
           {view === 'branches' && (session.role === 'manager' || superAdmin) && <iframe className="ops-frame branch-hub-frame" title={t('branches')} src={`./cloud-branches/hub.html?lang=${lang}${superAdmin ? '' : '&locked=1'}`}/> }
-          {<div hidden={!['ops','registers','staff'].includes(view)} style={{height:'100%',minHeight:0}}><OperationsWorkspace key={ (remote?.deviceId ?? '') + (stockView ? JSON.stringify(stockView) : '')} remote={view === 'ops' ? remote : null} stockView={view === 'ops' ? stockView : null} can={has} objectSwitch={view === 'ops' ? objectSwitch : null} session={session} lang={lang} notify={setNotice} extraSections={[...(has(['CREATE_PRODUCT'])&&has(['OPS_GOODS'])&&coreReady?[{id:'new-product',name:'Yeni məhsul',content:<ProductWorkPage state={state} session={session} lang={lang} onRefresh={refreshFromCore} notify={setNotice}/>}]:[]),...(allowedViews.includes('settings')&&viewAllowed('settings')?[{id:'settings',name:viewLabel('settings',lang),content:<SettingsPage deviceInfo={deviceInfo} extra={branchAdmin} onBarcodeProduct={(product) => setState(previous => ({ ...previous, products: previous.products.map(p => p.id === product.id ? product : p) }))} state={state} session={session} lang={lang} coreReady={coreReady} notify={setNotice} onSettings={async (settings) => {
-                if (coreReady && marketCoreClient.available()) {
-                  await marketCoreClient.settings.set(settings, session.id);
-                  await refreshFromCore();
-                } else mutate((previous) => ({ ...previous, settings }), 'SETTINGS_SAVE', settings.storeName);
-          }} />}]:[]),...(allowedViews.includes('management')&&viewAllowed('management')?[{id:'management',name:viewLabel('management',lang),content:<ManagementPage lang={lang} views={allowedViews} onView={safeSetView}/>}]:[])]} initial={view === 'registers' ? 'registers' : view === 'staff' ? 'users' : operationsInitial} canUsers={userAdmin || superAdmin} registers={<RegistersOpsPage state={state} staff={staff} session={session} lang={lang} coreReady={coreReady} onAdd={() => setRegisterModal(true)} onToggle={toggleRegister} onRefresh={refreshFromCore} notify={setNotice}/>} users={<><UsersPage session={session} canManage={userAdmin} staff={staff} lang={lang} onChanged={setStaff} notify={setNotice}/>{session.role === 'manager' && <RolePermissionsPanel actorRole={session.role} superAdmin={superAdmin} sessionToken={session.sessionToken} lang={lang}/>}</>} /></div>}
+          {view === 'registers' && registerPage}
+          {<div hidden={!['ops','staff'].includes(view)} style={{height:'100%',minHeight:0}}><OperationsWorkspace key={selectedBranch + (remote?.deviceId ?? '')} onTabChange={view === 'ops' ? id => { activeOperation.current = id; } : undefined} remote={view === 'ops' ? remote : null} stockView={view === 'ops' ? stockView : null} can={has} objectSwitch={view === 'ops' ? objectSwitch : null} session={session} lang={lang} notify={setNotice} onSettings={allowedViews.includes('settings') && viewAllowed('settings') ? () => safeSetView('settings') : undefined} initial={view === 'staff' ? 'users' : view === 'ops' && selectedBranch !== 'local' ? activeOperation.current || 'catalog' : operationsInitial} canUsers={userAdmin || superAdmin} registers={registerPage} users={<><UsersPage session={session} canManage={userAdmin} staff={staff} lang={lang} onChanged={setStaff} notify={setNotice}/>{session.role === 'manager' && <RolePermissionsPanel actorRole={session.role} superAdmin={superAdmin} sessionToken={session.sessionToken} lang={lang}/>}</>} /></div>}
           {view === 'returns' && <ReturnsPage state={state} staff={staff} lang={lang} coreReady={coreReady} onRefund={refundSale} />}
           {view === 'reports' && <ReportsOpsPage state={state} staff={staff} lang={lang} coreReady={coreReady} />}
           {view === 'customers' && <CustomersPage session={session} lang={lang} coreReady={coreReady} notify={setNotice} />}
-          {view === 'platform' && <PlatformStubsPage coreReady={coreReady} notify={setNotice} />}
           {view === 'mobile' && <MobilePage state={state} staff={staff} lang={lang} cloudConnected={cloudConnected} />}
-          {view === 'settings' && <SettingsPage deviceInfo={deviceInfo} extra={branchAdmin} onBarcodeProduct={(product) => setState(previous => ({ ...previous, products: previous.products.map(p => p.id === product.id ? product : p) }))} state={state} session={session} lang={lang} coreReady={coreReady} notify={setNotice} onSettings={async (settings) => {
+          {view === 'settings' && !canManageSettings && <LanguageSettings lang={lang} onChange={setLang}/>}
+          {view === 'settings' && canManageSettings && <SettingsPage onLanguage={setLang} onSaleProducts={async (ids) => {
+                const saleProductIds = JSON.stringify(ids);
+                if (marketCoreClient.available()) {
+                  if (!coreReady) throw new Error(settingsText(lang, 'Kassa sistemi hazır deyil', 'Касса ещё не готова', 'The till is not ready'));
+                  await marketCoreClient.settings.set({ saleProductIds }, session.id);
+                  setState(previous => ({ ...previous, settings: { ...previous.settings, saleProductIds } }));
+                } else mutate(previous => ({ ...previous, settings: { ...previous.settings, saleProductIds } }), 'SETTINGS_SAVE', 'saleProductIds');
+          }} key={settingsRoute.revision} initialSection={settingsRoute.section} onOpenCatalog={viewAllowed('ops') && has(['OPS_GOODS']) ? () => { setSelectedBranch('local'); safeSetView('ops', 'goods'); } : undefined} deviceInfo={deviceInfo} extra={branchAdmin} onBarcodeProduct={(product) => setState(previous => ({ ...previous, products: previous.products.map(p => p.id === product.id ? product : p) }))} state={state} session={session} lang={lang} coreReady={coreReady} notify={setNotice} onSettings={async (settings) => {
+                const storeSettings = { ...settings };
+                delete storeSettings.saleProductIds;
                 if (coreReady && marketCoreClient.available()) {
-                  await marketCoreClient.settings.set(settings, session.id);
+                  await marketCoreClient.settings.set(storeSettings, session.id);
                   await refreshFromCore();
-                } else mutate((previous) => ({ ...previous, settings }), 'SETTINGS_SAVE', settings.storeName);
+                } else mutate((previous) => ({ ...previous, settings: { ...previous.settings, ...storeSettings } }), 'SETTINGS_SAVE', settings.storeName);
           }} />}
           </LockedArea>
         </main>
@@ -863,7 +942,11 @@ function AuthGate({ lang, setLang, onLogin }: { lang: Lang; setLang: (lang: Lang
       />
     );
   }
-  if(tenant.billingOnly||!allowReadOnly&&billingInfo?.subscriptions[0]&&!(billingInfo.subscriptions[0].hasAccess??billingInfo.subscriptions[0].hasPaidSubscription)||!allowReadOnly&&activation?.mode==='expired'&&Boolean((activation as ActivationStatus&{licenseProof?:unknown}).licenseProof))return <SubscriptionPaymentScreen lang={lang} closeLabel={activation?.mode==='active'?(lang==='ru'?'Продолжить':lang==='en'?'Continue':'Davam et'):undefined} onClose={!tenant.billingOnly&&licenseAllowsPin(activation)?()=>setAllowReadOnly(true):undefined} onCheck={()=>{void window.marketSystem!.billing.status().then(async info=>{if(info.billingOnly&&info.subscriptions[0]?.state==='active'){await window.marketSystem!.tenant.logout();setTenant({authenticated:false});setActivation(null);}else setActivation(await window.marketSystem!.activation.refresh());}).catch(()=>{});}} onSwitch={()=>{void window.marketSystem?.tenant.logout().then(()=>{setTenant({authenticated:false});setActivation(null);});}}/>;
+  const subscription = billingInfo?.subscriptions[0];
+  const needsPayment = subscription
+    ? !(subscription.hasAccess ?? subscription.hasPaidSubscription)
+    : activation?.paymentRequired === true;
+  if(tenant.billingOnly || !allowReadOnly && needsPayment)return <SubscriptionPaymentScreen lang={lang} closeLabel={activation?.mode==='active'?(lang==='ru'?'Продолжить':lang==='en'?'Continue':'Davam et'):undefined} onClose={!tenant.billingOnly&&licenseAllowsPin(activation)?()=>setAllowReadOnly(true):undefined} onCheck={()=>{void window.marketSystem!.billing.status().then(async info=>{setBillingInfo(info);if(info.billingOnly&&(info.subscriptions[0]?.hasAccess??info.subscriptions[0]?.hasPaidSubscription)){await window.marketSystem!.tenant.logout();setTenant({authenticated:false});setActivation(null);}else setActivation(await window.marketSystem!.activation.status());}).catch(()=>{});}} onSwitch={()=>{void window.marketSystem?.tenant.logout().then(()=>{setTenant({authenticated:false});setActivation(null);});}}/>;
   if (!licenseAllowsPin(activation)) {
     return (
       <ActivationGateScreen
@@ -1205,8 +1288,41 @@ function Dashboard({ state, staff, session, lang, onView }: { state: PersistedSt
   return <div className="module-page dashboard"><section className="welcome-card"><div><p>{longDate(new Date(), lang)}</p><h2>Salam, {session.name.split(' ')[0]}</h2><span>{roleMessage[session.role]}</span></div><div className="live-badge"><Activity /><span>CANLI<small>{state.settings.storeName}</small></span></div></section><section className="kpi-grid"><Kpi icon={CircleDollarSign} label={tr(lang, 'todaySales')} value={money(revenue, lang)} note={`${activeSales.length} ${tr(lang, 'transactions').toLowerCase()}`} tone="green" /><Kpi icon={Store} label={tr(lang, 'openRegisters')} value={`${open.length} / ${state.registers.length}`} note={open.map((row) => row.name).join(' · ')} tone="blue" /><Kpi icon={TriangleAlert} label={tr(lang, 'criticalProducts')} value={String(critical.length)} note={critical.slice(0, 2).map((row) => row.name[lang]).join(' · ')} tone="amber" /><Kpi icon={Boxes} label={tr(lang, 'totalStock')} value={String(totalStock)} note={`${state.warehouses.length} ${tr(lang, 'warehouses').toLowerCase()}`} tone="violet" /></section><section className="dashboard-grid"><article className="panel-card quick-card"><div className="panel-title"><div><p>{tr(lang, 'quickOpsKicker').toLocaleUpperCase(lang)}</p><h3>{tr(lang, 'quickActions')}</h3></div></div><div className="quick-grid">{canAccess(session.role, 'sale') && <button onClick={() => onView('sale')}><span><ShoppingBasket /></span><b>{tr(lang, 'newSale')}</b><small>{tr(lang, 'scanReady')}</small><ChevronRight /></button>}{canAccess(session.role, 'ops') && <button onClick={() => onView('ops')}><span><PackageSearch /></span><b>{tr(lang, 'ops')}</b><small>Mallar · Anbar · Alışlar</small><ChevronRight /></button>}{canAccess(session.role, 'registers') && <button onClick={() => onView('registers')}><span><Store /></span><b>{tr(lang, 'registers')}</b><small>{open.length} {tr(lang, 'active').toLowerCase()}</small><ChevronRight /></button>}</div></article><article className="panel-card"><div className="panel-title"><div><p>{tr(lang, 'auditKicker').toLocaleUpperCase(lang)}</p><h3>{tr(lang, 'audit')}</h3></div><FileClock /></div><div className="activity-list">{state.audits.slice(0, 5).map((entry) => <div key={entry.id}><span><Activity /></span><p><b>{auditActionLabel(entry.action, lang)}</b><small>{auditDetailLabel(entry.detail, lang)} · {staff.find((row) => row.id === entry.actorId)?.name ?? tr(lang, 'systemActor')}</small></p><time>{new Date(entry.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</time></div>)}</div></article></section></div>;
 }
 
-export function SalePage({ state, setState, session, lang, cart, setCart, cloudConnected, notify, coreReady, onRefresh, audit, canDiscount = true }: { canDiscount?: boolean; state: PersistedState; setState: React.Dispatch<React.SetStateAction<PersistedState>>; session: SessionUser; lang: Lang; cart: CartLine[]; setCart: React.Dispatch<React.SetStateAction<CartLine[]>>; cloudConnected: boolean; notify: (text: string) => void; coreReady: boolean; onRefresh: () => Promise<PersistedState>; audit: (fn: (state: PersistedState) => PersistedState, action?: string, detail?: string) => void }) {
+/** 1.5.84: the left column of the sale screen. Shows the banner the possistem.az admin panel published to this
+ *  store (main caches it; see refreshMarketAd), else Possistem's own "your advert here" placeholder. */
+function SaleAdBanner() {
+  const [ads, setAds] = useState<Array<{ id: string; title: string; dataUrl: string }>>([]);
+  const [turn, setTurn] = useState(0);
+  useEffect(() => {
+    let live = true;
+    const system = window.marketSystem?.ads;
+    const load = () => void (system?.list ? system.list() : system?.current().then(ad => ad ? [ad] : []))?.then(next => { if (live) setAds((next ?? []).filter(ad => ad?.dataUrl)); }).catch(() => undefined);
+    load(); const timer = window.setInterval(load, 60000);
+    return () => { live = false; window.clearInterval(timer); };
+  }, []);
+  // Several banners (the store's own and the all-stores ones) take turns every 20 s.
+  useEffect(() => { if (ads.length < 2) return; const timer = window.setInterval(() => setTurn(n => n + 1), 20000); return () => window.clearInterval(timer); }, [ads.length]);
+  const ad = ads.length ? ads[turn % ads.length] : null;
+  // Any banner shape fits the column: shown whole (contain) over a blurred copy of itself, never cropped.
+  const src = ad?.dataUrl || './assets/ads/possistem-ad-placeholder.webp';
+  return <>
+    <img className="sale-ad-backdrop" src={src} alt="" aria-hidden="true" draggable={false}/>
+    <img className="sale-ad-image" src={src} alt={ad ? (ad.title || 'Reklam') : 'Reklam yeri — possistem.az'} draggable={false}/>
+  </>;
+}
+
+export function SalePage({ state, setState, session, lang, cart, setCart, notify, coreReady, onRefresh, audit, onOpenShift, canDiscount = true }: { onOpenShift: (register: Register) => Promise<void>; canDiscount?: boolean; state: PersistedState; setState: React.Dispatch<React.SetStateAction<PersistedState>>; session: SessionUser; lang: Lang; cart: CartLine[]; setCart: React.Dispatch<React.SetStateAction<CartLine[]>>; notify: (text: string) => void; coreReady: boolean; onRefresh: () => Promise<PersistedState>; audit: (fn: (state: PersistedState) => PersistedState, action?: string, detail?: string) => void }) {
   const [paymentOpen, setPaymentOpen] = useState(false);
+  const [shiftDialog, setShiftDialog] = useState(false);
+  const [shiftBusy, setShiftBusy] = useState(false);
+  const [shiftError, setShiftError] = useState('');
+  const shiftLock = useRef(false);
+  const shiftTrigger = useRef<HTMLButtonElement>(null);
+  const shiftContent = useRef<HTMLDivElement>(null);
+  const checkoutPay = useRef<HTMLButtonElement>(null);
+  const saleSurface = useRef<HTMLDivElement>(null);
+  useEffect(() => { saleSurface.current?.focus({ preventScroll: true }); }, []);
+
   const [paying, setPaying] = useState(false);
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const [pendingScans, setPendingScans] = useState(0);
@@ -1221,8 +1337,51 @@ export function SalePage({ state, setState, session, lang, cart, setCart, cloudC
 
   const products = useMemo(() => state.products.filter((product) => product.active), [state.products]);
   const productMap = useMemo(() => new Map(products.map((product) => [product.id, product])), [products]);
+  const displayedProducts = useMemo(() => readSaleProductIds(state.settings.saleProductIds).flatMap(id => {
+    const product = productMap.get(id);
+    return product ? [product] : [];
+  }), [productMap, state.settings.saleProductIds]);
   const warehouseId = state.settings.defaultWarehouseId;
   const register = state.registers.find((row) => row.id === state.settings.defaultRegisterId);
+  const shiftLabel = settingsText(lang, 'Növbəni aç', 'Открыть смену', 'Open shift');
+  const closeShiftDialog = useCallback(() => {
+    if (shiftLock.current) return;
+    setShiftDialog(false);
+    requestAnimationFrame(() => shiftTrigger.current?.focus());
+  }, []);
+  useEffect(() => {
+    if (!shiftDialog) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeShiftDialog();
+      if (event.key !== 'Tab') return;
+      const buttons = shiftContent.current?.closest('[role="dialog"]')?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)');
+      if (!buttons?.length) return;
+      const edge = event.shiftKey ? buttons[0] : buttons[buttons.length - 1];
+      if (document.activeElement === edge) {
+        event.preventDefault();
+        (event.shiftKey ? buttons[buttons.length - 1] : buttons[0])?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [shiftDialog, closeShiftDialog]);
+  const openShift = async () => {
+    if (shiftLock.current || register?.status !== 'closed') return;
+    shiftLock.current = true;
+    setShiftBusy(true);
+    setShiftError('');
+    try {
+      await onOpenShift(register);
+      setShiftDialog(false);
+      requestAnimationFrame(() => checkoutPay.current?.focus());
+    } catch (error) {
+      setShiftError(error instanceof Error ? error.message : String(error));
+    } finally {
+      shiftLock.current = false;
+      setShiftBusy(false);
+    }
+  };
+
   const detail = cart.flatMap((line) => {
     const product = productMap.get(line.productId);
     return product ? [{ ...line, product }] : [];
@@ -1254,47 +1413,57 @@ export function SalePage({ state, setState, session, lang, cart, setCart, cloudC
     }
     return index;
   }, [products]);
+  // Storno: a scanned item leaves the basket only with SALE_CANCEL (set by
+  // POSSISTEM per role or worker) or a PIN of someone who holds it; the core
+  // records each one with who approved it.
+  const [voidAsk, setVoidAsk] = useState<{ held?: HeldCart; title: string; line: { productId: string; name: string; qty: number; amountMinor: number }; apply: () => void } | null>(null);
   const scanEnabled = useRef(true);
-  scanEnabled.current = !paymentOpen && !paying;
-  const scan = useCallback((value: string, inputValue?: string) => {
-    const burst = value.trim();
-    const full = inputValue?.trim() || burst;
-    // A manual entry can pause mid-code; a scanner can arrive after a name search.
-    // Prefer a complete exact code, then the fresh burst, without confusing the two.
-    const code = /^\d{8,14}$/.test(full) ? full : burst;
+  scanEnabled.current = !paymentOpen && !paying && !shiftDialog && !voidAsk;
+  const scan = useCallback((value: string) => {
+    const code = value.trim();
     if (!code || !scanEnabled.current || paymentLock.current) return;
-    const known = barcodeIndex.get(full) || barcodeIndex.get(burst);
-    if (known) { add(known); notify(`${known.name[lang]} · ${tr(lang, 'completed')}`); return; }
+    if (!marketCoreClient.available()) {
+      const product = barcodeIndex.get(code) || findBarcode(products, code);
+      if (product) add(product);
+      else notify(tr(lang, 'noResults'));
+      return;
+    }
+    if (!coreReady) {
+      notify(settingsText(lang, 'Kassa sistemi hazır deyil', 'Касса ещё не готова', 'The till is not ready'));
+      return;
+    }
     const epoch = scanEpoch.current;
-    pendingScanCount.current += 1; setPendingScans(pendingScanCount.current);
+    const canAdd = () => epoch === scanEpoch.current && scanEnabled.current && !paymentLock.current;
+    pendingScanCount.current += 1;
+    setPendingScans(pendingScanCount.current);
     void (async () => {
       try {
-      try {
-        if (coreReady && marketCoreClient.available()) {
-          let resolved: Record<string, unknown> | undefined;
-          const candidates = [...new Set([code, ...(full !== code && /^[0-9A-Za-z.-]+$/.test(full) ? [full] : [])])];
-          for (const candidate of candidates) {
-            try { resolved = await marketCoreClient.barcode.resolve(candidate); break; }
-            catch (error) { if (candidate === candidates[candidates.length - 1]) throw error; }
-          }
-          if (!resolved) return;
-          // An outstanding lookup must not change a basket after payment opened.
-          if (epoch !== scanEpoch.current || !scanEnabled.current || paymentLock.current) return;
-          const productId = String(resolved.productId || resolved.id || '');
-          const product = productMap.get(productId);
-          const qtyMilli = Number(resolved.qtyMilli) || 0;
-          if (product && resolved.scale && qtyMilli > 0) {
-            setCart((rows) => [...rows, { productId: product.id, qty: 1, qtyMilli }]);
-            notify(`${product.name[lang]} · ${(qtyMilli / 1000).toFixed(3)} ${unitLabel(product.unit, lang)}`);
-            return;
-          }
-          if (product) { add(product); notify(`${product.name[lang]} · ${tr(lang, 'completed')}`); return; }
+        const result = await marketCoreClient.barcode.resolve(code);
+        if (!canAdd()) return;
+        const scaled = 'scale' in result;
+        const product = scaled ? await marketCoreClient.products.get(result.productId) : result;
+        if (!canAdd()) return;
+        if (!product.active) {
+          notify(tr(lang, 'noResults'));
+          return;
         }
-      } catch { /* Exact local fallback remains available offline. */ }
-      if (epoch !== scanEpoch.current || !scanEnabled.current || paymentLock.current) return;
-      const product = findBarcode(products, code);
-      if (product) { add(product); notify(`${product.name[lang]} · ${tr(lang, 'completed')}`); }
-      else notify(tr(lang, 'noResults'));
+        const previousProduct = productMap.get(product.id);
+        if (!previousProduct || previousProduct.priceMinor !== product.priceMinor || stockOf(previousProduct) !== stockOf(product)) {
+          // A newly received product can reach the native database before the UI snapshot refreshes.
+          setState(previous => ({
+            ...previous,
+            products: previous.products.some(item => item.id === product.id)
+              ? previous.products.map(item => item.id === product.id ? product : item)
+              : [...previous.products, product],
+          }));
+        }
+        if (scaled && result.qtyMilli > 0) {
+          setCart(rows => [...rows, { productId: product.id, qty: 1, qtyMilli: result.qtyMilli }]);
+        } else add(product);
+      } catch (error) {
+        if (!canAdd()) return;
+        notify(error instanceof Error && 'code' in error && error.code !== 'E_NOT_FOUND'
+          ? error.message : tr(lang, 'noResults'));
       } finally {
         if (epoch === scanEpoch.current) {
           pendingScanCount.current = Math.max(0, pendingScanCount.current - 1);
@@ -1302,17 +1471,16 @@ export function SalePage({ state, setState, session, lang, cart, setCart, cloudC
         }
       }
     })();
-  }, [barcodeIndex, products, productMap, coreReady, setCart, add, notify, lang]);
+  }, [barcodeIndex, products, productMap, coreReady, setState, setCart, add, notify, lang]);
+  // Even with a dialog open, consume the scanner's Enter before it activates a focused button.
+  useBarcodeScanner({ onScan: scan });
+  const [typedCode, setTypedCode] = useState('');
   const emptyCart = useCallback(() => {
     scanEpoch.current += 1; pendingScanCount.current = 0; setPendingScans(0); setCart([]);
   }, [setCart]);
   const cartRef = useRef(cart);
   cartRef.current = cart;
 
-  // Storno: a scanned item leaves the basket only with SALE_CANCEL (set by
-  // POSSISTEM per role or worker) or a PIN of someone who holds it; the core
-  // records each one with who approved it.
-  const [voidAsk, setVoidAsk] = useState<{ held?: HeldCart; title: string; line: { productId: string; name: string; qty: number; amountMinor: number }; apply: () => void } | null>(null);
   const guardedVoid = (_title: string, _line: {productId:string;name:string;qty:number;amountMinor:number}, apply:()=>void) => {if(!paymentLock.current)apply();};
 
   const cartLineFor = (rows: CartLine[]) => {
@@ -1322,16 +1490,8 @@ export function SalePage({ state, setState, session, lang, cart, setCart, cloudC
   };
   const clearCart = () => {
     if (!cartRef.current.length) return;
-    guardedVoid('Səbəti silmək', cartLineFor(cartRef.current), emptyCart);
-  };
-  const newSale = useCallback(() => {
-    if (paymentLock.current) return false;
-    if (!cartRef.current.length) { emptyCart(); setDiscount('0'); return true; }
-    if (!confirm('Cari səbət təmizlənsin?')) return false;
     guardedVoid('Səbəti silmək', cartLineFor(cartRef.current), () => { emptyCart(); setDiscount('0'); });
-    return false;
-  }, [emptyCart, productMap, lang]);
-
+  };
   const changeQty = (productId: string, delta: number) => setCart((rows) => rows.map((row) => row.productId === productId && !row.qtyMilli ? { ...row, qty: Math.max(0, Math.min(productMap.has(productId) ? stockOf(productMap.get(productId)!) : row.qty, row.qty + delta)) } : row).filter((row) => row.qty > 0));
   const adjust = (productId: string, delta: number) => {
     if (delta >= 0) { changeQty(productId, delta); return; }
@@ -1474,8 +1634,54 @@ export function SalePage({ state, setState, session, lang, cart, setCart, cloudC
   };
 
   return (
-    <div className={`sale-layout ${state.settings.showProductImages === true ? "" : "sale-without-images"}`}>
-      <SaleCatalog showImages={state.settings.showProductImages === true} products={products} sales={state.sales} quickKey={session.id} lang={lang} warehouseId={warehouseId} cloudConnected={cloudConnected} scannerEnabled={!paymentOpen && !paying} onAdd={add} onScan={scan} onNewSale={newSale}/>
+    <div ref={saleSurface} tabIndex={-1} role="region" aria-label={tr(lang, 'sale')} className={`sale-layout sale-1584${displayedProducts.length ? '' : ' sale-scan-only'}${state.settings.showProductImages === true ? '' : ' sale-without-images'}`}>
+      <aside className="sale-ad-pane" aria-label={settingsText(lang, 'Reklam', 'Реклама', 'Advertisement')}><SaleAdBanner/></aside>
+      <section className="sale-centre">
+        <form className="sale-barcode-entry" onSubmit={event => { event.preventDefault(); const code = typedCode.trim(); if (code) scan(code); setTypedCode(''); }}>
+          <ScanBarcode aria-hidden="true"/>
+          <input value={typedCode} onChange={event => setTypedCode(event.target.value.replace(/\s+/g, ''))} inputMode="numeric" autoComplete="off" maxLength={64}
+            aria-label={settingsText(lang, 'Barkod', 'Штрихкод', 'Barcode')} placeholder={settingsText(lang, 'Barkodu əllə yazın və Enter basın', 'Введите штрихкод и нажмите Enter', 'Type a barcode and press Enter')}/>
+          <button type="submit" disabled={!typedCode.trim()}>{settingsText(lang, 'Əlavə et', 'Добавить', 'Add')}</button>
+        </form>
+        {displayedProducts.length > 0 && <section className="sale-products-pane" aria-label={settingsText(lang, 'Seçilmiş məhsullar', 'Выбранные товары', 'Selected products')}>
+        <SaleProductGrid showImages={state.settings.showProductImages === true} products={displayedProducts} lang={lang} money={money} onAdd={add}/>
+      </section>}
+        <div className="cart-lines">
+          {!detail.length ? (
+            <div className="cart-empty"><ShoppingBag /><strong>{displayedProducts.length ? tr(lang, 'emptyCart') : settingsText(lang, 'Barkodu oxudun', 'Отсканируйте штрихкод', 'Scan a barcode')}</strong></div>
+          ) : detail.map((line, lineIndex) => line.qtyMilli ? (
+            <div className="cart-line" key={`w-${lineIndex}`}>
+              {state.settings.showProductImages === true && <ProductVisual image={line.product.image} compact alt={line.product.name[lang]} category={line.product.category} />}
+              <div className="line-copy">
+                <strong>{line.product.name[lang]}</strong>
+                <small>{money(line.product.priceMinor, lang)} / {unitLabel(line.product.unit, lang)}</small>
+                <div className="stepper"><b>{(line.qtyMilli / 1000).toFixed(3)} {unitLabel(line.product.unit, lang)}</b></div>
+              </div>
+              <div className="line-total">
+                <b>{money(lineMinor(line), lang)}</b>
+                <button onClick={() => guardedVoid('Malı səbətdən silmək', { productId: line.product.id, name: line.product.name[lang], qty: (line.qtyMilli ?? 0) / 1000, amountMinor: lineMinor(line) }, () => setCart((rows) => rows.filter((_, index) => index !== lineIndex)))} aria-label="Məhsulu səbətdən sil"><X /></button>
+              </div>
+            </div>
+          ) : ((({ product, qty }) => (
+            <div className="cart-line" key={product.id}>
+              {state.settings.showProductImages === true && <ProductVisual image={product.image} compact alt={product.name[lang]} category={product.category} />}
+              <div className="line-copy">
+                <strong>{product.name[lang]}</strong>
+                <small>{money(product.priceMinor, lang)} / {unitLabel(product.unit, lang)}</small>
+                <div className="stepper">
+                  <button onClick={() => adjust(product.id, -1)} aria-label="Miqdarı azalt"><Minus /></button>
+                  <b>{qty}</b>
+                  <button onClick={() => adjust(product.id, 1)} aria-label="Miqdarı artır"><Plus /></button>
+                </div>
+              </div>
+              <div className="line-total">
+                <b>{money(product.priceMinor * qty, lang)}</b>
+                <button onClick={() => adjust(product.id, -qty)} aria-label="Məhsulu səbətdən sil"><X /></button>
+              </div>
+            </div>
+          ))(line)))}
+        </div>
+      </section>
       {voidAsk && <ManagerApprovalModal lang={lang} title={`${voidAsk.title} · ${voidAsk.line.name}`} onClose={() => setVoidAsk(null)} onApproved={async (pin) => {
         if(voidAsk.held){
           if(coreReady&&marketCoreClient.available()){await marketCoreClient.sales.cancelHeld(voidAsk.held.id,session.id,session.role,{managerPin:pin});await onRefresh();}
@@ -1494,47 +1700,14 @@ export function SalePage({ state, setState, session, lang, cart, setCart, cloudC
           </div>
           <button disabled={!approval.ready || paying || !cart.length} onClick={clearCart} aria-label="Səbəti təmizlə"><Trash2 /></button>
         </div>
-        {register?.status !== 'open' && (
-          <div className="register-warning">
-            <LockKeyhole />
-            <div><b>{tr(lang, 'registerClosed')}</b><small>{register?.name}</small></div>
-          </div>
+        {register?.status === 'closed' && (
+          <button className="register-warning" type="button" ref={shiftTrigger} aria-haspopup="dialog"
+            onClick={() => { setShiftError(''); setShiftDialog(true); }}>
+            <KeyRound size={20} aria-hidden="true"/>
+            <span><strong>{shiftLabel}</strong><small>{settingsText(lang, 'Növbə bağlıdır', 'Смена закрыта', 'Shift closed')}</small></span>
+            <ChevronRight size={20} aria-hidden="true"/>
+          </button>
         )}
-        <div className="cart-lines">
-          {!detail.length ? (
-            <div className="cart-empty"><ShoppingBag /><strong>{tr(lang, 'emptyCart')}</strong><span>GTIN / EAN-13</span></div>
-          ) : detail.map((line, lineIndex) => line.qtyMilli ? (
-            <div className="cart-line" key={`w-${lineIndex}`}>
-              {state.settings.showProductImages === true && <ProductVisual image={line.product.image} compact alt={line.product.name[lang]} accent={line.product.accent} />}
-              <div className="line-copy">
-                <strong>{line.product.name[lang]}</strong>
-                <small>{money(line.product.priceMinor, lang)} / {unitLabel(line.product.unit, lang)}</small>
-                <div className="stepper"><b>{(line.qtyMilli / 1000).toFixed(3)} {unitLabel(line.product.unit, lang)}</b></div>
-              </div>
-              <div className="line-total">
-                <b>{money(lineMinor(line), lang)}</b>
-                <button onClick={() => guardedVoid('Malı səbətdən silmək', { productId: line.product.id, name: line.product.name[lang], qty: (line.qtyMilli ?? 0) / 1000, amountMinor: lineMinor(line) }, () => setCart((rows) => rows.filter((_, index) => index !== lineIndex)))} aria-label="Məhsulu səbətdən sil"><X /></button>
-              </div>
-            </div>
-          ) : ((({ product, qty }) => (
-            <div className="cart-line" key={product.id}>
-              {state.settings.showProductImages === true && <ProductVisual image={product.image} compact alt={product.name[lang]} accent={product.accent} />}
-              <div className="line-copy">
-                <strong>{product.name[lang]}</strong>
-                <small>{money(product.priceMinor, lang)} / {unitLabel(product.unit, lang)}</small>
-                <div className="stepper">
-                  <button onClick={() => adjust(product.id, -1)} aria-label="Miqdarı azalt"><Minus /></button>
-                  <b>{qty}</b>
-                  <button onClick={() => adjust(product.id, 1)} aria-label="Miqdarı artır"><Plus /></button>
-                </div>
-              </div>
-              <div className="line-total">
-                <b>{money(product.priceMinor * qty, lang)}</b>
-                <button onClick={() => adjust(product.id, -qty)} aria-label="Məhsulu səbətdən sil"><X /></button>
-              </div>
-            </div>
-          ))(line)))}
-        </div>
         {state.heldCarts.length > 0 && (
           <div className="held-strip">
             {state.heldCarts.slice(0, 2).map((held) => (
@@ -1558,11 +1731,25 @@ export function SalePage({ state, setState, session, lang, cart, setCart, cloudC
         </div>
         <div className="checkout-actions">
           <button className="hold" disabled={!approval.ready || paying || pendingScans > 0 || !cart.length} onClick={hold}><Pause />{tr(lang, 'hold')}</button>
-          <button className="pay" disabled={!approval.ready || paying || pendingScans > 0 || !cart.length || register?.status !== 'open'} onClick={() => { if (paying || pendingScanCount.current) return; submissionKey.current = null; committedSale.current = null; setPaymentError(null); setPaymentOpen(true); }}>
-            <WalletCards /><span>{tr(lang, pendingScans > 0 ? 'barcodeResolving' : 'pay')}<small>Nağd · Kart · Qarışıq</small></span><b>{money(total, lang)}</b>
+          <button className="pay" ref={checkoutPay} disabled={!approval.ready || paying || pendingScans > 0 || !cart.length || register?.status !== 'open'} onClick={() => { if (paying || pendingScanCount.current) return; submissionKey.current = null; committedSale.current = null; setPaymentError(null); setPaymentOpen(true); }}>
+            <WalletCards /><span>{tr(lang, pendingScans > 0 ? 'barcodeResolving' : 'pay')}</span><b>{money(total, lang)}</b>
           </button>
         </div>
       </aside>
+      {shiftDialog && register?.status === 'closed' &&
+        <Modal title={settingsText(lang, 'Kassa növbəsi', 'Кассовая смена', 'Till shift')} subtitle={register.name} onClose={closeShiftDialog}>
+          <div className="shift-dialog" ref={shiftContent}>
+            <img src="./assets/modules/market-ops-kassa.webp" width="104" height="104" alt=""/>
+            <p>{tr(lang, 'registerClosed')}</p>
+            {shiftError && <p className="form-error" role="alert">{shiftError}</p>}
+          </div>
+          <div className="modal-actions">
+            <button type="button" autoFocus disabled={shiftBusy} onClick={closeShiftDialog}>{tr(lang, 'cancel')}</button>
+            <button type="button" className="modal-primary" disabled={shiftBusy} onClick={() => void openShift()}>
+              <KeyRound size={18} aria-hidden="true"/>{shiftBusy ? settingsText(lang, 'Növbə açılır…', 'Открытие смены…', 'Opening shift…') : shiftLabel}
+            </button>
+          </div>
+        </Modal>}
       {paymentOpen && <PaymentModal busy={paying} error={paymentError} lang={lang} storeName={state.settings.storeName} totalMinor={total} subtotalMinor={subtotal} discountMinor={discountMinor} items={detail.map((line) => ({ name: line.product.name[lang] || line.product.name.az, quantity: `${line.qtyMilli ? line.qtyMilli / 1000 : line.qty} ${unitLabel(line.product.unit, lang)}`, totalMinor: lineMinor(line) }))} onClose={() => { if (!paymentLock.current) setPaymentOpen(false); }} onComplete={complete} />}
     </div>
   );
@@ -1571,5 +1758,5 @@ export function SalePage({ state, setState, session, lang, cart, setCart, cloudC
 
 function MobilePage({ state, staff, lang, cloudConnected }: { state: PersistedState; staff: StaffProfile[]; lang: Lang; cloudConnected: boolean }) {
   const sales = state.sales.filter((sale) => !sale.refunded); const revenue = sales.reduce((sum, sale) => sum + sale.totalMinor, 0); const low = state.products.filter((product) => stockOf(product) <= product.minStock);
-  return <div className="module-page mobile-module"><section className="page-intro"><div><p>POSSISTEM.AZ / MARKETPOS</p><h2>{tr(lang, 'ownerLive')}</h2><span>{tr(lang, 'remoteNote')}</span></div><div className={`connection ${cloudConnected ? 'online' : ''}`}>{cloudConnected ? <Cloud /> : <CloudOff />}{cloudConnected ? tr(lang, 'connected') : tr(lang, 'offline')}</div></section><section className="mobile-showcase"><div className="phone-frame"><div className="phone-notch" /><header><div><small>{tr(lang, 'kickerOwner').toLocaleUpperCase(lang)}</small><h3>{state.settings.storeName}</h3></div><span className={cloudConnected ? 'online-dot' : ''} /></header><div className="phone-content"><p>Bugün · Canlı baxış</p><article className="phone-revenue"><small>{tr(lang, 'todaySales')}</small><strong>{money(revenue, lang)}</strong><span>{sales.length} çek</span></article><div className="phone-kpis"><span><small>{tr(lang, 'transactions')}</small><b>{sales.length}</b></span><span><small>{tr(lang, 'openRegisters')}</small><b>{state.registers.filter((row) => row.status === 'open').length}</b></span><span><small>{tr(lang, 'low')}</small><b>{low.length}</b></span><span><small>{tr(lang, 'staff')}</small><b>{staff.filter((row) => row.active).length}</b></span></div><h4>Kassalar</h4>{state.registers.map((register) => <div className="phone-row" key={register.id}><span className={register.status === 'open' ? 'online-dot' : ''} /><p><b>{register.name}</b><small>{staff.find((row) => row.id === register.operatorId)?.name ?? 'Bağlı'}</small></p><strong>{money(state.sales.filter((sale) => sale.registerId === register.id && !sale.refunded).reduce((sum, sale) => sum + sale.totalMinor, 0), lang)}</strong></div>)}<h4>Kritik stok</h4>{low.slice(0, 3).map((product) => <div className="phone-row" key={product.id}><ProductVisual image={product.image} compact alt={product.name[lang]} accent={product.accent} /><p><b>{product.name[lang]}</b><small>{product.sku}</small></p><strong className="danger">{stockOf(product)}</strong></div>)}</div><nav><span><Activity />Panel</span><span><ReceiptText />Satış</span><span><Boxes />Stok</span><span><Settings />Ayar</span></nav></div><div className="mobile-copy"><span><Smartphone /></span><h3>Mağaza cibinizdə</h3><p>Satış məbləği, kassa vəziyyəti, kassir performansı və kritik stoklar sahibkar hesabında telefon ölçüsünə uyğun göstərilir.</p><ul><li><Check />30 saniyəlik canlı sinxron</li><li><Check />POS offline olsa növbə saxlanılır</li><li><Check />Hər müştəri üçün ayrı tenant məlumatı</li><li><Check />AZ / RU / EN interfeys</li></ul><div className="portal-address"><Cloud /><span>Sahibkar ünvanı<b>possistem.az/marketpos</b></span></div></div></section></div>;
+  return <div className="module-page mobile-module"><section className="page-intro"><div><p>POSSISTEM.AZ / MARKETPOS</p><h2>{tr(lang, 'ownerLive')}</h2><span>{tr(lang, 'remoteNote')}</span></div><div className={`connection ${cloudConnected ? 'online' : ''}`}>{cloudConnected ? <Cloud /> : <CloudOff />}{cloudConnected ? tr(lang, 'connected') : tr(lang, 'offline')}</div></section><section className="market-stock-promo"><img src="./assets/modules/market-receiving.webp" alt=""/><div><strong>Market Anbar</strong><small>Barkod skanı, qalıq və mal qəbulu</small></div><a href="https://possistem.az/pos/market-stock/" target="_blank" rel="noopener">Telefon paneli</a><a href="https://possistem.az/downloads/android/market-stock/1.0.0/possistem-market-stock-1.0.0.apk" target="_blank" rel="noopener">Android APK</a></section><section className="mobile-showcase"><div className="phone-frame"><div className="phone-notch" /><header><div><small>{tr(lang, 'kickerOwner').toLocaleUpperCase(lang)}</small><h3>{state.settings.storeName}</h3></div><span className={cloudConnected ? 'online-dot' : ''} /></header><div className="phone-content"><p>Bugün · Canlı baxış</p><article className="phone-revenue"><small>{tr(lang, 'todaySales')}</small><strong>{money(revenue, lang)}</strong><span>{sales.length} çek</span></article><div className="phone-kpis"><span><small>{tr(lang, 'transactions')}</small><b>{sales.length}</b></span><span><small>{tr(lang, 'openRegisters')}</small><b>{state.registers.filter((row) => row.status === 'open').length}</b></span><span><small>{tr(lang, 'low')}</small><b>{low.length}</b></span><span><small>{tr(lang, 'staff')}</small><b>{staff.filter((row) => row.active).length}</b></span></div><h4>Kassalar</h4>{state.registers.map((register) => <div className="phone-row" key={register.id}><span className={register.status === 'open' ? 'online-dot' : ''} /><p><b>{register.name}</b><small>{staff.find((row) => row.id === register.operatorId)?.name ?? 'Bağlı'}</small></p><strong>{money(state.sales.filter((sale) => sale.registerId === register.id && !sale.refunded).reduce((sum, sale) => sum + sale.totalMinor, 0), lang)}</strong></div>)}<h4>Kritik stok</h4>{low.slice(0, 3).map((product) => <div className="phone-row" key={product.id}><ProductVisual image={product.image} compact alt={product.name[lang]} category={product.category} /><p><b>{product.name[lang]}</b><small>{product.sku}</small></p><strong className="danger">{stockOf(product)}</strong></div>)}</div><nav><span><Activity />Panel</span><span><ReceiptText />Satış</span><span><Boxes />Stok</span><span><Settings />Ayar</span></nav></div><div className="mobile-copy"><span><Smartphone /></span><h3>Mağaza cibinizdə</h3><p>Satış məbləği, kassa vəziyyəti, kassir performansı və kritik stoklar sahibkar hesabında telefon ölçüsünə uyğun göstərilir.</p><ul><li><Check />30 saniyəlik canlı sinxron</li><li><Check />POS offline olsa növbə saxlanılır</li><li><Check />Hər müştəri üçün ayrı tenant məlumatı</li><li><Check />AZ / RU / EN interfeys</li></ul><div className="portal-address"><Cloud /><span>Sahibkar ünvanı<b>possistem.az/marketpos</b></span></div></div></section></div>;
 }

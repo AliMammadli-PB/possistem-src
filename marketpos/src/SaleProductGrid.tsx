@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
-import { Barcode, ChevronLeft, ChevronRight, PackageSearch, TriangleAlert } from 'lucide-react';
+import { ChevronLeft, ChevronRight, PackageSearch, TriangleAlert } from 'lucide-react';
 
 import { stockOf } from './domain';
 import { ProductVisual } from './ProductVisual';
@@ -131,16 +131,10 @@ const SaleProductCard = memo(function SaleProductCard({
       className={`product-card product-card-lg ${stock === 0 ? 'disabled' : ''} ${showImages ? '' : 'product-text-card'}`}
       onClick={() => onAdd(product)}
     >
-      {showImages && <ProductVisual image={product.image} alt={product.name[lang]} accent={product.accent} defer />}
-      {/* A cashier typing a code by hand finds the product by name and reads its barcode under the photo. */}
-      {product.barcode && <span className="card-barcode" title={tr(lang, 'barcode')}><Barcode aria-hidden="true" /><code>{product.barcode}</code></span>}
+      {showImages && <ProductVisual image={product.image} alt={product.name[lang]} category={product.category} defer />}
       <span className="product-copy">
-        <small>{product.sku} · {categoryLabel(product.category, lang)}</small>
-        <strong>{product.name[lang]}</strong>
-        <em className={stock <= product.minStock ? 'low' : ''}>
-          {stock <= product.minStock ? <TriangleAlert /> : <PackageSearch />}
-          {tr(lang, 'stock')}: {stock} {unitLabel(product.unit, lang)}
-        </em>
+        <strong>{product.name[lang] || product.name.az}</strong>
+        {stock <= product.minStock && <em className="low">{tr(lang, 'stock')}: {stock} {unitLabel(product.unit, lang)}</em>}
       </span>
       <span className="product-price">{money(product.priceMinor, lang)}</span>
     </button>
@@ -169,7 +163,7 @@ const InventoryProductCard = memo(function InventoryProductCard({
       onClick={() => canEdit && onEdit(product)}
       disabled={!canEdit}
     >
-      <ProductVisual image={product.image} alt={product.name[lang]} accent={product.accent} defer />
+      <ProductVisual image={product.image} alt={product.name[lang]} category={product.category} defer />
       <span className="product-copy">
         <small>{product.sku} · {categoryLabel(product.category, lang)}</small>
         <strong>{product.name[lang]}</strong>
@@ -188,7 +182,6 @@ type SaleProductGridProps = {
   showImages?: boolean;
   products: Product[];
   lang: Lang;
-  warehouseId: string;
   money: MoneyFn;
   onAdd: (product: Product) => void;
 };
@@ -221,7 +214,7 @@ export const SaleProductGrid = memo(function SaleProductGrid({ products, lang, m
           />
         ))}
       </div>
-      <CatalogPager
+      {catalog.totalPages > 1 && <CatalogPager
         lang={lang}
         page={catalog.page}
         totalPages={catalog.totalPages}
@@ -230,7 +223,7 @@ export const SaleProductGrid = memo(function SaleProductGrid({ products, lang, m
         to={catalog.to}
         windowPages={catalog.windowPages}
         go={catalog.go}
-      />
+      />}
     </div>
   );
 });

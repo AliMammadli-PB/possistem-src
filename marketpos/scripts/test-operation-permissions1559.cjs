@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {catalogueKeys,allowsOperation,isDestructive,SECTION_KEYS}=require('../electron/operation-access.cjs');
+const {catalogueKeys,allowsOperation,isDestructive,SECTION_KEYS,branchSessionRights}=require('../electron/operation-access.cjs');
 const {authorizeCorePayload}=require('../electron/core-payload.cjs');
 (async()=>{
  // Exercise the native catalogue's real envelope: the old reader returned [].
@@ -19,6 +19,15 @@ const {authorizeCorePayload}=require('../electron/core-payload.cjs');
  assert.equal(await allowsOperation('business.call',{action:'transfer.dispatch'},can(['OPS_TRANSFERS','TRANSFER_STOCK'])),true);
  for(const [method,payload]of [['purchases.delete',{}],['ingredients.deactivate',{}],['customers.deactivate',{}],['cashAccounts.deactivate',{}],['business.call',{action:'correct',cancel:true}],['business.call',{action:'market.sale.correct',cancel:true}],['business.call',{action:'transfer.revoke'}],['cart.approve',{}],['sale.cancelHeld',{}],['return.partial',{}]])assert.equal(isDestructive(method,payload),true,method);
  for(const [method,payload]of [['purchases.list',{}],['business.call',{action:'correct',cancel:false}],['business.call',{action:'transfer.list'}],['cart.sync',{}]])assert.equal(isDestructive(method,payload),false,method);
+ const calls = [{ method: '__session' }, { method: 'purchases.list' }];
+ const remoteSession = { success: true, data: { userId: 'branch', canDocsDelete: true } };
+ const purchases = { success: true, data: { purchases: [] } };
+ const scoped = branchSessionRights({ results: [remoteSession, purchases] }, calls, ['OPS_PURCHASES','DOCS_CREATE']);
+ assert.equal(scoped.results[0].data.canDocsCreate, true);
+ assert.equal(scoped.results[0].data.canDocsDelete, false, 'A remote till cannot grant the source actor document rights');
+ assert.equal(scoped.results[0].data.canBranchCatalog, false);
+ assert.equal(scoped.results[1], purchases, 'Only the session reply changes');
+ assert.equal(branchSessionRights({ results: [remoteSession] }, calls, ['SUPER_ADMIN']).results[0].data.canDocsDelete, true);
  const payload=authorizeCorePayload({role:'manager',actorId:'possistem-admin',superAdmin:true,superAdminPin:'credential',superAdminApproved:true,_marketScope:{role:'manager'}},()=>({id:'ordinary',role:'cashier'}));
  assert.equal(payload.actorId,'ordinary');assert.equal(payload.role,'cashier');for(const key of ['superAdmin','superAdminPin','superAdminApproved','_marketScope'])assert.ok(!(key in payload));
  assert.equal(SECTION_KEYS.length,15);
