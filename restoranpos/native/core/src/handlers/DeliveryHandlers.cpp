@@ -66,11 +66,70 @@ void sweepDeliveryTables(Context& ctx) {
     // next delivery takes it back.
     auto stmt = ctx.db().prepare(
         "UPDATE restaurant_tables SET active = 0, status = 'available', merged_into_id = NULL, updated_at = :now "
-        "WHERE area_id = :area AND active = 1 AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.table_id = restaurant_tables.id "
+        "WHERE area_id IN (:area, 'area-takeaway') AND active = 1 AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.table_id = restaurant_tables.id "
         "  AND o.status IN ('draft','open','sent','partially_paid'))");
     stmt.bind(":now", nowMs()).bind(":area", std::string(kDeliveryArea));
     stmt.exec();
 }
+
+namespace {
+/**
+ * A floor table of its own for a bill that has no real table (delivery "Ç-n",
+ * takeaway "P-n"): a free one of the area is taken back, else a new one is made.
+ * The caller holds the transaction.
+ */
+std::string claimVirtualTable(Context& ctx, const char* area, const char* nameAz, const char* nameTr,
+                              const char* nameEn, int sortOrder, const std::string& prefix,
+                              const std::string& suffix = "") {
+    const auto now = nowMs();
+    auto zone = ctx.db().prepare(
+        "INSERT INTO restaurant_areas (id, name_az, name_tr, name_en, sort_order, active) "
+        "VALUES (:id, :az, :tr, :en, :sort, 1) ON CONFLICT(id) DO UPDATE SET active = 1");
+    zone.bind(":id", std::string(area)).bind(":az", std::string(nameAz)).bind(":tr", std::string(nameTr))
+        .bind(":en", std::string(nameEn)).bind(":sort", sortOrder);
+    zone.exec();
+    sweepDeliveryTables(ctx);
+    auto free = ctx.db().prepare(
+        "SELECT id, sort_order FROM restaurant_tables WHERE area_id = :area AND active = 0 ORDER BY sort_order LIMIT 1");
+    free.bind(":area", std::string(area));
+    if (free.step()) {
+        const auto id = free.columnText(0);
+        const auto n = free.columnInt(1);
+        auto open = ctx.db().prepare(
+            "UPDATE restaurant_tables SET active = 1, status = 'available', label = :label, updated_at = :now WHERE id = :id");
+        open.bind(":label", prefix + std::to_string(n) + suffix).bind(":now", now).bind(":id", id);
+        open.exec();
+        return id;
+    }
+    auto count = ctx.db().prepare("SELECT COUNT(*) + 1 FROM restaurant_tables WHERE area_id = :area");
+    count.bind(":area", std::string(area));
+    count.step();
+    const auto n = count.columnInt(0);
+    const auto id = std::string(std::string(area) == kDeliveryArea ? "tbl-del-" : "tbl-pak-") + crypto::uuid4().substr(0, 8);
+    auto insert = ctx.db().prepare(
+        "INSERT INTO restaurant_tables (id, area_id, label, seats, status, pos_x, pos_y, sort_order, active, updated_at) "
+        "VALUES (:id, :area, :label, 1, 'available', :x, :y, :n, 1, :now)");
+    insert.bind(":id", id).bind(":area", std::string(area))
+        .bind(":label", prefix + std::to_string(n) + suffix).bind(":x", (n - 1) % 8).bind(":y", (n - 1) / 8)
+        .bind(":n", n).bind(":now", now);
+    insert.exec();
+    return id;
+}
+
+/** orders.create on that table, as the same person. */
+Json openBill(Context& ctx, const ipc::Request& request, const std::string& tableId) {
+    ipc::Request open;
+    open.requestId = crypto::uuid4();
+    open.method = std::string(protocol::method::kOrdersCreate);
+    open.payload = Json{{"tableId", tableId}, {"guestCount", 1}};
+    open.idempotencyKey = crypto::uuid4();
+    open.scoped = request.scoped;
+    open.actorUserId = request.actorUserId;
+    open.terminalId = request.terminalId;
+    open.terminalName = request.terminalName;
+    return ctx.server().callHandler(open);
+}
+}  // namespace
 
 void registerDelivery(const ContextPtr& ctx) {
     auto& server = ctx->server();
@@ -250,50 +309,12 @@ void registerDelivery(const ContextPtr& ctx) {
             std::string tableId;
             {
                 db::Transaction txn(ctx->db());
-                auto area = ctx->db().prepare(
-                    "INSERT INTO restaurant_areas (id, name_az, name_tr, name_en, sort_order, active) "
-                    "VALUES (:id, 'Çatdırılma', 'Paket servis', 'Delivery', 999, 1) "
-                    "ON CONFLICT(id) DO UPDATE SET active = 1");
-                area.bind(":id", std::string(kDeliveryArea));
-                area.exec();
-                sweepDeliveryTables(*ctx);
-                auto free = ctx->db().prepare(
-                    "SELECT id FROM restaurant_tables WHERE area_id = :area AND active = 0 ORDER BY sort_order LIMIT 1");
-                free.bind(":area", std::string(kDeliveryArea));
-                if (free.step()) {
-                    tableId = free.columnText(0);
-                    auto open = ctx->db().prepare(
-                        "UPDATE restaurant_tables SET active = 1, status = 'available', updated_at = :now WHERE id = :id");
-                    open.bind(":now", now).bind(":id", tableId);
-                    open.exec();
-                } else {
-                    auto count = ctx->db().prepare("SELECT COUNT(*) + 1 FROM restaurant_tables WHERE area_id = :area");
-                    count.bind(":area", std::string(kDeliveryArea));
-                    count.step();
-                    const auto n = count.columnInt(0);
-                    tableId = "tbl-del-" + crypto::uuid4().substr(0, 8);
-                    auto insert = ctx->db().prepare(
-                        "INSERT INTO restaurant_tables (id, area_id, label, seats, status, pos_x, pos_y, sort_order, active, updated_at) "
-                        "VALUES (:id, :area, :label, 1, 'available', :x, :y, :n, 1, :now)");
-                    insert.bind(":id", tableId).bind(":area", std::string(kDeliveryArea))
-                        .bind(":label", "Ç-" + std::to_string(n)).bind(":x", (n - 1) % 8).bind(":y", (n - 1) / 8)
-                        .bind(":n", n).bind(":now", now);
-                    insert.exec();
-                }
+                tableId = claimVirtualTable(*ctx, kDeliveryArea, "Çatdırılma", "Paket servis", "Delivery", 999, "Ç-");
                 txn.commit();
             }
 
             // The bill itself, exactly as a table opens one (as the same person).
-            ipc::Request open;
-            open.requestId = crypto::uuid4();
-            open.method = std::string(protocol::method::kOrdersCreate);
-            open.payload = Json{{"tableId", tableId}, {"guestCount", 1}};
-            open.idempotencyKey = crypto::uuid4();
-            open.scoped = request.scoped;
-            open.actorUserId = request.actorUserId;
-            open.terminalId = request.terminalId;
-            open.terminalName = request.terminalName;
-            const Json order = ctx->server().callHandler(open);
+            const Json order = openBill(*ctx, request, tableId);
             const auto orderId = order.value("id", std::string{});
             require(!orderId.empty(), "Hesab açılmadı");
 
@@ -320,6 +341,26 @@ void registerDelivery(const ContextPtr& ctx) {
             txn.commit();
             return Json{{"id", id}, {"orderId", orderId}, {"tableId", tableId}};
         });
+
+    // "Paket" on the floor plan: a takeaway bill with no table and no address.
+    // It sits on its own "P-n" table in the Paket area until it is paid.
+    server.registerHandler("takeaway.start", [ctx](const ipc::Request& request) {
+        ctx->requirePermission("order.create");
+        auto name = getOr<std::string>(request.payload, "customerName", "");
+        if (name.size() > 40) name.resize(40);
+        std::string tableId;
+        {
+            db::Transaction txn(ctx->db());
+            tableId = claimVirtualTable(*ctx, "area-takeaway", "Paket", "Paket", "Takeaway", 998, "P-",
+                                        name.empty() ? "" : " · " + name);
+            txn.commit();
+        }
+        const Json order = openBill(*ctx, request, tableId);
+        const auto orderId = order.value("id", std::string{});
+        require(!orderId.empty(), "Hesab açılmadı");
+        ctx->audit("takeaway.start", "order", orderId, Json{{"tableId", tableId}});
+        return Json{{"orderId", orderId}, {"tableId", tableId}};
+    });
 
     // The food leaves with a courier. 'paid': the guest paid (the till takes
     // the payment as usual); 'courier': the guest pays the courier, so the bill

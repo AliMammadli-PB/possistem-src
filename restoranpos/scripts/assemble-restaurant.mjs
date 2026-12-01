@@ -169,6 +169,23 @@ export const PATCH_ORDER = [
   'apply-restaurant-qr3d.mjs',
   'apply-restaurant-table-payments.mjs',
   'apply-restaurant-qr-merchant-1116.mjs',
+  'apply-restaurant-1121.mjs',
+  'build-i18n.mjs',
+  'apply-restaurant-i18n32.mjs',
+  'apply-restaurant-i18n-complete.mjs',
+  'apply-restaurant-i18n-safety.mjs',
+  'apply-restaurant-i18n-integrations.mjs',
+  'apply-restaurant-language-flags.mjs',
+  'apply-restaurant-staff-design.mjs',
+  'apply-restaurant-payment-design.mjs',
+  'apply-restaurant-cart-fit-1122.mjs',
+  'apply-restaurant-qr-table-pay-1122.mjs',
+  'apply-restaurant-void-dialog-1122.mjs',
+  'apply-restaurant-beep-void-1123.mjs',
+  'apply-restaurant-waiter-phones-1124.mjs',
+  'apply-restaurant-takeaway-printcats-1124.mjs',
+  'apply-restaurant-touch-fixes-1126.mjs',
+  'apply-restaurant-floor-size-1201.mjs',
 ];
 
 const STAGE = path.join(ROOT, 'packaged-renderer');
@@ -205,9 +222,14 @@ function stageRenderer() {
 
   fs.cpSync(path.join(ROOT, 'assets/nav'), path.join(STAGE, 'assets/nav'), {recursive:true});
   fs.cpSync(path.join(ROOT, 'assets/modules'), path.join(STAGE, 'assets/modules'), {recursive:true});
+  fs.cpSync(path.join(ROOT, 'assets/flags'), path.join(STAGE, 'assets/flags'), {recursive:true});
   copy('index.js', path.join(STAGE, 'index.js'));
   copy('index.html', path.join(STAGE, 'index.html'));
   copy('possistem-system.css', path.join(STAGE, 'possistem-system.css'));
+  copy('possistem-language.css', path.join(STAGE, 'possistem-language.css'));
+  copy('possistem-staff.css', path.join(STAGE, 'possistem-staff.css'));
+  copy('possistem-payment.css', path.join(STAGE, 'possistem-payment.css'));
+  copy('possistem-i18n.js', path.join(STAGE, 'possistem-i18n.js'));
   copy('index-DAmHwBc4.js', path.join(STAGE, 'assets', 'index-BsrHjfOR.js'));
   copy('qr-orders/qr3d-icon.png', path.join(STAGE, 'qr3d-icon.png'));
   copy('assets/brands/logo.png', path.join(STAGE, 'assets', 'brands', 'logo.png'));

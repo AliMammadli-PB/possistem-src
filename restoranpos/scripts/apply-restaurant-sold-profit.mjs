@@ -20,8 +20,10 @@ const BUNDLE = path.join(ROOT, 'index-DAmHwBc4.js');
 let s = fs.readFileSync(BUNDLE, 'utf8');
 const before = s;
 
+// The i18n catalog patch later wraps these literals in psText("…"); compare without the wrappers.
+const plain = (x) => x.replace(/psText\(("(?:[^"\\]|\\.)*")\)/g, '$1');
 function swap(from, to, label) {
-  if (s.includes(to)) return;
+  if (s.includes(to) || plain(s).includes(to)) return;
   if (!s.includes(from)) throw new Error(`sold-profit: anchor missing (${label})`);
   s = s.replace(from, () => to);
 }

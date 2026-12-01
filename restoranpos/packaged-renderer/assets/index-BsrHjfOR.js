@@ -815,6 +815,46 @@ var PsStockAssistant = (() => {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* MANAGEMENT_UNIFIED_V1 */
 function PsSizeVariants({rows,onChange,price,disabled,unit='sm',onUnit}) {
  const h=psH,{lang}=useI18n(),L=(a,t,e)=>psBizText(lang,a,t,e);
@@ -825,6 +865,46 @@ function PsSizeVariants({rows,onChange,price,disabled,unit='sm',onUnit}) {
  ...rows.map((row,i)=>h('div',{className:'ps-size-row',key:i},h('label',null,L('Ölçü ('+unit+')','Boyut ('+unit+')','Size ('+unit+')'),h('input',{'aria-label':L('Ölçü','Boyut','Size')+' '+(i+1),inputMode:'decimal',value:row.size,onChange:e=>update(i,'size',e.target.value),placeholder:'29'})),h('label',null,L('Qiymət (₼)','Fiyat (₼)','Price (₼)'),h('input',{'aria-label':L('Variantın qiyməti','Boyut fiyatı','Variant price')+' '+(i+1),inputMode:'decimal',value:row.price,onChange:e=>update(i,'price',e.target.value),placeholder:'0.00'})),h('button',{type:'button',disabled:rows.length===1,onClick:()=>onChange(rows.filter((_,n)=>n!==i)),'aria-label':L('Ölçünü sil','Boyutu sil','Remove size')+' '+(i+1)},'×'))),
  h('button',{type:'button',disabled:rows.length>=24,onClick:()=>onChange([...rows,{size:'',price:price||''}])},L('+ Ölçü əlavə et','+ Boyut ekle','+ Add size'))):null);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -15538,11 +15618,1069 @@ const tr = {
     administrator: "Yönetici"
   }
 };
-const DICTS = { az, tr, en };
+/* POS_1121 */
+const psRuDict = {
+  brand: "possistem",
+  tagline: "POS для ресторана",
+  login: {
+    title: "Вход",
+    subtitle: "Введите PIN",
+    selectUser: "Выберите сотрудника",
+    enterPin: "PIN",
+    wrongPin: "Неверный PIN",
+    locked: "Учётная запись временно заблокирована",
+    unlockHint: "Подождите и попробуйте снова",
+    eyebrow: "Вход сотрудника",
+    welcome: "Добро пожаловать",
+    shiftHint: "Начните смену с безопасным доступом",
+    secureAccess: "Локальный и безопасный доступ к POS",
+    access: "Доступ",
+    chooseHint: "Выберите свой профиль, чтобы начать смену.",
+    activeStaff: "активных сотрудников",
+    switchUser: "Сменить сотрудника",
+    verification: "Проверка",
+    keyboardHint: "Можно вводить и цифрами с клавиатуры",
+    pinTitle: "4-значный код",
+    pinHint: "Введите свой личный PIN.",
+    verifying: "Проверка доступа…",
+    signedIn: "Вход выполнен"
+  },
+  support: {
+    eyebrow: "Помощь",
+    title: "Онлайн-поддержка",
+    hint: "Опишите проблему — команда поддержки possistem ответит. Состояние этой кассы отправляется автоматически.",
+    empty: "Сообщений пока нет. Опишите проблему.",
+    placeholder: "Что происходит?",
+    send: "Отправить",
+    you: "Вы",
+    staff: "Поддержка",
+    system: "Система",
+    claimed: "Оператор подключился.",
+    openFile: "Скачать и открыть",
+    savedTo: "Файл сохранён в:"
+  },
+  nav: {
+    tables: "Столы",
+    kds: "Кухня",
+    dashboard: "Панель",
+    settings: "Настройки",
+    audit: "Журнал",
+    admin: "Управление",
+    reconcile: "Сверка",
+    diagnostics: "Диагностика",
+    support: "Помощник",
+    logout: "Выйти",
+    catalog: "Категории",
+    adminTables: "Управление столами",
+    gifts: "Подарки",
+    cash: "Касса",
+    reports: "Отчёты",
+    license: "Лицензия",
+    backup: "Резервная копия",
+    staff: "Персонал",
+    whatsapp: "WhatsApp"
+  },
+  staff: {
+    title: "Персонал",
+    hint: "Добавляйте и удаляйте официантов. Данные хранятся в локальной базе этого компьютера.",
+    addWaiter: "Добавить сотрудника",
+    fullName: "Имя и фамилия",
+    pin: "PIN (4 цифры)",
+    save: "Сохранить",
+    list: "Активные сотрудники",
+    delete: "Удалить",
+    confirmDelete: "Удалить {name}?",
+    created: "Сотрудник добавлен",
+    deleted: "Официант удалён",
+    empty: "Нет активных сотрудников",
+    adminBadge: "Админ"
+  },
+  tables: {
+    title: "План зала",
+    guests: "Гости",
+    open: "Открыт",
+    available: "Свободен",
+    occupied: "Занят",
+    reserved: "Забронирован",
+    waiting: "Ожидание",
+    ordering: "Заказ",
+    preparing: "Готовится",
+    ready: "Готово",
+    payment: "Оплата",
+    cleaning: "Свободен",
+    hasGuest: "Гость за столом",
+    billed: "Счёт выдан",
+    noAreas: "Залы не найдены",
+    move: "Перенести",
+    swap: "Поменять",
+    merge: "Объединить",
+    transferTitle: "Перенос стола",
+    transferConfirm: "{from} → {to}",
+    swapTitle: "Поменять столы",
+    swapConfirm: "{from} ⇄ {to}",
+    transferUnavailable: "Перенос недоступен",
+    allAreas: "Все залы",
+    openTablesTotal: "Итого",
+    openTablesCount: "столов",
+    tapHint: "Нажмите на стол и выберите действие.",
+    actionsTitle: "Стол {label}",
+    openOrder: "Открыть заказ",
+    newOrder: "Новый заказ",
+    goPayment: "Оплата",
+    relocate: "Сменить стол",
+    mergeTables: "Объединить столы",
+    transferItems: "Перенести позиции",
+    changeStatus: "Изменить статус",
+    movePlace: "Изменить место",
+    close: "Закрыть",
+    pickTarget: "Выберите стол",
+    pickTargetRelocate: "На какой стол перенести счёт {label}? Если выбрать занятый стол, счета поменяются местами.",
+    pickTargetMerge: "С каким столом объединить заказ {label}?",
+    pickTargetItems: "На какой стол перенести позиции с {label}?",
+    noEligible: "Нет подходящего стола для этой операции",
+    itemsTitle: "Перенос позиций",
+    itemsEmpty: "Нечего переносить",
+    itemsConfirm: "Перенести выбранные",
+    itemsNoneSelected: "Выберите хотя бы одну позицию",
+    itemsMoved: "Позиции перенесены",
+    statusTitle: "Статус стола",
+    statusChanged: "Статус изменён",
+    placeTitle: "Место стола",
+    placeHint: "Нажмите на пустую клетку или сдвиньте стрелками.",
+    placeDone: "Готово",
+    placeSaved: "Место стола сохранено",
+    layoutMode: "Режим расстановки",
+    layoutHint: "Выберите зал, чтобы переставить столы."
+  },
+  order: {
+    title: "Заказ",
+    cart: "Корзина",
+    empty: "Корзина пуста",
+    add: "Добавить",
+    send: "Отправить на кухню",
+    sending: "Отправка…",
+    pay: "Оплата",
+    void: "Отменить",
+    remove: "Удалить",
+    note: "Примечание",
+    modifiers: "Опции",
+    required: "Обязательно",
+    confirm: "Подтвердить",
+    cancel: "Отмена",
+    subtotal: "Подытог",
+    tax: "НДС",
+    service: "Обслуживание",
+    discount: "Скидка",
+    total: "Итого",
+    paid: "Оплачено",
+    remaining: "К оплате",
+    guests: "Гости",
+    hold: "Отложить",
+    draft: "Черновик",
+    sent: "Отправлено"
+  },
+  kds: {
+    title: "Экран кухни",
+    queued: "В очереди",
+    accepted: "Принят",
+    preparing: "Готовится",
+    ready: "Готово",
+    bump: "Выдать",
+    empty: "Нет активных заказов",
+    table: "Стол"
+  },
+  payment: {
+    title: "Оплата",
+    cash: "Наличные",
+    card: "Карта",
+    tip: "Чаевые",
+    tendered: "Получено",
+    due: "К оплате",
+    tenderedShort: "Получено меньше суммы оплаты",
+    change: "Сдача",
+    split: "Разделить",
+    amount: "Сумма",
+    targetTotal: "Новый итог",
+    discountHint: "например, вместо 287 введите 280 — скидка посчитается сама",
+    applyDiscount: "Применить скидку",
+    clearDiscount: "Убрать скидку",
+    discountApplied: "Скидка применена",
+    discountCleared: "Скидка убрана",
+    discountReason: "Скидка кассира",
+    deposit: "Депозит",
+    depositAmount: "Дополнительный депозит",
+    depositHint: "Депозит добавляется к итогу. Например, 34 + 6 = 40 AZN.",
+    saveDeposit: "Сохранить депозит",
+    depositSaved: "Депозит обновлён",
+    depositInvalid: "Депозит должен быть нулём или больше",
+    targetBelowPaid: "Новый итог не может быть меньше уже оплаченного",
+    managerPin: "PIN менеджера",
+    approve: "Подтвердить",
+    processing: "Терминал…",
+    approved: "Одобрено",
+    declined: "Отклонено",
+    needsVerification: "Требует проверки",
+    forceTimeout: "Имитировать тайм-аут",
+    closeOrder: "Закрыть заказ",
+    unresolved: "Есть неподтверждённые платежи",
+    receipt: "Чек",
+    customerBill: "Счёт гостю",
+    customerBillHint: "Печатает текущий счёт; стол и заказ остаются открытыми",
+    customerBillPrinting: "Печать счёта…",
+    customerBillPrinted: "Счёт напечатан; заказ остаётся открытым",
+    print: "Печать",
+    printing: "Печать чека…",
+    printOk: "Чек напечатан",
+    printFail: "Чек не напечатан — проверьте принтер",
+    splitBill: "Разделить счёт",
+    splitEqual: "Поровну",
+    splitParts: "На сколько частей?",
+    splitCreate: "Разделить",
+    splitOpen: "Открыть часть",
+    splitSelect: "Оплатить эту часть",
+    splitPaidLabel: "оплачено",
+    splitCreated: "Счёт разделён",
+    mixed: "Смешанная оплата",
+    mixedAdd: "Добавить способ",
+    mixedPay: "Оплатить смешанно",
+    mixedEmpty: "Добавьте хотя бы один способ оплаты",
+    refund: "Возврат",
+    refundAmount: "Сумма возврата",
+    refundReason: "Причина",
+    refundReasonRequired: "Нужна причина",
+    refundConfirm: "Вернуть",
+    refundDone: "Возврат выполнен"
+  },
+  reconcile: {
+    title: "Сверка",
+    empty: "Нет неподтверждённых платежей",
+    approve: "Отметить одобренным",
+    decline: "Отметить отклонённым",
+    cancel: "Отмена",
+    query: "Спросить терминал",
+    queryHint: "Самый надёжный вариант: спрашивает у терминала, что произошло",
+    stillUnknown: "Терминал всё ещё не отвечает — попробуйте позже",
+    managerPin: "PIN менеджера",
+    pinRequired: "Для этого действия нужен PIN менеджера"
+  },
+  dashboard: {
+    breakdown: "Выбранный период",
+    hourly: "По часам",
+    hour: "Час",
+    lastDays: "Последние 14 дней",
+    title: "Панель",
+    todaySales: "Продажи сегодня",
+    goTables: "К столам",
+    emptyNext: "Продаж пока нет. Начните смену с плана зала.",
+    daySales: "Продажи за день",
+    rangeSales: "Выбранный период",
+    wholeDay: "Весь день",
+    liveNow: "сейчас",
+    detail: "Подробно",
+    net: "Чистые продажи",
+    tips: "Чаевые",
+    refunds: "Возвраты",
+    methods: "Способы оплаты",
+    categories: "Категории",
+    quantity: "Кол-во",
+    count: "Количество",
+    drawer: "Денежный ящик",
+    cashSales: "Продажи наличными",
+    cashRefunds: "Возвраты наличными",
+    expectedCash: "Ожидаемые наличные",
+    exportCsv: "Скачать CSV",
+    exported: "CSV-файл сохранён",
+    openOrders: "Открытые заказы",
+    covers: "Гостей",
+    avgTicket: "Средний чек",
+    topProducts: "Популярные блюда",
+    xReport: "X-отчёт",
+    zClose: "Z-закрытие",
+    xHint: "Промежуточный отчёт: наличные / карта / итого (ящик не обнуляется)",
+    zHint: "Закрывает день; история остаётся в базе"
+  },
+  catalog: {
+    title: "Категории",
+    hint: "Добавляйте блюда и напитки, меняйте цены и подключайте модификаторы.",
+    categories: "Категории",
+    products: "Товары",
+    hideImage: "Скрыть фото",
+    showImage: "Показать фото",
+    imageHidden: "Фото скрыто — на карточке показывается текст",
+    imageShown: "Фото снова показано",
+    hideAllImages: "Скрыть все фото",
+    showAllImages: "Показать все",
+    allImagesHidden: "Фото скрыто у {count} товаров",
+    allImagesShown: "Фото показано у {count} товаров",
+    empty: "Нет товаров",
+    name: "Название",
+    price: "Цена",
+    soldOut: "Нет в наличии",
+    available: "В наличии",
+    newProduct: "Новый товар",
+    editProduct: "Изменить товар",
+    moreLocales: "Другие языки / детали",
+    search: "Поиск",
+    actions: "Действия",
+    hideItem: "Скрыть",
+    draft: "Черновик",
+    live: "Активно",
+    editCategories: "Изменить категории",
+    closeEditor: "Закрыть",
+    newCategory: "Новая категория",
+    renameCategory: "Переименовать категорию",
+    moveUp: "Выше",
+    moveDown: "Ниже",
+    modifiers: "Модификаторы",
+    newModifierGroup: "Новая группа модификаторов",
+    addGroup: "Добавить группу",
+    modifierName: "Название модификатора",
+    addModifier: "Добавить модификатор",
+    confirmDeleteCategory: "Удалить эту категорию?",
+    confirmDeleteProduct: "Удалить этот товар?",
+    deleted: "Удалено",
+    nameRequired: "Нужно название",
+    priceRequired: "Нужна цена",
+    categoryRequired: "Выберите категорию"
+  },
+  adminTables: {
+    title: "Управление столами",
+    hint: "Добавляйте залы и столы, переименовывайте или удаляйте их.",
+    areas: "Залы / этажи",
+    tables: "Столы",
+    areaName: "Название зала",
+    addArea: "Добавить зал",
+    tableLabel: "Название стола",
+    seats: "Мест",
+    addTable: "Добавить стол",
+    emptyTables: "В этом зале нет столов",
+    nameRequired: "Нужно название",
+    labelRequired: "Нужно название стола",
+    areaRequired: "Сначала выберите зал",
+    confirmDeleteArea: "Удалить этот зал? Его столы тоже будут архивированы.",
+    confirmDeleteTable: "Удалить этот стол?",
+    deleted: "Удалено",
+    editArea: "Изменить зал",
+    renameArea: "Переименовать"
+  },
+  gifts: {
+    title: "Подарочные акции",
+    create: "Создать акцию",
+    name: "Название",
+    minOrder: "Мин. заказ",
+    active: "Активна",
+    inactive: "Неактивна",
+    note: "Примечание",
+    empty: "Нет акций",
+    nameRequired: "Нужно название"
+  },
+  cash: {
+    title: "Движение денег",
+    movement: "Новое движение",
+    movements: "Движения",
+    cashIn: "Внесение",
+    cashOut: "Изъятие",
+    amount: "Сумма",
+    reason: "Причина",
+    note: "Примечание",
+    kind: "Вид",
+    time: "Время",
+    empty: "Нет движений",
+    noBusinessDay: "Нет открытого рабочего дня",
+    amountRequired: "Нужна сумма",
+    reasonRequired: "Нужна причина"
+  },
+  reportsAdmin: {
+    periodHint: "Деньги, полученные между выбранными часами, по времени оплаты.",
+    periodDate: "Дата",
+    periodStart: "С",
+    periodEnd: "По",
+    periodOvernight: "Если конец раньше начала, это ночь (например, 22:00 – 02:00).",
+    periodCalc: "Посчитать",
+    periodPrint: "Печать чека",
+    periodQueued: "Отчёт за период отправлен на принтер",
+    periodGross: "Валовые продажи",
+    periodOrders: "Оплаченные заказы",
+    title: "Отчёты",
+    day: "Рабочий день",
+    xReport: "X-отчёт",
+    zClose: "Z-закрытие",
+    xHint: "Промежуточный отчёт с последнего Z. Печатает наличные, карту и итог. Ящик не обнуляется.",
+    zHint: "Закрывает рабочий день и обнуляет ящик. Полные снимки X/Z хранятся в локальной базе.",
+    zConfirm: "Это закроет рабочий день и напечатает Z-отчёт. Продолжить?",
+    blockers: "Препятствия",
+    ready: "Готово к Z",
+    notReady: "Не готово к Z",
+    confirmClose: "Закрыть Z",
+    xSuccess: "X-отчёт создан и отправлен на принтер",
+    zSuccess: "Рабочий день закрыт; Z-чек отправлен, данные сохранены",
+    noBusinessDay: "Нет открытого рабочего дня",
+    xPreview: "Результат X-отчёта",
+    time: "Время",
+    cash: "Наличные",
+    card: "Карта",
+    totalSales: "Всего продаж",
+    openTables: "Сумма на открытых столах",
+    closePreview: "Закрыть"
+  },
+  license: {
+    title: "Лицензия",
+    status: "Статус",
+    activate: "Активировать",
+    activationKey: "Ключ активации",
+    activateSuccess: "Лицензия активирована",
+    keyRequired: "Нужен ключ активации",
+    licenseId: "ID лицензии",
+    expires: "Действует до",
+    installation: "Установка",
+    gateTitle: "Активируйте эту кассу",
+    gateHint: "Для входа нужна действующая лицензия. Пробный период привязан к вашему email; ключ активации заменяет дату окончания пробного периода сроком ключа.",
+    keyOverridesTrial: "Ключ активации заменяет пробный период сроком действия ключа.",
+    offline: "Офлайн-активация",
+    offlineHint: "Экспортируйте запрос .cposreq для панели управления, затем импортируйте подписанный файл .cposlic.",
+    exportRequest: "Экспорт .cposreq",
+    importLicense: "Импорт .cposlic",
+    exportSuccess: "Запрос экспортирован",
+    remaining: "Осталось",
+    daysLeft: "{days} д {hours} ч",
+    expired: "Истекла",
+    payNow: "Оплатить",
+    email: "Email клиента",
+    seats: "Места",
+    lookup: "Проверить ключ",
+    lookupValid: "Действителен",
+    lookupUsed: "Использование",
+    lookupUnused: "Ещё не использован"
+  },
+  tenant: {
+    title: "Вход ресторана",
+    email: "Email",
+    password: "Пароль",
+    submit: "Войти",
+    gateHint: "При первом запуске введите email и пароль, выданные суперадмином. Это активирует лицензию.",
+    wrongCredentials: "Неверный email или пароль",
+    loginSuccess: "Вход выполнен",
+    trialInfo: "Пробный период: {plan} — до {until} (осталось {days} дн.)",
+    trialUnlimited: "Пробный период: без ограничения / без даты окончания",
+    trialExpired: "Пробный период истёк — введите ключ активации",
+    rememberMe: "Запомнить меня",
+    switchAccount: "Сменить аккаунт"
+  },
+  backup: {
+    title: "Резервная копия",
+    create: "Создать копию",
+    list: "Копии",
+    empty: "Нет копий",
+    note: "Примечание",
+    createSuccess: "Копия создана",
+    restore: "Восстановить",
+    restoreTitle: "Восстановление из копии",
+    restoreWarn: "Всё, что записано после этой копии, будет удалено.",
+    restoreLost: "Будут потеряны: заказов {orders} · платежей {payments} · рабочих дней {days}",
+    restoreMissing: "Файл копии не найден",
+    restorePin: "PIN администратора",
+    restoreConfirm: "Да, восстановить",
+    restoreDone: "Восстановление завершено — перезапустите программу"
+  },
+  settings: {
+    title: "Настройки",
+    language: "Язык",
+    reduceMotion: "Меньше анимации",
+    openLogs: "Открыть логи",
+    restartCore: "Перезапустить ядро",
+    updates: "Обновления",
+    checkUpdates: "Проверить обновления",
+    installUpdate: "Перезапустить и установить",
+    updateChecking: "Проверка обновлений…",
+    updateAvailable: "Доступно обновление: {version}",
+    updateDownloading: "Загрузка… {percent}%",
+    updateDownloaded: "Обновление готово: {version}",
+    updateUpToDate: "У вас последняя версия",
+    updateError: "Ошибка обновления",
+    updateIdle: "Готово",
+    updateBannerAvailable: "Доступно новое обновление — откройте Настройки",
+    updateBannerReady: "Обновление загружено — нажмите, чтобы установить",
+    currentVersion: "Текущая версия: {version}",
+    display: "Размер экрана",
+    displayHint: "Выберите размер окна и масштаб интерфейса для небольших мониторов",
+    displayScreen: "Монитор: {width}×{height}",
+    displayFullscreen: "Во весь экран",
+    displayWidth: "Ширина (px)",
+    displayHeight: "Высота (px)",
+    displayZoom: "Масштаб интерфейса",
+    displayZoomHint: "На маленьких экранах используйте 75–85%, чтобы всё помещалось",
+    displayApply: "Применить размер",
+    displaySaved: "Настройки экрана применены",
+    printer: "Принтер чеков",
+    printerTarget: "Адрес",
+    printerHint: "Чеки печатаются автоматически по ESC/POS после оплаты",
+    printerAuto: "Найти принтер автоматически",
+    printerAutoHint: "Подключите принтер чеков по USB и нажмите — модель знать не нужно. Каждое найденное устройство печатает короткую пробу, и выбирается то, которое выдало бумагу.",
+    printerAutoRunning: "Проверка устройств…",
+    printerAutoChosen: "Выбран принтер: {name}",
+    printerAutoNone: "Ни один принтер не выдал бумагу — проверьте USB-кабель, питание и что сетевой принтер в этой сети",
+    printerAutoDetectLabel: "Искать автоматически при печати",
+    printerAutoDetectHint: "Если выбранный принтер не отвечает, система пробует другие устройства. Чеки печатаются, даже если принтер перешёл на другой USB-порт.",
+    printerDetect: "Обновить список",
+    printerDetectOk: "Найдено устройств: {count}",
+    printerDetectEmpty: "Устройства не найдены — проверьте кабель, драйвер и сеть",
+    printerDetectFail: "Не удалось прочитать список принтеров",
+    printerCandidates: "Найденные устройства",
+    printerProbeOk: "Бумага вышла",
+    printerProbeFail: "Нет ответа",
+    printerManual: "Дополнительно (ручной адрес)",
+    printerManualHint: "Схемы: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\\\?\\usb#… · serial:COM3@19200 · virtual",
+    printerTargetLabel: "Строка адреса",
+    printerTargetInvalid: "Строка адреса не может быть пустой",
+    printerIpSave: "Сохранить",
+    printerSavedTarget: "Адрес принтера сохранён",
+    printerIpInvalid: "Введите правильный адрес",
+    printerIpUnsaved: "не сохранено",
+    testPrintHint: "Тестовая печать идёт на выбранное устройство — должна выйти полная тестовая страница",
+    testPrintOk: "Тестовый чек напечатан: {target}",
+    testPrintFail: "Тестовая печать не удалась: {error}",
+    paperWidth: "Ширина бумаги",
+    paperWidthMm: "Ширина бумаги (мм)",
+    paperWidthHint: "Обычно 58 или 80; можно ввести любое значение в мм",
+    charsPerLine: "Столбцов",
+    charsPerLineHint: "Меньше столбцов = крупнее буквы (для 80 мм рекомендуется 40)",
+    fontHeightPx: "Высота шрифта (px)",
+    fontHeightHint: "0 = автоматически; 26–32 для читаемости",
+    fontWidthPx: "Ширина шрифта (px)",
+    fontWidthHint: "0 = автоматически (по столбцам)",
+    sideMarginPx: "Боковое поле (px)",
+    savePrintTuning: "Сохранить настройки печати",
+    renderMode: "Режим печати",
+    renderAuto: "Авто",
+    renderText: "Текст",
+    renderRaster: "Растр",
+    currencyDisplay: "Валюта",
+    currencyCode: "32.00 AZN",
+    currencySymbol: "32.00 ₼",
+    currencyNone: "32.00",
+    testPrint: "Тестовая печать",
+    previewReceipt: "Предпросмотр чека",
+    printDensity: "Плотность чека",
+    printDensityHint: "Меньше столбцов = крупнее буквы. Для 80 мм рекомендуется 40.",
+    densityCompact: "Компактно",
+    densityNormal: "Обычно",
+    densityWide: "Широко",
+    printerSaved: "Настройки принтера сохранены",
+    adminHub: "Управление",
+    adminHubHint: "Страницы управления и отчётов",
+    deviceHint: "Настройки устройства и системы этой кассы — меню, персонал и отчёты находятся в Управлении.",
+    sectionRestaurant: "Ресторан",
+    sectionRestaurantHint: "Шапка чека и аккаунт",
+    sectionScreen: "Экран и язык",
+    sectionScreenHint: "Размер, масштаб, язык и анимация",
+    sectionPrinter: "Принтер",
+    sectionPrinterHint: "Принтер чеков и бумага",
+    sectionSystem: "Система",
+    sectionSystemHint: "Обновления, WhatsApp, логи",
+    dangerZone: "Опасная зона",
+    dangerZoneHint: "Сбрасывает рабочие данные. Это нельзя отменить.",
+    resetDb: "Сбросить всю базу данных",
+    resetDbPhrase: "Введите RESET для подтверждения",
+    resetDbPhraseValue: "RESET",
+    resetDbPin: "PIN менеджера / администратора",
+    resetDbOk: "База сброшена — перезапустите программу",
+    resetDbNeedPhrase: "Сначала введите RESET",
+    resetDbNeedPin: "Нужен PIN",
+    moreDetails: "Подробнее",
+    hideDetails: "Скрыть",
+    statusActive: "Активна",
+    statusExpired: "Истекла",
+    statusGrace: "Льготный период",
+    statusUnknown: "Неизвестно",
+    whatsappOpen: "WhatsApp-бот",
+    tenantAccount: "Аккаунт ресторана",
+    tenantAccountHint: "У каждого аккаунта свои столы, цены и X/Z-отчёты. Выйдите здесь, прежде чем входить как другой ресторан.",
+    tenantLogout: "Выйти из аккаунта",
+    tenantLogoutConfirm: "Выйти из этого аккаунта? При следующем входе откроются данные того аккаунта.",
+    restaurantInfo: "Данные ресторана",
+    restaurantInfoHint: "Название и контакты, которые печатаются вверху каждого чека.",
+    restaurantSaved: "Данные ресторана сохранены",
+    restaurantNameRequired: "Название ресторана не может быть пустым",
+    restaurantFields: {
+      "restaurant.name": "Название ресторана",
+      "restaurant.tagline": "Подзаголовок",
+      "restaurant.address": "Адрес",
+      "restaurant.phone": "Телефон",
+      "restaurant.taxId": "ИНН (VÖEN)",
+      "restaurant.hours": "Часы работы",
+      "branch.name": "Название филиала",
+      "branch.code": "Код филиала",
+      "branch.address": "Адрес филиала",
+      "branch.phone": "Телефон филиала"
+    },
+    whatsapp: {
+      title: "WhatsApp-бот уведомлений",
+      hint: "Отсканируйте QR своим телефоном — бот заработает, и X/Z-отчёты будут автоматически приходить в WhatsApp. Каждый ресторан подключает здесь свой номер.",
+      statusLabel: "Статус",
+      statusConnected: "подключён — бот работает",
+      statusQr: "ожидает сканирования",
+      statusConnecting: "подключение…",
+      statusClosed: "соединение прервано",
+      statusDisconnected: "не подключён",
+      showQr: "Показать QR WhatsApp",
+      showQrAgain: "Показать новый QR (другой номер)",
+      qrHint: "На телефоне: WhatsApp → Связанные устройства → Привязать устройство",
+      qrRefreshing: "QR обновляется каждые 20 секунд — не закрывайте окно",
+      qrReady: "QR готов — отсканируйте его телефоном",
+      qrWaiting: "Ожидание QR…",
+      alreadyConnected: "WhatsApp уже подключён",
+      accountInUse: "Этот номер WhatsApp подключён к другому ресторану. Каждому ресторану нужен свой номер — иначе оба бота ответят на одно сообщение.",
+      connectedToast: "WhatsApp подключён — бот работает",
+      phone: "Телефон получателя (с кодом страны)",
+      phoneHint: "Пример: 994501234567 — без нуля и без +",
+      phoneRequired: "Введите номер телефона с кодом страны",
+      adminName: "Имя администратора (заголовок сообщения)",
+      template: "Шаблон сообщения",
+      templateVars: "Переменные: {admin} · {title} · {body}",
+      enabled: "Отправлять WhatsApp при X/Z-отчётах",
+      enabledHint: "Если выключить, связь останется, но сообщения перестанут приходить",
+      save: "Сохранить настройки WhatsApp",
+      saved: "Настройки WhatsApp сохранены",
+      test: "Отправить тестовое сообщение",
+      testOk: "Тестовое сообщение отправлено → {phone}",
+      connectFirst: "Сначала отсканируйте QR — без подключения ничего не отправляется",
+      disconnect: "Отключить WhatsApp",
+      disconnected: "WhatsApp отключён",
+      footerHint: "Сессия хранится на сервере, поэтому уведомления об отчётах работают, даже когда касса выключена.",
+      botTitle: "Спросите у бота цифры",
+      botHint: "Напишите с телефона «X HESABAT», «MASALAR» или «SATIŞ», и бот ответит. «KÖMƏK» покажет все команды.",
+      botEnabled: "Разрешить боту отвечать на команды",
+      botScopes: "Какие команды разрешены",
+      scopeRead: "Цифры: столы, продажи, статус, поиск товара",
+      scopeReports: "Отчёты: X-отчёт, Z-отчёт (Z запрашивает код)",
+      scopeCatalog: "Изменения: цена и наличие",
+      scopeCatalogWarning: "Осторожно: так можно менять цены через WhatsApp. Каждое изменение запрашивает код и записывается в историю цен.",
+      scopeAlerts: "Уведомления: сообщать, когда касса уходит офлайн",
+      allowedNumbers: "Разрешённые номера",
+      allowedNumbersHint: "Только эти номера могут давать команды боту. Остальные не получат ответа, а вы получите уведомление. Номер также добавляется, если ввести его и нажать Сохранить.",
+      ownerNumber: "основной номер",
+      addNumber: "Добавить",
+      removeNumber: "Удалить номер",
+      numbersFull: "До 10 дополнительных номеров",
+      commandLog: "Последние команды",
+      diagnosticsTitle: "Проверка состояния",
+      diagnosticsHint: "Если бот не отвечает, начните отсюда.",
+      diagServer: "База данных сервера",
+      diagServerBad: "не настроена — команды бота не работают",
+      diagDevice: "Касса на сервере",
+      diagDeviceMissing: "никогда не регистрировалась",
+      diagDeviceOffline: "похоже, офлайн",
+      diagSession: "Сессия WhatsApp",
+      diagLastInbound: "Последнее входящее",
+      diagLastOutbound: "Последнее исходящее",
+      diagSync: "Синхронизация",
+      diagNever: "никогда",
+      diagOk: "в порядке",
+      diagUnknown: "сервер не ответил — обновите control API"
+    }
+  },
+  audit: {
+    title: "Журнал действий",
+    empty: "Нет записей",
+    action: "Действие",
+    allActions: "Все действия",
+    entity: "Объект",
+    actor: "Сотрудник",
+    terminal: "Терминал",
+    time: "Дата / время",
+    details: "Подробности",
+    from: "С",
+    to: "По",
+    expand: "Показать всё",
+    collapse: "Свернуть",
+    export: "Экспорт CSV",
+    exported: "Файл сохранён",
+    total: "Итого",
+    page: "Страница"
+  },
+  common: {
+    loading: "Загрузка…",
+    confirmTitle: "Подтверждение",
+    yes: "Да",
+    no: "Нет",
+    retry: "Повторить",
+    error: "Ошибка",
+    back: "Назад",
+    close: "Закрыть",
+    save: "Сохранить",
+    saving: "Сохранение…",
+    search: "Поиск",
+    noResults: "Ничего не найдено",
+    backendDown: "Сервер недоступен — ожидаем автоматического восстановления",
+    coreBusy: "Ядро кассы занято — идёт печать, подождите"
+  },
+  roles: {
+    waiter: "Официант",
+    cashier: "Кассир",
+    kitchen: "Кухня",
+    supervisor: "Старший смены",
+    manager: "Менеджер",
+    administrator: "Администратор"
+  }
+};
+
+var PS_RU_ADMIN = {
+"Flaşa köçürüldü: ": "Скопировано на флешку:",
+"Fayldan yüklə (flaş)": "Загрузить из файла (флешка)",
+"Flaşa köçürülən fayl parolsuzdur — flaşı etibarlı yerdə saxlayın. Yükləmədən əvvəl hazırkı baza ayrıca saxlanılır.": "Файл на флешке не зашифрован — храните флешку в надёжном месте. Перед загрузкой текущая база сохраняется отдельно.",
+"Flaşa köçür": "Скопировать на флешку",
+"Köçürüldü": "Перенесено",
+"Adını yazın": "Введите название",
+" içində alt kateqoriya": ": новая подкатегория",
+"Ləğv et": "Отмена",
+"+ Alt kateqoriya": "+ Подкатегория",
+"+ Anbardan əlavə et": "+ Добавить со склада",
+"+ Menyu yarat": "+ Создать меню",
+"Hamısını seç": "Выбрать все",
+" seçildi": " выбрано",
+"Seçilənləri sil": "Удалить выбранные",
+"Seçilənləri köçür →": "Перенести выбранные →",
+"Seçilənləri köçür": "Перенести выбранные",
+"Seç": "Выбрать",
+"Menyu": "Меню",
+"Menyunun tərkibi": "Состав меню",
+"Heyəti, vəzifələri və giriş səlahiyyətlərini idarə edin.": "Управляйте персоналом, должностями и правами доступа.",
+"Düzəliş": "Корректировка",
+"PIN kodu": "PIN-код",
+"Sifariş açılmayıb": "Заказ не открыт",
+"məs. göyərtisiz, mayonezi bol": "например, без зелени, побольше майонеза",
+"Printer qoşulu deyil. Çek növbədədir, printer qoşulanda özü çap olunacaq.": "Принтер не подключён. Чек в очереди и напечатается, когда принтер подключится.",
+"QR sifariş və 3D": "QR-заказы и 3D",
+"Menyu, masa kodları və 3D modellər": "Меню, коды столов и 3D-модели",
+"İnteqrasiyalar": "Интеграции",
+"E-kassa və bonus": "Э-касса и бонусы",
+"Çek": "Чек",
+"Loqo, QR və kağız": "Логотип, QR и бумага",
+"Yeniləmə": "Обновления",
+"Yeni versiyanı yoxlayın və quraşdırın": "Проверьте и установите новую версию",
+"Sistem": "Система",
+"Loglar və POS xidməti": "Логи и служба POS",
+"Əməliyyat alınmadı": "Операция не выполнена",
+"Saxlanıldı, siyahını yeniləmək alınmadı": "Сохранено, но список не обновился",
+"Bağlantı xətası": "Ошибка соединения",
+"Anbar məlumatları alınmadı": "Не удалось загрузить данные склада",
+"Miqdarı yoxlayın. Zay miqdarı mövcud stokdan çox ola bilməz.": "Проверьте количество. Списание не может превышать остаток.",
+"Səbəb daxil edin": "Введите причину",
+"Resept yazmaq üçün icazə yoxdur": "Нет прав на изменение рецептов",
+"Xammalın miqdarını və yazmısınızsa alış qiymətini yoxlayın": "Проверьте количество сырья и, если указали, цену закупки",
+"Anbara məhsul əlavə etmək üçün icazə yoxdur": "Нет прав на добавление товаров на склад",
+"Məhsul yaradıldı amma id qayıtmadı": "Товар создан, но id не вернулся",
+"Yeni alış": "Новая закупка",
+"Hər sətirdə məhsul, düzgün miqdar və qiymət daxil edin": "В каждой строке укажите товар, правильное количество и цену",
+"Yeni təchizatçı": "Новый поставщик",
+"Düzgün müsbət məbləğ daxil edin": "Введите правильную положительную сумму",
+"Obyekt silinsin? Satış tarixçəsi saxlanılır. Bağlı kassaları və anbar qalığını əvvəlcə köçürün.": "Удалить объект? История продаж сохранится. Сначала перенесите связанные кассы и остатки склада.",
+"Silindi": "Удалено",
+"Düzəliş et": "Изменить",
+"Sil": "Удалить",
+"Kassaları aç": "Открыть кассы",
+"Kassa silinsin? Növbəni bağlayın və qalığı transfer edin. Keçmiş hərəkətlər saxlanılır.": "Удалить кассу? Закройте смену и перенесите остаток. Прошлые движения сохранятся.",
+"Obyektə düzəliş": "Изменить объект",
+"Obyekt silinsin? Bağlı kassaları və anbar qalığını əvvəlcə köçürün. Tarixçə saxlanılır.": "Удалить объект? Сначала перенесите связанные кассы и остатки склада. История сохранится.",
+"Obyekti sil": "Удалить объект",
+"Bütün kassalar": "Все кассы",
+"Bütün tiplər": "Все типы",
+"Yeni rezervasiya": "Новая бронь",
+"Yeni çatdırılma": "Новая доставка",
+"+ Yeni sifariş": "+ Новый заказ",
+"Bütün filiallar": "Все филиалы",
+"Menyuyla birləşdirildi": "Связано с меню",
+"Menyuya bağla": "Связать с меню",
+"Ödəniş qaimələri": "Платёжные документы",
+"Bölmə açıla bilmədi": "Раздел не открылся",
+"Yenidən sınayın və ya idarəetməyə qayıdın. Davam edərsə, Diaqnostika bölməsindəki jurnalı dəstəyə təqdim edin.": "Повторите или вернитесь в управление. Если повторится, передайте журнал из раздела Диагностика в поддержку.",
+"Yenidən sına": "Повторить",
+"İdarəetməyə qayıt": "Вернуться в управление",
+"Obyektlər": "Объекты",
+"Geri qaytarma": "Возвраты",
+"Ehtiyat nüsxə": "Резервная копия",
+"Gündəlik idarəetmə": "Ежедневное управление",
+"Menyu, heyət və gündəlik işlər": "Меню, персонал и ежедневные дела",
+"Anbar və təchizat": "Склад и закупки",
+"Məhsullar, alışlar və tərəfdaşlar": "Товары, закупки и контрагенты",
+"Müştəri xidmətləri": "Обслуживание гостей",
+"Qonaqların hər mərhələdə yanında": "Всё для ваших гостей",
+"Maliyyə və hesabat": "Финансы и отчёты",
+"Gəlirlər, ödənişlər və nəzarət": "Доходы, платежи и контроль",
+"Cihaz, təhlükəsizlik və sazlamalar": "Устройство, безопасность и настройки",
+"İDARƏETMƏ": "УПРАВЛЕНИЕ",
+"Restoranı rahat idarə edin": "Управляйте рестораном легко",
+"İşiniz üçün lazım olan bölmələr bir toxunuş uzaqlığındadır.": "Все нужные разделы — в одно касание.",
+"Bölmə axtar…": "Найти раздел…",
+"Bölmə axtar": "Найти раздел",
+"Axtarışı təmizlə": "Очистить поиск",
+"İdarəetmə bölmələri": "Разделы управления",
+"BÖLMƏLƏR": "РАЗДЕЛЫ",
+"AXTARIŞ NƏTİCƏLƏRİ": "РЕЗУЛЬТАТЫ ПОИСКА",
+"SEÇİLMİŞ BÖLMƏ": "ВЫБРАННЫЙ РАЗДЕЛ",
+"Axtarış nəticələri": "Результаты поиска",
+"Bölmə tapılmadı": "Разделы не найдены",
+"Başqa sözlə axtarmağa çalışın.": "Попробуйте другое слово.",
+"Bağla": "Закрыть",
+"Məlumatlar yüklənir…": "Загрузка данных…",
+"Yenidən yoxla": "Проверить снова",
+"Kassalar": "Кассы",
+"Çap parametrlərini yoxlayın": "Проверьте настройки печати",
+"Kağız eni 40–120 mm olmalıdır; DPI və sütunları yoxlayın": "Ширина бумаги должна быть 40–120 мм; проверьте DPI и столбцы",
+"Çap eni və sütunlar kağıza sığmır": "Ширина печати и столбцы не помещаются на бумагу",
+"Kağız ölçüsü": "Размер бумаги",
+"Printer parametri": "Параметр принтера",
+"Xüsusi ölçü": "Свой размер",
+"Xüsusi ölçü (mm)": "Свой размер (мм)",
+"Kağız eni": "Ширина бумаги",
+"Çap eni (nöqtə)": "Ширина печати (точки)",
+"0 = avtomatik. Dəqiq çap eni və DPI üçün printerin göstəricilərini seçin.": "0 = автоматически. Для точной ширины печати и DPI используйте характеристики принтера.",
+"Çek önizləməsi": "Предпросмотр чека",
+"Nümunə sifariş · oxunaqlı önizləmə": "Пример заказа · удобный предпросмотр",
+"Önizləmə miqyası": "Масштаб предпросмотра",
+"Ekran miqyası": "Масштаб экрана",
+"Çap ediləcək çek": "Чек к печати",
+"sütun": "столбцов",
+"nöqtə": "точек",
+"Yoxlama çeki göndərilmədi. Bağlantını yoxlayın və növbəti cihazı sınayın.": "Тестовый чек не отправлен. Проверьте соединение и попробуйте следующее устройство.",
+"Yeniləmə yalnız Setup ilə qurulmuş proqramda işləyir.": "Обновления работают в установленной программе.",
+"Printer qoşulması": "Подключение принтера",
+"1. Printerin yerini seçin və axtarın": "1. Выберите, где используется принтер, и запустите поиск",
+"Virtual printer — kağız çap etmir": "Виртуальный принтер — бумагу не печатает",
+"Printer seçilməyib": "Принтер не выбран",
+"Dəyişdir": "Изменить",
+"Printeri tap": "Найти принтер",
+"Axtarılır…": "Поиск…",
+"Yenidən axtar": "Искать снова",
+"Çek ayarları": "Настройки чека",
+"Loqo, QR kod, başlıq və kağız görünüşü": "Логотип, QR-код, заголовок и вид бумаги",
+"Proqram xidməti": "Служба программы",
+"Logları açın və lazım olduqda POS nüvəsini yenidən başladın.": "Откройте логи и при необходимости перезапустите ядро POS.",
+"Menyu və anbar": "Меню и склад",
+"Məhsul, resept və qalıqlar": "Товары, рецепты и остатки",
+"Ticarət": "Торговля",
+"Alışlar və satışlar": "Закупки и продажи",
+"Maliyyə": "Финансы",
+"Kassa, qaimə və hesabat": "Касса, документы и отчёты",
+"Heyət və xidmət": "Персонал и сервис",
+"İşçilər, masalar və çatdırılma": "Сотрудники, столы и доставка",
+"Parametrlər": "Настройки",
+"Restoran, printer və cihazlar": "Ресторан, принтеры и устройства",
+"Printerlər": "Принтеры",
+"Printeri qoşun və çap işini seçin": "Подключите принтер и выберите его назначение",
+"Çek loqosu, kağız və QR": "Логотип чека, бумага и QR",
+"Ekran və dil": "Экран и язык",
+"Görünüşü və dili dəyişin": "Измените вид и язык",
+"QR sifarişlər": "QR-заказы",
+"Menyu və masa kodları": "Меню и коды столов",
+"Restoran": "Ресторан",
+"Hesab və restoran məlumatları": "Аккаунт и данные ресторана",
+"İdarəetmə": "Управление",
+"Bu hesab üçün bölmə təyin edilməyib.": "Для этого аккаунта разделы не назначены.",
+"Gündəlik işlər və proqramın ayarları": "Ежедневная работа и настройки программы",
+"Məsələn: kalkulyasiya, printer…": "Например: калькуляция, принтер…",
+"Giriş icazəsi tələb olunur": "Нужно разрешение на доступ",
+"Uyğun bölmə tapılmadı. Başqa sözlə axtarın.": "Подходящий раздел не найден. Попробуйте другое слово.",
+"Çatdırılma": "Доставка",
+"Masalar": "Столы",
+"Masa vəziyyətləri": "Статусы столов",
+"Boş masa": "Свободный стол",
+"Boş": "Свободен",
+"Aktiv hesab": "Открытый счёт",
+"Aktiv": "Открыт",
+"Çek çap olunub": "Счёт напечатан",
+"Parametr bölməsi": "Раздел настроек",
+"Yeniləmə idarəsi": "Управление обновлением",
+"Quraşdırılmış versiya": "Установленная версия",
+"Yeniləmə endirilir": "Загружается обновление",
+"Quraşdırma zamanı proqram yenidən başlayacaq.": "Во время установки программа перезапустится.",
+"‹ İdarəetmə": "‹ Управление",
+"Bölmələr": "Разделы",
+"Ödəniş ekranı açılmadı": "Экран оплаты не открылся",
+"Geri": "Назад",
+"Bu gün daxil / çıxış": "Сегодня приход / расход",
+"Ümumi daxilolma": "Всего поступлений",
+"Bu gün kartla": "Сегодня по карте",
+"Bu gün satış ödənişi": "Сегодня оплат продаж",
+"Ümumi kart ödənişi": "Всего оплат картой",
+"Ümumi satış ödənişi": "Всего оплат продаж",
+"Hələ kassa yoxdur. “Yeni kassa” ilə satış kassasını, bankı və ya xəzinəni yaradın.": "Касс пока нет. Создайте кассу продаж, банк или сейф через «Новая касса».",
+"Transfer aç": "Открыть перевод",
+"Pul hərəkətləri": "Движение денег",
+"Obyektsiz": "Без объекта",
+"Cari balans": "Текущий баланс",
+"Transfer": "Перевод",
+"Əlavə əməliyyatlar": "Другие действия",
+"Növbə · X/Z": "Смена · X/Z",
+"Mədaxil — pul qoy": "Приход — внести деньги",
+"Məxaric — pul götür": "Расход — взять деньги",
+"Redaktə et": "Изменить",
+"Kassalar arası transfer": "Перевод между кассами",
+"Haradan": "Откуда",
+"Kassanı seçin": "Выберите кассу",
+"Haraya": "Куда",
+"Köçürmə üçün başqa aktiv kassa yoxdur. Kassalar bölməsində “Yeni kassa” yaradın. Cari balans silinmir.": "Нет другой активной кассы для перевода. Создайте «Новую кассу» в разделе Кассы. Текущий баланс не удаляется.",
+"Köçürülə bilən balans": "Доступный баланс",
+"Məbləğ (₼)": "Сумма (₼)",
+"Hamısını köçür": "Перевести всё",
+"Məbləğ cari balansdan çoxdur.": "Сумма больше текущего баланса.",
+"Qeyd": "Примечание",
+"Transfer cari balansdan edilir. Satış ödənişi kassada qalan pul və ya mənfəət deyil.": "Перевод делается из текущего баланса. Оплаты продаж — это не остаток денег в кассе и не прибыль.",
+"Köçürülür…": "Перевод…",
+"Transfer et": "Перевести",
+"İmtina": "Отмена",
+"İlkin qalıq": "Начальный остаток",
+"Satış ödənişi": "Оплата продажи",
+"Qaytarma": "Возврат",
+"Maaş": "Зарплата",
+"Təchizatçı ödənişi": "Оплата поставщику",
+"Borc ödənişi": "Погашение долга",
+"Xərc": "Расход",
+"Mədaxil": "Приход",
+"Məxaric": "Расход денег",
+"Qaimə düzəlişi": "Исправление документа",
+"pul hərəkətləri": "движение денег",
+"Satış, qaytarma, transfer, maaş və digər pul giriş-çıxışları.": "Продажи, возвраты, переводы, зарплаты и прочие поступления и выплаты.",
+"Axtar: qeyd, növ və ya əməkdaş": "Поиск: примечание, вид или сотрудник",
+"Yüklənir…": "Загрузка…",
+"Dövrün əvvəli": "Начало периода",
+"Daxilolma": "Поступления",
+"Çıxış": "Выплаты",
+"Dövrün sonu": "Конец периода",
+"Cəmlər seçilmiş dövrün bütün hərəkətlərinə aiddir. Axtarış yalnız siyahını süzür.": "Итоги относятся ко всем движениям выбранного периода. Поиск фильтрует только список.",
+"Bu POS-un köhnə versiyası satışları siyahıya əlavə etmir. Tam hərəkətlər üçün POS-u yeniləyin.": "Старая версия этой кассы не добавляет продажи в список. Обновите POS, чтобы видеть все движения.",
+"İlk 5000 hərəkət göstərilir. Daha qısa tarix aralığı seçin.": "Показаны первые 5000 движений. Выберите более короткий период.",
+"Tarix": "Дата",
+"Növ": "Вид",
+"Məbləğ": "Сумма",
+"Qeyd / qaimə": "Примечание / документ",
+"Əməkdaş": "Сотрудник",
+"Bu dövrdə hərəkət yoxdur": "За этот период движений нет",
+"Səhər xırda pul": "Утренняя мелочь",
+"Sahibdən nağd": "Наличные от владельца",
+"Digər": "Другое",
+"Banka təhvil": "Сдача в банк",
+"Sahibə verildi": "Выдано владельцу",
+"Kassaya satışdan kənar qoyulan pul. Balans artır; satış hesabatına düşmür.": "Деньги, внесённые в кассу вне продаж. Баланс растёт; в отчёт продаж не попадает.",
+"Kassadan satışdan kənar götürülən pul (xərc deyil). Balans azalır; xərc hesabatına düşmür.": "Деньги, взятые из кассы вне продаж (не расход). Баланс уменьшается; в отчёт расходов не попадает.",
+"Səbəb": "Причина",
+"Seçin": "Выберите",
+"Məbləğ kassanın cari balansından çoxdur.": "Сумма больше текущего баланса кассы.",
+"Yazılır…": "Сохранение…",
+"Yadda saxla": "Сохранить"
+};
+function psMergeDict(base, over) {
+  const out = { ...base };
+  for (const k of Object.keys(over || {})) {
+    const b = base ? base[k] : void 0, o = over[k];
+    out[k] = b && typeof b === "object" && o && typeof o === "object" ? psMergeDict(b, o) : o;
+  }
+  return out;
+}
+/* POS_I18N_COMPLETE_V1 */
+// Static UI strings only. Never scan/mutate the DOM or translate customer data.
+function psI18nTable(lang) { return window.__psI18n?.tables?.[lang] || {}; }
+function psLangList() { return window.__psI18n?.langs || [{id:'az',label:'Azərbaycan',dir:'ltr'}]; }
+function psLangIds() { return psLangList().map(l=>l.id); }
+function psLangDir(lang) { return psLangList().find(l=>l.id===lang)?.dir || 'ltr'; }
+function psLocale(lang=document.documentElement.lang) {
+  return ({az:'az-AZ',tr:'tr-TR',en:'en-GB',ru:'ru-RU',zh:'zh-CN',pt:'pt-PT'})[lang] || lang || 'az-AZ';
+}
+function psText(raw, locale) {
+  const lang=typeof locale==='string'?locale:document.documentElement.lang || 'az';
+  const table=psI18nTable(lang);
+  if(typeof raw!=='string')return raw;
+  const out=table[raw]??table[raw.trim()];
+  if(out==null)return raw;
+  return raw.match(/^\s*/)[0]+out.trim()+raw.match(/\s*$/)[0];
+}
+function psTemplate(parts, values, locale) {
+  const pattern=parts.map((p,i)=>p+(i<values.length?`{ps${i}}`:'')).join('');
+  const text=psText(pattern,locale);
+  return text.replace(/\{ps(\d+)\}/g,(_,index)=>String(values[Number(index)]??''));
+}
+const psTranslationPatterns=new Map();
+function psTranslateMessage(raw, lang) {
+  const exact=psText(raw,lang);
+  if(exact!==raw)return exact;
+  let patterns=psTranslationPatterns.get(lang);
+  if(!patterns){
+    patterns=[];
+    for(const [key,value]of Object.entries(psI18nTable(lang))){
+      if(!/\{ps\d+\}/.test(key))continue;
+      const names=[];
+      const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      const pieces=key.split(/(\{ps\d+\})/g).map(part=>/^\{ps\d+\}$/.test(part)?(names.push(part),'([\\s\\S]*?)'):escape(part));
+      patterns.push({regex:new RegExp('^'+pieces.join('')+'$'),names,value});
+    }
+    psTranslationPatterns.set(lang,patterns);
+  }
+  for(const {regex,names,value} of patterns){const match=regex.exec(raw);if(match)return value.replace(/\{ps\d+\}/g,k=>match[names.indexOf(k)+1]??k);}
+  return raw;
+}
+function psMapDict(base, table, fallback) {
+  const out={};
+  for(const [key,value]of Object.entries(base)){
+    out[key]=value&&typeof value==='object'?psMapDict(value,table,fallback?.[key]):
+      typeof value==='string'?table[value]??fallback?.[key]??value:value;
+    // This is an input validation phrase, not a display label.
+    if(key==='resetDbPhraseValue')out[key]=fallback?.[key]??value;
+  }
+  return out;
+}
+const psDictionaryCache={};
+function psDictFor(lang) {
+  if(!psLangIds().includes(lang))lang='az';
+  return psDictionaryCache[lang]??(psDictionaryCache[lang]=lang==='az'?DICTS.az:psMapDict(en,psI18nTable(lang),DICTS[lang]));
+}
+function psAdminText(az, tr, en, ru) {
+  const lang=useI18n.getState().lang;
+  if(lang==='az')return az;
+  if(lang==='tr')return tr??psTranslateMessage(en,lang);
+  if(lang==='en')return en;
+  if(lang==='ru'&&ru)return ru;
+  return psTranslateMessage(en,lang)??az;
+}
+function psLang4(az,tr,en,ru) { return psAdminText(az,tr,en,ru); }
+
+window.psI18nText=(text,locale)=>psTranslateMessage(text,psLangIds().includes(locale)?locale:useI18n.getState().lang);
+function PsLanguageSettings() {
+  const {lang,setLang}=useI18n();
+  const [query,setQuery]=reactExports.useState('');
+  const [error,setError]=reactExports.useState('');
+  const current=psLangList().find(l=>l.id===lang);
+  const normalize=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase('en').replace(/ı/g,'i').trim();
+  const needle=normalize(query);
+  const list=psLangList().filter(l=>normalize(l.label+' '+(l.search||'')+' '+l.id).includes(needle));
+  const pick=async id=>{setError('');try{await setLang(id);}catch{setError(psText('Could not save the language. Please try again.'));}};
+  return psH('section',{className:'pm-language', 'aria-label':psText('Language')},
+    psH('div',{className:'pm-language-current'},
+      psH('div',null,psH('span',{className:'pm-language-kicker'},psText('Current language')),psH('div',{className:'pm-language-current-name'},psLanguageFlag(lang),psH('strong',{lang,dir:current?.dir},current?.label))),
+      psH('span',{className:'pm-language-code',dir:'ltr'},lang.toUpperCase())),
+    psH('p',{className:'pm-language-note'},psText('Language changes apply immediately.'),' ',psText('Product names and entered data stay unchanged.')),
+    psH('div',{className:'pm-language-search'},psH('label',{htmlFor:'ps-language-search'},psText('Search languages')),
+      psH('div',null,psH('input',{id:'ps-language-search',type:'search',value:query,autoComplete:'off',onChange:e=>setQuery(e.target.value),placeholder:psText('Search languages')}),
+        query&&psH('button',{type:'button',onClick:()=>{setQuery('');document.getElementById('ps-language-search')?.focus();},'aria-label':psText('Clear search')},'×'))),
+    error&&psH('p',{role:'alert'},error),
+    psH('div',{className:'pm-language-list',role:'group','aria-label':psText('Choose your application language')},list.map(item=>psH('button',{
+      key:item.id,type:'button','aria-pressed':lang===item.id,onClick:()=>void pick(item.id),className:lang===item.id?'is-selected':''
+    },psH('span',{className:'pm-language-choice'},psLanguageFlag(item.id),psH('span',{className:'pm-language-option'},psH('strong',{lang:item.id,dir:item.dir},item.label),psH('small',{dir:'ltr'},item.id.toUpperCase()))),
+      psH('span',{className:'pm-language-check','aria-hidden':true},lang===item.id?'✓':'')))),
+    !list.length&&psH('p',{role:'status',className:'pm-language-empty'},psText('No matching languages.')));
+}
+
+const DICTS = { az, tr, en, ru: psMergeDict(en, psRuDict) };
+/* POS_I18N32 */
+
+
+
+
+
+
 function loadInitialLang() {
   try {
     const stored = localStorage.getItem("pos.lang");
-    if (stored === "az" || stored === "tr" || stored === "en") return stored;
+    if (stored && psLangIds().includes(stored)) return stored;
   } catch {
   }
   return "az";
@@ -15551,15 +16689,17 @@ const useI18n = create((set) => {
   const lang = loadInitialLang();
   return {
     lang,
-    t: DICTS[lang],
+    t: psDictFor(lang),
     setLang: (next) => {
+      if (!psLangIds().includes(next)) return;
       try {
         localStorage.setItem("pos.lang", next);
       } catch {
       }
       document.documentElement.lang = next;
-      set({ lang: next, t: DICTS[next] });
-      void window.pos.settings.set("locale.language", next).catch(() => void 0);
+      document.documentElement.dir = psLangDir(next);
+      set({ lang: next, t: psDictFor(next) });
+
     }
   };
 });
@@ -15702,7 +16842,7 @@ function CoreBanner() {
   if (!isCoreDegraded(status)) return null;
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "border-b border-warning/30 bg-warning/10 px-4 py-2 text-center text-sm text-warning", children: [
     t.common.backendDown,
-    status?.state ? ` (${status.state})` : ""
+    status?.state ? psTemplate([" (",")"], [status.state]) : ""
   ] });
 }
 function fill$4(template, vars) {
@@ -15728,7 +16868,7 @@ function UpdateBanner() {
         toast(fill$4(t.settings.updateDownloaded, { version: next.version }), "success");
       } else if (next.state === "error" && next.message) {
         lastToast.current = key;
-        toast(`${t.settings.updateError}: ${next.message}`, "danger");
+        toast(psTemplate(["",": ",""], [t.settings.updateError, next.message]), "danger");
       } else if (next.state === "not_available") {
         lastToast.current = key;
       }
@@ -15746,7 +16886,7 @@ function UpdateBanner() {
       className: "w-full border-b border-gold/30 bg-gold/10 px-4 py-2 text-center text-sm text-gold transition hover:bg-gold/15",
       children: [
         label,
-        status.version ? ` (${status.version})` : ""
+        status.version ? psTemplate([" (",")"], [status.version]) : ""
       ]
     }
   );
@@ -15764,7 +16904,7 @@ function _psNavTabMatches(to, location) {
   const wanted = new URLSearchParams(to.slice(q)).get("tab");
   return wanted === new URLSearchParams(location.search || "").get("tab");
 }
-const _PS_BUILD = "1.10.31 · c6f2eff";
+const _PS_BUILD = "1.10.44 · bd6a408";
 function RefundByCodePage() {
   const [code, setCode] = reactExports.useState("");
   const [found, setFound] = reactExports.useState(null);
@@ -15786,12 +16926,12 @@ function RefundByCodePage() {
 
   const lookup = async () => {
     const typed = code.trim();
-    if (typed.length < 4) { toast("Qəbz kodunu daxil edin", "warning"); return; }
+    if (typed.length < 4) { toast(psText("Qəbz kodunu daxil edin"), "warning"); return; }
     setBusy(true);
     try {
       const res = await window.pos.receipts.lookupByCode(typed);
       if (!res.success) {
-        toast(res.error?.message || "Çek tapılmadı", "danger");
+        toast(res.error?.message || psText("Çek tapılmadı"), "danger");
         setFound(null);
         return;
       }
@@ -15835,10 +16975,10 @@ function RefundByCodePage() {
   };
 
   const submit = async () => {
-    if (!payment) { toast("Ödənişi seçin", "warning"); return; }
-    if (refundMinor <= 0) { toast("Qaytarılacaq məbləği seçin", "warning"); return; }
-    if (refundMinor > remaining) { toast("Qalan qaytarıla bilən məbləğdən çoxdur", "warning"); return; }
-    if (!reason.trim()) { toast("Səbəb tələb olunur", "warning"); return; }
+    if (!payment) { toast(psText("Ödənişi seçin"), "warning"); return; }
+    if (refundMinor <= 0) { toast(psText("Qaytarılacaq məbləği seçin"), "warning"); return; }
+    if (refundMinor > remaining) { toast(psText("Qalan qaytarıla bilən məbləğdən çoxdur"), "warning"); return; }
+    if (!reason.trim()) { toast(psText("Səbəb tələb olunur"), "warning"); return; }
 
     setBusy(true);
     try {
@@ -15856,9 +16996,9 @@ function RefundByCodePage() {
       }
 
       const res = await window.pos.payments.refund(input, { idempotencyKey: idemRef.current });
-      if (!res.success) { toast(res.error?.message || "Qaytarma alınmadı", "danger"); return; }
+      if (!res.success) { toast(res.error?.message || psText("Qaytarma alınmadı"), "danger"); return; }
 
-      toast("Qaytarıldı: " + formatMoney(refundMinor), "success");
+      toast(psText("Qaytarıldı: ") + formatMoney(refundMinor), "success");
 
       // The guest leaves with paper saying the money went back. Failing to
       // print must not read as a failed refund - the money has already moved.
@@ -15869,7 +17009,7 @@ function RefundByCodePage() {
           orderId: found.orderId,
           options: { refundId }
         });
-        if (!printed.success) toast("Qaytarma qəbzi çap olunmadı", "warning");
+        if (!printed.success) toast(psText("Qaytarma qəbzi çap olunmadı"), "warning");
       }
 
       // Re-read rather than patch: a second refund on the same sale has to see
@@ -15895,28 +17035,28 @@ function RefundByCodePage() {
       + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
   };
 
-  const methodLabel = (m) => m === "cash" ? "Nağd" : m === "card" ? "Kart" : m;
+  const methodLabel = (m) => m === "cash" ? psText("Nağd") : m === "card" ? psText("Kart") : m;
 
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto w-full max-w-3xl space-y-5 p-4", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-xl font-semibold text-cream", children: "Geri qaytarma" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-sm text-muted", children: "Müştərinin çekindəki geri qaytarma kodunu daxil edin." })
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-xl font-semibold text-cream", children: psText("Geri qaytarma") }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-sm text-muted", children: psText("Müştərinin çekindəki geri qaytarma kodunu daxil edin.") })
     ] }),
 
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-2xl border border-hairline bg-elevated p-4", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-end gap-3", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "min-w-[220px] flex-1", children:
           /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, {
-            label: "Qəbz kodu",
+            label: psText("Qəbz kodu"),
             value: code,
-            placeholder: "R-ABC23XYZ",
+            placeholder: psText("R-ABC23XYZ"),
             onChange: (v) => setCode(v.toUpperCase())
           })
         }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { onClick: () => void lookup(), disabled: busy, children: busy ? "Axtarılır…" : "Tap" }),
-        found ? /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: reset, children: "Təmizlə" }) : null
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { onClick: () => void lookup(), disabled: busy, children: busy ? psText("Axtarılır…") : psText("Tap") }),
+        found ? /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: reset, children: psText("Təmizlə") }) : null
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-[11px] text-faint", children: "Kod çekin altında «GERİ QAYTARMA KODU» sətrindədir. Böyük/kiçik hərf və tire fərq etmir." })
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-[11px] text-faint", children: psText("Kod çekin altında «GERİ QAYTARMA KODU» sətrindədir. Böyük/kiçik hərf və tire fərq etmir.") })
     ] }),
 
     found ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
@@ -15927,26 +17067,26 @@ function RefundByCodePage() {
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] uppercase tracking-wide text-faint", children: "Sifariş" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] uppercase tracking-wide text-faint", children: psText("Sifariş") }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-cream", children: found.order?.orderNumber || "—" })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] uppercase tracking-wide text-faint", children: "Masa" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-cream", children: found.order?.tableLabel || "Paket" })
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] uppercase tracking-wide text-faint", children: psText("Masa") }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-cream", children: found.order?.tableLabel || psText("Paket") })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] uppercase tracking-wide text-faint", children: "Çek məbləği" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] uppercase tracking-wide text-faint", children: psText("Çek məbləği") }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-cream", children: formatMoney(found.totalMinor ?? 0) })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] uppercase tracking-wide text-faint", children: "Qaytarıla bilər" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] uppercase tracking-wide text-faint", children: psText("Qaytarıla bilər") }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-semibold text-cream", children: formatMoney(found.refundableTotalMinor ?? 0) })
           ] })
         ] })
       ] }),
 
       (found.refunds ?? []).length ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-2xl border border-warning/40 bg-warning/10 p-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold uppercase tracking-wide text-cream", children: "Bu çek üzrə əvvəlki qaytarmalar" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold uppercase tracking-wide text-cream", children: psText("Bu çek üzrə əvvəlki qaytarmalar") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-2 space-y-1", children: (found.refunds ?? []).map((r) =>
           /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm text-cream", children: [
             stamp(r.createdAt), " · ", formatMoney(r.amountMinor ?? 0), " · ", r.reason || "—",
@@ -15956,7 +17096,7 @@ function RefundByCodePage() {
       ] }) : null,
 
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-2xl border border-hairline bg-elevated p-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold uppercase tracking-wide text-faint", children: "Hansı ödənişdən qaytarılsın" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold uppercase tracking-wide text-faint", children: psText("Hansı ödənişdən qaytarılsın") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-2 flex flex-wrap gap-2", children: payments.map((p) => {
           const left = p.remainingRefundableMinor ?? 0;
           const active = p.id === paymentId;
@@ -15968,21 +17108,21 @@ function RefundByCodePage() {
               + (active ? "border-gold/60 bg-gold/15 text-cream" : "border-hairline text-muted"),
             children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block font-medium", children: methodLabel(p.method) + " · " + formatMoney(p.amountMinor ?? 0) }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-[11px]", children: left > 0 ? "Qalan: " + formatMoney(left) : "Tam qaytarılıb" })
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-[11px]", children: left > 0 ? psText("Qalan: ") + formatMoney(left) : psText("Tam qaytarılıb") })
             ]
           }, p.id);
         }) })
       ] }),
 
       items.length ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-2xl border border-hairline bg-elevated p-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold uppercase tracking-wide text-faint", children: "Səhv vurulan məhsulu seçin" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold uppercase tracking-wide text-faint", children: psText("Səhv vurulan məhsulu seçin") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-2 divide-y divide-hairline", children: items.map((item) => {
           const qty = picked[item.id] ?? 0;
           const unit = Math.round((item.lineTotalMinor ?? 0) / Math.max(1, item.quantity ?? 1));
           return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-3 py-2", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "truncate text-sm text-cream", children: item.name }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11px] text-faint", children: formatMoney(unit) + " × " + (item.refundableQuantity ?? 0) + " qaytarıla bilər" })
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11px] text-faint", children: formatMoney(unit) + " × " + (item.refundableQuantity ?? 0) + psText(" qaytarıla bilər") })
             ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", className: "touch-target rounded-lg border border-hairline px-3 text-cream", onClick: () => setQty(item, qty - 1), children: "−" }),
@@ -15995,14 +17135,14 @@ function RefundByCodePage() {
 
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-2xl border border-hairline bg-elevated p-4 space-y-3", children: [
         usingLines ? null : /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, {
-          label: "Və ya məbləğ (məhsul seçilməyibsə)",
+          label: psText("Və ya məbləğ (məhsul seçilməyibsə)"),
           value: amountInput,
           type: "text",
           placeholder: (remaining / 100).toFixed(2),
           onChange: setAmountInput
         }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex flex-wrap gap-2", children:
-          ["Səhv vurulub", "Müştəri imtina etdi", "Keyfiyyət problemi", "Sifariş gecikdi"].map((preset) =>
+          [psText("Səhv vurulub"), psText("Müştəri imtina etdi"), psText("Keyfiyyət problemi"), psText("Sifariş gecikdi")].map((preset) =>
             /* @__PURE__ */ jsxRuntimeExports.jsx("button", {
               type: "button",
               onClick: () => setReason(preset),
@@ -16012,17 +17152,17 @@ function RefundByCodePage() {
             }, preset)
           )
         }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Səbəb *", value: reason, onChange: setReason, placeholder: "Nə üçün qaytarılır" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Müdir PIN-i", value: pin, type: "password", onChange: setPin, placeholder: "Tələb olunarsa" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Səbəb *"), value: reason, onChange: setReason, placeholder: psText("Nə üçün qaytarılır") }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Müdir PIN-i"), value: pin, type: "password", onChange: setPin, placeholder: psText("Tələb olunarsa") }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center justify-between gap-3 pt-1", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm text-muted", children: [
-            "Qaytarılacaq: ",
+            psText("Qaytarılacaq: "),
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-base font-semibold text-cream", children: formatMoney(refundMinor) })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, {
             onClick: () => void submit(),
             disabled: busy || !payment || refundMinor <= 0 || !reason.trim(),
-            children: busy ? "Göndərilir…" : "Geri qaytar"
+            children: busy ? psText("Göndərilir…") : psText("Geri qaytar")
           })
         ] })
       ] })
@@ -16046,12 +17186,12 @@ function AppShell() {
   // Only for people whose job this is. An admin gets the same panels from
   // İdarə, which has a door for each; showing both would be one list twice.
   const opsLinks = canAdmin ? [] : [
-    { to: "/operations?tab=sales", label: "Satışlar", icon: CircleDollarSign, show: hasPermission("sales.view") },
-    { to: "/operations?tab=stock", label: "Anbar", icon: PackageOpen, show: hasPermission("inventory.view") },
-    { to: "/operations?tab=goods", label: "Mallar", icon: PackageOpen, show: hasPermission("inventory.view") },
-    { to: "/operations?tab=stocktake", label: "Sayım", icon: ClipboardList, show: hasPermission("inventory.count") },
-    { to: "/operations?tab=purchases", label: "Alışlar", icon: Store, show: hasPermission("suppliers.view") },
-    { to: "/operations?tab=vendors", label: "Partnyorlar", icon: Users, show: hasPermission("suppliers.view") || hasPermission("customers.view") },
+    { to: "/operations?tab=sales", label: psText("Satışlar"), icon: CircleDollarSign, show: hasPermission("sales.view") },
+    { to: "/operations?tab=stock", label: psText("Anbar"), icon: PackageOpen, show: hasPermission("inventory.view") },
+    { to: "/operations?tab=goods", label: psText("Mallar"), icon: PackageOpen, show: hasPermission("inventory.view") },
+    { to: "/operations?tab=stocktake", label: psText("Sayım"), icon: ClipboardList, show: hasPermission("inventory.count") },
+    { to: "/operations?tab=purchases", label: psText("Alışlar"), icon: Store, show: hasPermission("suppliers.view") },
+    { to: "/operations?tab=vendors", label: psText("Partnyorlar"), icon: Users, show: hasPermission("suppliers.view") || hasPermission("customers.view") },
   ];
   const serviceLinks = [
     {
@@ -16096,7 +17236,7 @@ function AppShell() {
             to,
             end: to === "/admin",
             "aria-label": label,
-            title: _psOk ? label : `${label} · Buna icazəniz yoxdur`,
+            title: _psOk ? label : psTemplate([""," · Buna icazəniz yoxdur"], [label]),
             "aria-disabled": _psOk ? void 0 : true,
             onClick: _psOk ? void 0 : (event) => { event.preventDefault(); _psDenied(); },
             className: ({ isActive }) => `ps-nav ${(isActive && _psNavTabMatches(to, location)) || (to === "/admin" && psAdminRoute(location.pathname) && !(location.pathname === "/operations" && new URLSearchParams(location.search).get("tab") === "delivery") /* MANAGEMENT_NAV_ACTIVE */) ? "ps-nav-on" : "ps-nav-off"}`,
@@ -17000,7 +18140,7 @@ function usePrompt() {
   const prompt = reactExports.useCallback(
     (message, options) => {
       resolveRef.current?.(null);
-      setValue("");
+      setValue(options?.value ?? "");
       setPending({ message, ...options });
       return new Promise((resolve) => {
         resolveRef.current = resolve;
@@ -17079,6 +18219,29 @@ function fillTemplate(template, vars) {
 function PsMenuCatalog() {
   const { t, lang } = useI18n();
   const [confirm, confirmDialog] = useConfirm();
+  /* POS_TOUCH_FIXES_1126 */ const [psAskName, psAskDialog] = usePrompt();
+  const psKeepOther = (old, oldAz, name) => (!old || old === oldAz ? name : old);
+  const psRenameModifier = async (mod, group) => {
+    const name = (await psAskName(psText("Əlavənin adı"), { value: mod.nameAz }))?.trim();
+    if (!name || name === mod.nameAz) return;
+    setSaving(true);
+    const res = await window.pos.catalogAdmin.upsertModifier({ id: mod.id, groupId: group.id, nameAz: name, nameTr: psKeepOther(mod.nameTr, mod.nameAz, name), nameEn: psKeepOther(mod.nameEn, mod.nameAz, name), priceDeltaMinor: Number(mod.priceDeltaMinor) || 0, isDefault: mod.isDefault ? 1 : 0, sortOrder: Number(mod.sortOrder) || 0 }, { idempotencyKey: newIdempotencyKey() });
+    setSaving(false);
+    if (!res.success) { toast(res.error.message, "danger"); return; }
+    toast(t.common.save, "success");
+    await loadModifiers();
+  };
+  const psRenameGroup = async (group) => {
+    if (!group) return;
+    const name = (await psAskName(psText("Qrupun adı"), { value: group.nameAz }))?.trim();
+    if (!name || name === group.nameAz) return;
+    setSaving(true);
+    const res = await window.pos.catalogAdmin.upsertModifierGroup({ id: group.id, nameAz: name, nameTr: psKeepOther(group.nameTr, group.nameAz, name), nameEn: psKeepOther(group.nameEn, group.nameAz, name), minSelect: Number(group.minSelect) || 0, maxSelect: Number(group.maxSelect ?? 1), required: group.required ? 1 : 0, multiSelect: group.multiSelect ? 1 : 0, sortOrder: Number(group.sortOrder) || 0 }, { idempotencyKey: newIdempotencyKey() });
+    setSaving(false);
+    if (!res.success) { toast(res.error.message, "danger"); return; }
+    toast(t.common.save, "success");
+    await loadModifiers();
+  };
   const [categories2, setCategories] = reactExports.useState([]);
   const [categoryId, setCategoryId] = reactExports.useState("");
   const [products2, setProducts] = reactExports.useState([]);
@@ -17470,8 +18633,8 @@ function PsMenuCatalog() {
     }
     const sizes=sizeVariants.map(row=>({sizeCm:Number(String(row.size).trim().replace(",",".")),priceMinor:parseMoneyInput(String(row.price))}));
     const psHalfMinor = psHalfRaw.trim() ? parseMoneyInput(psHalfRaw) : 0;
-    if (psHalfRaw.trim() && (psHalfMinor == null || psHalfMinor <= 0)) { toast("Yarım porsiyanın qiymətini düzgün yazın (boş qoysanız yarım porsiya olmaz).", "danger"); return; }
-    if(sizes.some(row=>!Number.isFinite(row.sizeCm)||row.sizeCm<=0||row.sizeCm>(sizeUnit==="sm"?300:100000)||row.priceMinor==null||row.priceMinor<0||(published&&row.priceMinor<=0))||new Set(sizes.map(row=>Math.round(row.sizeCm*100))).size!==sizes.length){toast("Ölçüləri və qiymətləri düzgün yazın. Ölçülər təkrarlanmamalıdır.","danger");return;}
+    if (psHalfRaw.trim() && (psHalfMinor == null || psHalfMinor <= 0)) { toast(psText("Yarım porsiyanın qiymətini düzgün yazın (boş qoysanız yarım porsiya olmaz)."), "danger"); return; }
+    if(sizes.some(row=>!Number.isFinite(row.sizeCm)||row.sizeCm<=0||row.sizeCm>(sizeUnit==="sm"?300:100000)||row.priceMinor==null||row.priceMinor<0||(published&&row.priceMinor<=0))||new Set(sizes.map(row=>Math.round(row.sizeCm*100))).size!==sizes.length){toast(psText("Ölçüləri və qiymətləri düzgün yazın. Ölçülər təkrarlanmamalıdır."),"danger");return;}
     setSaving(true);
     try{
     const payload = {
@@ -17719,7 +18882,7 @@ function PsMenuCatalog() {
           /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { children: t.catalog.products }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("input", { value: productQuery, onChange: (e) => setProductQuery(e.target.value), placeholder: t.catalog.search, className: "ps-catalog-search" }),
           jsxRuntimeExports.jsxs("div", { className: "ps-catalog-actions", children: [
-          categoryId ? jsxRuntimeExports.jsx("button",{type:"button",className:"ps-catalog-existing-btn",disabled:saving,onClick:()=>setCategoryPicker({category:categories2.find(c=>c.id===categoryId)}),children:"+ Hazır məhsul əlavə et"}):null,
+          categoryId ? jsxRuntimeExports.jsx("button",{type:"button",className:"ps-catalog-existing-btn",disabled:saving,onClick:()=>setCategoryPicker({category:categories2.find(c=>c.id===categoryId)}),children:psText("+ Hazır məhsul əlavə et")}):null,
           useAuthStore.getState().hasPermission("inventory.manage") && useAuthStore.getState().hasPermission("catalog.manage") ? jsxRuntimeExports.jsx("button",{type:"button",className:"ps-catalog-menu-btn",onClick:()=>setStockPicker(true),children:psAdminText("+ Anbardan əlavə et","+ Depodan ekle","+ Add from stock")}):null,
         jsxRuntimeExports.jsx("button", { type: "button", className: "ps-catalog-menu-btn", onClick: () => setSetMenu({}), children: psAdminText("+ Menyu yarat", "+ Menü oluştur", "+ Create menu") }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", className: "ps-catalog-new-btn", onClick: () => { setShowLocales(false); startCreate(); }, children: "+ " + t.catalog.newProduct })
@@ -17732,7 +18895,7 @@ function PsMenuCatalog() {
           ] }),
           bulkIds.length ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ps-catalog-bulk-count", children: bulkIds.length + psAdminText(" seçildi", " seçildi", " selected") }) : null,
           bulkIds.length ? /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", className: "ps-catalog-bulk-delete", disabled: saving, onClick: () => void removeSelected(), children: psAdminText("Seçilənləri sil", "Seçilenleri sil", "Delete selected") }) : null,
-          bulkIds.length >= 2 && bulkIds.length <= 24 && useAuthStore.getState().hasPermission("catalog.manage") ? jsxRuntimeExports.jsx(OpsButton,{disabled:saving,onClick:()=>{const chosen=products2.filter(p=>bulkIds.includes(p.id)&&p.categoryId===categoryId);if(chosen.length===bulkIds.length&&chosen.length>=2)setSizeGroup({products:chosen,categoryId});else toast("Birləşdirmək üçün eyni kateqoriyadan məhsulları seçin","danger");},children:"Ölçüləri birləşdir"}) : null,
+          bulkIds.length >= 2 && bulkIds.length <= 24 && useAuthStore.getState().hasPermission("catalog.manage") ? jsxRuntimeExports.jsx(OpsButton,{disabled:saving,onClick:()=>{const chosen=products2.filter(p=>bulkIds.includes(p.id)&&p.categoryId===categoryId);if(chosen.length===bulkIds.length&&chosen.length>=2)setSizeGroup({products:chosen,categoryId});else toast(psText("Birləşdirmək üçün eyni kateqoriyadan məhsulları seçin"),"danger");},children:psText("Ölçüləri birləşdir")}) : null,
           bulkIds.length ? jsxRuntimeExports.jsx(PsCategoryPick, { categories: categories2, value: "", onChange: (v) => void moveSelected(v), blank: psAdminText("Seçilənləri köçür →", "Seçilenleri taşı →", "Move selected →"), className: "ps-catalog-bulk-move", label: psAdminText("Seçilənləri köçür", "Seçilenleri taşı", "Move selected") }) : null
         ] }) : null,
         visibleProducts.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "ps-catalog-empty", children: t.catalog.empty }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
@@ -17779,8 +18942,9 @@ function PsMenuCatalog() {
               /* @__PURE__ */ jsxRuntimeExports.jsx("input", { value: modGroupName, onChange: (e) => setModGroupName(e.target.value), placeholder: t.catalog.newModifierGroup, className: "ps-catalog-search" }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", disabled: saving, onClick: () => void saveModGroup(), className: "ps-catalog-new-btn", children: t.catalog.addGroup })
             ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-2 sm:grid-cols-[10rem_1fr_6rem_auto]", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-2 sm:grid-cols-[10rem_auto_1fr_6rem_auto]", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx("select", { value: modGroupId, onChange: (e) => setModGroupId(e.target.value), className: "ps-catalog-search", children: modifierGroups.map((g) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: g.id, children: localizedName(g, lang) }, g.id)) }),
+              /* POS_TOUCH_FIXES_1126 */ jsxRuntimeExports.jsx("button", { type: "button", disabled: saving || !modGroupId, onClick: () => void psRenameGroup(modifierGroups.find((g) => g.id === modGroupId)), className: "ps-kebab ps-mod-rename", children: psText("Adı dəyiş") }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("input", { value: modName, onChange: (e) => setModName(e.target.value), placeholder: t.catalog.modifierName, className: "ps-catalog-search" }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("input", { value: modPrice, onChange: (e) => setModPrice(e.target.value), inputMode: "decimal", placeholder: t.catalog.price, className: "ps-catalog-search" }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", disabled: saving, onClick: () => void saveModifier(), className: "ps-catalog-new-btn", children: t.catalog.addModifier })
@@ -17790,6 +18954,7 @@ function PsMenuCatalog() {
                 /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { children: mod.nameAz }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-xs text-faint", children: localizedName(group, lang) })
               ] }),
+              /* POS_TOUCH_FIXES_1126 */ jsxRuntimeExports.jsx("button", { type: "button", disabled: saving, className: "ps-kebab ps-mod-rename", onClick: () => void psRenameModifier(mod, group), children: psText("Adı dəyiş") }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", className: "ps-kebab is-danger", onClick: () => void removeModifier(mod.id), children: t.staff.delete })
             ] }, mod.id))) })
           ] })
@@ -17810,13 +18975,13 @@ function PsMenuCatalog() {
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-3", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "w-28 shrink-0", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "aspect-square overflow-hidden rounded-xl border border-hairline bg-elevated", children: /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: resolveProductVisual(editId ?? "", categoryId, imageUrl), alt: "", className: "h-full w-full object-cover" }) }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", disabled: saving, onClick: () => setShowGallery((v) => !v), className: "touch-target mt-2 w-full rounded-xl border border-hairline px-2 py-2 text-xs" + (showGallery ? " ps-gallery-on" : ""), children: "Kataloqdan" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", disabled: saving, onClick: () => void pickProductImage(), className: "touch-target mt-1 w-full rounded-xl border border-hairline px-2 py-2 text-xs", children: "Kompüterdən" }),
-              imageUrl ? jsxRuntimeExports.jsx("button", { type: "button", disabled: saving, onClick: () => { setImageUrl(""); setShowGallery(false); }, className: "touch-target mt-1 w-full rounded-xl border border-hairline px-2 py-2 text-xs text-danger", children: "Şəkli sil" }) : null
+              /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", disabled: saving, onClick: () => setShowGallery((v) => !v), className: "touch-target mt-2 w-full rounded-xl border border-hairline px-2 py-2 text-xs" + (showGallery ? " ps-gallery-on" : ""), children: psText("Kataloqdan") }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", disabled: saving, onClick: () => void pickProductImage(), className: "touch-target mt-1 w-full rounded-xl border border-hairline px-2 py-2 text-xs", children: psText("Kompüterdən") }),
+              imageUrl ? jsxRuntimeExports.jsx("button", { type: "button", disabled: saving, onClick: () => { setImageUrl(""); setShowGallery(false); }, className: "touch-target mt-1 w-full rounded-xl border border-hairline px-2 py-2 text-xs text-danger", children: psText("Şəkli sil") }) : null
             ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0 flex-1 space-y-2", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "block text-sm", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: "Ad (AZ)" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: psText("Ad (AZ)") }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx("input", { value: nameAz, onChange: (e) => setNameAz(e.target.value), className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2.5 text-cream outline-none focus:border-gold/50" })
               ] }),
               /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "block text-sm", children: [
@@ -17824,54 +18989,54 @@ function PsMenuCatalog() {
                 /* @__PURE__ */ jsxRuntimeExports.jsx("input", { value: priceRaw, onChange: (e) => setPriceRaw(e.target.value), inputMode: "decimal", placeholder: "0.00", className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2.5 text-cream outline-none focus:border-gold/50" })
               ] }),
               sizeVariants.length ? null : jsxRuntimeExports.jsxs("label", { className: "block text-sm", children: [
-                jsxRuntimeExports.jsx("span", { className: "text-faint", children: "Yarım porsiya qiyməti (₼)" }),
-                jsxRuntimeExports.jsx("input", { value: psHalfRaw, onChange: (e) => setPsHalfRaw(e.target.value), inputMode: "decimal", placeholder: "Boş: yarım porsiya yoxdur", "aria-label": "Yarım porsiya qiyməti", className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2.5 text-cream outline-none focus:border-gold/50" }),
-                jsxRuntimeExports.jsx("span", { className: "mt-1 block text-xs text-muted", children: "Satışda «1 porsiya / Yarım porsiya» seçilir. Anbardan reseptin yarısı silinir." })
+                jsxRuntimeExports.jsx("span", { className: "text-faint", children: psText("Yarım porsiya qiyməti (₼)") }),
+                jsxRuntimeExports.jsx("input", { value: psHalfRaw, onChange: (e) => setPsHalfRaw(e.target.value), inputMode: "decimal", placeholder: psText("Boş: yarım porsiya yoxdur"), "aria-label": psText("Yarım porsiya qiyməti"), className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2.5 text-cream outline-none focus:border-gold/50" }),
+                jsxRuntimeExports.jsx("span", { className: "mt-1 block text-xs text-muted", children: psText("Satışda «1 porsiya / Yarım porsiya» seçilir. Anbardan reseptin yarısı silinir.") })
               ] })
             ] })
           ] }),
-          showGallery ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "ps-gallery", role: "listbox", "aria-label": "Şəkil kataloqu", children: psBuiltinVisualKeys().map((key) => /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", role: "option", "aria-selected": imageUrl === "builtin:" + key, className: "ps-gallery-item" + (imageUrl === "builtin:" + key ? " is-on" : ""), onClick: () => { setImageUrl("builtin:" + key); setShowGallery(false); }, children: /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: psBuiltinVisual("builtin:" + key), alt: "", loading: "lazy" }) }, key)) }) : null,
+          showGallery ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "ps-gallery", role: "listbox", "aria-label": psText("Şəkil kataloqu"), children: psBuiltinVisualKeys().map((key) => /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", role: "option", "aria-selected": imageUrl === "builtin:" + key, className: "ps-gallery-item" + (imageUrl === "builtin:" + key ? " is-on" : ""), onClick: () => { setImageUrl("builtin:" + key); setShowGallery(false); }, children: /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: psBuiltinVisual("builtin:" + key), alt: "", loading: "lazy" }) }, key)) }) : null,
           /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "flex items-center gap-3 rounded-xl border border-hairline px-3 py-2 text-sm", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "checkbox", checked: published, onChange: (e) => setPublished(e.target.checked), className: "h-4 w-4" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Menyuda yayımla" })
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: psText("Menyuda yayımla") })
           ] }),
           jsxRuntimeExports.jsx(PsDishCategory, { categories: categories2, value: productCategoryId || categoryId, onChange: setProductCategoryId }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "block text-sm", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: "Hansı printerdən çıxsın" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: psText("Hansı printerdən çıxsın") }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("select", { value: printerStation, onChange: (e) => setPrinterStation(e.target.value), className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2.5 text-cream", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: mainKitchenName ? mainKitchenName + " (əsas mətbəx)" : "Mətbəx (əsas)" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: mainKitchenName ? mainKitchenName + psText(" (əsas mətbəx)") : psText("Mətbəx (əsas)") }),
               ...psExtraKitchenPrinters(kitchenPrinters).map((p) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: p.id, children: p.name }, p.id))
             ] })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", onClick: () => setShowLocales((v) => !v), className: "touch-target text-left text-sm text-muted", children: t.catalog.moreLocales }),
           showLocales ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-2", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "block text-sm", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: "Ad (TR)" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: psText("Ad (TR)") }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("input", { value: nameTr, onChange: (e) => setNameTr(e.target.value), className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream" })
             ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "block text-sm", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: "Ad (EN)" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: psText("Ad (EN)") }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("input", { value: nameEn, onChange: (e) => setNameEn(e.target.value), className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream" })
             ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "block text-sm", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: "Təsvir" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: psText("Təsvir") }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("textarea", { value: descriptionAz, onChange: (e) => setDescriptionAz(e.target.value), rows: 2, className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream" })
             ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-2 gap-2", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "block text-sm", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: "Stansiya" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: psText("Stansiya") }),
                 /* @__PURE__ */ jsxRuntimeExports.jsxs("select", { value: station, onChange: (e) => setStation(e.target.value), className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-2 py-2 text-cream", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "kitchen", children: "Mətbəx" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "bar", children: "Bar" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "hookah", children: "Qəlyan" })
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "kitchen", children: psText("Mətbəx") }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "bar", children: psText("Bar") }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "hookah", children: psText("Qəlyan") })
                 ] })
               ] }),
               /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "block text-sm", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: "Kurs" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: psText("Kurs") }),
                 /* @__PURE__ */ jsxRuntimeExports.jsxs("select", { value: course, onChange: (e) => setCourse(e.target.value), className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-2 py-2 text-cream", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "main", children: "Əsas" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "starter", children: "Başlanğıc" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "drink", children: "İçki" })
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "main", children: psText("Əsas") }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "starter", children: psText("Başlanğıc") }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "drink", children: psText("İçki") })
                 ] })
               ] })
             ] }),
@@ -17882,7 +19047,8 @@ function PsMenuCatalog() {
         ] })
       ] })
     ] }) : null,
-    confirmDialog
+    confirmDialog,
+    psAskDialog
   ] });
 }
 
@@ -18023,7 +19189,7 @@ function AdminGiftsPage() {
               ":",
               " ",
               /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: campaign.minOrderMinor ?? 0, className: "text-gold" }),
-              campaign.note ? ` · ${campaign.note}` : ""
+              campaign.note ? psTemplate([" · ",""], [campaign.note]) : ""
             ] })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -18142,7 +19308,7 @@ function AdminReportsPage() {
             className: "rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning",
             children: [
               b.message,
-              b.count != null ? ` (${b.count})` : ""
+              b.count != null ? psTemplate([" (",")"], [b.count]) : ""
             ]
           },
           b.code
@@ -18184,7 +19350,7 @@ function AdminReportsPage() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-warning", children: t.reportsAdmin.blockers }),
         visibleBlockers.map((b) => /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm text-muted", children: [
           b.message,
-          b.count != null ? ` (${b.count})` : ""
+          b.count != null ? psTemplate([" (",")"], [b.count]) : ""
         ] }, b.code))
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 text-sm text-muted", children: t.reportsAdmin.zConfirm }),
@@ -18278,167 +19444,114 @@ function _psPermGroupAz(group) {
   return _PS_PERM_GROUP_AZ[group] || group;
 }
 function _psPermAz(perm) {
+  if (perm.key === "order.kitchen.send") {
+    const labels = {
+      az: ["Telefondan birbaşa mətbəxə göndərmək", "Kassanı gözləmədən Personal tətbiqindən mətbəxə sifariş göndərmək"],
+      tr: ["Telefondan doğrudan mutfağa gönderme", "Kasayı beklemeden personel uygulamasından mutfağa sipariş gönderme"],
+      en: ["Send directly to the kitchen from a phone", "Send orders from the staff app without waiting for the till"]
+    };
+    const [label, hint] = labels[document.documentElement.lang] || labels.az;
+    return { label, hint };
+  }
   const hit = _PS_PERM_AZ[perm.key];
   return hit ? { label: hit[0], hint: hit[1] } : { label: perm.key, hint: perm.description };
 }
 function RolePermissionsPanel() {
-  const [catalogue, setCatalogue] = reactExports.useState(null);
-  const [roles, setRoles] = reactExports.useState([]);
-  const [selected, setSelected] = reactExports.useState(null);
-  const [draft, setDraft] = reactExports.useState([]);
-  const [name, setName] = reactExports.useState("");
-  const [busy, setBusy] = reactExports.useState(false);
-  const [denied, setDenied] = reactExports.useState(false);
-
-  const load = reactExports.useCallback(async () => {
-    const [cat, list] = await Promise.all([
-      window.pos.roles.catalogue(),
-      window.pos.roles.list()
-    ]);
-    // A cashier opening this page is not an error worth shouting about; the
-    // panel simply does not belong to them.
-    if (!cat.success || !list.success) {
-      setDenied(true);
-      return;
-    }
-    setCatalogue(Object.fromEntries(Object.entries(cat.data.groups ?? {}).filter(([g]) => g !== "reservations" && g !== "schedule")
-      .map(([g, list]) => [g, (list ?? []).filter((p) => p.key !== "customers.loyalty")])));
-    setRoles(list.data.roles ?? []);
-  }, []);
-
-  reactExports.useEffect(() => {
-    void load();
-  }, [load]);
-
-  const open = (role) => {
-    setSelected(role);
-    setName(role ? role.name : "");
-    setDraft(role ? [...(role.permissions ?? [])] : []);
+  const h=psH,{t}=useI18n();
+  const [catalogue,setCatalogue]=reactExports.useState(null),[roles,setRoles]=reactExports.useState([]);
+  const [selected,setSelected]=reactExports.useState(null),[draft,setDraft]=reactExports.useState([]),[name,setName]=reactExports.useState('');
+  const [creating,setCreating]=reactExports.useState(false),[editingName,setEditingName]=reactExports.useState(false);
+  const [busy,setBusy]=reactExports.useState(false),[denied,setDenied]=reactExports.useState(false),[error,setError]=reactExports.useState('');
+  const [query,setQuery]=reactExports.useState('');
+  const prefix=reactExports.useId(),nameInput=reactExports.useRef(null);
+  const select=role=>{
+    setSelected(role);setName(role?.name||'');setDraft([...(role?.permissions||[])]);
+    setCreating(!role);setEditingName(!role||!!role.custom);setQuery('');setError('');
   };
-
-  const toggle = (key) => {
-    setDraft((prev) => prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]);
+  const load=reactExports.useCallback(async preferred=>{
+    try{
+      const [cat,list]=await Promise.all([window.pos.roles.catalogue(),window.pos.roles.list()]);
+      if(!cat.success||!list.success){
+        const failure=!cat.success?cat:list;
+        if(/PERMISSION|FORBIDDEN|ACCESS_DENIED/.test(failure.error?.code||'')){setDenied(true);return;}
+        throw Error(failure.error?.message||t.common.error);
+      }
+      setCatalogue(Object.fromEntries(Object.entries(cat.data.groups??{}).filter(([g])=>g!=='reservations'&&g!=='schedule')
+        .map(([g,perms])=>[g,(perms??[]).filter(p=>p.key!=='customers.loyalty')])));
+      const next=list.data.roles??[];setRoles(next);setError('');
+      select(next.find(r=>r.id===preferred)||next[0]||null);
+    }catch(e){setError(e?.message||t.common.error);}
+  },[t.common.error]);
+  reactExports.useEffect(()=>{void load();},[load]);
+  reactExports.useEffect(()=>{if(editingName)nameInput.current?.focus();},[editingName]);
+  const admin=selected?.id==='role-administrator';
+  const toggle=key=>{if(!admin&&!busy)setDraft(prev=>prev.includes(key)?prev.filter(k=>k!==key):[...prev,key]);};
+  const save=async()=>{
+    if(busy||admin)return;
+    if(!name.trim()){setError(psText('Rol adı tələb olunur'));nameInput.current?.focus();return;}
+    setBusy(true);setError('');
+    try{
+      const res=await window.pos.roles.save({id:selected?.id,name:name.trim(),rank:selected?.rank??10,permissions:draft});
+      if(!res.success)throw Error(res.error?.message||t.common.error);
+      toast(psText('Səlahiyyətlər saxlanıldı — işçilər növbəti girişdə tətbiq edir'),'success');
+      const wanted=selected?.id||res.data?.role?.id||res.data?.id;
+      await load(wanted);
+    }catch(e){setError(e?.message||t.common.error);}finally{setBusy(false);}
   };
-
-  const save = async () => {
-    if (!name.trim()) {
-      toast("Rol adı tələb olunur", "danger");
-      return;
-    }
-    setBusy(true);
-    const res = await window.pos.roles.save({
-      id: selected?.id,
-      name: name.trim(),
-      rank: selected?.rank ?? 10,
-      permissions: draft
-    });
-    setBusy(false);
-    if (!res.success) {
-      toast(res.error.message, "danger");
-      return;
-    }
-    toast("Səlahiyyətlər saxlanıldı — işçilər növbəti girişdə tətbiq edir", "success");
-    setSelected(null);
-    await load();
+  const remove=async()=>{
+    if(busy||admin||!selected?.custom)return;
+    setBusy(true);setError('');
+    try{const res=await window.pos.roles.remove(selected.id);if(!res.success)throw Error(res.error?.message||t.common.error);toast(psText('Rol silindi'),'success');await load();}
+    catch(e){setError(e?.message||t.common.error);}finally{setBusy(false);}
   };
-
-  const remove = async (role) => {
-    const res = await window.pos.roles.remove(role.id);
-    if (!res.success) {
-      toast(res.error.message, "danger");
-      return;
-    }
-    toast("Rol silindi", "success");
-    setSelected(null);
-    await load();
-  };
-
-  if (denied) return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "glass mt-6 rounded-2xl p-5", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-lg text-cream", children: "Rollar və səlahiyyətlər" }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-sm text-muted", children: "Bu bölmə sizin hesabınıza açıq deyil — administratordan roles.manage səlahiyyəti istəyin." })
-  ] });
-  if (!catalogue) return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "glass mt-6 rounded-2xl p-5 text-sm text-muted", children: "Rollar yüklənir…" });
-
-  const admin = selected?.id === "role-administrator";
-
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "glass mt-6 rounded-2xl p-5", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "flex items-center gap-2 font-display text-lg text-cream", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(ShieldAlert, { className: "h-4 w-4 text-gold" }),
-      "Rollar və səlahiyyətlər"
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-sm text-muted", children: "Rol seçin və hər səlahiyyəti açıb-bağlayın. Dəyişiklik hər işçinin növbəti girişində qüvvəyə minir." }),
-
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 flex flex-wrap gap-2", children: [
-      roles.map((role) => /* @__PURE__ */ jsxRuntimeExports.jsxs("button", {
-        type: "button",
-        onClick: () => open(role),
-        className: selected?.id === role.id
-          ? "rounded-xl border border-gold/50 bg-gold/15 px-3 py-2 text-sm text-gold"
-          : "rounded-xl border border-hairline px-3 py-2 text-sm text-muted hover:text-cream",
-        children: [psRoleLabel(role.name), /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "ml-2 text-xs text-faint", children: ["(", role.staffCount, ")"] })]
-      }, role.id)),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("button", {
-        type: "button",
-        onClick: () => open(null),
-        className: "rounded-xl border border-dashed border-gold/40 px-3 py-2 text-sm text-gold",
-        children: "+ Yeni rol"
-      })
-    ] }),
-
-    selected !== null || name !== "" ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 space-y-3 rounded-xl border border-hairline p-4", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "block text-sm", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs uppercase tracking-wide text-faint", children: "Rolun adı" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("input", {
-          value: name,
-          disabled: admin,
-          onChange: (e) => setName(e.target.value),
-          className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream outline-none focus:border-gold/40 disabled:opacity-40"
-        })
-      ] }),
-
-      admin ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-gold/80", children: "Administrator həmişə bütün səlahiyyətlərə malikdir — bu, bu ekranda edilən səhvi geri qaytarmağın yeganə yoludur." }) : null,
-
-      Object.keys(catalogue).sort().map((group) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-1", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs uppercase tracking-wide text-gold-dim", children: _psPermGroupAz(group) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid gap-1 sm:grid-cols-2", children: catalogue[group].map((perm) => /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "flex items-start gap-2 rounded-lg px-2 py-1.5 text-sm text-cream hover:bg-elevated/60", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("input", {
-            type: "checkbox",
-            disabled: admin,
-            checked: admin || draft.includes(perm.key),
-            onChange: () => toggle(perm.key),
-            className: "mt-0.5 shrink-0"
-          }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "min-w-0", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block truncate", children: _psPermAz(perm).label }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-xs text-faint", children: _psPermAz(perm).hint }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-[10px] text-faint/60", children: perm.key })
-          ] })
-        ] }, perm.key)) })
-      ] }, group)),
-
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap gap-2", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("button", {
-          type: "button",
-          disabled: busy || admin,
-          onClick: () => void save(),
-          className: "touch-target rounded-xl border border-gold/40 bg-gold/15 px-4 py-2 text-sm text-gold disabled:opacity-40",
-          children: busy ? "Saxlanılır…" : "Saxla"
-        }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("button", {
-          type: "button",
-          onClick: () => { setSelected(null); setName(""); setDraft([]); },
-          className: "touch-target rounded-xl border border-hairline px-4 py-2 text-sm text-muted",
-          children: "Bağla"
-        }),
-        selected?.custom ? /* @__PURE__ */ jsxRuntimeExports.jsx("button", {
-          type: "button",
-          onClick: () => void remove(selected),
-          className: "touch-target rounded-xl border border-danger/50 px-4 py-2 text-sm text-danger",
-          children: "Rolu sil"
-        }) : null
-      ] })
-    ] }) : null
-  ] });
+  if(denied)return null;
+  if(!catalogue)return h('section',{className:'ps-role-workspace'},h('p',{role:error?'alert':'status'},error||psText('Rollar yüklənir…')),error&&h('button',{className:'ps-role-button',onClick:()=>void load()},t.common.retry));
+  const original=selected?.permissions||[];
+  const dirty=creating||name!==(selected?.name||'')||draft.length!==original.length||draft.some(key=>!original.includes(key));
+  const ordered=['order','payment','cash','sales','inventory','catalog','recipes','kds','tables','delivery','users','salary','reports'];
+  const groups=Object.keys(catalogue).filter(g=>catalogue[g].length).sort((a,b)=>{
+    const i=ordered.indexOf(a),j=ordered.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b);
+  });
+  const normalize=value=>String(value).normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase('az').replace(/ı/g,'i');
+  const needle=normalize(query.trim());
+  const label=p=>{const text=_psPermAz(p);return {label:psText(text.label),hint:psText(text.hint||'')};};
+  const shown=groups.map(group=>[group,catalogue[group].filter(p=>!needle||normalize([psText(_psPermGroupAz(group)),label(p).label,label(p).hint,p.key].join(' ')).includes(needle))]).filter(([,perms])=>perms.length);
+  const total=Object.values(catalogue).flat().length,enabled=admin?total:Object.values(catalogue).flat().filter(p=>draft.includes(p.key)).length;
+  return h('section',{className:'ps-role-workspace'},
+    h('header',{className:'ps-role-intro'},h(PsStaffModuleIcon,{name:'license'}),h('div',null,h('h2',null,psText('Rollar və səlahiyyətlər')),h('p',null,psText('Rol seçin və hər səlahiyyəti açıb-bağlayın. Dəyişiklik hər işçinin növbəti girişində qüvvəyə minir.')))),
+    h('div',{className:'ps-role-layout'},
+      h('aside',{className:'ps-role-rail'},h('div',{className:'ps-role-choices','aria-label':psText('Rollar və səlahiyyətlər')},roles.map(role=>h('button',{
+        key:role.id,type:'button','data-role-id':role.id,'aria-pressed':selected?.id===role.id&&!creating,disabled:busy,onClick:()=>select(role)
+      },h(PsStaffModuleIcon,{name:psRoleModule(role.name)}),h('span',{className:'ps-role-choice-name'},psRoleLabel(role.name)),h('span',{className:'ps-role-staff-count'},role.staffCount??0)))),
+        h('button',{type:'button',className:'ps-role-add','aria-pressed':creating,disabled:busy,onClick:()=>select(null)},h('span',{'aria-hidden':true},'+'),psText('+ Yeni rol').replace(/^\+\s*/,''))),
+      h('div',{className:'ps-role-main'},
+        h('header',{className:'ps-role-editor-heading'},h('div',{className:'ps-role-editor-title'},h(PsStaffModuleIcon,{name:psRoleModule(selected?.name)}),h('div',null,
+          h('h3',null,creating?psText('+ Yeni rol').replace(/^\+\s*/,''):psRoleLabel(selected?.name||'')),
+          h('span',{className:'ps-role-member-label'},(selected?.staffCount??0)+psText(' işçi')))),
+          h('div',{className:'ps-role-summary'},h(ShieldGlyph,null),h('strong',null,enabled+' / '+total),h('span',null,psText('Səlahiyyətlər')))),
+        h('div',{className:'ps-role-tools'},
+          h('div',{className:'ps-role-search'},h('span',{className:'ps-role-search-glyph','aria-hidden':true},'⌕'),h('input',{type:'search',value:query,onChange:e=>setQuery(e.target.value),placeholder:t.common.search,'aria-label':t.common.search})),
+          !admin&&!editingName&&h('button',{type:'button',className:'ps-role-button',disabled:busy,onClick:()=>setEditingName(true),'aria-expanded':editingName,'aria-controls':prefix+'-name'},psText('Redaktə et'))),
+        editingName&&h('label',{className:'ps-role-name',htmlFor:prefix+'-name'},h('span',null,psText('Rolun adı')),h('input',{id:prefix+'-name',ref:nameInput,value:name,disabled:busy||admin,onChange:e=>setName(e.target.value),autoComplete:'off'})),
+        error&&h('p',{className:'ps-role-error',role:'alert'},error),
+        admin&&h('p',{className:'ps-role-admin-note'},h(ShieldGlyph,null),psText('Administrator həmişə bütün səlahiyyətlərə malikdir — bu, bu ekranda edilən səhvi geri qaytarmağın yeganə yoludur.')),
+        h('div',{className:'ps-permission-groups'},shown.map(([group,perms])=>{
+          const active=admin?catalogue[group].length:catalogue[group].filter(p=>draft.includes(p.key)).length;
+          return h('details',{key:(selected?.id||'new')+'-'+group+'-'+!!needle,className:'ps-permission-group','data-permission-group':group,open:needle?true:undefined},
+            h('summary',null,h(PsStaffModuleIcon,{name:psPermissionModule(group)}),h('span',{className:'ps-permission-group-name'},psText(_psPermGroupAz(group))),
+              h('span',{className:'ps-permission-count'+(active?' is-enabled':'')},active+' / '+catalogue[group].length),h('span',{className:'ps-permission-chevron','aria-hidden':true},'⌄')),
+            h('div',{className:'ps-permission-rows'},perms.map(perm=>{const text=label(perm),checked=admin||draft.includes(perm.key);return h('label',{
+              key:perm.key,className:'ps-permission-row'+(checked?' is-checked':''),htmlFor:prefix+'-'+perm.key
+            },h('span',{className:'ps-permission-copy'},h('strong',null,text.label),text.hint&&h('small',null,text.hint)),h('input',{
+              id:prefix+'-'+perm.key,type:'checkbox',disabled:admin||busy,checked,onChange:()=>toggle(perm.key),'data-permission':perm.key,'aria-label':text.label
+            }));})));
+        })),
+        !shown.length&&h('p',{className:'ps-role-empty',role:'status'},t.common.noResults),
+        h('footer',{className:'ps-role-actions'},h('span',{className:'ps-role-action-caption'},h(ShieldGlyph,null),psRoleLabel(selected?.name||name)||psText('Rolun adı')),
+          selected?.custom&&h('button',{type:'button',className:'ps-role-button is-danger',disabled:busy,onClick:()=>void remove()},psText('Rolu sil')),
+          h('button',{type:'button',className:'ps-role-button',disabled:busy,onClick:()=>creating?select(roles[0]||null):select(selected)},psText('Bağla')),
+          h('button',{type:'button',className:'ps-role-button is-primary',disabled:busy||admin||!dirty,onClick:()=>void save()},busy?t.common.saving:t.common.save))
+      )));
 }
 const _PS_ROLE_AZ = {
   waiter: "Ofisiant",
@@ -18494,7 +19607,7 @@ function PsStaffPage() {
       const res = await window.pos.delivery.saveCourier({ name: fullName.trim(), phone: psPhone.trim() });
       setBusy(false);
       if (!res.success) { toast(res.error.message, "danger"); return; }
-      toast("Kuryer əlavə olundu. Çatdırılmada seçmək olar.", "success");
+      toast(psText("Kuryer əlavə olundu. Çatdırılmada seçmək olar."), "success");
       setFullName(""); setPsPhone(""); setRole("waiter");
       return;
     }
@@ -18510,7 +19623,7 @@ function PsStaffPage() {
       return;
     }
     const created = res.data;
-    toast(`${t.staff.created}${created.code ? ` (#${created.code})` : ""}`, "success");
+    toast(psTemplate(["","",""], [t.staff.created, created.code ? ` (#${created.code})` : ""]), "success");
     setFullName("");
     setPin("");
     setRole("waiter");
@@ -18533,7 +19646,7 @@ function PsStaffPage() {
   };
   const active = users.filter((u) => u.active === 1 || u.active === true);
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "ps-staff-directory", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "font-display text-2xl text-cream", children: "Giriş hesabı və vəzifə" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "font-display text-2xl text-cream", children: psText("Giriş hesabı və vəzifə") }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-sm text-muted", children: psAdminText("Heyəti, vəzifələri və giriş səlahiyyətlərini idarə edin.", "Ekibi, görevleri ve erişim izinlerini yönetin.", "Manage your team, roles and access permissions.") }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "ps-staff-columns", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs(
@@ -18547,7 +19660,7 @@ function PsStaffPage() {
           children: [
             /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "flex items-center gap-2 font-display text-lg text-cream", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx(UserPlus, { className: "h-4 w-4 text-gold" }),
-              "Yeni işçi"
+              psText("Yeni işçi")
             ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "mt-4 block text-sm", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: t.staff.fullName }),
@@ -18562,7 +19675,7 @@ function PsStaffPage() {
               )
             ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "mt-3 block text-sm", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: role === "courier" ? "Telefon" : t.staff.pin }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: role === "courier" ? psText("Telefon") : t.staff.pin }),
               /* @__PURE__ */ jsxRuntimeExports.jsx(
                 "input",
                 {
@@ -18579,7 +19692,7 @@ function PsStaffPage() {
               )
             ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "mt-3 block text-sm", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: "Vəzifə" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-faint", children: psText("Vəzifə") }),
               /* @__PURE__ */ jsxRuntimeExports.jsx(
                 "select",
                 {
@@ -18591,7 +19704,7 @@ function PsStaffPage() {
                   )
                 }
               ),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-1 block text-xs text-faint", children: role === "courier" ? "Kuryer kassaya daxil olmur: PIN lazım deyil, çatdırılma sifarişində seçilir. Siyahı: İdarə → Çatdırılma." : "Vəzifənin icazələri «Səlahiyyətlər» vərəqində təyin olunur." })
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-1 block text-xs text-faint", children: role === "courier" ? psText("Kuryer kassaya daxil olmur: PIN lazım deyil, çatdırılma sifarişində seçilir. Siyahı: İdarə → Çatdırılma.") : psText("Vəzifənin icazələri «Səlahiyyətlər» vərəqində təyin olunur.") })
             ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsx(
               "button",
@@ -18722,7 +19835,7 @@ function AdminTablesPage() {
     const sortOrder = current?.sortOrder ?? Math.max(0, ...areaTables.map((table) => table.sortOrder ?? 0)) + 1;
     setBusy(true);
     const payload = {
-      label: psTableLabel.trim() || current?.label || `Masa ${sortOrder}`,
+      label: psTableLabel.trim() || current?.label || psTemplate(["Masa ",""], [sortOrder]),
       areaId,
       seats,
       depositMinor: Math.max(0, Math.round((Number(String(psTableDeposit).replace(",", ".")) || 0) * 100)),
@@ -18820,7 +19933,7 @@ function AdminTablesPage() {
                 setAreaName(area.nameAz);
               },
               className: "rounded-lg px-3 py-2 text-xs text-muted hover:text-cream",
-              children: t.adminTables.editArea || t.adminTables.renameArea || "Zalı redaktə et"
+              children: t.adminTables.editArea || t.adminTables.renameArea || psText("Zalı redaktə et")
             }
           ),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -18838,7 +19951,7 @@ function AdminTablesPage() {
       /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "glass space-y-4 rounded-2xl p-5", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-lg text-cream", children: t.adminTables.tables }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-2 sm:grid-cols-[1fr_5rem_7rem_auto]", children: [
-          jsxRuntimeExports.jsx("input", { value: psTableLabel, maxLength: 60, "aria-label": "Masanın adı", onChange: (e) => setPsTableLabel(e.target.value), placeholder: editTableId ? areaTables.find((table) => table.id === editTableId)?.label : `Masa ${Math.max(0, ...areaTables.map((table) => table.sortOrder ?? 0)) + 1}`, className: "rounded-xl border border-hairline bg-elevated px-3 py-3 text-cream outline-none focus:border-gold/50" }),
+          jsxRuntimeExports.jsx("input", { value: psTableLabel, maxLength: 60, "aria-label": psText("Masanın adı"), onChange: (e) => setPsTableLabel(e.target.value), placeholder: editTableId ? areaTables.find((table) => table.id === editTableId)?.label : psTemplate(["Masa ",""], [Math.max(0, ...areaTables.map((table) => table.sortOrder ?? 0)) + 1]), className: "rounded-xl border border-hairline bg-elevated px-3 py-3 text-cream outline-none focus:border-gold/50" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
             "input",
             {
@@ -18849,7 +19962,7 @@ function AdminTablesPage() {
               className: "rounded-xl border border-hairline bg-elevated px-3 py-3 text-cream outline-none focus:border-gold/50"
             }
           ),
-          jsxRuntimeExports.jsx("input", { value: psTableDeposit, inputMode: "decimal", "aria-label": "Depozit (₼)", title: "Minimum məbləğ: hesab bundan azdırsa, fərq “Depozitdən qalan” kimi əlavə olunur", onChange: (e) => setPsTableDeposit(e.target.value), placeholder: "Depozit ₼", className: "rounded-xl border border-hairline bg-elevated px-3 py-3 text-cream outline-none focus:border-gold/50" }),
+          jsxRuntimeExports.jsx("input", { value: psTableDeposit, inputMode: "decimal", "aria-label": psText("Depozit (₼)"), title: psText("Minimum məbləğ: hesab bundan azdırsa, fərq “Depozitdən qalan” kimi əlavə olunur"), onChange: (e) => setPsTableDeposit(e.target.value), placeholder: psText("Depozit ₼"), className: "rounded-xl border border-hairline bg-elevated px-3 py-3 text-cream outline-none focus:border-gold/50" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
             "button",
             {
@@ -18868,8 +19981,8 @@ function AdminTablesPage() {
               t.tables.guests,
               ": ",
               table.seats,
-              table.depositMinor ? " · depozit " + formatMoney(table.depositMinor) : "",
-              table.orderId ? ` · ${table.status}` : ""
+              table.depositMinor ? psText(" · depozit ") + formatMoney(table.depositMinor) : "",
+              table.orderId ? psTemplate([" · ",""], [table.status]) : ""
             ] })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -18884,7 +19997,7 @@ function AdminTablesPage() {
                 setAreaId(table.areaId);
               },
               className: "rounded-lg px-3 py-2 text-xs text-muted hover:text-cream",
-              children: "Redaktə et"
+              children: psText("Redaktə et")
             }
           ),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -19439,7 +20552,7 @@ function DashboardPage() {
     link.download = `hesabat-${day}-${start.replace(":", "")}-${end.replace(":", "")}.csv`;
     link.click();
     URL.revokeObjectURL(url);
-    toast(`${t.dashboard.exported} · ${describeRange(span2.from, span2.to)}`, "success");
+    toast(psTemplate([""," · ",""], [t.dashboard.exported, describeRange(span2.from, span2.to)]), "success");
   };
   const resetToWholeDay = () => {
     setStart("00:00");
@@ -19556,7 +20669,7 @@ function DashboardPage() {
                 Metric,
                 {
                   icon: ReceiptText,
-                  label: `${t.dashboard.openOrders} · ${t.dashboard.liveNow}`,
+                  label: psTemplate([""," · ",""], [t.dashboard.openOrders, t.dashboard.liveNow]),
                   value: String(openOrders),
                   accent: "info"
                 }
@@ -19740,7 +20853,7 @@ function DashboardPage() {
                   range.sales.refundMinor > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx(
                     Row$3,
                     {
-                      label: `${t.dashboard.refunds} (${range.sales.refundCount})`,
+                      label: psTemplate([""," (",")"], [t.dashboard.refunds, range.sales.refundCount]),
                       minor: range.sales.refundMinor,
                       tone: "warning"
                     }
@@ -19757,7 +20870,7 @@ function DashboardPage() {
                   range.sales.byMethod.filter((m) => m.totalMinor > 0).length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "py-2 text-muted", children: t.common.noResults }) : range.sales.byMethod.filter((m) => m.totalMinor > 0).map((m) => /* @__PURE__ */ jsxRuntimeExports.jsx(
                     Row$3,
                     {
-                      label: `${methodLabel(m.method, t)}${m.count ? ` (${m.count})` : ""}`,
+                      label: psTemplate(["","",""], [methodLabel(m.method, t), m.count ? ` (${m.count})` : ""]),
                       minor: m.totalMinor
                     },
                     m.method
@@ -19813,7 +20926,7 @@ function DashboardPage() {
             children: [
               /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between", children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-2xl text-cream", children: t.dashboard.topProducts }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "rounded-full bg-gold/12 px-2.5 py-1 text-[11px] font-semibold text-gold", children: "Top 5" })
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "rounded-full bg-gold/12 px-2.5 py-1 text-[11px] font-semibold text-gold", children: psText("Top 5") })
               ] }),
               top.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "py-8 text-sm text-muted", children: t.common.noResults }) : /* @__PURE__ */ jsxRuntimeExports.jsx("ol", { className: "mt-3 divide-y divide-hairline", children: top.map((product, index) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
                 "li",
@@ -19825,7 +20938,7 @@ function DashboardPage() {
                       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "truncate text-sm font-medium text-cream", children: product.name ?? localizedName(product, lang) }),
                       /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-0.5 text-[11px] text-faint", children: [
                         product.quantity,
-                        " porsiya"
+                        psText(" porsiya")
                       ] })
                     ] }),
                     /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: product.revenueMinor, className: "text-sm font-semibold text-gold-light" })
@@ -19872,7 +20985,7 @@ function DashboardPage() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-warning", children: t.reportsAdmin.blockers }),
         blockers.map((blocker) => /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm text-muted", children: [
           blocker.message,
-          blocker.count != null ? ` (${blocker.count})` : ""
+          blocker.count != null ? psTemplate([" (",")"], [blocker.count]) : ""
         ] }, blocker.code))
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 text-sm text-muted", children: t.reportsAdmin.zConfirm }),
@@ -19913,7 +21026,7 @@ function Row$3({
   ] });
 }
 function methodLabel(method, t) {
-  if (method === "account") return "Nisyə (partnyor borcu)";
+  if (method === "account") return psText("Nisyə (partnyor borcu)");
   if (method === "cash") return t.payment.cash;
   if (method === "card") return t.payment.card;
   return method;
@@ -19985,31 +21098,31 @@ function DiagnosticsPage() {
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("header", { className: "mb-8", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs uppercase tracking-[0.4em] text-gold-dim", children: "possistem" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "mt-2 font-display text-3xl text-gradient-gold", children: "Sistem diaqnostikası" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "mt-2 font-display text-3xl text-gradient-gold", children: psText("Sistem diaqnostikası") }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "gold-rule mt-4 w-40 opacity-50" })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "glass mb-6 rounded-2xl p-6", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-5 flex items-center justify-between gap-4", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx(Server, { className: "h-5 w-5 text-gold" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-lg", children: "POS nüvəsi" })
+              /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-lg", children: psText("POS nüvəsi") })
             ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: `rounded-full border px-3 py-1 text-xs font-medium ${tone}`, children: status?.state ?? "connecting…" })
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: `rounded-full border px-3 py-1 text-xs font-medium ${tone}`, children: status?.state ?? psText("connecting…") })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("dl", { className: "grid grid-cols-1 gap-3 text-sm sm:grid-cols-2", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: "PID", value: status?.pid ? String(status.pid) : "—" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: "Nüvə versiyası", value: status?.coreVersion ?? "—" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: "Yenidən başlatma cəhdləri", value: String(status?.attempt ?? 0) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: psText("PID"), value: status?.pid ? String(status.pid) : "—" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: psText("Nüvə versiyası"), value: status?.coreVersion ?? "—" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: psText("Yenidən başlatma cəhdləri"), value: String(status?.attempt ?? 0) }),
             /* @__PURE__ */ jsxRuntimeExports.jsx(
               Row$2,
               {
-                label: "Son çıxış kodu",
+                label: psText("Son çıxış kodu"),
                 value: status?.lastExitCode === null ? "—" : String(status?.lastExitCode ?? "—")
               }
             ),
-            status?.stage && /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: "Mərhələ", value: `${status.stage.message} (${status.stage.progress}%)` }),
-            status?.busy && /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: "Hazırda icra edir", value: `${status.busy.method} (${status.busy.ms} ms)` }),
-            status?.lastError && /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: "Son xəta", value: status.lastError.message, danger: true })
+            status?.stage && /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: psText("Mərhələ"), value: `${status.stage.message} (${status.stage.progress}%)` }),
+            status?.busy && /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: psText("Hazırda icra edir"), value: `${status.busy.method} (${status.busy.ms} ms)` }),
+            status?.lastError && /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: psText("Son xəta"), value: status.lastError.message, danger: true })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 flex flex-wrap items-center gap-4", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsxs(
@@ -20020,7 +21133,7 @@ function DiagnosticsPage() {
                 className: "flex items-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-5 py-3\n                         text-sm font-medium text-gold-light transition hover:bg-gold/20\n                         disabled:cursor-not-allowed disabled:opacity-50",
                 children: [
                   /* @__PURE__ */ jsxRuntimeExports.jsx(Zap, { className: `h-4 w-4 ${pinging ? "animate-pulse" : ""}` }),
-                  pinging ? "Pinging…" : "Ping core"
+                  pinging ? psText("Pinging…") : psText("Ping core")
                 ]
               }
             ),
@@ -20033,9 +21146,9 @@ function DiagnosticsPage() {
                 className: "flex items-center gap-2 text-sm text-success",
                 children: [
                   /* @__PURE__ */ jsxRuntimeExports.jsx(Activity, { className: "h-4 w-4" }),
-                  "round trip ",
+                  psText("round trip "),
                   rtt,
-                  " ms"
+                  psText(" ms")
                 ]
               },
               rtt
@@ -20046,17 +21159,17 @@ function DiagnosticsPage() {
         /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "glass rounded-2xl p-6", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-5 flex items-center gap-3", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(HardDrive, { className: "h-5 w-5 text-gold" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-lg", children: "Mühit" })
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-lg", children: psText("Mühit") })
           ] }),
           info ? /* @__PURE__ */ jsxRuntimeExports.jsxs("dl", { className: "grid grid-cols-1 gap-3 text-sm", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: "Proqram versiyası", value: info.version }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: "Electron", value: info.electron }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: "Chromium", value: info.chrome }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: "Node", value: info.node }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: "Rejim", value: info.isDev ? "development" : "packaged" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: "Nüvə yolu", value: info.corePath, mono: true }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: "Verilənlər bazası", value: info.dbPath, mono: true }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: "Jurnallar", value: info.logDir, mono: true })
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: psText("Proqram versiyası"), value: info.version }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: psText("Electron"), value: info.electron }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: psText("Chromium"), value: info.chrome }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: psText("Node"), value: info.node }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: psText("Rejim"), value: info.isDev ? "development" : "packaged" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: psText("Nüvə yolu"), value: info.corePath, mono: true }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: psText("Verilənlər bazası"), value: info.dbPath, mono: true }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Row$2, { label: psText("Jurnallar"), value: info.logDir, mono: true })
           ] }) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-2", children: Array.from({ length: 5 }).map((_, i) => /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "shimmer h-4 rounded bg-elevated" }, i)) }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs(
             "button",
@@ -20065,7 +21178,7 @@ function DiagnosticsPage() {
               className: "mt-6 flex items-center gap-2 rounded-xl border border-hairline bg-elevated\n                       px-5 py-3 text-sm text-muted transition hover:text-text",
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(Database, { className: "h-4 w-4" }),
-                "Open logs folder"
+                psText("Open logs folder")
               ]
             }
           )
@@ -20197,12 +21310,12 @@ function KdsPage() {
               job.orderNumber
             ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-1 font-display text-lg text-cream", children: [
-              job.quantity && job.quantity > 1 ? `${job.quantity}× ` : "",
+              job.quantity && job.quantity > 1 ? psTemplate(["","× "], [job.quantity]) : "",
               job.itemName ?? "—"
             ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-0.5 text-[11px] text-faint", children: [
               /* POS_I18N_FIXES_v1 */({ kitchen: "Mətbəx", bar: "Bar", cold: "Soyuq sex", hot: "İsti sex", grill: "Qril", pastry: "Şirniyyat", dessert: "Desert" })[job.station] ?? job.station,
-              job.elapsedMinutes != null ? ` · ${job.elapsedMinutes} dəq` : ""
+              job.elapsedMinutes != null ? psTemplate([" · "," dəq"], [job.elapsedMinutes]) : ""
             ] })
           ] }) }),
           job.modifiers && job.modifiers.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-xs text-warning", children: job.modifiers.map((m) => m.name).join(", ") }),
@@ -20318,8 +21431,8 @@ function LicensePage({ gateMode = false }) {
     setChecking(true);
     const next = await refresh(true);
     setChecking(false);
-    if (next && isLicensed(next.status) && !isExpired(next)) toast("Lisenziya aktivdir", "success");
-    else if (next) toast("Lisenziya hələ uzadılmayıb — partnyorunuza və ya POSSISTEM-ə müraciət edin", "danger");
+    if (next && isLicensed(next.status) && !isExpired(next)) toast(psText("Lisenziya aktivdir"), "success");
+    else if (next) toast(psText("Lisenziya hələ uzadılmayıb — partnyorunuza və ya POSSISTEM-ə müraciət edin"), "danger");
   };
   reactExports.useEffect(() => {
     const id = window.setInterval(() => setTick((n) => n + 1), 6e4);
@@ -20377,7 +21490,7 @@ function LicensePage({ gateMode = false }) {
       return;
     }
     const data = res.data;
-    toast(data.path ? `${t.license.exportSuccess}: ${data.path}` : t.license.exportSuccess, "success");
+    toast(data.path ? psTemplate(["",": ",""], [t.license.exportSuccess, data.path]) : t.license.exportSuccess, "success");
   };
   const importLicense = async () => {
     setBusy(true);
@@ -20410,7 +21523,7 @@ function LicensePage({ gateMode = false }) {
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto w-full max-w-xl space-y-6 overflow-auto p-6", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "glass rounded-2xl p-5", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs uppercase tracking-wide text-faint", children: t.license.status }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 font-display text-2xl text-gradient-gold", children: expired ? t.settings.statusExpired : status?.status === "active" ? t.settings.statusActive : status?.status === "grace" || status?.status === "offline_grace" || status?.status === "legacy_grace" ? t.settings.statusGrace : status?.status === "revoked" ? /* POS_LICENSE_REVOKE_v1 */ "Lisenziya ləğv edilib" : status?.status ? String(status.status) : t.settings.statusUnknown }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 font-display text-2xl text-gradient-gold", children: expired ? t.settings.statusExpired : status?.status === "active" ? t.settings.statusActive : status?.status === "grace" || status?.status === "offline_grace" || status?.status === "legacy_grace" ? t.settings.statusGrace : status?.status === "revoked" ? /* POS_LICENSE_REVOKE_v1 */ psText("Lisenziya ləğv edilib") : status?.status ? String(status.status) : t.settings.statusUnknown }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("dl", { className: "mt-5 space-y-2 text-sm", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between gap-4", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-faint", children: t.license.remaining }),
@@ -20449,7 +21562,7 @@ function LicensePage({ gateMode = false }) {
             children: t.license.payNow
           }
         ),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", disabled: checking, onClick: () => void recheck(), className: "touch-target mt-3 w-full rounded-xl border border-hairline px-4 py-3 text-sm text-cream hover:bg-white/5 disabled:opacity-60", children: checking ? "Yoxlanılır…" : "Serverdən yoxla" })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", disabled: checking, onClick: () => void recheck(), className: "touch-target mt-3 w-full rounded-xl border border-hairline px-4 py-3 text-sm text-cream hover:bg-white/5 disabled:opacity-60", children: checking ? psText("Yoxlanılır…") : psText("Serverdən yoxla") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "glass rounded-2xl p-5", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-lg text-cream", children: t.license.activate }),
@@ -20462,7 +21575,7 @@ function LicensePage({ gateMode = false }) {
               value: activationKey,
               onChange: (e) => setActivationKey(e.target.value),
               className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-3 font-mono text-cream outline-none focus:border-gold/50",
-              placeholder: "XXXX-XXXX-XXXX",
+              placeholder: psText("XXXX-XXXX-XXXX"),
               autoComplete: "off",
               spellCheck: false
             }
@@ -20501,7 +21614,7 @@ function LicensePage({ gateMode = false }) {
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between gap-4", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-faint", children: t.license.lookupUsed }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { className: "text-cream", children: lookup.used ? `${lookup.redeemCount}/${lookup.maxDevices}` : t.license.lookupUnused })
+            /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { className: "text-cream", children: lookup.used ? psTemplate(["","/",""], [lookup.redeemCount, lookup.maxDevices]) : t.license.lookupUnused })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between gap-4", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-faint", children: t.license.expires }),
@@ -21049,7 +22162,7 @@ function WhatsappSettings() {
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "truncate font-mono text-muted", children: [
                   entry.command,
-                  entry.requestedBy ? ` · +${entry.requestedBy}` : ""
+                  entry.requestedBy ? psTemplate([" · +",""], [entry.requestedBy]) : ""
                 ] }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx(
                   "span",
@@ -21164,9 +22277,9 @@ function PinPad({
     onChange(next);
     if (next.length === maxLength) onSubmit?.();
   };
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "ps-staff-pad grid w-full max-w-[27.5rem] grid-cols-3", "aria-label": "PIN klaviaturası", children: KEYS.map((key) => {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "ps-staff-pad grid w-full max-w-[27.5rem] grid-cols-3", "aria-label": psText("PIN klaviaturası"), children: KEYS.map((key) => {
     const action = key === "clear" || key === "back";
-    const label = key === "clear" ? "PIN-i təmizlə" : key === "back" ? "Son rəqəmi sil" : key;
+    const label = key === "clear" ? psText("PIN-i təmizlə") : key === "back" ? psText("Son rəqəmi sil") : key;
     return /* @__PURE__ */ jsxRuntimeExports.jsxs(
       "button",
       {
@@ -21242,14 +22355,14 @@ function LoginPage() {
       setPinChange({ old: pinChange.old, first: pin });
       setPin("");
       setPinPhase("idle");
-      setError("Yeni PIN-i təkrar daxil edin");
+      setError(psText("Yeni PIN-i təkrar daxil edin"));
       return;
     }
     if (pinChange && pinChange.first !== pin) {
       setPinChange({ old: pinChange.old, first: null });
       setPin("");
       setPinPhase("err");
-      setError("PIN-lər uyğun gəlmir. Yeni PIN-i yenidən daxil edin");
+      setError(psText("PIN-lər uyğun gəlmir. Yeni PIN-i yenidən daxil edin"));
       return;
     }
     submittingRef.current = true;
@@ -21269,7 +22382,7 @@ function LoginPage() {
       if (res.error.code === "E_PIN_CHANGE_REQUIRED") {
         setPinChange({ old: pin, first: null });
         setPinPhase("idle");
-        setError("Standart PIN təhlükəsiz deyil. Yeni 4 rəqəmli PIN daxil edin");
+        setError(psText("Standart PIN təhlükəsiz deyil. Yeni 4 rəqəmli PIN daxil edin"));
         return;
       }
       if (pinChange) setPinChange(res.error.code === "E_VALIDATION" ? { old: pinChange.old, first: null } : null);
@@ -21489,7 +22602,7 @@ function LoginPage() {
                               /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "grid h-5 w-5 shrink-0 place-items-center rounded-full border border-current text-[10px]", children: "!" }),
                               /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
                                 error,
-                                error === t.login.locked ? ` — ${t.login.unlockHint}` : ""
+                                error === t.login.locked ? psTemplate([" — ",""], [t.login.unlockHint]) : ""
                               ] })
                             ]
                           }
@@ -21642,7 +22755,7 @@ function PageControls({
         disabled: page <= 0,
         onClick: () => onChange(Math.max(0, page - 1)),
         className: "touch-target flex min-h-10 items-center justify-center rounded-lg border border-gold/20 text-gold disabled:opacity-25",
-        "aria-label": "Yuxarı",
+        "aria-label": psText("Yuxarı"),
         children: /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowUp, { size: 18 })
       }
     ),
@@ -21658,7 +22771,7 @@ function PageControls({
         disabled: page >= last,
         onClick: () => onChange(Math.min(last, page + 1)),
         className: "touch-target flex min-h-10 items-center justify-center rounded-lg border border-gold/20 text-gold disabled:opacity-25",
-        "aria-label": "Aşağı",
+        "aria-label": psText("Aşağı"),
         children: /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowDown, { size: 18 })
       }
     )
@@ -21893,7 +23006,7 @@ function PsOriginalOrderPage() {
       const required = isTruthy(group.required);
       const minSelect = Math.max(required ? 1 : 0, group.minSelect ?? 0);
       if (chosen.length < minSelect) {
-        toast(`${t.order.required}: ${localizedName(group, lang)}`, "warning");
+        toast(psTemplate(["",": ",""], [t.order.required, localizedName(group, lang)]), "warning");
         return;
       }
       if (group.maxSelect > 0 && chosen.length > group.maxSelect) {
@@ -21942,16 +23055,17 @@ function PsOriginalOrderPage() {
   };
   const voidItem = async (item) => {
     if (!order) return;
-    let psVoidQty = 0;
-    if ((item.quantity || 1) > 1) {
+    const psAsk = await psAskVoid({ name: item.name, total: item.quantity || 1, preset: 1, table: order.tableLabel || "", kitchen: item.status !== "served" && item.status !== "draft" });
+    if (!psAsk) return;
+    let psVoidQty = psAsk.qty === (item.quantity || 1) ? 0 : psAsk.qty;
+    if (false) {
       const n = await prompt("Neçə ədəd ləğv olunsun? 1–" + item.quantity + " (hamısı: " + item.quantity + ")");
       if (!n) return;
       psVoidQty = Number.parseInt(n, 10);
-      if (!(psVoidQty >= 1 && psVoidQty <= item.quantity)) { toast("1 ilə " + item.quantity + " arasında say yazın", "warning"); return; }
+      if (!(psVoidQty >= 1 && psVoidQty <= item.quantity)) { toast(psText("1 ilə ") + item.quantity + psText(" arasında say yazın"), "warning"); return; }
       if (psVoidQty === item.quantity) psVoidQty = 0;
     }
-    const reason = await prompt(t.order.void);
-    if (!reason) return;
+    const reason = psAsk.reason;
     setBusyItemId(item.id);
     const res = await window.pos.orders.voidItem(order.id, item.id, reason, void 0, psVoidQty);
     setBusyItemId(null);
@@ -21966,18 +23080,19 @@ function PsOriginalOrderPage() {
     const raw = await prompt("Yeni qiymət (₼) · " + (item.name || "") + " · indi " + formatMoney(item.unitPriceMinor || 0));
     if (!raw) return;
     const minor = Math.round(Number(String(raw).replace(",", ".")) * 100);
-    if (!Number.isFinite(minor) || minor < 0) { toast("Qiyməti düzgün yazın", "warning"); return; }
+    if (!Number.isFinite(minor) || minor < 0) { toast(psText("Qiyməti düzgün yazın"), "warning"); return; }
     const reason = await prompt("Qiymət dəyişikliyinin səbəbi");
     if (!reason) return;
     setBusyItemId(item.id);
     const res = await window.pos.orders.setItemPrice(order.id, item.id, minor, reason);
     setBusyItemId(null);
     if (!res.success) { toast(res.error.message, "danger"); return; }
-    toast("Qiymət dəyişdi (yalnız bu hesabda)", "success");
+    toast(psText("Qiymət dəyişdi (yalnız bu hesabda)"), "success");
     await loadOrder(order.id);
   };
   const submitKitchen = async () => {
     if (!order || submitting) return;
+    /* POS_TOUCH_FIXES_1126 */ if (!(order.items ?? []).some((i) => i.status === "draft")) { toast(psText("Mətbəxə göndəriləcək yeni məhsul yoxdur"), "info"); return; }
     setSubmitting(true);
     if (psNotePending.current) await psNotePending.current;
     const res = await window.pos.orders.submit(order.id, {
@@ -21997,10 +23112,79 @@ function PsOriginalOrderPage() {
     () => (order?.items ?? []).filter((item) => item.status !== "voided"),
     [order?.items]
   );
+  /* POS_1121 */ const psCartGroups = reactExports.useMemo(() => psGroupCartLines(cartItems), [cartItems]);
+  const psGroupBusy = (g) => g._lines.some((l) => l.id === busyItemId) || busyItemId === g.id;
+  const psGroupPlus = async (g) => {
+    if (!order) return;
+    if (g._draft) return updateQty(g._draft, g._draft.quantity + 1);
+    setBusyItemId(g.id);
+    const res = await window.pos.orders.addItem(
+      { orderId: order.id, productId: g.productId, quantity: 1, note: g._last?.note || "", modifiers: (g.modifiers || []).filter((m) => m.modifierId).map((m) => ({ modifierId: m.modifierId })) },
+      { idempotencyKey: crypto.randomUUID() }
+    );
+    setBusyItemId(null);
+    if (!res.success) { toast(res.error.message, "danger"); return; }
+    psAddedProduct.current = g.productId;
+    await loadOrder(order.id);
+  };
+  const psVoidUnits = async (g, preset) => {
+    if (!order) return;
+    const sentLines = g._lines.filter((l) => l.status !== "draft" && l.status !== "held");
+    const total = sentLines.reduce((sum, l) => sum + (Number(l.quantity) || 1), 0);
+    if (!total) return;
+    const psAsk = await psAskVoid({ name: g.name, total, preset: preset || 1, table: order.tableLabel || "", kitchen: sentLines.some((l) => l.status !== "served") });
+    if (!psAsk) return;
+    let n = psAsk.qty;
+    if (false) {
+      if (total > 1) {
+        const a = await prompt(psLang4("Neçə ədəd ləğv olunsun? 1–", "Kaç adet iptal edilsin? 1–", "How many to void? 1–", "Сколько отменить? 1–") + total);
+        if (!a) return;
+        n = Number.parseInt(a, 10);
+        if (!(n >= 1 && n <= total)) { toast(psLang4("1 ilə ", "1 ile ", "Between 1 and ", "От 1 до ") + total + psLang4(" arasında say yazın", " arasında bir sayı yazın", "", ""), "warning"); return; }
+      } else n = 1;
+    }
+    const reason = psAsk.reason;
+    setBusyItemId(g.id);
+    /* POS_BEEP_VOID_1123 */ const psLines = [];
+    for (const line of [...sentLines].reverse()) {
+      if (n <= 0) break;
+      const q = Number(line.quantity) || 1, take = Math.min(q, n);
+      psLines.push({ itemId: line.id, quantity: take === q ? 0 : take });
+      n -= take;
+    }
+    if (psLines.length) {
+      const res = await window.pos.orders.voidItem(order.id, psLines[0].itemId, reason, void 0, psLines[0].quantity, psLines);
+      if (!res.success) toast(res.error.message, "danger");
+    }
+    setBusyItemId(null);
+    await loadOrder(order.id);
+  };
+  const psGroupMinus = async (g) => {
+    if (!order) return;
+    if (g._draft) return g._draft.quantity > 1 ? updateQty(g._draft, g._draft.quantity - 1) : removeItem(g._draft);
+    return psVoidUnits(g, 1);
+  };
+  const psGroupPrice = async (g) => {
+    if (!order) return;
+    if (g._lines.length === 1) return psSetPrice(g._lines[0]);
+    const raw = await prompt(psLang4("Yeni qiymət (₼) · ", "Yeni fiyat (₼) · ", "New price (₼) · ", "Новая цена (₼) · ") + g.name + " · " + formatMoney(g.unitPriceMinor || 0));
+    if (!raw) return;
+    const minor = Math.round(Number(String(raw).replace(",", ".")) * 100);
+    if (!Number.isFinite(minor) || minor < 0) { toast(psLang4("Qiyməti düzgün yazın", "Fiyatı doğru yazın", "Enter a valid price", "Введите правильную цену"), "warning"); return; }
+    const reason = await prompt(psLang4("Qiymət dəyişikliyinin səbəbi", "Fiyat değişikliğinin nedeni", "Reason for the price change", "Причина изменения цены"));
+    if (!reason) return;
+    setBusyItemId(g.id);
+    for (const line of g._lines) {
+      const res = await window.pos.orders.setItemPrice(order.id, line.id, minor, reason);
+      if (!res.success) { toast(res.error.message, "danger"); break; }
+    }
+    setBusyItemId(null);
+    await loadOrder(order.id);
+  };
   const categoryPageSize = 7;
   /* SALE_GRID_FIT */ const saleLayout=usePsSaleGrid(orderProducts.length,productsLoading,setProductPage);
   const productPageSize=saleLayout.capacity;
-  const cartPageSize = 4;
+  const cartPageSize = 1e4;
   const categoryPages = Math.max(1, Math.ceil(psTopCats(categories2).length / categoryPageSize));
   const productPages = Math.max(1, Math.ceil(orderProducts.length / productPageSize));
   const cartPages = Math.max(1, Math.ceil(cartItems.length / cartPageSize));
@@ -22024,12 +23208,12 @@ function PsOriginalOrderPage() {
   }, [cartPages]);
   reactExports.useEffect(() => {
     if (!psAddedProduct.current) return;
-    let at = -1;
-    cartItems.forEach((item, i) => { if (item.productId === psAddedProduct.current) at = i; });
+    const psPid = psAddedProduct.current;
     psAddedProduct.current = null;
-    if (at < 0) return;
-    setCartPage(Math.floor(at / cartPageSize));
-    setPsAddedLine(cartItems[at].id);
+    const psHit = psGroupCartLines(cartItems).filter((g) => g.productId === psPid).pop();
+    if (!psHit) return;
+    setPsAddedLine(psHit._lines[psHit._lines.length - 1].id);
+    requestAnimationFrame(() => document.querySelector('[data-ps-line="' + psHit.id + '"]')?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
     const timer = setTimeout(() => setPsAddedLine(null), 900);
     return () => clearTimeout(timer);
   }, [cartItems]);
@@ -22049,7 +23233,7 @@ function PsOriginalOrderPage() {
           }
         ),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "brand-kicker text-gold-dim", children: "Aktiv sifariş" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "brand-kicker text-gold-dim", children: psLang4("Aktiv sifariş", "Aktif sipariş", "Active order", "Активный заказ") }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "font-display text-2xl text-cream", children: table?.deliveryName || (table?.label ?? order?.tableLabel ?? t.order.title) }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-faint", children: [
             order ? `#${order.orderNumber}` : "—",
@@ -22057,7 +23241,8 @@ function PsOriginalOrderPage() {
             order?.guestCount ?? table?.seats ?? 0,
             " ",
             t.order.guests.toLowerCase(),
-            order ? ` · ${/* POS_I18N_STATUS_v1 */({ draft: "qaralama", held: "gözləmədə", open: "açıq", sent: "mətbəxə göndərilib", preparing: "hazırlanır", ready: "hazırdır", served: "verilib", paid: "ödənilib", closed: "bağlanıb", voided: "ləğv edilib" })[order.status] ?? order.status}` : ""
+            order ? psTemplate([" · ",""], [psStatusText(order.status)]) : "",
+            /* POS_TOUCH_FIXES_1126 */ order?.waiterName ? " · " + psText("Ofisiant") + ": " + order.waiterName : ""
           ] })
         ] })
       ] }),
@@ -22066,7 +23251,7 @@ function PsOriginalOrderPage() {
           "button",
           {
             type: "button",
-            disabled: !order || submitting || cartItems.length === 0,
+            disabled: !order || submitting || !cartItems.some((i) => i.status === "draft"),
             onClick: () => void submitKitchen(),
             className: "touch-target rounded-lg border border-gold/35 bg-gold/8 px-4 py-2 text-sm text-gold-light hover:bg-gold/14 disabled:opacity-40",
             children: submitting ? t.order.sending : t.order.send
@@ -22123,7 +23308,7 @@ function PsOriginalOrderPage() {
                   // to wrap as far as it needs — the point of turning the
                   // picture off is being able to read the dish.
                   /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-display text-[1.05rem] leading-tight text-cream 2xl:text-lg", children: localizedName(product, lang)+(product.__psSizeVariants?" · Ölçü seçin":"") }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-display text-[1.05rem] leading-tight text-cream 2xl:text-lg", children: localizedName(product, lang)+(product.__psSizeVariants?psText(" · Ölçü seçin"):"") }),
                     /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-semibold tabular-nums text-gold", children: disabled ? "—" : /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: product.priceMinor }) })
                   ] })
                 ) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
@@ -22131,7 +23316,7 @@ function PsOriginalOrderPage() {
                     "img",
                     {
                       src: resolveProductVisual(product.id, product.categoryId, product.image),
-                      alt: `${localizedName(product, lang)} yeməyi`,
+                      alt: psTemplate([""," yeməyi"], [localizedName(product, lang)]),
                       className: "absolute inset-0 h-full w-full object-cover opacity-94 transition duration-500 group-hover:scale-105"
                     }
                   ),
@@ -22149,93 +23334,48 @@ function PsOriginalOrderPage() {
         /* @__PURE__ */ jsxRuntimeExports.jsx(PageControls, { page: productPage, pages: productPages, onChange: setProductPage })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("aside", { className: "flex min-h-0 flex-col border-l border-gold/15 bg-surface/72", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "border-b border-gold/15 bg-oxblood/38 px-4 py-3", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "ps-cart-head border-b border-gold/15 bg-oxblood/38 px-4 py-3", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "brand-kicker text-gold-dim", children: table?.label }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-1 font-display text-2xl text-cream", children: t.order.cart }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "gold-rule mt-2 w-16 opacity-60" })
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "min-h-0 flex-1 overflow-hidden p-3", children: cartItems.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "py-8 text-center text-sm text-muted", children: t.order.empty }) : /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "space-y-2", children: visibleCartItems.map((item) => {
-          const busy = busyItemId === item.id;
-          const sent = item.status !== "draft" && item.status !== "held";
-          return /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "border-b border-gold/12 px-1 py-3" + (psAddedLine === item.id ? " ps-sale-line-added" : ""), children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-start justify-between gap-2", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "truncate text-sm text-cream", children: item.name }),
-                item.modifiers && item.modifiers.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-0.5 text-[11px] text-faint", children: item.modifiers.map((m) => m.name).join(", ") }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-xs text-muted", children: /* POS_I18N_STATUS_v1 */({ draft: "qaralama", held: "gözləmədə", open: "açıq", sent: "mətbəxə göndərilib", preparing: "hazırlanır", ready: "hazırdır", served: "verilib", paid: "ödənilib", closed: "bağlanıb", voided: "ləğv edilib" })[item.status] ?? item.status }),
-                item.note ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 whitespace-normal break-words text-xs font-semibold text-gold", children: t.order.note + ": " + item.note }) : null
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-right", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: item.lineTotalMinor, className: "text-sm text-gold" }),
-                (window.__psDishCost && item.productId && window.__psDishCost[item.productId] != null)
-                  ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-0.5 text-[10px] text-muted", children: "Maya " + formatMoney((window.__psDishCost[item.productId] || 0) * Math.max(1, item.quantity || 1)) })
-                  : null
-              ] })
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-2 flex items-center gap-2", children: [
-              !sent && /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  "button",
-                  {
-                    type: "button",
-                    disabled: busy || item.quantity <= 1,
-                    onClick: () => void updateQty(item, item.quantity - 1),
-                    className: "touch-target rounded-lg border border-hairline px-2 text-sm disabled:opacity-40",
-                    children: "−"
-                  }
-                ),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "tabular-nums text-sm", children: item.quantity }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  "button",
-                  {
-                    type: "button",
-                    disabled: busy,
-                    onClick: () => void updateQty(item, item.quantity + 1),
-                    className: "touch-target rounded-lg border border-hairline px-2 text-sm disabled:opacity-40",
-                    children: "+"
-                  }
-                ),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", disabled: busy, onClick: () => setPsNote({ id: item.id, text: item.note || "" }), className: "touch-target rounded-lg border border-gold/35 px-2 text-xs text-gold", children: (item.note ? "✎ " : "+ ") + t.order.note }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  "button",
-                  {
-                    type: "button",
-                    disabled: busy,
-                    onClick: () => void removeItem(item),
-                    className: "touch-target ml-auto rounded-lg px-2 text-xs text-muted hover:text-danger",
-                    children: t.order.remove
-                  }
-                )
-              ] }),
-              useAuthStore.getState().hasPermission("order.discount") ? jsxRuntimeExports.jsx("button", { type: "button", disabled: busy, onClick: () => void psSetPrice(item), title: "Bu hesabda qiyməti dəyiş", className: "touch-target rounded-lg px-2 text-xs text-gold", children: "₼ Qiymət" }) : null,
-              sent && /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "button",
-                {
-                  type: "button",
-                  disabled: busy,
-                  onClick: () => void voidItem(item),
-                  className: "touch-target ml-auto rounded-lg px-2 text-xs text-danger",
-                  children: t.order.void
-                }
-              )
-            ] }),
-            psNote?.id === item.id ? /* @__PURE__ */ jsxRuntimeExports.jsx("input", { autoFocus: true, maxLength: 200, value: psNote.text, "aria-label": t.order.note, placeholder: psAdminText("məs. göyərtisiz, mayonezi bol", "örn. yeşilliksiz, bol mayonez", "e.g. no herbs, extra mayo"), onChange: (e) => setPsNote({ id: item.id, text: e.target.value }), onBlur: savePsNote, onKeyDown: (e) => { if (e.key === "Enter") e.currentTarget.blur(); }, className: "mt-2 w-full rounded-lg border border-gold/35 bg-transparent px-3 py-2 text-sm text-cream" }) : null
-          ] }, item.id);
+        jsxRuntimeExports.jsx("div", { className: "min-h-0 flex-1 overflow-y-auto p-3 ps-cart-scroll", children: cartItems.length === 0 ? jsxRuntimeExports.jsx("p", { className: "py-8 text-center text-sm text-muted", children: t.order.empty }) : jsxRuntimeExports.jsx("ul", { className: "space-y-2", children: psCartGroups.map((g) => {
+          const busy = psGroupBusy(g);
+          const status = g._sentQty && g._draftQty ? g._sentQty + " " + psLang4("göndərilib", "gönderildi", "sent", "отправлено") + " · " + g._draftQty + " " + psLang4("yeni", "yeni", "new", "новых") : g._draftQty ? psLang4("yeni — mətbəxə göndərilməyib", "yeni — mutfağa gönderilmedi", "new — not sent yet", "новое — ещё не отправлено") : psStatusText(g._last.status);
+          return psH("li", { key: g.id, "data-ps-line": g.id, className: "border-b border-gold/12 px-1 py-3" + (g._lines.some((l) => l.id === psAddedLine) ? " ps-sale-line-added" : "") },
+            psH("div", { className: "flex items-start justify-between gap-2" },
+              psH("div", { className: "min-w-0" },
+                psH("p", { className: "truncate text-sm text-cream" }, g.name),
+                g.modifiers && g.modifiers.length > 0 ? psH("p", { className: "mt-0.5 text-[11px] text-faint" }, g.modifiers.map((m) => m.name).join(", ")) : null,
+                psH("p", { className: "mt-1 text-xs text-muted" }, status),
+                g._notes.length ? psH("p", { className: "mt-1 whitespace-normal break-words text-xs font-semibold text-gold" }, t.order.note + ": " + g._notes.join(" · ")) : null),
+              psH("div", { className: "text-right" },
+                jsxRuntimeExports.jsx(MoneyText, { minor: g.lineTotalMinor, className: "text-sm text-gold" }),
+                window.__psDishCost && g.productId && window.__psDishCost[g.productId] > 0 ? psH("p", { className: "mt-0.5 text-[10px] text-muted" }, psText("Maya ") + formatMoney((window.__psDishCost[g.productId] || 0) * Math.max(1, g.quantity || 1))) : null)),
+            psH("div", { className: "mt-2 flex flex-wrap items-center gap-2" },
+              psH("button", { type: "button", disabled: busy, onClick: () => void psGroupMinus(g), "aria-label": psLang4("Bir ədəd azalt", "Bir adet azalt", "One less", "На одну меньше"), className: "touch-target rounded-lg border border-hairline px-3 text-sm disabled:opacity-40" }, "−"),
+              psH("span", { className: "ps-cart-qty text-center tabular-nums text-sm text-cream" }, String(g.quantity)),
+              psH("button", { type: "button", disabled: busy || adding, onClick: () => void psGroupPlus(g), "aria-label": psLang4("Bir ədəd artır", "Bir adet artır", "One more", "Ещё одну"), className: "touch-target rounded-lg border border-hairline px-3 text-sm disabled:opacity-40" }, "+"),
+              g._draft ? psH("button", { type: "button", disabled: busy, onClick: () => setPsNote({ id: g._draft.id, text: g._draft.note || "" }), className: "touch-target rounded-lg border border-gold/35 px-2 text-xs text-gold" }, (g._draft.note ? "✎ " : "+ ") + t.order.note) : null,
+              useAuthStore.getState().hasPermission("order.discount") ? psH("button", { type: "button", disabled: busy, onClick: () => void psGroupPrice(g), title: psLang4("Bu hesabda qiyməti dəyiş", "Bu hesapta fiyatı değiştir", "Change the price on this bill", "Изменить цену в этом счёте"), className: "touch-target rounded-lg px-2 text-xs text-gold" }, "₼", psH("span", { className: "ps-cart-lbl" }, " " + psLang4("Qiymət", "Fiyat", "Price", "Цена"))) : null,
+              g._draft ? psH("button", { type: "button", disabled: busy, onClick: () => void removeItem(g._draft), className: "touch-target " + (g._sentQty ? "" : "ml-auto ") + "rounded-lg px-2 text-xs text-muted hover:text-danger" }, g._sentQty ? psLang4("Yenini sil", "Yeniyi sil", "Remove new", "Убрать новые") : t.order.remove) : null,
+              g._sentQty ? psH("button", { type: "button", disabled: busy, onClick: () => void psVoidUnits(g, 0), className: "touch-target ml-auto rounded-lg px-2 text-xs text-danger" }, t.order.void) : null),
+            psNote && g._draft && psNote.id === g._draft.id ? jsxRuntimeExports.jsx("input", { autoFocus: true, maxLength: 200, value: psNote.text, "aria-label": t.order.note, placeholder: psAdminText("məs. göyərtisiz, mayonezi bol", "örn. yeşilliksiz, bol mayonez", "e.g. no herbs, extra mayo"), onChange: (e) => setPsNote({ id: g._draft.id, text: e.target.value }), onBlur: savePsNote, onKeyDown: (e) => { if (e.key === "Enter") e.currentTarget.blur(); }, className: "mt-2 w-full rounded-lg border border-gold/35 bg-transparent px-3 py-2 text-sm text-cream" }) : null);
         }) }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "px-3", children: /* @__PURE__ */ jsxRuntimeExports.jsx(PageControls, { page: cartPage, pages: cartPages, onChange: setCartPage }) }),
-        order && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-1 border-t border-hairline px-4 py-3 text-sm", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Row$1, { label: t.order.subtotal, minor: order.subtotalMinor }),
-          (window.__psDishCost ? /* @__PURE__ */ jsxRuntimeExports.jsx(Row$1, { label: "Maya (resept)", minor: (order.items || []).filter((it) => it.status !== "voided" && !it.complimentary).reduce((sum, it) => sum + (window.__psDishCost[it.productId] || 0) * Math.max(1, it.quantity || 1), 0) }) : null),
+        
+        order && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "ps-cart-foot space-y-1 border-t border-hairline px-4 py-3 text-sm", children: [
+          /* @__PURE__ */ /* POS_CART_FIT_1122 */ order.subtotalMinor === order.totalMinor ? null : jsxRuntimeExports.jsx(Row$1, { label: t.order.subtotal, minor: order.subtotalMinor }),
+          (window.__psDishCost ? /* @__PURE__ */ jsxRuntimeExports.jsx(Row$1, { label: psText("Maya (resept)"), minor: (order.items || []).filter((it) => it.status !== "voided" && !it.complimentary).reduce((sum, it) => sum + (window.__psDishCost[it.productId] || 0) * Math.max(1, it.quantity || 1), 0) }) : null),
           /* @__PURE__ */ jsxRuntimeExports.jsx(Row$1, { label: t.order.tax, minor: order.taxMinor }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(Row$1, { label: t.order.service, minor: order.serviceMinor }),
           order.discountMinor > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx(Row$1, { label: t.order.discount, minor: -order.discountMinor }),
-          order.depositMinor > 0 && jsxRuntimeExports.jsx(Row$1,{label:"Köhnə depozit əlavəsi",minor:order.depositMinor}),
-          order.minimumTableMinor > 0 && jsxRuntimeExports.jsx(Row$1,{label:"Minimum masa fərqi",minor:order.minimumTableMinor}),
+          order.depositMinor > 0 && jsxRuntimeExports.jsx(Row$1,{label:psText("Köhnə depozit əlavəsi"),minor:order.depositMinor}),
+          order.minimumTableMinor > 0 && jsxRuntimeExports.jsx(Row$1,{label:psText("Minimum masa fərqi"),minor:order.minimumTableMinor}),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between pt-2 font-medium text-cream", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: t.order.total }),
             /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: order.totalMinor, className: "text-gold" })
           ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between text-muted", children: [
+          order.paidMinor > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between text-muted", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: t.order.paid }),
             /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: order.paidMinor })
           ] }),
@@ -22244,8 +23384,8 @@ function PsOriginalOrderPage() {
             /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: remaining })
           ] }),
           psH("button", { type: "button", className: "ps-partner-btn" + (order.customerId ? " is-on" : ""), onClick: () => setPartnerOpen(true) },
-            order.customerId ? ((order.partnerKind === "employee" ? "İşçi: " : "Partnyor: ") + (order.partnerName || "")) : "Partnyor seç"),
-          table && table.areaId === PS_DELIVERY_AREA ? psH("button", { type: "button", className: "ps-delivery-dispatch", onClick: () => setDispatchOpen(true) }, "🛵 Kuryerə ver") : null
+            order.customerId ? ((order.partnerKind === "employee" ? psText("İşçi: ") : psText("Partnyor: ")) + (order.partnerName || "")) : psText("Partnyor seç")),
+          table && table.areaId === PS_DELIVERY_AREA ? psH("button", { type: "button", className: "ps-delivery-dispatch", onClick: () => setDispatchOpen(true) }, psText("🛵 Kuryerə ver")) : null
         ] })
       ] })
     ] }),
@@ -22260,7 +23400,7 @@ function PsOriginalOrderPage() {
           localizedName(group, lang),
           isTruthy(group.required) && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ml-2 text-xs text-warning", children: t.order.required })
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-1", children: [String(group.id).startsWith("portion:") ? jsxRuntimeExports.jsxs("button", { type: "button", onClick: () => setSelectedMods((prev) => ({ ...prev, [group.id]: [] })), className: `touch-target flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-sm ${(selectedMods[group.id] ?? []).length === 0 ? "border-gold/50 bg-gold/10 text-gold-light" : "border-hairline bg-elevated text-muted"}`, children: [jsxRuntimeExports.jsx("span", { children: "1 porsiya" }), jsxRuntimeExports.jsx(MoneyText, { minor: pending.product.priceMinor ?? 0, className: "text-xs" })] }, "portion-full") : null, ...(group.modifiers ?? []).map((mod) => {
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-1", children: [String(group.id).startsWith("portion:") ? jsxRuntimeExports.jsxs("button", { type: "button", onClick: () => setSelectedMods((prev) => ({ ...prev, [group.id]: [] })), className: `touch-target flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-sm ${(selectedMods[group.id] ?? []).length === 0 ? "border-gold/50 bg-gold/10 text-gold-light" : "border-hairline bg-elevated text-muted"}`, children: [jsxRuntimeExports.jsx("span", { children: psText("1 porsiya") }), jsxRuntimeExports.jsx(MoneyText, { minor: pending.product.priceMinor ?? 0, className: "text-xs" })] }, "portion-full") : null, ...(group.modifiers ?? []).map((mod) => {
           const checked = (selectedMods[group.id] ?? []).includes(mod.id);
           return /* @__PURE__ */ jsxRuntimeExports.jsxs(
             "button",
@@ -22304,7 +23444,7 @@ function PsOriginalOrderPage() {
   ] });
 }
 function Row$1({ label, minor }) {
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between text-muted", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between text-muted", "data-zero": minor ? void 0 : "", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: label }),
     /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor })
   ] });
@@ -22318,23 +23458,68 @@ function cardOutcomeLabel(status, labels) {
   return null;
 }
 /* TABLE_QR_PAYMENT_UI_V1 */
+// QR payment is for guests only: the guest scans the table's printed QR (QR menu) and presses "Hesabı ödə".
+// The cashier has no "QR ilə ödə" button. While a guest's QR payment is open the bill is locked, so the
+// payment page shows that state with "Nəticəni yoxla" and "QR ödənişi dayandır".
 function PsTableQrPayment({orderId,onUpdated}){
- const h=psH,[open,setOpen]=reactExports.useState(false),[data,setData]=reactExports.useState(null),[status,setStatus]=reactExports.useState(null),[error,setError]=reactExports.useState(''),[busy,setBusy]=reactExports.useState(false);
- const call=async(method,payload={})=>{const r=await window.possistemTablePay?.call(method,payload);if(!r?.success)throw Error(r?.error?.message||'QR ödənişi açılmadı.');return r.data;};
- const show=async()=>{setOpen(true);setBusy(true);setError('');try{setData(await call('qr.payments.open',{orderId}));}catch(e){setError(e.message);}finally{setBusy(false)}};
- const check=async()=>{if(!data)return;try{const s=await call('qr.payments.status',{sessionId:data.sessionId});setStatus(s);setError('');onUpdated?.();}catch(e){setError(e.message)}};
- reactExports.useEffect(()=>{if(!open||!data)return;void check();const timer=setInterval(()=>void check(),5000);return()=>clearInterval(timer);},[open,data?.sessionId]);
- const stop=async()=>{setBusy(true);setError('');try{await call('qr.payments.stop',{sessionId:data?.sessionId,orderId});setOpen(false);setData(null);setStatus(null);onUpdated?.();}catch(e){setError(e.message)}finally{setBusy(false)}};
- return h(reactExports.Fragment,null,h('div',{className:'ps-table-pay-entry'},h('button',{type:'button',className:'ps-table-pay-open',onClick:()=>void show()},'QR ilə ödə')),open&&h(PsAdminDialog,{title:'Masa hesabını QR ilə ödəyin',busy,onClose:()=>setOpen(false)},
-  h('div',{className:'ps-table-pay-content'},error&&h('p',{role:'alert',className:'ps-table-pay-error'},error),busy&&!data&&h('p',null,'Hesab hazırlanır…'),data&&h(reactExports.Fragment,null,
-   h('p',null,data.tableLabel,' · Müştəri bu kodu telefonla oxutsun.'),h('img',{className:'ps-table-pay-code',src:data.qr,alt:'Masa hesabının ödəniş QR kodu',width:280,height:280}),
-   status&&h('div',{className:'ps-table-pay-totals'},h('span',null,'Ödənilib: ',formatMoney(status.paidMinor)),h('span',null,'Qalıq: ',formatMoney(status.remainingMinor)),status.pendingMinor>0&&h('strong',null,'Bankda gözləyir: ',formatMoney(status.pendingMinor))),
-   h('p',{className:'ps-table-pay-hint'},'Hamısını, bərabər payı və ya seçilən yeməkləri ödəmək olar. QR açıqkən hesab dəyişiklikləri kilidlənir. Bu pəncərəni bağlamaq QR ödənişi dayandırmır.'),
-   h('div',{className:'ps-table-pay-buttons'},h('button',{disabled:busy,onClick:()=>void check()},'Nəticəni yoxla'),h('button',{disabled:busy,onClick:()=>void navigator.clipboard.writeText(data.url).catch(()=>setError('Linki kopyalamaq alınmadı.'))},'Linki kopyala'),h('button',{disabled:busy||status?.pendingMinor>0,onClick:()=>void stop()},'QR ödənişi dayandır'))),
-   !busy&&!data&&h('div',{className:'ps-table-pay-buttons'},h('button',{onClick:()=>void show()},'Yenidən yoxla'),h('button',{onClick:()=>void stop()},'QR kilidini dayandır')))));
+ const h=psH,[sessionId,setSessionId]=reactExports.useState(null),[status,setStatus]=reactExports.useState(null),[error,setError]=reactExports.useState(''),[busy,setBusy]=reactExports.useState(false);
+ const call=async(method,payload={})=>{const r=await window.possistemTablePay?.call(method,payload);if(!r?.success)throw Error(r?.error?.message||psText('QR ödənişi yoxlanmadı.'));return r.data;};
+ const check=async()=>{try{const s=await call('qr.payments.inspect',{orderId});setSessionId(s?.sessionId||null);if(s?.sessionId){setStatus(await call('qr.payments.status',{sessionId:s.sessionId}));onUpdated?.();}setError('');}catch(e){setError(e.message)}};
+ reactExports.useEffect(()=>{void check();const timer=setInterval(()=>{if(!document.hidden)void check()},8000);return()=>clearInterval(timer);},[orderId]);
+ const stop=async()=>{setBusy(true);setError('');try{await call('qr.payments.stop',{sessionId,orderId});setSessionId(null);setStatus(null);onUpdated?.();}catch(e){setError(e.message)}finally{setBusy(false)}};
+ if(!sessionId)return error?h('p',{role:'alert',className:'ps-table-pay-error ps-table-pay-live'},error):null;
+ return h('div',{className:'ps-table-pay-live',role:'status'},
+  h('strong',null,psText('Qonaq masadakı QR ilə ödəyir')),
+  h('p',{className:'ps-table-pay-hint'},psText('QR ödəniş açıq olduqca hesabı dəyişmək olmur. Qonaq ödəməyəcəksə dayandırın.')),
+  status&&h('div',{className:'ps-table-pay-totals'},h('span',null,psText('Ödənilib: '),formatMoney(status.paidMinor)),h('span',null,psText('Qalıq: '),formatMoney(status.remainingMinor)),status.pendingMinor>0&&h('strong',null,psText('Bankda gözləyir: '),formatMoney(status.pendingMinor))),
+  error&&h('p',{role:'alert',className:'ps-table-pay-error'},error),
+  h('div',{className:'ps-table-pay-buttons'},h('button',{type:'button',disabled:busy,onClick:()=>void check()},psText('Nəticəni yoxla')),h('button',{type:'button',disabled:busy||status?.pendingMinor>0,onClick:()=>void stop()},psText('QR ödənişi dayandır'))));
 }
+// Main sends ps:qr-paid after the bank-confirmed payment is applied to the bill.
+if(!window.__psQrPaidListener){window.__psQrPaidListener=true;const seen=new Set();window.addEventListener('ps:qr-paid',e=>{const d=e.detail||{};if(d.paymentId){if(seen.has(d.paymentId))return;seen.add(d.paymentId);}toast((d.tableLabel?d.tableLabel+' — ':'')+formatMoney(d.amountMinor||0)+psText(' QR ilə ödənildi'),'success');});}
 
 /* END_TABLE_QR_PAYMENT_UI */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -22351,40 +23536,40 @@ function PsTableQrPayment({orderId,onUpdated}){
 function PsQrPaySettings(){
  const h=psH,[data,setData]=reactExports.useState(null),[error,setError]=reactExports.useState(""),[busy,setBusy]=reactExports.useState(false);
  const [publicKey,setPublicKey]=reactExports.useState(""),[privateKey,setPrivateKey]=reactExports.useState(""),[active,setActive]=reactExports.useState(true);
- const call=(method,payload)=>window.possistemTablePay?window.possistemTablePay.call(method,payload):Promise.resolve({success:false,error:{message:"Bu kassada QR ödəniş modulu yoxdur."}});
+ const call=(method,payload)=>window.possistemTablePay?window.possistemTablePay.call(method,payload):Promise.resolve({success:false,error:{message:psText("Bu kassada QR ödəniş modulu yoxdur.")}});
  const load=async()=>{setBusy(true);setError("");try{const r=await call("qr.payments.merchant",{});if(!r.success)throw Error(r.error?.message||"Məlumat alınmadı");setData(r.data);setPublicKey(r.data.merchant?.publicKey||"");setActive(r.data.merchant?!!r.data.merchant.active:true);}catch(e){setError(e.message)}finally{setBusy(false)}};
  reactExports.useEffect(()=>{void load()},[]);
  const saved=data?.merchant||null,keyChanged=!saved||publicKey.trim()!==saved.publicKey;
  const save=async()=>{
   const pk=publicKey.trim();
-  if(!/^i\d{4,30}$/.test(pk)){setError("Açıq açar «i» hərfi və rəqəmlərdən ibarətdir (məsələn i000000001). Epoint kabinetindən olduğu kimi köçürün.");return;}
-  if(keyChanged&&privateKey.trim().length<8){setError("Yeni açıq açar üçün şəxsi açarı da yazın.");return;}
+  if(!/^i\d{4,30}$/.test(pk)){setError(psText("Açıq açar «i» hərfi və rəqəmlərdən ibarətdir (məsələn i000000001). Epoint kabinetindən olduğu kimi köçürün."));return;}
+  if(keyChanged&&privateKey.trim().length<8){setError(psText("Yeni açıq açar üçün şəxsi açarı da yazın."));return;}
   setBusy(true);setError("");
-  try{const r=await call("qr.payments.saveMerchant",{publicKey:pk,privateKey:privateKey.trim(),active});if(!r.success)throw Error(r.error?.message||"Saxlanmadı");setPrivateKey("");toast("Epoint hesabı saxlandı","success");await load();}
+  try{const r=await call("qr.payments.saveMerchant",{publicKey:pk,privateKey:privateKey.trim(),active});if(!r.success)throw Error(r.error?.message||"Saxlanmadı");setPrivateKey("");toast(psText("Epoint hesabı saxlandı"),"success");await load();}
   catch(e){setError(e.message)}finally{setBusy(false)}
  };
- const copy=text=>{void navigator.clipboard?.writeText(text).then(()=>toast("Köçürüldü","success"),()=>{});};
- const ready=data?.ready,status=!data?null:!saved?["Qoşulmayıb","is-off"]:!saved.active?["Söndürülüb","is-off"]:ready?.available?["İşləyir","is-on"]:["Gözləyir","is-wait"];
+ const copy=text=>{void navigator.clipboard?.writeText(text).then(()=>toast(psText("Köçürüldü"),"success"),()=>{});};
+ const ready=data?.ready,status=!data?null:!saved?[psText("Qoşulmayıb"),"is-off"]:!saved.active?[psText("Söndürülüb"),"is-off"]:ready?.available?[psText("İşləyir"),"is-on"]:[psText("Gözləyir"),"is-wait"];
  return h("section",{className:"ps-qr-settings ps-qr-pay-settings"},
-  h("header",{className:"ps-qr-heading"},h("div",null,h("h2",null,"QR ödəniş (Epoint)"),h("p",null,"Qonaq masada QR kodu telefonla oxudur və hesabı saytda bank kartı ilə ödəyir. Proqram yükləmək lazım deyil. Pul birbaşa restoranın Epoint hesabına düşür.")),status?h("span",{className:"ps-qr-pay-status "+status[1]},status[0]):null),
+  h("header",{className:"ps-qr-heading"},h("div",null,h("h2",null,psText("QR ödəniş (Epoint)")),h("p",null,psText("Qonaq masada QR kodu telefonla oxudur və hesabı saytda bank kartı ilə ödəyir. Proqram yükləmək lazım deyil. Pul birbaşa restoranın Epoint hesabına düşür."))),status?h("span",{className:"ps-qr-pay-status "+status[1]},status[0]):null),
   error?h("p",{role:"alert",className:"ps-qr-error"},error):null,
-  data&&!data.globallyEnabled?h("p",{className:"ps-qr-help ps-qr-pay-warn"},"QR ödəniş Possistem serverində hələ açılmayıb. Açarları indi saxlaya bilərsiniz; açılan kimi işləyəcək."):null,
+  data&&!data.globallyEnabled?h("p",{className:"ps-qr-help ps-qr-pay-warn"},psText("QR ödəniş Possistem serverində hələ açılmayıb. Açarları indi saxlaya bilərsiniz; açılan kimi işləyəcək.")):null,
   saved&&saved.active&&ready&&!ready.available&&ready.reason&&data.globallyEnabled?h("p",{className:"ps-qr-help ps-qr-pay-warn"},ready.reason):null,
   h("ol",{className:"ps-qr-pay-steps"},
-   h("li",null,"epoint.az kabinetinizdə API açarlarını tapın: açıq açar («i» ilə başlayır) və şəxsi açar."),
-   h("li",null,"Hər ikisini aşağıya yazıb «Saxla» düyməsini basın."),
-   h("li",null,"Göstərilən nəticə (callback) ünvanını Epoint kabinetində qeyd edin. Ödənişin nəticəsini bank bu ünvana göndərir."),
-   h("li",null,"Yoxlamaq üçün 1 ₼-lıq hesab açın: Ödəniş → «QR ilə ödə», telefonla oxudun və ödəyin.")),
+   h("li",null,psText("epoint.az kabinetinizdə API açarlarını tapın: açıq açar («i» ilə başlayır) və şəxsi açar.")),
+   h("li",null,psText("Hər ikisini aşağıya yazıb «Saxla» düyməsini basın.")),
+   h("li",null,psText("Göstərilən nəticə (callback) ünvanını Epoint kabinetində qeyd edin. Ödənişin nəticəsini bank bu ünvana göndərir.")),
+   h("li",null,psText("QR menyu yayımlanmış olmalıdır: qonaq masadakı QR kodu oxudur və «Hesabı ödə» basır. Yoxlamaq üçün masada 1 ₼-lıq hesab açın və özünüz ödəyin."))),
   h("div",{className:"ps-qr-design"},
-   h("label",{className:"ps-qr-field"},"Açıq açar",h("input",{value:publicKey,autoComplete:"off",spellCheck:false,placeholder:"i000000001",onChange:e=>setPublicKey(e.target.value)})),
-   h("label",{className:"ps-qr-field"},"Şəxsi açar",h("input",{type:"password",value:privateKey,autoComplete:"new-password",spellCheck:false,placeholder:saved&&!keyChanged?"Saxlanıb · dəyişmək üçün yenisini yazın":"Epoint kabinetindən",onChange:e=>setPrivateKey(e.target.value)}))),
-  h("label",{className:"ps-qr-check"},h("input",{type:"checkbox",checked:active,onChange:e=>setActive(e.target.checked)}),h("strong",null,"QR ilə ödəniş açıqdır")),
-  h("div",{className:"ps-qr-actions"},h("button",{type:"button",disabled:busy||!publicKey.trim(),onClick:()=>void save()},busy?"Gözləyin…":"Saxla"),h("button",{type:"button",disabled:busy,onClick:()=>void load()},"Yenilə")),
-  saved?h("div",{className:"ps-qr-pay-callback"},h("strong",null,"Nəticə (callback) ünvanı"),h("code",null,saved.callbackUrl),h("button",{type:"button",onClick:()=>copy(saved.callbackUrl)},"Köçür"),h("small",null,"Açarları hər dəyişəndə ünvan da dəyişir; yenisini Epoint kabinetinə yazın.")):null,
-  h("p",{className:"ps-qr-help"},"Şəxsi açar yalnız serverdə şifrəli saxlanır, kassada və ya ekranda bir daha göstərilmir. Aktiv SUNMI fiskal kassası olan restoranda QR ödəniş hələ bağlıdır."));
+   h("label",{className:"ps-qr-field"},psText("Açıq açar"),h("input",{value:publicKey,autoComplete:"off",spellCheck:false,placeholder:"i000000001",onChange:e=>setPublicKey(e.target.value)})),
+   h("label",{className:"ps-qr-field"},psText("Şəxsi açar"),h("input",{type:"password",value:privateKey,autoComplete:"new-password",spellCheck:false,placeholder:saved&&!keyChanged?psText("Saxlanıb · dəyişmək üçün yenisini yazın"):psText("Epoint kabinetindən"),onChange:e=>setPrivateKey(e.target.value)}))),
+  h("label",{className:"ps-qr-check"},h("input",{type:"checkbox",checked:active,onChange:e=>setActive(e.target.checked)}),h("strong",null,psText("QR ilə ödəniş açıqdır"))),
+  h("div",{className:"ps-qr-actions"},h("button",{type:"button",disabled:busy||!publicKey.trim(),onClick:()=>void save()},busy?psText("Gözləyin…"):psText("Saxla")),h("button",{type:"button",disabled:busy,onClick:()=>void load()},psText("Yenilə"))),
+  saved?h("div",{className:"ps-qr-pay-callback"},h("strong",null,psText("Nəticə (callback) ünvanı")),h("code",null,saved.callbackUrl),h("button",{type:"button",onClick:()=>copy(saved.callbackUrl)},psText("Köçür")),h("small",null,psText("Açarları hər dəyişəndə ünvan da dəyişir; yenisini Epoint kabinetinə yazın."))):null,
+  h("p",{className:"ps-qr-help"},psText("Şəxsi açar yalnız serverdə şifrəli saxlanır, kassada və ya ekranda bir daha göstərilmir. Aktiv SUNMI fiskal kassası olan restoranda QR ödəniş hələ bağlıdır.")));
 }
 
-function PaymentPage() {
+function PsPaymentController() {
   const { orderId = "" } = useParams();
   const { t } = useI18n();
   const navigate = useNavigate();
@@ -22401,6 +23586,7 @@ function PaymentPage() {
   const clearOrder = useOrderDraftStore((s) => s.clearOrder);
   const [order, setOrder] = reactExports.useState(null);
   const [payments, setPayments] = reactExports.useState([]);
+  /* POS_PAYMENT_UNRESOLVED_GUARD_V1 */ const [unresolvedCount,setUnresolvedCount]=reactExports.useState(0);
   const [outstanding, setOutstanding] = reactExports.useState(0);
   const [loading, setLoading] = reactExports.useState(true);
   /* PAYMENT_LOAD_FAILURE */ const [loadError,setLoadError]=reactExports.useState("");
@@ -22412,7 +23598,7 @@ function PaymentPage() {
   const [isDev, setIsDev] = reactExports.useState(false);
   const [amountInput, setAmountInput] = reactExports.useState("");
   const [tenderedInput, setTenderedInput] = reactExports.useState("");
-  const [tipInput, setTipInput] = reactExports.useState("0");
+  const tipInput = "0"; // Tips are not part of this checkout.
   /* PREPAID_DEPOSIT_1103 */ const [depositInput, setDepositInput] = reactExports.useState("");
   const [depositMode, setDepositMode] = reactExports.useState("cash");
   const [depositRrn, setDepositRrn] = reactExports.useState("");
@@ -22431,6 +23617,53 @@ function PaymentPage() {
   const [refundReason, setRefundReason] = reactExports.useState("");
   const [refundPin, setRefundPin] = reactExports.useState("");
   const syncedRemainingRef = reactExports.useRef(null);
+  /* POS_1121 */ const [psPrompt, psPromptDialog] = usePrompt();
+  const psDiscountTo = async (target) => {
+    let pin;
+    for (let i = 0; i < 2; i++) {
+      const res = await window.pos.orders.applyDiscount(order.id, { type: "target", targetTotalMinor: target, reason: psLang4("Kassir yekunu dəyişdi", "Kasiyer toplamı değiştirdi", "Cashier changed the total", "Кассир изменил итог") }, pin);
+      if (res.success) return true;
+      if (res.error?.code === "E_MANAGER_APPROVAL_REQUIRED" && !pin) {
+        pin = await psPrompt(t.payment.managerPin);
+        if (!pin) return false;
+        continue;
+      }
+      toast(res.error?.message || t.common.error, "danger");
+      return false;
+    }
+    return false;
+  };
+  const psEditTotal = async (rawValue) => {
+    if (!order || busy) return;
+    const cur = order.totalMinor || 0;
+    const raw = typeof rawValue === "string" ? rawValue : await psPrompt(psLang4("Yeni yekun (₼) · indi ", "Yeni toplam (₼) · şimdi ", "New total (₼) · now ", "Новый итог (₼) · сейчас ") + formatMoney(cur));
+    if (!raw) return;
+    const target = Math.round(Number(String(raw).replace(",", ".")) * 100);
+    if (!Number.isFinite(target) || target < 0) { toast(psLang4("Məbləği düzgün yazın", "Tutarı doğru yazın", "Enter a valid amount", "Введите правильную сумму"), "warning"); return; }
+    if (target === cur) return;
+    if (target < (order.paidMinor || 0)) { toast(t.payment.targetBelowPaid, "warning"); return; }
+    setBusy(true);
+    try {
+      // Up: the bill is raised to a minimum (34 eaten, 40 asked → 40). Down: a minimum top-up shrinks first,
+      // then a target discount brings the dishes themselves to the new total.
+      const base = cur - (order.minimumTableMinor || 0);
+      let ok = true;
+      if (target > cur || ((order.depositMinor || 0) > 0 && target >= base)) {
+        const res = await window.pos.orders.setDeposit(order.id, target);
+        if (!res.success) { toast(res.error.message, "danger"); ok = false; }
+      } else {
+        if ((order.depositMinor || 0) > 0) {
+          const res = await window.pos.orders.setDeposit(order.id, 0);
+          if (!res.success) { toast(res.error.message, "danger"); ok = false; }
+        }
+        if (ok) ok = await psDiscountTo(target);
+      }
+      if (ok) toast(psLang4("Yekun dəyişdi: ", "Toplam değişti: ", "Total changed: ", "Итог изменён: ") + formatMoney(target), "success");
+      await refresh();
+    } finally {
+      setBusy(false);
+    }
+  };
   const refresh = reactExports.useCallback(async () => {
     if (!orderId) return;
     setLoadError("");
@@ -22453,6 +23686,7 @@ function PaymentPage() {
     const payData = payRes.data;
     setOrder(ord);
     setPayments(payData.payments ?? []);
+    setUnresolvedCount(Number(payData.unresolvedCount)||0);
     setSplit(payData.split ?? null);
     setSplitPartId((prev) => {
       if (!prev) return prev;
@@ -22461,10 +23695,13 @@ function PaymentPage() {
     });
     const remaining2 = payData.outstandingMinor ?? remainingMinor(ord.totalMinor, ord.paidMinor);
     setOutstanding(remaining2);
-    const remStr = (remaining2 / 100).toFixed(2);
+    /* POS_PAYMENT_SPLIT_REFRESH_V1 */
+    const activePart = splitMode ? payData.split?.parts?.find(part => part.id === splitPartId && part.paidMinor < part.amountMinor) : null;
+    const remStr = ((activePart ? activePart.amountMinor - activePart.paidMinor : remaining2) / 100).toFixed(2);
     const remainingChanged = syncedRemainingRef.current !== remaining2;
     syncedRemainingRef.current = remaining2;
     setAmountInput((prev) => {
+      if (activePart) return remStr;
       if (remainingChanged || prev === "" || !splitMode) return remStr;
       return prev;
     });
@@ -22474,7 +23711,7 @@ function PaymentPage() {
     });
     setLoading(false);
     } catch(error) {setLoadError(error?.message||"POS ilə əlaqə alınmadı. Yenidən yoxlayın.");setLoading(false);}
-  }, [orderId, splitMode]);
+  }, [orderId, splitMode, splitPartId]);
   reactExports.useEffect(() => {
     if (orderId) ensurePaymentKey(orderId);
     void refresh();
@@ -22494,7 +23731,7 @@ function PaymentPage() {
     () => outstanding || remainingMinor(order?.totalMinor ?? 0, order?.paidMinor ?? 0),
     [outstanding, order?.totalMinor, order?.paidMinor]
   );
-  const hasUnknown = payments.some((p) => p.status === "unknown");
+  const hasUnknown = unresolvedCount > 0 || payments.some((p) => p.status === "unknown");
   const canClose = remaining === 0 && !hasUnknown && order?.status !== "closed";
   const parseAmount = (raw, fallback) => {
     const parsed = parseMoneyInput(raw);
@@ -22598,7 +23835,7 @@ function PaymentPage() {
     if (data.payment?.status === "approved") {
       setMixedDialog(false);
       if (data.changeMinor && data.changeMinor > 0) {
-        toast(`${t.payment.change}: ${formatMoney(data.changeMinor)}`, "success");
+        toast(psTemplate(["",": ",""], [t.payment.change, formatMoney(data.changeMinor)]), "success");
       } else {
         toast(t.payment.approved, "success");
       }
@@ -22660,7 +23897,7 @@ function PaymentPage() {
     if (!order || busy || depositLock.current || !depositConfirmed) return;
     const amountMinor = parseMoneyInput(depositInput);
     if (!amountMinor || amountMinor < 0 || (depositMode==="card"&&!/^\d{12}$/.test(depositRrn))) {
-      toast("Depozitin məbləğini və bank çekinin RRN nömrəsini yoxlayın.", "warning");
+      toast(psText("Depozitin məbləğini və bank çekinin RRN nömrəsini yoxlayın."), "warning");
       return;
     }
     const fingerprint = [order.id,depositMode,amountMinor,depositRrn].join("/");
@@ -22678,7 +23915,7 @@ function PaymentPage() {
       setDepositConfirmed(false);
       setDepositInput("");
       setDepositRrn("");
-      toast("Depozit alındı. Masa açıq qalır.", "success");
+      toast(psText("Depozit alındı. Masa açıq qalır."), "success");
       syncedRemainingRef.current=null;
       await refresh();
     } catch(error) {
@@ -22717,7 +23954,7 @@ function PaymentPage() {
       );
       rotatePaymentKey(order.id);
       if (data.changeMinor && data.changeMinor > 0) {
-        toast(`${t.payment.change}: ${formatMoney(data.changeMinor)}`, "success");
+        toast(psTemplate(["",": ",""], [t.payment.change, formatMoney(data.changeMinor)]), "success");
       } else {
         toast(t.payment.approved, "success");
       }
@@ -22800,7 +24037,7 @@ function PaymentPage() {
     setBusy(false);
     if (!res.success) { toast(res.error.message, "danger"); return; }
     releaseOrderDraft(order);
-    toast((order.partnerName || "Partnyor") + " borcuna yazıldı", "success");
+    toast((order.partnerName || psText("Partnyor")) + psText(" borcuna yazıldı"), "success");
     navigate("/tables");
   };
   const closeOrder = async () => {
@@ -22828,336 +24065,35 @@ function PaymentPage() {
   const tenderedMinor = parseAmount(tenderedInput, dueMinor);
   const changePreview = Math.max(0, tenderedMinor - dueMinor);
   const discountMinor = order.discountMinor ?? 0;
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "ps-payment-workspace flex h-full flex-col overflow-auto", children: [
-    order.tableId && useAuthStore.getState().hasPermission("payment.take") && jsxRuntimeExports.jsx(PsTableQrPayment,{orderId:order.id,onUpdated:()=>void refresh()}),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between border-b border-hairline px-6 py-4", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "button",
-          {
-            type: "button",
-            onClick: () => navigate(-1),
-            className: "touch-target rounded-xl border border-hairline px-3 py-2 text-sm text-muted hover:text-cream",
-            children: t.common.back
-          }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "font-display text-2xl text-cream", children: t.payment.title }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm text-faint", children: [
-            order.tableLabel,
-            " · #",
-            order.orderNumber
-          ] })
-        ] })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs(
-        "button",
-        {
-          type: "button",
-          disabled: busy || printingBill,
-          onClick: () => void printCustomerBill(),
-          title: t.payment.customerBillHint,
-          className: "touch-target inline-flex items-center gap-2 rounded-xl border border-gold/45 bg-gold/10 px-4 py-2 text-sm font-medium text-gold-light hover:bg-gold/16 disabled:opacity-40",
-          children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(ReceiptText, { size: 18, "aria-hidden": true }),
-            printingBill ? t.payment.customerBillPrinting : t.payment.customerBill
-          ]
-        }
-      )
-    ] }),
-    hasUnknown && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-6 mt-4 rounded-xl border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-warning", children: t.payment.unresolved }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto grid w-full max-w-5xl gap-6 p-6 lg:grid-cols-2", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "glass rounded-2xl p-5", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-lg text-cream", children: t.order.total }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "gold-rule mt-2 w-20 opacity-50" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("dl", { className: "mt-4 space-y-2 text-sm", children: [
-          typeof order.subtotalMinor === "number" ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: t.order.subtotal }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { children: /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: order.subtotalMinor, className: "text-cream" }) })
-          ] }) : null,
-          discountMinor > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: t.order.discount }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { children: /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: -discountMinor, className: "text-success" }) })
-          ] }) : null,
-          (order.minimumTableMinor || order.depositMinor || 0) > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: order.minimumTableMinor ? "Minimum masa fərqi" : "Köhnə depozit əlavəsi" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { children: /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: order.minimumTableMinor || order.depositMinor || 0, className: "text-gold" }) })
-          ] }) : null,
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: t.order.total }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { children: /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: order.totalMinor, className: "text-cream" }) })
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: t.order.paid }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { children: /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: order.paidMinor }) })
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between text-base", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-cream", children: t.order.remaining }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { children: /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: remaining, className: "text-gold" }) })
-          ] })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 space-y-2", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs uppercase tracking-wide text-faint", children: "Ödənişlər" }),
-          payments.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted", children: "—" }) : payments.map((p) => {
-            const outcome = cardOutcomeLabel(p.status, {
-              approved: t.payment.approved,
-              declined: t.payment.declined,
-              needsVerification: t.payment.needsVerification
-            });
-            const statusText = outcome?.text ?? p.status;
-            return /* @__PURE__ */ jsxRuntimeExports.jsxs(
-              "div",
-              {
-                className: "flex items-center justify-between rounded-xl border border-hairline bg-elevated/60 px-3 py-2 text-sm",
-                children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-cream", children: [
-                      p.method,
-                      p.cardLast4 ? ` ·••${p.cardLast4}` : ""
-                    ] }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx(
-                      "p",
-                      {
-                        className: `text-xs ${outcome?.tone === "success" ? "text-success" : outcome?.tone === "danger" ? "text-danger" : outcome?.tone === "warning" ? "text-warning" : "text-faint"}`,
-                        children: statusText
-                      }
-                    )
-                  ] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: p.amountMinor }),
-                    /* QR_REFUND_UI_GUARD_V1 */ p.status === "approved" && !p.qrPaymentId ? /* @__PURE__ */ jsxRuntimeExports.jsx(
-                      "button",
-                      {
-                        type: "button",
-                        disabled: busy,
-                        "aria-disabled": canRefund ? void 0 : true,
-                        onClick: () => canRefund ? openRefund(p) : _psDenied(),
-                        className: "touch-target rounded-lg border border-danger/40 px-2 py-1 text-xs text-danger hover:bg-danger/10 disabled:opacity-40",
-                        children: t.payment.refund
-                      }
-                    ) : null
-                  ] })
-                ]
-              },
-              p.id
-            );
-          })
-        ] }),
-        split ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 space-y-2", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs uppercase tracking-wide text-faint", children: t.payment.splitOpen }),
-          split.parts.map((part) => {
-            const owing = Math.max(0, part.amountMinor - part.paidMinor);
-            const settled = owing === 0;
-            return /* @__PURE__ */ jsxRuntimeExports.jsxs(
-              "div",
-              {
-                className: `flex items-center justify-between rounded-xl border px-3 py-2 text-sm ${splitPartId === part.id ? "border-gold/50 bg-gold/10" : "border-hairline bg-elevated/60"}`,
-                children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: settled ? "text-faint line-through" : "text-cream", children: part.label }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-faint", children: [
-                      /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: part.paidMinor }),
-                      " / ",
-                      /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: part.amountMinor }),
-                      " ",
-                      t.payment.splitPaidLabel
-                    ] })
-                  ] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(
-                    "button",
-                    {
-                      type: "button",
-                      disabled: busy || settled,
-                      onClick: () => selectSplitPart(part),
-                      className: "touch-target rounded-lg border border-gold/40 px-3 py-1.5 text-xs text-gold hover:bg-gold/10 disabled:opacity-30",
-                      children: t.payment.splitSelect
-                    }
-                  )
-                ]
-              },
-              part.id
-            );
-          })
-        ] }) : null
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "glass rounded-2xl p-5", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-4 flex items-center justify-between", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-lg text-cream", children: t.payment.amount }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "button",
-            {
-              type: "button",
-              onClick: () => {
-                setSplitMode((v) => !v);
-                if (splitMode) {
-                  const remStr = (remaining / 100).toFixed(2);
-                  setAmountInput(remStr);
-                  setTenderedInput(remStr);
-                }
-              },
-              className: `touch-target rounded-xl px-3 py-1.5 text-xs ${splitMode ? "bg-gold/15 text-gold" : "border border-hairline text-muted"}`,
-              children: t.payment.split
-            }
-          )
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-4 flex flex-wrap gap-2", children: [
-          !split ? /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "button",
-            {
-              type: "button",
-              disabled: busy || remaining <= 0,
-              "aria-disabled": canSplit ? void 0 : true,
-              onClick: () => canSplit ? setSplitDialog(true) : _psDenied(),
-              className: "touch-target rounded-xl border border-hairline px-3 py-2 text-xs text-muted hover:text-cream disabled:opacity-40",
-              children: t.payment.splitBill
-            }
-          ) : null,
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "button",
-            {
-              type: "button",
-              disabled: busy || remaining <= 0,
-              onClick: openMixed,
-              className: "touch-target rounded-xl border border-hairline px-3 py-2 text-xs text-muted hover:text-cream disabled:opacity-40",
-              children: t.payment.mixed
-            }
-          )
-        ] }),
-        order.tableId ? psH("section",{className:"mb-4 rounded-xl border border-hairline bg-elevated p-3 space-y-2"},
-          psH("strong",null,"Masa depoziti"),
+  return psH(PsCompactPaymentView, {
+ order,payments,remaining,busy,printingBill,cardResult,canSplit,canRefund,canClose,hasUnknown,
+ split,splitPartId,splitMode,amountInput,setAmountInput,tenderedInput,setTenderedInput,
+ onEditTotal:psEditTotal,onPayCash:()=>void payCash(),onPayCard:()=>void payCard(false),onBack:()=>navigate(-1),
+ onPrint:()=>void printCustomerBill(),onClose:()=>void closeOrder(),onAccount:()=>void closeToAccount(),
+ onSplit:()=>setSplitDialog(true),onMixed:openMixed,onPart:selectSplitPart,onRefund:openRefund,refresh:()=>void refresh(),
+ onPartial:value=>{setSplitMode(value);if(!value){setSplitPartId(null);const next=(remaining/100).toFixed(2);setAmountInput(next);setTenderedInput(next);}},
+ depositForm:(order.tableId ? psH("section",{className:"mb-4 rounded-xl border border-hairline bg-elevated p-3 space-y-2"},
+          psH("strong",null,psText("Masa depoziti")),
           order.prepaidDepositMinor>0
-            ? psH("p",{className:"text-sm text-muted"},"Əvvəlcədən alınıb · "+formatMoney(order.prepaidDepositMinor))
+            ? psH("p",{className:"text-sm text-muted"},psText("Əvvəlcədən alınıb · ")+formatMoney(order.prepaidDepositMinor))
             : order.status==="closed"||order.paidMinor>0||hasUnknown ? null
             : psH(reactExports.Fragment,null,
-              order.depositMinor>0 ? psH("div",{className:"space-y-1"},psH("p",{className:"text-sm"},"Depozit (minimum məbləğ): "+formatMoney(order.depositMinor)+(order.minimumTableMinor>0?" · depozitdən qalan "+formatMoney(order.minimumTableMinor)+" hesaba əlavə olunub":" · hesab depoziti keçib, əlavə yoxdur")),
-                psH("div",{className:"flex flex-wrap items-center gap-2"},psH("input",{id:"ps-order-deposit",className:psField,style:{maxWidth:"8rem"},inputMode:"decimal","aria-label":"Yeni depozit (₼)",defaultValue:(order.depositMinor/100).toFixed(2)}),psH("button",{type:"button",disabled:busy,className:"touch-target rounded-xl border border-hairline px-3 py-2 text-xs",onClick:async()=>{const raw=document.getElementById("ps-order-deposit")?.value??"";const minor=Math.round(Number(String(raw).replace(",","."))*100);if(!Number.isFinite(minor)||minor<0){toast("Məbləği düzgün yazın","warning");return;}const r=await window.pos.orders.setDeposit(order.id,minor);if(!r.success){toast(r.error.message,"danger");return;}toast("Depozit dəyişdi","success");syncedRemainingRef.current=null;await refresh();}},"Depoziti dəyiş")),psH("p",{className:"text-xs text-muted"},"0 yazsanız depozit silinir.")) : null,
-              psH("label",{className:"block text-sm"},"Alınan məbləğ (₼)",psH("input",{className:psField,inputMode:"decimal",
+              order.depositMinor>0 ? psH("div",{className:"space-y-1"},psH("p",{className:"text-sm"},psText("Depozit (minimum məbləğ): ")+formatMoney(order.depositMinor)+(order.minimumTableMinor>0?psText(" · depozitdən qalan ")+formatMoney(order.minimumTableMinor)+psText(" hesaba əlavə olunub"):psText(" · hesab depoziti keçib, əlavə yoxdur"))),
+                psH("div",{className:"flex flex-wrap items-center gap-2"},psH("input",{id:"ps-order-deposit",className:psField,style:{maxWidth:"8rem"},inputMode:"decimal","aria-label":psText("Yeni depozit (₼)"),defaultValue:(order.depositMinor/100).toFixed(2)}),psH("button",{type:"button",disabled:busy,className:"touch-target rounded-xl border border-hairline px-3 py-2 text-xs",onClick:async()=>{const raw=document.getElementById("ps-order-deposit")?.value??"";const minor=Math.round(Number(String(raw).replace(",","."))*100);if(!Number.isFinite(minor)||minor<0){toast(psText("Məbləği düzgün yazın"),"warning");return;}const r=await window.pos.orders.setDeposit(order.id,minor);if(!r.success){toast(r.error.message,"danger");return;}toast(psText("Depozit dəyişdi"),"success");syncedRemainingRef.current=null;await refresh();}},psText("Depoziti dəyiş"))),psH("p",{className:"text-xs text-muted"},psText("0 yazsanız depozit silinir."))) : null,
+              psH("label",{className:"block text-sm"},psText("Alınan məbləğ (₼)"),psH("input",{className:psField,inputMode:"decimal",
                 value:depositInput,placeholder:"0.00",onChange:e=>{setDepositInput(e.target.value);setDepositConfirmed(false);}})),
-              psH("label",{className:"block text-sm"},"Ödəniş üsulu",psH("select",{className:psField,value:depositMode,
+              psH("label",{className:"block text-sm"},psText("Ödəniş üsulu"),psH("select",{className:psField,value:depositMode,
                 onChange:e=>{setDepositMode(e.target.value);setDepositConfirmed(false);}},
-                psH("option",{value:"cash"},"Nağd"),psH("option",{value:"card"},"Bank terminalı ilə kart"))),
+                psH("option",{value:"cash"},psText("Nağd")),psH("option",{value:"card"},psText("Bank terminalı ilə kart")))),
               depositMode==="card"?psH("label",{className:"block text-sm"},
-                "Əvvəl bank terminalında ödənişi qəbul edin. Çekdəki 12 rəqəmli RRN-i yazın.",
+                psText("Əvvəl bank terminalında ödənişi qəbul edin. Çekdəki 12 rəqəmli RRN-i yazın."),
                 psH("input",{className:psField,inputMode:"numeric",maxLength:12,autoComplete:"off",value:depositRrn,
                   onChange:e=>{setDepositRrn(e.target.value.replace(/[^0-9]/g,""));setDepositConfirmed(false);}})):null,
               psH("label",{className:"flex items-center gap-2 text-sm"},psH("input",{type:"checkbox",checked:depositConfirmed,
-                onChange:e=>setDepositConfirmed(e.target.checked)}),"Məbləği müştəridən aldım"),
+                onChange:e=>setDepositConfirmed(e.target.checked)}),psText("Məbləği müştəridən aldım")),
               psH("button",{type:"button",className:"ps-ops-button",disabled:busy||!depositConfirmed,
-                onClick:()=>void saveDeposit()},"Depoziti qeydə al"))) : null,
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "mb-3 block text-sm text-muted", children: [
-          t.payment.amount,
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "input",
-            {
-              value: amountInput,
-              onChange: (e) => setAmountInput(e.target.value),
-              disabled: !splitMode && remaining > 0,
-              inputMode: "decimal",
-              autoComplete: "off",
-              className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream tabular-nums outline-none focus:border-gold/50 disabled:opacity-60"
-            }
-          )
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "mb-3 block text-sm text-muted", children: [
-          t.payment.tip,
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "input",
-            {
-              value: tipInput,
-              onChange: (e) => setTipInput(e.target.value),
-              inputMode: "decimal",
-              autoComplete: "off",
-              className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream tabular-nums outline-none focus:border-gold/50"
-            }
-          )
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "mb-2 block text-sm text-muted", children: [
-          t.payment.tendered,
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "input",
-            {
-              value: tenderedInput,
-              onChange: (e) => setTenderedInput(e.target.value),
-              inputMode: "decimal",
-              autoComplete: "off",
-              className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream tabular-nums outline-none focus:border-gold/50"
-            }
-          )
-        ] }),
-        tipMinor > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mb-4 text-sm text-muted", children: [
-          t.payment.due,
-          ": ",
-          /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: dueMinor, className: "text-cream" })
-        ] }),
-        changePreview > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mb-4 text-sm text-muted", children: [
-          t.payment.change,
-          ": ",
-          /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: changePreview, className: "text-cream" })
-        ] }),
-        cardResult && /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "p",
-          {
-            className: `mb-4 rounded-xl border px-3 py-2 text-sm ${cardResult.tone === "success" ? "border-success/40 bg-success/10 text-success" : cardResult.tone === "danger" ? "border-danger/40 bg-danger/10 text-danger" : "border-warning/40 bg-warning/10 text-warning"}`,
-            children: cardResult.text
-          }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col gap-2", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "button",
-            {
-              type: "button",
-              disabled: busy || remaining <= 0,
-              onClick: () => void payCash(),
-              className: "touch-target rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-gold-light disabled:opacity-40",
-              children: busy ? t.payment.processing : t.payment.cash
-            }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "button",
-            {
-              type: "button",
-              disabled: busy || remaining <= 0,
-              onClick: () => void payCard(false),
-              className: "touch-target rounded-xl bg-gold px-4 py-3 text-sm font-medium text-on-gold disabled:opacity-40",
-              children: busy ? t.payment.processing : t.payment.card
-            }
-          ),
-          isDev && /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "button",
-            {
-              type: "button",
-              disabled: busy || remaining <= 0,
-              onClick: () => void payCard(true),
-              className: "touch-target rounded-xl border border-warning/40 px-4 py-2 text-xs text-warning disabled:opacity-40",
-              children: t.payment.forceTimeout
-            }
-          ),
-          canClose && /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "button",
-            {
-              type: "button",
-              disabled: busy,
-              onClick: () => void closeOrder(),
-              className: "touch-target mt-2 rounded-xl border border-success/40 bg-success/10 px-4 py-3 text-sm text-success disabled:opacity-40",
-              children: t.payment.closeOrder
-            }
-          ),
-          order && order.status !== "closed" && remaining > 0 && order.customerId ? /* @__PURE__ */ jsxRuntimeExports.jsx("button", {
-            type: "button", disabled: busy, onClick: () => void closeToAccount(),
-            className: "touch-target mt-2 rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm font-semibold text-danger disabled:opacity-40",
-            children: "Qalanı " + formatMoney(remaining) + " — " + (order.partnerName || "partnyor") + " borcuna yaz və bağla"
-          }) : null,
-          order && order.status !== "closed" && remaining > 0 && !order.customerId ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-xs text-faint", children: "Nisyə üçün sifariş ekranında sağ altda partnyor seçin." }) : null
-        ] }),
-        tipMinor > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-3 text-xs text-faint", children: [
-          t.payment.tip,
-          ": ",
-          /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: tipMinor })
-        ] })
-      ] })
-    ] }),
-    splitDialog && /* @__PURE__ */ jsxRuntimeExports.jsx(
-      Modal,
+                onClick:()=>void saveDeposit()},psText("Depoziti qeydə al")))) : null),qrEntry:(order.tableId && useAuthStore.getState().hasPermission("payment.take") && jsxRuntimeExports.jsx(PsTableQrPayment,{orderId:order.id,onUpdated:()=>void refresh()})),promptDialog:psPromptDialog,
+ dialogs:psH(reactExports.Fragment,null,splitDialog && /* @__PURE__ */ jsxRuntimeExports.jsx(PsPaymentDialog,
       {
         title: t.payment.splitBill,
         subtitle: t.payment.splitEqual,
@@ -23200,8 +24136,7 @@ function PaymentPage() {
         ] })
       }
     ),
-    mixedDialog && /* @__PURE__ */ jsxRuntimeExports.jsx(
-      Modal,
+mixedDialog && /* @__PURE__ */ jsxRuntimeExports.jsx(PsPaymentDialog,
       {
         title: t.payment.mixed,
         wide: true,
@@ -23301,11 +24236,10 @@ function PaymentPage() {
         ] })
       }
     ),
-    refundTarget && /* @__PURE__ */ jsxRuntimeExports.jsx(
-      Modal,
+refundTarget && /* @__PURE__ */ jsxRuntimeExports.jsx(PsPaymentDialog,
       {
         title: t.payment.refund,
-        subtitle: `${refundTarget.method} · ${formatMoney(refundTarget.amountMinor)}`,
+        subtitle: psTemplate([""," · ",""], [refundTarget.method, formatMoney(refundTarget.amountMinor)]),
         onDismiss: busy ? void 0 : cancelRefund,
         footer: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -23369,8 +24303,8 @@ function PaymentPage() {
           ] }) : null
         ] })
       }
-    )
-  ] });
+    ))
+});
 }
 function ReceiptPage() {
   const { orderId = "" } = useParams();
@@ -23441,9 +24375,9 @@ function ReceiptPage() {
   const copyDebug = async () => {
     try {
       await navigator.clipboard.writeText(debugJson || textBody);
-      toast("JSON", "success");
+      toast(psText("JSON"), "success");
     } catch {
-      toast("clipboard", "danger");
+      toast(psText("clipboard"), "danger");
     }
   };
   const savePdf = () => {
@@ -23473,16 +24407,16 @@ function ReceiptPage() {
               " · ",
               /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: preview.totalMinor })
             ] }),
-            preview?.effectiveRenderMode ? ` · ${preview.effectiveRenderMode}` : ""
+            preview?.effectiveRenderMode ? psTemplate([" · ",""], [preview.effectiveRenderMode]) : ""
           ] })
         ] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-2", children: [
         jsxRuntimeExports.jsx(PsPaperSelect,{value:paper,onChange:setPaper,configured:true}),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex rounded-xl border border-hairline p-1", children: [
-          ["html", "HTML"],
-          ["text", "Text"],
-          ["json", "JSON"]
+          ["html", psText("HTML")],
+          ["text", psText("Text")],
+          ["json", psText("JSON")]
         ].map(([id, label]) => /* @__PURE__ */ jsxRuntimeExports.jsx(
           "button",
           {
@@ -23521,7 +24455,7 @@ function ReceiptPage() {
             type: "button",
             onClick: () => void copyDebug(),
             className: "rounded-xl border border-hairline px-3 py-2 text-xs text-muted hover:text-cream",
-            children: "JSON-u kopyala"
+            children: psText("JSON-u kopyala")
           }
         ),
         /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -23530,7 +24464,7 @@ function ReceiptPage() {
             type: "button",
             onClick: savePdf,
             className: "rounded-xl border border-hairline px-3 py-2 text-xs text-muted hover:text-cream",
-            children: "PDF"
+            children: psText("PDF")
           }
         ),
         /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -23564,7 +24498,7 @@ function ReceiptPage() {
           "iframe",
           {
             id: "receipt-preview-frame",
-            title: "receipt-preview",
+            title: psText("receipt-preview"),
             sandbox: "allow-modals allow-same-origin",
             srcDoc: htmlBody,
             className: "mx-auto h-full min-h-[640px] w-full border-0 bg-transparent",
@@ -23576,12 +24510,12 @@ function ReceiptPage() {
           }
         ),
         preview?.unsupportedCharacters ? /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-3 text-center text-xs text-warning", children: [
-          "Raster: ",
+          psText("Raster: "),
           preview.unsupportedCharacters
         ] }) : null
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("aside", { className: "glass overflow-auto rounded-2xl p-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-base text-cream", children: "Çap tapşırıqları" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-base text-cream", children: psText("Çap tapşırıqları") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "gold-rule mt-2 w-16 opacity-50" }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("ul", { className: "mt-4 space-y-2", children: [
           jobs.length === 0 && /* @__PURE__ */ jsxRuntimeExports.jsx("li", { className: "text-sm text-muted", children: "—" }),
@@ -23593,7 +24527,7 @@ function ReceiptPage() {
                 /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-cream", children: job.kind }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-faint", children: job.status }),
                 job.lastError && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-danger", children: job.lastError }),
-                job.status === "failed" && jsxRuntimeExports.jsx("button", { type: "button", className: "mt-1 underline text-cream", onClick: () => void window.pos.print.retry(job.id).then(() => loadJobs()), children: "Yenidən çap et" })
+                job.status === "failed" && jsxRuntimeExports.jsx("button", { type: "button", className: "mt-1 underline text-cream", onClick: () => void window.pos.print.retry(job.id).then(() => loadJobs()), children: psText("Yenidən çap et") })
               ]
             },
             job.id
@@ -23680,7 +24614,7 @@ function ReconcilePage() {
           /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-1 text-xs text-faint font-mono", children: [
             payment.id.slice(0, 8),
             "…",
-            payment.terminalRef ? ` · ${payment.terminalRef}` : ""
+            payment.terminalRef ? psTemplate([" · ",""], [payment.terminalRef]) : ""
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2", children: /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: payment.amountMinor, className: "text-gold" }) })
         ] }),
@@ -23796,17 +24730,17 @@ function SafeModePage() {
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-6 flex items-center gap-4", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex h-12 w-12 items-center justify-center rounded-full border border-danger/40 bg-danger/10", children: /* @__PURE__ */ jsxRuntimeExports.jsx(TriangleAlert, { className: "h-6 w-6 text-danger" }) }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "font-display text-2xl text-text", children: "Təhlükəsiz rejim" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted", children: REASON[status?.state ?? ""] ?? "The POS core is unavailable." })
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "font-display text-2xl text-text", children: psText("Təhlükəsiz rejim") }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted", children: REASON[status?.state ?? ""] ?? psText("The POS core is unavailable.") })
           ] })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "gold-rule mb-6 opacity-40" }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("dl", { className: "mb-8 space-y-3 text-sm", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Row, { label: "Vəziyyət", value: status?.state ?? "unknown" }),
-          status?.lastError && /* @__PURE__ */ jsxRuntimeExports.jsx(Row, { label: "Xəta", value: status.lastError.message, danger: true }),
-          status?.lastExitCode !== null && status?.lastExitCode !== void 0 && /* @__PURE__ */ jsxRuntimeExports.jsx(Row, { label: "Çıxış kodu", value: String(status.lastExitCode) }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Row, { label: "Nüvə yolu", value: status?.corePath ?? "unknown", mono: true }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Row, { label: "Yenidən başlatma cəhdləri", value: String(status?.attempt ?? 0) })
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Row, { label: psText("Vəziyyət"), value: status?.state ?? "unknown" }),
+          status?.lastError && /* @__PURE__ */ jsxRuntimeExports.jsx(Row, { label: psText("Xəta"), value: status.lastError.message, danger: true }),
+          status?.lastExitCode !== null && status?.lastExitCode !== void 0 && /* @__PURE__ */ jsxRuntimeExports.jsx(Row, { label: psText("Çıxış kodu"), value: String(status.lastExitCode) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Row, { label: psText("Nüvə yolu"), value: status?.corePath ?? "unknown", mono: true }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Row, { label: psText("Yenidən başlatma cəhdləri"), value: String(status?.attempt ?? 0) })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap gap-3", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs(
@@ -23817,7 +24751,7 @@ function SafeModePage() {
               className: "flex items-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-5 py-3\n                       text-sm font-medium text-gold-light transition\n                       hover:bg-gold/20 disabled:cursor-not-allowed disabled:opacity-50",
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(RefreshCw, { className: `h-4 w-4 ${restarting ? "animate-spin" : ""}` }),
-                restarting ? "Restarting…" : "Retry now"
+                restarting ? psText("Restarting…") : psText("Retry now")
               ]
             }
           ),
@@ -23828,7 +24762,7 @@ function SafeModePage() {
               className: "flex items-center gap-2 rounded-xl border border-hairline bg-elevated px-5 py-3\n                       text-sm text-muted transition hover:text-text",
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(FileText, { className: "h-4 w-4" }),
-                "Open logs folder"
+                psText("Open logs folder")
               ]
             }
           ),
@@ -23839,7 +24773,7 @@ function SafeModePage() {
               className: "ml-auto flex items-center gap-2 rounded-xl border border-hairline px-5 py-3\n                       text-sm text-faint transition hover:text-danger",
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(Power, { className: "h-4 w-4" }),
-                "Quit"
+                psText("Quit")
               ]
             }
           )
@@ -23928,7 +24862,7 @@ function isFloorPath(pathname) {
   return /^(?:\/tables|\/orders\/|\/payments\/|\/receipts\/|\/kds)/.test(pathname || "");
 }
 function formatTillDate(date, lang) {
-  const daysAz = ["bazar", "bazar ertəsi", "çərşənbə axşamı", "çərşənbə", "cümə axşamı", "cümə", "şənbə"];
+  const daysAz = ["bazar", psText("bazar ertəsi"), psText("çərşənbə axşamı"), psText("çərşənbə"), psText("cümə axşamı"), psText("cümə"), psText("şənbə")];
   const monthsAz = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avqust", "sentyabr", "oktyabr", "noyabr", "dekabr"];
   if (lang === "az") {
     return daysAz[date.getDay()] + ", " + date.getDate() + " " + monthsAz[date.getMonth()];
@@ -23973,7 +24907,7 @@ function SettingsBackupCompact() {
           /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { children: t.backup.title }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: t.backup.list })
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", className: "btn primary", disabled: busy, onClick: () => void createBackup(), children: busy ? t.common.loading : "İndi backup et" })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", className: "btn primary", disabled: busy, onClick: () => void createBackup(), children: busy ? t.common.loading : psText("İndi backup et") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "cardbody", children:
         backups.length === 0
@@ -23982,7 +24916,7 @@ function SettingsBackupCompact() {
               /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "bi", children: /* @__PURE__ */ jsxRuntimeExports.jsx(HardDrive, { className: "h-4 w-4" }) }),
               /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: row.note || t.backup.create }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: formatSize(row.sizeBytes) + " · " + (row.kind || "uğurlu") })
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: formatSize(row.sizeBytes) + " · " + (row.kind || psText("uğurlu")) })
               ] }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("time", { children: formatTime$3(row.createdAt) })
             ] }, row.id)) })
@@ -23990,16 +24924,16 @@ function SettingsBackupCompact() {
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "settings-section", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "section-title", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { children: "Avtomatik backup" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: "Tam idarə və bərpa üçün ehtiyat nüsxə səhifəsini açın." })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { children: psText("Avtomatik backup") }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: psText("Tam idarə və bərpa üçün ehtiyat nüsxə səhifəsini açın.") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "setting-row", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: "Tam backup səhifəsi" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Bərpa, PIN təsdiqi və qeyd." })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: psText("Tam backup səhifəsi") }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: psText("Bərpa, PIN təsdiqi və qeyd.") })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "setting-control", children:
-          /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", className: "btn outline", onClick: () => navigate("/admin/backup"), children: "Aç" })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", className: "btn outline", onClick: () => navigate("/admin/backup"), children: psText("Aç") })
         })
       ] })
     ] })
@@ -24105,16 +25039,19 @@ function PsQrInbox(){
 function PsQr3dIcon(props){return psH("img",{...props,src:"./qr3d-icon.png",alt:"",width:28,height:28,style:{width:28,height:28,objectFit:"contain"}});}
 function settingsSections(t) {
   return [
-    ...(!window.__psMarketMode?[{id:"qr-orders",label:psAdminText("QR sifariş və 3D","QR sipariş ve 3D","QR orders and 3D"),hint:psAdminText("Menyu, masa kodları və 3D modellər","Menü, masa kodları ve 3D modeller","Menu, table codes and 3D models"),icon:PsQr3dIcon,tone:"blue"},{id:"qr-pay",label:"QR ödəniş",hint:"Qonaq hesabı telefonla ödəyir (Epoint)",icon:ReceiptText,tone:"green"}]:[]),
+    ...(!window.__psMarketMode?[{id:"waiter-phones",label:psAdminText("Ofisiant telefonları","Garson telefonları","Waiter phones"),hint:psAdminText("Android tətbiqi və bildirişlər","Android uygulaması","Android app and alerts"),icon:PsPhoneIcon,tone:"blue"}]:[]),
+    ...(!window.__psMarketMode?[{id:"waiter-phones",label:psAdminText("Personal telefonları","Personel telefonları","Staff phones"),hint:psAdminText("Android tətbiqi və bildirişlər","Android uygulaması","Android app and alerts"),icon:PsPhoneIcon,tone:"blue"}]:[]),
+    ...(!window.__psMarketMode?[{id:"qr-orders",label:psAdminText("QR sifariş və 3D","QR sipariş ve 3D","QR orders and 3D"),hint:psAdminText("Menyu, masa kodları və 3D modellər","Menü, masa kodları ve 3D modeller","Menu, table codes and 3D models"),icon:PsQr3dIcon,tone:"blue"},{id:"qr-pay",label:psText("QR ödəniş"),hint:psText("Qonaq hesabı telefonla ödəyir (Epoint)"),icon:ReceiptText,tone:"green"}]:[]),
     {id:"sunmi",label:psAdminText("İnteqrasiyalar","Entegrasyonlar","Integrations"),hint:psAdminText("E-kassa və bonus","E-kassa ve bonus","E-kassa and bonus"),icon:ReceiptText,tone:"blue"},
-    { id: "restaurant", label: "Restoran", hint: "Hesab və məlumat", icon: Store, tone: "blue" },
-    { id: "screen", label: "Ekran və dil", hint: "Görünüş və touch", icon: SlidersHorizontal, tone: "purple" },
-    { id: "printer", label: "Printer", hint: "Cihazları qoşun", icon: ReceiptText, tone: "green" },
+    { id: "restaurant", label: psAdminText("Restoran", "Restoran", "Restaurant", "Ресторан"), hint: psAdminText("Hesab və məlumat", "Hesap ve bilgiler", "Account and details", "Аккаунт и данные"), icon: Store, tone: "blue" },
+    {id:"language", label:psAdminText("Dil","Dil","Language"),hint:psAdminText("Proqramın dilini seçin","Uygulamanın dilini seçin","Choose your application language"),icon:SlidersHorizontal,tone:"blue"},
+    {id:"screen",label:psAdminText("Ekran","Ekran","Display"),hint:psAdminText("Görünüş, pəncərə ölçüsü və toxunma","Görünüm, pencere boyutu ve dokunmatik","Appearance, window size and touch"),icon:SlidersHorizontal,tone:"purple"},
+    { id: "printer", label: psAdminText("Printer", "Yazıcı", "Printer", "Принтер"), hint: psAdminText("Cihazları qoşun", "Cihazları bağlayın", "Connect devices", "Подключите устройства"), icon: ReceiptText, tone: "green" },
     { id: "receipt", label: psAdminText("Çek", "Fiş", "Receipt"), hint: psAdminText("Loqo, QR və kağız", "Logo, QR ve kağıt", "Logo, QR and paper"), icon: FileText, tone: "blue" },
     { id: "updates", label: psAdminText("Yeniləmə","Güncelleme","Updates"), hint: psAdminText("Yeni versiyanı yoxlayın və quraşdırın","Yeni sürümü kontrol edin ve kurun","Check for a new version and install"), icon: Server, tone: "blue" },
     { id: "system", label: psAdminText("Sistem","Sistem","System"), hint: psAdminText("Loglar və POS xidməti","Günlükler ve POS hizmeti","Logs and POS service"), icon: Server, tone: "gray" },
-    { id: "backup", label: "Ehtiyat nüsxə", hint: "Backup və bərpa", icon: HardDrive, tone: "amber" },
-    { id: "danger", label: "Təhlükəli zona", hint: "Sıfırla və çıxış", icon: TriangleAlert, tone: "red", danger: true }
+    { id: "backup", label: psText("Ehtiyat nüsxə"), hint: psText("Backup və bərpa"), icon: HardDrive, tone: "amber" },
+    { id: "danger", label: psText("Təhlükəli zona"), hint: psText("Sıfırla və çıxış"), icon: TriangleAlert, tone: "red", danger: true }
   ].filter(section=>section.id!=="updates"||!psMarketMode()); /* MANAGEMENT_RESTAURANT_UPDATES */
 }
 
@@ -24158,7 +25095,7 @@ const opsNum = (value) => {
 const opsMilli = (value) => Math.round(opsNum(value) * MILLI);
 const opsMinor = (value) => Math.round(opsNum(value) * 100);
 const opsQty = (milli) => (Number(milli || 0) / MILLI).toFixed(3).replace(/\.?0+$/, "");
-const opsWhen = (value) => { const ms = psOpsTimestamp(value); return Number.isFinite(ms) ? new Date(ms).toLocaleString(useI18n.getState().lang === "en" ? "en-GB" : useI18n.getState().lang === "tr" ? "tr-TR" : "az-AZ") : "—"; };
+const opsWhen = (value) => { const ms = psOpsTimestamp(value); return Number.isFinite(ms) ? new Date(ms).toLocaleString(psLocale(useI18n.getState().lang)) : "—"; };
 const opsLocalInput = (ms) => {
   const d = new Date(Number(ms) || Date.now());
   const pad = (n) => String(n).padStart(2, "0");
@@ -24290,12 +25227,12 @@ function OpsStock() {
   const stateOf = (row) => {
     const qty = Number(row.qtyMilli) || 0;
     const min = Number(row.minQtyMilli) || 0;
-    if (qty < 0) return { key: "neg", label: "Mənfi", color: "var(--ps-danger)", tint: "#fdecea" };
-    if (qty <= 0) return { key: "out", label: "Bitib", color: "var(--ps-danger)", tint: "#fdecea" };
-    if (min <= 0) return { key: "ok", label: "Normal", color: "var(--ps-ok)", tint: "#e7f5ee" };
-    if (qty < min) return { key: "low", label: "Minimumdan aşağı", color: "var(--ps-warn)", tint: "#fdeee3" };
-    if (qty <= min * 1.25) return { key: "near", label: "Minimuma yaxın", color: "#a16207", tint: "#fdf4e3" };
-    return { key: "ok", label: "Normal", color: "var(--ps-ok)", tint: "#e7f5ee" };
+    if (qty < 0) return { key: "neg", label: psText("Mənfi"), color: "var(--ps-danger)", tint: "#fdecea" };
+    if (qty <= 0) return { key: "out", label: psText("Bitib"), color: "var(--ps-danger)", tint: "#fdecea" };
+    if (min <= 0) return { key: "ok", label: psText("Normal"), color: "var(--ps-ok)", tint: "#e7f5ee" };
+    if (qty < min) return { key: "low", label: psText("Minimumdan aşağı"), color: "var(--ps-warn)", tint: "#fdeee3" };
+    if (qty <= min * 1.25) return { key: "near", label: psText("Minimuma yaxın"), color: "#a16207", tint: "#fdf4e3" };
+    return { key: "ok", label: psText("Normal"), color: "var(--ps-ok)", tint: "#e7f5ee" };
   };
 
   const needle = query.trim().toLowerCase();
@@ -24353,7 +25290,7 @@ function OpsStock() {
     ] }),
     psNegativeBanner(levels),
     jsxRuntimeExports.jsx(PsExpiryBanner, { warehouseId, onOpen: () => setStockView("lots") }, "exp-" + warehouseId),
-    psH("div", { className: "flex flex-wrap gap-2" }, [["levels", "Qalıqlar"], ["lots", "Partiyalar"], ["locations", "Yerləşmələr"], ["rules", "Sifariş qaydaları"], ["loss", "İtkilər"]].map(([k, l]) =>
+    psH("div", { className: "flex flex-wrap gap-2" }, [["levels", psText("Qalıqlar")], ["lots", psText("Partiyalar")], ["locations", psText("Yerləşmələr")], ["rules", psText("Sifariş qaydaları")], ["loss", psText("İtkilər")]].map(([k, l]) =>
       psH("button", { key: k, type: "button", "aria-pressed": stockView === k, className: "ps-period-chip" + (stockView === k ? " is-on" : ""), onClick: () => setStockView(k) }, l))),
     stockView !== "levels" ? jsxRuntimeExports.jsx(PsStockViews, { view: stockView, warehouseId, onChanged: reload }) : null,
 
@@ -24368,14 +25305,14 @@ function OpsStock() {
         type: "search",
         value: query,
         onChange: (e) => setQuery(e.target.value),
-        placeholder: "Məhsul və ya SKU axtar…",
-        "aria-label": "Məhsul axtar",
+        placeholder: psText("Məhsul və ya SKU axtar…"),
+        "aria-label": psText("Məhsul axtar"),
         className: "min-h-11 min-w-[220px] flex-1 rounded-xl border border-hairline bg-elevated px-3 text-sm text-cream"
       }),
       jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => { const q = (r) => Math.max(0, Number(r.qtyMilli) || 0); void psExcel("anbar", "Anbar", [["Barkod", "Mal", "Vahid", "Miqdar", "Alış (₼)", "Satış (₼)", "Cəmi alış (₼)", "Cəmi satış (₼)", "Qazanc (₼)"],
         ...shown.map((r) => [r.barcode || r.sku || "", r.name, r.unit, psQtyNum(r.qtyMilli), psAzn(r.costMinor), psAzn(r.salePriceMinor), psAzn(Math.round(q(r) * (r.costMinor ?? 0) / 1000)), psAzn(Math.round(q(r) * (r.salePriceMinor ?? 0) / 1000)), psAzn(Math.round(q(r) * ((r.salePriceMinor ?? 0) - (r.costMinor ?? 0)) / 1000))]),
-        ["", "CƏMİ", "", "", "", "", psAzn(psStockTotals(shown).buy), psAzn(psStockTotals(shown).sell), psAzn(psStockTotals(shown).sell - psStockTotals(shown).buy)]]); }, children: "Excel ixrac" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { onClick: () => setDrawer({ name: "", unit: "kg", cost: "", sale: "", barcode: "" }), children: "+ Yeni məhsul" })
+        ["", "CƏMİ", "", "", "", "", psAzn(psStockTotals(shown).buy), psAzn(psStockTotals(shown).sell), psAzn(psStockTotals(shown).sell - psStockTotals(shown).buy)]]); }, children: psText("Excel ixrac") }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { onClick: () => setDrawer({ name: "", unit: "kg", cost: "", sale: "", barcode: "" }), children: psText("+ Yeni məhsul") })
     ] }),
 
     stockView === "levels" && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap gap-2", children: [
@@ -24386,8 +25323,8 @@ function OpsStock() {
     ] }),
 
     stockView === "levels" && /* @__PURE__ */ jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Məhsul", "Cari stok", "Alış", "Satış", "Cəmi alış", "Cəmi satış", "Qazanc", "Status", ""],
-      empty: needle || status !== "all" ? "Bu axtarışa uyğun məhsul yoxdur" : "Hələ məhsul əlavə olunmayıb",
+      head: [psText("Məhsul"), psText("Cari stok"), psText("Alış"), psText("Satış"), psText("Cəmi alış"), psText("Cəmi satış"), psText("Qazanc"), psText("Status"), ""],
+      empty: needle || status !== "all" ? psText("Bu axtarışa uyğun məhsul yoxdur") : psText("Hələ məhsul əlavə olunmayıb"),
       rows: shown.map((row) => {
         const st = stateOf(row);
         const value = Math.round((Number(row.qtyMilli) || 0) * (row.costMinor ?? 0) / 1000);
@@ -24407,13 +25344,13 @@ function OpsStock() {
             children: st.label
           }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex gap-1", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setDrawer({ id: row.id, name: row.name, unit: row.unit, cost: ((row.costMinor ?? 0) / 100).toFixed(2), sale: ((row.salePriceMinor ?? 0) / 100).toFixed(2), barcode: row.barcode || "", minQtyMilli: row.minQtyMilli || 0 }), children: "Redaktə" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setEdit({ mode: "adjust", row, value: "", reason: "" }), children: "Düzəliş" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => setEdit({ mode: "waste", row, value: "", reason: "" }), children: "Zay" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setDrawer({ id: row.id, name: row.name, unit: row.unit, cost: ((row.costMinor ?? 0) / 100).toFixed(2), sale: ((row.salePriceMinor ?? 0) / 100).toFixed(2), barcode: row.barcode || "", minQtyMilli: row.minQtyMilli || 0 }), children: psText("Redaktə") }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setEdit({ mode: "adjust", row, value: "", reason: "" }), children: psText("Düzəliş") }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => setEdit({ mode: "waste", row, value: "", reason: "" }), children: psText("Zay") }),
             /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: async () => {
               if (!(await confirmAsk('"' + row.name + '" anbardan silinsin? Keçmiş hərəkətlər qalır. Reseptlərdə varsa, oradan da çıxarın.', { danger: true }))) return;
               void run(window.pos.inventory.deactivateIngredient(row.id), "Silindi");
-            }, children: "Sil" })
+            }, children: psText("Sil") })
           ] })
         ];
       })
@@ -24423,13 +25360,13 @@ function OpsStock() {
     drawer && psStockItemDialog({ drawer, setDrawer, busy, run, levels }),
 
     edit && /* @__PURE__ */ jsxRuntimeExports.jsxs(PsAdminDialog, { title: edit.row.name, onClose: () => setEdit(null), busy, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm font-semibold text-cream", children: [edit.row.name, " — ", edit.mode === "waste" ? "zay / silinmə" : "stok düzəlişi"] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm font-semibold text-cream", children: [edit.row.name, " — ", edit.mode === "waste" ? psText("zay / silinmə") : psText("stok düzəlişi")] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-2 sm:grid-cols-2", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: edit.mode === "waste" ? "Silinən miqdar" : "Fərq (+/-)", value: edit.value, onChange: (v) => setEdit({ ...edit, value: v }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Səbəb", value: edit.reason, onChange: (v) => setEdit({ ...edit, reason: v }) })
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: edit.mode === "waste" ? psText("Silinən miqdar") : psText("Fərq (+/-)"), value: edit.value, onChange: (v) => setEdit({ ...edit, value: v }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Səbəb"), value: edit.reason, onChange: (v) => setEdit({ ...edit, reason: v }) })
       ] }),
       edit.mode === "waste" && edit.value ? /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-muted", children: [
-        "İtkinin dəyəri: ",
+        psText("İtkinin dəyəri: "),
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { style: { color: "var(--ps-danger)", fontWeight: 700 }, children: formatMoney(Math.round(opsMilli(edit.value) * (edit.row.costMinor ?? 0) / 1000)) })
       ] }) : null,
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-2", children: [
@@ -24444,9 +25381,9 @@ function OpsStock() {
               : window.pos.inventory.adjust({ ...payload, qtyDeltaMilli: opsMilli(edit.value) });
             void run(call, "Saxlanıldı").then((ok) => { if (ok) setEdit(null); });
           },
-          children: "Təsdiq et"
+          children: psText("Təsdiq et")
         }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setEdit(null), children: "Bağla" })
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setEdit(null), children: psText("Bağla") })
       ] })
     ] }),
     confirmDialog
@@ -24454,10 +25391,10 @@ function OpsStock() {
 }
 function OpsSupplyStatus({ status }) {
   const tone = status === "received"
-    ? { label: "Qəbul edilib", color: "var(--ps-ok)", tint: "#e7f5ee" }
+    ? { label: psText("Qəbul edilib"), color: "var(--ps-ok)", tint: "#e7f5ee" }
     : status === "cancelled"
-      ? { label: "Ləğv edilib", color: "var(--ps-danger)", tint: "#fdecea" }
-      : { label: "Qaralama", color: "#a16207", tint: "#fdf4e3" };
+      ? { label: psText("Ləğv edilib"), color: "var(--ps-danger)", tint: "#fdecea" }
+      : { label: psText("Qaralama"), color: "#a16207", tint: "#fdf4e3" };
   return /* @__PURE__ */ jsxRuntimeExports.jsx("span", {
     style: { display: "inline-block", padding: "3px 9px", borderRadius: "7px", background: tone.tint, color: tone.color, fontSize: "11.5px", fontWeight: 700 },
     children: tone.label
@@ -24477,7 +25414,7 @@ async function opsPrintWarehouseSlip(purchaseId) {
     { idempotencyKey: crypto.randomUUID(), timeoutMs: 3e4 }
   );
   if (!res.success) {
-    toast("Mal qəbulu çap olunmadı — qəbul özü yazılıb", "warning");
+    toast(psText("Mal qəbulu çap olunmadı — qəbul özü yazılıb"), "warning");
     return false;
   }
   return true;
@@ -24533,11 +25470,11 @@ function psStockItemDialog({ drawer, setDrawer, busy, run, levels }) {
   const set = (patch) => setDrawer({ ...drawer, ...patch });
   const field = "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream";
   const save = () => {
-    if (!drawer.name.trim()) { toast("Malın adını yazın", "danger"); return; }
-    if (!psStockInputValid(drawer.cost, { empty: true }) || !psStockInputValid(drawer.sale, { empty: true })) { toast("Alış və satış qiyməti düzgün rəqəm olmalıdır", "danger"); return; }
+    if (!drawer.name.trim()) { toast(psText("Malın adını yazın"), "danger"); return; }
+    if (!psStockInputValid(drawer.cost, { empty: true }) || !psStockInputValid(drawer.sale, { empty: true })) { toast(psText("Alış və satış qiyməti düzgün rəqəm olmalıdır"), "danger"); return; }
     const taken = new Set(levels.filter((r) => r.id !== drawer.id).map((r) => String(r.barcode || "")).filter(Boolean));
     let barcode = String(drawer.barcode || "").trim();
-    if (barcode && taken.has(barcode)) { toast("Bu barkod artıq başqa məhsuldadır", "danger"); return; }
+    if (barcode && taken.has(barcode)) { toast(psText("Bu barkod artıq başqa məhsuldadır"), "danger"); return; }
     if (!barcode) barcode = psMakeBarcode(taken);
     void run(window.pos.inventory.saveIngredient({
       ...(drawer.id ? { id: drawer.id } : {}),
@@ -24546,39 +25483,39 @@ function psStockItemDialog({ drawer, setDrawer, busy, run, levels }) {
       minQtyMilli: drawer.minQtyMilli || 0
     }), drawer.id ? "Saxlanıldı" : "Məhsul əlavə olundu").then((ok) => { if (ok) setDrawer(null); });
   };
-  return jsxRuntimeExports.jsx(PsAdminDialog, { title: drawer.id ? "Məhsulu redaktə et" : "Yeni məhsul", onClose: () => setDrawer(null), busy, children: h("div", { className: "space-y-3" },
+  return jsxRuntimeExports.jsx(PsAdminDialog, { title: drawer.id ? psText("Məhsulu redaktə et") : psText("Yeni məhsul"), onClose: () => setDrawer(null), busy, children: h("div", { className: "space-y-3" },
     h("div", { className: "grid gap-2 sm:grid-cols-2" },
-      jsxRuntimeExports.jsx(OpsField, { label: "Malın adı", value: drawer.name, onChange: (v) => set({ name: v }), placeholder: "məs. Pomidor" }),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Malın adı"), value: drawer.name, onChange: (v) => set({ name: v }), placeholder: psText("məs. Pomidor") }),
       h("label", { className: "block text-sm" },
-        h("span", { className: "text-xs uppercase tracking-wide text-faint" }, "Barkod"),
+        h("span", { className: "text-xs uppercase tracking-wide text-faint" }, psText("Barkod")),
         h("input", { value: drawer.barcode || "", autoFocus: !drawer.id, inputMode: "numeric", className: field,
-          placeholder: "Skanerlə oxudun · boş qalsa avtomatik",
+          placeholder: psText("Skanerlə oxudun · boş qalsa avtomatik"),
           onChange: (e) => set({ barcode: e.target.value.replace(/\s+/g, "") }),
           onKeyDown: (e) => { if (e.key === "Enter") e.preventDefault(); } })),
       h("label", { className: "block text-sm" },
-        h("span", { className: "text-xs uppercase tracking-wide text-faint" }, "Vahid"),
+        h("span", { className: "text-xs uppercase tracking-wide text-faint" }, psText("Vahid")),
         h("select", { value: drawer.unit, className: field, onChange: (e) => set({ unit: e.target.value }) },
-          [["kg", "kq"], ["l", "litr"], ["ədəd", "ədəd"], ["qab", "qab"]].map(([u, l]) => h("option", { key: u, value: u }, l)))),
-      jsxRuntimeExports.jsx(OpsField, { label: "Alış qiyməti (maya, ₼)", value: drawer.cost, onChange: (v) => set({ cost: v }), placeholder: "0.00" }),
-      jsxRuntimeExports.jsx(OpsField, { label: "Satış qiyməti (₼)", value: drawer.sale, onChange: (v) => set({ sale: v }), placeholder: "0.00" })),
-    h("p", { className: "text-xs text-muted" }, "Miqdar Təchizat (alış) və ya Düzəliş ilə daxil edilir. Barkod boş qalsa, proqram özü verir."),
+          [["kg", "kq"], ["l", "litr"], ["ədəd", psText("ədəd")], ["qab", "qab"]].map(([u, l]) => h("option", { key: u, value: u }, l)))),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Alış qiyməti (maya, ₼)"), value: drawer.cost, onChange: (v) => set({ cost: v }), placeholder: "0.00" }),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Satış qiyməti (₼)"), value: drawer.sale, onChange: (v) => set({ sale: v }), placeholder: "0.00" })),
+    h("p", { className: "text-xs text-muted" }, psText("Miqdar Təchizat (alış) və ya Düzəliş ilə daxil edilir. Barkod boş qalsa, proqram özü verir.")),
     h("div", { className: "flex gap-2" },
-      jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: "Yadda saxla" }),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setDrawer(null), children: "İmtina" })))
+      jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: psText("Yadda saxla") }),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setDrawer(null), children: psText("İmtina") })))
   });
 }
 function psNegativeBanner(items) {
   const neg = items.filter((i) => (Number(i.qtyMilli) || 0) < 0);
   if (!neg.length) return null;
   return psH("div", { className: "ps-neg-banner" },
-    psH("b", null, "Mənfi qalıq: "),
+    psH("b", null, psText("Mənfi qalıq: ")),
     neg.map((i) => i.name + " " + opsQty(i.qtyMilli) + " " + i.unit).join(" · "),
-    psH("span", null, " — satılan yeməklərin tərkibi anbarda çatmır, giriş edin."));
+    psH("span", null, psText(" — satılan yeməklərin tərkibi anbarda çatmır, giriş edin.")));
 }
 function psRecipeUnits(stockUnit) {
   if (stockUnit === "kg") return ["q", "kg"];
   if (stockUnit === "l") return ["ml", "l"];
-  return [stockUnit || "ədəd"];
+  return [stockUnit || psText("ədəd")];
 }
 function psRecipeEditor({ editor, setEditor, ingredients, recipeChoices, busy, pickQuery, setPickQuery, lineCostMinor, editorCost, setLine, saveRecipe, unitLabel }) {
   /* SIMPLE_RECIPE_1101 */ /* RECIPE_COMPONENTS_1103 */ const h = psH;
@@ -24620,24 +25557,24 @@ function psRecipeEditor({ editor, setEditor, ingredients, recipeChoices, busy, p
   const stockUnitOf = (line) => line.stockUnit || (ingredients.find((i) => i.id === line.ingredientId) || {}).unit || (line.unit === "q" ? "kg" : line.unit === "ml" ? "l" : line.unit);
   const fact = (k, v, tone) => h("div", { className: "ps-recipe-fact" }, h("span", null, k), h("b", tone ? { style: { color: tone } } : null, v));
 
-  return jsxRuntimeExports.jsx(PsAdminDialog, { title: "Resept — " + editor.name, busy, onClose: () => setEditor(null), children: h("div", { className: "ps-recipe" },
+  return jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Resept — ") + editor.name, busy, onClose: () => setEditor(null), children: h("div", { className: "ps-recipe" },
     showCosts ? h("div", { className: "ps-recipe-facts" },
       fact("Satış", formatMoney(editor.priceMinor)),
       fact("Maya", formatMoney(cost)),
       fact("Qazanc", formatMoney(margin), margin < 0 ? "var(--ps-danger)" : "var(--ps-ok)"),
       fact("Maya %", pct)) : null,
     editor.selfId && !editor.lines.length && !editor.components.length
-      ? h("p", { className: "ps-recipe-note" }, "İndi bu məhsul anbarda hazır məhsul kimi izlənir: hər satışda anbardan 1 ədəd çıxır (kola, su kimi). Tərkib seçsəniz, satışda tərkibi anbardan çıxacaq.")
+      ? h("p", { className: "ps-recipe-note" }, psText("İndi bu məhsul anbarda hazır məhsul kimi izlənir: hər satışda anbardan 1 ədəd çıxır (kola, su kimi). Tərkib seçsəniz, satışda tərkibi anbardan çıxacaq."))
       : null,
 
-    h("h3", { className: "ps-recipe-step" }, "1. Tərkibi seçin"),
-    h("div", { className: "ps-recipe-picker-types" }, [["stock", "Anbar xammalı"], ["recipe", "Hazır resept"]].map(([kind, title]) =>
+    h("h3", { className: "ps-recipe-step" }, psText("1. Tərkibi seçin")),
+    h("div", { className: "ps-recipe-picker-types" }, [["stock", psText("Anbar xammalı")], ["recipe", psText("Hazır resept")]].map(([kind, title]) =>
       h("button", { key: kind, type: "button", className: "ps-recipe-chip" + (pickKind === kind ? " is-on" : ""),
         "aria-pressed": pickKind === kind, onClick: () => { setPickKind(kind); setPickQuery(""); } }, title))),
-    h("input", { type: "search", className: "ps-recipe-search", "aria-label": "Tərkib axtar",
-      placeholder: pickKind === "stock" ? "Xammalın adını yazın" : "Reseptin adını yazın", value: pickQuery,
+    h("input", { type: "search", className: "ps-recipe-search", "aria-label": psText("Tərkib axtar"),
+      placeholder: pickKind === "stock" ? psText("Xammalın adını yazın") : psText("Reseptin adını yazın"), value: pickQuery,
       onChange: (event) => setPickQuery(event.target.value) }),
-    h("div", { className: "ps-recipe-chips", tabIndex: 0, "aria-label": "Axtarış nəticələri" }, (() => {
+    h("div", { className: "ps-recipe-chips", tabIndex: 0, "aria-label": psText("Axtarış nəticələri") }, (() => {
       const choices = pickKind === "stock" ? shown : recipeChoices.filter(recipe =>
         recipe.id !== editor.id && String(recipe.name).toLocaleLowerCase("az").includes(needle));
       return choices.length ? choices.map(choice => {
@@ -24651,47 +25588,47 @@ function psRecipeEditor({ editor, setEditor, ingredients, recipeChoices, busy, p
             return prepared && !selected ? addComponent(prepared, true) : toggle(choice);
           } },
           (selected ? "✓ " : "+ ") + choice.name, pickKind === "stock" ? h("small", null, label(choice.unit)) : null);
-      }) : h("p", { role: "status", className: "ps-recipe-note" }, "Nəticə tapılmadı.");
+      }) : h("p", { role: "status", className: "ps-recipe-note" }, psText("Nəticə tapılmadı."));
     })()),
-    conversion ? h("div", { role: "group", "aria-label": "Anbar sətrini dəyiş", className: "ps-recipe-note" },
-      h("p", null, "“" + conversion.oldLine.name + "” anbar sətri hazır reseptlə əvəz edilsin?"),
-      h("button", { type: "button", className: "ps-recipe-chip", onClick: () => addComponent(conversion.recipe, true) }, "Əvəz et"),
-      h("button", { type: "button", className: "ps-recipe-chip", onClick: () => setConversion(null) }, "İmtina")) : null,
-    h("h3", { className: "ps-recipe-step" }, "2. Bir porsiyanın miqdarı"),
+    conversion ? h("div", { role: "group", "aria-label": psText("Anbar sətrini dəyiş"), className: "ps-recipe-note" },
+      h("p", null, "“" + conversion.oldLine.name + psText("” anbar sətri hazır reseptlə əvəz edilsin?")),
+      h("button", { type: "button", className: "ps-recipe-chip", onClick: () => addComponent(conversion.recipe, true) }, psText("Əvəz et")),
+      h("button", { type: "button", className: "ps-recipe-chip", onClick: () => setConversion(null) }, psText("İmtina"))) : null,
+    h("h3", { className: "ps-recipe-step" }, psText("2. Bir porsiyanın miqdarı")),
     editor.components.length ? h("div", { className: "ps-recipe-rows" }, editor.components.map(part =>
       h("div", { key: part.menuItemId, className: "ps-recipe-row ps-recipe-simple-row" },
-        h("span", { className: "ps-recipe-name" }, part.name, h("small", null, " · Hazır resept")),
+        h("span", { className: "ps-recipe-name" }, part.name, h("small", null, psText(" · Hazır resept"))),
         h("span", { className: "ps-recipe-qty" }, h("input", { inputMode: "decimal", value: part.qty,
-          "aria-label": part.name + " porsiya sayı", onChange: (event) => {
+          "aria-label": part.name + psText(" porsiya sayı"), onChange: (event) => {
             const qty = event.target.value;
             setEditor(prev => prev ? { ...prev, components: prev.components.map(row => row.menuItemId === part.menuItemId ? { ...row, qty } : row) } : prev);
-          } }), h("em", null, "porsiya")),
-        h("button", { type: "button", className: "ps-recipe-remove", "aria-label": part.name + " reseptini sil",
+          } }), h("em", null, psText("porsiya"))),
+        h("button", { type: "button", className: "ps-recipe-remove", "aria-label": part.name + psText(" reseptini sil"),
           onClick: () => setEditor(prev => prev ? { ...prev, components: prev.components.filter(row => row.menuItemId !== part.menuItemId) } : prev) }, "×")))) : null,
     editor.lines.length
       ? h("div", { className: "ps-recipe-rows" }, editor.lines.map((line, i) => {
-          const units = line.mode === "pick" ? psRecipeUnits(stockUnitOf(line)) : ["q", "kg", "ml", "l", "ədəd"];
+          const units = line.mode === "pick" ? psRecipeUnits(stockUnitOf(line)) : ["q", "kg", "ml", "l", psText("ədəd")];
           return h("div", { key: (line.ingredientId || "new") + i, className: "ps-recipe-row" + (showCosts ? "" : " ps-recipe-simple-row") },
             line.mode === "pick"
               ? h("span", { className: "ps-recipe-name" }, line.name)
-              : h("input", { className: "ps-recipe-name-input", placeholder: "Ad (məs. Pomidor)", value: line.name, onChange: (e) => setLine(i, { name: e.target.value }) }),
+              : h("input", { className: "ps-recipe-name-input", placeholder: psText("Ad (məs. Pomidor)"), value: line.name, onChange: (e) => setLine(i, { name: e.target.value }) }),
             h("span", { className: "ps-recipe-qty" },
-              h("input", { inputMode: "decimal", placeholder: line.unit === "q" || line.unit === "ml" ? "150" : "1", value: line.qty, onChange: (e) => setLine(i, { qty: e.target.value }), "aria-label": "Miqdar" }),
+              h("input", { inputMode: "decimal", placeholder: line.unit === "q" || line.unit === "ml" ? "150" : "1", value: line.qty, onChange: (e) => setLine(i, { qty: e.target.value }), "aria-label": psText("Miqdar") }),
               units.length > 1
-                ? h("select", { value: line.unit, onChange: (e) => setLine(i, { unit: e.target.value }), "aria-label": "Vahid" }, units.map((u) => h("option", { key: u, value: u }, label(u))))
+                ? h("select", { value: line.unit, onChange: (e) => setLine(i, { unit: e.target.value }), "aria-label": psText("Vahid") }, units.map((u) => h("option", { key: u, value: u }, label(u))))
                 : h("em", null, label(units[0]))),
-            showCosts ? h("label", { className: "ps-recipe-price" }, h("span", null, /* OPTIONAL_COST_1100 */ "Alış: " + priceLabel(line.unit) + (line.mode === "new" ? " · istəyə bağlı" : "")),
+            showCosts ? h("label", { className: "ps-recipe-price" }, h("span", null, /* OPTIONAL_COST_1100 */ psText("Alış: ") + priceLabel(line.unit) + (line.mode === "new" ? psText(" · istəyə bağlı") : "")),
               h("input", { inputMode: "decimal", placeholder: "0.00", value: line.unitCost, onChange: (e) => setLine(i, { unitCost: e.target.value }) })) : null,
             showCosts ? h("b", { className: "ps-recipe-cost" }, formatMoney(lineCostMinor(line))) : null,
-            h("button", { type: "button", className: "ps-recipe-remove", "aria-label": "Sil", onClick: () => removeAt(i) }, "×"));
+            h("button", { type: "button", className: "ps-recipe-remove", "aria-label": psText("Sil"), onClick: () => removeAt(i) }, "×"));
         }))
-      : h("p", { className: "ps-recipe-note" }, "Yuxarıdan tərkibi seçin."),
-    h("button", { type: "button", className: "ps-recipe-add", onClick: () => setEditor((prev) => prev ? { ...prev, lines: [...prev.lines, { mode: "new", ingredientId: "", name: "", unit: "q", qty: "", unitCost: "", unitCostMinor: 0 }] } : prev) }, "+ Yeni xammal"),
-    h("button", {type:"button", className:"ps-recipe-add", "aria-expanded":showCosts, onClick:()=>setShowCosts(v=>!v)}, showCosts ? "Maya qiymətlərini gizlət" : "Maya qiymətlərini göstər"),
+      : h("p", { className: "ps-recipe-note" }, psText("Yuxarıdan tərkibi seçin.")),
+    h("button", { type: "button", className: "ps-recipe-add", onClick: () => setEditor((prev) => prev ? { ...prev, lines: [...prev.lines, { mode: "new", ingredientId: "", name: "", unit: "q", qty: "", unitCost: "", unitCostMinor: 0 }] } : prev) }, psText("+ Yeni xammal")),
+    h("button", {type:"button", className:"ps-recipe-add", "aria-expanded":showCosts, onClick:()=>setShowCosts(v=>!v)}, showCosts ? psText("Maya qiymətlərini gizlət") : psText("Maya qiymətlərini göstər")),
 
     h("div", { className: "ps-recipe-actions" },
-      jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void saveRecipe(), children: "Saxla" }),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setEditor(null), children: "Bağla" })))
+      jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void saveRecipe(), children: psText("Saxla") }),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setEditor(null), children: psText("Bağla") })))
   });
 }
 
@@ -24737,7 +25674,7 @@ function OpsCosting() {
   const [busy, run] = useOpsAction(reload);
 
   const pct = (bp) => (Number(bp) / 100).toFixed(1) + "%";
-  const units = ["kg", "q", "l", "ədəd", "qab"];
+  const units = ["kg", "q", "l", psText("ədəd"), "qab"];
   const unitLabel = (u) => ({ kg: "kg", q: "qram", l: "litr", "ədəd": "ədəd", qab: "qab" }[u] || u);
 
   /** Qty in DB milli for the ingredient unit. Grams use unit=q where 1 q = 1 milli of q. */
@@ -24757,11 +25694,11 @@ function OpsCosting() {
   };
 
   const state = (row) => {
-    if (!row.hasRecipe) return { key: "norecipe", label: "Kalkulyasiya yoxdur", color: "var(--ps-danger)" };
-    if (row.unpriced) return { key: "unpriced", label: "Maya dəyəri yazılmayıb", color: "var(--ps-warn)" };
-    if ((row.marginMinor ?? 0) < 0) return { key: "losing", label: "Zərər", color: "var(--ps-danger)" };
-    if ((row.foodCostBp ?? 0) > 3500) return { key: "high", label: "Maya yüksək", color: "#a16207" };
-    return { key: "ok", label: "Normal", color: "var(--ps-ok)" };
+    if (!row.hasRecipe) return { key: "norecipe", label: psText("Kalkulyasiya yoxdur"), color: "var(--ps-danger)" };
+    if (row.unpriced) return { key: "unpriced", label: psText("Maya dəyəri yazılmayıb"), color: "var(--ps-warn)" };
+    if ((row.marginMinor ?? 0) < 0) return { key: "losing", label: psText("Zərər"), color: "var(--ps-danger)" };
+    if ((row.foodCostBp ?? 0) > 3500) return { key: "high", label: psText("Maya yüksək"), color: "#a16207" };
+    return { key: "ok", label: psText("Normal"), color: "var(--ps-ok)" };
   };
 
   const blankLine = () => ({
@@ -24888,14 +25825,14 @@ function OpsCosting() {
     if (!editor) return;
     const components = editor.components.map(part => ({ menuItemId: part.menuItemId, qtyMilli: Math.round(opsNum(part.qty) * 1000) }));
     if (components.some(part => !(part.qtyMilli > 0 && part.qtyMilli <= 100000))) {
-      toast("Hazır reseptin porsiya sayını düzgün yazın", "danger");
+      toast(psText("Hazır reseptin porsiya sayını düzgün yazın"), "danger");
       return;
     }
     const prepared = [];
     for (const line of editor.lines) {
       const qtyMilli = lineQtyMilli(line);
       if (line.mode === "pick" && line.ingredientId && qtyMilli <= 0) {
-        toast("Miqdarı yazın: " + (line.name || "məhsul"), "danger");
+        toast(psText("Miqdarı yazın: ") + (line.name || psText("məhsul")), "danger");
         return;
       }
       /* OPTIONAL_COST_1100 */ const unitCostMinor = line.mode === "new" && !String(line.unitCost || "").trim() ? 0 : Number(line.unitCostMinor) || opsMinor(line.unitCost);
@@ -24978,23 +25915,23 @@ function OpsCosting() {
     .sort((left, right) => String(left.name ?? "").localeCompare(String(right.name ?? ""), "az"));
   const recipePanel = () => psH("div", {className:"ps-costing-recipes"},
     psH("div", {className:"ps-costing-toolbar"},
-      psH("input", {type:"search", value:query, "aria-label":"Yemək axtar",
-        placeholder:"Yemək və ya kateqoriya axtar…", onChange:event=>setQuery(event.target.value)}),
+      psH("input", {type:"search", value:query, "aria-label":psText("Yemək axtar"),
+        placeholder:psText("Yemək və ya kateqoriya axtar…"), onChange:event=>setQuery(event.target.value)}),
       psH("label", null,
         psH("input", {type:"checkbox", checked:onlyMissing, onChange:event=>setOnlyMissing(event.target.checked)}),
-        "Yalnız reseptsiz")),
-    psH(OpsTable, {head:["Yemək","Resept",""], empty:"Uyğun yemək tapılmadı.",
+        psText("Yalnız reseptsiz"))),
+    psH(OpsTable, {head:[psText("Yemək"),psText("Resept"),""], empty:psText("Uyğun yemək tapılmadı."),
       rows:recipeRows.map(row=>[
         psH("div", {className:"ps-costing-dish"}, psH("strong",null,row.name),
           row.category ? psH("small",null,row.category) : null),
         psH("span", {className:"ps-costing-status" + (row.hasRecipe ? " is-ready" : "")},
-          row.active === false || row.active === 0 ? "Qaralama" : row.hasRecipe ? "Hazırdır" : "Yazılmayıb"),
+          row.active === false || row.active === 0 ? psText("Qaralama") : row.hasRecipe ? psText("Hazırdır") : psText("Yazılmayıb")),
         psH(OpsButton,{disabled:busy||!canEdit,onClick:()=>void openRecipe(row),tone:row.hasRecipe?"quiet":"gold"},
-          row.hasRecipe?"Reseptə bax":"Resept yaz")
+          row.hasRecipe?psText("Reseptə bax"):psText("Resept yaz"))
       ])}));
-  const views = [["recipes","Reseptlər"],["report","Maya və qazanc"]];
+  const views = [["recipes",psText("Reseptlər")],["report",psText("Maya və qazanc")]];
   return psH("section", {className:"ps-costing-workspace"},
-    psH("div", {className:"ps-costing-switch",role:"group","aria-label":"Kalkulyasiya görünüşü"},
+    psH("div", {className:"ps-costing-switch",role:"group","aria-label":psText("Kalkulyasiya görünüşü")},
       views.map(([key,label])=>psH("button",{key,type:"button","aria-pressed":view===key,onClick:()=>setView(key)},label))),
     view==="recipes" ? recipePanel() : jsxRuntimeExports.jsxs("div",{className:"space-y-4 ps-costing-report",children:[
 
@@ -25006,53 +25943,53 @@ function OpsCosting() {
     ] }),
 
     summary && summary.unpricedIngredients > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-2xl border border-warning/40 bg-warning/10 p-4 text-sm text-cream", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("b", { children: [summary.unpricedIngredients, " yeməyin tərkibində maya dəyəri yazılmamış məhsul var."] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-1 block text-muted", children: "Onların mayası olduğundan ucuz görünür. Anbarda və ya resept sətirində qiyməti yazın." })
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("b", { children: [summary.unpricedIngredients, psText(" yeməyin tərkibində maya dəyəri yazılmamış məhsul var.")] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-1 block text-muted", children: psText("Onların mayası olduğundan ucuz görünür. Anbarda və ya resept sətirində qiyməti yazın.") })
     ] }) : null,
 
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-2", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "min-w-[200px] flex-1", children:
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Axtar", value: query, onChange: setQuery, placeholder: "Yemək və ya kateqoriya" })
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Axtar"), value: query, onChange: setQuery, placeholder: psText("Yemək və ya kateqoriya") })
       }),
       chip("all", "Hamısı"),
       chip("losing", "Zərər"),
       chip("high", "Maya yüksək"),
       chip("norecipe", "Kalkulyasiyasız"),
       chip("unpriced", "Qiymətsiz tərkib"),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void run(Promise.resolve({ success: true })), children: "Yenilə" })
+      /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void run(Promise.resolve({ success: true })), children: psText("Yenilə") })
     ] }),
 
     psNegativeBanner(ingredients),
     psH("div", { className: "ps-period-bar" },
-      psH("span", null, "Dövr:"),
-      [["day", "Bu gün"], ["week", "Bu həftə"], ["month", "Bu ay"], ["reset", "Sıfırlanandan bəri"]].map(([k, l]) =>
+      psH("span", null, psText("Dövr:")),
+      [["day", psText("Bu gün")], ["week", psText("Bu həftə")], ["month", psText("Bu ay")], ["reset", psText("Sıfırlanandan bəri")]].map(([k, l]) =>
         psH("button", { key: k, type: "button", "aria-pressed": period === k, className: "ps-period-chip" + (period === k ? " is-on" : ""), onClick: () => setPeriod(k) }, l)),
       psH("button", { type: "button", className: "ps-period-reset", onClick: async () => {
         if (!(await confirmAsk("Satış sayları sıfırlansın? Reseptlər və anbar dəyişmir.", { danger: true }))) return;
         const now = Date.now();
         const r = await window.pos.settings.set("costing.resetAt", String(now));
         if (!r.success) { toast(r.error.message, "danger"); return; }
-        setResetAt(now); setPeriod("reset"); toast("Sıfırlandı", "success");
-      } }, "Sıfırla"),
-      psH("small", null, "Satılan, gəlir və qazanc seçilən dövr üçündür")),
+        setResetAt(now); setPeriod("reset"); toast(psText("Sıfırlandı"), "success");
+      } }, psText("Sıfırla")),
+      psH("small", null, psText("Satılan, gəlir və qazanc seçilən dövr üçündür"))),
     psH("div", { className: "ps-period-bar" },
-      psH("span", null, "Maya üsulu:"),
-      [["average", "Çəkili orta"], ["fifo", "FIFO"], ["last", "Son alış qiyməti"]].map(([k, l]) =>
+      psH("span", null, psText("Maya üsulu:")),
+      [["average", psText("Çəkili orta")], ["fifo", psText("FIFO")], ["last", psText("Son alış qiyməti")]].map(([k, l]) =>
         psH("button", { key: k, type: "button", "aria-pressed": costMethod === k, className: "ps-period-chip" + (costMethod === k ? " is-on" : ""), onClick: async () => {
           const r = await window.pos.stock.costingMethod(k);
           if (r.success) setCostMethod(r.data.method); else toast(r.error.message, "danger");
         } }, l)),
-      psH("small", null, costMethod === "fifo" ? "Anbarda qalan ən köhnə partiyanın qiyməti" : costMethod === "last" ? "Son alışın maya dəyəri (əlavə xərclərlə)" : "Hər qəbulda yenilənən orta maya dəyəri")),
+      psH("small", null, costMethod === "fifo" ? psText("Anbarda qalan ən köhnə partiyanın qiyməti") : costMethod === "last" ? psText("Son alışın maya dəyəri (əlavə xərclərlə)") : psText("Hər qəbulda yenilənən orta maya dəyəri"))),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap gap-2 text-xs text-muted", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Sıralama:" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", onClick: () => setSort("worst"), className: sort === "worst" ? "text-gold" : "hover:text-cream", children: "Maya faizi" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", onClick: () => setSort("margin"), className: sort === "margin" ? "text-gold" : "hover:text-cream", children: "Qazanc" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", onClick: () => setSort("name"), className: sort === "name" ? "text-gold" : "hover:text-cream", children: "Ad" })
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: psText("Sıralama:") }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", onClick: () => setSort("worst"), className: sort === "worst" ? "text-gold" : "hover:text-cream", children: psText("Maya faizi") }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", onClick: () => setSort("margin"), className: sort === "margin" ? "text-gold" : "hover:text-cream", children: psText("Qazanc") }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", onClick: () => setSort("name"), className: sort === "name" ? "text-gold" : "hover:text-cream", children: psText("Ad") })
     ] }),
 
     /* @__PURE__ */ jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Yemək", "Kateqoriya", "Maya", "Qiymət", "Qazanc", "Maya %", "Vəziyyət", ""],
-      empty: "Bu süzgəcə uyğun yemək yoxdur",
+      head: [psText("Yemək"), psText("Kateqoriya"), psText("Maya"), psText("Qiymət"), psText("Qazanc"), psText("Maya %"), psText("Vəziyyət"), ""],
+      empty: psText("Bu süzgəcə uyğun yemək yoxdur"),
       rows: shown.map((row) => {
         const st = state(row);
         const soldQty = Number(row.soldQty) || 0;
@@ -25061,16 +25998,16 @@ function OpsCosting() {
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { style: { color: st.color }, children: st.label }),
           row.hasRecipe
             ? /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "mt-0.5 block text-cream", children: [
-                "Dövr qazancı: ",
+                psText("Dövr qazancı: "),
                 /* @__PURE__ */ jsxRuntimeExports.jsx("b", { style: { color: (Number(totalProfit) || 0) < 0 ? "var(--ps-danger)" : null }, children: formatMoney(Number(totalProfit) || 0) }),
-                soldQty > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted", children: " · " + soldQty + " ədəd" }) : null
+                soldQty > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted", children: " · " + soldQty + psText(" ədəd") }) : null
               ] })
             : (soldQty > 0
-              ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-0.5 block text-muted", children: "Satılıb: " + soldQty + " ədəd (maya yoxdur)" })
+              ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-0.5 block text-muted", children: psText("Satılıb: ") + soldQty + psText(" ədəd (maya yoxdur)") })
               : null)
         ] });
         return [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "font-medium text-cream", children: [row.name, row.active === false ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ml-2 rounded-md px-1.5 py-0.5 text-[10px] font-semibold", style: { background: "#fdf4e3", color: "#a16207" }, children: "Qaralama" }) : null] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "font-medium text-cream", children: [row.name, row.active === false ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ml-2 rounded-md px-1.5 py-0.5 text-[10px] font-semibold", style: { background: "#fdf4e3", color: "#a16207" }, children: psText("Qaralama") }) : null] }),
           row.category ?? "—",
           row.hasRecipe ? formatMoney(row.costMinor ?? 0) : "—",
           formatMoney(row.priceMinor ?? 0),
@@ -25084,7 +26021,7 @@ function OpsCosting() {
             disabled: busy,
             "aria-disabled": canEdit ? void 0 : true,
             onClick: () => void openRecipe(row),
-            children: row.hasRecipe ? "Resept" : "Resept yaz"
+            children: row.hasRecipe ? psText("Resept") : psText("Resept yaz")
           })
         ];
       })
@@ -25125,7 +26062,7 @@ function OpsSuppliers() {
   // What is missing, priced at the ingredient's own cost, so the draft opens
   // with quantities that actually close the shortfall.
   const openSuggested = () => {
-    if (!suppliers.length) { toast("Əvvəlcə təchizatçı əlavə edin", "danger"); return; }
+    if (!suppliers.length) { toast(psText("Əvvəlcə təchizatçı əlavə edin"), "danger"); return; }
     const byId = new Map(ingredients.map((i) => [i.id, i]));
     const lines = low.map((r) => {
       const short = Math.max(0, (Number(r.minQtyMilli) || 0) - (Number(r.qtyMilli) || 0));
@@ -25166,10 +26103,10 @@ function OpsSuppliers() {
       className: "flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-hairline bg-elevated p-4",
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm font-semibold text-cream", children: [low.length, " məhsul minimumdan aşağıdır"] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm font-semibold text-cream", children: [low.length, psText(" məhsul minimumdan aşağıdır")] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-xs text-muted", children: low.slice(0, 6).map((r) => r.name + " (" + opsQty(r.qtyMilli) + " " + r.unit + ")").join(" · ") + (low.length > 6 ? " · …" : "") })
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: openSuggested, children: "Sifariş təklifi hazırla" })
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: openSuggested, children: psText("Sifariş təklifi hazırla") })
       ]
     }),
 
@@ -25181,16 +26118,16 @@ function OpsSuppliers() {
       /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, {
         disabled: busy,
         onClick: () => {
-          if (!suppliers.length) { toast("Əvvəlcə təchizatçı əlavə edin", "danger"); return; }
+          if (!suppliers.length) { toast(psText("Əvvəlcə təchizatçı əlavə edin"), "danger"); return; }
           setDraft({ supplierId: suppliers[0].id, name: suppliers[0].name, lines: [blank()] });
         },
-        children: "+ Yeni alış"
+        children: psText("+ Yeni alış")
       })
     ] }),
 
     /* @__PURE__ */ jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Sənəd", "Təchizatçı", "Tarix", "Məbləğ", "Status", " "],
-      empty: filter === "all" ? "Hələ alış yoxdur" : "Bu statusda alış yoxdur",
+      head: [psText("Sənəd"), psText("Təchizatçı"), psText("Tarix"), psText("Məbləğ"), psText("Status"), " "],
+      empty: filter === "all" ? psText("Hələ alış yoxdur") : psText("Bu statusda alış yoxdur"),
       rows: shown.map((p) => [
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-medium text-cream", children: p.number }),
         p.supplierName,
@@ -25203,20 +26140,20 @@ function OpsSuppliers() {
                 const received = await run(window.pos.suppliers.receive(p.id), "Mal qəbul edildi");
                 if (received) await opsPrintWarehouseSlip(p.id);
               })(),
-              children: "Qəbul et" })
+              children: psText("Qəbul et") })
           : /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet",
               onClick: () => void opsPrintWarehouseSlip(p.id),
-              children: "Qəbzi çap et" })
+              children: psText("Qəbzi çap et") })
       ])
     }),
 
     draft && /* @__PURE__ */ jsxRuntimeExports.jsxs(PsAdminDialog, { title: psAdminText("Yeni alış", "Yeni alım", "New purchase"), onClose: () => setDraft(null), busy, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-2", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold text-cream", children: "Yeni alış" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold text-cream", children: psText("Yeni alış") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("select", {
           value: draft.supplierId,
           onChange: (e) => setDraft({ ...draft, supplierId: e.target.value, name: suppliers.find((x) => x.id === e.target.value)?.name ?? "" }),
-          "aria-label": "Təchizatçı",
+          "aria-label": psText("Təchizatçı"),
           className: "min-h-11 rounded-xl border border-hairline bg-elevated px-3 text-sm text-cream",
           children: suppliers.map((x) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: x.id, children: x.name }, x.id))
         })
@@ -25224,7 +26161,7 @@ function OpsSuppliers() {
 
       draft.lines.map((line, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-2 sm:grid-cols-[2fr_1fr_1fr_auto]", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "block text-sm", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs uppercase tracking-wide text-faint", children: "Məhsul" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs uppercase tracking-wide text-faint", children: psText("Məhsul") }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("select", {
             value: line.ingredientId,
             onChange: (e) => setLine(i, { ingredientId: e.target.value }),
@@ -25232,18 +26169,18 @@ function OpsSuppliers() {
             children: ingredients.map((ing) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: ing.id, children: ing.name }, ing.id))
           })
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Miqdar", value: line.qty, onChange: (v) => setLine(i, { qty: v }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Vahid qiymət (₼)", value: line.cost, onChange: (v) => setLine(i, { cost: v }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Miqdar"), value: line.qty, onChange: (v) => setLine(i, { qty: v }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Vahid qiymət (₼)"), value: line.cost, onChange: (v) => setLine(i, { cost: v }) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex items-end", children:
           /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet",
             onClick: () => setDraft({ ...draft, lines: draft.lines.filter((_, j) => j !== i) }),
-            children: "Sil" }) })
+            children: psText("Sil") }) })
       ] }, i)),
 
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-2", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setDraft({ ...draft, lines: [...draft.lines, blank()] }), children: "+ Sətir" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setDraft({ ...draft, lines: [...draft.lines, blank()] }), children: psText("+ Sətir") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "flex-1" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-sm text-muted", children: ["Cəmi: ", /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-semibold text-cream", children: formatMoney(draftTotal) })] })
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-sm text-muted", children: [psText("Cəmi: "), /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-semibold text-cream", children: formatMoney(draftTotal) })] })
       ] }),
 
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-2", children: [
@@ -25254,13 +26191,13 @@ function OpsSuppliers() {
             const lines = draft.lines
               .filter((l) => l.ingredientId && opsMilli(l.qty) > 0)
               .map((l) => ({ ingredientId: l.ingredientId, qtyMilli: opsMilli(l.qty), unitCostMinor: opsMinor(l.cost) }));
-            if (!lines.length) { toast("Ən azı bir sətir lazımdır", "danger"); return; }
+            if (!lines.length) { toast(psText("Ən azı bir sətir lazımdır"), "danger"); return; }
             void run(window.pos.suppliers.savePurchase({ supplierId: draft.supplierId, lines }), "Alış yaradıldı")
               .then((ok) => { if (ok) setDraft(null); });
           },
-          children: "Yadda saxla"
+          children: psText("Yadda saxla")
         }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setDraft(null), children: "İmtina" })
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setDraft(null), children: psText("İmtina") })
       ] })
     ] })
   ] });
@@ -25295,81 +26232,81 @@ function OpsVendors() {
 
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-3 sm:grid-cols-3", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-2xl border border-hairline bg-elevated p-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] font-semibold uppercase tracking-[0.09em] text-faint", children: "Təchizatçı" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] font-semibold uppercase tracking-[0.09em] text-faint", children: psText("Təchizatçı") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-2xl font-bold text-cream", children: String(suppliers.length) })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-2xl border border-hairline bg-elevated p-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] font-semibold uppercase tracking-[0.09em] text-faint", style: owed > 0 ? { color: "var(--ps-danger)" } : null, children: "Ümumi borc" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] font-semibold uppercase tracking-[0.09em] text-faint", style: owed > 0 ? { color: "var(--ps-danger)" } : null, children: psText("Ümumi borc") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-2xl font-bold text-cream", style: owed > 0 ? { color: "var(--ps-danger)" } : null, children: formatMoney(owed) })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-2xl border border-hairline bg-elevated p-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] font-semibold uppercase tracking-[0.09em] text-faint", children: "Borclu olan" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] font-semibold uppercase tracking-[0.09em] text-faint", children: psText("Borclu olan") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-2xl font-bold text-cream", children: String(suppliers.filter((x) => (x.dueMinor ?? 0) > 0).length) })
       ] })
     ] }),
 
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex justify-end", children:
-      /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ name: "", phone: "", contact: "" }), children: "+ Yeni təchizatçı" }) }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ name: "", phone: "", contact: "" }), children: psText("+ Yeni təchizatçı") }) }),
 
     form && /* @__PURE__ */ jsxRuntimeExports.jsxs(PsAdminDialog, { title: psAdminText("Yeni təchizatçı", "Yeni tedarikçi", "New supplier"), onClose: () => setForm(null), busy, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold text-cream", children: "Yeni təchizatçı" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold text-cream", children: psText("Yeni təchizatçı") }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-2 sm:grid-cols-3", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Ad", value: form.name, onChange: (v) => setForm({ ...form, name: v }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Telefon", value: form.phone, onChange: (v) => setForm({ ...form, phone: v }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Əlaqədar şəxs", value: form.contact, onChange: (v) => setForm({ ...form, contact: v }) })
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Ad"), value: form.name, onChange: (v) => setForm({ ...form, name: v }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Telefon"), value: form.phone, onChange: (v) => setForm({ ...form, phone: v }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Əlaqədar şəxs"), value: form.contact, onChange: (v) => setForm({ ...form, contact: v }) })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-2", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, {
           disabled: busy,
           onClick: () => {
-            if (!form.name.trim()) { toast("Ad tələb olunur", "danger"); return; }
+            if (!form.name.trim()) { toast(psText("Ad tələb olunur"), "danger"); return; }
             void run(window.pos.suppliers.save({ name: form.name.trim(), phone: form.phone.trim(), contact: form.contact.trim() }), "Saxlanıldı")
               .then((ok) => { if (ok) setForm(null); });
           },
-          children: "Yadda saxla"
+          children: psText("Yadda saxla")
         }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setForm(null), children: "İmtina" })
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setForm(null), children: psText("İmtina") })
       ] })
     ] }),
 
     /* @__PURE__ */ jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Təchizatçı", "Telefon", "Borc", "  "],
-      empty: "Təchizatçı yoxdur",
+      head: [psText("Təchizatçı"), psText("Telefon"), psText("Borc"), "  "],
+      empty: psText("Təchizatçı yoxdur"),
       rows: suppliers.map((x) => [
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-medium text-cream", children: x.name }),
         x.phone || "—",
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { style: (x.dueMinor ?? 0) > 0 ? { color: "var(--ps-danger)", fontWeight: 600 } : null, children: formatMoney(x.dueMinor ?? 0) }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex gap-1", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void open(x), children: "Hesab" }),
-          (x.dueMinor ?? 0) > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setPay({ supplier: x, value: "" }), children: "Ödə" })
+          /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void open(x), children: psText("Hesab") }),
+          (x.dueMinor ?? 0) > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setPay({ supplier: x, value: "" }), children: psText("Ödə") })
         ] })
       ])
     }),
 
     pay && /* @__PURE__ */ jsxRuntimeExports.jsxs(PsAdminDialog, { title: pay.supplier.name, onClose: () => setPay(null), busy, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm font-semibold text-cream", children: [pay.supplier.name, " — ödəniş"] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-muted", children: ["Cari borc: ", formatMoney(pay.supplier.dueMinor ?? 0)] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Məbləğ (₼)", value: pay.value, onChange: (v) => setPay({ ...pay, value: v }) }),
-      jsxRuntimeExports.jsx(PsAccountSelect, { value: pay.accountId, onChange: (v) => setPay((p) => (p ? { ...p, accountId: v } : p)), label: "Hansı kassadan ödənilir" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm font-semibold text-cream", children: [pay.supplier.name, psText(" — ödəniş")] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-muted", children: [psText("Cari borc: "), formatMoney(pay.supplier.dueMinor ?? 0)] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Məbləğ (₼)"), value: pay.value, onChange: (v) => setPay({ ...pay, value: v }) }),
+      jsxRuntimeExports.jsx(PsAccountSelect, { value: pay.accountId, onChange: (v) => setPay((p) => (p ? { ...p, accountId: v } : p)), label: psText("Hansı kassadan ödənilir") }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-2", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { disabled: busy,
           onClick: () => { if (!psStockInputValid(pay.value) || opsMinor(pay.value) <= 0) { toast(psAdminText("Düzgün müsbət məbləğ daxil edin", "Geçerli pozitif tutar girin", "Enter a valid positive amount"), "danger"); return; } void run(window.pos.suppliers.pay({ supplierId: pay.supplier.id, amountMinor: opsMinor(pay.value), accountId: pay.accountId || "" }), "Ödəniş qeyd olundu").then((ok) => { if (ok) setPay(null); }); },
-          children: "Təsdiq et" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setPay(null), children: "Bağla" })
+          children: psText("Təsdiq et") }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setPay(null), children: psText("Bağla") })
       ] })
     ] }),
 
     selected && /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "space-y-3 rounded-2xl border border-hairline bg-elevated p-4", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-3", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm font-semibold text-cream", children: [selected.name, " — hesab hərəkəti"] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setSelected(null), children: "Bağla" })
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm font-semibold text-cream", children: [selected.name, psText(" — hesab hərəkəti")] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setSelected(null), children: psText("Bağla") })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(OpsTable, {
-        head: ["Tarix", "Növ", "Məbləğ", "Qeyd"],
-        empty: "Hərəkət yoxdur",
+        head: [psText("Tarix"), psText("Növ"), psText("Məbləğ"), psText("Qeyd")],
+        empty: psText("Hərəkət yoxdur"),
         rows: ledger.map((e) => [
           opsWhen(e.createdAt),
-          e.kind === "payment" ? "Ödəniş" : "Borc",
+          e.kind === "payment" ? psText("Ödəniş") : psText("Borc"),
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { style: { color: e.kind === "payment" ? "var(--ps-ok)" : "var(--ps-danger)", fontWeight: 600 }, children: formatMoney(Math.abs(e.amountMinor ?? 0)) }),
           e.note || "—"
         ])
@@ -25404,9 +26341,9 @@ function PsAccountSelect({ value, onChange, label }) {
     onChange(mine ? mine.id : "");
   }, [data]);
   return psH("label", { className: "block text-sm" },
-    psH("span", { className: "text-xs uppercase tracking-wide text-faint" }, label || "Kassa / xəzinə"),
+    psH("span", { className: "text-xs uppercase tracking-wide text-faint" }, label || psText("Kassa / xəzinə")),
     psH("select", { value: value || "", onChange: (e) => onChange(e.target.value), className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream" },
-      psH("option", { value: "" }, "— Kassa seçilməyib —"),
+      psH("option", { value: "" }, psText("— Kassa seçilməyib —")),
       (data?.accounts ?? []).map((a) => psH("option", { key: a.id, value: a.id },
         a.name + " · " + PS_KASSA_KINDS[a.kind] + (a.objectName ? " · " + a.objectName : "") + " — " + formatMoney(a.balanceMinor ?? 0)))));
 }
@@ -25440,11 +26377,11 @@ function usePsDialogRun(onDone) {
     setBusy(true);
     try {
       const res = await promise;
-      if (!res.success) { toast(res.error?.message || "Əməliyyat alınmadı", "danger"); return false; }
+      if (!res.success) { toast(res.error?.message || psText("Əməliyyat alınmadı"), "danger"); return false; }
       if (ok) toast(ok, "success");
       if (onDone) await onDone();
       return true;
-    } catch (error) { toast(error?.message || "Bağlantı xətası", "danger"); return false; } finally { setBusy(false); }
+    } catch (error) { toast(error?.message || psText("Bağlantı xətası"), "danger"); return false; } finally { setBusy(false); }
   };
   return [busy, run];
 }
@@ -25476,23 +26413,23 @@ function PsReceiveDialog({ purchaseId, onClose, onDone }) {
     for (const r of rows) {
       const qty = Math.round(opsNum(r.qty || "0") * 1000);
       const rejected = Math.round(opsNum(r.rejected || "0") * 1000);
-      if (!Number.isFinite(qty) || !Number.isFinite(rejected) || qty < 0 || rejected < 0) { toast(r.name + ": miqdar düzgün deyil", "danger"); return; }
-      if (r.quality !== "rejected" && qty > r.remaining) { toast(r.name + ": qalan " + opsQty(r.remaining) + " " + r.unit + "-dan çox qəbul olmaz", "danger"); return; }
+      if (!Number.isFinite(qty) || !Number.isFinite(rejected) || qty < 0 || rejected < 0) { toast(r.name + psText(": miqdar düzgün deyil"), "danger"); return; }
+      if (r.quality !== "rejected" && qty > r.remaining) { toast(r.name + psText(": qalan ") + opsQty(r.remaining) + " " + r.unit + psText("-dan çox qəbul olmaz"), "danger"); return; }
       if (qty > 0 || rejected > 0) lines.push({ itemId: r.itemId, qtyMilli: qty, rejectedMilli: rejected, quality: r.quality, lotNo: r.lotNo.trim(),
         producedOn: r.producedOn, expiresOn: r.expiresOn, locationId: r.locationId });
     }
-    if (!lines.length) { toast("Qəbul ediləcək miqdar yazın", "danger"); return; }
+    if (!lines.length) { toast(psText("Qəbul ediləcək miqdar yazın"), "danger"); return; }
     void run(window.pos.suppliers.receiveLines({ purchaseId, lines, note: note.trim() }, { idempotencyKey: key }), "Mal qəbul edildi").then((ok) => { if (ok) onClose(); });
   };
-  return jsxRuntimeExports.jsx(PsAdminDialog, { title: "Mal qəbulu" + (doc ? " — " + doc.number + " · " + doc.supplierName : ""), onClose, busy, children: h("div", { className: "space-y-3" },
-    !doc ? h("p", { className: "text-sm text-muted" }, "Yüklənir…") : null,
-    doc && !rows.length ? h("p", { className: "text-sm text-muted" }, "Bu qaimədə gözlənilən mal qalmayıb.") : null,
+  return jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Mal qəbulu") + (doc ? " — " + doc.number + " · " + doc.supplierName : ""), onClose, busy, children: h("div", { className: "space-y-3" },
+    !doc ? h("p", { className: "text-sm text-muted" }, psText("Yüklənir…")) : null,
+    doc && !rows.length ? h("p", { className: "text-sm text-muted" }, psText("Bu qaimədə gözlənilən mal qalmayıb.")) : null,
     doc && rows.length ? h("div", { className: "flex flex-wrap gap-2" },
-      h("button", { type: "button", className: "ps-recipe-add", onClick: () => setRows(rows.map((r) => ({ ...r, qty: String(r.remaining / 1000) }))) }, "Hamısı gəldi"),
-      h("button", { type: "button", className: "ps-recipe-add", onClick: () => setRows(rows.map((r) => ({ ...r, qty: "" }))) }, "Miqdarları sıfırla")) : null,
+      h("button", { type: "button", className: "ps-recipe-add", onClick: () => setRows(rows.map((r) => ({ ...r, qty: String(r.remaining / 1000) }))) }, psText("Hamısı gəldi")),
+      h("button", { type: "button", className: "ps-recipe-add", onClick: () => setRows(rows.map((r) => ({ ...r, qty: "" }))) }, psText("Miqdarları sıfırla"))) : null,
     rows.map((r, i) => h("div", { key: r.itemId, className: "ps-receive-row" },
       h("p", { className: "ps-receive-head" }, h("b", null, r.name),
-        h("small", null, " · sifariş " + opsQty(r.ordered) + " · qəbul " + opsQty(r.received) + " · qalan " + opsQty(r.remaining) + ((r.returned ?? 0) > 0 ? " · qaytarılıb " + opsQty(r.returned) : "") + " " + r.unit)),
+        h("small", null, psText(" · sifariş ") + opsQty(r.ordered) + psText(" · qəbul ") + opsQty(r.received) + psText(" · qalan ") + opsQty(r.remaining) + ((r.returned ?? 0) > 0 ? psText(" · qaytarılıb ") + opsQty(r.returned) : "") + " " + r.unit)),
       h("div", { className: "ps-receive-grid" },
         psLabeled("Bu dəfə (" + r.unit + ")", h("input", { inputMode: "decimal", value: r.qty, className: psField, onChange: (e) => set(i, { qty: e.target.value }) })),
         psLabeled("Rədd (" + r.unit + ")", h("input", { inputMode: "decimal", value: r.rejected, placeholder: "0", className: psField, onChange: (e) => set(i, { rejected: e.target.value }) })),
@@ -25503,11 +26440,11 @@ function PsReceiveDialog({ purchaseId, onClose, onDone }) {
         psLabeled("Son istifadə", h("input", { type: "date", value: r.expiresOn, className: psField, onChange: (e) => set(i, { expiresOn: e.target.value }) })),
         locations.length ? psLabeled("Yerləşmə", h("select", { value: r.locationId, className: psField, onChange: (e) => set(i, { locationId: e.target.value }) },
           h("option", { value: "" }, "—"), locations.map((l) => h("option", { key: l.id, value: l.id }, l.name + " (" + (PS_LOC_KINDS[l.kind] || l.kind) + ")")))) : null))),
-    rows.length ? jsxRuntimeExports.jsx(OpsField, { label: "Qeyd", value: note, onChange: setNote, placeholder: "məs. sürücü, maşın nömrəsi" }) : null,
-    h("p", { className: "text-xs text-muted" }, "Qəbul: anbara girir və borca yazılır. Yoxlamada: ayrıca saxlanılır, yoxlamadan sonra anbara girir. Rədd: anbara girmir, borca yazılmır."),
+    rows.length ? jsxRuntimeExports.jsx(OpsField, { label: psText("Qeyd"), value: note, onChange: setNote, placeholder: psText("məs. sürücü, maşın nömrəsi") }) : null,
+    h("p", { className: "text-xs text-muted" }, psText("Qəbul: anbara girir və borca yazılır. Yoxlamada: ayrıca saxlanılır, yoxlamadan sonra anbara girir. Rədd: anbara girmir, borca yazılmır.")),
     h("div", { className: "flex gap-2" },
-      rows.length ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: "Qəbul et" }) : null,
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: onClose, children: "Bağla" }))) });
+      rows.length ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: psText("Qəbul et") }) : null,
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: onClose, children: psText("Bağla") }))) });
 }
 
 /** The supplier's invoice against what was ordered and what arrived. */
@@ -25528,18 +26465,18 @@ function PsInvoiceDialog({ purchaseId, onClose, onDone }) {
   }, [purchaseId]);
   if (!form) return null;
   const save = (confirm) => {
-    if (!form.invoiceNo.trim()) { toast("Faktura nömrəsini yazın", "danger"); return; }
+    if (!form.invoiceNo.trim()) { toast(psText("Faktura nömrəsini yazın"), "danger"); return; }
     const lines = form.lines.map((l) => ({ itemId: l.itemId, invoiceQtyMilli: Math.round(opsNum(l.qty || "0") * 1000), invoiceUnitCostMinor: opsMinor(l.cost || "0") }));
     void run(window.pos.suppliers.invoice({ purchaseId, invoiceNo: form.invoiceNo.trim(), invoiceDate: form.invoiceDate, confirm, lines }),
       confirm ? "Faktura təsdiqləndi — borc faktura qiyməti ilə hesablandı" : "Faktura saxlanıldı").then((ok) => { if (ok) onClose(); });
   };
   const diff = (a, b, fmt) => a === b ? h("span", { className: "text-muted" }, "—") : h("b", { style: { color: a > b ? "var(--ps-danger)" : "var(--ps-ok)" } }, (a > b ? "+" : "−") + fmt(Math.abs(a - b)));
   let invoiceTotal = 0;
-  return jsxRuntimeExports.jsx(PsAdminDialog, { title: "Faktura — " + doc.number + " · " + doc.supplierName, onClose, busy, children: h("div", { className: "space-y-3" },
+  return jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Faktura — ") + doc.number + " · " + doc.supplierName, onClose, busy, children: h("div", { className: "space-y-3" },
     h("div", { className: "grid gap-2 sm:grid-cols-2" },
-      jsxRuntimeExports.jsx(OpsField, { label: "Faktura №", value: form.invoiceNo, onChange: (v) => setForm({ ...form, invoiceNo: v }) }),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Faktura №"), value: form.invoiceNo, onChange: (v) => setForm({ ...form, invoiceNo: v }) }),
       psLabeled("Faktura tarixi", h("input", { type: "date", value: form.invoiceDate, className: psField, onChange: (e) => setForm({ ...form, invoiceDate: e.target.value }) }))),
-    jsxRuntimeExports.jsx(OpsTable, { head: ["Mal", "Sifariş", "Qəbul", "Fakturada", "Miqdar fərqi", "Sifariş qiyməti", "Faktura qiyməti", "Qiymət fərqi"], empty: "",
+    jsxRuntimeExports.jsx(OpsTable, { head: [psText("Mal"), psText("Sifariş"), psText("Qəbul"), psText("Fakturada"), psText("Miqdar fərqi"), psText("Sifariş qiyməti"), psText("Faktura qiyməti"), psText("Qiymət fərqi")], empty: "",
       rows: form.lines.map((l, i) => {
         const qty = Math.round(opsNum(l.qty || "0") * 1000);
         const cost = opsMinor(l.cost || "0");
@@ -25552,12 +26489,12 @@ function PsInvoiceDialog({ purchaseId, onClose, onDone }) {
           h("input", { inputMode: "decimal", value: l.cost, className: "ps-cell-input", onChange: (e) => setLine({ cost: e.target.value }) }),
           diff(cost, l.price, formatMoney)];
       }) }),
-    h("div", { className: "ps-purchase-total" }, h("span", null, "Faktura cəmi"), h("b", null, formatMoney(invoiceTotal))),
-    h("p", { className: "text-xs text-muted" }, "Miqdar fərqi: fakturada yazılan ilə faktiki qəbul edilən arasında. Təsdiq edəndə təchizatçı borcu qəbul edilən miqdar × faktura qiyməti ilə yenidən hesablanır, maya dəyəri də yenilənir."),
+    h("div", { className: "ps-purchase-total" }, h("span", null, psText("Faktura cəmi")), h("b", null, formatMoney(invoiceTotal))),
+    h("p", { className: "text-xs text-muted" }, psText("Miqdar fərqi: fakturada yazılan ilə faktiki qəbul edilən arasında. Təsdiq edəndə təchizatçı borcu qəbul edilən miqdar × faktura qiyməti ilə yenidən hesablanır, maya dəyəri də yenilənir.")),
     h("div", { className: "flex flex-wrap gap-2" },
-      jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => save(true), children: "Təsdiq et" }),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => save(false), children: "Yadda saxla (təsdiqsiz)" }),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: onClose, children: "Bağla" }))) });
+      jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => save(true), children: psText("Təsdiq et") }),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => save(false), children: psText("Yadda saxla (təsdiqsiz)") }),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: onClose, children: psText("Bağla") }))) });
 }
 
 /** Delivery, transport and the like, spread over the goods' cost. */
@@ -25574,32 +26511,32 @@ function PsCostsDialog({ purchaseId, onClose, onDone }) {
   const [busy, run] = usePsDialogRun(async () => { await load(); if (onDone) await onDone(); });
   if (!doc) return null;
   const add = () => {
-    if (!psStockInputValid(form.value) || opsMinor(form.value) <= 0) { toast("Məbləği yazın", "danger"); return; }
+    if (!psStockInputValid(form.value) || opsMinor(form.value) <= 0) { toast(psText("Məbləği yazın"), "danger"); return; }
     void run(window.pos.suppliers.addCost({ purchaseId, kind: form.kind, amountMinor: opsMinor(form.value), toSupplier: form.toSupplier,
       accountId: form.toSupplier ? "" : form.accountId || "", allocation: form.allocation, note: form.note.trim() }, { idempotencyKey: newIdempotencyKey() }), "Xərc əlavə olundu")
       .then((ok) => { if (ok) setForm({ ...form, value: "", note: "" }); });
   };
-  return jsxRuntimeExports.jsx(PsAdminDialog, { title: "Əlavə xərclər — " + doc.number, onClose, busy, children: h("div", { className: "space-y-3" },
-    jsxRuntimeExports.jsx(OpsTable, { head: ["Növ", "Məbləğ", "Kim ödəyir", "Bölüşdürmə", "Qeyd", ""], empty: "Əlavə xərc yoxdur",
-      rows: (doc.costs ?? []).map((c) => [PS_COST_KINDS[c.kind] || c.kind, formatMoney(c.amountMinor ?? 0), c.toSupplier ? "Təchizatçı hesabına" : "Kassadan / ayrıca",
-        c.allocation === "qty" ? "Miqdara görə" : "Dəyərə görə", c.note || "—",
-        hasPermission("purchases.edit") ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void run(window.pos.suppliers.removeCost(c.id), "Xərc silindi"), children: "Sil" }) : null]) }),
-    jsxRuntimeExports.jsx(OpsTable, { head: ["Mal", "Qiymət", "Maya (xərclə)"], empty: "",
+  return jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Əlavə xərclər — ") + doc.number, onClose, busy, children: h("div", { className: "space-y-3" },
+    jsxRuntimeExports.jsx(OpsTable, { head: [psText("Növ"), psText("Məbləğ"), psText("Kim ödəyir"), psText("Bölüşdürmə"), psText("Qeyd"), ""], empty: psText("Əlavə xərc yoxdur"),
+      rows: (doc.costs ?? []).map((c) => [PS_COST_KINDS[c.kind] || c.kind, formatMoney(c.amountMinor ?? 0), c.toSupplier ? psText("Təchizatçı hesabına") : psText("Kassadan / ayrıca"),
+        c.allocation === "qty" ? psText("Miqdara görə") : psText("Dəyərə görə"), c.note || "—",
+        hasPermission("purchases.edit") ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void run(window.pos.suppliers.removeCost(c.id), "Xərc silindi"), children: psText("Sil") }) : null]) }),
+    jsxRuntimeExports.jsx(OpsTable, { head: [psText("Mal"), psText("Qiymət"), psText("Maya (xərclə)")], empty: "",
       rows: (doc.lines ?? []).map((l) => [l.name, formatMoney(((l.invoiceUnitCostMinor ?? null) !== null && doc.invoiceConfirmedAt) ? l.invoiceUnitCostMinor : l.unitCostMinor), h("b", null, formatMoney(l.landedUnitCostMinor ?? 0))]) }),
-    h("h3", { className: "ps-recipe-step" }, "Yeni xərc"),
+    h("h3", { className: "ps-recipe-step" }, psText("Yeni xərc")),
     h("div", { className: "flex flex-wrap gap-2" }, Object.entries(PS_COST_KINDS).map(([k, l]) =>
       h("button", { key: k, type: "button", "aria-pressed": form.kind === k, className: "ps-period-chip" + (form.kind === k ? " is-on" : ""), onClick: () => setForm({ ...form, kind: k }) }, l))),
     h("div", { className: "grid gap-2 sm:grid-cols-2" },
-      jsxRuntimeExports.jsx(OpsField, { label: "Məbləğ (₼)", value: form.value, onChange: (v) => setForm({ ...form, value: v }), placeholder: "0.00" }),
-      jsxRuntimeExports.jsx(OpsField, { label: "Qeyd", value: form.note, onChange: (v) => setForm({ ...form, note: v }) }),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Məbləğ (₼)"), value: form.value, onChange: (v) => setForm({ ...form, value: v }), placeholder: "0.00" }),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Qeyd"), value: form.note, onChange: (v) => setForm({ ...form, note: v }) }),
       psLabeled("Kim ödəyir", h("select", { value: form.toSupplier ? "1" : "0", className: psField, onChange: (e) => setForm({ ...form, toSupplier: e.target.value === "1" }) },
         h("option", { value: "1" }, "Təchizatçı fakturaya yazır (borca)"), h("option", { value: "0" }, "Ayrıca ödənilir (kassadan)"))),
       psLabeled("Bölüşdürmə", h("select", { value: form.allocation, className: psField, onChange: (e) => setForm({ ...form, allocation: e.target.value }) },
         h("option", { value: "value" }, "Dəyərə görə"), h("option", { value: "qty" }, "Miqdara (çəkiyə) görə")))),
-    !form.toSupplier ? jsxRuntimeExports.jsx(PsAccountSelect, { value: form.accountId, onChange: (v) => setForm((p) => ({ ...p, accountId: v })), label: "Hansı kassadan ödənilir" }) : null,
+    !form.toSupplier ? jsxRuntimeExports.jsx(PsAccountSelect, { value: form.accountId, onChange: (v) => setForm((p) => ({ ...p, accountId: v })), label: psText("Hansı kassadan ödənilir") }) : null,
     h("div", { className: "flex gap-2" },
-      jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: add, children: "Xərci əlavə et" }),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: onClose, children: "Bağla" }))) });
+      jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: add, children: psText("Xərci əlavə et") }),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: onClose, children: psText("Bağla") }))) });
 }
 
 /** Short ingredients: what the system would order, and from whom. */
@@ -25615,13 +26552,13 @@ function PsReplenishPanel({ warehouseId, onChanged }) {
   }, [warehouseId]);
   reactExports.useEffect(() => { void load(); }, [load]);
   const [busy, run] = usePsDialogRun(async () => { await load(); if (onChanged) await onChanged(); });
-  if (!rows) return h("p", { className: "text-sm text-muted" }, "Yüklənir…");
+  if (!rows) return h("p", { className: "text-sm text-muted" }, psText("Yüklənir…"));
   return h("section", { className: "space-y-2" },
     h("div", { className: "flex flex-wrap items-center gap-2" },
-      h("h3", { className: "ps-recipe-step" }, "Avtomatik təkliflər (" + rows.length + ")"),
+      h("h3", { className: "ps-recipe-step" }, psText("Avtomatik təkliflər (") + rows.length + ")"),
       h("span", { className: "ml-auto" }),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void run(window.pos.stock.runReplenish(warehouseId || ""), "Yoxlanıldı — qaralamalar yeniləndi"), children: "İndi yoxla" })),
-    jsxRuntimeExports.jsx(OpsTable, { head: ["Mal", "Anbar", "Qalıq", "Yolda", "Min / hədəf", "Təklif", "Təchizatçı", ""], empty: "Minimumdan aşağı mal yoxdur (və ya artıq sifarişdədir)",
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void run(window.pos.stock.runReplenish(warehouseId || ""), "Yoxlanıldı — qaralamalar yeniləndi"), children: psText("İndi yoxla") })),
+    jsxRuntimeExports.jsx(OpsTable, { head: [psText("Mal"), psText("Anbar"), psText("Qalıq"), psText("Yolda"), psText("Min / hədəf"), psText("Təklif"), psText("Təchizatçı"), ""], empty: psText("Minimumdan aşağı mal yoxdur (və ya artıq sifarişdədir)"),
       rows: rows.map((r) => {
         const k = r.ingredientId + "|" + r.warehouseId;
         const chosen = pick[k] ?? (r.supplier ? r.supplier.supplierId : "");
@@ -25629,9 +26566,9 @@ function PsReplenishPanel({ warehouseId, onChanged }) {
           opsQty(r.onOrderMilli) + " " + r.unit, opsQty(r.minQtyMilli) + " / " + opsQty(r.targetQtyMilli) + " " + r.unit,
           h("b", null, opsQty(r.suggestedQtyMilli) + " " + r.unit),
           h("select", { value: chosen, className: "ps-cell-input", onChange: (e) => setPick({ ...pick, [k]: e.target.value }) },
-            h("option", { value: "" }, "Təchizatçı seçin…"), suppliers.map((s) => h("option", { key: s.id, value: s.id }, s.name + (r.supplier && r.supplier.supplierId === s.id ? " ★ " + formatMoney(r.supplier.priceMinor) : "")))),
+            h("option", { value: "" }, psText("Təchizatçı seçin…")), suppliers.map((s) => h("option", { key: s.id, value: s.id }, s.name + (r.supplier && r.supplier.supplierId === s.id ? " ★ " + formatMoney(r.supplier.priceMinor) : "")))),
           jsxRuntimeExports.jsx(OpsButton, { disabled: busy || !chosen, onClick: () => void run(window.pos.stock.createDraft({ ingredientId: r.ingredientId, warehouseId: r.warehouseId,
-            supplierId: chosen, qtyMilli: r.suggestedQtyMilli }), "Qaralamaya əlavə olundu"), children: "Qaralamaya at" })];
+            supplierId: chosen, qtyMilli: r.suggestedQtyMilli }), "Qaralamaya əlavə olundu"), children: psText("Qaralamaya at") })];
       }) }));
 }
 
@@ -25657,7 +26594,7 @@ function PsSupplierPrices() {
   reactExports.useEffect(() => { void load(); }, [load]);
   const [busy, run] = usePsDialogRun(load);
   const save = () => {
-    if (!form.supplierId || !form.ingredientId) { toast("Təchizatçı və mal seçin", "danger"); return; }
+    if (!form.supplierId || !form.ingredientId) { toast(psText("Təchizatçı və mal seçin"), "danger"); return; }
     void run(window.pos.stock.saveSupplierItem({ supplierId: form.supplierId, ingredientId: form.ingredientId, leadDays: Math.max(0, Math.round(opsNum(form.lead || "0"))),
       minOrderMilli: Math.round(opsNum(form.min || "0") * 1000), packMilli: Math.round(opsNum(form.pack || "0") * 1000), supplierSku: form.sku.trim(), preferred: form.preferred,
       ...(form.price !== "" ? { lastPriceMinor: opsMinor(form.price) } : {}) }), "Saxlanıldı").then((ok) => { if (ok) setForm(null); });
@@ -25667,35 +26604,35 @@ function PsSupplierPrices() {
   return h("div", { className: "space-y-3" },
     h("div", { className: "flex flex-wrap items-center gap-2" },
       h("select", { value: ingredientId, onChange: (e) => setIngredientId(e.target.value), className: "min-h-10 rounded-xl border border-hairline bg-elevated px-3 text-sm text-cream" },
-        h("option", { value: "" }, "Bütün mallar"), ingredients.map((i) => h("option", { key: i.id, value: i.id }, i.name))),
+        h("option", { value: "" }, psText("Bütün mallar")), ingredients.map((i) => h("option", { key: i.id, value: i.id }, i.name))),
       h("span", { className: "ml-auto" }),
-      hasPermission("suppliers.manage") ? jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ supplierId: "", ingredientId, lead: "0", min: "0", pack: "0", sku: "", preferred: false, price: "" }), children: "+ Təchizatçı şərti" }) : null),
-    jsxRuntimeExports.jsx(OpsTable, { head: ["Mal", "Təchizatçı", "Son qiymət", "Əvvəlki qiymətlər", "Min – maks", "Çatdırılma", "Min sifariş / paket", ""], empty: "Hələ qiymət yoxdur — mal qəbul edildikcə avtomatik yığılır",
+      hasPermission("suppliers.manage") ? jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ supplierId: "", ingredientId, lead: "0", min: "0", pack: "0", sku: "", preferred: false, price: "" }), children: psText("+ Təchizatçı şərti") }) : null),
+    jsxRuntimeExports.jsx(OpsTable, { head: [psText("Mal"), psText("Təchizatçı"), psText("Son qiymət"), psText("Əvvəlki qiymətlər"), psText("Min – maks"), psText("Çatdırılma"), psText("Min sifariş / paket"), ""], empty: psText("Hələ qiymət yoxdur — mal qəbul edildikcə avtomatik yığılır"),
       rows: items.map((r) => [h("b", null, r.ingredientName),
         h("span", { className: "flex flex-wrap items-center gap-1" }, r.supplierName, r.suggested ? psBadge("★ Təklif", "ok") : null, r.preferred ? psBadge("Seçilmiş", "muted") : null),
         h("b", null, formatMoney(r.lastPriceMinor ?? 0) + " / " + r.unit),
         (r.history ?? []).slice(1).map((x) => formatMoney(x.priceMinor)).join(" · ") || "—",
         (r.purchases ?? 0) > 0 ? formatMoney(r.minPriceMinor ?? 0) + " – " + formatMoney(r.maxPriceMinor ?? 0) : "—",
-        (r.leadDays ?? 0) + " gün",
+        (r.leadDays ?? 0) + psText(" gün"),
         opsQty(r.minOrderMilli ?? 0) + " / " + opsQty(r.packMilli ?? 0) + " " + r.unit,
-        hasPermission("suppliers.manage") ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => edit(r), children: "Şərtlər" }) : null]) }),
-    h("p", { className: "text-xs text-muted" }, "★ Təklif: qiymət və çatdırılma müddəti birlikdə ən sərfəli olan (hər gün gözləmə 2% baha sayılır). \"Seçilmiş\" təchizatçı həmişə üstündür."),
-    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: "Təchizatçı şərtləri", onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
+        hasPermission("suppliers.manage") ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => edit(r), children: psText("Şərtlər") }) : null]) }),
+    h("p", { className: "text-xs text-muted" }, psText("★ Təklif: qiymət və çatdırılma müddəti birlikdə ən sərfəli olan (hər gün gözləmə 2% baha sayılır). \"Seçilmiş\" təchizatçı həmişə üstündür.")),
+    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Təchizatçı şərtləri"), onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
       h("div", { className: "grid gap-2 sm:grid-cols-2" },
         psLabeled("Təchizatçı", h("select", { value: form.supplierId, disabled: form.fixed, className: psField, onChange: (e) => setForm({ ...form, supplierId: e.target.value }) },
           h("option", { value: "" }, "Seçin…"), suppliers.map((s) => h("option", { key: s.id, value: s.id }, s.name)))),
         psLabeled("Mal", h("select", { value: form.ingredientId, disabled: form.fixed, className: psField, onChange: (e) => setForm({ ...form, ingredientId: e.target.value }) },
           h("option", { value: "" }, "Seçin…"), ingredients.map((i) => h("option", { key: i.id, value: i.id }, i.name + " (" + i.unit + ")")))),
-        jsxRuntimeExports.jsx(OpsField, { label: "Qiymət (₼, boş = son alış)", value: form.price, onChange: (v) => setForm({ ...form, price: v }) }),
-        jsxRuntimeExports.jsx(OpsField, { label: "Çatdırılma müddəti (gün)", value: form.lead, onChange: (v) => setForm({ ...form, lead: v }) }),
-        jsxRuntimeExports.jsx(OpsField, { label: "Minimum sifariş", value: form.min, onChange: (v) => setForm({ ...form, min: v }) }),
-        jsxRuntimeExports.jsx(OpsField, { label: "Paket ölçüsü (0 = yox)", value: form.pack, onChange: (v) => setForm({ ...form, pack: v }) }),
-        jsxRuntimeExports.jsx(OpsField, { label: "Təchizatçının kodu", value: form.sku, onChange: (v) => setForm({ ...form, sku: v }) })),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Qiymət (₼, boş = son alış)"), value: form.price, onChange: (v) => setForm({ ...form, price: v }) }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Çatdırılma müddəti (gün)"), value: form.lead, onChange: (v) => setForm({ ...form, lead: v }) }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Minimum sifariş"), value: form.min, onChange: (v) => setForm({ ...form, min: v }) }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Paket ölçüsü (0 = yox)"), value: form.pack, onChange: (v) => setForm({ ...form, pack: v }) }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Təchizatçının kodu"), value: form.sku, onChange: (v) => setForm({ ...form, sku: v }) })),
       h("label", { className: "flex items-center gap-2 text-sm" }, h("input", { type: "checkbox", checked: form.preferred, onChange: (e) => setForm({ ...form, preferred: e.target.checked }) }),
-        "Bu mal üçün həmişə bu təchizatçı"),
+        psText("Bu mal üçün həmişə bu təchizatçı")),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: "Yadda saxla" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: "İmtina" }))) }) : null);
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: psText("Yadda saxla") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: psText("İmtina") }))) }) : null);
 }
 
 /** What each supplier is really like, per branch. */
@@ -25709,14 +26646,14 @@ function PsSupplierReport({ warehouseId }) {
   }, [period, warehouseId]);
   const pct = (bp) => ((Number(bp) || 0) / 100).toFixed(1) + "%";
   return h("div", { className: "space-y-3" },
-    h("div", { className: "flex flex-wrap gap-2" }, [["week", "Bu həftə"], ["month", "Bu ay"], ["reset", "Hamısı"]].map(([k, l]) =>
+    h("div", { className: "flex flex-wrap gap-2" }, [["week", psText("Bu həftə")], ["month", psText("Bu ay")], ["reset", psText("Hamısı")]].map(([k, l]) =>
       h("button", { key: k, type: "button", "aria-pressed": period === k, className: "ps-period-chip" + (period === k ? " is-on" : ""), onClick: () => setPeriod(k) }, l))),
-    !rows ? h("p", { className: "text-sm text-muted" }, "Yüklənir…") : jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Təchizatçı", "Qaimə", "Alış həcmi", "Tamlıq", "Vaxtında", "Orta gecikmə", "Orta çatdırılma", "Qiymət dəyişməsi", "Rədd", "Qaytarma", "Borcumuz"],
-      empty: "Bu dövrdə alış yoxdur",
+    !rows ? h("p", { className: "text-sm text-muted" }, psText("Yüklənir…")) : jsxRuntimeExports.jsx(OpsTable, {
+      head: [psText("Təchizatçı"), psText("Qaimə"), psText("Alış həcmi"), psText("Tamlıq"), psText("Vaxtında"), psText("Orta gecikmə"), psText("Orta çatdırılma"), psText("Qiymət dəyişməsi"), psText("Rədd"), psText("Qaytarma"), psText("Borcumuz")],
+      empty: psText("Bu dövrdə alış yoxdur"),
       rows: rows.filter((r) => (r.purchases ?? 0) > 0 || (r.dueMinor ?? 0) !== 0).map((r) => [h("b", null, r.supplierName), String(r.purchases ?? 0),
         formatMoney(r.receivedValueMinor ?? 0), pct(r.fillRateBp), (r.timed ?? 0) > 0 ? pct(r.onTimeBp) : "—",
-        (r.timed ?? 0) > 0 ? (Number(r.avgDelayDays) || 0).toFixed(1) + " gün" : "—", (Number(r.avgLeadDays) || 0).toFixed(1) + " gün",
+        (r.timed ?? 0) > 0 ? (Number(r.avgDelayDays) || 0).toFixed(1) + psText(" gün") : "—", (Number(r.avgLeadDays) || 0).toFixed(1) + psText(" gün"),
         h("span", { style: { color: (r.priceChangeBp ?? 0) > 0 ? "var(--ps-danger)" : (r.priceChangeBp ?? 0) < 0 ? "var(--ps-ok)" : null } }, ((r.priceChangeBp ?? 0) > 0 ? "+" : "") + pct(r.priceChangeBp)),
         opsQty(r.rejectedMilli ?? 0), formatMoney(r.returnsMinor ?? 0) + " (" + pct(r.returnRateBp) + ")", formatMoney(r.dueMinor ?? 0)])
     }));
@@ -25732,10 +26669,10 @@ function PsExpiryBanner({ warehouseId, onOpen }) {
   }, [warehouseId]);
   if (!info || (!info.expiredLots && !info.expiringLots && !info.pendingLots)) return null;
   return h("button", { type: "button", className: "ps-expiry-banner", onClick: onOpen },
-    info.expiredLots ? h("b", null, info.expiredLots + " partiyanın vaxtı keçib — istifadədən çıxarılıb, atılmalıdır (" + formatMoney(info.expiredValueMinor) + ")") : null,
-    info.expiringLots ? h("span", null, info.expiringLots + " partiya 3 gün içində bitir (" + formatMoney(info.expiringValueMinor) + ")") : null,
-    info.pendingLots ? h("span", null, info.pendingLots + " partiya keyfiyyət yoxlamasındadır") : null,
-    h("small", null, "Partiyalara bax →"));
+    info.expiredLots ? h("b", null, info.expiredLots + psText(" partiyanın vaxtı keçib — istifadədən çıxarılıb, atılmalıdır (") + formatMoney(info.expiredValueMinor) + ")") : null,
+    info.expiringLots ? h("span", null, info.expiringLots + psText(" partiya 3 gün içində bitir (") + formatMoney(info.expiringValueMinor) + ")") : null,
+    info.pendingLots ? h("span", null, info.pendingLots + psText(" partiya keyfiyyət yoxlamasındadır")) : null,
+    h("small", null, psText("Partiyalara bax →")));
 }
 
 function PsStockLots({ warehouseId, onChanged }) {
@@ -25759,49 +26696,49 @@ function PsStockLots({ warehouseId, onChanged }) {
   const shown = (rows ?? []).filter((r) => !needle || (r.name + " " + r.lotNo + " " + r.supplierName).toLocaleLowerCase("az").includes(needle));
   return h("div", { className: "space-y-3" },
     h("div", { className: "flex flex-wrap items-center gap-2" },
-      [["active", "Anbarda"], ["expiring", "3 gün içində bitir"], ["expired", "Vaxtı keçib (atılmalı)"], ["pending", "Yoxlamada"], ["rejected", "Rədd edilib"], ["all", "Hamısı"]].map(([k, l]) =>
+      [["active", psText("Anbarda")], ["expiring", psText("3 gün içində bitir")], ["expired", psText("Vaxtı keçib (atılmalı)")], ["pending", psText("Yoxlamada")], ["rejected", psText("Rədd edilib")], ["all", psText("Hamısı")]].map(([k, l]) =>
         h("button", { key: k, type: "button", "aria-pressed": status === k, className: "ps-period-chip" + (status === k ? " is-on" : ""), onClick: () => setStatus(k) }, l)),
-      h("input", { value: query, placeholder: "Axtar: mal / partiya / təchizatçı", onChange: (e) => setQuery(e.target.value), className: "min-h-10 rounded-xl border border-hairline bg-elevated px-3 text-sm text-cream" })),
-    !rows ? h("p", { className: "text-sm text-muted" }, "Yüklənir…") : jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Mal", "Partiya", "Yerləşmə", "Qəbul", "İstehsal", "Son istifadə", "Qalıq", "Dəyər", "Mənbə", ""],
-      empty: "Bu seçimdə partiya yoxdur",
+      h("input", { value: query, placeholder: psText("Axtar: mal / partiya / təchizatçı"), onChange: (e) => setQuery(e.target.value), className: "min-h-10 rounded-xl border border-hairline bg-elevated px-3 text-sm text-cream" })),
+    !rows ? h("p", { className: "text-sm text-muted" }, psText("Yüklənir…")) : jsxRuntimeExports.jsx(OpsTable, {
+      head: [psText("Mal"), psText("Partiya"), psText("Yerləşmə"), psText("Qəbul"), psText("İstehsal"), psText("Son istifadə"), psText("Qalıq"), psText("Dəyər"), psText("Mənbə"), ""],
+      empty: psText("Bu seçimdə partiya yoxdur"),
       rows: shown.map((r) => [h("b", null, r.name), r.lotNo || "—",
         r.locationName ? r.locationName + " (" + (PS_LOC_KINDS[r.locationKind] || r.locationKind) + ")" : "—",
         opsWhen(r.receivedAt), r.producedOn || "—", psDaysBadge(r),
         h("span", { style: { fontWeight: 600 } }, opsQty(r.qtyMilli) + " / " + opsQty(r.qtyReceivedMilli) + " " + r.unit),
         formatMoney(r.valueMinor ?? 0),
-        [r.supplierName, r.purchaseNumber].filter(Boolean).join(" · ") || (r.lotNo === "İLKİN" ? "İlkin qalıq" : "—"),
+        [r.supplierName, r.purchaseNumber].filter(Boolean).join(" · ") || (r.lotNo === "İLKİN" ? psText("İlkin qalıq") : "—"),
         h("span", { className: "flex flex-wrap gap-1" },
-          r.quality === "pending" && hasPermission("suppliers.receive") ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void run(window.pos.suppliers.inspectLot(r.id, "accept"), "Qəbul edildi — anbara girdi"), children: "Qəbul et" }) : null,
-          r.quality === "pending" && hasPermission("suppliers.receive") ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void run(window.pos.suppliers.inspectLot(r.id, "reject"), "Rədd edildi"), children: "Rədd et" }) : null,
-          r.quality === "accepted" && r.qtyMilli > 0 && hasPermission("inventory.transfer") ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setMove({ lot: r, locationId: r.locationId || "", qty: String(r.qtyMilli / 1000) }), children: "Yer dəyiş" }) : null,
-          r.blockedAt && hasPermission("inventory.adjust") ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setExt({ lot: r, date: "" }), children: "Tarixi düzəlt" }) : null,
-          r.quality === "accepted" && r.qtyMilli > 0 && hasPermission("inventory.adjust") ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => setOff({ lot: r, reason: r.blockedAt || (r.daysLeft ?? 1) < 0 ? "expired" : "waste", qty: String(r.qtyMilli / 1000), note: "" }), children: r.blockedAt ? "Atıldı" : "Sil" }) : null)])
+          r.quality === "pending" && hasPermission("suppliers.receive") ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void run(window.pos.suppliers.inspectLot(r.id, "accept"), "Qəbul edildi — anbara girdi"), children: psText("Qəbul et") }) : null,
+          r.quality === "pending" && hasPermission("suppliers.receive") ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void run(window.pos.suppliers.inspectLot(r.id, "reject"), "Rədd edildi"), children: psText("Rədd et") }) : null,
+          r.quality === "accepted" && r.qtyMilli > 0 && hasPermission("inventory.transfer") ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setMove({ lot: r, locationId: r.locationId || "", qty: String(r.qtyMilli / 1000) }), children: psText("Yer dəyiş") }) : null,
+          r.blockedAt && hasPermission("inventory.adjust") ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setExt({ lot: r, date: "" }), children: psText("Tarixi düzəlt") }) : null,
+          r.quality === "accepted" && r.qtyMilli > 0 && hasPermission("inventory.adjust") ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => setOff({ lot: r, reason: r.blockedAt || (r.daysLeft ?? 1) < 0 ? "expired" : "waste", qty: String(r.qtyMilli / 1000), note: "" }), children: r.blockedAt ? psText("Atıldı") : psText("Sil") }) : null)])
     }),
-    move ? jsxRuntimeExports.jsx(PsAdminDialog, { title: move.lot.name + " — yer dəyiş", onClose: () => setMove(null), busy, children: h("div", { className: "space-y-3" },
-      locations.length ? null : h("p", { className: "text-sm text-muted" }, "Əvvəlcə \"Yerləşmələr\" bölməsində soyuducu, rəf və s. yaradın."),
+    move ? jsxRuntimeExports.jsx(PsAdminDialog, { title: move.lot.name + psText(" — yer dəyiş"), onClose: () => setMove(null), busy, children: h("div", { className: "space-y-3" },
+      locations.length ? null : h("p", { className: "text-sm text-muted" }, psText("Əvvəlcə \"Yerləşmələr\" bölməsində soyuducu, rəf və s. yaradın.")),
       psLabeled("Hara", h("select", { value: move.locationId, className: psField, onChange: (e) => setMove({ ...move, locationId: e.target.value }) },
         h("option", { value: "" }, "— Yerləşməsiz —"), locations.map((l) => h("option", { key: l.id, value: l.id }, l.name + " (" + (PS_LOC_KINDS[l.kind] || l.kind) + ")")))),
-      jsxRuntimeExports.jsx(OpsField, { label: "Miqdar (" + move.lot.unit + ")", value: move.qty, onChange: (v) => setMove({ ...move, qty: v }) }),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Miqdar (") + move.lot.unit + ")", value: move.qty, onChange: (v) => setMove({ ...move, qty: v }) }),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void run(window.pos.stock.relocate({ lotId: move.lot.id, locationId: move.locationId, qtyMilli: Math.round(opsNum(move.qty || "0") * 1000) }), "Köçürüldü").then((ok) => { if (ok) setMove(null); }), children: "Köçür" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setMove(null), children: "İmtina" }))) }) : null,
-    ext ? jsxRuntimeExports.jsx(PsAdminDialog, { title: ext.lot.name + " — son istifadə tarixini düzəlt", onClose: () => setExt(null), busy, children: psH("div", { className: "space-y-3" },
-      psH("p", { className: "text-xs text-muted" }, "Tarix səhv yazılıbsa düzəldin: partiya yenidən istifadəyə qayıdır və qalığa əlavə olunur. Həqiqətən vaxtı keçibsə, \"Atıldı\" seçin."),
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void run(window.pos.stock.relocate({ lotId: move.lot.id, locationId: move.locationId, qtyMilli: Math.round(opsNum(move.qty || "0") * 1000) }), "Köçürüldü").then((ok) => { if (ok) setMove(null); }), children: psText("Köçür") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setMove(null), children: psText("İmtina") }))) }) : null,
+    ext ? jsxRuntimeExports.jsx(PsAdminDialog, { title: ext.lot.name + psText(" — son istifadə tarixini düzəlt"), onClose: () => setExt(null), busy, children: psH("div", { className: "space-y-3" },
+      psH("p", { className: "text-xs text-muted" }, psText("Tarix səhv yazılıbsa düzəldin: partiya yenidən istifadəyə qayıdır və qalığa əlavə olunur. Həqiqətən vaxtı keçibsə, \"Atıldı\" seçin.")),
       psLabeled("Yeni son istifadə tarixi", psH("input", { type: "date", value: ext.date, className: psField, onChange: (e) => setExt({ ...ext, date: e.target.value }) })),
       psH("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy || !ext.date, onClick: () => void run(window.pos.stock.extendLot(ext.lot.id, ext.date), "Tarix düzəldildi — partiya istifadəyə qayıtdı").then((ok) => { if (ok) setExt(null); }), children: "Yadda saxla" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setExt(null), children: "İmtina" }))) }) : null,
-    off ? jsxRuntimeExports.jsx(PsAdminDialog, { title: off.lot.name + " — anbardan sil", onClose: () => setOff(null), busy, children: h("div", { className: "space-y-3" },
-      h("div", { className: "flex flex-wrap gap-2" }, [["expired", "Vaxtı keçib"], ["waste", "İsraf / xarab"], ["lost", "İtki"]].map(([k, l]) =>
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy || !ext.date, onClick: () => void run(window.pos.stock.extendLot(ext.lot.id, ext.date), "Tarix düzəldildi — partiya istifadəyə qayıtdı").then((ok) => { if (ok) setExt(null); }), children: psText("Yadda saxla") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setExt(null), children: psText("İmtina") }))) }) : null,
+    off ? jsxRuntimeExports.jsx(PsAdminDialog, { title: off.lot.name + psText(" — anbardan sil"), onClose: () => setOff(null), busy, children: h("div", { className: "space-y-3" },
+      h("div", { className: "flex flex-wrap gap-2" }, [["expired", psText("Vaxtı keçib")], ["waste", psText("İsraf / xarab")], ["lost", psText("İtki")]].map(([k, l]) =>
         h("button", { key: k, type: "button", "aria-pressed": off.reason === k, className: "ps-period-chip" + (off.reason === k ? " is-on" : ""), onClick: () => setOff({ ...off, reason: k }) }, l))),
       h("div", { className: "grid gap-2 sm:grid-cols-2" },
-        jsxRuntimeExports.jsx(OpsField, { label: "Miqdar (" + off.lot.unit + ")", value: off.qty, onChange: (v) => setOff({ ...off, qty: v }) }),
-        jsxRuntimeExports.jsx(OpsField, { label: "Qeyd", value: off.note, onChange: (v) => setOff({ ...off, note: v }) })),
-      off.lot.blockedAt ? h("p", { className: "text-xs text-muted" }, "Vaxtı keçdiyi gün qalıqdan çıxarılıb və itkiyə yazılıb. Bu, partiyanın atıldığını qeyd edir; qalıq yenidən azalmır.") : h("p", { className: "text-xs text-muted" }, "Dəyəri İtkilər hesabatına düşür: " + formatMoney(Math.round(opsNum(off.qty || "0") * (off.lot.unitCostMinor ?? 0)))),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Miqdar (") + off.lot.unit + ")", value: off.qty, onChange: (v) => setOff({ ...off, qty: v }) }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Qeyd"), value: off.note, onChange: (v) => setOff({ ...off, note: v }) })),
+      off.lot.blockedAt ? h("p", { className: "text-xs text-muted" }, psText("Vaxtı keçdiyi gün qalıqdan çıxarılıb və itkiyə yazılıb. Bu, partiyanın atıldığını qeyd edir; qalıq yenidən azalmır.")) : h("p", { className: "text-xs text-muted" }, psText("Dəyəri İtkilər hesabatına düşür: ") + formatMoney(Math.round(opsNum(off.qty || "0") * (off.lot.unitCostMinor ?? 0)))),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void run(window.pos.stock.writeOff({ lotId: off.lot.id, qtyMilli: Math.round(opsNum(off.qty || "0") * 1000), reason: off.reason, note: off.note.trim() }), "Silindi").then((ok) => { if (ok) setOff(null); }), children: "Sil" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setOff(null), children: "İmtina" }))) }) : null);
+        jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void run(window.pos.stock.writeOff({ lotId: off.lot.id, qtyMilli: Math.round(opsNum(off.qty || "0") * 1000), reason: off.reason, note: off.note.trim() }), "Silindi").then((ok) => { if (ok) setOff(null); }), children: psText("Sil") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setOff(null), children: psText("İmtina") }))) }) : null);
 }
 
 function PsStockLocations({ warehouseId }) {
@@ -25816,23 +26753,23 @@ function PsStockLocations({ warehouseId }) {
   reactExports.useEffect(() => { void load(); }, [load]);
   const [busy, run] = usePsDialogRun(load);
   const save = () => {
-    if (!form.name.trim()) { toast("Adını yazın", "danger"); return; }
+    if (!form.name.trim()) { toast(psText("Adını yazın"), "danger"); return; }
     void run(window.pos.stock.saveLocation({ ...(form.id ? { id: form.id } : { warehouseId }), name: form.name.trim(), kind: form.kind, active: form.active }), "Saxlanıldı").then((ok) => { if (ok) setForm(null); });
   };
   return h("div", { className: "space-y-3" },
-    h("div", { className: "flex flex-wrap items-center gap-2" }, h("p", { className: "text-sm text-muted" }, "Soyuducu, dondurucu, rəf və zonalar — partiyalar bunlara yerləşdirilir."),
-      h("span", { className: "ml-auto" }), canManage ? jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ name: "", kind: "fridge", active: true }), children: "+ Yeni yerləşmə" }) : null),
-    jsxRuntimeExports.jsx(OpsTable, { head: ["Ad", "Növ", "Partiya", "Vəziyyət", ""], empty: "Hələ yerləşmə yoxdur",
-      rows: rows.map((l) => [h("b", null, l.name), PS_LOC_KINDS[l.kind] || l.kind, String(l.lotCount ?? 0), l.active ? "Aktiv" : "Bağlı",
-        canManage ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm({ id: l.id, name: l.name, kind: l.kind, active: Boolean(l.active) }), children: "Redaktə" }) : null]) }),
-    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: form.id ? "Yerləşməni redaktə et" : "Yeni yerləşmə", onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
-      jsxRuntimeExports.jsx(OpsField, { label: "Ad", value: form.name, onChange: (v) => setForm({ ...form, name: v }), placeholder: "məs. Ət soyuducusu" }),
+    h("div", { className: "flex flex-wrap items-center gap-2" }, h("p", { className: "text-sm text-muted" }, psText("Soyuducu, dondurucu, rəf və zonalar — partiyalar bunlara yerləşdirilir.")),
+      h("span", { className: "ml-auto" }), canManage ? jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ name: "", kind: "fridge", active: true }), children: psText("+ Yeni yerləşmə") }) : null),
+    jsxRuntimeExports.jsx(OpsTable, { head: [psText("Ad"), psText("Növ"), psText("Partiya"), psText("Vəziyyət"), ""], empty: psText("Hələ yerləşmə yoxdur"),
+      rows: rows.map((l) => [h("b", null, l.name), PS_LOC_KINDS[l.kind] || l.kind, String(l.lotCount ?? 0), l.active ? psText("Aktiv") : psText("Bağlı"),
+        canManage ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm({ id: l.id, name: l.name, kind: l.kind, active: Boolean(l.active) }), children: psText("Redaktə") }) : null]) }),
+    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: form.id ? psText("Yerləşməni redaktə et") : psText("Yeni yerləşmə"), onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Ad"), value: form.name, onChange: (v) => setForm({ ...form, name: v }), placeholder: psText("məs. Ət soyuducusu") }),
       h("div", { className: "flex flex-wrap gap-2" }, Object.entries(PS_LOC_KINDS).map(([k, l]) =>
         h("button", { key: k, type: "button", "aria-pressed": form.kind === k, className: "ps-period-chip" + (form.kind === k ? " is-on" : ""), onClick: () => setForm({ ...form, kind: k }) }, l))),
-      form.id ? h("label", { className: "flex items-center gap-2 text-sm" }, h("input", { type: "checkbox", checked: form.active, onChange: (e) => setForm({ ...form, active: e.target.checked }) }), "Aktiv") : null,
+      form.id ? h("label", { className: "flex items-center gap-2 text-sm" }, h("input", { type: "checkbox", checked: form.active, onChange: (e) => setForm({ ...form, active: e.target.checked }) }), psText("Aktiv")) : null,
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: "Yadda saxla" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: "İmtina" }))) }) : null);
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: psText("Yadda saxla") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: psText("İmtina") }))) }) : null);
 }
 
 function PsStockRules({ warehouseId }) {
@@ -25855,14 +26792,14 @@ function PsStockRules({ warehouseId }) {
   const needle = query.trim().toLocaleLowerCase("az");
   return h("div", { className: "space-y-4" },
     jsxRuntimeExports.jsx(PsReplenishPanel, { warehouseId, onChanged: load }, "rp-" + refresh),
-    h("div", { className: "flex flex-wrap items-center gap-2" }, h("h3", { className: "ps-recipe-step" }, "Sifariş qaydaları"),
-      h("input", { value: query, placeholder: "Axtar", onChange: (e) => setQuery(e.target.value), className: "min-h-10 rounded-xl border border-hairline bg-elevated px-3 text-sm text-cream" })),
-    jsxRuntimeExports.jsx(OpsTable, { head: ["Mal", "Qalıq", "Minimum", "Hədəf stok", "Optimal sifariş", ""], empty: "Mal yoxdur",
+    h("div", { className: "flex flex-wrap items-center gap-2" }, h("h3", { className: "ps-recipe-step" }, psText("Sifariş qaydaları")),
+      h("input", { value: query, placeholder: psText("Axtar"), onChange: (e) => setQuery(e.target.value), className: "min-h-10 rounded-xl border border-hairline bg-elevated px-3 text-sm text-cream" })),
+    jsxRuntimeExports.jsx(OpsTable, { head: [psText("Mal"), psText("Qalıq"), psText("Minimum"), psText("Hədəf stok"), psText("Optimal sifariş"), ""], empty: psText("Mal yoxdur"),
       rows: rows.filter((r) => !needle || r.name.toLocaleLowerCase("az").includes(needle)).map((r) => [h("b", null, r.name),
         h("span", { style: (r.minQtyMilli ?? 0) > 0 && (r.qtyMilli ?? 0) <= r.minQtyMilli ? { color: "var(--ps-danger)", fontWeight: 600 } : null }, opsQty(r.qtyMilli) + " " + r.unit),
         ...["minQtyMilli", "targetQtyMilli", "reorderQtyMilli"].map((k) => h("input", { key: k, inputMode: "decimal", disabled: !canManage, value: val(r, k), className: "ps-cell-input", onChange: (e) => put(r, k, e.target.value) })),
-        canManage && edits[r.ingredientId] ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => save(r), children: "Saxla" }) : null]) }),
-    h("p", { className: "text-xs text-muted" }, "Qalıq + yolda olan minimuma düşəndə sistem təklif olunan təchizatçıya qaralama alış yaradır (hədəfə qədər, ən azı optimal sifariş qədər). Qaralama Alışlar → Qaralamalar-da təsdiqlənməsə sifariş getmir."));
+        canManage && edits[r.ingredientId] ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => save(r), children: psText("Saxla") }) : null]) }),
+    h("p", { className: "text-xs text-muted" }, psText("Qalıq + yolda olan minimuma düşəndə sistem təklif olunan təchizatçıya qaralama alış yaradır (hədəfə qədər, ən azı optimal sifariş qədər). Qaralama Alışlar → Qaralamalar-da təsdiqlənməsə sifariş getmir.")));
 }
 
 function PsStockLoss({ warehouseId }) {
@@ -25875,9 +26812,9 @@ function PsStockLoss({ warehouseId }) {
   }, [period, warehouseId]);
   const label = { expired: "Vaxtı keçib", waste: "İsraf", lost: "İtki" };
   return h("div", { className: "space-y-3" },
-    h("div", { className: "flex flex-wrap gap-2" }, [["day", "Bu gün"], ["week", "Bu həftə"], ["month", "Bu ay"], ["reset", "Hamısı"]].map(([k, l]) =>
+    h("div", { className: "flex flex-wrap gap-2" }, [["day", psText("Bu gün")], ["week", psText("Bu həftə")], ["month", psText("Bu ay")], ["reset", psText("Hamısı")]].map(([k, l]) =>
       h("button", { key: k, type: "button", "aria-pressed": period === k, className: "ps-period-chip" + (period === k ? " is-on" : ""), onClick: () => setPeriod(k) }, l))),
-    !data ? h("p", { className: "text-sm text-muted" }, "Yüklənir…") : h("div", { className: "space-y-3" },
+    !data ? h("p", { className: "text-sm text-muted" }, psText("Yüklənir…")) : h("div", { className: "space-y-3" },
       h("div", { className: "ps-stock-metrics" },
         psMetric("Vaxtı keçmiş silinən", formatMoney(data.expiredMinor), "dövrdə", data.expiredMinor ? "var(--ps-danger)" : null),
         psMetric("İsraf", formatMoney(data.wasteMinor), "dövrdə", data.wasteMinor ? "var(--ps-danger)" : null),
@@ -25885,12 +26822,12 @@ function PsStockLoss({ warehouseId }) {
         psMetric("Cəmi itki", formatMoney(data.totalMinor), "dövrdə", data.totalMinor ? "var(--ps-danger)" : null),
         psMetric("Atılmalı (vaxtı keçmiş)", formatMoney(data.expiredOnHandMinor), data.expiredOnHandLots + " partiya", data.expiredOnHandMinor ? "var(--ps-warn)" : null),
         psMetric("Minimumdan aşağı", formatMoney(data.belowMinValueMinor), (data.belowMin ?? []).length + " mal (çatışmayan dəyər)", (data.belowMin ?? []).length ? "var(--ps-warn)" : null)),
-      jsxRuntimeExports.jsx(OpsTable, { head: ["Tarix", "Növ", "Mal", "Anbar", "Miqdar", "Dəyər", "Səbəb"], empty: "Bu dövrdə itki yoxdur",
+      jsxRuntimeExports.jsx(OpsTable, { head: [psText("Tarix"), psText("Növ"), psText("Mal"), psText("Anbar"), psText("Miqdar"), psText("Dəyər"), psText("Səbəb")], empty: psText("Bu dövrdə itki yoxdur"),
         rows: (data.rows ?? []).map((r) => [opsWhen(r.createdAt), label[r.category] || r.category, h("b", null, r.name), r.warehouseName, opsQty(r.qtyMilli) + " " + r.unit,
           h("b", { style: { color: "var(--ps-danger)" } }, formatMoney(r.valueMinor ?? 0)), r.reason || "—"]) }),
-      (data.belowMin ?? []).length ? jsxRuntimeExports.jsx(OpsTable, { head: ["Minimumdan aşağı", "Anbar", "Qalıq", "Minimum", "Çatışmır", "Dəyər"], empty: "",
+      (data.belowMin ?? []).length ? jsxRuntimeExports.jsx(OpsTable, { head: [psText("Minimumdan aşağı"), psText("Anbar"), psText("Qalıq"), psText("Minimum"), psText("Çatışmır"), psText("Dəyər")], empty: "",
         rows: data.belowMin.map((r) => [h("b", null, r.name), r.warehouseName, opsQty(r.qtyMilli) + " " + r.unit, opsQty(r.minQtyMilli), opsQty(r.shortMilli), formatMoney(r.valueMinor ?? 0)]) }) : null,
-      h("p", { className: "text-xs text-muted" }, "Dəyər partiyanın öz maya dəyəri ilə, partiya olmayanda seçilmiş üsulla (" + ({ average: "çəkili orta", fifo: "FIFO", last: "son qiymət" }[data.method] || data.method) + ") hesablanır.")));
+      h("p", { className: "text-xs text-muted" }, psText("Dəyər partiyanın öz maya dəyəri ilə, partiya olmayanda seçilmiş üsulla (") + ({ average: "çəkili orta", fifo: "FIFO", last: "son qiymət" }[data.method] || data.method) + psText(") hesablanır."))));
 }
 
 function PsStockViews({ view, warehouseId, onChanged }) {
@@ -25939,7 +26876,7 @@ function OpsPurchases() {
   }, []);
   reactExports.useEffect(() => { void reload(); }, [reload]);
   const [busy, run] = useOpsAction(reload);
-  if (!data) return h("p", { className: "text-sm text-muted" }, "Yüklənir…");
+  if (!data) return h("p", { className: "text-sm text-muted" }, psText("Yüklənir…"));
 
   const field = "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream";
   const ingById = new Map(data.ingredients.map((i) => [i.id, i]));
@@ -25969,32 +26906,32 @@ function OpsPurchases() {
     const ing = ingById.get(l.ingredientId);
     return h("div", { key: i, className: "ps-purchase-row" },
       l.isNew ? h("div", { className: "ps-purchase-new" },
-          h("input", { value: l.name, placeholder: "Yeni malın adı", className: field, onChange: (e) => setLine(form, setForm, i, { name: e.target.value }) }),
+          h("input", { value: l.name, placeholder: psText("Yeni malın adı"), className: field, onChange: (e) => setLine(form, setForm, i, { name: e.target.value }) }),
           h("select", { value: l.unit, className: field, onChange: (e) => setLine(form, setForm, i, { unit: e.target.value }) },
-            [["kg", "kq"], ["l", "litr"], ["ədəd", "ədəd"], ["qab", "qab"]].map(([u, t]) => h("option", { key: u, value: u }, t))))
+            [["kg", "kq"], ["l", "litr"], ["ədəd", psText("ədəd")], ["qab", "qab"]].map(([u, t]) => h("option", { key: u, value: u }, t))))
       : withMax && l.fixed
-        ? h("span", { className: "ps-recipe-name" }, l.name, h("small", null, " · ən çox " + opsQty(l.maxMilli) + " " + (l.unit || "")))
+        ? h("span", { className: "ps-recipe-name" }, l.name, h("small", null, psText(" · ən çox ") + opsQty(l.maxMilli) + " " + (l.unit || "")))
         : h("select", { value: l.ingredientId, className: field, onChange: (e) => setLine(form, setForm, i, { ingredientId: e.target.value }) },
-            h("option", { value: "" }, "Anbar məhsulu seçin…"),
+            h("option", { value: "" }, psText("Anbar məhsulu seçin…")),
             data.ingredients.map((x) => h("option", { key: x.id, value: x.id }, x.name + " (" + x.unit + ")"))),
-      h("label", { className: "ps-recipe-price" }, h("span", null, "Miqdar" + (ing || l.unit ? " (" + (ing ? ing.unit : l.unit) + ")" : "")),
+      h("label", { className: "ps-recipe-price" }, h("span", null, psText("Miqdar") + (ing || l.unit ? " (" + (ing ? ing.unit : l.unit) + ")" : "")),
         h("input", { inputMode: "decimal", value: l.qty, placeholder: "0", onChange: (e) => setLine(form, setForm, i, { qty: e.target.value }) })),
-      h("label", { className: "ps-recipe-price" }, h("span", null, "Qiymət (₼)"),
+      h("label", { className: "ps-recipe-price" }, h("span", null, psText("Qiymət (₼)")),
         h("input", { inputMode: "decimal", value: l.price, placeholder: "0.00", onChange: (e) => setLine(form, setForm, i, { price: e.target.value }) })),
       h("b", { className: "ps-recipe-cost" }, formatMoney(lineTotal(l))),
-      h("button", { type: "button", className: "ps-recipe-remove", "aria-label": "Sil", onClick: () => setForm({ ...form, lines: form.lines.filter((_, j) => j !== i) }) }, "×"));
+      h("button", { type: "button", className: "ps-recipe-remove", "aria-label": psText("Sil"), onClick: () => setForm({ ...form, lines: form.lines.filter((_, j) => j !== i) }) }, "×"));
   }));
   const supplierSelect = (form, setForm, allowNew) => h("div", { className: "grid gap-2 sm:grid-cols-2" },
-    h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, "Təchizatçı"),
+    h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, psText("Təchizatçı")),
       h("select", { value: form.supplierId, disabled: Boolean(form.purchaseId), className: field, onChange: (e) => setForm({ ...form, supplierId: e.target.value }) },
-        h("option", { value: "" }, allowNew ? "— Yeni təchizatçı —" : "Seçin…"),
-        data.suppliers.map((x) => h("option", { key: x.id, value: x.id }, x.name + ((x.dueMinor ?? 0) > 0 ? " · borc " + formatMoney(x.dueMinor) : ""))))),
-    allowNew && !form.supplierId ? jsxRuntimeExports.jsx(OpsField, { label: "Yeni təchizatçının adı", value: form.newSupplier, onChange: (v) => setForm({ ...form, newSupplier: v }), placeholder: "məs. Bazar MMC" }) : null);
+        h("option", { value: "" }, allowNew ? psText("— Yeni təchizatçı —") : psText("Seçin…")),
+        data.suppliers.map((x) => h("option", { key: x.id, value: x.id }, x.name + ((x.dueMinor ?? 0) > 0 ? psText(" · borc ") + formatMoney(x.dueMinor) : ""))))),
+    allowNew && !form.supplierId ? jsxRuntimeExports.jsx(OpsField, { label: psText("Yeni təchizatçının adı"), value: form.newSupplier, onChange: (v) => setForm({ ...form, newSupplier: v }), placeholder: psText("məs. Bazar MMC") }) : null);
 
   const objectSelect = (form, setForm, locked) => data.objects.length ? h("label", { className: "block text-sm" },
-    h("span", { className: "text-xs uppercase tracking-wide text-faint" }, "Obyekt (hansı anbar)"),
+    h("span", { className: "text-xs uppercase tracking-wide text-faint" }, psText("Obyekt (hansı anbar)")),
     h("select", { value: form.warehouseId || "", disabled: locked, className: field, onChange: (e) => setForm({ ...form, warehouseId: e.target.value }) },
-      h("option", { value: "" }, "Əsas anbar"),
+      h("option", { value: "" }, psText("Əsas anbar")),
       data.objects.map((o) => h("option", { key: o.id, value: o.warehouseId }, o.name)))) : null;
   const usable = (l) => (l.ingredientId || (l.isNew && l.name.trim())) && qtyMilli(l.qty) > 0;
   // New goods are created first; the form keeps their ids so a failed save does not create them twice.
@@ -26005,7 +26942,7 @@ function OpsPurchases() {
       const barcode = psMakeBarcode(taken);
       taken.add(barcode);
       const r = await window.pos.inventory.saveIngredient({ name: l.name.trim(), unit: l.unit || "kg", barcode, costMinor: opsMinor(l.price || "0"), minQtyMilli: 0 });
-      if (!r.success) throw new Error(r.error?.message || "Mal yaradılmadı");
+      if (!r.success) throw new Error(r.error?.message || psText("Mal yaradılmadı"));
       l.ingredientId = r.data.id;
     }
     return form.lines.filter((l) => l.ingredientId && qtyMilli(l.qty) > 0)
@@ -26019,11 +26956,11 @@ function OpsPurchases() {
   };
 
   const saveInvoice = (mode) => {
-    if (!invoice.supplierId && !invoice.newSupplier.trim()) { toast("Təchizatçını seçin və ya adını yazın", "danger"); return; }
-    if (!invoice.lines.some(usable)) { toast("Ən azı bir mal və miqdar yazın", "danger"); return; }
+    if (!invoice.supplierId && !invoice.newSupplier.trim()) { toast(psText("Təchizatçını seçin və ya adını yazın"), "danger"); return; }
+    if (!invoice.lines.some(usable)) { toast(psText("Ən azı bir mal və miqdar yazın"), "danger"); return; }
     const total = invoice.lines.reduce((t, l) => t + lineTotal(l), 0);
     const paid = !invoice.editId && invoice.paid ? opsMinor(invoice.paid) : 0;
-    if (paid < 0 || paid > total) { toast("Ödənilən məbləğ cəmdən çox ola bilməz", "danger"); return; }
+    if (paid < 0 || paid > total) { toast(psText("Ödənilən məbləğ cəmdən çox ola bilməz"), "danger"); return; }
     void run((async () => {
       if (!invoice.supplierId) {
         const created = await window.pos.suppliers.save({ name: invoice.newSupplier.trim() });
@@ -26053,7 +26990,7 @@ function OpsPurchases() {
     const lines = (r.data.lines ?? []).map((l) => ({ ingredientId: l.ingredientId, name: l.name, unit: l.unit, fixed: true,
       maxMilli: Math.max(0, (Number(l.receivedMilli) || 0) - (Number(l.returnedMilli) || 0)), qty: "", price: ((Number(l.unitCostMinor) || 0) / 100).toFixed(2) }))
       .filter((l) => l.maxMilli > 0);
-    if (!lines.length) { toast("Bu qaimədən qaytarılacaq mal qalmayıb", "danger"); return; }
+    if (!lines.length) { toast(psText("Bu qaimədən qaytarılacaq mal qalmayıb"), "danger"); return; }
     setRet({ supplierId: r.data.supplierId, purchaseId: p.id, purchaseNumber: p.number, warehouseId: r.data.warehouseId || "", lines, note: "" });
   };
   const canFix = hasPermission("purchases.edit");
@@ -26083,16 +27020,16 @@ function OpsPurchases() {
   const saveReturn = () => {
     const lines = ret.lines.filter((l) => l.ingredientId && qtyMilli(l.qty) > 0)
       .map((l) => ({ ingredientId: l.ingredientId, qtyMilli: qtyMilli(l.qty), unitCostMinor: opsMinor(l.price || "0") }));
-    if (!ret.supplierId) { toast("Təchizatçını seçin", "danger"); return; }
-    if (!lines.length) { toast("Qaytarılan malı və miqdarı yazın", "danger"); return; }
+    if (!ret.supplierId) { toast(psText("Təchizatçını seçin"), "danger"); return; }
+    if (!lines.length) { toast(psText("Qaytarılan malı və miqdarı yazın"), "danger"); return; }
     const over = ret.lines.find((l) => l.fixed && qtyMilli(l.qty) > l.maxMilli);
-    if (over) { toast(over.name + ": ən çox " + opsQty(over.maxMilli) + " qaytarmaq olar", "danger"); return; }
+    if (over) { toast(over.name + psText(": ən çox ") + opsQty(over.maxMilli) + psText(" qaytarmaq olar"), "danger"); return; }
     void run(window.pos.suppliers.returnGoods({ supplierId: ret.supplierId, purchaseId: ret.purchaseId || "", warehouseId: ret.warehouseId || "", replaceReturnId: ret.replaceReturnId || "", lines, note: ret.note.trim() },
       { idempotencyKey: newIdempotencyKey() }), "Qaytarıldı — məbləğ borcdan silindi").then((ok) => { if (ok) setRet(null); });
   };
   const savePay = () => {
-    if (!psStockInputValid(pay.value) || opsMinor(pay.value) <= 0) { toast("Məbləği yazın", "danger"); return; }
-    if (opsMinor(pay.value) > (pay.supplier.dueMinor ?? 0)) { toast("Ödəniş borcdan çox ola bilməz", "danger"); return; }
+    if (!psStockInputValid(pay.value) || opsMinor(pay.value) <= 0) { toast(psText("Məbləği yazın"), "danger"); return; }
+    if (opsMinor(pay.value) > (pay.supplier.dueMinor ?? 0)) { toast(psText("Ödəniş borcdan çox ola bilməz"), "danger"); return; }
     void run(window.pos.suppliers.pay({ supplierId: pay.supplier.id, amountMinor: opsMinor(pay.value), accountId: pay.accountId || "", note: pay.note.trim() }),
       "Ödəniş qeyd olundu").then((ok) => { if (ok) setPay(null); });
   };
@@ -26104,7 +27041,7 @@ function OpsPurchases() {
     const r = await window.pos.suppliers.ledger(x.id);
     if (r.success) setLedger({ supplier: x, rows: r.data.entries ?? [] }); else toast(r.error.message, "danger");
   };
-  const ledgerKind = (e) => e.kind === "payment" ? "Ödəniş" : (e.amountMinor ?? 0) < 0 ? "Qaytarma (borcdan silindi)" : "Alış (borc)";
+  const ledgerKind = (e) => e.kind === "payment" ? psText("Ödəniş") : (e.amountMinor ?? 0) < 0 ? "Qaytarma (borcdan silindi)" : psText("Alış (borc)");
   const invoiceTotal = invoice ? invoice.lines.reduce((t, l) => t + lineTotal(l), 0) : 0;
   const returnTotal = ret ? ret.lines.reduce((t, l) => t + lineTotal(l), 0) : 0;
 
@@ -26117,134 +27054,134 @@ function OpsPurchases() {
       metric("Qaralamalar", String(drafts.length), drafts.filter((p) => p.autoDraft).length + " avtomatik", drafts.length ? "var(--ps-warn)" : null)),
 
     h("div", { className: "flex flex-wrap items-center gap-2" },
-      [["invoices", "Alış qaimələri"], ["drafts", "Qaralamalar" + (drafts.length ? " (" + drafts.length + ")" : "")], ["returns", "Qaytarmalar"], ["prices", "Təchizatçı qiymətləri"], ["report", "Hesabat"]].map(([k, l]) =>
+      [["invoices", psText("Alış qaimələri")], ["drafts", psText("Qaralamalar") + (drafts.length ? " (" + drafts.length + ")" : "")], ["returns", psText("Qaytarmalar")], ["prices", psText("Təchizatçı qiymətləri")], ["report", psText("Hesabat")]].map(([k, l]) =>
         h("button", { key: k, type: "button", "aria-pressed": view === k, className: "ps-period-chip" + (view === k ? " is-on" : ""), onClick: () => setView(k) }, l)),
       h("select", { value: supplierFilter, onChange: (e) => setSupplierFilter(e.target.value), className: "min-h-10 rounded-xl border border-hairline bg-elevated px-3 text-sm text-cream" },
-        h("option", { value: "" }, "Bütün təchizatçılar"), data.suppliers.map((x) => h("option", { key: x.id, value: x.id }, x.name))),
+        h("option", { value: "" }, psText("Bütün təchizatçılar")), data.suppliers.map((x) => h("option", { key: x.id, value: x.id }, x.name))),
       data.objects.length ? h("select", { value: objectFilter, onChange: (e) => setObjectFilter(e.target.value), className: "min-h-10 rounded-xl border border-hairline bg-elevated px-3 text-sm text-cream" },
-        h("option", { value: "" }, "Bütün obyektlər"), data.objects.map((o) => h("option", { key: o.id, value: o.warehouseId }, o.name))) : null,
+        h("option", { value: "" }, psText("Bütün obyektlər")), data.objects.map((o) => h("option", { key: o.id, value: o.warehouseId }, o.name))) : null,
       view === "invoices" || view === "returns" ? psRangeBar(purchaseRange) : null,
       view === "invoices" ? psSearchBox(purchaseQ, setPurchaseQ, "Axtar: qaimə № / təchizatçı / qeyd", "pq") : null,
       h("span", { className: "ml-auto" }),
-      canManage ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setRet({ supplierId: supplierFilter, purchaseId: "", warehouseId: objectFilter || data.homeWarehouse, lines: [blankLine()], note: "" }), children: "Geri qaytarma" }) : null,
-      canManage ? jsxRuntimeExports.jsx(OpsButton, { onClick: () => setInvoice({ supplierId: supplierFilter, newSupplier: "", warehouseId: objectFilter || data.homeWarehouse, lines: [blankLine()], paid: "", accountId: undefined, note: "" }), children: "+ Yeni alış qaiməsi" }) : null),
+      canManage ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setRet({ supplierId: supplierFilter, purchaseId: "", warehouseId: objectFilter || data.homeWarehouse, lines: [blankLine()], note: "" }), children: psText("Geri qaytarma") }) : null,
+      canManage ? jsxRuntimeExports.jsx(OpsButton, { onClick: () => setInvoice({ supplierId: supplierFilter, newSupplier: "", warehouseId: objectFilter || data.homeWarehouse, lines: [blankLine()], paid: "", accountId: undefined, note: "" }), children: psText("+ Yeni alış qaiməsi") }) : null),
 
     view === "invoices" ? jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Qaimə", "Tarix", "Təchizatçı", "Obyekt", "Cəm", "Qalan borc", "Vəziyyət", ""],
-      empty: "Hələ alış qaiməsi yoxdur",
+      head: [psText("Qaimə"), psText("Tarix"), psText("Təchizatçı"), psText("Obyekt"), psText("Cəm"), psText("Qalan borc"), psText("Vəziyyət"), ""],
+      empty: psText("Hələ alış qaiməsi yoxdur"),
       rows: purchases.filter((p) => p.status !== "draft" && psInPurchaseRange(p) && psPurchaseMatch(p)).map((p) => [
         h("b", null, p.number), opsWhen(p.receivedAt || p.createdAt), p.supplierName, p.objectName || p.warehouseName || "—", formatMoney(p.totalMinor ?? 0),
         h("span", { style: (p.dueMinor ?? 0) > 0 ? { color: "var(--ps-danger)", fontWeight: 600 } : null }, formatMoney(p.dueMinor ?? 0)),
         psStageBadge(p),
         h("span", { className: "flex flex-wrap gap-1" },
-          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void openDetail(p), children: "Bax" }),
-          (p.status === "ordered" || p.status === "partially_received") && hasPermission("suppliers.receive") ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => setReceiving(p.id), children: "Mal qəbulu" }) : null,
-          p.status !== "cancelled" && p.status !== "draft" && canManage ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setInvoicing(p.id), children: p.invoiceConfirmedAt ? "Faktura ✓" : "Faktura" }) : null,
-          p.status !== "cancelled" && canManage ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setCosting(p.id), children: "Xərclər" }) : null,
-          p.status !== "cancelled" && canFix ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void openEdit(p), children: "Düzəliş et" }) : null,
-          p.status !== "cancelled" && canRemove ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void removePurchase(p), children: "Sil" }) : null,
-          (p.status === "received" || p.status === "partially_received") && canManage ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void openReturnFrom(p), children: "Qaytar" }) : null)
+          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void openDetail(p), children: psText("Bax") }),
+          (p.status === "ordered" || p.status === "partially_received") && hasPermission("suppliers.receive") ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => setReceiving(p.id), children: psText("Mal qəbulu") }) : null,
+          p.status !== "cancelled" && p.status !== "draft" && canManage ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setInvoicing(p.id), children: p.invoiceConfirmedAt ? psText("Faktura ✓") : psText("Faktura") }) : null,
+          p.status !== "cancelled" && canManage ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setCosting(p.id), children: psText("Xərclər") }) : null,
+          p.status !== "cancelled" && canFix ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void openEdit(p), children: psText("Düzəliş et") }) : null,
+          p.status !== "cancelled" && canRemove ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void removePurchase(p), children: psText("Sil") }) : null,
+          (p.status === "received" || p.status === "partially_received") && canManage ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void openReturnFrom(p), children: psText("Qaytar") }) : null)
       ])
     }) : null,
 
     view === "returns" ? jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Qaytarma", "Tarix", "Təchizatçı", "Obyekt", "Qaimə", "Mallar", "Borcdan silindi", ""],
-      empty: "Hələ qaytarma yoxdur",
+      head: [psText("Qaytarma"), psText("Tarix"), psText("Təchizatçı"), psText("Obyekt"), psText("Qaimə"), psText("Mallar"), psText("Borcdan silindi"), ""],
+      empty: psText("Hələ qaytarma yoxdur"),
       rows: returns.map((r) => [h("b", null, r.number), opsWhen(r.createdAt), r.supplierName, r.objectName || "—", r.purchaseNumber || "—",
         (r.lines ?? []).map((l) => l.name + " " + opsQty(l.qtyMilli) + " " + l.unit).join(", "),
         h("b", { style: { color: "var(--ps-ok)" } }, formatMoney(r.totalMinor ?? 0)),
         h("span", { className: "flex flex-wrap gap-1" },
-          canFix ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void openReturnEdit(r), children: "Düzəliş" }) : null,
-          canRemove ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void removeReturn(r), children: "Sil" }) : null)])
+          canFix ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void openReturnEdit(r), children: psText("Düzəliş") }) : null,
+          canRemove ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void removeReturn(r), children: psText("Sil") }) : null)])
     }) : null,
 
     view === "drafts" ? h("div", { className: "space-y-4" },
       jsxRuntimeExports.jsx(PsReplenishPanel, { warehouseId: objectFilter, onChanged: reload }),
-      h("h3", { className: "ps-recipe-step" }, "Qaralama alışlar"),
-      jsxRuntimeExports.jsx(OpsTable, { head: ["Qaimə", "Yaradılıb", "Təchizatçı", "Obyekt", "Cəm", "", ""], empty: "Qaralama yoxdur",
+      h("h3", { className: "ps-recipe-step" }, psText("Qaralama alışlar")),
+      jsxRuntimeExports.jsx(OpsTable, { head: [psText("Qaimə"), psText("Yaradılıb"), psText("Təchizatçı"), psText("Obyekt"), psText("Cəm"), "", ""], empty: psText("Qaralama yoxdur"),
         rows: drafts.map((p) => [h("b", null, p.number), opsWhen(p.createdAt), p.supplierName, p.objectName || p.warehouseName || "—", formatMoney(p.totalMinor ?? 0),
           p.autoDraft ? psBadge("Avtomatik", "warn") : psBadge("Əl ilə", "muted"),
           h("span", { className: "flex flex-wrap gap-1" },
-            jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void openDetail(p), children: "Bax" }),
-            canManage ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void run(window.pos.suppliers.confirmPurchase(p.id), "Təsdiqləndi — sifariş oldu"), children: "Təsdiq et" }) : null,
-            canFix ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void openEdit(p), children: "Düzəliş et" }) : null,
-            canRemove ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void removePurchase(p), children: "Sil" }) : null)]) })) : null,
+            jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void openDetail(p), children: psText("Bax") }),
+            canManage ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void run(window.pos.suppliers.confirmPurchase(p.id), "Təsdiqləndi — sifariş oldu"), children: psText("Təsdiq et") }) : null,
+            canFix ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void openEdit(p), children: psText("Düzəliş et") }) : null,
+            canRemove ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void removePurchase(p), children: psText("Sil") }) : null)]) })) : null,
     view === "prices" ? jsxRuntimeExports.jsx(PsSupplierPrices, {}) : null,
     view === "report" ? jsxRuntimeExports.jsx(PsSupplierReport, { warehouseId: objectFilter }) : null,
 
     detail ? h("section", { className: "space-y-3 rounded-2xl border border-hairline bg-elevated p-4" },
       h("div", { className: "flex items-center justify-between gap-3" },
         h("p", { className: "text-sm font-semibold text-cream" }, detail.number + " — " + detail.supplierName + " · " + formatMoney(detail.totalMinor ?? 0)),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setDetail(null), children: "Bağla" })),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setDetail(null), children: psText("Bağla") })),
       h("div", { className: "flex flex-wrap gap-2 text-xs text-muted" }, psStageBadge(detail),
-        detail.invoiceNo ? h("span", null, "Faktura " + detail.invoiceNo + (detail.invoiceConfirmedAt ? " ✓ təsdiqli" : " (təsdiqsiz)")) : null,
-        detail.expectedAt ? h("span", null, "Gözlənilən: " + opsWhen(detail.expectedAt)) : null,
-        h("span", null, "Borca yazılıb: " + formatMoney(detail.chargedMinor ?? 0))),
-      jsxRuntimeExports.jsx(OpsTable, { head: ["Mal", "Sifariş", "Qəbul", "Qalan", "Yoxlamada", "Rədd", "Qaytarılıb", "Faktura", "Qiymət", "Maya (xərclə)"], empty: "Sətir yoxdur",
+        detail.invoiceNo ? h("span", null, psText("Faktura ") + detail.invoiceNo + (detail.invoiceConfirmedAt ? psText(" ✓ təsdiqli") : psText(" (təsdiqsiz)"))) : null,
+        detail.expectedAt ? h("span", null, psText("Gözlənilən: ") + opsWhen(detail.expectedAt)) : null,
+        h("span", null, psText("Borca yazılıb: ") + formatMoney(detail.chargedMinor ?? 0))),
+      jsxRuntimeExports.jsx(OpsTable, { head: [psText("Mal"), psText("Sifariş"), psText("Qəbul"), psText("Qalan"), psText("Yoxlamada"), psText("Rədd"), psText("Qaytarılıb"), psText("Faktura"), psText("Qiymət"), psText("Maya (xərclə)")], empty: psText("Sətir yoxdur"),
         rows: (detail.lines ?? []).map((l) => [l.name, opsQty(l.qtyMilli) + " " + l.unit, opsQty(l.receivedMilli) + " " + l.unit, (l.remainingMilli ?? 0) > 0 ? opsQty(l.remainingMilli) : "—",
           (l.pendingMilli ?? 0) > 0 ? opsQty(l.pendingMilli) : "—", (l.rejectedMilli ?? 0) > 0 ? opsQty(l.rejectedMilli) : "—", (l.returnedMilli ?? 0) > 0 ? opsQty(l.returnedMilli) : "—",
           (l.invoiceQtyMilli ?? null) !== null ? opsQty(l.invoiceQtyMilli) + " × " + formatMoney(l.invoiceUnitCostMinor ?? 0) : "—",
           formatMoney(l.unitCostMinor ?? 0), formatMoney(l.landedUnitCostMinor ?? 0)]) }),
-      (detail.receipts ?? []).length ? jsxRuntimeExports.jsx(OpsTable, { head: ["Qəbul", "Tarix", "Kim", "Mallar"], empty: "",
+      (detail.receipts ?? []).length ? jsxRuntimeExports.jsx(OpsTable, { head: [psText("Qəbul"), psText("Tarix"), psText("Kim"), psText("Mallar")], empty: "",
         rows: detail.receipts.map((r) => [r.number, opsWhen(r.createdAt), r.userName || "—", (r.lines ?? []).map((x) => x.name + " " + opsQty(x.qtyMilli) + (x.rejectedMilli ? " (rədd " + opsQty(x.rejectedMilli) + ")" : "") + (x.quality === "pending" ? " · yoxlamada" : "")).join(", ")]) }) : null,
-      (detail.lots ?? []).length ? jsxRuntimeExports.jsx(OpsTable, { head: ["Partiya", "Mal", "Yer", "Son istifadə", "Qalıq", "Keyfiyyət", ""], empty: "",
+      (detail.lots ?? []).length ? jsxRuntimeExports.jsx(OpsTable, { head: [psText("Partiya"), psText("Mal"), psText("Yer"), psText("Son istifadə"), psText("Qalıq"), psText("Keyfiyyət"), ""], empty: "",
         rows: detail.lots.map((x) => [x.lotNo || "—", x.name, x.locationName || "—", x.expiresOn || "—", opsQty(x.qtyMilli) + " / " + opsQty(x.qtyReceivedMilli) + " " + x.unit, PS_QUALITY[x.quality] || x.quality,
           x.quality === "pending" && hasPermission("suppliers.receive") ? h("span", { className: "flex gap-1" },
-            jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void run(window.pos.suppliers.inspectLot(x.id, "accept"), "Qəbul edildi").then(() => openDetail(detail)), children: "Qəbul" }),
-            jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void run(window.pos.suppliers.inspectLot(x.id, "reject"), "Rədd edildi").then(() => openDetail(detail)), children: "Rədd" })) : null]) }) : null,
-      (detail.costs ?? []).length ? h("p", { className: "text-xs text-muted" }, "Əlavə xərclər: " + detail.costs.map((c) => (PS_COST_KINDS[c.kind] || c.kind) + " " + formatMoney(c.amountMinor)).join(" · ")) : null) : null,
+            jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void run(window.pos.suppliers.inspectLot(x.id, "accept"), "Qəbul edildi").then(() => openDetail(detail)), children: psText("Qəbul") }),
+            jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void run(window.pos.suppliers.inspectLot(x.id, "reject"), "Rədd edildi").then(() => openDetail(detail)), children: psText("Rədd") })) : null]) }) : null,
+      (detail.costs ?? []).length ? h("p", { className: "text-xs text-muted" }, psText("Əlavə xərclər: ") + detail.costs.map((c) => (PS_COST_KINDS[c.kind] || c.kind) + " " + formatMoney(c.amountMinor)).join(" · ")) : null) : null,
 
     ledger ? h("section", { className: "space-y-3 rounded-2xl border border-hairline bg-elevated p-4" },
       h("div", { className: "flex items-center justify-between gap-3" },
-        h("p", { className: "text-sm font-semibold text-cream" }, ledger.supplier.name + " — hesab · borc " + formatMoney(ledger.supplier.dueMinor ?? 0)),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setLedger(null), children: "Bağla" })),
-      jsxRuntimeExports.jsx(OpsTable, { head: ["Tarix", "Növ", "Məbləğ", "Qeyd"], empty: "Hərəkət yoxdur",
+        h("p", { className: "text-sm font-semibold text-cream" }, ledger.supplier.name + psText(" — hesab · borc ") + formatMoney(ledger.supplier.dueMinor ?? 0)),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setLedger(null), children: psText("Bağla") })),
+      jsxRuntimeExports.jsx(OpsTable, { head: [psText("Tarix"), psText("Növ"), psText("Məbləğ"), psText("Qeyd")], empty: psText("Hərəkət yoxdur"),
         rows: ledger.rows.map((e) => [opsWhen(e.createdAt), ledgerKind(e),
           h("b", { style: { color: e.kind === "charge" && (e.amountMinor ?? 0) > 0 ? "var(--ps-danger)" : "var(--ps-ok)" } }, formatMoney(Math.abs(e.amountMinor ?? 0))),
           e.note || "—"]) })) : null,
 
-    invoice ? jsxRuntimeExports.jsx(PsAdminDialog, { title: invoice.editId ? "Qaimə " + invoice.number + " — düzəliş" : "Yeni alış qaiməsi", onClose: () => setInvoice(null), busy, children: h("div", { className: "space-y-3" },
+    invoice ? jsxRuntimeExports.jsx(PsAdminDialog, { title: invoice.editId ? psText("Qaimə ") + invoice.number + psText(" — düzəliş") : psText("Yeni alış qaiməsi"), onClose: () => setInvoice(null), busy, children: h("div", { className: "space-y-3" },
       supplierSelect(invoice, setInvoice, true),
       objectSelect(invoice, setInvoice, false),
-      h("h3", { className: "ps-recipe-step" }, "Mallar"),
+      h("h3", { className: "ps-recipe-step" }, psText("Mallar")),
       lineRows(invoice, setInvoice, false),
       h("div", { className: "flex flex-wrap gap-2" },
-        h("button", { type: "button", className: "ps-recipe-add", onClick: () => setInvoice({ ...invoice, lines: [...invoice.lines, blankLine()] }) }, "+ Sətir"),
-        h("button", { type: "button", className: "ps-recipe-add", onClick: () => setInvoice({ ...invoice, lines: [...invoice.lines, { ingredientId: "", isNew: true, name: "", unit: "kg", qty: "", price: "" }] }) }, "+ Yeni mal")),
-      h("div", { className: "ps-purchase-total" }, h("span", null, "Qaimənin cəmi"), h("b", null, formatMoney(invoiceTotal))),
+        h("button", { type: "button", className: "ps-recipe-add", onClick: () => setInvoice({ ...invoice, lines: [...invoice.lines, blankLine()] }) }, psText("+ Sətir")),
+        h("button", { type: "button", className: "ps-recipe-add", onClick: () => setInvoice({ ...invoice, lines: [...invoice.lines, { ingredientId: "", isNew: true, name: "", unit: "kg", qty: "", price: "" }] }) }, psText("+ Yeni mal"))),
+      h("div", { className: "ps-purchase-total" }, h("span", null, psText("Qaimənin cəmi")), h("b", null, formatMoney(invoiceTotal))),
       h("div", { className: "grid gap-2 sm:grid-cols-2" },
-        invoice.editId ? null : jsxRuntimeExports.jsx(OpsField, { label: "İndi ödənilən (₼) — boş qalsa hamısı borca", value: invoice.paid, onChange: (v) => setInvoice({ ...invoice, paid: v }), placeholder: "0.00" }),
-        jsxRuntimeExports.jsx(OpsField, { label: "Qeyd", value: invoice.note, onChange: (v) => setInvoice({ ...invoice, note: v }), placeholder: "məs. qaimə №123" })),
-      invoice.paid && opsMinor(invoice.paid) > 0 ? jsxRuntimeExports.jsx(PsAccountSelect, { value: invoice.accountId, onChange: (v) => setInvoice((p) => (p ? { ...p, accountId: v } : p)), label: "Hansı kassadan ödənilir" }) : null,
+        invoice.editId ? null : jsxRuntimeExports.jsx(OpsField, { label: psText("İndi ödənilən (₼) — boş qalsa hamısı borca"), value: invoice.paid, onChange: (v) => setInvoice({ ...invoice, paid: v }), placeholder: "0.00" }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Qeyd"), value: invoice.note, onChange: (v) => setInvoice({ ...invoice, note: v }), placeholder: psText("məs. qaimə №123") })),
+      invoice.paid && opsMinor(invoice.paid) > 0 ? jsxRuntimeExports.jsx(PsAccountSelect, { value: invoice.accountId, onChange: (v) => setInvoice((p) => (p ? { ...p, accountId: v } : p)), label: psText("Hansı kassadan ödənilir") }) : null,
       h("p", { className: "text-xs text-muted" }, invoice.editId
-        ? "Yadda saxlayanda anbar qalığı və təchizatçının borcu yeni miqdar və qiymətə görə düzəlir."
-        : "Təsdiq edəndə mallar anbara girir, " + formatMoney(Math.max(0, invoiceTotal - (invoice.paid ? opsMinor(invoice.paid) : 0))) + " təchizatçının borcuna yazılır."),
+        ? psText("Yadda saxlayanda anbar qalığı və təchizatçının borcu yeni miqdar və qiymətə görə düzəlir.")
+        : psText("Təsdiq edəndə mallar anbara girir, ") + formatMoney(Math.max(0, invoiceTotal - (invoice.paid ? opsMinor(invoice.paid) : 0))) + psText(" təchizatçının borcuna yazılır.")),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => saveInvoice("receive"), children: invoice.editId ? "Yadda saxla" : "Təsdiq et və qəbul et" }),
-        invoice.editId ? null : jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => saveInvoice("order"), children: "Yalnız sifariş et" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setInvoice(null), children: "İmtina" }))) }) : null,
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => saveInvoice("receive"), children: invoice.editId ? psText("Yadda saxla") : psText("Təsdiq et və qəbul et") }),
+        invoice.editId ? null : jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => saveInvoice("order"), children: psText("Yalnız sifariş et") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setInvoice(null), children: psText("İmtina") }))) }) : null,
 
-    ret ? jsxRuntimeExports.jsx(PsAdminDialog, { title: ret.replaceReturnId ? "Qaytarma " + ret.number + " — düzəliş" : ret.purchaseId ? "Qaytarma — qaimə " + ret.purchaseNumber : "Geri qaytarma", onClose: () => setRet(null), busy, children: h("div", { className: "space-y-3" },
+    ret ? jsxRuntimeExports.jsx(PsAdminDialog, { title: ret.replaceReturnId ? psText("Qaytarma ") + ret.number + psText(" — düzəliş") : ret.purchaseId ? psText("Qaytarma — qaimə ") + ret.purchaseNumber : psText("Geri qaytarma"), onClose: () => setRet(null), busy, children: h("div", { className: "space-y-3" },
       supplierSelect(ret, setRet, false),
       objectSelect(ret, setRet, Boolean(ret.purchaseId)),
       lineRows(ret, setRet, true),
-      !ret.purchaseId ? h("button", { type: "button", className: "ps-recipe-add", onClick: () => setRet({ ...ret, lines: [...ret.lines, blankLine()] }) }, "+ Sətir") : null,
-      h("div", { className: "ps-purchase-total" }, h("span", null, "Borcdan silinəcək"), h("b", null, formatMoney(returnTotal))),
-      jsxRuntimeExports.jsx(OpsField, { label: "Qeyd", value: ret.note, onChange: (v) => setRet({ ...ret, note: v }), placeholder: "məs. xarab gəldi" }),
-      h("p", { className: "text-xs text-muted" }, "Mallar anbardan çıxır, məbləğ təchizatçının borcundan silinir."),
+      !ret.purchaseId ? h("button", { type: "button", className: "ps-recipe-add", onClick: () => setRet({ ...ret, lines: [...ret.lines, blankLine()] }) }, psText("+ Sətir")) : null,
+      h("div", { className: "ps-purchase-total" }, h("span", null, psText("Borcdan silinəcək")), h("b", null, formatMoney(returnTotal))),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Qeyd"), value: ret.note, onChange: (v) => setRet({ ...ret, note: v }), placeholder: psText("məs. xarab gəldi") }),
+      h("p", { className: "text-xs text-muted" }, psText("Mallar anbardan çıxır, məbləğ təchizatçının borcundan silinir.")),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: saveReturn, children: "Qaytar" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setRet(null), children: "İmtina" }))) }) : null,
+        jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: saveReturn, children: psText("Qaytar") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setRet(null), children: psText("İmtina") }))) }) : null,
 
-    pay ? jsxRuntimeExports.jsx(PsAdminDialog, { title: pay.supplier.name + " — ödəniş", onClose: () => setPay(null), busy, children: h("div", { className: "space-y-3" },
-      h("p", { className: "text-xs text-muted" }, "Cari borc: " + formatMoney(pay.supplier.dueMinor ?? 0) + ". Bir hissəsini ödəsəniz, qalanı borc olaraq qalır."),
+    pay ? jsxRuntimeExports.jsx(PsAdminDialog, { title: pay.supplier.name + psText(" — ödəniş"), onClose: () => setPay(null), busy, children: h("div", { className: "space-y-3" },
+      h("p", { className: "text-xs text-muted" }, psText("Cari borc: ") + formatMoney(pay.supplier.dueMinor ?? 0) + ". Bir hissəsini ödəsəniz, qalanı borc olaraq qalır."),
       h("div", { className: "grid gap-2 sm:grid-cols-2" },
-        jsxRuntimeExports.jsx(OpsField, { label: "Məbləğ (₼)", value: pay.value, onChange: (v) => setPay({ ...pay, value: v }), placeholder: "0.00" }),
-        jsxRuntimeExports.jsx(OpsField, { label: "Qeyd", value: pay.note, onChange: (v) => setPay({ ...pay, note: v }) })),
-      jsxRuntimeExports.jsx(PsAccountSelect, { value: pay.accountId, onChange: (v) => setPay((p) => (p ? { ...p, accountId: v } : p)), label: "Hansı kassadan ödənilir" }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Məbləğ (₼)"), value: pay.value, onChange: (v) => setPay({ ...pay, value: v }), placeholder: "0.00" }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Qeyd"), value: pay.note, onChange: (v) => setPay({ ...pay, note: v }) })),
+      jsxRuntimeExports.jsx(PsAccountSelect, { value: pay.accountId, onChange: (v) => setPay((p) => (p ? { ...p, accountId: v } : p)), label: psText("Hansı kassadan ödənilir") }),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: savePay, children: "Ödə" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setPay(null), children: "İmtina" }))) }) : null,
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: savePay, children: psText("Ödə") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setPay(null), children: psText("İmtina") }))) }) : null,
     receiving ? jsxRuntimeExports.jsx(PsReceiveDialog, { purchaseId: receiving, onClose: () => setReceiving(null), onDone: reload }) : null,
     invoicing ? jsxRuntimeExports.jsx(PsInvoiceDialog, { purchaseId: invoicing, onClose: () => setInvoicing(null), onDone: reload }) : null,
     costing ? jsxRuntimeExports.jsx(PsCostsDialog, { purchaseId: costing, onClose: () => setCosting(null), onDone: reload }) : null,
@@ -26267,14 +27204,14 @@ function OpsObjects() {
   }, []);
   reactExports.useEffect(() => { void reload(); }, [reload]);
   const [busy, run] = useOpsAction(reload);
-  if (!data) return h("p", { className: "text-sm text-muted" }, "Yüklənir…");
+  if (!data) return h("p", { className: "text-sm text-muted" }, psText("Yüklənir…"));
 
   const groups = [...data.objects.map((o) => ({ id: o.id, name: o.name, accounts: data.accounts.filter((a) => a.objectId === o.id) })),
     { id: "", name: "Obyektsiz", accounts: data.accounts.filter((a) => !a.objectId) }].filter((g) => g.id || g.accounts.length);
   const total = (list, key) => list.reduce((t, a) => t + (Number(a[key]) || 0), 0);
   const tills = (list) => list.filter((a) => a.kind === "till");
   const save = () => {
-    if (!form.name.trim()) { toast("Obyektin adını yazın", "danger"); return; }
+    if (!form.name.trim()) { toast(psText("Obyektin adını yazın"), "danger"); return; }
     void run(window.pos.cashAccounts.saveObject({ ...(form.id ? { id: form.id } : {}), name: form.name.trim() }),
       form.id ? "Saxlanıldı" : "Obyekt yaradıldı").then((ok) => { if (ok) setForm(null); });
   };
@@ -26282,27 +27219,27 @@ function OpsObjects() {
   return h("div", { className: "space-y-4" },
 
     h("div", { className: "flex flex-wrap items-center gap-2" },
-      h("p", { className: "text-sm text-muted" }, data.objects.length + " obyekt · kassaları Kassalar bölməsində obyektə bağlayın"),
+      h("p", { className: "text-sm text-muted" }, data.objects.length + psText(" obyekt · kassaları Kassalar bölməsində obyektə bağlayın")),
       h("span", { className: "ml-auto" }),
-      canManage ? jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ name: "" }), children: "+ Yeni obyekt" }) : null),
+      canManage ? jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ name: "" }), children: psText("+ Yeni obyekt") }) : null),
 
     groups.length ? h("div", { className: "ps-kassa-grid" }, groups.map((g) =>
       h("article", { key: g.id || "none", className: "ps-kassa-card ps-object-card" },
         h("div", { className: "ps-kassa-head" },
           h("b", null, g.name),
-          h("span", { className: "ps-kassa-kind" }, g.accounts.length + " kassa")),
+          h("span", { className: "ps-kassa-kind" }, g.accounts.length + psText(" kassa"))),
         h("p", { className: "ps-kassa-balance" }, formatMoney(total(g.accounts, "balanceMinor"))),
-        h("p", { className: "ps-kassa-today" }, "Bu gün: nağd " + formatMoney(total(tills(g.accounts), "todayCashMinor")) + " · kart " + formatMoney(total(tills(g.accounts), "todayCardMinor"))),
-        h("p", { className: "ps-kassa-meta" }, g.accounts.length ? g.accounts.map((a) => a.name + " (" + PS_KASSA_KINDS[a.kind] + ")").join(" · ") : "Hələ kassa bağlanmayıb"),
+        h("p", { className: "ps-kassa-today" }, psText("Bu gün: nağd ") + formatMoney(total(tills(g.accounts), "todayCashMinor")) + psText(" · kart ") + formatMoney(total(tills(g.accounts), "todayCardMinor"))),
+        h("p", { className: "ps-kassa-meta" }, g.accounts.length ? g.accounts.map((a) => a.name + " (" + PS_KASSA_KINDS[a.kind] + ")").join(" · ") : psText("Hələ kassa bağlanmayıb")),
         canManage && g.id ? h("div", { className: "flex flex-wrap gap-1" },
           jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm({ id: g.id, name: g.name }), children: psAdminText("Düzəliş et","Düzenle","Edit") }), jsxRuntimeExports.jsx(OpsButton,{tone:"danger",disabled:busy,onClick:()=>void remove(g),children:psAdminText("Sil","Sil","Delete")}),jsxRuntimeExports.jsx(OpsButton,{onClick:()=>{location.hash="/operations?tab=kassa&objectId="+encodeURIComponent(g.id);},children:psAdminText("Kassaları aç","Kasaları aç","Open tills")})) : null)))
-      : h("p", { className: "ps-recipe-note" }, "Hələ obyekt yoxdur. \"+ Yeni obyekt\" ilə filial yaradın (məs. Filial 1, Nərimanov)."),
+      : h("p", { className: "ps-recipe-note" }, psText("Hələ obyekt yoxdur. \"+ Yeni obyekt\" ilə filial yaradın (məs. Filial 1, Nərimanov).")),
 
-    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: form.id ? "Obyektin adını dəyiş" : "Yeni obyekt", onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
-      jsxRuntimeExports.jsx(OpsField, { label: "Obyektin adı", value: form.name, onChange: (v) => setForm({ ...form, name: v }), placeholder: "məs. Filial 2, Nərimanov" }),
+    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: form.id ? psText("Obyektin adını dəyiş") : psText("Yeni obyekt"), onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Obyektin adı"), value: form.name, onChange: (v) => setForm({ ...form, name: v }), placeholder: psText("məs. Filial 2, Nərimanov") }),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: "Yadda saxla" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: "İmtina" }))) }) : null,confirmDialog);
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: psText("Yadda saxla") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: psText("İmtina") }))) }) : null,confirmDialog);
 }
 
 /* POS_OBJECT_FILTER_EDIT_v1 */
@@ -26335,20 +27272,20 @@ function OpsKassalar() {
   reactExports.useEffect(() => { void reload(); }, [reload]);
   const [busy, run] = useOpsAction(reload);
   /* CASH_MONEY_1110 */ const [psMoney, setPsMoney] = reactExports.useState(null);
-  if (!data) return h("p", { className: "text-sm text-muted" }, "Yüklənir…");
+  if (!data) return h("p", { className: "text-sm text-muted" }, psText("Yüklənir…"));
 
   const field = "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream";
   const accounts = data.accounts.filter((a) => objectId === "all" || (objectId === "none" ? !a.objectId : a.objectId === objectId));
   const sum = (k) => accounts.reduce((t, a) => t + (Number(a[k]) || 0), 0);
-  const termName = (id) => { const t = data.terminals.find((x) => x.id === id); return t ? t.name + (t.current && t.name !== "Bu kompüter" ? " (bu kompüter)" : "") : id; };
+  const termName = (id) => { const t = data.terminals.find((x) => x.id === id); return t ? t.name + (t.current && t.name !== "Bu kompüter" ? psText(" (bu kompüter)") : "") : id; };
   const openMoves = async (a) => {
     setMoves({ account: a, rows: [] });
   };
   const MOVE = { opening: "İlkin qalıq", transfer: "Transfer", salary: "Maaş", debt_in: "Borc alındı", supplier: "Təchizatçıya ödəniş", expense: "Xərc", cash_in: "Mədaxil", cash_out: "Məxaric", float_adjust: "Düzəliş", adjust: "Düzəliş" };
 
   const saveKassa = () => {
-    if (!form.name.trim()) { toast("Kassanın adını yazın", "danger"); return; }
-    if (!form.id && !psStockInputValid(form.opening || "0", { empty: true })) { toast("İlkin qalığı düzgün yazın", "danger"); return; }
+    if (!form.name.trim()) { toast(psText("Kassanın adını yazın"), "danger"); return; }
+    if (!form.id && !psStockInputValid(form.opening || "0", { empty: true })) { toast(psText("İlkin qalığı düzgün yazın"), "danger"); return; }
     void run(window.pos.cashAccounts.save({
       ...(form.id ? { id: form.id } : { openingMinor: opsMinor(form.opening || "0") }),
       name: form.name.trim(), kind: form.kind, objectId: form.objectId || "", terminalId: form.kind === "till" ? form.terminalId || "" : ""
@@ -26376,7 +27313,7 @@ function OpsKassalar() {
 
   return h("div", { className: "space-y-4 pm-cash-accounts" },
     branchWarning ? h("p", { role: "alert", className: "rounded-xl border border-danger/40 bg-danger/10 p-3 text-sm" }, branchWarning) : null,
-    !psMarketMode()?h(OpsButton,{tone:"quiet",onClick:()=>setShowTransferDocs(!showTransferDocs),children:showTransferDocs?"Köçürmə qaimələrini gizlət":"Köçürmə qaimələri"}):null,
+    !psMarketMode()?h(OpsButton,{tone:"quiet",onClick:()=>setShowTransferDocs(!showTransferDocs),children:showTransferDocs?psText("Köçürmə qaimələrini gizlət"):psText("Köçürmə qaimələri")}):null,
     showTransferDocs?h(PsDocuments,{partyType:"cash-transfer",defaultType:"cash-transfer",onChanged:reload}):null,
     h("div", { className: "ps-stock-metrics" },
       metric("Ümumi balans", formatMoney(sum("balanceMinor")), accounts.length + " kassa"),
@@ -26385,58 +27322,58 @@ function OpsKassalar() {
       metric("Bu gün cəmi satış", formatMoney(accounts.filter((a) => a.kind === "till").reduce((t, a) => t + (Number(a.todayCashMinor) || 0) + (Number(a.todayCardMinor) || 0), 0)), "Nağd + kart", "var(--ps-ok)")),
 
     (data.unassigned ?? []).length ? h("div", { className: "ps-neg-banner" },
-      h("b", null, "Kassaya bağlı olmayan satış nöqtəsi: "),
-      data.unassigned.map((u) => (u.name || u.terminalId) + " — bu gün nağd " + formatMoney(u.cashMinor) + ", kart " + formatMoney(u.cardMinor)).join(" · "),
+      h("b", null, psText("Kassaya bağlı olmayan satış nöqtəsi: ")),
+      data.unassigned.map((u) => (u.name || u.terminalId) + psText(" — bu gün nağd ") + formatMoney(u.cashMinor) + ", kart " + formatMoney(u.cardMinor)).join(" · "),
       h("span", null, ". Kassa yaradıb bu nöqtəyə bağlayın.")) : null,
 
     h("div", { className: "flex flex-wrap items-center gap-2" },
-      [["all", "Hamısı"], ...data.objects.map((o) => [o.id, o.name]), ...(data.objects.length ? [["none", "Obyektsiz"]] : [])].map(([k, l]) =>
+      [["all", psText("Hamısı")], ...data.objects.map((o) => [o.id, o.name]), ...(data.objects.length ? [["none", psText("Obyektsiz")]] : [])].map(([k, l]) =>
         h("button", { key: k, type: "button", "aria-pressed": objectId === k, className: "ps-period-chip" + (objectId === k ? " is-on" : ""), onClick: () => setObjectId(k) }, l)),
 
       canManage && data.objects.some(o=>o.id===objectId) ? h("div",{className:"flex gap-2"},
         jsxRuntimeExports.jsx(OpsButton,{tone:"quiet",disabled:busy,onClick:()=>{const o=data.objects.find(o=>o.id===objectId);setObjForm({id:o.id,name:o.name});},children:psAdminText("Obyektə düzəliş","İşletmeyi düzenle","Edit location")}),
         jsxRuntimeExports.jsx(OpsButton,{tone:"danger",disabled:busy,onClick:async()=>{if(await confirmAsk(psAdminText("Obyekt silinsin? Bağlı kassaları və anbar qalığını əvvəlcə köçürün. Tarixçə saxlanılır.","İşletme silinsin mi? Önce kasaları ve stoku taşıyın. Geçmiş korunur.","Delete location? Move linked tills and stock first. History is preserved."),{danger:true})){if(await run(window.pos.cashAccounts.saveObject({id:objectId,active:false}),psAdminText("Silindi","Silindi","Deleted")))setObjectId("all");}},children:psAdminText("Obyekti sil","İşletmeyi sil","Delete location")})) : null,
       h("span", { className: "ml-auto" }),
-      canManage ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => openTransfer(null), children: "Kassalar arası transfer" }) : null,
-      canManage ? jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ name: "", kind: "till", objectId: objectId !== "all" && objectId !== "none" ? objectId : data.objects.length === 1 ? data.objects[0].id : "", terminalId: data.accounts.some((a) => a.terminalId === data.currentTerminalId) ? "" : data.currentTerminalId, opening: "" }), children: "+ Yeni kassa" }) : null),
+      canManage ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => openTransfer(null), children: psText("Kassalar arası transfer") }) : null,
+      canManage ? jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ name: "", kind: "till", objectId: objectId !== "all" && objectId !== "none" ? objectId : data.objects.length === 1 ? data.objects[0].id : "", terminalId: data.accounts.some((a) => a.terminalId === data.currentTerminalId) ? "" : data.currentTerminalId, opening: "" }), children: psText("+ Yeni kassa") }) : null),
 
     h(PsCashAccountsGrid,{accounts,data,busy,canManage,termName,onTransfer:openTransfer,onMoves:openMoves,onEdit:a=>setForm({id:a.id,name:a.name,kind:a.kind,objectId:a.objectId||'',terminalId:a.terminalId||''}),onRemove:remove,onMoney:useAuthStore.getState().hasPermission("cash.manage")?(a,kind)=>setPsMoney({account:a,kind,value:"",reason:"",note:"",key:newIdempotencyKey()}):null}),
     moves ? jsxRuntimeExports.jsx(PsKassaMoves, { account: moves.account, kinds: MOVE, onClose: () => setMoves(null) }, moves.account.id) : null,
     false ? h("section", { className: "space-y-3 rounded-2xl border border-hairline bg-elevated p-4" },
       h("div", { className: "flex items-center justify-between gap-3" },
-        h("p", { className: "text-sm font-semibold text-cream" }, moves.account.name + " — hərəkətlər (satışlardan başqa)"),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setMoves(null), children: "Bağla" })),
-      jsxRuntimeExports.jsx(OpsTable, { head: ["Tarix", "Növ", "Məbləğ", "Qeyd", "Kim"], empty: "Hərəkət yoxdur",
+        h("p", { className: "text-sm font-semibold text-cream" }, moves.account.name + psText(" — hərəkətlər (satışlardan başqa)")),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setMoves(null), children: psText("Bağla") })),
+      jsxRuntimeExports.jsx(OpsTable, { head: [psText("Tarix"), psText("Növ"), psText("Məbləğ"), psText("Qeyd"), psText("Kim")], empty: psText("Hərəkət yoxdur"),
         rows: moves.rows.map((e) => [opsWhen(e.createdAt), MOVE[e.kind] || e.kind,
           h("b", { style: { color: (e.amountMinor ?? 0) < 0 ? "var(--ps-danger)" : "var(--ps-ok)" } }, ((e.amountMinor ?? 0) < 0 ? "−" : "+") + formatMoney(Math.abs(e.amountMinor ?? 0))),
           e.note || "—", e.actorName || "—"]) })) : null,
 
-    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: form.id ? "Kassanı redaktə et" : "Yeni kassa", onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
+    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: form.id ? psText("Kassanı redaktə et") : psText("Yeni kassa"), onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
       h("div", { className: "grid gap-2 sm:grid-cols-2" },
-        jsxRuntimeExports.jsx(OpsField, { label: "Ad", value: form.name, onChange: (v) => setForm({ ...form, name: v }), placeholder: "məs. Kassa 1, Xəzinə" }),
-        h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, "Növ"),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Ad"), value: form.name, onChange: (v) => setForm({ ...form, name: v }), placeholder: psText("məs. Kassa 1, Xəzinə") }),
+        h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, psText("Növ")),
           h("select", { value: form.kind, disabled: Boolean(form.id), className: field, onChange: (e) => setForm({ ...form, kind: e.target.value }) },
             Object.entries(PS_KASSA_KINDS).map(([k, l]) => h("option", { key: k, value: k }, l)))),
-        h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, "Obyekt"),
+        h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, psText("Obyekt")),
           h("select", { value: form.objectId, className: field, onChange: (e) => setForm({ ...form, objectId: e.target.value }) },
-            h("option", { value: "" }, "— Obyektsiz —"), data.objects.map((o) => h("option", { key: o.id, value: o.id }, o.name)))),
-        form.kind === "till" ? h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, "Satış nöqtəsi (kompüter)"),
+            h("option", { value: "" }, psText("— Obyektsiz —")), data.objects.map((o) => h("option", { key: o.id, value: o.id }, o.name)))),
+        form.kind === "till" ? h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, psText("Satış nöqtəsi (kompüter)")),
           h("select", { value: form.terminalId, className: field, onChange: (e) => setForm({ ...form, terminalId: e.target.value }) },
-            h("option", { value: "" }, "— Bağlanmayıb —"),
-            data.terminals.map((t) => h("option", { key: t.id, value: t.id }, t.name + (t.current && t.name !== "Bu kompüter" ? " (bu kompüter)" : ""))))) : null,
-        !form.id ? jsxRuntimeExports.jsx(OpsField, { label: "İlkin qalıq (₼)", value: form.opening, onChange: (v) => setForm({ ...form, opening: v }), placeholder: "0.00" }) : null),
+            h("option", { value: "" }, psText("— Bağlanmayıb —")),
+            data.terminals.map((t) => h("option", { key: t.id, value: t.id }, t.name + (t.current && t.name !== "Bu kompüter" ? psText(" (bu kompüter)") : ""))))) : null,
+        !form.id ? jsxRuntimeExports.jsx(OpsField, { label: psText("İlkin qalıq (₼)"), value: form.opening, onChange: (v) => setForm({ ...form, opening: v }), placeholder: "0.00" }) : null),
       h("p", { className: "text-xs text-muted" }, form.kind === "till"
-        ? "Bağlandığı kompüterdə alınan nağd pul bu kassaya düşür. Digər kompüterdə hesaba daxil olun və siyahını yeniləyin. Satış üçün əvvəlcə kassa təyin edilməlidir."
-        : form.kind === "bank" ? "Kartla alınan pul banka düşür (obyekt seçilibsə, yalnız o obyektin kassalarından)." : "Xəzinəyə pul transferlə gəlir və çıxır."),
+        ? psText("Bağlandığı kompüterdə alınan nağd pul bu kassaya düşür. Digər kompüterdə hesaba daxil olun və siyahını yeniləyin. Satış üçün əvvəlcə kassa təyin edilməlidir.")
+        : form.kind === "bank" ? psText("Kartla alınan pul banka düşür (obyekt seçilibsə, yalnız o obyektin kassalarından).") : psText("Xəzinəyə pul transferlə gəlir və çıxır.")),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: saveKassa, children: "Yadda saxla" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: "İmtina" }))) }) : null,
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: saveKassa, children: psText("Yadda saxla") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: psText("İmtina") }))) }) : null,
 
-    objForm?.id ? jsxRuntimeExports.jsx(PsAdminDialog, { title: objForm.id ? psAdminText("Obyektə düzəliş","İşletmeyi düzenle","Edit location") : "Yeni obyekt", onClose: () => setObjForm(null), busy, children: h("div", { className: "space-y-3" },
-      jsxRuntimeExports.jsx(OpsField, { label: "Obyektin adı", value: objForm.name, onChange: (v) => setObjForm({ ...objForm, name: v }), placeholder: "məs. Filial 2, Nərimanov" }),
+    objForm?.id ? jsxRuntimeExports.jsx(PsAdminDialog, { title: objForm.id ? psAdminText("Obyektə düzəliş","İşletmeyi düzenle","Edit location") : psText("Yeni obyekt"), onClose: () => setObjForm(null), busy, children: h("div", { className: "space-y-3" },
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Obyektin adı"), value: objForm.name, onChange: (v) => setObjForm({ ...objForm, name: v }), placeholder: psText("məs. Filial 2, Nərimanov") }),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => { if (!objForm.name.trim()) { toast("Adı yazın", "danger"); return; } void run(window.pos.cashAccounts.saveObject({ ...(objForm.id?{id:objForm.id}:{}), name: objForm.name.trim() }), "Obyekt yaradıldı").then((ok) => { if (ok) setObjForm(null); }); }, children: "Yadda saxla" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setObjForm(null), children: "İmtina" }))) }) : null,
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => { if (!objForm.name.trim()) { toast(psText("Adı yazın"), "danger"); return; } void run(window.pos.cashAccounts.saveObject({ ...(objForm.id?{id:objForm.id}:{}), name: objForm.name.trim() }), "Obyekt yaradıldı").then((ok) => { if (ok) setObjForm(null); }); }, children: psText("Yadda saxla") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setObjForm(null), children: psText("İmtina") }))) }) : null,
 
     psMoney ? h(PsCashMoneyDialog,{form:psMoney,onChange:setPsMoney,busy,onClose:()=>setPsMoney(null),onSave:()=>{const m=psMoney;void run(window.pos.cash.movement({kind:m.kind,amountMinor:Math.round(Number(String(m.value).replace(",","."))*100),reason:m.reason,note:m.note.trim(),accountId:m.account.id},{idempotencyKey:m.key}),m.kind==="cash_in"?"Mədaxil yazıldı":"Məxaric yazıldı").then(ok=>{if(ok)setPsMoney(null);});}}) : null,
     transfer ? h(PsCashTransferDialog,{form:transfer,onChange:next=>{setTransfer(next);setTransferError('');},accounts:data.accounts,busy,error:transferError,onClose:()=>setTransfer(null),onSave:saveTransfer}) : null,
@@ -26472,7 +27409,7 @@ function psMetric(label, value, sub, tone) {
 function psObjectFilter(objects, value, onChange, all) {
   if (!objects.length) return null;
   return psH("select", { value, onChange: (e) => onChange(e.target.value), className: "min-h-10 rounded-xl border border-hairline bg-elevated px-3 text-sm text-cream" },
-    psH("option", { value: "" }, all || "Bütün obyektlər"), objects.map((o) => psH("option", { key: o.id, value: o.id }, o.name)));
+    psH("option", { value: "" }, all || psText("Bütün obyektlər")), objects.map((o) => psH("option", { key: o.id, value: o.id }, o.name)));
 }
 const PS_REFUND_REASONS = ["Müştəri imtina etdi", "Səhv sifariş", "Keyfiyyət problemi", "Gecikmə", "Digər"];
 
@@ -26509,7 +27446,7 @@ function OpsSales() {
   }, [period, range.from, range.to]);
   reactExports.useEffect(() => { void reload(); }, [reload]);
   const [busy, run] = useOpsAction(reload);
-  if (!data) return h("p", { className: "text-sm text-muted" }, "Yüklənir…");
+  if (!data) return h("p", { className: "text-sm text-muted" }, psText("Yüklənir…"));
 
   const field = "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream";
   const needle = query.trim().toLocaleLowerCase("az");
@@ -26558,12 +27495,12 @@ function OpsSales() {
     if (edit.waiterId !== d.waiterId) input.waiterId = edit.waiterId;
     if ((edit.customerId || "") !== (d.customerId || "")) input.customerId = edit.customerId;
     if (edit.note !== (d.note || "")) input.note = edit.note;
-    if (!psStockInputValid(edit.discount || "0", { empty: true })) { toast("Endirimi düzgün yazın", "danger"); return; }
+    if (!psStockInputValid(edit.discount || "0", { empty: true })) { toast(psText("Endirimi düzgün yazın"), "danger"); return; }
     if (opsMinor(edit.discount || "0") !== (Number(d.discountMinor) || 0)) input.discountMinor = opsMinor(edit.discount || "0");
     const lines = [];
     for (const l of edit.lines) {
       const qty = Math.round(opsNum(l.qty));
-      if (!psStockInputValid(l.price || "0", { empty: true }) || !Number.isFinite(qty) || qty < 0) { toast(l.name + ": miqdar və qiymət düzgün olmalıdır", "danger"); return; }
+      if (!psStockInputValid(l.price || "0", { empty: true }) || !Number.isFinite(qty) || qty < 0) { toast(l.name + psText(": miqdar və qiymət düzgün olmalıdır"), "danger"); return; }
       if (qty !== l.origQty || opsMinor(l.price || "0") !== l.origPrice) lines.push({ id: l.id, quantity: qty, unitPriceMinor: opsMinor(l.price || "0") });
     }
     if (lines.length) input.lines = lines;
@@ -26575,7 +27512,7 @@ function OpsSales() {
     const d = await load(s);
     if (!d) return;
     const pays = (d.payments ?? []).filter((p) => p.status === "approved").sort((a, b) => (b.amountMinor ?? 0) - (a.amountMinor ?? 0));
-    if (!pays.length) { toast("Bu satışda geri qaytarılacaq ödəniş yoxdur — lazımdırsa düzəliş edin", "danger"); return; }
+    if (!pays.length) { toast(psText("Bu satışda geri qaytarılacaq ödəniş yoxdur — lazımdırsa düzəliş edin"), "danger"); return; }
     const lines = (d.items ?? []).filter((i) => i.status !== "voided").map((i) => ({ id: i.id, name: i.name, max: Math.max(0, (Number(i.quantity) || 0) - (Number(i.refundedQty) || 0)),
       unit: Math.round((Number(i.lineTotalMinor) || 0) / Math.max(1, Number(i.quantity) || 1)), qty: 0 })).filter((l) => l.max > 0);
     setRet({ sale: d, pays, paymentId: pays[0].id, lines, amount: "", reason: PS_REFUND_REASONS[0], custom: "", key: newIdempotencyKey() });
@@ -26584,14 +27521,14 @@ function OpsSales() {
   const saveReturn = () => {
     const items = ret.lines.filter((l) => l.qty > 0).map((l) => ({ orderItemId: l.id, quantity: l.qty }));
     const amount = items.length ? retTotal : opsMinor(ret.amount || "0");
-    if (amount <= 0) { toast("Qaytarılan məhsulu və ya məbləği seçin", "danger"); return; }
+    if (amount <= 0) { toast(psText("Qaytarılan məhsulu və ya məbləği seçin"), "danger"); return; }
     const reason = ret.reason === "Digər" ? ret.custom.trim() : ret.reason;
-    if (!reason) { toast("Səbəbi yazın", "danger"); return; }
+    if (!reason) { toast(psText("Səbəbi yazın"), "danger"); return; }
     void run(window.pos.payments.refund({ paymentId: ret.paymentId, amountMinor: amount, reason, ...(items.length ? { items } : {}) }, { idempotencyKey: ret.key }),
       "Qaytarıldı").then((ok) => { if (ok) setRet(null); });
   };
   const saveDelete = () => {
-    if (!del.reason.trim()) { toast("Silinmə səbəbini yazın", "danger"); return; }
+    if (!del.reason.trim()) { toast(psText("Silinmə səbəbini yazın"), "danger"); return; }
     void run(window.pos.sales.remove({ orderId: del.sale.id, reason: del.reason.trim() }), "Satış silindi").then((ok) => { if (ok) setDel(null); });
   };
 
@@ -26601,12 +27538,12 @@ function OpsSales() {
 
   return h("div", { className: "space-y-4" },
     h("div", { className: "flex flex-wrap items-center gap-2" },
-      [["day", "Bu gün"], ["yesterday", "Dünən"], ["week", "Bu həftə"], ["month", "Bu ay"], ["custom", "Tarix seç"]].map(([k, l]) => chip(k, l, period, setPeriod)),
+      [["day", psText("Bu gün")], ["yesterday", psText("Dünən")], ["week", psText("Bu həftə")], ["month", psText("Bu ay")], ["custom", psText("Tarix seç")]].map(([k, l]) => chip(k, l, period, setPeriod)),
       period === "custom" ? h("span", { className: "flex items-center gap-1 text-sm text-muted" },
         h("input", { type: "date", value: range.from, onChange: (e) => setRange({ ...range, from: e.target.value }), className: "rounded-xl border border-hairline bg-elevated px-2 py-1.5 text-cream" }), "—",
         h("input", { type: "date", value: range.to, onChange: (e) => setRange({ ...range, to: e.target.value }), className: "rounded-xl border border-hairline bg-elevated px-2 py-1.5 text-cream" })) : null,
       h("span", { className: "ml-auto" }),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void reload(), children: "Yenilə" })),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void reload(), children: psText("Yenilə") })),
 
     h("div", { className: "ps-stock-metrics" },
       psMetric("Satış", formatMoney(total), live.length + " qaimə"),
@@ -26619,17 +27556,17 @@ function OpsSales() {
       psMetric("Xalis", formatMoney(total - refundTotal), "satış − qaytarma", "var(--ps-ok)")),
 
     h("div", { className: "flex flex-wrap items-center gap-2" },
-      [["sales", "Satış qaimələri"], ["returns", "Qaytarmalar"], ["report", "Hesabat"]].map(([k, l]) => chip(k, l, view, setView)),
+      [["sales", psText("Satış qaimələri")], ["returns", psText("Qaytarmalar")], ["report", psText("Hesabat")]].map(([k, l]) => chip(k, l, view, setView)),
       psObjectFilter(objects, objectId, (v) => { setObjectId(v); setAccountId(""); }),
       tills.length ? select(accountId, setAccountId, "Bütün kassalar", tills.filter((a) => !objectId || a.objectId === objectId).map((a) => [a.id, a.name + (a.objectName ? " · " + a.objectName : "")])) : null,
       select(waiterId, setWaiterId, "Bütün ofisiantlar", waiters),
-      h("input", { value: query, placeholder: "Axtar: № / masa / partnyor", onChange: (e) => setQuery(e.target.value), className: "min-h-10 rounded-xl border border-hairline bg-elevated px-3 text-sm text-cream" }),
+      h("input", { value: query, placeholder: psText("Axtar: № / masa / partnyor"), onChange: (e) => setQuery(e.target.value), className: "min-h-10 rounded-xl border border-hairline bg-elevated px-3 text-sm text-cream" }),
       view === "sales" ? h("label", { className: "flex items-center gap-1 text-sm text-muted" },
-        h("input", { type: "checkbox", checked: showDeleted, onChange: (e) => setShowDeleted(e.target.checked) }), "Silinənlər də") : null),
+        h("input", { type: "checkbox", checked: showDeleted, onChange: (e) => setShowDeleted(e.target.checked) }), psText("Silinənlər də")) : null),
 
     view === "sales" ? jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Qaimə", "Vaxt", "Obyekt / kassa", "Masa", "Ofisiant", "Bağlayan", "Cəm", "Endirim", "Ödəniş", "Partnyor", ""],
-      empty: "Bu dövrdə satış yoxdur",
+      head: [psText("Qaimə"), psText("Vaxt"), psText("Obyekt / kassa"), psText("Masa"), psText("Ofisiant"), psText("Bağlayan"), psText("Cəm"), psText("Endirim"), psText("Ödəniş"), psText("Partnyor"), ""],
+      empty: psText("Bu dövrdə satış yoxdur"),
       rows: rows.map((s) => [
         h("span", { className: "flex flex-wrap items-center gap-1" }, h("b", null, "#" + s.number), s.deletedAt ? psBadge("Silinib", "danger") : null, (s.refundedMinor ?? 0) > 0 ? psBadge("Qaytarma " + formatMoney(s.refundedMinor), "warn") : null),
         opsWhen(s.closedAt),
@@ -26642,101 +27579,101 @@ function OpsSales() {
         psPayLabel(s),
         s.customerName || "—",
         h("span", { className: "flex flex-wrap gap-1" },
-          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void openDetail(s), children: "Bax" }),
-          !s.deletedAt && canRefund && ((s.cashMinor ?? 0) + (s.cardMinor ?? 0)) > (s.refundedMinor ?? 0) ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void openReturn(s), children: "Qaytar" }) : null,
-          !s.deletedAt && canEdit ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void openEdit(s), children: "Düzəliş" }) : null,
-          !s.deletedAt && canDelete ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => setDel({ sale: s, reason: "" }), children: "Sil" }) : null)
+          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void openDetail(s), children: psText("Bax") }),
+          !s.deletedAt && canRefund && ((s.cashMinor ?? 0) + (s.cardMinor ?? 0)) > (s.refundedMinor ?? 0) ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void openReturn(s), children: psText("Qaytar") }) : null,
+          !s.deletedAt && canEdit ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void openEdit(s), children: psText("Düzəliş") }) : null,
+          !s.deletedAt && canDelete ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => setDel({ sale: s, reason: "" }), children: psText("Sil") }) : null)
       ])
     }) : null,
 
     view === "returns" ? jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Vaxt", "Satış", "Obyekt", "Mallar", "Məbləğ", "Üsul", "Səbəb", "Kim qaytardı"],
-      empty: "Bu dövrdə qaytarma yoxdur",
+      head: [psText("Vaxt"), psText("Satış"), psText("Obyekt"), psText("Mallar"), psText("Məbləğ"), psText("Üsul"), psText("Səbəb"), psText("Kim qaytardı")],
+      empty: psText("Bu dövrdə qaytarma yoxdur"),
       rows: refunds.map((r) => [opsWhen(r.createdAt), "#" + r.number, r.objectName || "—", r.items || "Məbləğlə", h("b", { style: { color: "var(--ps-danger)" } }, formatMoney(r.amountMinor ?? 0)),
-        r.method === "card" ? "Kart" : r.method === "cash" ? "Nağd" : r.method, r.reason || "—", r.userName || "—"])
+        r.method === "card" ? psText("Kart") : r.method === "cash" ? psText("Nağd") : r.method, r.reason || "—", r.userName || "—"])
     }) : null,
 
     view === "report" ? h("div", { className: "grid gap-4 lg:grid-cols-2" },
-      h("section", { className: "space-y-2" }, h("h3", { className: "ps-recipe-step" }, "Ofisiantlar üzrə"),
-        jsxRuntimeExports.jsx(OpsTable, { head: ["Ofisiant", "Satış", "Cəm", "Orta çek", "Endirim"], empty: "Satış yoxdur",
+      h("section", { className: "space-y-2" }, h("h3", { className: "ps-recipe-step" }, psText("Ofisiantlar üzrə")),
+        jsxRuntimeExports.jsx(OpsTable, { head: [psText("Ofisiant"), psText("Satış"), psText("Cəm"), psText("Orta çek"), psText("Endirim")], empty: psText("Satış yoxdur"),
           rows: group("waiterId", (s) => s.waiterName || "—").map((g) => [g.name, String(g.count), h("b", null, formatMoney(g.total)), formatMoney(Math.round(g.total / g.count)), formatMoney(g.discount)]) })),
-      h("section", { className: "space-y-2" }, h("h3", { className: "ps-recipe-step" }, "Obyektlər və kassalar üzrə"),
-        jsxRuntimeExports.jsx(OpsTable, { head: ["Obyekt / kassa", "Satış", "Cəm", "Orta çek"], empty: "Satış yoxdur",
-          rows: group("accountId", (s) => [s.objectName, s.accountName].filter(Boolean).join(" · ") || "Kassaya bağlanmayıb").map((g) => [g.name, String(g.count), h("b", null, formatMoney(g.total)), formatMoney(Math.round(g.total / g.count))]) })),
-      h("section", { className: "space-y-2" }, h("h3", { className: "ps-recipe-step" }, "Bağlayanlar üzrə (kassir)"),
-        jsxRuntimeExports.jsx(OpsTable, { head: ["Kim bağlayıb", "Satış", "Cəm"], empty: "Satış yoxdur",
+      h("section", { className: "space-y-2" }, h("h3", { className: "ps-recipe-step" }, psText("Obyektlər və kassalar üzrə")),
+        jsxRuntimeExports.jsx(OpsTable, { head: [psText("Obyekt / kassa"), psText("Satış"), psText("Cəm"), psText("Orta çek")], empty: psText("Satış yoxdur"),
+          rows: group("accountId", (s) => [s.objectName, s.accountName].filter(Boolean).join(" · ") || psText("Kassaya bağlanmayıb")).map((g) => [g.name, String(g.count), h("b", null, formatMoney(g.total)), formatMoney(Math.round(g.total / g.count))]) })),
+      h("section", { className: "space-y-2" }, h("h3", { className: "ps-recipe-step" }, psText("Bağlayanlar üzrə (kassir)")),
+        jsxRuntimeExports.jsx(OpsTable, { head: [psText("Kim bağlayıb"), psText("Satış"), psText("Cəm")], empty: psText("Satış yoxdur"),
           rows: group("closedById", (s) => s.closedByName || "—").map((g) => [g.name, String(g.count), h("b", null, formatMoney(g.total))]) })),
-      h("section", { className: "space-y-2" }, h("h3", { className: "ps-recipe-step" }, "Ən çox satılan" + (objectId || accountId || waiterId ? " (bütün obyektlər)" : "")),
-        jsxRuntimeExports.jsx(OpsTable, { head: ["Məhsul", "Say", "Məbləğ"], empty: "Satış yoxdur",
+      h("section", { className: "space-y-2" }, h("h3", { className: "ps-recipe-step" }, psText("Ən çox satılan") + (objectId || accountId || waiterId ? psText(" (bütün obyektlər)") : "")),
+        jsxRuntimeExports.jsx(OpsTable, { head: [psText("Məhsul"), psText("Say"), psText("Məbləğ")], empty: psText("Satış yoxdur"),
           rows: (data.top ?? []).map((t) => [t.name, String(t.quantity), h("b", null, formatMoney(t.totalMinor ?? 0))]) }))) : null,
 
-    detail ? jsxRuntimeExports.jsx(PsAdminDialog, { title: "Satış #" + detail.number, onClose: () => setDetail(null), busy, children: h("div", { className: "space-y-3" },
+    detail ? jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Satış #") + detail.number, onClose: () => setDetail(null), busy, children: h("div", { className: "space-y-3" },
       h("div", { className: "ps-sale-facts" },
         [["Açılıb", opsWhen(detail.openedAt)], ["Bağlanıb", opsWhen(detail.closedAt)], ["Obyekt", detail.objectName || "—"], ["Kassa", detail.accountName || "—"], ["Masa", detail.tableName || "—"],
          ["Qonaq", String(detail.guestCount ?? "—")], ["Ofisiant", detail.waiterName || "—"], ["Hesabı bağlayan", detail.closedByName || "—"], ["Partnyor", detail.customerName || "—"],
          ["Endirim", (detail.discountMinor ?? 0) > 0 ? formatMoney(detail.discountMinor) + (detail.discountByName ? " · " + detail.discountByName : "") + (detail.discountReason ? " · " + detail.discountReason : "") : "—"],
          ["Ödəniş", psPayLabel(detail)], ["Qeyd", detail.note || "—"]].concat(detail.deletedAt ? [["Silinib", opsWhen(detail.deletedAt) + " · " + (detail.deleteReason || "")]] : [])
           .map(([k, v]) => h("div", { key: k }, h("span", null, k), h("b", null, v)))),
-      jsxRuntimeExports.jsx(OpsTable, { head: ["Məhsul", "Miqdar", "Qiymət", "Cəm", "Qaytarılıb"], empty: "Məhsul yoxdur",
+      jsxRuntimeExports.jsx(OpsTable, { head: [psText("Məhsul"), psText("Miqdar"), psText("Qiymət"), psText("Cəm"), psText("Qaytarılıb")], empty: psText("Məhsul yoxdur"),
         rows: (detail.items ?? []).map((i) => [h("span", { style: i.status === "voided" ? { textDecoration: "line-through", opacity: 0.6 } : null }, i.name + (i.note ? " (" + i.note + ")" : "")),
           String(i.quantity), formatMoney(i.unitPriceMinor ?? 0), formatMoney(i.lineTotalMinor ?? 0), (i.refundedQty ?? 0) > 0 ? String(i.refundedQty) : "—"]) }),
-      h("div", { className: "ps-purchase-total" }, h("span", null, "Cəm"), h("b", null, formatMoney(detail.totalMinor ?? 0))),
-      (detail.payments ?? []).length ? jsxRuntimeExports.jsx(OpsTable, { head: ["Ödəniş", "Üsul", "Məbləğ", "Kim"], empty: "",
-        rows: detail.payments.map((p) => [opsWhen(p.createdAt), (p.method === "cash" ? "Nağd" : p.method === "card" ? "Kart" : p.method === "mixed" ? "Qarışıq" : p.method) + (p.status === "canceled" ? " (ləğv)" : ""), formatMoney(p.amountMinor ?? 0), p.userName || "—"]) }) : null,
-      (detail.refunds ?? []).length ? jsxRuntimeExports.jsx(OpsTable, { head: ["Qaytarma", "Məbləğ", "Səbəb", "Kim"], empty: "",
+      h("div", { className: "ps-purchase-total" }, h("span", null, psText("Cəm")), h("b", null, formatMoney(detail.totalMinor ?? 0))),
+      (detail.payments ?? []).length ? jsxRuntimeExports.jsx(OpsTable, { head: [psText("Ödəniş"), psText("Üsul"), psText("Məbləğ"), psText("Kim")], empty: "",
+        rows: detail.payments.map((p) => [opsWhen(p.createdAt), (p.method === "cash" ? psText("Nağd") : p.method === "card" ? psText("Kart") : p.method === "mixed" ? psText("Qarışıq") : p.method) + (p.status === "canceled" ? psText(" (ləğv)") : ""), formatMoney(p.amountMinor ?? 0), p.userName || "—"]) }) : null,
+      (detail.refunds ?? []).length ? jsxRuntimeExports.jsx(OpsTable, { head: [psText("Qaytarma"), psText("Məbləğ"), psText("Səbəb"), psText("Kim")], empty: "",
         rows: detail.refunds.map((r) => [opsWhen(r.createdAt), formatMoney(r.amountMinor ?? 0), r.reason || "—", r.userName || "—"]) }) : null) }) : null,
 
-    edit ? jsxRuntimeExports.jsx(PsAdminDialog, { title: "Satış #" + edit.sale.number + " — düzəliş", onClose: () => setEdit(null), busy, children: h("div", { className: "space-y-3" },
+    edit ? jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Satış #") + edit.sale.number + psText(" — düzəliş"), onClose: () => setEdit(null), busy, children: h("div", { className: "space-y-3" },
       h("div", { className: "grid gap-2 sm:grid-cols-2" },
-        h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, "Ofisiant (qulluq edən)"),
+        h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, psText("Ofisiant (qulluq edən)")),
           h("select", { value: edit.waiterId, className: field, onChange: (e) => setEdit({ ...edit, waiterId: e.target.value }) },
             (edit.sale.waiters ?? []).map((w) => h("option", { key: w.id, value: w.id }, w.name)))),
-        h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, "Partnyor"),
+        h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, psText("Partnyor")),
           h("select", { value: edit.customerId, className: field, onChange: (e) => setEdit({ ...edit, customerId: e.target.value }) },
-            h("option", { value: "" }, "— Partnyorsuz —"),
+            h("option", { value: "" }, psText("— Partnyorsuz —")),
             (partners.some((p) => p.id === edit.sale.customerId) || !edit.sale.customerId ? [] : [{ id: edit.sale.customerId, name: edit.sale.customerName }]).concat(partners)
-              .map((p) => h("option", { key: p.id, value: p.id }, p.name + (p.kind === "employee" ? " (işçi)" : "")))))),
+              .map((p) => h("option", { key: p.id, value: p.id }, p.name + (p.kind === "employee" ? psText(" (işçi)") : "")))))),
       h("div", { className: "ps-recipe-rows" }, edit.lines.map((l, i) => h("div", { key: l.id, className: "ps-sale-edit-row" },
         h("span", { className: "ps-recipe-name" }, l.name),
-        h("label", { className: "ps-recipe-price" }, h("span", null, "Miqdar"),
+        h("label", { className: "ps-recipe-price" }, h("span", null, psText("Miqdar")),
           h("input", { inputMode: "numeric", value: l.qty, onChange: (e) => setEdit({ ...edit, lines: edit.lines.map((x, j) => (j === i ? { ...x, qty: e.target.value } : x)) }) })),
-        h("label", { className: "ps-recipe-price" }, h("span", null, "Qiymət (₼)"),
+        h("label", { className: "ps-recipe-price" }, h("span", null, psText("Qiymət (₼)")),
           h("input", { inputMode: "decimal", value: l.price, onChange: (e) => setEdit({ ...edit, lines: edit.lines.map((x, j) => (j === i ? { ...x, price: e.target.value } : x)) }) })),
-        h("button", { type: "button", className: "ps-recipe-remove", "aria-label": "Sil", title: "Bu məhsulu satışdan çıxar", onClick: () => setEdit({ ...edit, lines: edit.lines.map((x, j) => (j === i ? { ...x, qty: "0" } : x)) }) }, "×")))),
+        h("button", { type: "button", className: "ps-recipe-remove", "aria-label": psText("Sil"), title: psText("Bu məhsulu satışdan çıxar"), onClick: () => setEdit({ ...edit, lines: edit.lines.map((x, j) => (j === i ? { ...x, qty: "0" } : x)) }) }, "×")))),
       h("div", { className: "grid gap-2 sm:grid-cols-2" },
-        jsxRuntimeExports.jsx(OpsField, { label: "Endirim (₼)", value: edit.discount, onChange: (v) => setEdit({ ...edit, discount: v }), placeholder: "0.00" }),
-        jsxRuntimeExports.jsx(OpsField, { label: "Qeyd", value: edit.note, onChange: (v) => setEdit({ ...edit, note: v }) })),
-      h("div", { className: "ps-purchase-total" }, h("span", null, "Yeni cəm (təxmini)"), h("b", null, formatMoney(editTotal))),
-      h("p", { className: "text-xs text-muted" }, "Fərq partnyorun borcuna (satış borca idisə) və ya ödənişə yazılır; anbar da yeni miqdara görə düzəlir. Miqdarı 0 yazsanız məhsul satışdan çıxır."),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Endirim (₼)"), value: edit.discount, onChange: (v) => setEdit({ ...edit, discount: v }), placeholder: "0.00" }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Qeyd"), value: edit.note, onChange: (v) => setEdit({ ...edit, note: v }) })),
+      h("div", { className: "ps-purchase-total" }, h("span", null, psText("Yeni cəm (təxmini)")), h("b", null, formatMoney(editTotal))),
+      h("p", { className: "text-xs text-muted" }, psText("Fərq partnyorun borcuna (satış borca idisə) və ya ödənişə yazılır; anbar da yeni miqdara görə düzəlir. Miqdarı 0 yazsanız məhsul satışdan çıxır.")),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: saveEdit, children: "Yadda saxla" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setEdit(null), children: "İmtina" }))) }) : null,
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: saveEdit, children: psText("Yadda saxla") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setEdit(null), children: psText("İmtina") }))) }) : null,
 
-    ret ? jsxRuntimeExports.jsx(PsAdminDialog, { title: "Satış #" + ret.sale.number + " — geri qaytarma", onClose: () => setRet(null), busy, children: h("div", { className: "space-y-3" },
-      ret.pays.length > 1 ? h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, "Hansı ödənişdən"),
+    ret ? jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Satış #") + ret.sale.number + psText(" — geri qaytarma"), onClose: () => setRet(null), busy, children: h("div", { className: "space-y-3" },
+      ret.pays.length > 1 ? h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, psText("Hansı ödənişdən")),
         h("select", { value: ret.paymentId, className: field, onChange: (e) => setRet({ ...ret, paymentId: e.target.value }) },
-          ret.pays.map((p) => h("option", { key: p.id, value: p.id }, (p.method === "card" ? "Kart" : p.method === "cash" ? "Nağd" : "Qarışıq") + " · " + formatMoney(p.amountMinor ?? 0))))) : null,
+          ret.pays.map((p) => h("option", { key: p.id, value: p.id }, (p.method === "card" ? psText("Kart") : p.method === "cash" ? psText("Nağd") : psText("Qarışıq")) + " · " + formatMoney(p.amountMinor ?? 0))))) : null,
       ret.lines.length ? h("div", { className: "ps-recipe-rows" }, ret.lines.map((l, i) => h("div", { key: l.id, className: "ps-sale-return-row" },
-        h("span", { className: "ps-recipe-name" }, l.name, h("small", null, " · ən çox " + l.max)),
+        h("span", { className: "ps-recipe-name" }, l.name, h("small", null, psText(" · ən çox ") + l.max)),
         h("span", { className: "ps-qty-stepper" },
           h("button", { type: "button", onClick: () => setRet({ ...ret, lines: ret.lines.map((x, j) => (j === i ? { ...x, qty: Math.max(0, x.qty - 1) } : x)) }) }, "−"),
           h("b", null, String(l.qty)),
           h("button", { type: "button", onClick: () => setRet({ ...ret, lines: ret.lines.map((x, j) => (j === i ? { ...x, qty: Math.min(x.max, x.qty + 1) } : x)) }) }, "+")),
         h("b", { className: "ps-recipe-cost" }, formatMoney(l.qty * l.unit))))) : null,
-      !ret.lines.some((l) => l.qty > 0) ? jsxRuntimeExports.jsx(OpsField, { label: "Və ya məbləğlə (₼)", value: ret.amount, onChange: (v) => setRet({ ...ret, amount: v }), placeholder: "0.00" }) : null,
-      h("div", { className: "flex flex-wrap gap-2" }, PS_REFUND_REASONS.map((k) => chip(k, k, ret.reason, (v) => setRet({ ...ret, reason: v })))),
-      ret.reason === "Digər" ? jsxRuntimeExports.jsx(OpsField, { label: "Səbəb", value: ret.custom, onChange: (v) => setRet({ ...ret, custom: v }) }) : null,
-      h("div", { className: "ps-purchase-total" }, h("span", null, "Müştəriyə qaytarılır"), h("b", null, formatMoney(ret.lines.some((l) => l.qty > 0) ? retTotal : opsMinor(ret.amount || "0")))),
+      !ret.lines.some((l) => l.qty > 0) ? jsxRuntimeExports.jsx(OpsField, { label: psText("Və ya məbləğlə (₼)"), value: ret.amount, onChange: (v) => setRet({ ...ret, amount: v }), placeholder: "0.00" }) : null,
+      h("div", { className: "flex flex-wrap gap-2" }, PS_REFUND_REASONS.map((k) => chip(k, psText(k), ret.reason, (v) => setRet({ ...ret, reason: v })))),
+      ret.reason === "Digər" ? jsxRuntimeExports.jsx(OpsField, { label: psText("Səbəb"), value: ret.custom, onChange: (v) => setRet({ ...ret, custom: v }) }) : null,
+      h("div", { className: "ps-purchase-total" }, h("span", null, psText("Müştəriyə qaytarılır")), h("b", null, formatMoney(ret.lines.some((l) => l.qty > 0) ? retTotal : opsMinor(ret.amount || "0")))),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: saveReturn, children: "Qaytar" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setRet(null), children: "İmtina" }))) }) : null,
+        jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: saveReturn, children: psText("Qaytar") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setRet(null), children: psText("İmtina") }))) }) : null,
 
-    del ? jsxRuntimeExports.jsx(PsAdminDialog, { title: "Satış #" + del.sale.number + " silinsin?", onClose: () => setDel(null), busy, children: h("div", { className: "space-y-3" },
-      h("p", { className: "text-sm text-muted" }, formatMoney(del.sale.totalMinor ?? 0) + " — ödəniş kassadan çıxır, partnyor borcu silinir, məhsullar anbara qayıdır. Qaimə \"Silinənlər\"də qalır."),
-      jsxRuntimeExports.jsx(OpsField, { label: "Səbəb", value: del.reason, onChange: (v) => setDel({ ...del, reason: v }), placeholder: "məs. səhv vurulub, test satışı" }),
+    del ? jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Satış #") + del.sale.number + psText(" silinsin?"), onClose: () => setDel(null), busy, children: h("div", { className: "space-y-3" },
+      h("p", { className: "text-sm text-muted" }, formatMoney(del.sale.totalMinor ?? 0) + psText(" — ödəniş kassadan çıxır, partnyor borcu silinir, məhsullar anbara qayıdır. Qaimə \"Silinənlər\"də qalır.")),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Səbəb"), value: del.reason, onChange: (v) => setDel({ ...del, reason: v }), placeholder: psText("məs. səhv vurulub, test satışı") }),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: saveDelete, children: "Sil" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setDel(null), children: "İmtina" }))) }) : null);
+        jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: saveDelete, children: psText("Sil") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setDel(null), children: psText("İmtina") }))) }) : null);
 }
 
 function OpsPartners() {
@@ -26778,13 +27715,13 @@ function OpsPartners() {
   const sum = (key) => shown.reduce((t, r) => t + (Number(r[key]) || 0), 0);
 
   const save = async () => {
-    if (!form.name.trim()) { toast("Ad tələb olunur", "danger"); return; }
+    if (!form.name.trim()) { toast(psText("Ad tələb olunur"), "danger"); return; }
     if (form.type === "supplier") {
       const ok = await run(window.pos.suppliers.save({ ...(form.id ? { id: form.id } : {}), name: form.name.trim(), phone: form.phone.trim(), contact: (form.contact || "").trim() }), form.id ? "Saxlanıldı" : "Partnyor əlavə olundu");
       if (ok) setForm(null);
       return;
     }
-    if (form.type === "employee" && !psStockInputValid(form.salary || "0", { empty: true })) { toast("Maaşı düzgün yazın", "danger"); return; }
+    if (form.type === "employee" && !psStockInputValid(form.salary || "0", { empty: true })) { toast(psText("Maaşı düzgün yazın"), "danger"); return; }
     const ok = await run(window.pos.guests.save({
       ...(form.id ? { id: form.id } : {}), name: form.name.trim(), phone: form.phone.trim(),
       kind: form.type, salaryMinor: form.type === "employee" ? opsMinor(form.salary || "0") : 0, objectId: form.objectId || ""
@@ -26801,7 +27738,7 @@ function OpsPartners() {
     else void run(window.pos.guests.deactivate(r.id), "Silindi");
   };
   const edit = (r) => setForm({ id: r.id, type: r.type, name: r.name, phone: r.phone, contact: r.contact || "", salary: ((r.salaryMinor ?? 0) / 100).toFixed(2), objectId: r.objectId });
-  const kindLabel = (r, e) => e.kind === "payment" ? "Ödəniş" : e.kind === "adjustment" ? "Düzəliş" : (e.amountMinor ?? 0) < 0 ? (r.src === "supplier" ? "Qaytarma / silinmə" : "Qaytarma / azalma") : r.src === "supplier" ? "Alış (borc)" : "Borc";
+  const kindLabel = (r, e) => e.kind === "payment" ? psText("Ödəniş") : e.kind === "adjustment" ? psText("Düzəliş") : (e.amountMinor ?? 0) < 0 ? (r.src === "supplier" ? psText("Qaytarma / silinmə") : "Qaytarma / azalma") : r.src === "supplier" ? psText("Alış (borc)") : psText("Borc");
 
   return h("div", { className: "space-y-4" },
     h("div", { className: "ps-stock-metrics" },
@@ -26809,86 +27746,86 @@ function OpsPartners() {
       psMetric("Bizə borclu", formatMoney(sum("owesUs")), shown.filter((r) => r.owesUs > 0).length + " partnyor", sum("owesUs") > 0 ? "var(--ps-danger)" : null),
       psMetric("Təchizatçılara borcumuz", formatMoney(sum("weOwe")), shown.filter((r) => r.weOwe > 0).length + " təchizatçı", sum("weOwe") > 0 ? "var(--ps-danger)" : null)),
     h("div", { className: "flex flex-wrap items-center gap-2" },
-      [["all", "Hamısı"], ["supplier", "Təchizatçı"], ["customer", "Müştəri"]].map(([k, l]) =>
+      [["all", psText("Hamısı")], ["supplier", psText("Təchizatçı")], ["customer", psText("Müştəri")]].map(([k, l]) =>
         h("button", { key: k, type: "button", "aria-pressed": type === k, className: "ps-period-chip" + (type === k ? " is-on" : ""), onClick: () => setType(k) }, l + " (" + count(k) + ")")),
       psObjectFilter(objects, objectId, setObjectId),
-      h("input", { value: query, placeholder: "Axtar: ad / telefon", onChange: (e) => setQuery(e.target.value), className: "min-h-10 rounded-xl border border-hairline bg-elevated px-3 text-sm text-cream" }),
+      h("input", { value: query, placeholder: psText("Axtar: ad / telefon"), onChange: (e) => setQuery(e.target.value), className: "min-h-10 rounded-xl border border-hairline bg-elevated px-3 text-sm text-cream" }),
       h("span", { className: "ml-auto" }),
-      jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ type: type === "all" ? "customer" : type, name: "", phone: "", contact: "", salary: "", objectId }), children: "+ Yeni partnyor" })),
+      jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ type: type === "all" ? "customer" : type, name: "", phone: "", contact: "", salary: "", objectId }), children: psText("+ Yeni partnyor") })),
 
     jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Partnyor", "Tip", "Obyekt", "Telefon", "Borc", ""],
-      empty: "Bu seçimdə partnyor yoxdur",
+      head: [psText("Partnyor"), psText("Tip"), psText("Obyekt"), psText("Telefon"), psText("Borc"), ""],
+      empty: psText("Bu seçimdə partnyor yoxdur"),
       rows: shown.map((r) => [
         h("span", { className: "font-medium text-cream" }, r.name, r.contact ? h("small", { className: "ml-1 text-muted" }, "· " + r.contact) : null),
         PS_PARTNER_TYPES[r.type],
         objectName(r.objectId) || "—",
         r.phone || "—",
-        r.weOwe > 0 ? h("span", { style: { color: "var(--ps-danger)", fontWeight: 600 } }, "Borcumuz " + formatMoney(r.weOwe))
-          : r.owesUs > 0 ? h("span", { style: { color: "var(--ps-danger)", fontWeight: 600 } }, "Bizə borc " + formatMoney(r.owesUs))
-          : r.weOwe < 0 ? h("span", { style: { color: "var(--ps-ok)" } }, "Avans " + formatMoney(-r.weOwe)) : formatMoney(0),
+        r.weOwe > 0 ? h("span", { style: { color: "var(--ps-danger)", fontWeight: 600 } }, psText("Borcumuz ") + formatMoney(r.weOwe))
+          : r.owesUs > 0 ? h("span", { style: { color: "var(--ps-danger)", fontWeight: 600 } }, psText("Bizə borc ") + formatMoney(r.owesUs))
+          : r.weOwe < 0 ? h("span", { style: { color: "var(--ps-ok)" } }, psText("Avans ") + formatMoney(-r.weOwe)) : formatMoney(0),
         h("span", { className: "flex flex-wrap gap-1" },
-          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void openLedger(r), children: "Hesab" }),
-          r.owesUs > 0 && hasPermission("customers.credit") ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setAsk({ person: r.raw, value: "" }), children: "Borcu al" }) : null,
-          r.weOwe > 0 && hasPermission("suppliers.pay") ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => setPay({ row: r, value: "", note: "" }), children: "Ödə" }) : null,
-          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => edit(r), children: "Redaktə" }),
-          jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void remove(r), children: "Sil" }))
+          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void openLedger(r), children: psText("Hesab") }),
+          r.owesUs > 0 && hasPermission("customers.credit") ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setAsk({ person: r.raw, value: "" }), children: psText("Borcu al") }) : null,
+          r.weOwe > 0 && hasPermission("suppliers.pay") ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => setPay({ row: r, value: "", note: "" }), children: psText("Ödə") }) : null,
+          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => edit(r), children: psText("Redaktə") }),
+          jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: () => void remove(r), children: psText("Sil") }))
       ])
     }),
 
     documentEdit ? jsxRuntimeExports.jsx(PsDocumentEdit,{row:documentEdit,onClose:()=>setDocumentEdit(null),onSaved:async()=>{await reload();if(ledger)await openLedger(ledger.row);}}) : null,
     ledger ? h("section", { className: "space-y-3 rounded-2xl border border-hairline bg-elevated p-4" },
       h("div", { className: "flex items-center justify-between gap-3" },
-        h("p", { className: "text-sm font-semibold text-cream" }, ledger.row.name + " — hesab · " + (ledger.row.src === "supplier" ? "borcumuz " + formatMoney(ledger.row.weOwe) : "borc " + formatMoney(ledger.row.owesUs))),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setLedger(null), children: "Bağla" })),
-      jsxRuntimeExports.jsx(OpsTable, { head: ["Tarix", "Növ", "Məbləğ", "Qeyd"], empty: "Hərəkət yoxdur",
+        h("p", { className: "text-sm font-semibold text-cream" }, ledger.row.name + psText(" — hesab · ") + (ledger.row.src === "supplier" ? psText("borcumuz ") + formatMoney(ledger.row.weOwe) : psText("borc ") + formatMoney(ledger.row.owesUs))),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setLedger(null), children: psText("Bağla") })),
+      jsxRuntimeExports.jsx(OpsTable, { head: [psText("Tarix"), psText("Növ"), psText("Məbləğ"), psText("Qeyd")], empty: psText("Hərəkət yoxdur"),
         rows: ledger.rows.map((e) => [opsWhen(e.createdAt), psH("span", null, kindLabel(ledger.row, e), e.kind === "payment" ? jsxRuntimeExports.jsx(OpsButton,{tone:"quiet",onClick:async()=>{const r=await psBusinessCall("documents");if(!r.success)return toast(r.error.message,"danger");const row=(r.data.documents||[]).find(d=>d.id===e.id);setDocumentEdit({...e,...row,type:ledger.row.src==="supplier"?"supplier":"customer",name:ledger.row.name});},children:psAdminText("Düzəliş","Düzenle","Edit")}) : null),
           h("span", { style: { color: e.kind === "charge" && (e.amountMinor ?? 0) > 0 ? "var(--ps-danger)" : "var(--ps-ok)", fontWeight: 600 } }, formatMoney(Math.abs(e.amountMinor ?? 0))),
           [e.orderNumber ? "#" + e.orderNumber : "", e.note || ""].filter(Boolean).join(" · ") || "—"]) })) : null,
 
-    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: form.id ? "Partnyoru redaktə et" : "Yeni partnyor", onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
+    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: form.id ? psText("Partnyoru redaktə et") : psText("Yeni partnyor"), onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
       h("label", { className: "block text-sm" },
-        h("span", { className: "text-xs uppercase tracking-wide text-faint" }, "Partnyorun tipi"),
+        h("span", { className: "text-xs uppercase tracking-wide text-faint" }, psText("Partnyorun tipi")),
         h("select", { value: form.type, disabled: Boolean(form.id), className: field, onChange: (e) => setForm({ ...form, type: e.target.value }) },
           Object.entries(PS_PARTNER_TYPES).filter(([k]) => k!=="employee" && (k === "supplier" ? canSuppliers : canPeople)).map(([k, l]) => h("option", { key: k, value: k }, l)))),
       h("div", { className: "grid gap-2 sm:grid-cols-2" },
-        jsxRuntimeExports.jsx(OpsField, { label: "Ad", value: form.name, onChange: (v) => setForm({ ...form, name: v }) }),
-        jsxRuntimeExports.jsx(OpsField, { label: "Telefon", value: form.phone, onChange: (v) => setForm({ ...form, phone: v }) }),
-        form.type === "employee" ? jsxRuntimeExports.jsx(OpsField, { label: "Aylıq maaş (₼)", value: form.salary, onChange: (v) => setForm({ ...form, salary: v }), placeholder: "0.00" }) : null,
-        form.type === "supplier" ? jsxRuntimeExports.jsx(OpsField, { label: "Əlaqədar şəxs", value: form.contact, onChange: (v) => setForm({ ...form, contact: v }) }) : null,
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Ad"), value: form.name, onChange: (v) => setForm({ ...form, name: v }) }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Telefon"), value: form.phone, onChange: (v) => setForm({ ...form, phone: v }) }),
+        form.type === "employee" ? jsxRuntimeExports.jsx(OpsField, { label: psText("Aylıq maaş (₼)"), value: form.salary, onChange: (v) => setForm({ ...form, salary: v }), placeholder: "0.00" }) : null,
+        form.type === "supplier" ? jsxRuntimeExports.jsx(OpsField, { label: psText("Əlaqədar şəxs"), value: form.contact, onChange: (v) => setForm({ ...form, contact: v }) }) : null,
         form.type !== "supplier" && objects.length ? h("label", { className: "block text-sm" },
-          h("span", { className: "text-xs uppercase tracking-wide text-faint" }, form.type === "employee" ? "Hansı obyektdə işləyir" : "Obyekt"),
+          h("span", { className: "text-xs uppercase tracking-wide text-faint" }, form.type === "employee" ? psText("Hansı obyektdə işləyir") : psText("Obyekt")),
           h("select", { value: form.objectId || "", className: field, onChange: (e) => setForm({ ...form, objectId: e.target.value }) },
-            h("option", { value: "" }, "— Seçilməyib —"), objects.map((o) => h("option", { key: o.id, value: o.id }, o.name)))) : null),
-      form.type === "employee" ? h("p", { className: "text-xs text-muted" }, "İşçinin (və ailəsinin) yeməkləri sifarişdə onun adına borc yazılır və Maaşlar bölməsində maaşından çıxılır.") : null,
+            h("option", { value: "" }, psText("— Seçilməyib —")), objects.map((o) => h("option", { key: o.id, value: o.id }, o.name)))) : null),
+      form.type === "employee" ? h("p", { className: "text-xs text-muted" }, psText("İşçinin (və ailəsinin) yeməkləri sifarişdə onun adına borc yazılır və Maaşlar bölməsində maaşından çıxılır.")) : null,
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void save(), children: "Yadda saxla" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setForm(null), children: "İmtina" }))) }) : null,
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void save(), children: psText("Yadda saxla") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setForm(null), children: psText("İmtina") }))) }) : null,
 
-    ask ? jsxRuntimeExports.jsx(PsAdminDialog, { title: ask.person.name + " — borcu al", onClose: () => setAsk(null), busy, children: h("div", { className: "space-y-3" },
-      h("p", { className: "text-xs text-muted" }, "Cari borc: " + formatMoney(ask.person.debtMinor ?? 0)),
-      jsxRuntimeExports.jsx(OpsField, { label: "Məbləğ (₼)", value: ask.value, onChange: (v) => setAsk({ ...ask, value: v }) }),
-      jsxRuntimeExports.jsx(PsAccountSelect, { value: ask.accountId, onChange: (v) => setAsk((p) => (p ? { ...p, accountId: v } : p)), label: "Pul hansı kassaya girir" }),
+    ask ? jsxRuntimeExports.jsx(PsAdminDialog, { title: ask.person.name + psText(" — borcu al"), onClose: () => setAsk(null), busy, children: h("div", { className: "space-y-3" },
+      h("p", { className: "text-xs text-muted" }, psText("Cari borc: ") + formatMoney(ask.person.debtMinor ?? 0)),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Məbləğ (₼)"), value: ask.value, onChange: (v) => setAsk({ ...ask, value: v }) }),
+      jsxRuntimeExports.jsx(PsAccountSelect, { value: ask.accountId, onChange: (v) => setAsk((p) => (p ? { ...p, accountId: v } : p)), label: psText("Pul hansı kassaya girir") }),
       h("div", { className: "flex gap-2" },
         jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => {
-          if (!psStockInputValid(ask.value) || opsMinor(ask.value) <= 0) { toast("Düzgün məbləğ yazın", "danger"); return; }
+          if (!psStockInputValid(ask.value) || opsMinor(ask.value) <= 0) { toast(psText("Düzgün məbləğ yazın"), "danger"); return; }
           void run(window.pos.guests.payDebt({ customerId: ask.person.id, amountMinor: opsMinor(ask.value), accountId: ask.accountId || "" }), "Ödəniş qəbul edildi").then((ok) => { if (ok) setAsk(null); });
-        }, children: "Təsdiq et" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setAsk(null), children: "Bağla" }))) }) : null,
+        }, children: psText("Təsdiq et") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setAsk(null), children: psText("Bağla") }))) }) : null,
 
-    pay ? jsxRuntimeExports.jsx(PsAdminDialog, { title: pay.row.name + " — ödəniş", onClose: () => setPay(null), busy, children: h("div", { className: "space-y-3" },
-      h("p", { className: "text-xs text-muted" }, "Borcumuz: " + formatMoney(pay.row.weOwe) + ". Bir hissəsini ödəsəniz, qalanı borc olaraq qalır."),
+    pay ? jsxRuntimeExports.jsx(PsAdminDialog, { title: pay.row.name + psText(" — ödəniş"), onClose: () => setPay(null), busy, children: h("div", { className: "space-y-3" },
+      h("p", { className: "text-xs text-muted" }, psText("Borcumuz: ") + formatMoney(pay.row.weOwe) + ". Bir hissəsini ödəsəniz, qalanı borc olaraq qalır."),
       h("div", { className: "grid gap-2 sm:grid-cols-2" },
-        jsxRuntimeExports.jsx(OpsField, { label: "Məbləğ (₼)", value: pay.value, onChange: (v) => setPay({ ...pay, value: v }), placeholder: "0.00" }),
-        jsxRuntimeExports.jsx(OpsField, { label: "Qeyd", value: pay.note, onChange: (v) => setPay({ ...pay, note: v }) })),
-      jsxRuntimeExports.jsx(PsAccountSelect, { value: pay.accountId, onChange: (v) => setPay((p) => (p ? { ...p, accountId: v } : p)), label: "Hansı kassadan ödənilir" }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Məbləğ (₼)"), value: pay.value, onChange: (v) => setPay({ ...pay, value: v }), placeholder: "0.00" }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Qeyd"), value: pay.note, onChange: (v) => setPay({ ...pay, note: v }) })),
+      jsxRuntimeExports.jsx(PsAccountSelect, { value: pay.accountId, onChange: (v) => setPay((p) => (p ? { ...p, accountId: v } : p)), label: psText("Hansı kassadan ödənilir") }),
       h("div", { className: "flex gap-2" },
         jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => {
-          if (!psStockInputValid(pay.value) || opsMinor(pay.value) <= 0) { toast("Məbləği yazın", "danger"); return; }
-          if (opsMinor(pay.value) > pay.row.weOwe) { toast("Ödəniş borcdan çox ola bilməz", "danger"); return; }
+          if (!psStockInputValid(pay.value) || opsMinor(pay.value) <= 0) { toast(psText("Məbləği yazın"), "danger"); return; }
+          if (opsMinor(pay.value) > pay.row.weOwe) { toast(psText("Ödəniş borcdan çox ola bilməz"), "danger"); return; }
           void run(window.pos.suppliers.pay({ supplierId: pay.row.id, amountMinor: opsMinor(pay.value), accountId: pay.accountId || "", note: pay.note.trim() }), "Ödəniş qeyd olundu").then((ok) => { if (ok) setPay(null); });
-        }, children: "Ödə" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setPay(null), children: "İmtina" }))) }) : null,
+        }, children: psText("Ödə") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setPay(null), children: psText("İmtina") }))) }) : null,
     confirmDialog);
 }
 
@@ -26919,13 +27856,13 @@ function PsOriginalSalary() {
 
   const pay = () => {
     const amount = ask.kind === "note" ? 0 : opsMinor(ask.value);
-    if (ask.kind !== "note" && (!psStockInputValid(ask.value) || amount <= 0)) { toast("Məbləği yazın", "danger"); return; }
-    if (ask.kind === "note" && !ask.note.trim()) { toast("Qeydi yazın", "danger"); return; }
+    if (ask.kind !== "note" && (!psStockInputValid(ask.value) || amount <= 0)) { toast(psText("Məbləği yazın"), "danger"); return; }
+    if (ask.kind === "note" && !ask.note.trim()) { toast(psText("Qeydi yazın"), "danger"); return; }
     void run(window.pos.salary.pay({ customerId: ask.row.id, month, kind: ask.kind, amountMinor: amount, note: ask.note.trim(), accountId: ask.kind !== "note" ? ask.accountId || "" : "" },
       { idempotencyKey: newIdempotencyKey() }), "Saxlanıldı").then((ok) => { if (ok) { setAsk(null); window.dispatchEvent(new Event("ps:salary-document-changed")); } });
   };
   const saveSalary = (row) => {
-    if (!psStockInputValid(ask.value) ) { toast("Maaşı düzgün yazın", "danger"); return; }
+    if (!psStockInputValid(ask.value) ) { toast(psText("Maaşı düzgün yazın"), "danger"); return; }
     void run(window.pos.guests.save({ id: row.id, name: row.name, phone: row.phone || "", kind: "employee", salaryMinor: opsMinor(ask.value) }), "Maaş yeniləndi").then((ok) => { if (ok) setAsk(null); });
   };
   const shownRows = rows.filter((r) => !salaryObject || r.objectId === salaryObject);
@@ -26939,38 +27876,38 @@ function PsOriginalSalary() {
           h("p", { className: "mt-2 text-2xl font-bold tracking-tight text-cream" }, formatMoney(v)),
           h("p", { className: "mt-1 text-[11px] text-muted" }, month)))),
     h("div", { className: "flex flex-wrap items-center gap-2" },
-      h("label", { className: "text-sm text-muted" }, "Ay: ",
+      h("label", { className: "text-sm text-muted" }, psText("Ay: "),
         h("input", { type: "month", value: month, onChange: (e) => e.target.value && setMonth(e.target.value), className: "ml-1 rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream" })),
       psObjectFilter(salaryObjects, salaryObject, setSalaryObject),
-      h("small", { className: "text-muted" }, "Yeni ay başlayanda hər işçinin qarşısında yenə tam maaş görünür.")),
+      h("small", { className: "text-muted" }, psText("Yeni ay başlayanda hər işçinin qarşısında yenə tam maaş görünür."))),
     jsxRuntimeExports.jsx(OpsTable, {
-      head: ["İşçi", "Obyekt", "Aylıq maaş", "Ödənilib", "Yeməklər", "Qalıq", ""],
-      empty: "İşçi yoxdur — İşçi siyahısı vərəqində əməkdaş yaradın.",
+      head: [psText("İşçi"), psText("Obyekt"), psText("Aylıq maaş"), psText("Ödənilib"), psText("Yeməklər"), psText("Qalıq"), ""],
+      empty: psText("İşçi yoxdur — İşçi siyahısı vərəqində əməkdaş yaradın."),
       rows: shownRows.map((r) => [
-        h("span", { className: "font-medium text-cream" }, r.name, r.settled ? h("span", { className: "ml-2 rounded-md px-1.5 py-0.5 text-[10px] font-semibold", style: { background: "#e7f5ee", color: "var(--ps-ok)" } }, "Ödənilib") : null),
+        h("span", { className: "font-medium text-cream" }, r.name, r.settled ? h("span", { className: "ml-2 rounded-md px-1.5 py-0.5 text-[10px] font-semibold", style: { background: "#e7f5ee", color: "var(--ps-ok)" } }, psText("Ödənilib")) : null),
         (salaryObjects.find((o) => o.id === r.objectId) || {}).name || "—",
         h("button", { type: "button", className: "ps-link-btn", onClick: () => setAsk({ row: r, kind: "salary", value: ((r.salaryMinor ?? 0) / 100).toFixed(2) }) }, formatMoney(r.salaryMinor ?? 0)),
         formatMoney(r.paidMinor ?? 0),
         formatMoney(r.mealsMinor ?? 0),
         h("b", { style: { color: (r.remainingMinor ?? 0) > 0 ? "var(--ps-danger)" : "var(--ps-ok)" } }, formatMoney(r.remainingMinor ?? 0)),
         h("span", { className: "flex flex-wrap gap-1" },
-          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy || r.settled, onClick: () => setAsk({ row: r, kind: "advance", value: "", note: "", fromCash: true }), children: "Avans" }),
-          jsxRuntimeExports.jsx(OpsButton, { disabled: busy || r.settled, onClick: () => setAsk({ row: r, kind: "full", value: ((r.remainingMinor ?? 0) / 100).toFixed(2), note: "", fromCash: true }), children: "Tam ödəniş" }))
+          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy || r.settled, onClick: () => setAsk({ row: r, kind: "advance", value: "", note: "", fromCash: true }), children: psText("Avans") }),
+          jsxRuntimeExports.jsx(OpsButton, { disabled: busy || r.settled, onClick: () => setAsk({ row: r, kind: "full", value: ((r.remainingMinor ?? 0) / 100).toFixed(2), note: "", fromCash: true }), children: psText("Tam ödəniş") }))
       ])
     }),
     ask ? jsxRuntimeExports.jsx(PsAdminDialog, {
-      title: ask.row.name + " — " + (ask.kind === "salary" ? "aylıq maaş" : kindLabel[ask.kind]), onClose: () => setAsk(null), busy,
+      title: ask.row.name + " — " + (ask.kind === "salary" ? psText("aylıq maaş") : kindLabel[ask.kind]), onClose: () => setAsk(null), busy,
       children: h("div", { className: "space-y-3" },
         ask.kind === "salary"
-          ? jsxRuntimeExports.jsx(OpsField, { label: "Aylıq maaş (₼)", value: ask.value, onChange: (v) => setAsk({ ...ask, value: v }) })
+          ? jsxRuntimeExports.jsx(OpsField, { label: psText("Aylıq maaş (₼)"), value: ask.value, onChange: (v) => setAsk({ ...ask, value: v }) })
           : h("div", { className: "space-y-2" },
-              ask.kind === "full" ? h("p", { className: "text-xs text-muted" }, "Maaş " + formatMoney(ask.row.salaryMinor ?? 0) + " − ödənilib " + formatMoney(ask.row.paidMinor ?? 0) + " − yeməklər " + formatMoney(ask.row.mealsMinor ?? 0) + ". Yemək borcu maaşdan tutulmuş sayılır.") : null,
-              ask.kind !== "note" ? jsxRuntimeExports.jsx(OpsField, { label: "Məbləğ (₼)", value: ask.value, onChange: (v) => setAsk({ ...ask, value: v }) }) : null,
-              jsxRuntimeExports.jsx(OpsField, { label: "Qeyd", value: ask.note, onChange: (v) => setAsk({ ...ask, note: v }) }),
-              ask.kind !== "note" ? jsxRuntimeExports.jsx(PsAccountSelect, { value: ask.accountId, onChange: (v) => setAsk((p) => (p ? { ...p, accountId: v } : p)), label: "Hansı kassadan / xəzinədən ödənilir" }) : null),
+              ask.kind === "full" ? h("p", { className: "text-xs text-muted" }, psText("Maaş ") + formatMoney(ask.row.salaryMinor ?? 0) + psText(" − ödənilib ") + formatMoney(ask.row.paidMinor ?? 0) + psText(" − yeməklər ") + formatMoney(ask.row.mealsMinor ?? 0) + ". Yemək borcu maaşdan tutulmuş sayılır.") : null,
+              ask.kind !== "note" ? jsxRuntimeExports.jsx(OpsField, { label: psText("Məbləğ (₼)"), value: ask.value, onChange: (v) => setAsk({ ...ask, value: v }) }) : null,
+              jsxRuntimeExports.jsx(OpsField, { label: psText("Qeyd"), value: ask.note, onChange: (v) => setAsk({ ...ask, note: v }) }),
+              ask.kind !== "note" ? jsxRuntimeExports.jsx(PsAccountSelect, { value: ask.accountId, onChange: (v) => setAsk((p) => (p ? { ...p, accountId: v } : p)), label: psText("Hansı kassadan / xəzinədən ödənilir") }) : null),
         h("div", { className: "flex gap-2" },
-          jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => (ask.kind === "salary" ? saveSalary(ask.row) : pay()), children: "Təsdiq et" }),
-          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setAsk(null), children: "Bağla" })))
+          jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => (ask.kind === "salary" ? saveSalary(ask.row) : pay()), children: psText("Təsdiq et") }),
+          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setAsk(null), children: psText("Bağla") })))
     }) : null);
 }
 
@@ -27002,7 +27939,7 @@ function OpsExpenses() {
   for (const m of shown) byKind.set(m.reason || "Digər", (byKind.get(m.reason || "Digər") || 0) + (Number(m.amountMinor) || 0));
 
   const save = () => {
-    if (!psStockInputValid(form.value) || opsMinor(form.value) <= 0) { toast("Məbləği yazın", "danger"); return; }
+    if (!psStockInputValid(form.value) || opsMinor(form.value) <= 0) { toast(psText("Məbləği yazın"), "danger"); return; }
     const reason = form.kind === "Digər" && form.custom.trim() ? form.custom.trim() : form.kind;
     void run(window.pos.cash.movement({ kind: "expense", amountMinor: opsMinor(form.value), reason, note: form.note.trim(), accountId: form.accountId || "" }, { idempotencyKey: newIdempotencyKey() }), "Xərc yazıldı")
       .then((ok) => { if (ok) setForm(null); });
@@ -27011,41 +27948,41 @@ function OpsExpenses() {
   return h("div", { className: "space-y-4" },
     h("div", { className: "ps-stock-metrics" },
       h("div", { className: "ps-stock-metric" },
-        h("p", { className: "text-[10px] font-semibold uppercase tracking-[0.09em] text-faint" }, "Cəmi xərc"),
+        h("p", { className: "text-[10px] font-semibold uppercase tracking-[0.09em] text-faint" }, psText("Cəmi xərc")),
         h("p", { className: "mt-2 text-2xl font-bold tracking-tight", style: { color: "var(--ps-danger)" } }, formatMoney(total)),
-        h("p", { className: "mt-1 text-[11px] text-muted" }, shown.length + " xərc")),
+        h("p", { className: "mt-1 text-[11px] text-muted" }, shown.length + psText(" xərc"))),
       ...[...byKind].map(([k, v]) => h("div", { key: k, className: "ps-stock-metric" },
         h("p", { className: "text-[10px] font-semibold uppercase tracking-[0.09em] text-faint" }, k),
         h("p", { className: "mt-2 text-2xl font-bold tracking-tight text-cream" }, formatMoney(v)),
-        h("p", { className: "mt-1 text-[11px] text-muted" }, "Kateqoriya")))),
+        h("p", { className: "mt-1 text-[11px] text-muted" }, psText("Kateqoriya"))))),
     h("div", { className: "flex flex-wrap items-center gap-2" },
       psRangeBar(rg),
       psSearchBox(expenseQ, setExpenseQ, "Axtar: səbəb / qeyd / kassa"),
       psObjectFilter(expenseObjects, expenseObject, setExpenseObject),
       h("select",{className:psSelectCls,value:expenseAccount,onChange:e=>setExpenseAccount(e.target.value)},h("option",{value:""},psAdminText("Bütün kassalar","Tüm kasalar","All tills")),(expenseAcc?.accounts||[]).map(a=>h("option",{key:a.id,value:a.id},a.name))),
       h("select",{className:psSelectCls,value:expenseKind,onChange:e=>setExpenseKind(e.target.value)},h("option",{value:""},psAdminText("Bütün tiplər","Tüm türler","All types")),[...new Set(rows.map(r=>r.reason))].map(k=>h("option",{key:k,value:k},k))),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void psExcel("xercler", "Xərclər", [["Tarix", "Kateqoriya", "Kassa", "Obyekt", "Məbləğ (₼)", "Qeyd"], ...shown.map((m) => [opsWhen(m.createdAt), m.reason || "", m.accountName || "", m.objectName || "", psAzn(m.amountMinor), m.note || ""]), ["", "", "", "CƏMİ", psAzn(total), ""]]), children: "Excel" }),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void psExcel("xercler", "Xərclər", [["Tarix", "Kateqoriya", "Kassa", "Obyekt", "Məbləğ (₼)", "Qeyd"], ...shown.map((m) => [opsWhen(m.createdAt), m.reason || "", m.accountName || "", m.objectName || "", psAzn(m.amountMinor), m.note || ""]), ["", "", "", "CƏMİ", psAzn(total), ""]]), children: psText("Excel") }),
       h("span", { className: "ml-auto" }),
-      jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ kind: "Bazarlıq", custom: "", value: "", note: "" }), children: "+ Xərc" })),
+      jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ kind: "Bazarlıq", custom: "", value: "", note: "" }), children: psText("+ Xərc") })),
     jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Tarix", "Kateqoriya", "Kassa / obyekt", "Məbləğ", "Qeyd", ""],
-      empty: "Bu dövrdə xərc yoxdur",
-      rows: shown.map((m) => [opsWhen(m.createdAt), m.reason || "—", [m.accountName, m.objectName].filter(Boolean).join(" · ") || "—", h("b", { style: { color: "var(--ps-danger)" } }, formatMoney(m.amountMinor ?? 0)), m.note || "—",jsxRuntimeExports.jsx(OpsButton,{tone:"quiet",onClick:()=>setDocEdit({...m,type:"expense"}),children:psAdminText("Düzəliş","Düzenle","Edit")}),jsxRuntimeExports.jsx(OpsButton,{tone:"danger",disabled:busy,onClick:()=>setVoidExpense({...m,type:"expense"}),children:"Ləğv et"})])
+      head: [psText("Tarix"), psText("Kateqoriya"), psText("Kassa / obyekt"), psText("Məbləğ"), psText("Qeyd"), ""],
+      empty: psText("Bu dövrdə xərc yoxdur"),
+      rows: shown.map((m) => [opsWhen(m.createdAt), m.reason || "—", [m.accountName, m.objectName].filter(Boolean).join(" · ") || "—", h("b", { style: { color: "var(--ps-danger)" } }, formatMoney(m.amountMinor ?? 0)), m.note || "—",jsxRuntimeExports.jsx(OpsButton,{tone:"quiet",onClick:()=>setDocEdit({...m,type:"expense"}),children:psAdminText("Düzəliş","Düzenle","Edit")}),jsxRuntimeExports.jsx(OpsButton,{tone:"danger",disabled:busy,onClick:()=>setVoidExpense({...m,type:"expense"}),children:psText("Ləğv et")})])
     }),
     voidExpense ? psH(PsDocumentVoid1103,{row:voidExpense,onClose:()=>setVoidExpense(null),onSaved:reload}) : null,
     docEdit ? jsxRuntimeExports.jsx(PsDocumentEdit,{row:docEdit,onClose:()=>setDocEdit(null),onSaved:reload}) : null,
-    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: "Yeni xərc", onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
+    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Yeni xərc"), onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
       h("div", { className: "flex flex-wrap gap-2" }, PS_EXPENSE_KINDS.map((k) =>
-        h("button", { key: k, type: "button", "aria-pressed": form.kind === k, className: "ps-period-chip" + (form.kind === k ? " is-on" : ""), onClick: () => setForm({ ...form, kind: k }) }, k))),
-      form.kind === "Digər" ? jsxRuntimeExports.jsx(OpsField, { label: "Nə üçün", value: form.custom, onChange: (v) => setForm({ ...form, custom: v }), placeholder: "məs. Marketdən çörək" }) : null,
+        h("button", { key: k, type: "button", "aria-pressed": form.kind === k, className: "ps-period-chip" + (form.kind === k ? " is-on" : ""), onClick: () => setForm({ ...form, kind: k }) }, psText(k)))),
+      form.kind === "Digər" ? jsxRuntimeExports.jsx(OpsField, { label: psText("Nə üçün"), value: form.custom, onChange: (v) => setForm({ ...form, custom: v }), placeholder: psText("məs. Marketdən çörək") }) : null,
       h("div", { className: "grid gap-2 sm:grid-cols-2" },
-        jsxRuntimeExports.jsx(OpsField, { label: "Məbləğ (₼)", value: form.value, onChange: (v) => setForm({ ...form, value: v }), placeholder: "0.00" }),
-        jsxRuntimeExports.jsx(OpsField, { label: "Qeyd", value: form.note, onChange: (v) => setForm({ ...form, note: v }), placeholder: "məs. kassir Elvin aldı" })),
-      jsxRuntimeExports.jsx(PsAccountSelect, { value: form.accountId, onChange: (v) => setForm((p) => (p ? { ...p, accountId: v } : p)), label: "Hansı kassadan / xəzinədən" }),
-      h("p", { className: "text-xs text-muted" }, "Pul seçilən kassadan çıxır və X hesabatda görünür."),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Məbləğ (₼)"), value: form.value, onChange: (v) => setForm({ ...form, value: v }), placeholder: "0.00" }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Qeyd"), value: form.note, onChange: (v) => setForm({ ...form, note: v }), placeholder: psText("məs. kassir Elvin aldı") })),
+      jsxRuntimeExports.jsx(PsAccountSelect, { value: form.accountId, onChange: (v) => setForm((p) => (p ? { ...p, accountId: v } : p)), label: psText("Hansı kassadan / xəzinədən") }),
+      h("p", { className: "text-xs text-muted" }, psText("Pul seçilən kassadan çıxır və X hesabatda görünür.")),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: "Yadda saxla" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: "İmtina" }))) }) : null);
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: psText("Yadda saxla") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: psText("İmtina") }))) }) : null);
 }
 
 function PsPartnerPicker({ order, onClose, onPicked }) {
@@ -27068,21 +28005,21 @@ function PsPartnerPicker({ order, onClose, onPicked }) {
     onPicked();
   };
   return jsxRuntimeExports.jsx(Modal, {
-    title: "Partnyor seçin", subtitle: "Ödənilməyən hissə seçdiyiniz şəxsin borcuna yazılacaq.", wide: true, onDismiss: busy ? void 0 : onClose,
+    title: psText("Partnyor seçin"), subtitle: psText("Ödənilməyən hissə seçdiyiniz şəxsin borcuna yazılacaq."), wide: true, onDismiss: busy ? void 0 : onClose,
     footer: [
-      order.customerId ? jsxRuntimeExports.jsx("button", { type: "button", disabled: busy, onClick: () => void pick(""), className: "touch-target rounded-xl border border-danger/40 px-4 py-3 text-sm text-danger", children: "Partnyoru götür" }, "clear") : null,
-      jsxRuntimeExports.jsx("button", { type: "button", onClick: onClose, className: "touch-target rounded-xl border border-hairline px-4 py-3 text-sm text-muted", children: "Bağla" }, "close")
+      order.customerId ? jsxRuntimeExports.jsx("button", { type: "button", disabled: busy, onClick: () => void pick(""), className: "touch-target rounded-xl border border-danger/40 px-4 py-3 text-sm text-danger", children: psText("Partnyoru götür") }, "clear") : null,
+      jsxRuntimeExports.jsx("button", { type: "button", onClick: onClose, className: "touch-target rounded-xl border border-hairline px-4 py-3 text-sm text-muted", children: psText("Bağla") }, "close")
     ],
     children: h("div", { className: "space-y-3" },
       h("div", { className: "flex gap-2" },
-        [["employee", "İşçi"], ["customer", "Müştəri"]].map(([k, l]) =>
+        [["employee", psText("İşçi")], ["customer", psText("Müştəri")]].map(([k, l]) =>
           h("button", { key: k, type: "button", "aria-pressed": tab === k, className: "ps-period-chip" + (tab === k ? " is-on" : ""), onClick: () => setTab(k) }, l))),
-      h("input", { type: "search", value: q, onChange: (e) => setQ(e.target.value), placeholder: "Ad və ya telefon", className: "w-full rounded-xl border border-hairline bg-elevated px-3 py-2.5 text-cream" }),
-      people === null ? h("p", { className: "text-sm text-muted" }, "Yüklənir…")
+      h("input", { type: "search", value: q, onChange: (e) => setQ(e.target.value), placeholder: psText("Ad və ya telefon"), className: "w-full rounded-xl border border-hairline bg-elevated px-3 py-2.5 text-cream" }),
+      people === null ? h("p", { className: "text-sm text-muted" }, psText("Yüklənir…"))
         : shown.length ? h("div", { className: "ps-partner-list" }, shown.map((p) =>
             h("button", { key: p.id, type: "button", disabled: busy, className: "ps-partner-row" + (order.customerId === p.id ? " is-on" : ""), onClick: () => void pick(p.id) },
-              h("b", null, p.name), h("span", null, p.phone || ""), (p.debtMinor ?? 0) > 0 ? h("em", null, "Borc " + formatMoney(p.debtMinor)) : null)))
-        : h("p", { className: "text-sm text-muted" }, tab === "employee" ? "İşçi yoxdur — Əməliyyatlar → Partnyorlar bölməsində yaradın." : "Müştəri yoxdur — Partnyorlar bölməsində yaradın."))
+              h("b", null, p.name), h("span", null, p.phone || ""), (p.debtMinor ?? 0) > 0 ? h("em", null, psText("Borc ") + formatMoney(p.debtMinor)) : null)))
+        : h("p", { className: "text-sm text-muted" }, tab === "employee" ? psText("İşçi yoxdur — Əməliyyatlar → Partnyorlar bölməsində yaradın.") : psText("Müştəri yoxdur — Partnyorlar bölməsində yaradın.")))
   });
 }
 
@@ -27103,34 +28040,34 @@ function OpsGuests() {
 
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-2 sm:grid-cols-3", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Axtarış", value: search, onChange: setSearch, placeholder: "ad və ya telefon" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Yeni müştəri", value: name, onChange: setName }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Axtarış"), value: search, onChange: setSearch, placeholder: psText("ad və ya telefon") }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Yeni müştəri"), value: name, onChange: setName }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-end gap-2", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Telefon", value: phone, onChange: setPhone }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Telefon"), value: phone, onChange: setPhone }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, {
           disabled: busy,
           onClick: () => {
-            if (!name.trim()) { toast("Ad tələb olunur", "danger"); return; }
+            if (!name.trim()) { toast(psText("Ad tələb olunur"), "danger"); return; }
             void run(window.pos.guests.save({ name: name.trim(), phone: phone.trim() }), "Müştəri əlavə olundu")
               .then((ok) => { if (ok) { setName(""); setPhone(""); } });
           },
-          children: "Əlavə et"
+          children: psText("Əlavə et")
         })
       ] })
     ] }),
 
     /* @__PURE__ */ jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Müştəri", "Telefon", "Borc", "Bal", ""],
-      empty: "Müştəri yoxdur",
+      head: [psText("Müştəri"), psText("Telefon"), psText("Borc"), psText("Bal"), ""],
+      empty: psText("Müştəri yoxdur"),
       rows: guests.map((g) => [
         g.name, g.phone || "—", formatMoney(g.debtMinor ?? 0), String(g.loyaltyPoints ?? 0),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex flex-wrap gap-1", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy,
-            onClick: () => setAsk({ mode: "charge", guest: g, value: "" }), children: "Borc" }),
+            onClick: () => setAsk({ mode: "charge", guest: g, value: "" }), children: psText("Borc") }),
           (g.debtMinor ?? 0) > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy,
-            onClick: () => setAsk({ mode: "pay", guest: g, value: "" }), children: "Ödə" }),
+            onClick: () => setAsk({ mode: "pay", guest: g, value: "" }), children: psText("Ödə") }),
           (g.loyaltyPoints ?? 0) > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy,
-            onClick: () => setAsk({ mode: "points", guest: g, value: "" }), children: "Bal xərclə" })
+            onClick: () => setAsk({ mode: "points", guest: g, value: "" }), children: psText("Bal xərclə") })
         ] })
       ])
     }),
@@ -27138,10 +28075,10 @@ function OpsGuests() {
     ask && /* @__PURE__ */ jsxRuntimeExports.jsxs(PsAdminDialog, { title: ask.guest.name, onClose: () => setAsk(null), busy, children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm text-cream", children: [
         ask.guest.name, " — ",
-        ask.mode === "charge" ? "borc məbləği" : ask.mode === "pay" ? "ödəniş məbləği" : "xərclənəcək bal"
+        ask.mode === "charge" ? psText("borc məbləği") : ask.mode === "pay" ? psText("ödəniş məbləği") : psText("xərclənəcək bal")
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, {
-        label: ask.mode === "points" ? "Bal" : "Məbləğ (₼)",
+        label: ask.mode === "points" ? psText("Bal") : psText("Məbləğ (₼)"),
         value: ask.value,
         onChange: (v) => setAsk({ ...ask, value: v })
       }),
@@ -27158,9 +28095,9 @@ function OpsGuests() {
                 : window.pos.guests.redeemPoints({ customerId: id, points: Math.round(opsNum(ask.value)) });
             void run(call, "Saxlanıldı").then((ok) => { if (ok) setAsk(null); });
           },
-          children: "Təsdiq et"
+          children: psText("Təsdiq et")
         }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setAsk(null), children: "Bağla" })
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setAsk(null), children: psText("Bağla") })
       ] })
     ] })
   ] });
@@ -27182,43 +28119,43 @@ function OpsReservations() {
 
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs(PsOpsComposer, { title: psAdminText("Yeni rezervasiya", "Yeni rezervasyon", "New reservation"), children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs uppercase tracking-wide text-faint", children: "Yeni rezervasiya" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs uppercase tracking-wide text-faint", children: psText("Yeni rezervasiya") }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-2 sm:grid-cols-3", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "block text-sm", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs uppercase tracking-wide text-faint", children: "Masa" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs uppercase tracking-wide text-faint", children: psText("Masa") }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("select", {
             value: form.tableId,
             onChange: (e) => setForm({ ...form, tableId: e.target.value }),
             className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream",
             children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: "Masasız" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: psText("Masasız") }),
               ...tables.map((t2) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: t2.id, children: t2.label }, t2.id))
             ]
           })
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Qonaq", value: form.guestName, onChange: (v) => setForm({ ...form, guestName: v }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Telefon", value: form.guestPhone, onChange: (v) => setForm({ ...form, guestPhone: v }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Vaxt", type: "datetime-local", value: form.startsAt, onChange: (v) => setForm({ ...form, startsAt: v }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Nəfər", value: form.partySize, onChange: (v) => setForm({ ...form, partySize: v }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: "Müddət (dəq)", value: form.durationMin, onChange: (v) => setForm({ ...form, durationMin: v }) })
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Qonaq"), value: form.guestName, onChange: (v) => setForm({ ...form, guestName: v }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Telefon"), value: form.guestPhone, onChange: (v) => setForm({ ...form, guestPhone: v }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Vaxt"), type: "datetime-local", value: form.startsAt, onChange: (v) => setForm({ ...form, startsAt: v }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Nəfər"), value: form.partySize, onChange: (v) => setForm({ ...form, partySize: v }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OpsField, { label: psText("Müddət (dəq)"), value: form.durationMin, onChange: (v) => setForm({ ...form, durationMin: v }) })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, {
         disabled: busy,
         onClick: () => {
           const startsAt = new Date(form.startsAt).getTime();
-          if (!Number.isFinite(startsAt)) { toast("Vaxt yanlışdır", "danger"); return; }
+          if (!Number.isFinite(startsAt)) { toast(psText("Vaxt yanlışdır"), "danger"); return; }
           void run(window.pos.reservations.save({
             tableId: form.tableId, guestName: form.guestName.trim(), guestPhone: form.guestPhone.trim(),
             partySize: Math.round(opsNum(form.partySize)), startsAt, durationMin: Math.round(opsNum(form.durationMin))
           }), "Rezervasiya yaradıldı");
         },
-        children: "Rezerv et"
+        children: psText("Rezerv et")
       })
     ] }),
 
     /* @__PURE__ */ jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Vaxt", "Masa", "Qonaq", "Nəfər", "Status", ""],
-      empty: "Rezervasiya yoxdur",
+      head: [psText("Vaxt"), psText("Masa"), psText("Qonaq"), psText("Nəfər"), psText("Status"), ""],
+      empty: psText("Rezervasiya yoxdur"),
       rows: rows.map((r) => [
         opsWhen(r.startsAt), r.tableLabel || "—", r.guestName || r.customerName || "—",
         String(r.partySize), r.status,
@@ -27226,10 +28163,10 @@ function OpsReservations() {
           ? /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex gap-1", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy,
                 onClick: () => void run(window.pos.reservations.setStatus(r.id, "no_show"), "Gəlmədi"),
-                children: "Gəlmədi" }),
+                children: psText("Gəlmədi") }),
               /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy,
                 onClick: () => void run(window.pos.reservations.setStatus(r.id, "cancelled"), "Ləğv edildi"),
-                children: "Ləğv" })
+                children: psText("Ləğv") })
             ] })
           : /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-faint", children: "—" })
       ])
@@ -27251,28 +28188,28 @@ function PsDeliveryStartButton({compact=false}={}) {
   if (!canCreate) return null;
   const save = async () => {
     if(saveLock.current)return;
-    if (!form.address.trim()) { toast("Ünvanı yazın", "danger"); return; }
+    if (!form.address.trim()) { toast(psText("Ünvanı yazın"), "danger"); return; }
     saveLock.current=true;setBusy(true);
     try {
       const r = await window.pos.delivery.start({ customerName: form.name.trim(), phone: form.phone.trim(), address: form.address.trim(), note: form.note.trim() });
       if (!r.success) { toast(r.error.message, "danger"); return; }
       setForm(null);
       navigate("/orders/" + r.data.tableId);
-    } catch(error) { toast(error?.message||"Sifariş açılmadı", "danger"); } finally { saveLock.current=false;setBusy(false); }
+    } catch(error) { toast(error?.message||psText("Sifariş açılmadı"), "danger"); } finally { saveLock.current=false;setBusy(false); }
   };
   const field = "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream";
   return h(reactExports.Fragment, null,
     /* DELIVERY_COMPACT_PLUS */ h("button", {type:"button",className:"ps-ops-button ps-ops-button--gold ps-delivery-new"+(compact?" pm-floor-add-delivery":""),"aria-label":compact?psAdminText("Yeni çatdırılma","Yeni teslimat","New delivery"):undefined,title:compact?psAdminText("Yeni çatdırılma","Yeni teslimat","New delivery"):undefined,onClick:()=>setForm({name:"",phone:"",address:"",note:""})},compact?h("span",{"aria-hidden":true},"+"):psAdminText("+ Yeni sifariş","+ Yeni sipariş","+ New order")),
-    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: "Yeni çatdırılma sifarişi", onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
+    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Yeni çatdırılma sifarişi"), onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
       h("div", { className: "grid gap-2 sm:grid-cols-2" },
-        jsxRuntimeExports.jsx(OpsField, { label: "Müştəri", value: form.name, onChange: (v) => setForm({ ...form, name: v }), placeholder: "məs. Aysel" }),
-        jsxRuntimeExports.jsx(OpsField, { label: "Telefon", value: form.phone, onChange: (v) => setForm({ ...form, phone: v }), placeholder: "050 000 00 00" })),
-      jsxRuntimeExports.jsx(OpsField, { label: "Ünvan", value: form.address, onChange: (v) => setForm({ ...form, address: v }), placeholder: "Küçə, bina, mənzil" }),
-      jsxRuntimeExports.jsx(OpsField, { label: "Qeyd", value: form.note, onChange: (v) => setForm({ ...form, note: v }), placeholder: "məs. qapıda zəng edin" }),
-      h("p", { className: "text-xs text-muted" }, "Sifariş açılır: məhsulları vurun, sonra \"Kuryerə ver\" ilə kuryeri və ödənişi seçin."),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Müştəri"), value: form.name, onChange: (v) => setForm({ ...form, name: v }), placeholder: psText("məs. Aysel") }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Telefon"), value: form.phone, onChange: (v) => setForm({ ...form, phone: v }), placeholder: "050 000 00 00" })),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Ünvan"), value: form.address, onChange: (v) => setForm({ ...form, address: v }), placeholder: psText("Küçə, bina, mənzil") }),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Qeyd"), value: form.note, onChange: (v) => setForm({ ...form, note: v }), placeholder: psText("məs. qapıda zəng edin") }),
+      h("p", { className: "text-xs text-muted" }, psText("Sifariş açılır: məhsulları vurun, sonra \"Kuryerə ver\" ilə kuryeri və ödənişi seçin.")),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void save(), children: "Sifarişi aç" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled:busy, onClick: () => setForm(null), children: "İmtina" }))) }) : null);
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void save(), children: psText("Sifarişi aç") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled:busy, onClick: () => setForm(null), children: psText("İmtina") }))) }) : null);
 }
 
 /** Order screen, delivery bill: who takes it, and who pays whom. */
@@ -27295,8 +28232,8 @@ function PsDeliveryDispatch({ order, onClose }) {
   }, [order.id]);
   reactExports.useEffect(() => { void load(); }, [load]);
   const go = async () => {
-    if (!courierId) { toast("Kuryeri seçin", "danger"); return; }
-    if (!(order.items ?? []).some((i) => i.status !== "voided")) { toast("Əvvəlcə məhsulları vurun", "danger"); return; }
+    if (!courierId) { toast(psText("Kuryeri seçin"), "danger"); return; }
+    if (!(order.items ?? []).some((i) => i.status !== "voided")) { toast(psText("Əvvəlcə məhsulları vurun"), "danger"); return; }
     setBusy(true);
     try {
       // What is not yet with the kitchen goes now.
@@ -27307,32 +28244,32 @@ function PsDeliveryDispatch({ order, onClose }) {
       const d = await window.pos.delivery.dispatch({ deliveryId: info ? info.id : "", orderId: order.id, courierId, mode });
       if (!d.success) { toast(d.error.message, "danger"); return; }
       void window.pos.print.enqueue({ orderId: order.id, kind: "customer_bill" }, { idempotencyKey: newIdempotencyKey(), timeoutMs: 3e4 })
-        .then((p) => { if (!p.success) toast("Kuryer çeki çap olunmadı: " + (p.error?.message || ""), "warning"); });
+        .then((p) => { if (!p.success) toast(psText("Kuryer çeki çap olunmadı: ") + (p.error?.message || ""), "warning"); });
       if (mode === "courier") {
         const c = await window.pos.orders.closeToAccount(order.id, { idempotencyKey: newIdempotencyKey() });
         if (!c.success) { toast(c.error.message, "danger"); return; }
-        toast("Kuryerə verildi — " + formatMoney(order.totalMinor - (order.paidMinor ?? 0)) + " kuryerin adına borc yazıldı", "success");
+        toast(psText("Kuryerə verildi — ") + formatMoney(order.totalMinor - (order.paidMinor ?? 0)) + psText(" kuryerin adına borc yazıldı"), "success");
         navigate("/tables");
       } else {
-        toast("Kuryerə verildi — indi ödənişi qəbul edin", "success");
+        toast(psText("Kuryerə verildi — indi ödənişi qəbul edin"), "success");
         navigate("/payments/" + order.id);
       }
     } finally { setBusy(false); }
   };
   const field = "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-cream";
-  return jsxRuntimeExports.jsx(PsAdminDialog, { title: "Kuryerə ver — #" + (order.orderNumber || ""), onClose, busy, children: h("div", { className: "space-y-3" },
+  return jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Kuryerə ver — #") + (order.orderNumber || ""), onClose, busy, children: h("div", { className: "space-y-3" },
     info ? h("p", { className: "text-sm text-muted" }, [info.customerName, info.phone, info.address].filter(Boolean).join(" · ")) : null,
-    h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, "Kuryer"),
+    h("label", { className: "block text-sm" }, h("span", { className: "text-xs uppercase tracking-wide text-faint" }, psText("Kuryer")),
       h("select", { value: courierId, className: field, onChange: (e) => setCourierId(e.target.value) },
-        h("option", { value: "" }, couriers.length ? "Seçin…" : "Aktiv kuryer yoxdur. Çatdırılma → Kuryerlər bölməsindən əlavə edin."),
-        couriers.map((c) => h("option", { key: c.id, value: c.id }, c.name + " · " + (c.openCount || 0) + " yolda · " + formatMoney(c.dueMinor || 0) + " borc")))),
+        h("option", { value: "" }, couriers.length ? psText("Seçin…") : psText("Aktiv kuryer yoxdur. Çatdırılma → Kuryerlər bölməsindən əlavə edin.")),
+        couriers.map((c) => h("option", { key: c.id, value: c.id }, c.name + " · " + (c.openCount || 0) + psText(" yolda · ") + formatMoney(c.dueMinor || 0) + psText(" borc"))))),
     h("div", { className: "ps-delivery-modes" },
-      [["paid", "Müştəri ödəyib", "Ödənişi indi kassada qəbul edin, hesab bağlanır."],
-       ["courier", "Müştəri kuryerə ödəyəcək", formatMoney(order.totalMinor - (order.paidMinor ?? 0)) + " kuryerin adına borc yazılır; axşam Çatdırılma bölməsində kuryerdən alınır."]].map(([k, l, d]) =>
+      [["paid", psText("Müştəri ödəyib"), psText("Ödənişi indi kassada qəbul edin, hesab bağlanır.")],
+       ["courier", psText("Müştəri kuryerə ödəyəcək"), formatMoney(order.totalMinor - (order.paidMinor ?? 0)) + psText(" kuryerin adına borc yazılır; axşam Çatdırılma bölməsində kuryerdən alınır.")]].map(([k, l, d]) =>
         h("button", { key: k, type: "button", "aria-pressed": mode === k, className: "ps-delivery-mode" + (mode === k ? " is-on" : ""), onClick: () => setMode(k) }, h("b", null, l), h("small", null, d)))),
     h("div", { className: "flex gap-2" },
-      jsxRuntimeExports.jsx(OpsButton, { disabled: busy || !courierId, onClick: () => void go(), children: mode === "courier" ? "Kuryerə ver və bağla" : "Kuryerə ver və ödənişə keç" }),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: onClose, children: "İmtina" }))) });
+      jsxRuntimeExports.jsx(OpsButton, { disabled: busy || !courierId, onClick: () => void go(), children: mode === "courier" ? psText("Kuryerə ver və bağla") : psText("Kuryerə ver və ödənişə keç") }),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: onClose, children: psText("İmtina") }))) });
 }
 
 /** Əməliyyatlar → Çatdırılma: what was delivered, what was paid, what the couriers still hold. */
@@ -27361,7 +28298,7 @@ function OpsDelivery() {
   }, [period, courierFilter,branch]);
   reactExports.useEffect(() => { void reload(); }, [reload]);
   const [busy, run] = useOpsAction(reload);
-  if (!rows) return h("p", { className: "text-sm text-muted" }, "Yüklənir…");
+  if (!rows) return h("p", { className: "text-sm text-muted" }, psText("Yüklənir…"));
 
   const branchOptions=[...new Map([...branchObjects.map(o=>[o.id,o.name]),...rows.filter(r=>r.objectId).map(r=>[r.objectId,r.objectName])]).entries()];
   const filteredRows=rows.filter(r=>!branch||r.objectId===branch);
@@ -27381,7 +28318,7 @@ function OpsDelivery() {
   }
   const who = (r) => [r.customerName, r.phone].filter(Boolean).join(" · ") || "—";
   const openSettle = (list) => {
-    if (!list.length) { toast("Ödənilməmiş qaimə seçin", "danger"); return; }
+    if (!list.length) { toast(psText("Ödənilməmiş qaimə seçin"), "danger"); return; }
     setSettle({ list, accountId: undefined });
   };
   const doSettle = () => void run(window.pos.delivery.settle({ deliveryIds: settle.list.map((r) => r.id), accountId: settle.accountId || "" }, { idempotencyKey: newIdempotencyKey() }),
@@ -27391,14 +28328,14 @@ function OpsDelivery() {
 
   return h("div", { className: "space-y-4 pm-delivery" },
     h("div", { className: "flex flex-wrap items-center gap-2" },
-      [["day", "Bu gün"], ["yesterday", "Dünən"], ["week", "Bu həftə"], ["month", "Bu ay"]].map(([k, l]) => chip(k, l, period, setPeriod)),
+      [["day", psText("Bu gün")], ["yesterday", psText("Dünən")], ["week", psText("Bu həftə")], ["month", psText("Bu ay")]].map(([k, l]) => chip(k, l, period, setPeriod)),
       h("select", { value: courierFilter, onChange: (e) => setCourierFilter(e.target.value), className: "min-h-10 rounded-xl border border-hairline bg-elevated px-3 text-sm text-cream" },
-        h("option", { value: "" }, "Bütün kuryerlər"), couriers.map((c) => h("option", { key: c.id, value: c.id }, c.name))),
+        h("option", { value: "" }, psText("Bütün kuryerlər")), couriers.map((c) => h("option", { key: c.id, value: c.id }, c.name))),
       h("select",{className:psSelectCls,value:branch,onChange:e=>{setBranch(e.target.value);setPicked({});}},h("option",{value:""},psAdminText("Bütün filiallar","Tüm şubeler","All branches")),branchOptions.map(([id,name])=>h("option",{key:id,value:id},name))),
       h("span", { className: "ml-auto" }),
       /* DELIVERY_CREATE_IN_PANEL */ h(PsDeliveryStartButton, {}),
-      hasPermission("delivery.manage") ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setCourierForm({ name: "", phone: "" }), children: "+ Kuryer" }) : null,
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void reload(), children: "Yenilə" })),
+      hasPermission("delivery.manage") ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setCourierForm({ name: "", phone: "" }), children: psText("+ Kuryer") }) : null,
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => void reload(), children: psText("Yenilə") })),
 
     h("div", { className: "ps-stock-metrics" },
       psMetric("Çatdırılma", String(rows.filter((r) => r.money !== "cancelled").length), formatMoney(sum(rows.filter((r) => r.money !== "cancelled"), "totalMinor"))),
@@ -27406,65 +28343,65 @@ function OpsDelivery() {
       psMetric("Kuryerlərdə (ödənilməmiş)", formatMoney(sum(unpaid, "dueMinor")), unpaid.length + " qaimə", unpaid.length ? "var(--ps-danger)" : null),
       psMetric("Açıq hesab", String(open.length), "hələ bağlanmayıb")),
 
-    perCourier.size ? jsxRuntimeExports.jsx(PsDeliveryTable, { head: ["Kuryer", "Çatdırılma", "Məbləğ", "Kuryerdə", ""], empty: "",
+    perCourier.size ? jsxRuntimeExports.jsx(PsDeliveryTable, { head: [psText("Kuryer"), psText("Çatdırılma"), psText("Məbləğ"), psText("Kuryerdə"), ""], empty: "",
       rows: [...perCourier.values()].map((c) => [h("b", null, c.name), String(c.count), formatMoney(c.total),
-        h("b", { style: c.due ? { color: "var(--ps-danger)" } : null }, formatMoney(c.due) + (c.dueCount ? " (" + c.dueCount + " qaimə)" : "")),
-        c.due && canSettle ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => openSettle(unpaid.filter((r) => r.courierId === c.id)), children: "Hesablaş" }) : null]) }) : null,
+        h("b", { style: c.due ? { color: "var(--ps-danger)" } : null }, formatMoney(c.due) + (c.dueCount ? " (" + c.dueCount + psText(" qaimə)") : "")),
+        c.due && canSettle ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => openSettle(unpaid.filter((r) => r.courierId === c.id)), children: psText("Hesablaş") }) : null]) }) : null,
 
     h("div", { className: "flex flex-wrap items-center gap-2" },
-      [["unpaid", "Ödənilməmiş (" + unpaid.length + ")"], ["paid", "Ödənilmiş (" + paid.length + ")"], ["open", "Açıq (" + open.length + ")"], ["all", "Hamısı"]].map(([k, l]) => chip(k, l, view, setView)),
+      [["unpaid", psText("Ödənilməmiş (") + unpaid.length + ")"], ["paid", psText("Ödənilmiş (") + paid.length + ")"], ["open", psText("Açıq (") + open.length + ")"], ["all", psText("Hamısı")]].map(([k, l]) => chip(k, l, view, setView)),
       view === "unpaid" && canSettle ? h("span", { className: "ml-auto flex items-center gap-2" },
-        h("small", { className: "text-muted" }, chosen.length + " seçilib · " + formatMoney(sum(chosen, "dueMinor"))),
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy || !chosen.length, onClick: () => openSettle(chosen), children: "Seçilənlərin ödənişini al" })) : null),
+        h("small", { className: "text-muted" }, chosen.length + psText(" seçilib · ") + formatMoney(sum(chosen, "dueMinor"))),
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy || !chosen.length, onClick: () => openSettle(chosen), children: psText("Seçilənlərin ödənişini al") })) : null),
 
     jsxRuntimeExports.jsx(PsDeliveryTable, {
       head: view === "unpaid" && canSettle
-        ? [h("input", { type: "checkbox", "aria-label": "Hamısını seç", checked: unpaid.length > 0 && chosen.length === unpaid.length, onChange: (e) => setPicked(e.target.checked ? Object.fromEntries(unpaid.map((r) => [r.id, true])) : {}) }), "Qaimə", "Vaxt", "Müştəri", "Ünvan", "Kuryer", "Məbləğ", ""]
-        : ["Qaimə", "Vaxt", "Müştəri", "Ünvan", "Kuryer", "Məbləğ", "Vəziyyət", ""],
-      empty: view === "unpaid" ? "Kuryerlərdə ödənilməmiş qaimə yoxdur" : "Bu dövrdə çatdırılma yoxdur",
+        ? [h("input", { type: "checkbox", "aria-label": psText("Hamısını seç"), checked: unpaid.length > 0 && chosen.length === unpaid.length, onChange: (e) => setPicked(e.target.checked ? Object.fromEntries(unpaid.map((r) => [r.id, true])) : {}) }), psText("Qaimə"), psText("Vaxt"), psText("Müştəri"), psText("Ünvan"), psText("Kuryer"), psText("Məbləğ"), ""]
+        : [psText("Qaimə"), psText("Vaxt"), psText("Müştəri"), psText("Ünvan"), psText("Kuryer"), psText("Məbləğ"), psText("Vəziyyət"), ""],
+      empty: view === "unpaid" ? psText("Kuryerlərdə ödənilməmiş qaimə yoxdur") : psText("Bu dövrdə çatdırılma yoxdur"),
       rows: shown.map((r) => {
         const base = [h("span",null,h("button",{type:"button",className:"ps-business-sale",onClick:()=>setInvoice(r)},"#"+r.orderNumber),h("small",{className:"block text-muted"},r.objectName||"—")), opsWhen(r.createdAt), who(r), r.address || "—", r.courierName || "—",
           h("b", null, formatMoney(r.money === "unpaid" ? r.dueMinor : r.totalMinor))];
         if (view === "unpaid" && canSettle) {
-          return [h("input", { type: "checkbox", "aria-label": "Qaiməni seç", checked: Boolean(picked[r.id]), onChange: (e) => setPicked({ ...picked, [r.id]: e.target.checked }) }), ...base,
-            jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => openSettle([r]), children: "Ödəniş al" })];
+          return [h("input", { type: "checkbox", "aria-label": psText("Qaiməni seç"), checked: Boolean(picked[r.id]), onChange: (e) => setPicked({ ...picked, [r.id]: e.target.checked }) }), ...base,
+            jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => openSettle([r]), children: psText("Ödəniş al") })];
         }
         const state = r.money === "unpaid" ? psBadge("Kuryerdə", "danger")
           : r.money === "open" ? psBadge(statusLabel[r.status] || "Açıq", "warn")
           : r.money === "cancelled" ? psBadge("Ləğv", "muted")
           : psBadge(r.payMode === "courier" ? "Kuryerdən alındı" : "Kassada ödənilib", "ok");
         return [...base, state,
-          r.money === "open" && r.tableId ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => navigate("/orders/" + r.tableId), children: "Aç" }) : null];
+          r.money === "open" && r.tableId ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => navigate("/orders/" + r.tableId), children: psText("Aç") }) : null];
       })
     }),
 
     invoice ? jsxRuntimeExports.jsx(PsDeliveryInvoice,{row:invoice,onClose:()=>setInvoice(null),onSaved:reload}) : null,
-    settle ? jsxRuntimeExports.jsx(PsAdminDialog, { className: "pm-delivery-dialog", title: "Kuryerdən ödəniş — " + formatMoney(sum(settle.list, "dueMinor")), onClose: () => setSettle(null), busy, children: h("div", { className: "space-y-3 pm-courier-settlement" },
-      jsxRuntimeExports.jsx(PsDeliveryTable, { head: ["Qaimə", "Kuryer", "Müştəri", "Məbləğ"], empty: "",
+    settle ? jsxRuntimeExports.jsx(PsAdminDialog, { className: "pm-delivery-dialog", title: psText("Kuryerdən ödəniş — ") + formatMoney(sum(settle.list, "dueMinor")), onClose: () => setSettle(null), busy, children: h("div", { className: "space-y-3 pm-courier-settlement" },
+      jsxRuntimeExports.jsx(PsDeliveryTable, { head: [psText("Qaimə"), psText("Kuryer"), psText("Müştəri"), psText("Məbləğ")], empty: "",
         rows: settle.list.map((r) => ["#" + r.orderNumber, r.courierName || "—", who(r), formatMoney(r.dueMinor)]) }),
-      jsxRuntimeExports.jsx(PsAccountSelect, { value: settle.accountId, onChange: (v) => setSettle((p) => (p ? { ...p, accountId: v } : p)), label: "Pul hansı kassaya girir" }),
+      jsxRuntimeExports.jsx(PsAccountSelect, { value: settle.accountId, onChange: (v) => setSettle((p) => (p ? { ...p, accountId: v } : p)), label: psText("Pul hansı kassaya girir") }),
       h("div", { className: "pm-delivery-actions" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: doSettle, children: "Ödənişi al" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setSettle(null), children: "İmtina" }))) }) : null,
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: doSettle, children: psText("Ödənişi al") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setSettle(null), children: psText("İmtina") }))) }) : null,
 
-    courierForm ? jsxRuntimeExports.jsx(PsAdminDialog, { title: "Yeni kuryer", onClose: () => setCourierForm(null), busy, children: h("div", { className: "space-y-3" },
+    courierForm ? jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Yeni kuryer"), onClose: () => setCourierForm(null), busy, children: h("div", { className: "space-y-3" },
       h("div", { className: "grid gap-2 sm:grid-cols-2" },
-        jsxRuntimeExports.jsx(OpsField, { label: "Ad", value: courierForm.name, onChange: (v) => setCourierForm({ ...courierForm, name: v }) }),
-        jsxRuntimeExports.jsx(OpsField, { label: "Telefon", value: courierForm.phone, onChange: (v) => setCourierForm({ ...courierForm, phone: v }) })),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Ad"), value: courierForm.name, onChange: (v) => setCourierForm({ ...courierForm, name: v }) }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Telefon"), value: courierForm.phone, onChange: (v) => setCourierForm({ ...courierForm, phone: v }) })),
       h("div", { className: "flex gap-2" },
         jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => {
-          if (!courierForm.name.trim()) { toast("Ad tələb olunur", "danger"); return; }
+          if (!courierForm.name.trim()) { toast(psText("Ad tələb olunur"), "danger"); return; }
           void run(window.pos.delivery.saveCourier({ name: courierForm.name.trim(), phone: courierForm.phone.trim() }), "Kuryer əlavə olundu").then((ok) => { if (ok) setCourierForm(null); });
-        }, children: "Yadda saxla" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setCourierForm(null), children: "İmtina" }))) }) : null);
+        }, children: psText("Yadda saxla") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setCourierForm(null), children: psText("İmtina") }))) }) : null);
 }
 
 function OpsExport() {
   const [busy, setBusy] = reactExports.useState("");
   const kinds = [
-    ["sales", "Satışlar"], ["products", "Məhsul üzrə satış"], ["payments", "Ödəniş növləri"],
-    ["refunds", "Geri qaytarmalar"], ["stock", "Anbar qalığı"], ["waste", "İtkilər"],
-    ["purchases", "Alışlar"], ["attendance", "Davamiyyət"]
+    ["sales", psText("Satışlar")], ["products", psText("Məhsul üzrə satış")], ["payments", "Ödəniş növləri"],
+    ["refunds", "Geri qaytarmalar"], ["stock", psText("Anbar qalığı")], ["waste", psText("İtkilər")],
+    ["purchases", psText("Alışlar")], ["attendance", psText("Davamiyyət")]
   ];
 
   /** Turns the CSV the core produced into a table a PDF can show. */
@@ -27508,21 +28445,21 @@ function OpsExport() {
     setBusy("");
     if (!saved.success) { toast(saved.error.message, "danger"); return; }
     if (saved.data?.canceled) return;
-    toast(`${label}: ${res.data.rows} sətir saxlanıldı`, "success");
+    toast(psTemplate(["",": "," sətir saxlanıldı"], [label, res.data.rows]), "success");
   };
 
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-3", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted", children: "Excel üçün CSV, çap və göndərmək üçün PDF." }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted", children: psText("Excel üçün CSV, çap və göndərmək üçün PDF.") }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-2", children: kinds.map(([kind, label]) =>
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-2 rounded-xl border border-hairline bg-elevated px-4 py-3", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm text-cream", children: label }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex gap-2", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy === `${kind}:csv`,
             onClick: () => void save(kind, label, "csv"),
-            children: busy === `${kind}:csv` ? "…" : "Excel" }),
+            children: busy === `${kind}:csv` ? "…" : psText("Excel") }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy === `${kind}:pdf`,
             onClick: () => void save(kind, label, "pdf"),
-            children: busy === `${kind}:pdf` ? "…" : "PDF" })
+            children: busy === `${kind}:pdf` ? "…" : psText("PDF") })
         ] })
       ] }, kind)) })
   ] });
@@ -27547,7 +28484,7 @@ function psRangeBar(r) {
   const h = psH;
   const date = "rounded-xl border border-hairline bg-elevated px-2 py-1.5 text-cream";
   return [
-    ...[["day", "Bu gün"], ["yesterday", "Dünən"], ["week", "Bu həftə"], ["month", "Bu ay"], ["custom", "Tarix seç"]].map(([k, l]) =>
+    ...[["day", psText("Bu gün")], ["yesterday", psText("Dünən")], ["week", psText("Bu həftə")], ["month", psText("Bu ay")], ["custom", psText("Tarix seç")]].map(([k, l]) =>
       h("button", { key: "rg-" + k, type: "button", "aria-pressed": r.period === k, className: "ps-period-chip" + (r.period === k ? " is-on" : ""), onClick: () => r.setPeriod(k) }, l)),
     r.period === "custom" ? h("span", { key: "rg-dates", className: "flex items-center gap-1 text-sm text-muted" },
       h("input", { type: "date", value: r.range.from, onChange: (e) => r.setRange({ ...r.range, from: e.target.value }), className: date }), "—",
@@ -27649,7 +28586,7 @@ async function psReadXlsx(buf) {
   if (ss) for (const si of ss.getElementsByTagName("si")) shared.push([...si.getElementsByTagName("t")].map((t) => t.textContent).join(""));
   const sheetName = zip.has("xl/worksheets/sheet1.xml") ? "xl/worksheets/sheet1.xml" : [...zip.keys()].filter((k) => /^xl\/worksheets\/[^/]+\.xml$/.test(k)).sort()[0];
   const doc = sheetName ? await xml(sheetName) : null;
-  if (!doc) throw new Error("Excel faylında vərəq tapılmadı");
+  if (!doc) throw new Error(psText("Excel faylında vərəq tapılmadı"));
   const rows = [];
   for (const row of doc.getElementsByTagName("row")) {
     const cells = [];
@@ -27695,9 +28632,9 @@ async function psSaveFile(filename, data, mime) {
       let bin = "";
       for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
       const r = await window.pos.files.saveBinary(filename, btoa(bin));
-      if (!r.success) { toast(r.error?.message || "Fayl saxlanılmadı", "danger"); return false; }
+      if (!r.success) { toast(r.error?.message || psText("Fayl saxlanılmadı"), "danger"); return false; }
       if (r.data?.canceled) return false;
-      toast("Fayl saxlanıldı: " + (r.data?.path || filename), "success");
+      toast(psText("Fayl saxlanıldı: ") + (r.data?.path || filename), "success");
       return true;
     }
     const a = document.createElement("a");
@@ -27705,9 +28642,9 @@ async function psSaveFile(filename, data, mime) {
     a.download = filename;
     document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
-    toast("Fayl yükləndi: " + filename, "success");
+    toast(psText("Fayl yükləndi: ") + filename, "success");
     return true;
-  } catch (error) { toast(error?.message || "Fayl saxlanılmadı", "danger"); return false; }
+  } catch (error) { toast(error?.message || psText("Fayl saxlanılmadı"), "danger"); return false; }
 }
 function psStamp() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function psExcel(base, sheet, rows) {
@@ -27727,10 +28664,10 @@ function psHeaderMap(row, wanted) {
 // ---------------------------------------------------------------- scales
 /** Scale label files: imported with the maker's tool (CL-Works, DIGI, Aclas Link / RLS). */
 const PS_SCALES = {
-  cas: { label: "CAS (CL-Works)", ext: "csv" },
-  digi: { label: "DIGI (SM)", ext: "txt" },
-  aclas: { label: "Rongta / Aclas", ext: "txt" },
-  csv: { label: "Ümumi CSV", ext: "csv" }
+  cas: { label: psText("CAS (CL-Works)"), ext: "csv" },
+  digi: { label: psText("DIGI (SM)"), ext: "txt" },
+  aclas: { label: psText("Rongta / Aclas"), ext: "txt" },
+  csv: { label: psText("Ümumi CSV"), ext: "csv" }
 };
 function psScaleFile(kind, goods, prefix) {
   const items = goods.filter((g) => Number(g.weighted) && Number(g.plu) > 0);
@@ -27767,7 +28704,7 @@ function psCategoryTree(categories) {
 function psCategorySelect(categories, value, onChange, opts) {
   const o = opts || {};
   return psH("select", { value: value || "", onChange: (e) => onChange(e.target.value), className: o.className || psSelectCls },
-    psH("option", { value: "" }, o.all || "Bütün kateqoriyalar"),
+    psH("option", { value: "" }, o.all || psText("Bütün kateqoriyalar")),
     o.none ? psH("option", { value: "none" }, o.none) : null,
     psCategoryTree(categories || []).map((c) => psH("option", { key: c.id, value: c.id, disabled: o.disable === c.id }, "  ".repeat(c.depth) + c.name)));
 }
@@ -27779,12 +28716,12 @@ function OpsCategories() {
   const [form, setForm] = reactExports.useState(null);
   const [query, setQuery] = reactExports.useState("");
   const [busy, run] = useOpsAction(reload);
-  if (!data) return h("p", { className: "text-sm text-muted" }, "Yüklənir…");
+  if (!data) return h("p", { className: "text-sm text-muted" }, psText("Yüklənir…"));
   const tree = psCategoryTree(data.categories ?? []);
   const needle = query.trim().toLocaleLowerCase("az");
   const shown = needle ? tree.filter((c) => String(c.path || c.name).toLocaleLowerCase("az").includes(needle)) : tree;
   const save = () => {
-    if (!form.name.trim()) { toast("Adı yazın", "danger"); return; }
+    if (!form.name.trim()) { toast(psText("Adı yazın"), "danger"); return; }
     void run(psErp("categories.save", { ...(form.id ? { id: form.id } : {}), name: form.name.trim(), parentId: form.parentId || "" }), "Saxlanıldı")
       .then((ok) => { if (ok) setForm(null); });
   };
@@ -27795,27 +28732,27 @@ function OpsCategories() {
       psMetric("Kateqoriyasız mal", String(data.uncategorized ?? 0), "Mallar bölməsindən bağlayın", (data.uncategorized ?? 0) ? "var(--ps-warn)" : null)),
     h("div", { className: "flex flex-wrap items-center gap-2" },
       psSearchBox(query, setQuery, "Kateqoriya axtar…"),
-      jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ name: "", parentId: "" }), children: "+ Kateqoriya" })),
+      jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ name: "", parentId: "" }), children: psText("+ Kateqoriya") })),
     jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Kateqoriya", "Mal sayı", ""],
-      empty: needle ? "Tapılmadı" : "Hələ kateqoriya yoxdur. \"+ Kateqoriya\" ilə başlayın.",
+      head: [psText("Kateqoriya"), psText("Mal sayı"), ""],
+      empty: needle ? psText("Tapılmadı") : psText("Hələ kateqoriya yoxdur. \"+ Kateqoriya\" ilə başlayın."),
       rows: shown.map((c) => [
         h("span", { className: "ps-cat-name", style: { paddingLeft: (c.depth * 22) + "px" } }, c.depth ? "└ " : "", h("b", null, c.name)),
         String(c.goods ?? 0),
         h("span", { className: "flex flex-wrap gap-1" },
-          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setForm({ name: "", parentId: c.id }), children: "+ Alt kateqoriya" }),
-          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setForm({ id: c.id, name: c.name, parentId: c.parentId || "" }), children: "Düzəliş" }),
+          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setForm({ name: "", parentId: c.id }), children: psText("+ Alt kateqoriya") }),
+          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setForm({ id: c.id, name: c.name, parentId: c.parentId || "" }), children: psText("Düzəliş") }),
           jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: async () => {
             if (!(await confirmAsk('"' + c.name + '" silinsin? İçindəki mallar və alt kateqoriyalar bir pillə yuxarı keçir.', { danger: true }))) return;
             void run(psErp("categories.delete", { categoryId: c.id }), "Silindi");
-          }, children: "Sil" }))])
+          }, children: psText("Sil") }))])
     }),
-    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: form.id ? "Kateqoriyanı dəyiş" : (form.parentId ? "Yeni alt kateqoriya" : "Yeni kateqoriya"), onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
-      jsxRuntimeExports.jsx(OpsField, { label: "Ad", value: form.name, onChange: (v) => setForm({ ...form, name: v }), placeholder: "məs. İçkilər" }),
+    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: form.id ? psText("Kateqoriyanı dəyiş") : (form.parentId ? psText("Yeni alt kateqoriya") : psText("Yeni kateqoriya")), onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Ad"), value: form.name, onChange: (v) => setForm({ ...form, name: v }), placeholder: psText("məs. İçkilər") }),
       psLabeled("Hansı kateqoriyanın içində", psCategorySelect(data.categories, form.parentId, (v) => setForm({ ...form, parentId: v }), { all: "— Ana kateqoriya —", disable: form.id, className: psField })),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: "Yadda saxla" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: "İmtina" }))) }) : null,
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: psText("Yadda saxla") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: psText("İmtina") }))) }) : null,
     confirmDialog);
 }
 
@@ -27847,21 +28784,21 @@ function PsGoodDialog({ form, setForm, categories, objects, onSaved }) {
   const [busy, run] = usePsDialogRun(onSaved);
   const set = (patch) => setForm({ ...form, ...patch });
   const save = () => {
-    if (!form.name.trim()) { toast("Malın adını yazın", "danger"); return; }
+    if (!form.name.trim()) { toast(psText("Malın adını yazın"), "danger"); return; }
     const cost = form.cost === "" ? 0 : psMoneyIn(form.cost);
     const sale = form.sale === "" ? 0 : psMoneyIn(form.sale);
-    if (!Number.isFinite(cost) || !Number.isFinite(sale) || cost < 0 || sale < 0) { toast("Alış və satış qiyməti düzgün rəqəm olmalıdır", "danger"); return; }
+    if (!Number.isFinite(cost) || !Number.isFinite(sale) || cost < 0 || sale < 0) { toast(psText("Alış və satış qiyməti düzgün rəqəm olmalıdır"), "danger"); return; }
     const minQty = form.minQty === "" ? 0 : psQtyIn(form.minQty);
     const prices = [];
     for (const o of objects) {
       const v = form.prices[o.id];
       if (v === undefined || String(v).trim() === "") continue;
       const m = psMoneyIn(v);
-      if (!Number.isFinite(m) || m < 0) { toast(o.name + ": qiyməti düzgün yazın", "danger"); return; }
+      if (!Number.isFinite(m) || m < 0) { toast(o.name + psText(": qiyməti düzgün yazın"), "danger"); return; }
       prices.push({ objectId: o.id, salePriceMinor: m });
     }
     const toSale = canSell && (form.onSale ? sale > 0 : form.sell);
-    if (canSell && !form.onSale && form.sell && sale <= 0) { toast("Satışda göstərmək üçün satış qiymətini yazın", "danger"); return; }
+    if (canSell && !form.onSale && form.sell && sale <= 0) { toast(psText("Satışda göstərmək üçün satış qiymətini yazın"), "danger"); return; }
     const barcode = String(form.barcode || "").trim() || psMakeBarcode(new Set());
     void run(window.pos.inventory.saveIngredient({
       ...(form.id ? { id: form.id } : {}),
@@ -27874,37 +28811,37 @@ function PsGoodDialog({ form, setForm, categories, objects, onSaved }) {
       return published.success ? saved : published;
     }), form.id ? "Saxlanıldı" : "Yeni mal yaradıldı").then((ok) => { if (ok) setForm(null); });
   };
-  return jsxRuntimeExports.jsx(PsAdminDialog, { title: form.id ? "Malı dəyiş" : (form.copyOf ? "Kopyadan yeni mal" : "Yeni mal"), onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
-    form.copyOf ? h("p", { className: "text-xs text-muted" }, "\"" + form.copyOf + "\" malının məlumatları köçürüldü. Düzəliş edib yadda saxlayın — yeni mal yaranacaq. Eyni barkodla ikinci mal yaratmaq olmur.") : null,
+  return jsxRuntimeExports.jsx(PsAdminDialog, { title: form.id ? psText("Malı dəyiş") : (form.copyOf ? psText("Kopyadan yeni mal") : psText("Yeni mal")), onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
+    form.copyOf ? h("p", { className: "text-xs text-muted" }, "\"" + form.copyOf + psText("\" malının məlumatları köçürüldü. Düzəliş edib yadda saxlayın — yeni mal yaranacaq. Eyni barkodla ikinci mal yaratmaq olmur.")) : null,
     h("div", { className: "grid gap-2 sm:grid-cols-2" },
-      jsxRuntimeExports.jsx(OpsField, { label: "Malın adı", value: form.name, onChange: (v) => set({ name: v }), placeholder: "məs. Coca-Cola 1L" }),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Malın adı"), value: form.name, onChange: (v) => set({ name: v }), placeholder: psText("məs. Coca-Cola 1L") }),
       psLabeled("Barkod", h("span", { className: "flex gap-1" },
-        h("input", { value: form.barcode, autoFocus: !form.id, inputMode: "numeric", className: psField, placeholder: "Skanerlə oxudun · boş qalsa avtomatik",
+        h("input", { value: form.barcode, autoFocus: !form.id, inputMode: "numeric", className: psField, placeholder: psText("Skanerlə oxudun · boş qalsa avtomatik"),
           onChange: (e) => set({ barcode: e.target.value.replace(/\s+/g, "") }), onKeyDown: (e) => { if (e.key === "Enter") e.preventDefault(); } }),
-        h("button", { type: "button", className: "ps-mini-btn", title: "Daxili barkod yarat", onClick: () => set({ barcode: psMakeBarcode(new Set()) }) }, "⟳"))),
+        h("button", { type: "button", className: "ps-mini-btn", title: psText("Daxili barkod yarat"), onClick: () => set({ barcode: psMakeBarcode(new Set()) }) }, "⟳"))),
       psLabeled("Kateqoriya", psCategorySelect(categories, form.categoryId, (v) => set({ categoryId: v }), { all: "— Kateqoriyasız —", className: psField })),
       psLabeled("Vahid", h("select", { value: form.unit, className: psField, onChange: (e) => set({ unit: e.target.value, weighted: e.target.value === "kg" ? true : form.weighted }) },
         [["ədəd", "ədəd"], ["kg", "kq"], ["l", "litr"], ["qab", "qab"]].map(([u, l]) => h("option", { key: u, value: u }, l)))),
-      jsxRuntimeExports.jsx(OpsField, { label: "Alış qiyməti (₼)", value: form.cost, onChange: (v) => set({ cost: v }), placeholder: "0.00" }),
-      /* RAW_SALE_1100 */ (psMarketMode() || form.id || form.sell || form.onSale) ? jsxRuntimeExports.jsx(OpsField, { label: "Satış qiyməti (₼)", value: form.sale, onChange: (v) => set({ sale: v }), placeholder: "0.00" }) : null,
-      jsxRuntimeExports.jsx(OpsField, { label: "Minimum qalıq", value: form.minQty, onChange: (v) => set({ minQty: v }), placeholder: "0" }),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Alış qiyməti (₼)"), value: form.cost, onChange: (v) => set({ cost: v }), placeholder: "0.00" }),
+      /* RAW_SALE_1100 */ (psMarketMode() || form.id || form.sell || form.onSale) ? jsxRuntimeExports.jsx(OpsField, { label: psText("Satış qiyməti (₼)"), value: form.sale, onChange: (v) => set({ sale: v }), placeholder: "0.00" }) : null,
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Minimum qalıq"), value: form.minQty, onChange: (v) => set({ minQty: v }), placeholder: "0" }),
       h("div", { className: "grid grid-cols-2 gap-2" },
-        h("label", { className: "flex items-center gap-2 pt-6 text-sm text-cream" }, h("input", { type: "checkbox", checked: form.weighted, onChange: (e) => set({ weighted: e.target.checked }) }), "Çəkili (tərəzi)"),
-        form.weighted ? jsxRuntimeExports.jsx(OpsField, { label: "PLU (tərəzi kodu)", value: form.plu, onChange: (v) => set({ plu: v.replace(/\D/g, "").slice(0, 5) }), placeholder: "avtomatik" }) : null)),
+        h("label", { className: "flex items-center gap-2 pt-6 text-sm text-cream" }, h("input", { type: "checkbox", checked: form.weighted, onChange: (e) => set({ weighted: e.target.checked }) }), psText("Çəkili (tərəzi)")),
+        form.weighted ? jsxRuntimeExports.jsx(OpsField, { label: psText("PLU (tərəzi kodu)"), value: form.plu, onChange: (v) => set({ plu: v.replace(/\D/g, "").slice(0, 5) }), placeholder: psText("avtomatik") }) : null)),
     objects.length ? h("div", { className: "ps-price-box" },
-      h("p", { className: "text-xs uppercase tracking-wide text-faint" }, "Obyektə görə satış qiyməti"),
-      h("p", { className: "text-xs text-muted" }, "Boş qalsa hər yerdə ümumi satış qiyməti işləyir."),
+      h("p", { className: "text-xs uppercase tracking-wide text-faint" }, psText("Obyektə görə satış qiyməti")),
+      h("p", { className: "text-xs text-muted" }, psText("Boş qalsa hər yerdə ümumi satış qiyməti işləyir.")),
       h("div", { className: "grid gap-2 sm:grid-cols-2" }, objects.map((o) =>
         jsxRuntimeExports.jsx(OpsField, { key: o.id, label: o.name + " (₼)", value: form.prices[o.id] ?? "", placeholder: form.sale || "0.00",
           onChange: (v) => set({ prices: { ...form.prices, [o.id]: v } }) })))) : null,
     canSell ? h("div", { className: "ps-good-sale" }, form.onSale
-      ? h("p", null, "Bu mal satışdadır. Adı və qiyməti satışda da dəyişəcək.")
-      : [h("label", { key: "sell" }, h("input", { type: "checkbox", checked: form.sell, onChange: (e) => set({ sell: e.target.checked }) }), "Satışda göstər"),
-        form.sell ? h("label", { key: "cat", className: "block text-sm" }, "Satış kateqoriyası", jsxRuntimeExports.jsx(PsCategoryPick, { categories: saleCategories.filter((c) => c.id !== "cat-goods"), value: form.saleCategoryId, onChange: (v) => set({ saleCategoryId: v }), blank: "Mallar", label: "Satış kateqoriyası" })) : null,
-        h("p", { key: "hint" }, form.sell ? "Sifariş ekranında görünəcək. Satış qiyməti mütləqdir." : "Xammal kimi yalnız anbarda qalacaq.")]) : null,
+      ? h("p", null, psText("Bu mal satışdadır. Adı və qiyməti satışda da dəyişəcək."))
+      : [h("label", { key: "sell" }, h("input", { type: "checkbox", checked: form.sell, onChange: (e) => set({ sell: e.target.checked }) }), psText("Satışda göstər")),
+        form.sell ? h("label", { key: "cat", className: "block text-sm" }, psText("Satış kateqoriyası"), jsxRuntimeExports.jsx(PsCategoryPick, { categories: saleCategories.filter((c) => c.id !== "cat-goods"), value: form.saleCategoryId, onChange: (v) => set({ saleCategoryId: v }), blank: "Mallar", label: psText("Satış kateqoriyası") })) : null,
+        h("p", { key: "hint" }, form.sell ? psText("Sifariş ekranında görünəcək. Satış qiyməti mütləqdir.") : psText("Xammal kimi yalnız anbarda qalacaq."))]) : null,
     h("div", { className: "flex gap-2" },
-      jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: "Yadda saxla" }),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setForm(null), children: "İmtina" })))
+      jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: psText("Yadda saxla") }),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setForm(null), children: psText("İmtina") })))
   });
 }
 const PS_GOODS_HEADERS = {
@@ -27926,18 +28863,18 @@ function PsGoodsImport({ onClose, onDone }) {
     if (!file) return;
     try {
       const table = (await psReadTableFile(file)).filter((r) => r.some((c) => String(c).trim()));
-      if (!table.length) { toast("Faylda sətir yoxdur", "danger"); return; }
+      if (!table.length) { toast(psText("Faylda sətir yoxdur"), "danger"); return; }
       let map = psHeaderMap(table[0], PS_GOODS_HEADERS);
       let body = table.slice(1);
       if (map.name === undefined && map.barcode === undefined) { map = { barcode: 0, name: 1, cost: 2, sale: 3, unit: 4, category: 5 }; body = table; }
-      const unitOf = (u) => { const s = String(u || "").toLocaleLowerCase("az"); return s.startsWith("k") ? "kg" : s.startsWith("l") ? "l" : s.startsWith("q") && s !== "qab" ? "q" : s === "qab" ? "qab" : "ədəd"; };
+      const unitOf = (u) => { const s = String(u || "").toLocaleLowerCase("az"); return s.startsWith("k") ? "kg" : s.startsWith("l") ? "l" : s.startsWith("q") && s !== "qab" ? "q" : s === "qab" ? "qab" : psText("ədəd"); };
       const money = (v) => { const m = psMoneyIn(v); return Number.isFinite(m) && String(v).trim() !== "" ? m : -1; };
       setRows(body.map((r) => ({
         barcode: String(r[map.barcode] ?? "").replace(/\s+/g, "").replace(/\.0+$/, ""), name: String(r[map.name] ?? "").trim(),
         costMinor: map.cost === undefined ? -1 : money(r[map.cost]), salePriceMinor: map.sale === undefined ? -1 : money(r[map.sale]),
         unit: map.unit === undefined ? "ədəd" : unitOf(r[map.unit]), category: map.category === undefined ? "" : String(r[map.category] ?? "").trim()
       })).filter((r) => r.name || r.barcode));
-    } catch (error) { toast(error?.message || "Fayl oxunmadı", "danger"); }
+    } catch (error) { toast(error?.message || psText("Fayl oxunmadı"), "danger"); }
   };
   const go = async () => {
     setBusy(true);
@@ -27951,25 +28888,25 @@ function PsGoodsImport({ onClose, onDone }) {
         for (const p of r.data.problems ?? []) problems.push({ ...p, line: p.line + i });
       }
       setResult({ created, updated, skipped, problems });
-      toast("İdxal bitdi: " + created + " yeni, " + updated + " yeniləndi", "success");
+      toast(psText("İdxal bitdi: ") + created + psText(" yeni, ") + updated + psText(" yeniləndi"), "success");
       if (onDone) await onDone();
     } finally { setBusy(false); }
   };
   const template = () => psExcel("mallar-numune", "Mallar", [["Barkod", "Ad", "Alış", "Satış", "Vahid", "Kateqoriya"], ["4760000000017", "Nümunə mal", 1.2, 2, "ədəd", "İçkilər / Sular"]]);
-  return jsxRuntimeExports.jsx(PsAdminDialog, { title: "Excel-dən mal idxalı", onClose, busy, children: h("div", { className: "space-y-3" },
-    h("p", { className: "text-sm text-muted" }, "Sütunlar: Barkod, Ad, Alış, Satış, Vahid, Kateqoriya (\"Ana / Alt\"). Başlıq sətri tanınır; olmasa bu sırayla oxunur. .xlsx, .csv, .txt."),
+  return jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Excel-dən mal idxalı"), onClose, busy, children: h("div", { className: "space-y-3" },
+    h("p", { className: "text-sm text-muted" }, psText("Sütunlar: Barkod, Ad, Alış, Satış, Vahid, Kateqoriya (\"Ana / Alt\"). Başlıq sətri tanınır; olmasa bu sırayla oxunur. .xlsx, .csv, .txt.")),
     h("div", { className: "flex flex-wrap gap-2" },
-      jsxRuntimeExports.jsx(OpsButton, { onClick: () => void pick(), disabled: busy, children: rows ? "Başqa fayl seç" : "Fayl seç" }),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void template(), children: "Nümunə fayl" })),
+      jsxRuntimeExports.jsx(OpsButton, { onClick: () => void pick(), disabled: busy, children: rows ? psText("Başqa fayl seç") : psText("Fayl seç") }),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void template(), children: psText("Nümunə fayl") })),
     rows ? h("div", { className: "space-y-2" },
-      h("p", { className: "text-sm text-cream" }, rows.length + " sətir oxundu. İlk sətirlər:"),
-      jsxRuntimeExports.jsx(OpsTable, { head: ["Barkod", "Ad", "Alış", "Satış", "Vahid", "Kateqoriya"], empty: "",
+      h("p", { className: "text-sm text-cream" }, rows.length + psText(" sətir oxundu. İlk sətirlər:")),
+      jsxRuntimeExports.jsx(OpsTable, { head: [psText("Barkod"), psText("Ad"), psText("Alış"), psText("Satış"), psText("Vahid"), psText("Kateqoriya")], empty: "",
         rows: rows.slice(0, 6).map((r) => [r.barcode || "—", r.name || "—", r.costMinor >= 0 ? formatMoney(r.costMinor) : "—", r.salePriceMinor >= 0 ? formatMoney(r.salePriceMinor) : "—", r.unit, r.category || "—"]) }),
-      h("label", { className: "flex items-center gap-2 text-sm text-cream" }, h("input", { type: "checkbox", checked: update, onChange: (e) => setUpdate(e.target.checked) }), "Barkodu olan mallar yenilənsin (ad, qiymət, kateqoriya)"),
-      jsxRuntimeExports.jsx(OpsButton, { disabled: busy || !rows.length, onClick: () => void go(), children: busy ? "İdxal edilir…" : "İdxal et" })) : null,
+      h("label", { className: "flex items-center gap-2 text-sm text-cream" }, h("input", { type: "checkbox", checked: update, onChange: (e) => setUpdate(e.target.checked) }), psText("Barkodu olan mallar yenilənsin (ad, qiymət, kateqoriya)")),
+      jsxRuntimeExports.jsx(OpsButton, { disabled: busy || !rows.length, onClick: () => void go(), children: busy ? psText("İdxal edilir…") : psText("İdxal et") })) : null,
     result ? h("div", { className: "ps-recipe-note" },
-      h("p", null, "Yeni: " + result.created + " · Yeniləndi: " + result.updated + " · Ötürüldü: " + result.skipped),
-      result.problems.slice(0, 20).map((p) => h("p", { key: p.line + p.error, className: "text-xs", style: { color: "var(--ps-danger)" } }, "Sətir " + p.line + ": " + p.error))) : null)
+      h("p", null, psText("Yeni: ") + result.created + psText(" · Yeniləndi: ") + result.updated + psText(" · Ötürüldü: ") + result.skipped),
+      result.problems.slice(0, 20).map((p) => h("p", { key: p.line + p.error, className: "text-xs", style: { color: "var(--ps-danger)" } }, psText("Sətir ") + p.line + ": " + p.error))) : null)
   });
 }
 function OpsGoods() {
@@ -28000,7 +28937,7 @@ function OpsGoods() {
   reactExports.useEffect(() => { void reload(); }, [reload]);
   usePsCatalogRefresh(reload);
   const [busy, run] = useOpsAction(reload);
-  if (!data || !cats) return h("p", { className: "text-sm text-muted" }, "Yüklənir…");
+  if (!data || !cats) return h("p", { className: "text-sm text-muted" }, psText("Yüklənir…"));
   const goods = data.goods ?? [];
   const t = data.totals ?? {};
   const exportExcel = () => psExcel("mallar", "Mallar", [
@@ -28011,7 +28948,7 @@ function OpsGoods() {
   const saveScale = () => {
     const prefix = String(scale.prefix || "20").replace(/\D/g, "").slice(0, 2) || "20";
     const file = psScaleFile(scale.kind, goods, prefix);
-    if (!file.count) { toast("Çəkili və PLU-su olan mal yoxdur", "danger"); return; }
+    if (!file.count) { toast(psText("Çəkili və PLU-su olan mal yoxdur"), "danger"); return; }
     void psSaveFile("terezi-" + scale.kind + "-" + psStamp() + "." + PS_SCALES[scale.kind].ext, file.text, "text/plain").then((ok) => { if (ok) setScale(null); });
   };
   return h("div", { className: "space-y-4" },
@@ -28027,47 +28964,47 @@ function OpsGoods() {
       psCategorySelect(cats.categories, categoryId, setCategoryId, { none: "Kateqoriyasız" }),
       objects.length ? psObjectFilter(objects, objectId, setObjectId, "Qiymət: ümumi") : null,
       warehouses.length > 1 ? h("select", { value: warehouseId, onChange: (e) => setWarehouseId(e.target.value), className: psSelectCls },
-        h("option", { value: "" }, "Bütün anbarlar"), warehouses.map((w) => h("option", { key: w.id, value: w.id }, w.name))) : null),
+        h("option", { value: "" }, psText("Bütün anbarlar")), warehouses.map((w) => h("option", { key: w.id, value: w.id }, w.name))) : null),
     h("div", { className: "flex flex-wrap items-center gap-2" },
-      jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm(psGoodForm(null, false)), children: "+ Yeni mal" }),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void exportExcel(), children: "Excel ixrac" }),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setImporting(true), children: "Excel import" }),
-      psMarketMode() ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setScale({ kind: "cas", prefix: "20" }), children: "Tərəziyə çıxış" }) : null),
+      jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm(psGoodForm(null, false)), children: psText("+ Yeni mal") }),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void exportExcel(), children: psText("Excel ixrac") }),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setImporting(true), children: psText("Excel import") }),
+      psMarketMode() ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setScale({ kind: "cas", prefix: "20" }), children: psText("Tərəziyə çıxış") }) : null),
     jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Barkod", "Mal", "Alış", "Satış", "Qalıq", "Cəmi alış", "Cəmi satış", "Gözlənilən qazanc", "Satışdan qazanc", ""],
-      empty: needle || categoryId ? "Bu axtarışa uyğun mal yoxdur" : "Hələ mal yoxdur — \"+ Yeni mal\" və ya Excel import",
+      head: [psText("Barkod"), psText("Mal"), psText("Alış"), psText("Satış"), psText("Qalıq"), psText("Cəmi alış"), psText("Cəmi satış"), psText("Gözlənilən qazanc"), psText("Satışdan qazanc"), ""],
+      empty: needle || categoryId ? psText("Bu axtarışa uyğun mal yoxdur") : psText("Hələ mal yoxdur — \"+ Yeni mal\" və ya Excel import"),
       rows: goods.map((g) => [
-        h("span", { className: "font-mono text-xs" }, g.barcode || "—", Number(g.plu) ? h("span", { className: "block text-faint" }, "PLU " + g.plu) : null),
+        h("span", { className: "font-mono text-xs" }, g.barcode || "—", Number(g.plu) ? h("span", { className: "block text-faint" }, psText("PLU ") + g.plu) : null),
         h("span", { className: "block" }, h("span", { className: "block font-medium text-cream" }, g.name),
           g.categoryPath ? h("span", { className: "block text-[11px] text-faint" }, g.categoryPath) : null),
         formatMoney(g.costMinor ?? 0),
-        h("span", null, formatMoney(g.salePriceMinor ?? 0), g.objectPriceMinor !== null && g.objectPriceMinor !== undefined ? h("span", { className: "block text-[11px] text-gold" }, "obyekt qiyməti") : null),
+        h("span", null, formatMoney(g.salePriceMinor ?? 0), g.objectPriceMinor !== null && g.objectPriceMinor !== undefined ? h("span", { className: "block text-[11px] text-gold" }, psText("obyekt qiyməti")) : null),
         h("span", { style: (Number(g.qtyMilli) || 0) < 0 ? { color: "var(--ps-danger)", fontWeight: 600 } : null }, opsQty(g.qtyMilli), " ", g.unit),
         formatMoney(g.costValueMinor ?? 0), formatMoney(g.saleValueMinor ?? 0),
         h("b", { style: { color: (g.profitMinor ?? 0) < 0 ? "var(--ps-danger)" : "var(--ps-ok)" } }, formatMoney(g.profitMinor ?? 0)),
-        h("span", null, h("b", { style: { color: (g.soldProfitMinor ?? 0) < 0 ? "var(--ps-danger)" : "var(--ps-ok)" } }, formatMoney(g.soldProfitMinor ?? 0)), (Number(g.soldQtyMilli) || 0) > 0 ? h("span", { className: "block text-[11px] text-faint" }, opsQty(g.soldQtyMilli) + " " + g.unit + " satılıb") : null),
+        h("span", null, h("b", { style: { color: (g.soldProfitMinor ?? 0) < 0 ? "var(--ps-danger)" : "var(--ps-ok)" } }, formatMoney(g.soldProfitMinor ?? 0)), (Number(g.soldQtyMilli) || 0) > 0 ? h("span", { className: "block text-[11px] text-faint" }, opsQty(g.soldQtyMilli) + " " + g.unit + psText(" satılıb")) : null),
         h("span", { className: "flex flex-wrap gap-1" },
-          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setForm(psGoodForm(g, false)), children: "Düzəliş" }),
-          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setForm(psGoodForm(g, true)), children: "Kopyala" }),
+          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setForm(psGoodForm(g, false)), children: psText("Düzəliş") }),
+          jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setForm(psGoodForm(g, true)), children: psText("Kopyala") }),
           /* POS_CATALOG_LINK_ACTION_v1 */
           !psMarketMode() && useAuthStore.getState().hasPermission("catalog.manage") ? jsxRuntimeExports.jsx(OpsButton,{tone:"quiet",disabled:busy,onClick:()=>void run(psBusinessCall("catalog.publish",{ingredientId:g.id}),psAdminText("Menyuyla birləşdirildi","Menüye bağlandı","Linked to menu")),children:psAdminText("Menyuya bağla","Menüye bağla","Link to menu")}) : null,
           jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: async () => {
             if (!(await confirmAsk('"' + g.name + '" silinsin? Keçmiş hərəkətlər qalır.', { danger: true }))) return;
             void run(window.pos.inventory.deactivateIngredient(g.id), "Silindi");
-          }, children: "Sil" }))])
+          }, children: psText("Sil") }))])
     }),
-    goods.length ? h("p", { className: "text-xs text-muted" }, "Cəmi: " + goods.length + " mal · alış " + formatMoney(t.costMinor ?? 0) + " · satış " + formatMoney(t.saleMinor ?? 0) + " · gözlənilən qazanc " + formatMoney(t.profitMinor ?? 0) + " · satışdan qazanc " + formatMoney(t.soldProfitMinor ?? 0)) : null,
+    goods.length ? h("p", { className: "text-xs text-muted" }, psText("Cəmi: ") + goods.length + psText(" mal · alış ") + formatMoney(t.costMinor ?? 0) + psText(" · satış ") + formatMoney(t.saleMinor ?? 0) + psText(" · gözlənilən qazanc ") + formatMoney(t.profitMinor ?? 0) + psText(" · satışdan qazanc ") + formatMoney(t.soldProfitMinor ?? 0)) : null,
     form ? jsxRuntimeExports.jsx(PsGoodDialog, { form, setForm, categories: cats.categories, objects, onSaved: async () => { await reload(); await reloadCats(); } }) : null,
     importing ? jsxRuntimeExports.jsx(PsGoodsImport, { onClose: () => setImporting(false), onDone: async () => { await reload(); await reloadCats(); } }) : null,
-    scale ? jsxRuntimeExports.jsx(PsAdminDialog, { title: "Tərəziyə çıxış", onClose: () => setScale(null), children: h("div", { className: "space-y-3" },
-      h("p", { className: "text-sm text-muted" }, "Çəkili (PLU-su olan) mallar tərəzi faylına yazılır. Faylı tərəzinin proqramı ilə (CL-Works, DIGI, Aclas Link / RLS) tərəziyə yükləyin."),
+    scale ? jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Tərəziyə çıxış"), onClose: () => setScale(null), children: h("div", { className: "space-y-3" },
+      h("p", { className: "text-sm text-muted" }, psText("Çəkili (PLU-su olan) mallar tərəzi faylına yazılır. Faylı tərəzinin proqramı ilə (CL-Works, DIGI, Aclas Link / RLS) tərəziyə yükləyin.")),
       h("div", { className: "flex flex-wrap gap-2" }, Object.entries(PS_SCALES).map(([k, v]) =>
         h("button", { key: k, type: "button", "aria-pressed": scale.kind === k, className: "ps-period-chip" + (scale.kind === k ? " is-on" : ""), onClick: () => setScale({ ...scale, kind: k }) }, v.label))),
-      jsxRuntimeExports.jsx(OpsField, { label: "Çəki barkodunun prefiksi", value: scale.prefix, onChange: (v) => setScale({ ...scale, prefix: v }), placeholder: "20" }),
-      h("p", { className: "text-xs text-muted" }, psScaleFile(scale.kind, goods, "20").count + " çəkili mal yazılacaq (siyahıdakı filtrə görə)."),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Çəki barkodunun prefiksi"), value: scale.prefix, onChange: (v) => setScale({ ...scale, prefix: v }), placeholder: "20" }),
+      h("p", { className: "text-xs text-muted" }, psScaleFile(scale.kind, goods, "20").count + psText(" çəkili mal yazılacaq (siyahıdakı filtrə görə).")),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { onClick: saveScale, children: "Faylı saxla" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setScale(null), children: "Bağla" }))) }) : null,
+        jsxRuntimeExports.jsx(OpsButton, { onClick: saveScale, children: psText("Faylı saxla") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setScale(null), children: psText("Bağla") }))) }) : null,
     confirmDialog);
 }
 
@@ -28092,7 +29029,7 @@ function PsStocktakeDetail({ id, onBack }) {
   }, [id]);
   reactExports.useEffect(() => { void reload(); }, [reload]);
   const [busy, run] = useOpsAction(reload);
-  if (!doc) return h("p", { className: "text-sm text-muted" }, "Yüklənir…");
+  if (!doc) return h("p", { className: "text-sm text-muted" }, psText("Yüklənir…"));
   const open = doc.status === "open";
   const lines = doc.lines ?? [];
   const tot = doc.totals ?? {};
@@ -28107,10 +29044,10 @@ function PsStocktakeDetail({ id, onBack }) {
     const code = scan.trim();
     if (!code) return;
     const qty = psQtyIn(scanQty || "1");
-    if (!Number.isFinite(qty) || qty === 0) { toast("Miqdarı yazın", "danger"); return; }
+    if (!Number.isFinite(qty) || qty === 0) { toast(psText("Miqdarı yazın"), "danger"); return; }
     const byName = lines.filter((l) => String(l.name).toLocaleLowerCase("az").includes(code.toLocaleLowerCase("az")));
     const payload = /^\d{4,}$/.test(code) || !byName.length ? { barcode: code } : byName.length === 1 ? { ingredientId: byName[0].ingredientId } : null;
-    if (!payload) { setQuery(code); toast("Bir neçə mal tapıldı — siyahıdan seçin", "warning"); return; }
+    if (!payload) { setQuery(code); toast(psText("Bir neçə mal tapıldı — siyahıdan seçin"), "warning"); return; }
     const r = await psErp("stocktake.count", { stocktakeId: id, ...payload, countedMilli: qty, mode: "add" });
     if (!r.success) { toast(r.error.message, "danger"); return; }
     toast(r.data.name + ": " + opsQty(r.data.countedMilli) + " " + r.data.unit, "success");
@@ -28121,7 +29058,7 @@ function PsStocktakeDetail({ id, onBack }) {
   const setCount = async (line, text) => {
     const clear = String(text).trim() === "";
     const qty = clear ? null : psQtyIn(text);
-    if (!clear && (!Number.isFinite(qty) || qty < 0)) { toast("Miqdarı düzgün yazın", "danger"); return; }
+    if (!clear && (!Number.isFinite(qty) || qty < 0)) { toast(psText("Miqdarı düzgün yazın"), "danger"); return; }
     const r = await psErp("stocktake.count", { lineId: line.id, countedMilli: qty });
     if (!r.success) { toast(r.error.message, "danger"); return; }
     setEdits((e) => { const n = { ...e }; delete n[line.id]; return n; });
@@ -28136,16 +29073,16 @@ function PsStocktakeDetail({ id, onBack }) {
       let body = table.slice(1);
       if (map.barcode === undefined) { map = { barcode: 0, qty: table[0] && table[0].length > 2 ? 2 : 1 }; body = table; }
       const linesIn = body.map((r) => ({ barcode: String(r[map.barcode] ?? "").trim(), qtyMilli: psQtyIn(r[map.qty] ?? "") })).filter((l) => l.barcode && Number.isFinite(l.qtyMilli));
-      if (!linesIn.length) { toast("Faylda barkod və miqdar tapılmadı", "danger"); return; }
+      if (!linesIn.length) { toast(psText("Faylda barkod və miqdar tapılmadı"), "danger"); return; }
       setPending({ lines: linesIn, file: file.name });
-    } catch (error) { toast(error?.message || "Fayl oxunmadı", "danger"); }
+    } catch (error) { toast(error?.message || psText("Fayl oxunmadı"), "danger"); }
   };
   const applyImport = async (mode) => {
     const linesIn = pending.lines;
     setPending(null);
     const r = await psErp("stocktake.import", { stocktakeId: id, lines: linesIn, mode }, { timeoutMs: 60000 });
     if (!r.success) { toast(r.error.message, "danger"); return; }
-    toast(r.data.matched + " mal yükləndi" + (r.data.unmatched?.length ? " · " + r.data.unmatched.length + " barkod tapılmadı" : ""), r.data.unmatched?.length ? "warning" : "success");
+    toast(r.data.matched + psText(" mal yükləndi") + (r.data.unmatched?.length ? " · " + r.data.unmatched.length + psText(" barkod tapılmadı") : ""), r.data.unmatched?.length ? "warning" : "success");
     if (r.data.unmatched?.length) void psExcel("tapilmayan-barkodlar", "Tapılmadı", [["Barkod", "Miqdar"], ...r.data.unmatched.map((u) => [u.code, psQtyNum(u.qtyMilli)])]);
     await reload();
   };
@@ -28160,9 +29097,9 @@ function PsStocktakeDetail({ id, onBack }) {
     await psSaveFile((kind === "smarts" ? "mobile-smarts-mallar-" : "terminal-mallar-") + psStamp() + (kind === "smarts" ? ".csv" : ".txt"), text, "text/plain");
   };
   const docExcel = (which) => {
-    const head = which === "before" ? ["Barkod", "Mal", "Vahid", "Əvvəlki qalıq", "Alış (₼)", "Dəyər (₼)"]
-      : which === "count" ? ["Barkod", "Mal", "Vahid", "Sayılan", "Alış (₼)", "Dəyər (₼)"]
-      : ["Barkod", "Mal", "Vahid", "Əvvəl", "Sayılan", "Fərq", "Fərq alışla (₼)", "Fərq satışla (₼)"];
+    const head = which === "before" ? [psText("Barkod"), psText("Mal"), psText("Vahid"), psText("Əvvəlki qalıq"), psText("Alış (₼)"), psText("Dəyər (₼)")]
+      : which === "count" ? [psText("Barkod"), psText("Mal"), psText("Vahid"), psText("Sayılan"), psText("Alış (₼)"), psText("Dəyər (₼)")]
+      : [psText("Barkod"), psText("Mal"), psText("Vahid"), psText("Əvvəl"), psText("Sayılan"), psText("Fərq"), psText("Fərq alışla (₼)"), psText("Fərq satışla (₼)")];
     const rows = lines.map((l) => which === "before" ? [l.barcode || "", l.name, l.unit, psQtyNum(l.expectedMilli), psAzn(l.costMinor), psAzn(Math.round(l.expectedMilli * l.costMinor / 1000))]
       : which === "count" ? [l.barcode || "", l.name, l.unit, psQtyNum(l.targetMilli), psAzn(l.costMinor), psAzn(Math.round(l.targetMilli * l.costMinor / 1000))]
       : [l.barcode || "", l.name, l.unit, psQtyNum(l.expectedMilli), psQtyNum(l.targetMilli), psQtyNum(l.diffMilli), psAzn(l.diffCostMinor), psAzn(l.diffSaleMinor)]);
@@ -28171,7 +29108,7 @@ function PsStocktakeDetail({ id, onBack }) {
     return psExcel(name + "-" + (doc.number || doc.id), doc.number || "Sayım", [head, ...rows, total]);
   };
   const post = async () => {
-    const msg = "Anbar \"" + doc.warehouseName + "\" sayılan miqdarlara bərabərləşsin?" + (Number(doc.zeroUncounted) ? " Sayılmayan " + ((tot.lines ?? 0) - (tot.counted ?? 0)) + " mal SIFIRLANACAQ." : " Sayılmayan mallara toxunulmur.");
+    const msg = "Anbar \"" + doc.warehouseName + "\" sayılan miqdarlara bərabərləşsin?" + (Number(doc.zeroUncounted) ? psText(" Sayılmayan ") + ((tot.lines ?? 0) - (tot.counted ?? 0)) + " mal SIFIRLANACAQ." : psText(" Sayılmayan mallara toxunulmur."));
     if (!(await confirmAsk(msg, { danger: true }))) return;
     void run(psErp("stocktake.post", { stocktakeId: id }, { timeoutMs: 60000, idempotencyKey: newIdempotencyKey() }), "Sayım anbara yükləndi");
   };
@@ -28179,39 +29116,39 @@ function PsStocktakeDetail({ id, onBack }) {
   const [label, tone] = PS_ST_STATUS[doc.status] || [doc.status, "muted"];
   return h("div", { className: "space-y-4" },
     h("div", { className: "flex flex-wrap items-center gap-2" },
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: onBack, children: "← Siyahı" }),
-      h("b", { className: "text-lg text-cream" }, doc.number || "Sayım"), psBadge(label, tone),
-      h("span", { className: "text-sm text-muted" }, doc.warehouseName + " · " + opsWhen(doc.createdAt) + (doc.postedAt ? " · yükləndi " + opsWhen(doc.postedAt) : ""))),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: onBack, children: psText("← Siyahı") }),
+      h("b", { className: "text-lg text-cream" }, doc.number || psText("Sayım")), psBadge(label, tone),
+      h("span", { className: "text-sm text-muted" }, doc.warehouseName + " · " + opsWhen(doc.createdAt) + (doc.postedAt ? psText(" · yükləndi ") + opsWhen(doc.postedAt) : ""))),
     h("div", { className: "ps-stock-metrics" },
       psMetric("Əvvəlki qaimə", formatMoney(tot.expectedCostMinor ?? 0), (tot.lines ?? 0) + " mal (alışla)"),
       psMetric("Sayım qaiməsi", formatMoney(tot.countedCostMinor ?? 0), (tot.counted ?? 0) + " mal sayılıb"),
       psMetric("Fərq (alışla)", formatMoney(tot.diffCostMinor ?? 0), "satışla " + formatMoney(tot.diffSaleMinor ?? 0), (tot.diffCostMinor ?? 0) < 0 ? "var(--ps-danger)" : "var(--ps-ok)"),
       psMetric("Kəsir / artıq", (tot.short ?? 0) + " / " + (tot.over ?? 0), "mal")),
     open ? h("div", { className: "ps-count-bar" },
-      h("input", { ref: scanRef, value: scan, autoFocus: true, placeholder: "Barkod oxudun və ya adını yazın, Enter", onChange: (e) => setScan(e.target.value),
+      h("input", { ref: scanRef, value: scan, autoFocus: true, placeholder: psText("Barkod oxudun və ya adını yazın, Enter"), onChange: (e) => setScan(e.target.value),
         onKeyDown: (e) => { if (e.key === "Enter") { e.preventDefault(); void addScan(); } }, className: "min-h-11 flex-1 rounded-xl border border-gold/40 bg-elevated px-3 text-cream" }),
-      h("input", { value: scanQty, inputMode: "decimal", onChange: (e) => setScanQty(e.target.value), className: "min-h-11 w-24 rounded-xl border border-hairline bg-elevated px-3 text-cream", title: "Miqdar" }),
-      jsxRuntimeExports.jsx(OpsButton, { onClick: () => void addScan(), children: "+ Say" })) : null,
+      h("input", { value: scanQty, inputMode: "decimal", onChange: (e) => setScanQty(e.target.value), className: "min-h-11 w-24 rounded-xl border border-hairline bg-elevated px-3 text-cream", title: psText("Miqdar") }),
+      jsxRuntimeExports.jsx(OpsButton, { onClick: () => void addScan(), children: psText("+ Say") })) : null,
     h("div", { className: "flex flex-wrap items-center gap-2" },
       chip("all", "Hamısı", lines.length), chip("counted", "Sayılıb", tot.counted ?? 0), chip("uncounted", "Sayılmayıb", (tot.lines ?? 0) - (tot.counted ?? 0)),
       chip("diff", "Fərqli", (tot.short ?? 0) + (tot.over ?? 0)),
       psSearchBox(query, setQuery, "Siyahıda axtar: ad / barkod", "st-q")),
     h("div", { className: "flex flex-wrap items-center gap-2" },
-      open ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void importFile(), children: "Terminaldan / fayldan yüklə" }) : null,
-      open ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void terminalExport("txt"), children: "Terminala çıxış (TXT)" }) : null,
-      open ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void terminalExport("smarts"), children: "Mobile SMARTS (CSV)" }) : null,
-      open && !psMarketMode() ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setPhone(true), children: "Telefonla say" }) : null,
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void docExcel("before"), children: "Əvvəlki qaimə" }),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void docExcel("count"), children: "Sayım qaiməsi" }),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void docExcel("compare"), children: "Müqayisə (Excel)" }),
+      open ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void importFile(), children: psText("Terminaldan / fayldan yüklə") }) : null,
+      open ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void terminalExport("txt"), children: psText("Terminala çıxış (TXT)") }) : null,
+      open ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void terminalExport("smarts"), children: psText("Mobile SMARTS (CSV)") }) : null,
+      open && !psMarketMode() ? jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setPhone(true), children: psText("Telefonla say") }) : null,
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void docExcel("before"), children: psText("Əvvəlki qaimə") }),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void docExcel("count"), children: psText("Sayım qaiməsi") }),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void docExcel("compare"), children: psText("Müqayisə (Excel)") }),
       h("span", { className: "ml-auto" }),
       open ? h("label", { className: "flex items-center gap-2 text-sm text-cream" }, h("input", { type: "checkbox", checked: Boolean(Number(doc.zeroUncounted)),
-        onChange: (e) => void run(psErp("stocktake.update", { stocktakeId: id, zeroUncounted: e.target.checked })) }), "Sayılmayanlar sıfırlansın") : null,
-      open ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: async () => { if (await confirmAsk("Sayım ləğv edilsin? Anbara toxunulmur.", { danger: true })) void run(psErp("stocktake.cancel", { stocktakeId: id }), "Ləğv edildi"); }, children: "Ləğv et" }) : null,
-      open ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void post(), children: "Anbara yüklə" }) : null),
+        onChange: (e) => void run(psErp("stocktake.update", { stocktakeId: id, zeroUncounted: e.target.checked })) }), psText("Sayılmayanlar sıfırlansın")) : null,
+      open ? jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: async () => { if (await confirmAsk("Sayım ləğv edilsin? Anbara toxunulmur.", { danger: true })) void run(psErp("stocktake.cancel", { stocktakeId: id }), "Ləğv edildi"); }, children: psText("Ləğv et") }) : null,
+      open ? jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => void post(), children: psText("Anbara yüklə") }) : null),
     jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Barkod", "Mal", "Əvvəl", "Sayılan", "Fərq", "Fərq (₼)"],
-      empty: "Bu filtrdə mal yoxdur",
+      head: [psText("Barkod"), psText("Mal"), psText("Əvvəl"), psText("Sayılan"), psText("Fərq"), psText("Fərq (₼)")],
+      empty: psText("Bu filtrdə mal yoxdur"),
       rows: shown.slice(0, 1500).map((l) => {
         const diff = Number(l.diffMilli) || 0;
         const color = diff < 0 ? "var(--ps-danger)" : diff > 0 ? "var(--ps-ok)" : null;
@@ -28224,24 +29161,24 @@ function PsStocktakeDetail({ id, onBack }) {
             onChange: (e) => setEdits({ ...edits, [l.id]: e.target.value }),
             onBlur: (e) => { if (edits[l.id] !== undefined) void setCount(l, e.target.value); },
             onKeyDown: (e) => { if (e.key === "Enter") e.currentTarget.blur(); } })
-            : (l.countedMilli === null ? h("span", { className: "text-faint" }, "sayılmayıb") : opsQty(l.countedMilli) + " " + l.unit),
+            : (l.countedMilli === null ? h("span", { className: "text-faint" }, psText("sayılmayıb")) : opsQty(l.countedMilli) + " " + l.unit),
           h("b", { style: color ? { color } : null }, (diff > 0 ? "+" : "") + opsQty(diff)),
           h("span", { style: color ? { color } : null }, formatMoney(l.diffCostMinor ?? 0))];
       })
     }),
-    shown.length > 1500 ? h("p", { className: "text-xs text-muted" }, "İlk 1500 sətir göstərilir — axtarışla daraldın.") : null,
-    pending ? jsxRuntimeExports.jsx(PsAdminDialog, { title: "Fayldan sayım", onClose: () => setPending(null), children: h("div", { className: "space-y-3 text-sm text-cream" },
-      h("p", null, pending.file + ": " + pending.lines.length + " sətir oxundu."),
-      h("p", { className: "text-muted" }, "Bir neçə terminal ayrı-ayrı yerləri sayıbsa \"Üstünə gəl\" seçin; bu fayl son sayımdırsa \"Əvəz et\"."),
+    shown.length > 1500 ? h("p", { className: "text-xs text-muted" }, psText("İlk 1500 sətir göstərilir — axtarışla daraldın.")) : null,
+    pending ? jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Fayldan sayım"), onClose: () => setPending(null), children: h("div", { className: "space-y-3 text-sm text-cream" },
+      h("p", null, pending.file + ": " + pending.lines.length + psText(" sətir oxundu.")),
+      h("p", { className: "text-muted" }, psText("Bir neçə terminal ayrı-ayrı yerləri sayıbsa \"Üstünə gəl\" seçin; bu fayl son sayımdırsa \"Əvəz et\".")),
       h("div", { className: "flex flex-wrap gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { onClick: () => void applyImport("add"), children: "Üstünə gəl" }),
-        jsxRuntimeExports.jsx(OpsButton, { onClick: () => void applyImport("set"), children: "Əvəz et" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setPending(null), children: "İmtina" }))) }) : null,
-    phone ? jsxRuntimeExports.jsx(PsAdminDialog, { title: "Telefonla say", onClose: () => setPhone(false), children: h("div", { className: "space-y-3 text-sm text-cream" },
-      h("p", null, "Telefonda və ya Android terminalın brauzerində possistem.az-a daxil olun → Restoran idarəetməsi → Əməliyyatlar → Sayım."),
-      h("p", null, "Bu sayımı (" + (doc.number || "") + ") açıb barkodu oxudun və ya adını yazın — saydığınız dərhal bu kompüterə gəlir. Bir neçə nəfər eyni anda saya bilər."),
-      h("p", { className: "text-xs text-muted" }, "Kassa internetə qoşulu olmalıdır."),
-      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setPhone(false), children: "Bağla" })) }) : null,
+        jsxRuntimeExports.jsx(OpsButton, { onClick: () => void applyImport("add"), children: psText("Üstünə gəl") }),
+        jsxRuntimeExports.jsx(OpsButton, { onClick: () => void applyImport("set"), children: psText("Əvəz et") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setPending(null), children: psText("İmtina") }))) }) : null,
+    phone ? jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Telefonla say"), onClose: () => setPhone(false), children: h("div", { className: "space-y-3 text-sm text-cream" },
+      h("p", null, psText("Telefonda və ya Android terminalın brauzerində possistem.az-a daxil olun → Restoran idarəetməsi → Əməliyyatlar → Sayım.")),
+      h("p", null, psText("Bu sayımı (") + (doc.number || "") + psText(") açıb barkodu oxudun və ya adını yazın — saydığınız dərhal bu kompüterə gəlir. Bir neçə nəfər eyni anda saya bilər.")),
+      h("p", { className: "text-xs text-muted" }, psText("Kassa internetə qoşulu olmalıdır.")),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setPhone(false), children: psText("Bağla") })) }) : null,
     confirmDialog);
 }
 function OpsStocktake() {
@@ -28259,7 +29196,7 @@ function OpsStocktake() {
   reactExports.useEffect(() => { void reload(); void window.pos.inventory.warehouses().then((r) => { if (r.success) setWarehouses(r.data.warehouses ?? []); }); }, [reload]);
   const [busy, run] = useOpsAction(reload);
   if (openId) return jsxRuntimeExports.jsx(PsStocktakeDetail, { id: openId, onBack: () => { setOpenId(""); void reload(); } });
-  if (!rows) return h("p", { className: "text-sm text-muted" }, "Yüklənir…");
+  if (!rows) return h("p", { className: "text-sm text-muted" }, psText("Yüklənir…"));
   const needle = query.trim().toLocaleLowerCase("az");
   // Open counts stay in view whatever the dates; finished ones by period.
   const shown = rows.filter((s) => (s.status === "open" || ((Number(s.createdAt) || 0) >= rg.from && (Number(s.createdAt) || 0) < rg.to))
@@ -28274,26 +29211,26 @@ function OpsStocktake() {
       psMetric("Bu dövrdə", String(shown.length), "inventarizasiya")),
     h("div", { className: "flex flex-wrap items-center gap-2" },
       psRangeBar(rg), psSearchBox(query, setQuery, "Axtar: № / anbar / qeyd"),
-      jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ warehouseId: warehouses[0]?.id || "", note: "", zero: true }), children: "+ Yeni inventarizasiya" })),
+      jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ warehouseId: warehouses[0]?.id || "", note: "", zero: true }), children: psText("+ Yeni inventarizasiya") })),
     jsxRuntimeExports.jsx(OpsTable, {
-      head: ["№", "Tarix", "Anbar", "Sayılıb", "Vəziyyət", "Kim", "Qeyd", ""],
-      empty: "Bu dövrdə inventarizasiya yoxdur",
+      head: ["№", psText("Tarix"), psText("Anbar"), psText("Sayılıb"), psText("Vəziyyət"), psText("Kim"), psText("Qeyd"), ""],
+      empty: psText("Bu dövrdə inventarizasiya yoxdur"),
       rows: shown.map((s) => {
         const [label, tone] = PS_ST_STATUS[s.status] || [s.status, "muted"];
         return [h("b", null, s.number || "—"), opsWhen(s.createdAt), s.warehouseName, (s.countedCount ?? 0) + " / " + (s.lineCount ?? 0), psBadge(label, tone), s.actorName || "—", s.note || "—",
-          jsxRuntimeExports.jsx(OpsButton, { tone: s.status === "open" ? "gold" : "quiet", onClick: () => setOpenId(s.id), children: s.status === "open" ? "Saymağa davam" : "Bax" })];
+          jsxRuntimeExports.jsx(OpsButton, { tone: s.status === "open" ? "gold" : "quiet", onClick: () => setOpenId(s.id), children: s.status === "open" ? psText("Saymağa davam") : psText("Bax") })];
       })
     }),
-    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: "Yeni inventarizasiya", onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
-      h("p", { className: "text-sm text-muted" }, "Anbarın indiki qalıqları \"əvvəlki qaimə\" kimi saxlanılır. Sonra mallar sayılır (əl ilə, skanerlə, terminal faylı ilə və ya telefonla) və müqayisədən sonra sayım anbara yüklənir."),
+    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Yeni inventarizasiya"), onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
+      h("p", { className: "text-sm text-muted" }, psText("Anbarın indiki qalıqları \"əvvəlki qaimə\" kimi saxlanılır. Sonra mallar sayılır (əl ilə, skanerlə, terminal faylı ilə və ya telefonla) və müqayisədən sonra sayım anbara yüklənir.")),
       warehouses.length > 1 ? psLabeled("Anbar", h("select", { value: form.warehouseId, className: psField, onChange: (e) => setForm({ ...form, warehouseId: e.target.value }) },
         warehouses.map((w) => h("option", { key: w.id, value: w.id }, w.name)))) : null,
-      jsxRuntimeExports.jsx(OpsField, { label: "Qeyd", value: form.note, onChange: (v) => setForm({ ...form, note: v }), placeholder: "məs. aylıq sayım" }),
+      jsxRuntimeExports.jsx(OpsField, { label: psText("Qeyd"), value: form.note, onChange: (v) => setForm({ ...form, note: v }), placeholder: psText("məs. aylıq sayım") }),
       h("label", { className: "flex items-center gap-2 text-sm text-cream" }, h("input", { type: "checkbox", checked: form.zero, onChange: (e) => setForm({ ...form, zero: e.target.checked }) }),
-        "Sayılmayan mallar sıfırlansın (köhnə qalıqlar silinir)"),
+        psText("Sayılmayan mallar sıfırlansın (köhnə qalıqlar silinir)")),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: create, children: "Başla" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: "İmtina" }))) }) : null);
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: create, children: psText("Başla") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: psText("İmtina") }))) }) : null);
 }
 
 // ----------------------------------------------------------------- income
@@ -28319,15 +29256,15 @@ function OpsIncome() {
   }, [rg.from, rg.to, objectId, accountId, kind, needle]);
   reactExports.useEffect(() => { void reload(); }, [reload]);
   const [busy, run] = useOpsAction(reload);
-  if (!data) return h("p", { className: "text-sm text-muted" }, "Yüklənir…");
+  if (!data) return h("p", { className: "text-sm text-muted" }, psText("Yüklənir…"));
   const docs = data.docs ?? [];
   const byKind = new Map();
   for (const d of docs) byKind.set(d.kind || "Digər", (byKind.get(d.kind || "Digər") || 0) + (Number(d.amountMinor) || 0));
   const toInput = (ms) => { const d = new Date(Number(ms) || Date.now()); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const save = () => {
     const amount = psMoneyIn(form.value);
-    if (!Number.isFinite(amount) || amount <= 0) { toast("Məbləği yazın", "danger"); return; }
-    if (!form.accountId) { toast("Pulun girdiyi kassanı / xəzinəni seçin", "danger"); return; }
+    if (!Number.isFinite(amount) || amount <= 0) { toast(psText("Məbləği yazın"), "danger"); return; }
+    if (!form.accountId) { toast(psText("Pulun girdiyi kassanı / xəzinəni seçin"), "danger"); return; }
     const k = form.kind === "Digər" && form.custom.trim() ? form.custom.trim() : form.kind;
     const day = new Date(form.date + "T00:00");
     const now = new Date();
@@ -28344,39 +29281,39 @@ function OpsIncome() {
       psSearchBox(query, setQuery, "Axtar: səbəb / qeyd / №"),
       psObjectFilter(objects, objectId, setObjectId),
       h("select", { value: accountId, onChange: (e) => setAccountId(e.target.value), className: psSelectCls },
-        h("option", { value: "" }, "Bütün kassalar"), accounts.map((a) => h("option", { key: a.id, value: a.id }, a.name))),
+        h("option", { value: "" }, psText("Bütün kassalar")), accounts.map((a) => h("option", { key: a.id, value: a.id }, a.name))),
       h("select", { value: kind, onChange: (e) => setKind(e.target.value), className: psSelectCls },
-        h("option", { value: "" }, "Bütün tiplər"), [...new Set([...PS_INCOME_KINDS, ...(data.kinds ?? [])])].map((k) => h("option", { key: k, value: k }, k))),
+        h("option", { value: "" }, psText("Bütün tiplər")), [...new Set([...PS_INCOME_KINDS, ...(data.kinds ?? [])])].map((k) => h("option", { key: k, value: k }, k))),
       jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => void psExcel("qazanc", "Qazanc", [["№", "Tarix", "Tip", "Səbəb", "Kassa", "Obyekt", "Məbləğ (₼)", "Qeyd", "Kim"],
-        ...docs.map((d) => [d.number, opsWhen(d.docAt), d.kind, d.reason, d.accountName, d.objectName, psAzn(d.amountMinor), d.note, d.actorName]), ["", "", "", "", "", "CƏMİ", psAzn(data.totalMinor), "", ""]]), children: "Excel" }),
-      jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ kind: PS_INCOME_KINDS[0], custom: "", value: "", reason: "", note: "", date: toInput(Date.now()), accountId: undefined, key: newIdempotencyKey() }), children: "+ Qazanc" })),
+        ...docs.map((d) => [d.number, opsWhen(d.docAt), d.kind, d.reason, d.accountName, d.objectName, psAzn(d.amountMinor), d.note, d.actorName]), ["", "", "", "", "", "CƏMİ", psAzn(data.totalMinor), "", ""]]), children: psText("Excel") }),
+      jsxRuntimeExports.jsx(OpsButton, { onClick: () => setForm({ kind: PS_INCOME_KINDS[0], custom: "", value: "", reason: "", note: "", date: toInput(Date.now()), accountId: undefined, key: newIdempotencyKey() }), children: psText("+ Qazanc") })),
     jsxRuntimeExports.jsx(OpsTable, {
-      head: ["№", "Tarix", "Tip", "Səbəb", "Kassa / obyekt", "Məbləğ", "Qeyd", ""],
-      empty: "Bu dövrdə qazanc yoxdur",
+      head: ["№", psText("Tarix"), psText("Tip"), psText("Səbəb"), psText("Kassa / obyekt"), psText("Məbləğ"), psText("Qeyd"), ""],
+      empty: psText("Bu dövrdə qazanc yoxdur"),
       rows: docs.map((d) => [h("b", null, d.number), opsWhen(d.docAt), d.kind || "—", d.reason || "—", [d.accountName, d.objectName].filter(Boolean).join(" · ") || "—",
         h("b", { style: { color: "var(--ps-ok)" } }, "+" + formatMoney(d.amountMinor ?? 0)), d.note || "—",
         h("span", { className: "flex gap-1" },
           jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: busy, onClick: () => setForm({ id: d.id, kind: PS_INCOME_KINDS.includes(d.kind) ? d.kind : "Digər", custom: PS_INCOME_KINDS.includes(d.kind) ? "" : d.kind,
-            value: psAzn(d.amountMinor).toFixed(2), reason: d.reason || "", note: d.note || "", date: toInput(d.docAt), accountId: d.accountId, key: newIdempotencyKey() }), children: "Düzəliş" }),
+            value: psAzn(d.amountMinor).toFixed(2), reason: d.reason || "", note: d.note || "", date: toInput(d.docAt), accountId: d.accountId, key: newIdempotencyKey() }), children: psText("Düzəliş") }),
           jsxRuntimeExports.jsx(OpsButton, { tone: "danger", disabled: busy, onClick: async () => {
             if (!(await confirmAsk(d.number + " silinsin? " + formatMoney(d.amountMinor) + " kassadan geri çıxılır.", { danger: true }))) return;
             void run(psErp("income.delete", { id: d.id }), "Silindi");
-          }, children: "Sil" }))])
+          }, children: psText("Sil") }))])
     }),
-    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: form.id ? "Qazanc qaiməsini düzəlt" : "Yeni qazanc", onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
+    form ? jsxRuntimeExports.jsx(PsAdminDialog, { title: form.id ? psText("Qazanc qaiməsini düzəlt") : psText("Yeni qazanc"), onClose: () => setForm(null), busy, children: h("div", { className: "space-y-3" },
       h("div", { className: "flex flex-wrap gap-2" }, PS_INCOME_KINDS.map((k) =>
-        h("button", { key: k, type: "button", "aria-pressed": form.kind === k, className: "ps-period-chip" + (form.kind === k ? " is-on" : ""), onClick: () => setForm({ ...form, kind: k }) }, k))),
-      form.kind === "Digər" ? jsxRuntimeExports.jsx(OpsField, { label: "Tip", value: form.custom, onChange: (v) => setForm({ ...form, custom: v }), placeholder: "məs. Sponsorluq" }) : null,
+        h("button", { key: k, type: "button", "aria-pressed": form.kind === k, className: "ps-period-chip" + (form.kind === k ? " is-on" : ""), onClick: () => setForm({ ...form, kind: k }) }, psText(k)))),
+      form.kind === "Digər" ? jsxRuntimeExports.jsx(OpsField, { label: psText("Tip"), value: form.custom, onChange: (v) => setForm({ ...form, custom: v }), placeholder: psText("məs. Sponsorluq") }) : null,
       h("div", { className: "grid gap-2 sm:grid-cols-2" },
-        jsxRuntimeExports.jsx(OpsField, { label: "Məbləğ (₼)", value: form.value, onChange: (v) => setForm({ ...form, value: v }), placeholder: "0.00" }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Məbləğ (₼)"), value: form.value, onChange: (v) => setForm({ ...form, value: v }), placeholder: "0.00" }),
         psLabeled("Tarix", h("input", { type: "date", value: form.date, className: psField, onChange: (e) => setForm({ ...form, date: e.target.value }) })),
-        jsxRuntimeExports.jsx(OpsField, { label: "Səbəb", value: form.reason, onChange: (v) => setForm({ ...form, reason: v }), placeholder: "məs. anbarın icarəsi" }),
-        jsxRuntimeExports.jsx(OpsField, { label: "Qeyd", value: form.note, onChange: (v) => setForm({ ...form, note: v }), placeholder: "" })),
-      jsxRuntimeExports.jsx(PsAccountSelect, { value: form.accountId, onChange: (v) => setForm((p) => (p ? { ...p, accountId: v } : p)), label: "Hansı kassaya / xəzinəyə" }),
-      h("p", { className: "text-xs text-muted" }, "Pul seçilən kassaya girir. Qaimə sonra düzəldilə və ya silinə bilər — kassa da düzəlir."),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Səbəb"), value: form.reason, onChange: (v) => setForm({ ...form, reason: v }), placeholder: psText("məs. anbarın icarəsi") }),
+        jsxRuntimeExports.jsx(OpsField, { label: psText("Qeyd"), value: form.note, onChange: (v) => setForm({ ...form, note: v }), placeholder: "" })),
+      jsxRuntimeExports.jsx(PsAccountSelect, { value: form.accountId, onChange: (v) => setForm((p) => (p ? { ...p, accountId: v } : p)), label: psText("Hansı kassaya / xəzinəyə") }),
+      h("p", { className: "text-xs text-muted" }, psText("Pul seçilən kassaya girir. Qaimə sonra düzəldilə və ya silinə bilər — kassa da düzəlir.")),
       h("div", { className: "flex gap-2" },
-        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: "Yadda saxla" }),
-        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: "İmtina" }))) }) : null,
+        jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: save, children: psText("Yadda saxla") }),
+        jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", onClick: () => setForm(null), children: psText("İmtina") }))) }) : null,
     confirmDialog);
 }
 
@@ -28385,7 +29322,7 @@ function PsKassaMoves(props){return psH(PsCashActivity,props);}
 
 // --------------------------------------------------------------------- shell
 /* POS_BUSINESS_LINKS_v1 */
-function psBizText(lang,az,tr,en){return lang==="tr"?tr:lang==="en"?en:az;}
+function psBizText(lang,az,tr,en){return psAdminText(az,tr,en);}
 function psBusinessCall(action,payload={},key){return window.pos.business.call(action,payload,key?{idempotencyKey:key}:undefined);}
 function PsBranchBanner(){
  const {lang}=useI18n(),h=psH;const [data,setData]=reactExports.useState(null);
@@ -28397,8 +29334,8 @@ function PsDocumentEdit({row,onClose,onSaved}){
  const h=psH,{lang}=useI18n();const [form,setForm]=reactExports.useState(()=>({value:((row.amountMinor||0)/100).toFixed(2),accountId:row.accountId||"",toAccountId:row.toAccountId||"",note:row.note||"",reason:row.reason||row.name||"",date:psBizDate(row.createdAt),key:newIdempotencyKey()}));
  const [busy,setBusy]=reactExports.useState(false),lock=reactExports.useRef(false),[error,setError]=reactExports.useState("");
  const save=async()=>{if(lock.current)return;const amount=psMoneyIn(form.value);if(!Number.isSafeInteger(amount)||amount<=0){setError(psBizText(lang,"Məbləği düzgün yazın","Tutarı doğru girin","Enter a valid amount"));return;}const at=new Date(form.date).getTime();if(!Number.isFinite(at)){setError(psBizText(lang,"Tarixi seçin","Tarih seçin","Choose a date"));return;}lock.current=true;setBusy(true);setError("");try{const r=await psBusinessCall("correct",{type:row.type,id:row.id,amountMinor:amount,accountId:form.accountId,toAccountId:form.toAccountId,note:form.note,reason:form.reason,docAt:at},form.key);if(!r.success){setError(r.error.message);return;}await onSaved();onClose();}catch(e){setError(String(e.message||e));}finally{lock.current=false;setBusy(false);}};
- return jsxRuntimeExports.jsx(PsAdminDialog,{title:psBizText(lang,"Ödəniş qaiməsinə düzəliş","Ödeme belgesini düzenle","Edit payment document"),onClose:busy?()=>{}:onClose,busy,children:h("div",{className:"space-y-3"},h("p",{className:"text-sm text-muted"},row.name||row.id),jsxRuntimeExports.jsx(OpsField,{label:psBizText(lang,"Məbləğ (₼)","Tutar (₼)","Amount (₼)"),value:form.value,onChange:v=>setForm({...form,value:v})}),row.type==="cash-transfer"?null:h("label",null,psBizText(lang,"Tarix və saat","Tarih ve saat","Date and time"),h("input",{type:"datetime-local",className:psField,value:form.date,onChange:e=>setForm({...form,date:e.target.value})})),(row.type==="expense"||row.type==="cash")?jsxRuntimeExports.jsx(OpsField,{label:psBizText(lang,"Səbəb","Sebep","Reason"),value:form.reason,onChange:v=>setForm({...form,reason:v})}):null,jsxRuntimeExports.jsx(OpsField,{label:psBizText(lang,"Qeyd","Not","Note"),value:form.note,onChange:v=>setForm({...form,note:v})}),jsxRuntimeExports.jsx(PsAccountSelect,{value:form.accountId,onChange:v=>setForm({...form,accountId:v||""}),label:row.type==="cash-transfer"?"Göndərən kassa":psBizText(lang,"Kassa / xəzinə","Kasa / hazine","Till / treasury")}),
-    row.type==="cash-transfer"?h(PsAccountSelect,{value:form.toAccountId,onChange:v=>setForm({...form,toAccountId:v||""}),label:"Qəbul edən kassa"}):null,h("p",{className:"text-xs text-muted"},psBizText(lang,"Düzəliş borcu və kassa qalığını birlikdə yeniləyir; əvvəlki əməliyyat auditdə saxlanır.","Düzeltme borcu ve kasa bakiyesini birlikte günceller; önceki işlem denetim kaydında kalır.","The correction updates debt and cash together and preserves the previous transaction in the audit log.")),error?h("p",{role:"alert",className:"text-danger"},error):null,jsxRuntimeExports.jsx(OpsButton,{disabled:busy,onClick:()=>void save(),children:psBizText(lang,"Düzəlişi saxla","Düzeltmeyi kaydet","Save correction")}))});
+ return jsxRuntimeExports.jsx(PsAdminDialog,{title:psBizText(lang,"Ödəniş qaiməsinə düzəliş","Ödeme belgesini düzenle","Edit payment document"),onClose:busy?()=>{}:onClose,busy,children:h("div",{className:"space-y-3"},h("p",{className:"text-sm text-muted"},row.name||row.id),jsxRuntimeExports.jsx(OpsField,{label:psBizText(lang,"Məbləğ (₼)","Tutar (₼)","Amount (₼)"),value:form.value,onChange:v=>setForm({...form,value:v})}),row.type==="cash-transfer"?null:h("label",null,psBizText(lang,"Tarix və saat","Tarih ve saat","Date and time"),h("input",{type:"datetime-local",className:psField,value:form.date,onChange:e=>setForm({...form,date:e.target.value})})),(row.type==="expense"||row.type==="cash")?jsxRuntimeExports.jsx(OpsField,{label:psBizText(lang,"Səbəb","Sebep","Reason"),value:form.reason,onChange:v=>setForm({...form,reason:v})}):null,jsxRuntimeExports.jsx(OpsField,{label:psBizText(lang,"Qeyd","Not","Note"),value:form.note,onChange:v=>setForm({...form,note:v})}),jsxRuntimeExports.jsx(PsAccountSelect,{value:form.accountId,onChange:v=>setForm({...form,accountId:v||""}),label:row.type==="cash-transfer"?psText("Göndərən kassa"):psBizText(lang,"Kassa / xəzinə","Kasa / hazine","Till / treasury")}),
+    row.type==="cash-transfer"?h(PsAccountSelect,{value:form.toAccountId,onChange:v=>setForm({...form,toAccountId:v||""}),label:psText("Qəbul edən kassa")}):null,h("p",{className:"text-xs text-muted"},psBizText(lang,"Düzəliş borcu və kassa qalığını birlikdə yeniləyir; əvvəlki əməliyyat auditdə saxlanır.","Düzeltme borcu ve kasa bakiyesini birlikte günceller; önceki işlem denetim kaydında kalır.","The correction updates debt and cash together and preserves the previous transaction in the audit log.")),error?h("p",{role:"alert",className:"text-danger"},error):null,jsxRuntimeExports.jsx(OpsButton,{disabled:busy,onClick:()=>void save(),children:psBizText(lang,"Düzəlişi saxla","Düzeltmeyi kaydet","Save correction")}))});
 }
 function PsDocumentDetail1103({row,onClose}) {
   const h=psH;
@@ -28417,9 +29354,9 @@ function PsDocumentDetail1103({row,onClose}) {
     ["Kassa",detail.accountName],["Qəbul edən kassa",detail.toAccountName],["İşçi",detail.userName],["Qeyd",detail.note],
     ["Ləğv səbəbi",detail.cancellation?.reason],["Ləğv vaxtı",detail.cancellation?.voidedAt?opsWhen(detail.cancellation.voidedAt):null]
   ].filter(([,value])=>value!=null&&value!==""):[];
-  return h(PsAdminDialog,{title:"Qaimə",onClose,children:error?h("p",{role:"alert"},error):
+  return h(PsAdminDialog,{title:psText("Qaimə"),onClose,children:error?h("p",{role:"alert"},error):
     detail?h("dl",{className:"ps-business-invoice"},pairs.map(([key,value])=>h(reactExports.Fragment,{key},h("dt",null,key),h("dd",null,value)))):
-    h("p",{role:"status"},"Yüklənir…")});
+    h("p",{role:"status"},psText("Yüklənir…"))});
 }
 
 function PsDocumentVoid1103({row,onClose,onSaved}) {
@@ -28438,12 +29375,12 @@ function PsDocumentVoid1103({row,onClose,onSaved}) {
     }catch(e){setError(String(e.message||e));}
     finally{lock.current=false;setBusy(false);}
   };
-  return h(PsAdminDialog,{title:"Qaiməni ləğv et",onClose,busy,children:h("form",{className:"space-y-3",onSubmit:cancel},
+  return h(PsAdminDialog,{title:psText("Qaiməni ləğv et"),onClose,busy,children:h("form",{className:"space-y-3",onSubmit:cancel},
     h("p",null,[row.name||row.id,formatMoney(row.amountMinor)].join(" · ")),
-    h("label",{className:"block"},"Ləğv səbəbi",h("textarea",{className:psField,required:true,maxLength:1000,value:reason,
+    h("label",{className:"block"},psText("Ləğv səbəbi"),h("textarea",{className:psField,required:true,maxLength:1000,value:reason,
       disabled:busy,onChange:e=>{key.current=null;setReason(e.target.value);}})),
     error?h("p",{role:"alert",className:"text-danger"},error):null,
-    h("button",{type:"submit",className:"ps-ops-button",disabled:busy||!reason.trim()},busy?"Ləğv edilir…":"Ləğvi təsdiqlə"))});
+    h("button",{type:"submit",className:"ps-ops-button",disabled:busy||!reason.trim()},busy?psText("Ləğv edilir…"):psText("Ləğvi təsdiqlə")))});
 }
 
 function psBizDate(ms){const d=new Date(Number(ms)||Date.now());return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
@@ -28460,17 +29397,17 @@ function PsDocuments({partyId,partyType,onChanged,defaultType=""}){
     else await reload();
     if(onChanged) await onChanged();
   };
- const kinds=[["expense","Xərc / kassa","Gider / kasa","Expense / cash"],["customer","Müştəri ödənişi","Müşteri ödemesi","Customer payment"],["supplier","Təchizatçı ödənişi","Tedarikçi ödemesi","Supplier payment"],["salary","Maaş","Maaş","Salary"],["income","Qazanc","Gelir","Income"],["courier","Kuryer ödənişi","Kurye ödemesi","Courier remittance"],["cash-transfer","Kassa köçürməsi","Kasa transferi","Cash transfer"]];
+ const kinds=[["expense",psText("Xərc / kassa"),"Gider / kasa","Expense / cash"],["customer",psText("Müştəri ödənişi"),psText("Müşteri ödemesi"),"Customer payment"],["supplier",psText("Təchizatçı ödənişi"),"Tedarikçi ödemesi",psText("Supplier payment")],["salary",psText("Maaş"),psText("Maaş"),psText("Salary")],["income",psText("Qazanc"),"Gelir",psText("Income")],["courier",psText("Kuryer ödənişi"),psText("Kurye ödemesi"),"Courier remittance"],["cash-transfer",psText("Kassa köçürməsi"),"Kasa transferi","Cash transfer"]];
  const needle=query.toLocaleLowerCase("az");const shown=(rows||[]).filter(r=>Number(r.createdAt)>=rg.from&&Number(r.createdAt)<rg.to&&(!partyId||r.partyId===partyId)&&(!partyType||r.type===partyType)&&(!type||r.type===type)&&(!account||r.accountId===account||r.toAccountId===account)&&(!needle||[r.name,r.note,r.id,r.number].join(" ").toLocaleLowerCase("az").includes(needle)));
  const canEdit=r=>!r.cancelled&&!["income","courier"].includes(r.type)&&has(r.type==="cash-transfer"?"cash.accounts":r.type==="customer"?"customers.credit":r.type==="supplier"?"suppliers.pay":r.type==="salary"?"salary.manage":"cash.manage");
  return h("section",{className:"space-y-4 ps-business-documents"},h("div",{className:"flex flex-wrap gap-2"},psRangeBar(rg),psSearchBox(query,setQuery,psBizText(lang,"Qaimə / ad / qeyd","Belge / ad / not","Document / name / note")),h("select",{className:psSelectCls,value:type,onChange:e=>setType(e.target.value)},h("option",{value:""},psBizText(lang,"Bütün ödənişlər","Tüm ödemeler","All payments")),kinds.map(([k,a,t,e])=>h("option",{key:k,value:k},psBizText(lang,a,t,e)))),h("select",{className:psSelectCls,value:account,onChange:e=>setAccount(e.target.value)},h("option",{value:""},psBizText(lang,"Bütün kassalar","Tüm kasalar","All tills")),(acc?.accounts||[]).map(a=>h("option",{key:a.id,value:a.id},a.name)))),
  error?h("div",{role:"alert",className:"ps-business-section"},h("p",null,error),jsxRuntimeExports.jsx(OpsButton,{disabled:loading,onClick:()=>void reload(),children:psBizText(lang,"Yenidən yoxla","Yeniden dene","Retry")})):loading&&rows===null?h("p",null,psBizText(lang,"Yüklənir…","Yükleniyor…","Loading…")):jsxRuntimeExports.jsx(OpsTable,{head:[psBizText(lang,"Qaimə","Belge","Document"),psBizText(lang,"Tarix","Tarih","Date"),psBizText(lang,"Ad / səbəb","Ad / sebep","Name / reason"),psBizText(lang,"Məbləğ","Tutar","Amount"),psBizText(lang,"Qeyd","Not","Note"),""],empty:psBizText(lang,"Bu dövrdə qaimə yoxdur","Bu dönemde belge yok","No documents in this period"),rows:(error?[]:shown).map(r=>[h("span",null,(kinds.find(k=>k[0]===r.type)||[])[lang==="tr"?2:lang==="en"?3:1]||r.kind,h("small",{className:"block text-muted"},r.id.slice(0,12))),opsWhen(r.createdAt),r.name,formatMoney(r.cancelled?r.originalAmountMinor:r.amountMinor),
-    r.cancelled ? "Ləğv edilib · " + (r.cancelReason || "") : r.note||"—",
+    r.cancelled ? psText("Ləğv edilib · ") + (r.cancelReason || "") : r.note||"—",
     h("div",{className:"flex flex-wrap gap-1"},
-      h(OpsButton,{tone:"quiet",onClick:()=>setDetail(r),children:"Bax"}),
-      canEdit(r)?h(OpsButton,{tone:"quiet",onClick:()=>setEdit(r),children:"Düzəliş et"}):null,
-      canEdit(r)?h(OpsButton,{tone:"danger",onClick:()=>setVoidRow(r),children:"Ləğv et"}):null)])}),
- jsxRuntimeExports.jsx(OpsButton,{tone:"quiet",onClick:()=>void psExcel("odenis-qaimeleri",psBizText(lang,"Ödənişlər","Ödemeler","Payments"),[["ID","Tarix","Növ","Ad","AZN","Qeyd"],...shown.map(r=>[r.id,opsWhen(r.createdAt),r.type,r.name,psAzn(r.amountMinor),r.note])]),children:"Excel"}),edit?jsxRuntimeExports.jsx(PsDocumentEdit,{row:edit,onClose:()=>setEdit(null),onSaved:saved}):null,
+      h(OpsButton,{tone:"quiet",onClick:()=>setDetail(r),children:psText("Bax")}),
+      canEdit(r)?h(OpsButton,{tone:"quiet",onClick:()=>setEdit(r),children:psText("Düzəliş et")}):null,
+      canEdit(r)?h(OpsButton,{tone:"danger",onClick:()=>setVoidRow(r),children:psText("Ləğv et")}):null)])}),
+ jsxRuntimeExports.jsx(OpsButton,{tone:"quiet",onClick:()=>void psExcel("odenis-qaimeleri",psBizText(lang,"Ödənişlər","Ödemeler","Payments"),[["ID","Tarix","Növ","Ad","AZN","Qeyd"],...shown.map(r=>[r.id,opsWhen(r.createdAt),r.type,r.name,psAzn(r.amountMinor),r.note])]),children:psText("Excel")}),edit?jsxRuntimeExports.jsx(PsDocumentEdit,{row:edit,onClose:()=>setEdit(null),onSaved:saved}):null,
     detail?h(PsDocumentDetail1103,{row:detail,onClose:()=>setDetail(null)}):null,
     voidRow?h(PsDocumentVoid1103,{row:voidRow,onClose:()=>setVoidRow(null),onSaved:saved}):null);
 }
@@ -28497,7 +29434,7 @@ function PsDeliveryInvoice({row,onClose,onSaved}){
  const h=psH,{lang}=useI18n(),navigate=useNavigate();const [detail,setDetail]=reactExports.useState(null),[edit,setEdit]=reactExports.useState(null),[busy,setBusy]=reactExports.useState(false),[error,setError]=reactExports.useState("");const has=useAuthStore(s=>s.hasPermission);const printLock=reactExports.useRef(false);
  reactExports.useEffect(()=>{let live=true;void window.pos.orders.get(row.orderId).then(r=>{if(!live)return;if(r.success)setDetail(r.data.order||r.data);else setError(r.error.message);});return()=>{live=false;};},[row.orderId]);
  const print=async()=>{if(printLock.current)return;printLock.current=true;setBusy(true);try{const r=await window.pos.print.enqueue({orderId:row.orderId,kind:"customer_bill"},{idempotencyKey:newIdempotencyKey(),timeoutMs:30000});if(!r.success)setError(r.error.message);}finally{printLock.current=false;setBusy(false);}};
- return jsxRuntimeExports.jsx(PsAdminDialog,{title:psBizText(lang,"Çatdırılma qaiməsi #","Teslimat belgesi #","Delivery invoice #")+row.orderNumber,onClose,busy,children:h("div",{className:"space-y-3"},h("dl",{className:"ps-business-invoice"},h("dt",null,psBizText(lang,"Obyekt","İşletme","Location")),h("dd",null,row.objectName||"—"),h("dt",null,psBizText(lang,"Müştəri","Müşteri","Customer")),h("dd",null,row.customerName||"—"),h("dt",null,psBizText(lang,"Ünvan / telefon","Adres / telefon","Address / phone")),h("dd",null,[row.address,row.phone].filter(Boolean).join(" · ")),h("dt",null,psBizText(lang,"Kuryer","Kurye","Courier")),h("dd",null,row.courierName||"—")),detail?jsxRuntimeExports.jsx(OpsTable,{head:[psBizText(lang,"Məhsul","Ürün","Product"),psBizText(lang,"Say","Adet","Qty"),psBizText(lang,"Məbləğ","Tutar","Amount")],rows:(detail.items||[]).filter(i=>i.status!=="voided").map(i=>[i.name||i.nameAz,i.quantity,formatMoney(i.lineTotalMinor||0)])}):null,h("strong",null,psBizText(lang,"Yekun: ","Toplam: ","Total: ")+formatMoney(row.totalMinor)),h("p",{className:"text-sm"},psBizText(lang,"Çatdırılma haqqı: ","Teslimat ücreti: ","Delivery fee: ")+formatMoney(row.feeMinor||0)),error?h("p",{role:"alert",className:"text-danger"},error):null,h("div",{className:"flex flex-wrap gap-2"},jsxRuntimeExports.jsx(OpsButton,{disabled:busy,onClick:()=>void print(),children:psBizText(lang,"Qaiməni çap et","Belgeyi yazdır","Print invoice")}),has("delivery.manage")?jsxRuntimeExports.jsx(OpsButton,{tone:"quiet",onClick:()=>setEdit({...row}),children:psBizText(lang,"Çatdırılmaya düzəliş","Teslimatı düzenle","Edit delivery")}):null,has("sales.view")&&row.money!=="open"?jsxRuntimeExports.jsx(OpsButton,{tone:"quiet",onClick:()=>navigate("/operations?tab=sales&sale="+encodeURIComponent(row.orderId)),children:psBizText(lang,"Satışın detalları / düzəliş","Satış ayrıntıları / düzenle","Sale details / edit")}):null),edit?h("div",{className:"ps-business-section space-y-3"},[["customerName","Müştəri","Müşteri","Customer"],["phone","Telefon","Telefon","Phone"],["address","Ünvan","Adres","Address"],["note","Qeyd","Not","Note"]].map(([key,a,t,e])=>jsxRuntimeExports.jsx(OpsField,{label:psBizText(lang,a,t,e),value:edit[key]||"",onChange:v=>setEdit({...edit,[key]:v})},key)),jsxRuntimeExports.jsx(OpsButton,{disabled:busy,onClick:async()=>{setBusy(true);try{const r=await psBusinessCall("delivery.update",{id:row.id,customerName:edit.customerName||"",phone:edit.phone||"",address:edit.address||"",note:edit.note||""});if(!r.success){setError(r.error.message);return;}await onSaved();onClose();}finally{setBusy(false);}},children:psBizText(lang,"Yadda saxla","Kaydet","Save")})):null)});
+ return jsxRuntimeExports.jsx(PsAdminDialog,{title:psBizText(lang,"Çatdırılma qaiməsi #","Teslimat belgesi #","Delivery invoice #")+row.orderNumber,onClose,busy,children:h("div",{className:"space-y-3"},h("dl",{className:"ps-business-invoice"},h("dt",null,psBizText(lang,"Obyekt","İşletme","Location")),h("dd",null,row.objectName||"—"),h("dt",null,psBizText(lang,"Müştəri","Müşteri","Customer")),h("dd",null,row.customerName||"—"),h("dt",null,psBizText(lang,"Ünvan / telefon","Adres / telefon","Address / phone")),h("dd",null,[row.address,row.phone].filter(Boolean).join(" · ")),h("dt",null,psBizText(lang,"Kuryer","Kurye","Courier")),h("dd",null,row.courierName||"—")),detail?jsxRuntimeExports.jsx(OpsTable,{head:[psBizText(lang,"Məhsul","Ürün","Product"),psBizText(lang,"Say","Adet","Qty"),psBizText(lang,"Məbləğ","Tutar","Amount")],rows:(detail.items||[]).filter(i=>i.status!=="voided").map(i=>[i.name||i.nameAz,i.quantity,formatMoney(i.lineTotalMinor||0)])}):null,h("strong",null,psBizText(lang,"Yekun: ","Toplam: ","Total: ")+formatMoney(row.totalMinor)),h("p",{className:"text-sm"},psBizText(lang,"Çatdırılma haqqı: ","Teslimat ücreti: ","Delivery fee: ")+formatMoney(row.feeMinor||0)),error?h("p",{role:"alert",className:"text-danger"},error):null,h("div",{className:"flex flex-wrap gap-2"},jsxRuntimeExports.jsx(OpsButton,{disabled:busy,onClick:()=>void print(),children:psBizText(lang,"Qaiməni çap et","Belgeyi yazdır","Print invoice")}),has("delivery.manage")?jsxRuntimeExports.jsx(OpsButton,{tone:"quiet",onClick:()=>setEdit({...row}),children:psBizText(lang,"Çatdırılmaya düzəliş","Teslimatı düzenle","Edit delivery")}):null,has("sales.view")&&row.money!=="open"?jsxRuntimeExports.jsx(OpsButton,{tone:"quiet",onClick:()=>navigate("/operations?tab=sales&sale="+encodeURIComponent(row.orderId)),children:psBizText(lang,"Satışın detalları / düzəliş","Satış ayrıntıları / düzenle","Sale details / edit")}):null),edit?h("div",{className:"ps-business-section space-y-3"},[[psText("customerName"),psText("Müştəri"),psText("Müşteri"),psText("Customer")],["phone",psText("Telefon"),psText("Telefon"),psText("Phone")],["address",psText("Ünvan"),psText("Adres"),psText("Address")],["note",psText("Qeyd"),psText("Not"),psText("Note")]].map(([key,a,t,e])=>jsxRuntimeExports.jsx(OpsField,{label:psBizText(lang,a,t,e),value:edit[key]||"",onChange:v=>setEdit({...edit,[key]:v})},key)),jsxRuntimeExports.jsx(OpsButton,{disabled:busy,onClick:async()=>{setBusy(true);try{const r=await psBusinessCall("delivery.update",{id:row.id,customerName:edit.customerName||"",phone:edit.phone||"",address:edit.address||"",note:edit.note||""});if(!r.success){setError(r.error.message);return;}await onSaved();onClose();}finally{setBusy(false);}},children:psBizText(lang,"Yadda saxla","Kaydet","Save")})):null)});
 }
 
 function OperationsPage() {
@@ -28505,23 +29442,23 @@ function OperationsPage() {
   useAuthStore((s) => s.session);
   const[, _psAccessTick]=reactExports.useState(0);reactExports.useEffect(()=>{const fn=()=>_psAccessTick(n=>n+1);window.addEventListener("ps:access",fn);return()=>window.removeEventListener("ps:access",fn);},[]);
   const _psTabs = [
-    {id: "menuCatalog", label:"Restoran menyusu", show:Boolean(window.__psCloudBranchMode)&&(hasPermission("catalog.manage")||hasPermission("inventory.view")),render:()=>jsxRuntimeExports.jsx("div",{className:"ps-catalog-embedded",children:jsxRuntimeExports.jsx(PsMenuCatalog,{})})},
-    { id: "sales", label: "Satışlar", show: hasPermission("sales.view") && _psArea("/operations?tab=sales"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsSales, {}) },
-    { id: "stock", label: "Anbar", show: hasPermission("inventory.view") && _psArea("/operations?tab=stock"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(PsStockBranches, {}) },
-    { id: "goods", label: "Mallar", show: hasPermission("inventory.view") && _psArea("/operations?tab=stock"), render: () => jsxRuntimeExports.jsx(OpsGoods, {}) },
-    { id: "categories", label: "Kateqoriyalar", show: hasPermission("inventory.view") && _psArea("/operations?tab=stock"), render: () => jsxRuntimeExports.jsx(OpsCategories, {}) },
-    { id: "stocktake", label: "Sayım", show: hasPermission("inventory.count") && _psArea("/operations?tab=stock"), render: () => jsxRuntimeExports.jsx(OpsStocktake, {}) },
-    { id: "purchases", label: "Alışlar", show: hasPermission("suppliers.view") && _psArea("/operations?tab=suppliers"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsPurchases, {}) },
-    { id: "costing", label: "Kalkulyasiya", show: !psMarketMode() && hasPermission("inventory.view") && _psArea("/operations?tab=stock"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsCosting, {}) },
-    { id: "vendors", label: "Partnyorlar", show: (hasPermission("suppliers.view") || hasPermission("customers.view")) && _psArea("/operations?tab=vendors"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsPartners, {}) },
-    { id: "objects", label: "Obyektlər", show: hasPermission("cash.manage"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(PsObjectsEntry, {}) },
-    { id: "kassa", label: "Kassalar", show: hasPermission("cash.manage"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsKassalar, {}) },
-    /* LOCAL_STAFF_ENTRY */{ id: "staff", label: "İşçilər", show: hasPermission("users.manage") || hasPermission("salary.manage"), render: () => jsxRuntimeExports.jsx(PsUnifiedStaff,{}) },
-    { id: "expenses", label: "Xərclər", show: hasPermission("cash.manage"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsExpenses, {}) },
+    {id: "menuCatalog", label:psText("Restoran menyusu"), show:Boolean(window.__psCloudBranchMode)&&(hasPermission("catalog.manage")||hasPermission("inventory.view")),render:()=>jsxRuntimeExports.jsx("div",{className:"ps-catalog-embedded",children:jsxRuntimeExports.jsx(PsMenuCatalog,{})})},
+    { id: "sales", label: psText("Satışlar"), show: hasPermission("sales.view") && _psArea("/operations?tab=sales"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsSales, {}) },
+    { id: "stock", label: psText("Anbar"), show: hasPermission("inventory.view") && _psArea("/operations?tab=stock"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(PsStockBranches, {}) },
+    { id: "goods", label: psText("Mallar"), show: hasPermission("inventory.view") && _psArea("/operations?tab=stock"), render: () => jsxRuntimeExports.jsx(OpsGoods, {}) },
+    { id: "categories", label: psText("Kateqoriyalar"), show: hasPermission("inventory.view") && _psArea("/operations?tab=stock"), render: () => jsxRuntimeExports.jsx(OpsCategories, {}) },
+    { id: "stocktake", label: psText("Sayım"), show: hasPermission("inventory.count") && _psArea("/operations?tab=stock"), render: () => jsxRuntimeExports.jsx(OpsStocktake, {}) },
+    { id: "purchases", label: psText("Alışlar"), show: hasPermission("suppliers.view") && _psArea("/operations?tab=suppliers"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsPurchases, {}) },
+    { id: "costing", label: psText("Kalkulyasiya"), show: !psMarketMode() && hasPermission("inventory.view") && _psArea("/operations?tab=stock"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsCosting, {}) },
+    { id: "vendors", label: psText("Partnyorlar"), show: (hasPermission("suppliers.view") || hasPermission("customers.view")) && _psArea("/operations?tab=vendors"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsPartners, {}) },
+    { id: "objects", label: psText("Obyektlər"), show: hasPermission("cash.manage"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(PsObjectsEntry, {}) },
+    { id: "kassa", label: psText("Kassalar"), show: hasPermission("cash.manage"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsKassalar, {}) },
+    /* LOCAL_STAFF_ENTRY */{ id: "staff", label: psText("İşçilər"), show: hasPermission("users.manage") || hasPermission("salary.manage"), render: () => jsxRuntimeExports.jsx(PsUnifiedStaff,{}) },
+    { id: "expenses", label: psText("Xərclər"), show: hasPermission("cash.manage"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsExpenses, {}) },
     { id: "documents", label: psAdminText("Ödəniş qaimələri","Ödeme belgeleri","Payment documents"), show: (!psMarketMode() || window.__psCloudBranchMode || useAuthStore.getState().session?.canPaymentDocuments === true) && ["cash.manage","customers.view","customers.credit","suppliers.view","suppliers.pay","salary.manage"].some(p=>hasPermission(p)), render: () => jsxRuntimeExports.jsx(PsDocuments,{}) },
-    { id: "income", label: "Qazanc", show: hasPermission("cash.manage"), render: () => jsxRuntimeExports.jsx(OpsIncome, {}) },
-    { id: "delivery", label: "Çatdırılma", show: !psMarketMode() && hasPermission("delivery.view"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsDelivery, {}) },
-    { id: "export", label: "İxrac", show: hasPermission("reports.export"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsExport, {}) }
+    { id: "income", label: psText("Qazanc"), show: hasPermission("cash.manage"), render: () => jsxRuntimeExports.jsx(OpsIncome, {}) },
+    { id: "delivery", label: psText("Çatdırılma"), show: !psMarketMode() && hasPermission("delivery.view"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsDelivery, {}) },
+    { id: "export", label: psText("İxrac"), show: hasPermission("reports.export"), render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(OpsExport, {}) }
   ].filter((tab) => !(psMarketMode() && (tab.id === "costing" || tab.id === "delivery")));
   const tabs = _psTabs.filter((tab) => tab.show && _psArea(tab.id==='goods'||tab.id==='categories'||tab.id==='stocktake'||tab.id==='costing'?'/operations?tab=stock':psManagementAccessPath('/operations?tab='+tab.id)));
 
@@ -28558,7 +29495,7 @@ function OperationsPage() {
 
   if (!tabs.length) {
     return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto max-w-5xl p-6", children:
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted", children: "Bu bölmələr üçün səlahiyyətiniz yoxdur." }) });
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted", children: psText("Bu bölmələr üçün səlahiyyətiniz yoxdur.") }) });
   }
 
   return jsxRuntimeExports.jsx(PsOperationsWorkspace,{tabs:_psTabs,current,onSelect:setActive,children: current?.render()});
@@ -28571,10 +29508,8 @@ function PsChevronRight({ size = 16, ...props }) {
 function PsSearch({ size = 18 }) {
   return /* @__PURE__ */ reactExports.createElement("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.7", "aria-hidden": "true" }, /* @__PURE__ */ reactExports.createElement("circle", { cx: "10.5", cy: "10.5", r: "6.5" }), /* @__PURE__ */ reactExports.createElement("path", { d: "m16 16 4 4" }));
 }
-function psAdminText(az, tr, en) {
-  const lang = useI18n.getState().lang;
-  return lang === "en" ? en : lang === "tr" ? tr : az;
-}
+
+
 function psAdminRoute(path) {
   return ["/admin", "/settings", "/operations", "/dashboard", "/reconcile", "/audit", "/diagnostics", "/support"].some((prefix) => path === prefix || path.startsWith(prefix + "/"));
 }
@@ -28637,7 +29572,7 @@ function PsAdminHub({ links }) {
   const availableGroups = groups.map((group) => ({ ...group, items: group.paths.map((path) => links.find((link) => link.to === path)).filter(Boolean) })).filter((group) => group.items.length);
   const selectedGroup = availableGroups.find((group) => group.tone === activeTone) || availableGroups[0];
   const shownGroups = needle ? availableGroups.map((group) => ({ ...group, items: group.items.filter((item) => visible.some((link) => link.to === item.to)) })).filter((group) => group.items.length) : selectedGroup ? [selectedGroup] : [];
-  return /* @__PURE__ */ reactExports.createElement("div", { className: "ps-admin-hub" }, /* @__PURE__ */ reactExports.createElement("header", { className: "ps-hub-header" }, /* @__PURE__ */ reactExports.createElement("div", { className: "ps-hub-intro" }, /* @__PURE__ */ reactExports.createElement("span", { className: "ps-eyebrow" }, "POSS\u0130STEM ", /* @__PURE__ */ reactExports.createElement("span", { "aria-hidden": "true" }, "/"), " ", psAdminText("\u0130DAR\u018FETM\u018F", "Y\xD6NET\u0130M", "MANAGEMENT")), /* @__PURE__ */ reactExports.createElement("h1", null, psAdminText("Restoran\u0131 rahat idar\u0259 edin", "Restoran\u0131 kolayca y\xF6netin", "Run your restaurant with ease")), /* @__PURE__ */ reactExports.createElement("p", null, psAdminText("\u0130\u015Finiz \xFC\xE7\xFCn laz\u0131m olan b\xF6lm\u0259l\u0259r bir toxunu\u015F uzaql\u0131\u011F\u0131ndad\u0131r.", "\u0130\u015Finiz i\xE7in gereken b\xF6l\xFCmler bir dokunu\u015F uza\u011F\u0131n\u0131zda.", "Every section you need is one tap away."))), /* @__PURE__ */ reactExports.createElement("div", { className: "ps-hub-search" }, /* @__PURE__ */ reactExports.createElement(PsSearch, { size: 22 }), /* @__PURE__ */ reactExports.createElement("input", { type: "search", value: query, onChange: (e) => setQuery(e.target.value), placeholder: psAdminText("B\xF6lm\u0259 axtar\u2026", "B\xF6l\xFCm ara\u2026", "Find a section\u2026"), "aria-label": psAdminText("B\xF6lm\u0259 axtar", "B\xF6l\xFCm ara", "Find a section") }), query && /* @__PURE__ */ reactExports.createElement("button", { type: "button", onClick: () => setQuery(""), "aria-label": psAdminText("Axtar\u0131\u015F\u0131 t\u0259mizl\u0259", "Aramay\u0131 temizle", "Clear search") }, "\xD7"))), /* @__PURE__ */ reactExports.createElement("div", { className: "ps-hub-layout" }, /* @__PURE__ */ reactExports.createElement("nav", { className: "ps-hub-categories", "aria-label": psAdminText("\u0130dar\u0259etm\u0259 b\xF6lm\u0259l\u0259ri", "Y\xF6netim b\xF6l\xFCmleri", "Management sections") }, /* @__PURE__ */ reactExports.createElement("div", { className: "ps-hub-categories-label" }, psAdminText("B\xD6LM\u018FL\u018FR", "B\xD6L\xDCMLER", "SECTIONS"), /* @__PURE__ */ reactExports.createElement("span", null, availableGroups.length)), availableGroups.map((group, index) => /* @__PURE__ */ reactExports.createElement("button", { type: "button", key: group.tone, className: "ps-hub-category" + (group.tone === selectedGroup?.tone && !needle ? " is-active" : ""), "data-tone": group.tone, "aria-pressed": group.tone === selectedGroup?.tone && !needle, onClick: () => {
+  return /* @__PURE__ */ reactExports.createElement("div", { className: "ps-admin-hub" }, /* @__PURE__ */ reactExports.createElement("header", { className: "ps-hub-header" }, /* @__PURE__ */ reactExports.createElement("div", { className: "ps-hub-intro" }, /* @__PURE__ */ reactExports.createElement("span", { className: "ps-eyebrow" }, psText("POSS\u0130STEM "), /* @__PURE__ */ reactExports.createElement("span", { "aria-hidden": "true" }, "/"), " ", psAdminText("\u0130DAR\u018FETM\u018F", "Y\xD6NET\u0130M", "MANAGEMENT")), /* @__PURE__ */ reactExports.createElement("h1", null, psAdminText("Restoran\u0131 rahat idar\u0259 edin", "Restoran\u0131 kolayca y\xF6netin", "Run your restaurant with ease")), /* @__PURE__ */ reactExports.createElement("p", null, psAdminText("\u0130\u015Finiz \xFC\xE7\xFCn laz\u0131m olan b\xF6lm\u0259l\u0259r bir toxunu\u015F uzaql\u0131\u011F\u0131ndad\u0131r.", "\u0130\u015Finiz i\xE7in gereken b\xF6l\xFCmler bir dokunu\u015F uza\u011F\u0131n\u0131zda.", "Every section you need is one tap away."))), /* @__PURE__ */ reactExports.createElement("div", { className: "ps-hub-search" }, /* @__PURE__ */ reactExports.createElement(PsSearch, { size: 22 }), /* @__PURE__ */ reactExports.createElement("input", { type: "search", value: query, onChange: (e) => setQuery(e.target.value), placeholder: psAdminText("B\xF6lm\u0259 axtar\u2026", "B\xF6l\xFCm ara\u2026", "Find a section\u2026"), "aria-label": psAdminText("B\xF6lm\u0259 axtar", "B\xF6l\xFCm ara", "Find a section") }), query && /* @__PURE__ */ reactExports.createElement("button", { type: "button", onClick: () => setQuery(""), "aria-label": psAdminText("Axtar\u0131\u015F\u0131 t\u0259mizl\u0259", "Aramay\u0131 temizle", "Clear search") }, "\xD7"))), /* @__PURE__ */ reactExports.createElement("div", { className: "ps-hub-layout" }, /* @__PURE__ */ reactExports.createElement("nav", { className: "ps-hub-categories", "aria-label": psAdminText("\u0130dar\u0259etm\u0259 b\xF6lm\u0259l\u0259ri", "Y\xF6netim b\xF6l\xFCmleri", "Management sections") }, /* @__PURE__ */ reactExports.createElement("div", { className: "ps-hub-categories-label" }, psAdminText("B\xD6LM\u018FL\u018FR", "B\xD6L\xDCMLER", "SECTIONS"), /* @__PURE__ */ reactExports.createElement("span", null, availableGroups.length)), availableGroups.map((group, index) => /* @__PURE__ */ reactExports.createElement("button", { type: "button", key: group.tone, className: "ps-hub-category" + (group.tone === selectedGroup?.tone && !needle ? " is-active" : ""), "data-tone": group.tone, "aria-pressed": group.tone === selectedGroup?.tone && !needle, onClick: () => {
     setQuery("");
     setActiveTone(group.tone);
   } }, /* @__PURE__ */ reactExports.createElement("span", { className: "ps-hub-category-index", "aria-hidden": "true" }, String(index + 1).padStart(2, "0")), /* @__PURE__ */ reactExports.createElement("span", { className: "ps-hub-category-name" }, group.title), /* @__PURE__ */ reactExports.createElement("span", { className: "ps-hub-category-count" }, group.items.length)))), /* @__PURE__ */ reactExports.createElement("main", { className: "ps-hub-main" }, /* @__PURE__ */ reactExports.createElement("div", { className: "ps-hub-main-heading" }, /* @__PURE__ */ reactExports.createElement("span", { className: "ps-hub-kicker" }, needle ? psAdminText("AXTARI\u015E N\u018FT\u0130C\u018FL\u018FR\u0130", "ARAMA SONU\xC7LARI", "SEARCH RESULTS") : psAdminText("SE\xC7\u0130LM\u0130\u015E B\xD6LM\u018F", "SE\xC7\u0130L\u0130 B\xD6L\xDCM", "SELECTED SECTION")), /* @__PURE__ */ reactExports.createElement("h2", null, needle ? psAdminText("Axtar\u0131\u015F n\u0259tic\u0259l\u0259ri", "Arama sonu\xE7lar\u0131", "Search results") : selectedGroup?.title), /* @__PURE__ */ reactExports.createElement("p", null, needle ? psAdminText(`${visible.length} b\xF6lm\u0259 tap\u0131ld\u0131`, `${visible.length} b\xF6l\xFCm bulundu`, `${visible.length} sections found`) : selectedGroup?.hint)), /* @__PURE__ */ reactExports.createElement("div", { className: "ps-hub-groups" }, shownGroups.map((group) => /* @__PURE__ */ reactExports.createElement("section", { className: "ps-hub-group", key: group.tone, "data-tone": group.tone }, needle && /* @__PURE__ */ reactExports.createElement("h3", { className: "ps-hub-result-group-title" }, group.title), /* @__PURE__ */ reactExports.createElement("div", { className: "ps-hub-links" }, group.items.map(({ to, label, icon: Icon, locked }) => /* @__PURE__ */ reactExports.createElement(Link, { className: "ps-hub-link", to, key: to, "aria-disabled": locked || void 0, onClick: locked ? (event) => {
@@ -28729,13 +29664,13 @@ function usePsManagementLinks() {
     { to: "/admin/staff", label: t.nav.staff, icon: Users, show: hasPermission("users.manage") },
     { to: "/admin/reports", label: t.nav.reports, icon: FileChartColumnIncreasing, show: hasPermission("reports.view") },
     { to: "/admin/backup", label: t.nav.backup, icon: HardDrive, show: hasPermission("backup.manage") },
-    { to: "/operations?tab=stock", label: "Anbar", icon: PackageOpen, show: hasPermission("inventory.view") },
-    { to: "/operations?tab=goods", label: "Mallar", icon: PackageOpen, show: hasPermission("inventory.view") },
-    { to: "/operations?tab=stocktake", label: "Sayım", icon: ClipboardList, show: hasPermission("inventory.count") },
-    { to: "/operations?tab=purchases", label: "Alışlar", icon: Store, show: hasPermission("suppliers.view") },
-    { to: "/operations?tab=vendors", label: "Partnyorlar", icon: Users, show: hasPermission("suppliers.view") || hasPermission("customers.view") },
-    { to: "/operations?tab=delivery", label: "Çatdırılma", icon: Move, show: !psMarketMode() && hasPermission("delivery.view") },
-    { to: "/operations?tab=sales", label: "Satışlar", icon: CircleDollarSign, show: hasPermission("sales.view") },
+    { to: "/operations?tab=stock", label: psText("Anbar"), icon: PackageOpen, show: hasPermission("inventory.view") },
+    { to: "/operations?tab=goods", label: psText("Mallar"), icon: PackageOpen, show: hasPermission("inventory.view") },
+    { to: "/operations?tab=stocktake", label: psText("Sayım"), icon: ClipboardList, show: hasPermission("inventory.count") },
+    { to: "/operations?tab=purchases", label: psText("Alışlar"), icon: Store, show: hasPermission("suppliers.view") },
+    { to: "/operations?tab=vendors", label: psText("Partnyorlar"), icon: Users, show: hasPermission("suppliers.view") || hasPermission("customers.view") },
+    { to: "/operations?tab=delivery", label: psText("Çatdırılma"), icon: Move, show: !psMarketMode() && hasPermission("delivery.view") },
+    { to: "/operations?tab=sales", label: psText("Satışlar"), icon: CircleDollarSign, show: hasPermission("sales.view") },
     { to: "/operations?tab=kassa", label: psAdminText("Kassalar","Kasalar","Cash accounts"), icon: CircleDollarSign, show: hasPermission("cash.manage") },
     { to: "/reconcile", label: t.nav.reconcile, icon: CircleDollarSign, show: hasPermission("payment.reconcile") },
     { to: "/audit", label: t.nav.audit, icon: ClipboardList, show: hasPermission("audit.view") },
@@ -28933,7 +29868,7 @@ function PsReceiptSettingsPanel({
     "Loqo, QR v\u0259 ka\u011F\u0131z ayarlar\u0131 bir yerd\u0259. \xD6nizl\u0259m\u0259 n\xFCmun\u0259 sifari\u015F g\xF6st\u0259rir; \xE7ap \xFC\xE7\xFCn g\xF6nd\u0259rmir.",
     "Logo, QR ve ka\u011F\u0131t ayarlar\u0131 bir arada. \xD6nizleme \xF6rnek sipari\u015F g\xF6sterir; yazd\u0131rmaz.",
     "Logo, QR and paper settings together. Preview shows a sample order and does not print."
-  ))), /* @__PURE__ */ reactExports.createElement("span", { className: "ps-receipt-size" }, paperWidth, " mm")), /* @__PURE__ */ reactExports.createElement("div", { className: "ps-receipt-assets" }, /* @__PURE__ */ reactExports.createElement("section", { className: "ps-receipt-asset" }, /* @__PURE__ */ reactExports.createElement("div", { className: "ps-receipt-asset-head" }, /* @__PURE__ */ reactExports.createElement("span", { className: "ps-receipt-asset-icon" }, "\u25A3"), /* @__PURE__ */ reactExports.createElement("div", null, /* @__PURE__ */ reactExports.createElement("h3", null, tr("\xC7ek loqosu", "Fi\u015F logosu", "Receipt logo")), /* @__PURE__ */ reactExports.createElement("p", null, tr("Ba\u015Fl\u0131qda a\u011F-qara \xE7ap olunur", "Ba\u015Fl\u0131kta siyah-beyaz bas\u0131l\u0131r", "Printed in monochrome at the top")))), /* @__PURE__ */ reactExports.createElement("div", { className: "ps-receipt-logo-preview", "aria-label": tr("Loqo g\xF6r\xFCn\xFC\u015F\xFC", "Logo g\xF6r\xFCn\xFCm\xFC", "Logo preview") }, logo ? /* @__PURE__ */ reactExports.createElement("img", { src: logo, alt: tr("Saxlanm\u0131\u015F \xE7ek loqosu", "Kay\u0131tl\u0131 fi\u015F logosu", "Saved receipt logo") }) : /* @__PURE__ */ reactExports.createElement("span", null, tr("Loqo se\xE7ilm\u0259yib", "Logo se\xE7ilmedi", "No logo selected"))), /* @__PURE__ */ reactExports.createElement("input", { ref: logoInput, type: "file", accept: "image/png,image/jpeg,image/webp", hidden: true, onChange: (e) => onPickLogo(e.target.files?.[0]) }), /* @__PURE__ */ reactExports.createElement("div", { className: "ps-receipt-asset-actions" }, /* @__PURE__ */ reactExports.createElement("button", { type: "button", disabled: logoBusy, onClick: () => logoInput.current?.click() }, logoBusy ? t.common.saving : tr("Loqo se\xE7", "Logo se\xE7", "Choose logo")), logo && /* @__PURE__ */ reactExports.createElement("button", { type: "button", disabled: logoBusy, onClick: onClearLogo }, tr("Sil", "Sil", "Remove"))), /* @__PURE__ */ reactExports.createElement("small", null, tr(
+  ))), /* @__PURE__ */ reactExports.createElement("span", { className: "ps-receipt-size" }, paperWidth, psText(" mm"))), /* @__PURE__ */ reactExports.createElement("div", { className: "ps-receipt-assets" }, /* @__PURE__ */ reactExports.createElement("section", { className: "ps-receipt-asset" }, /* @__PURE__ */ reactExports.createElement("div", { className: "ps-receipt-asset-head" }, /* @__PURE__ */ reactExports.createElement("span", { className: "ps-receipt-asset-icon" }, "\u25A3"), /* @__PURE__ */ reactExports.createElement("div", null, /* @__PURE__ */ reactExports.createElement("h3", null, tr("\xC7ek loqosu", "Fi\u015F logosu", "Receipt logo")), /* @__PURE__ */ reactExports.createElement("p", null, tr("Ba\u015Fl\u0131qda a\u011F-qara \xE7ap olunur", "Ba\u015Fl\u0131kta siyah-beyaz bas\u0131l\u0131r", "Printed in monochrome at the top")))), /* @__PURE__ */ reactExports.createElement("div", { className: "ps-receipt-logo-preview", "aria-label": tr("Loqo g\xF6r\xFCn\xFC\u015F\xFC", "Logo g\xF6r\xFCn\xFCm\xFC", "Logo preview") }, logo ? /* @__PURE__ */ reactExports.createElement("img", { src: logo, alt: tr("Saxlanm\u0131\u015F \xE7ek loqosu", "Kay\u0131tl\u0131 fi\u015F logosu", "Saved receipt logo") }) : /* @__PURE__ */ reactExports.createElement("span", null, tr("Loqo se\xE7ilm\u0259yib", "Logo se\xE7ilmedi", "No logo selected"))), /* @__PURE__ */ reactExports.createElement("input", { ref: logoInput, type: "file", accept: "image/png,image/jpeg,image/webp", hidden: true, onChange: (e) => onPickLogo(e.target.files?.[0]) }), /* @__PURE__ */ reactExports.createElement("div", { className: "ps-receipt-asset-actions" }, /* @__PURE__ */ reactExports.createElement("button", { type: "button", disabled: logoBusy, onClick: () => logoInput.current?.click() }, logoBusy ? t.common.saving : tr("Loqo se\xE7", "Logo se\xE7", "Choose logo")), logo && /* @__PURE__ */ reactExports.createElement("button", { type: "button", disabled: logoBusy, onClick: onClearLogo }, tr("Sil", "Sil", "Remove"))), /* @__PURE__ */ reactExports.createElement("small", null, tr(
     "Qara fonlu \u015F\u0259kil \xE7ekd\u0259 qara blok kimi \xE7\u0131x\u0131r. \u015E\u0259ffaf v\u0259 ya a\u011F fonlu loqo se\xE7in.",
     "Siyah arka plan fi\u015Fte siyah blok olur. \u015Eeffaf veya beyaz arka planl\u0131 logo se\xE7in.",
     "A black background prints as a black block. Choose a transparent or white logo."
@@ -29039,11 +29974,7 @@ function RestaurantInfoSettings({onDraftChange}) {
   ] })
   ] });
 }
-const LANGS = [
-  { id: "az", label: "Azərbaycan" },
-  { id: "tr", label: "Türkçe" },
-  { id: "en", label: "English" }
-];
+const LANGS = psLangList();
 function fill$1(template, vars) {
   return template.replace(/\{(\w+)\}/g, (_, key) => String(vars[key] ?? ""));
 }
@@ -29307,9 +30238,9 @@ function PsManagementSettingsContent() {
   // The roles, in the order an operator meets them: the till in front of
   // them, the kitchen they send tickets to, the store room they receive into.
   const PRINTER_ROLES = [
-    { id: "receipt", label: "Kassa" },
-    { id: "kitchen", label: "Mətbəx" },
-    { id: "warehouse", label: "Anbar" }
+    { id: "receipt", label: psText("Kassa") },
+    { id: "kitchen", label: psText("Mətbəx") },
+    { id: "warehouse", label: psText("Anbar") }
   ];
   const assignPrinterRole = async (role, target) => {
     if (!target) { toast(t.settings.printerTargetInvalid, "danger"); return false; }
@@ -29324,13 +30255,13 @@ function PsManagementSettingsContent() {
     // then says "printed" and no paper exists, which is the one failure a till
     // must never have quietly.
     if (/^virtual\b/i.test(target)) {
-      toast("Diqqət: bu virtual printerdir, kağız çıxarmır — yalnız fayla yazır", "warning");
+      toast(psText("Diqqət: bu virtual printerdir, kağız çıxarmır — yalnız fayla yazır"), "warning");
     }
     // The till's own printer is the one the rest of this screen edits, so the
     // existing selection follows it rather than silently disagreeing.
     if (role === "receipt") { setPrinterTarget(target); setSelectedTarget(target); }
     const label = PRINTER_ROLES.find((r) => r.id === role)?.label ?? role;
-    toast(label + " printeri yadda saxlanıldı", "success");
+    toast(label + psText(" printeri yadda saxlanıldı"), "success");
     return true;
   };
 
@@ -29592,7 +30523,7 @@ function PsManagementSettingsContent() {
         toast(t.settings.updateUpToDate, "success");
         break;
       case "error":
-        toast(`${t.settings.updateError}: ${next.message ?? ""}`, "danger");
+        toast(psTemplate(["",": ",""], [t.settings.updateError, next.message ?? ""]), "danger");
         break;
       case "not_configured":
         toast(next.reason ?? t.settings.updateError, "warning");
@@ -29632,7 +30563,7 @@ function PsManagementSettingsContent() {
       case "not_available":
         return t.settings.updateUpToDate;
       case "error":
-        return `${t.settings.updateError}: ${updateStatus.message ?? ""}`;
+        return psTemplate(["",": ",""], [t.settings.updateError, updateStatus.message ?? ""]);
       default:
         return t.settings.updateIdle;
     }
@@ -29643,6 +30574,8 @@ function PsManagementSettingsContent() {
       jsxRuntimeExports.jsx(PsSettingsPicker,{sections:settingsSections(t),value:settingsSection,onChange:id=>{setSettingsSection(id);navigate('/settings?section='+encodeURIComponent(id),{replace:true});}}),
       /* @__PURE__ */ jsxRuntimeExports.jsx(SettingsSectionCtx.Provider, { value: settingsSection, children:
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-section": settingsSection, className: "ps-settings-stack pane active", children: [
+      settingsSection === "language" && jsxRuntimeExports.jsx(PsLanguageSettings, {}),
+      settingsSection === "waiter-phones" && jsxRuntimeExports.jsx(PsWaiterPhones, {}),
       settingsSection === "qr-orders" && jsxRuntimeExports.jsx(PsQrSettings, {}),
       settingsSection === "qr-pay" && jsxRuntimeExports.jsx(PsQrPaySettings, {}),
       settingsSection === "sunmi" && jsxRuntimeExports.jsx("div", {"data-sunmi-settings":""}),
@@ -29651,9 +30584,9 @@ function PsManagementSettingsContent() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "avatar", children: String(tenant.customerName || tenant.email || "?").trim().charAt(0).toUpperCase() || "?" }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "meta", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: tenant.customerName || "—" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: (tenant.email || "") + " · Bu kassaya bağlı hesab" })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: (tenant.email || "") + psText(" · Bu kassaya bağlı hesab") })
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "badge", children: "Aktiv" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "badge", children: psText("Aktiv") }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs(
           "button",
           {
@@ -29671,26 +30604,14 @@ function PsManagementSettingsContent() {
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "info-strip", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ii", children: /* @__PURE__ */ jsxRuntimeExports.jsx(MessageCircle, { className: "h-4 w-4" }) }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "copy", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: "Dəstəyə ehtiyac var?" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Kassa məlumatları avtomatik əlavə olunur." })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: psText("Dəstəyə ehtiyac var?") }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: psText("Kassa məlumatları avtomatik əlavə olunur.") })
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", className: "btn outline", onClick: () => navigate("/support"), children: "Dəstəyə yaz" })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", className: "btn outline", onClick: () => navigate("/support"), children: psText("Dəstəyə yaz") })
       ] })
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs(SettingsAccordion, { id: "screen", title: t.settings.sectionScreen, hint: t.settings.sectionScreenHint, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "space-y-3", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-lg text-cream", children: t.settings.language }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 flex flex-wrap gap-2", children: LANGS.map((item) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "button",
-          {
-            type: "button",
-            onClick: () => setLang(item.id),
-            className: `touch-target rounded-xl px-4 py-2 text-sm transition ${lang === item.id ? "bg-gold/15 text-gold" : "border border-hairline text-muted hover:text-cream"}`,
-            children: item.label
-          },
-          item.id
-        )) })
-      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(SettingsAccordion, { id: "screen", title: psText("Display"), hint: psText("Appearance, window size and touch"), children: [
+      /* POS_FLOOR_SIZE_1201 */ jsxRuntimeExports.jsxs("section",{className:"glass space-y-3 rounded-2xl p-5",children:[jsxRuntimeExports.jsx("h2",{className:"font-display text-lg text-cream",children:psAdminText("Masalar ekranı","Masalar ekranı","Tables screen")}),jsxRuntimeExports.jsx(PsFloorSizeSettings,{})]}),
       /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "glass rounded-2xl p-5", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
         "button",
         {
@@ -29701,7 +30622,7 @@ function PsManagementSettingsContent() {
           children: [
             /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "ps-settings-switch-copy", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ps-settings-switch-title", children: t.settings.reduceMotion }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ps-settings-switch-hint", children: reduceMotion ? "Aktiv" : "Sönülü" })
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ps-settings-switch-hint", children: reduceMotion ? psText("Aktiv") : psText("Sönülü") })
             ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ps-settings-switch-track", "aria-hidden": true, children:
               /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ps-settings-switch-thumb" }) })
@@ -29817,7 +30738,7 @@ function PsManagementSettingsContent() {
             return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: `ps-printer-role ${open ? "is-open" : ""}`, children: [
               /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-3", children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0 flex-1", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "ps-printer-role-title", children: [role.label, " printeri"] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "ps-printer-role-title", children: [role.label, psText(" printeri")] }),
                   /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: `ps-printer-role-status ${known ? "is-ready" : "is-missing"}`, children: known ? (listed ? printerLabel(listed) : target) : virtual ? psAdminText("Virtual printer — kağız çap etmir", "Sanal yazıcı — kağıt basmaz", "Virtual printer — no paper output") : psAdminText("Printer seçilməyib", "Yazıcı seçilmedi", "No printer selected") })
                 ] }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx("button", {
@@ -29842,7 +30763,7 @@ function PsManagementSettingsContent() {
                     type: "button",
                     onClick: () => { setWizardManual(true); setWizardNote(""); },
                     className: `touch-target rounded-xl border px-4 py-2.5 text-sm ${wizardManual ? "border-gold/50 text-gold" : "border-hairline text-muted hover:text-cream"}`,
-                    children: "Əl ilə yaz"
+                    children: psText("Əl ilə yaz")
                   })
                 ] }),
 
@@ -29854,21 +30775,21 @@ function PsManagementSettingsContent() {
                   /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-faint", children: [wizardAt + 1, " / ", wizardList.length] }),
                   /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 truncate text-sm font-medium text-cream", children: printerLabel(wizardList[wizardAt]) }),
                   /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-0.5 truncate font-mono text-xs text-faint", children: wizardList[wizardAt].name }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-2 text-sm text-cream", children: ["Bu cihaza yoxlama vərəqi göndərildi. ", role.label, " printerindən kağız çıxdı?"] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-2 text-sm text-cream", children: [psText("Bu cihaza yoxlama vərəqi göndərildi. "), role.label, psText(" printerindən kağız çıxdı?")] }),
                   /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-2 flex flex-wrap gap-2", children: [
                     /* @__PURE__ */ jsxRuntimeExports.jsxs("button", {
                       type: "button",
                       disabled: wizardBusy || assigningRole !== "" || !wizardPrinted,
                       onClick: () => void wizardKeep(wizardList[wizardAt].name),
                       className: "touch-target rounded-xl border border-success/60 bg-success/15 px-4 py-2 text-sm text-success disabled:opacity-40",
-                      children: ["Bəli — bu ", role.label, " printeridir"]
+                      children: [psText("Bəli — bu "), role.label, psText(" printeridir")]
                     }),
                     /* @__PURE__ */ jsxRuntimeExports.jsx("button", {
                       type: "button",
                       disabled: wizardBusy,
                       onClick: () => void wizardProbe(wizardList, wizardAt + 1),
                       className: "touch-target rounded-xl border border-hairline px-4 py-2 text-sm text-muted hover:text-cream disabled:opacity-40",
-                      children: "Yox — növbətini yoxla"
+                      children: psText("Yox — növbətini yoxla")
                     })
                   ] })
                 ] }) : null,
@@ -29876,7 +30797,7 @@ function PsManagementSettingsContent() {
                 // Typing an address. The normal case for a wired restaurant,
                 // not a fallback: the electrician knows the IP.
                 wizardManual ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl border border-hairline bg-elevated px-4 py-3", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs uppercase tracking-wide text-faint", children: "Printerin ünvanı" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs uppercase tracking-wide text-faint", children: psText("Printerin ünvanı") }),
                   /* @__PURE__ */ jsxRuntimeExports.jsx("input", {
                     type: "text",
                     value: wizardAddress,
@@ -29884,21 +30805,21 @@ function PsManagementSettingsContent() {
                     onChange: (e) => setWizardAddress(e.target.value),
                     className: "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 font-mono text-sm text-cream"
                   }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-xs text-faint", children: "Şəbəkə printeri: tcp:IP:9100 · Windows növbəsi: adını yazın" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-xs text-faint", children: psText("Şəbəkə printeri: tcp:IP:9100 · Windows növbəsi: adını yazın") }),
                   /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-2 flex flex-wrap gap-2", children: [
                     /* @__PURE__ */ jsxRuntimeExports.jsx("button", {
                       type: "button",
                       disabled: wizardBusy || !wizardAddress.trim(),
                       onClick: () => void wizardManualTest(),
                       className: "touch-target rounded-xl border border-gold/40 px-4 py-2 text-sm text-gold disabled:opacity-40",
-                      children: wizardBusy ? "…" : "Test çap"
+                      children: wizardBusy ? "…" : psText("Test çap")
                     }),
                     /* @__PURE__ */ jsxRuntimeExports.jsxs("button", {
                       type: "button",
                       disabled: assigningRole !== "" || !wizardAddress.trim(),
                       onClick: () => void wizardKeep(wizardAddress.trim()),
                       className: "touch-target rounded-xl border border-success/60 bg-success/15 px-4 py-2 text-sm text-success disabled:opacity-40",
-                      children: [role.label, " kimi saxla"]
+                      children: [role.label, psText(" kimi saxla")]
                     })
                   ] })
                 ] }) : null
@@ -30036,11 +30957,11 @@ jsxRuntimeExports.jsxs(SettingsAccordion,{id:"system",title:psAdminText("Proqram
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", disabled: resetting, onClick: () => void runOperationalReset(), className: "touch-target w-full rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger hover:bg-danger/15 disabled:opacity-40", children: resetting ? t.common.loading : t.settings.resetDb })
       ] }) : null,
-      /* @__PURE__ */ jsxRuntimeExports.jsxs(SettingsAccordion, { id: "backup", title: "Ehtiyat nüsxə", hint: "Backup və bərpa", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(SettingsAccordion, { id: "backup", title: psText("Ehtiyat nüsxə"), hint: psText("Backup və bərpa"), children: [
         hasPermission("backup.manage")
           ? /* @__PURE__ */ jsxRuntimeExports.jsx(SettingsBackupCompact, {})
           : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "card", children:
-              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "cardbody", children: "Bu hesab üçün backup icazəsi yoxdur." }) })
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "cardbody", children: psText("Bu hesab üçün backup icazəsi yoxdur.") }) })
       ] }),
     ] }) }),
     ] }),
@@ -30060,7 +30981,7 @@ function psPrinterRoles(row){if(Array.isArray(row?.roles))return row.roles.filte
 function psReconcilePrinterRoles(raw,current,names={receipt:"Kassa",kitchen:"Mətbəx",warehouse:"Anbar"}) {
   const saved=raw.map(row=>({...row,roles:psPrinterRoles(row)}));
   for(const role of ["receipt","kitchen","warehouse"]){
-    const target=current[role];let row=saved.find(s=>s.roles.includes(role)&&s.printer===target)||saved.find(s=>s.printer===target);
+    const target=current[role];let row=saved.find(s=>s.roles.includes(role)&&s.printer===target)||saved.find(s=>s.printer===target&&!(role==="kitchen"&&psHasDishes(s)));
     for(const item of saved)item.roles=item.roles.filter(r=>r!==role);
     if(!target||target==="auto"||/^virtual\b/i.test(target))continue;
     if(!row){let id="st-"+role;while(saved.some(s=>s.id===id))id+="-role";row={id,name:names[role],printer:target,kind:role,roles:[],itemIds:[],categoryIds:[]};saved.push(row);}
@@ -30069,6 +30990,7 @@ function psReconcilePrinterRoles(raw,current,names={receipt:"Kassa",kitchen:"Mə
   for(const row of saved)row.main=row.roles.includes("kitchen");
   return saved;
 }
+function psHasDishes(row){return !psPrinterRoles(row).includes("kitchen")&&((row?.itemIds||[]).length>0||(row?.categoryIds||[]).length>0);}
 function PsKitchenStations() {
   const L = psAdminText;
   /* POS_FOCUS_FIX_v1 */
@@ -30098,9 +31020,11 @@ function PsKitchenStations() {
   const [note, setNote] = reactExports.useState("");
   const [busy, setBusy] = reactExports.useState(false);
   const [found, setFound] = reactExports.useState(null);
-  const [dishOptions,setDishOptions]=reactExports.useState([]),[dishQuery,setDishQuery]=reactExports.useState(""),[dishError,setDishError]=reactExports.useState("");
-  reactExports.useEffect(()=>{if(!draft?.kitchenEnabled)return;let live=true;void window.pos.products.list({}).then(r=>{if(!r.success)throw Error(r.error?.message||"Menyu alınmadı");if(live){setDishOptions(r.data.products||[]);setDishError("")}}).catch(e=>{if(live)setDishError(e.message)});return()=>{live=false}},[draft?.id,draft?.kitchenEnabled]);
+  const [dishCats,setDishCats]=reactExports.useState([]);const [dishOptions,setDishOptions]=reactExports.useState([]),[dishQuery,setDishQuery]=reactExports.useState(""),[dishError,setDishError]=reactExports.useState("");
+  reactExports.useEffect(()=>{if(!draft?.kitchenEnabled)return;let live=true;void window.pos.products.list({}).then(r=>{if(!r.success)throw Error(r.error?.message||"Menyu alınmadı");if(live){setDishOptions(r.data.products||[]);setDishError("")}}).catch(e=>{if(live)setDishError(e.message)});void window.pos.products.categories().then(r=>{if(live&&r.success)setDishCats(r.data.categories||[])}).catch(()=>{});return()=>{live=false}},[draft?.id,draft?.kitchenEnabled]);
 
+  const [menu,setMenu]=reactExports.useState({items:[],cats:[]});
+  reactExports.useEffect(()=>{let live=true;void Promise.all([window.pos.products.list({}),window.pos.products.categories()]).then(([p,c])=>{if(live)setMenu({items:p.success?p.data.products||[]:[],cats:c.success?c.data.categories||[]:[]});}).catch(()=>{});return()=>{live=false};},[stations]);
   reactExports.useEffect(() => {
     let off=false;
     void(async()=>{try{
@@ -30176,10 +31100,17 @@ function PsKitchenStations() {
       const latest=JSON.parse(all.data.settings["kitchen.stations"]||"[]");if(!Array.isArray(latest))throw Error("Printer siyahısı düzgün deyil");
       const current=await window.pos.print.printers();if(!current.success)throw Error(current.error?.message||"Printer təyinatları alınmadı");
       const base=psReconcilePrinterRoles(Object.prototype.hasOwnProperty.call(all.data.settings,"kitchen.stations")?latest:stations,current.data),existing=base.find(s=>s.id===draft.id);
-      const others=base.filter(s=>s.id!==draft.id).map(s=>{const nextRoles=psPrinterRoles(s).filter(r=>!roles.includes(r));return {...s,roles:nextRoles,main:nextRoles.includes("kitchen")};});
-      const row={id:draft.id,name:label(),printer:draft.printer,kind:draft.kitchenEnabled?"kitchen":roles.includes("receipt")?"receipt":"warehouse",main:roles.includes("kitchen"),roles,itemIds:draft.kitchenEnabled?(draft.dishesTouched?Array.from(new Set([...(existing?.itemIds||[]).filter(id=>!(draft.initialItemIds||[]).includes(id)||(draft.itemIds||[]).includes(id)),...(draft.itemIds||[])])):(existing?.itemIds||draft.itemIds||[])):[],categoryIds:draft.kitchenEnabled?(existing?.categoryIds||draft.categoryIds||[]):[]};
+      const others=base.filter(s=>s.id!==draft.id).map(s=>{const nextRoles=psPrinterRoles(s).filter(r=>!roles.includes(r));return {...s,roles:nextRoles,main:nextRoles.includes("kitchen"),categoryIds:draft.categoriesTouched?(s.categoryIds||[]).filter(id=>!(draft.categoryIds||[]).includes(id)):s.categoryIds};});
+      const row={id:draft.id,name:label(),printer:draft.printer,kind:draft.kitchenEnabled?"kitchen":roles.includes("receipt")?"receipt":"warehouse",main:roles.includes("kitchen"),roles,itemIds:draft.kitchenEnabled?(draft.dishesTouched?Array.from(new Set([...(existing?.itemIds||[]).filter(id=>!(draft.initialItemIds||[]).includes(id)||(draft.itemIds||[]).includes(id)),...(draft.itemIds||[])])):(existing?.itemIds||draft.itemIds||[])):[],categoryIds:draft.kitchenEnabled?(draft.categoriesTouched?(draft.categoryIds||[]):(existing?.categoryIds||draft.categoryIds||[])):[],beep:!!(existing?existing.beep:draft.beep)};
       if(!(await persist([...others,row])))return;
       toast(row.name+L(" printeri və çap işləri yadda saxlanıldı"," yazıcısı ve görevleri kaydedildi"," printer and print purposes saved"),"success");setDraft(null);resetSearch();
+    }catch(error){setNote(error.message||String(error));}finally{setBusy(false);}
+  };
+  /* POS_BEEP_VOID_1123 */ const toggleBeep = async row => {
+    setBusy(true);setNote("");
+    try{const all=await window.pos.settings.getAll();if(!all.success)throw Error(all.error?.message||"Printerlər alınmadı");const latest=JSON.parse(all.data.settings["kitchen.stations"]||"[]");if(!Array.isArray(latest))throw Error("Printer siyahısı düzgün deyil");const current=await window.pos.print.printers();if(!current.success)throw Error(current.error?.message||"Printer təyinatları alınmadı");
+      const base=psReconcilePrinterRoles(Object.prototype.hasOwnProperty.call(all.data.settings,"kitchen.stations")?latest:stations,current.data),on=!row.beep;
+      if(await persist(base.map(s=>s.id===row.id?{...s,beep:on}:s)))toast(row.name+": "+psText(on?"Səs açıq":"Səs bağlı"),"success");
     }catch(error){setNote(error.message||String(error));}finally{setBusy(false);}
   };
   const remove = async row => {
@@ -30201,14 +31132,36 @@ function PsKitchenStations() {
   const yes = "touch-target rounded-xl border border-success/60 bg-success/15 px-4 py-2 text-sm text-success disabled:opacity-40";
   const field = "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-sm text-cream";
 
+  /** What this device prints from the menu, so nobody has to open it to check. */
+  const dishesOf = row => {
+    if(psPrinterKind(row)!=="kitchen")return null;
+    const nm=x=>x.nameAz||x.name||x.id;
+    const shared=stations.filter(s=>s.id!==row.id&&s.printer===row.printer);
+    if(psIsMainKitchen(row)){
+      const ignored=(row.itemIds||[]).length+(row.categoryIds||[]).length;
+      return h("div",{className:"ps-printer-routes"},
+        h("p",null,L("Başqa printerə seçilməyən bütün yeməklər və içkilər buradan «MƏTBƏX» çeki kimi çıxır.","Başka yazıcıya seçilmeyen tüm ürünler buradan «MUTFAK» fişi olarak çıkar.","Every dish not assigned elsewhere prints here as the kitchen ticket.")),
+        ignored?h("p",{className:"is-warn"},L("Bu printer üçün əvvəl seçilmiş "+ignored+" yemək/kateqoriya nəzərə alınmır, çünki «Bütün yeməklər» seçilib. Yalnız onlar çıxsın deyə «Dəyişdir» → «Seçilmiş yeməklər» seçin.","Seçili ürünler dikkate alınmıyor: «Seçili ürünler» seçin.","Its ticked dishes are ignored while it prints all dishes.")):null,
+        shared.some(psHasDishes)?h("p",{className:"is-warn"},L("Diqqət: bu cihaz həm də «"+shared.filter(psHasDishes).map(s=>s.name).join(", ")+"» printeridir. Ona görə oradan seçilmiş yeməklərdən başqa hər şey də çıxır.","Dikkat: bu cihaz aynı zamanda başka bir yazıcı olarak kayıtlı.","This device is also another printer, so everything prints on it.")):null);
+    }
+    const cats=(row.categoryIds||[]).map(id=>menu.cats.find(c=>c.id===id)).filter(Boolean),items=(row.itemIds||[]).map(id=>menu.items.find(p=>p.id===id)).filter(Boolean);
+    const main=stations.find(s=>s.id!==row.id&&psIsMainKitchen(s)&&s.printer===row.printer);
+    return h("div",{className:"ps-printer-routes"},
+      cats.length||items.length?h("ul",null,...cats.map(c=>h("li",{key:"c"+c.id,className:"is-cat"},nm(c),L(" — bütün kateqoriya"," — tüm kategori"," — whole category"))),...items.map(p=>h("li",{key:p.id},nm(p))))
+        :h("p",{className:"is-warn"},L("Heç bir yemək seçilməyib: bu printerdən mətbəx çeki çıxmır. «Dəyişdir» basıb yeməkləri seçin.","Hiç ürün seçilmedi.","No dishes ticked: nothing prints here yet.")),
+      main?h("p",{className:"is-warn"},L("Diqqət: bu cihaz həm də «"+main.name+"» (bütün yeməklər) printeridir. Ona görə buradan digər yeməklər də (məs. içkilər) «MƏTBƏX» çeki kimi çıxır.","Dikkat: bu cihaz aynı zamanda ana mutfak yazıcısı.","This device is also the main kitchen printer, so other dishes print here too.")):null);
+  };
   const saved = stations.map((row) => h("div", { key: row.id, className: "ps-printer-role" },
     h("div", { className: "flex flex-wrap items-center gap-3" },
       h("div", { className: "min-w-0 flex-1" },
         h("p", { className: "ps-printer-role-title" }, row.name, L(" printeri", " yazıcısı", " printer")),
         h("p", { className: "ps-printer-role-status is-ready" }, row.printer),
-        h("p", { className: "mt-1 text-xs text-muted" }, kindLabel(row))),
+        h("p", { className: "mt-1 text-xs text-muted" }, kindLabel(row)),
+        row.beep ? h("p", { className: "ps-printer-beep-hint" }, psText("Çek çıxanda printer səs siqnalı verir. Printerin öz dinamiki olmalıdır.")) : null),
+      h("button", { type: "button", disabled: busy, className: "ps-printer-beep" + (row.beep ? " is-on" : ""), "aria-pressed": !!row.beep, onClick: () => void toggleBeep(row) }, psText(row.beep ? "Səs açıq" : "Səs bağlı")),
       h("button", { type: "button", disabled: busy, className: "ps-printer-find-button", onClick: () => edit(row) }, L("Dəyişdir", "Değiştir", "Change")),
-      h("button", { type: "button", disabled: busy, className: quiet, onClick: () => void remove(row) }, L("Sil", "Sil", "Remove")))));
+      h("button", { type: "button", disabled: busy, className: quiet, onClick: () => void remove(row) }, L("Sil", "Sil", "Remove"))),
+    dishesOf(row)));
 
   let wizard = null;
   if (draft) {
@@ -30257,7 +31210,7 @@ function PsKitchenStations() {
       h("div",{className:"flex flex-wrap gap-3"},...KINDS.map(([id,text])=>h("label",{key:id,className:"flex items-center gap-2 rounded-xl border border-hairline px-4 py-3"},h("input",{type:"checkbox",style:{width:18,height:18},checked:id==="kitchen"?!!draft.kitchenEnabled:psPrinterRoles(draft).includes(id),onChange:()=>togglePurpose(id),disabled:busy}),text))),
       draft.kitchenEnabled?h("label",{className:"block text-sm"},L("Mətbəx çapının növü","Mutfak baskı türü","Kitchen ticket routing"),h("select",{className:field,value:draft.main?"all":"selected",onChange:e=>setDraft(d=>({...d,main:e.target.value==="all"}))},h("option",{value:"all"},L("Bütün yeməklər — əsas mətbəx","Tüm yemekler — ana mutfak","All dishes — main kitchen")),h("option",{value:"selected"},L("Seçilmiş yeməklər — dönər, bar və s.","Seçili yemekler — döner, bar vb.","Selected dishes — grill, bar, etc.")))):null,
       draft.kitchenEnabled&&!draft.main?h("p",{className:"text-xs text-muted"},L("Menyu bölməsində yeməyi açın və Printer sahəsindən bu printeri seçin. Kassa çeki də eyni cihazdan çıxa bilər.","Menüde ürünü açıp Yazıcı alanından bu cihazı seçin. Kasa fişi de aynı cihazdan çıkabilir.","Open a dish in the Menu and choose this printer. Till receipts can use this same device.")):null,
-      draft.kitchenEnabled&&!draft.main?h("section",{className:"ps-printer-product-routing"},h("h3",null,L("Bu printerdən çıxan yeməklər","Bu yazıcıdan çıkan ürünler","Dishes printed here")),h("p",null,L("Məsələn Kassa + seçilmiş yeməklər seçin, sonra Dönər-i işarələyin. Müştəri çeki və dönər sifarişi eyni cihazdan ayrı-ayrı çıxır.","Kasa ve seçili ürünleri seçip Döner'i işaretleyin. Müşteri fişi ve döner siparişi aynı cihazdan ayrı çıkar.","Select Till and selected dishes, then check Döner. Customer and preparation tickets use the same device, separately.")),h("label",null,L("Yemək axtar","Ürün ara","Find dish"),h("input",{className:field,value:dishQuery,onChange:e=>setDishQuery(e.target.value)})),dishError&&h("p",{role:"alert"},dishError),h("div",{className:"ps-printer-dishes"},...dishOptions.filter(p=>String(p.nameAz||p.name||"").toLocaleLowerCase().includes(dishQuery.toLocaleLowerCase())).map(p=>h("label",{key:p.id},h("input",{type:"checkbox",disabled:busy,checked:(draft.itemIds||[]).includes(p.id),onChange:e=>setDraft(d=>({...d,dishesTouched:true,itemIds:e.target.checked?[...(d.itemIds||[]),p.id]:(d.itemIds||[]).filter(id=>id!==p.id)}))}),p.nameAz||p.name||p.id)))):null,
+      draft.kitchenEnabled&&!draft.main?h("section",{className:"ps-printer-product-routing"},h("h3",null,L("Bu printerdən çıxan yeməklər","Bu yazıcıdan çıkan ürünler","Dishes printed here")),h("p",null,L("Məsələn Kassa + seçilmiş yeməklər seçin, sonra Dönər-i işarələyin. Müştəri çeki və dönər sifarişi eyni cihazdan ayrı-ayrı çıxır.","Kasa ve seçili ürünleri seçip Döner'i işaretleyin. Müşteri fişi ve döner siparişi aynı cihazdan ayrı çıkar.","Select Till and selected dishes, then check Döner. Customer and preparation tickets use the same device, separately.")),h("label",null,L("Yemək axtar","Ürün ara","Find dish"),h("input",{className:field,value:dishQuery,onChange:e=>setDishQuery(e.target.value)})),dishError&&h("p",{role:"alert"},dishError),h(PsPrinterDishPicker,{draft,setDraft,busy,dishOptions,dishCats,dishQuery})):null,
       h("div", { className: "flex flex-wrap gap-2" },
         h("button", { type: "button", disabled: busy || (!draft.kitchenEnabled&&!psPrinterRoles(draft).length), className: yes, onClick: () => void save() }, L("Yadda saxla", "Kaydet", "Save")),
         h("button", { type: "button", disabled: busy, className: quiet, onClick: () => setDraft((d) => ({ ...d, step: "search" })) }, L("Geri", "Geri", "Back")))) : null;
@@ -30367,6 +31320,39 @@ function statusLabel(status, tablesDict) {
 function fill(template, vars) {
   return template.replace(/\{(\w+)\}/g, (_, key) => vars[key] ?? "");
 }
+
+
+
+
+
+
+
+/* POS_FLOOR_SIZE_1201 */
+const PS_FLOOR_SIZES = { 16: [4, 4], 20: [5, 4], 25: [5, 5], 30: [6, 5] };
+function psFloorSizeRead() { try { const n = Number(localStorage.getItem("ps.floorSize")); return PS_FLOOR_SIZES[n] ? n : 16; } catch { return 16; } }
+function usePsFloorSize() {
+  const [n, setN] = reactExports.useState(psFloorSizeRead);
+  reactExports.useEffect(() => { const on = () => setN(psFloorSizeRead()); window.addEventListener("ps-floor-size", on); window.addEventListener("storage", on);
+    return () => { window.removeEventListener("ps-floor-size", on); window.removeEventListener("storage", on); }; }, []);
+  const [cols, rows] = PS_FLOOR_SIZES[n];
+  return { n, cols, rows };
+}
+/** Settings → Masalar ekranı: how many tables one floor page holds on this computer. */
+function PsFloorSizeSettings() {
+  const L = psAdminText, { n } = usePsFloorSize();
+  const pick = (v) => { try { localStorage.setItem("ps.floorSize", String(v)); } catch {} window.dispatchEvent(new Event("ps-floor-size")); };
+  return jsxRuntimeExports.jsxs("div", { className: "ps-floor-size", children: [
+    jsxRuntimeExports.jsx("p", { className: "ps-floor-size-hint", children: L("Bir səhifədə neçə masa görünsün. Çox masa seçəndə kartlar kiçilir. Bu seçim yalnız bu kompüterə aiddir: hər kassa öz ekranına görə seçir.",
+      "Bir sayfada kaç masa görünsün. Çok masa seçince kartlar küçülür. Bu seçim yalnızca bu bilgisayar içindir.", "How many tables one page shows. More tables means smaller tiles. This computer only.") }),
+    jsxRuntimeExports.jsx("div", { className: "ps-floor-size-options", role: "radiogroup", "aria-label": L("Səhifədə masa sayı", "Sayfadaki masa sayısı", "Tables per page"), children:
+      Object.entries(PS_FLOOR_SIZES).map(([k, [c, r]]) => jsxRuntimeExports.jsxs("button", { type: "button", role: "radio", "aria-checked": n === Number(k),
+        className: "ps-floor-size-option" + (n === Number(k) ? " is-on" : ""), onClick: () => pick(k), children: [
+          jsxRuntimeExports.jsx("span", { className: "ps-floor-size-preview", "aria-hidden": true, style: { gridTemplateColumns: `repeat(${c},1fr)` },
+            children: Array.from({ length: c * r }, (_, i) => jsxRuntimeExports.jsx("i", {}, i)) }),
+          jsxRuntimeExports.jsx("b", { children: k + L(" masa", " masa", " tables") }),
+          jsxRuntimeExports.jsx("small", { children: c + " × " + r + (k === "16" ? L(" · standart", " · standart", " · default") : "") })] }, k)) })] });
+}
+/* END_POS_FLOOR_SIZE_1201 */
 function FloorTableTile({
   table,
   style,
@@ -30379,6 +31365,8 @@ function FloorTableTile({
   onActivate
 }) {
   const reduce = useReducedMotion();
+  /* POS_TOUCH_FIXES_1126 */ const psAssigned = usePsTableWaiters()[table.id] || "";
+  const psWaiter = table.orderId && table.waiterName ? table.waiterName : psAssigned;
   const number = tableNumber(table);
   const tone = tileTone(table);
   const paid = table.paidMinor ?? 0;
@@ -30409,7 +31397,7 @@ function FloorTableTile({
         mass: 0.7,
         delay: reduce ? 0 : Math.min(index, 12) * 0.028
       },
-      "aria-label": `Masa ${number}, ${statusText}${table.orderId ? `, ${formatAriaMoney(amount)}` : ""}`,
+      "aria-label": psTemplate(["Masa ",", ","",""], [number, statusText, table.orderId ? `, ${formatAriaMoney(amount)}` : ""]),
       className: `table-tile table-tile--${tone} touch-target flex min-w-0 ${compact ? "min-h-[110px] p-2.5 max-[1280px]:min-h-[100px]" : "min-h-[128px] p-3.5 max-[1280px]:min-h-[118px] max-[1280px]:p-3"} flex-col justify-between gap-1 text-left disabled:cursor-not-allowed ${selected ? "is-selected" : ""}`,
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative z-[1] flex items-start justify-between gap-2", children: [
@@ -30417,7 +31405,10 @@ function FloorTableTile({
           table.orderId ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "table-tile__pulse mt-1.5", "aria-hidden": true }) : null
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative z-[1] mt-auto flex items-end justify-between gap-1.5", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "table-tile__status", children: statusText }),
+          /* POS_TOUCH_FIXES_1126 */ jsxRuntimeExports.jsxs("span", { className: "table-tile__meta", children: [
+            jsxRuntimeExports.jsx("span", { className: "table-tile__status", children: statusText }),
+            psWaiter ? jsxRuntimeExports.jsx("span", { className: "table-tile__waiter", title: psWaiter, children: psWaiter }) : null
+          ] }),
           table.orderId ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "table-tile__amount", children: /* @__PURE__ */ jsxRuntimeExports.jsx(MoneyText, { minor: amount, display: "symbol" }) }) : null
         ] })
       ]
@@ -30488,11 +31479,11 @@ function PsOriginalTablesPage() {
     () => tables2.filter((tb) => tb.areaId === areaFilter),
     [tables2, areaFilter]
   );
-  const tablePageSize = 16;
+  /* POS_FLOOR_SIZE_1201 */ const psFloor = usePsFloorSize(); const tablePageSize = psFloor.n;
   const tablePages = Math.max(1, Math.ceil(areaTables.length / tablePageSize));
   const visible = reactExports.useMemo(
     () => areaTables.slice(tablePage * tablePageSize, tablePage * tablePageSize + tablePageSize),
-    [areaTables, tablePage]
+    [areaTables, tablePage, tablePageSize]
   );
   reactExports.useEffect(() => {
     setTablePage(0);
@@ -30823,7 +31814,7 @@ function PsOriginalTablesPage() {
               },
               area.id
             );
-          }), /* FLOOR_DELIVERY_PLUS */ areaFilter===PS_DELIVERY_AREA ? jsxRuntimeExports.jsx(PsDeliveryStartButton,{compact:true}) : null] }),
+          }), /* FLOOR_DELIVERY_PLUS */ areaFilter===PS_DELIVERY_AREA ? jsxRuntimeExports.jsx(PsDeliveryStartButton,{compact:true}) : null, jsxRuntimeExports.jsx(PsTakeawayStartButton,{},"ps-takeaway")] }),
         ]
       }
     ),
@@ -30885,7 +31876,7 @@ function PsOriginalTablesPage() {
       ] })
     ] }),
     loading ? /* @__PURE__ */ jsxRuntimeExports.jsx(LoadingState, { label: t.common.loading }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative z-[1] flex min-h-0 flex-1 flex-col overflow-hidden px-4 pb-4 pt-4 max-[1280px]:px-3", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pm-floor-grid grid min-h-0 min-w-0 flex-1 grid-cols-4 grid-rows-4 gap-x-3 gap-y-3 max-[1280px]:gap-x-2.5 max-[1280px]:gap-y-2.5", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: psFloor.n === 16 ? "pm-floor-grid grid min-h-0 min-w-0 flex-1 grid-cols-4 grid-rows-4 gap-x-3 gap-y-3 max-[1280px]:gap-x-2.5 max-[1280px]:gap-y-2.5" : "pm-floor-grid pm-floor-grid--dense grid min-h-0 min-w-0 flex-1", "data-floor-size": psFloor.n, style: psFloor.n === 16 ? void 0 : { "--ps-floor-cols": psFloor.cols, "--ps-floor-rows": psFloor.rows }, children: [
         renderTiles(false),
         visible.length === 0 && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: `col-span-full row-span-full flex items-center justify-center ${FLOOR_TEXT_DIM}`, children: t.tables.noAreas })
       ] }),
@@ -30897,7 +31888,7 @@ function PsOriginalTablesPage() {
             disabled: tablePage <= 0,
             onClick: () => setTablePage((page) => Math.max(0, page - 1)),
             className: `touch-target flex min-h-11 items-center justify-center rounded-xl transition disabled:opacity-25 ${FLOOR_PANEL} ${FLOOR_PANEL_HOVER}`,
-            "aria-label": "Yuxarı",
+            "aria-label": psText("Yuxarı"),
             children: /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowUp, { size: 18 })
           }
         ),
@@ -30913,7 +31904,7 @@ function PsOriginalTablesPage() {
             disabled: tablePage >= tablePages - 1,
             onClick: () => setTablePage((page) => Math.min(tablePages - 1, page + 1)),
             className: `touch-target flex min-h-11 items-center justify-center rounded-xl transition disabled:opacity-25 ${FLOOR_PANEL} ${FLOOR_PANEL_HOVER}`,
-            "aria-label": "Aşağı",
+            "aria-label": psText("Aşağı"),
             children: /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowDown, { size: 18 })
           }
         )
@@ -30932,10 +31923,10 @@ function PsOriginalTablesPage() {
       TableActionSheet,
       {
         title: fill(t.tables.actionsTitle, { label: activeTable.label }),
-        subtitle: `${activeTable.areaName} · ${activeTable.seats} ${guestsLabel} · ${statusLabel(
+        subtitle: psTemplate([""," · "," "," · ",""], [activeTable.areaName, activeTable.seats, guestsLabel, statusLabel(
           activeTable.status,
           t.tables
-        )}`,
+        )]),
         actions: actionsFor(activeTable),
         busy,
         closeLabel: t.tables.close,
@@ -31127,7 +32118,7 @@ function TenantLoginPage() {
     const data = res.data;
     const hint = trialMessage(data.licenses, t.tenant);
     setTrialHint(hint);
-    toast(hint ? `${t.tenant.loginSuccess}. ${hint}` : t.tenant.loginSuccess, "success");
+    toast(hint ? psTemplate(["",". ",""], [t.tenant.loginSuccess, hint]) : t.tenant.loginSuccess, "success");
     navigate("/", { replace: true });
   };
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "ps-rest-gate", children: [
@@ -31443,8 +32434,9 @@ try {
     document.documentElement.dataset.reduceMotion = "true";
   }
   const lang = localStorage.getItem("pos.lang");
-  if (lang === "az" || lang === "tr" || lang === "en") {
+  if (lang && psLangIds().includes(lang)) {
     document.documentElement.lang = lang;
+    document.documentElement.dir = psLangDir(lang);
   } else {
     document.documentElement.lang = "az";
   }
@@ -31890,20 +32882,23 @@ function PsCategoryProductsDialog({parent,category,categories,onClose,onSaved}){
 
 /* LOCAL_STAFF_HUB_START */
 function PsStaffHub(){
- const h=psH,has=useAuthStore(s=>s.hasPermission),location=useLocation();
- const tabs=[
-  {id:'people',label:'İşçi siyahısı',allowed:has('users.manage'),component:PsStaffPage},
-  {id:'scope',label:'Obyekt və maaş təyinatı',allowed:has('users.manage'),component:PsStaffScope},
-  {id:'salary',label:'Maaş ödənişləri',allowed:has('salary.manage'),component:OpsSalary},
-  {id:'roles',label:'Səlahiyyətlər',allowed:has('roles.manage'),component:RolePermissionsPanel}
- ].filter(t=>t.allowed);
- const [picked,setPicked]=reactExports.useState(()=>new URLSearchParams(location.search).get('tab')==='salary'?'salary':'people');
- const current=tabs.find(t=>t.id===picked)||tabs[0];
- if(!current)return h('p',{role:'alert'},'İşçilər bölməsi üçün səlahiyyətiniz yoxdur.');
- return h('div',{className:'ps-staff-hub'},
-  location.pathname==='/admin/staff'?h('header',null,h('h1',null,'İşçilər'),h('p',null,'Giriş hesabı, obyekt təyinatı və maaşları buradan idarə edin.')):null,
-  h('nav',{'aria-label':'İşçilər bölmələri',className:'ps-staff-tabs'},tabs.map(t=>h('button',{key:t.id,type:'button','aria-pressed':t.id===current.id,onClick:()=>setPicked(t.id)},t.label))),
-  jsxRuntimeExports.jsx(current.component,{},current.id));
+  const h=psH,session=useAuthStore(s=>s.session),location=useLocation(),navigate=useNavigate();
+  const has=permission=>Boolean(session?.permissions?.includes(permission));
+  const tabs=[
+    {id:'people',icon:'staff',label:psText('İşçi siyahısı'),allowed:has('users.manage'),component:PsStaffPage},
+    {id:'scope',icon:'branches',label:psText('Obyekt və maaş təyinatı'),allowed:has('users.manage'),component:PsStaffScope},
+    {id:'salary',icon:'cash',label:psText('Maaş ödənişləri'),allowed:has('salary.manage'),component:OpsSalary},
+    {id:'roles',icon:'license',label:psText('Səlahiyyətlər'),allowed:has('roles.manage'),component:RolePermissionsPanel}
+  ].filter(tab=>tab.allowed);
+  const picked=new URLSearchParams(location.search).get('tab')||'people';
+  const current=tabs.find(tab=>tab.id===picked)||tabs[0];
+  if(!current)return h('p',{role:'alert'},psText('İşçilər bölməsi üçün səlahiyyətiniz yoxdur.'));
+  const choose=id=>{const params=new URLSearchParams(location.search);params.set('tab',id);navigate(location.pathname+'?'+params.toString(),{replace:true});};
+  return h('div',{className:'ps-staff-hub ps-staff-hub--redesigned'},
+    location.pathname==='/admin/staff'?h('header',null,h('h1',null,psText('İşçilər')),h('p',null,psText('Giriş hesabı, obyekt təyinatı və maaşları buradan idarə edin.'))):null,
+    h('nav',{'aria-label':psText('İşçilər bölmələri'),className:'ps-staff-tabs'},tabs.map(tab=>h('button',{
+      key:tab.id,type:'button','aria-pressed':tab.id===current.id,'aria-current':tab.id===current.id?'page':undefined,onClick:()=>choose(tab.id)
+    },h(PsStaffModuleIcon,{name:tab.icon}),h('span',null,tab.label)))),h(current.component,{key:current.id}));
 }
 
 /* LOCAL_STAFF_HUB_END */
@@ -32683,6 +33678,246 @@ function psReadSizeName(name) {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function psGroupOrderSizes(products, lang) {
   const groups = new Map();
   const keys = new Map();
@@ -32816,7 +34051,7 @@ if (!window.pos) {
     </div>`;
 } else {
   clientExports.createRoot(container).render(
-    /* @__PURE__ */ jsxRuntimeExports.jsx(reactExports.StrictMode, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(HashRouter, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(App, {}) }) })
+    /* @__PURE__ */ jsxRuntimeExports.jsx(reactExports.StrictMode, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(HashRouter, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(PsLangRoot, {}) }) })
   );
 }
 
@@ -32844,7 +34079,7 @@ class _PsLockedBoundary extends React.Component {
   static getDerivedStateFromError() { return { failed: true }; }
   render() {
     return this.state.failed
-      ? jsxRuntimeExports.jsx("div", { className: "flex h-full items-center justify-center text-cream", children: "Buna icazəniz yoxdur" })
+      ? jsxRuntimeExports.jsx("div", { className: "flex h-full items-center justify-center text-cream", children: psText("Buna icazəniz yoxdur") })
       : this.props.children;
   }
 }
@@ -32872,7 +34107,7 @@ function _PsLocked({ children }) {
   });
 }
 function _psDenied() {
-  toast("Buna icazəniz yoxdur", "danger");
+  toast(psText("Buna icazəniz yoxdur"), "danger");
 }
 /* POS_LOCKED_VISIBLE_v2 */
 window.__psLastInput = 0;
@@ -33033,6 +34268,556 @@ function usePsCatalogRefresh(reload){reactExports.useEffect(()=>{const refresh=(
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* POS_1121 */
+function PsLangRoot() {
+  const lang = useI18n((state) => state.lang);
+  return jsxRuntimeExports.jsx(App, {}, lang);
+}
+function psStatusText(status) {
+  return {
+    draft: psLang4("qaralama", "taslak", "draft", "черновик"),
+    held: psLang4("gözləmədə", "beklemede", "on hold", "отложено"),
+    open: psLang4("açıq", "açık", "open", "открыт"),
+    sent: psLang4("mətbəxə göndərilib", "mutfağa gönderildi", "sent to kitchen", "отправлено на кухню"),
+    preparing: psLang4("hazırlanır", "hazırlanıyor", "preparing", "готовится"),
+    ready: psLang4("hazırdır", "hazır", "ready", "готово"),
+    served: psLang4("verilib", "servis edildi", "served", "подано"),
+    paid: psLang4("ödənilib", "ödendi", "paid", "оплачено"),
+    closed: psLang4("bağlanıb", "kapandı", "closed", "закрыт"),
+    voided: psLang4("ləğv edilib", "iptal edildi", "voided", "отменено")
+  }[status] ?? status;
+}
+// One cart line per dish: same product, options and unit price. Kitchen rounds stay separate underneath, so a
+// unit added after "send" still goes to the kitchen as its own ticket.
+function psGroupCartLines(items) {
+  const byKey = new Map(), out = [];
+  for (const line of items) {
+    const mods = (line.modifiers || []).map((m) => m.modifierId || m.name).sort().join("|");
+    const key = [line.productId || line.name, mods, line.unitPriceMinor ?? "", line.complimentary ? 1 : 0].join("~");
+    let g = byKey.get(key);
+    if (!g) {
+      g = { ...line, quantity: 0, lineTotalMinor: 0, _lines: [], _draft: null, _draftQty: 0, _sentQty: 0, _notes: [], _last: line };
+      byKey.set(key, g);
+      out.push(g);
+    }
+    const q = Number(line.quantity) || 1;
+    g._lines.push(line);
+    g._last = line;
+    g.quantity += q;
+    g.lineTotalMinor += Number(line.lineTotalMinor) || 0;
+    if (line.status === "draft" || line.status === "held") {
+      g._draftQty += q;
+      if (!g._draft && line.status === "draft") g._draft = line;
+    } else g._sentQty += q;
+    if (line.note && !g._notes.includes(line.note)) g._notes.push(line.note);
+  }
+  return out;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* POS_I18N_STATIC_V2 */
+
+/* POS_I18N_STATIC_V3 */
+
+function psLanguageFlag(id) {
+  const country={az:'az',tr:'tr',en:'gb',ru:'ru',de:'de',fr:'fr',es:'es',it:'it',pt:'pt',nl:'nl',pl:'pl',uk:'ua',ro:'ro',bg:'bg',cs:'cz',hu:'hu',el:'gr',sv:'se',ka:'ge',kk:'kz',uz:'uz',ky:'kg',tk:'tm',tg:'tj',fa:'ir',ar:'sa',zh:'cn',ja:'jp',ko:'kr',hi:'in',id:'id',vi:'vn'}[id];
+  return country?psH('span',{className:'fi fi-'+country+' pm-language-flag','aria-hidden':true}):null;
+}
+
+function PsStaffModuleIcon({name='staff',className=''}) {
+  return psH('span',{className:'ps-staff-module-icon '+className,'aria-hidden':true},psH(PsModuleImage,{name}));
+}
+
+function psRoleModule(name) {
+  return {waiter:'menu',kitchen:'costing',cashier:'cash',storekeeper:'stock',supervisor:'reports',manager:'branches',administrator:'license',courier:'delivery'}[name]||'staff';
+}
+
+function psPermissionModule(group) {
+  return {audit:'audit',backup:'backup',businessDay:'reconcile',cash:'cash',catalog:'menu',customers:'partners',delivery:'delivery',discount:'gifts',gifts:'gifts',inventory:'stock',kds:'costing',license:'license',order:'documents',payment:'cash',printer:'printer',printing:'printer',receipt:'documents',recipes:'costing',reports:'reports',roles:'license',settings:'settings',shift:'reconcile',suppliers:'trade',tables:'tables',users:'staff',sales:'trade',purchases:'goods',salary:'cash'}[group]||'settings';
+}
+
+/* POS_PAYMENT_COMPACT_V1 */
+
+function PsPaymentIcon({name='cash'}) {
+  return psH('span',{className:'pm-pay-icon','aria-hidden':true},psH(PsModuleImage,{name}));
+}
+
+function PsCompactPaymentView(props) {
+  const h=psH,{t}=useI18n();
+  const {order,payments,remaining,busy,printingBill,cardResult,canSplit,canRefund,canClose,hasUnknown,
+    split,splitPartId,splitMode,amountInput,setAmountInput,tenderedInput,setTenderedInput,
+    onEditTotal,onPayCash,onPayCard,onBack,onPrint,onClose,onAccount,onSplit,onMixed,onPart,onPartial,
+    onRefund,refresh,depositForm,qrEntry,promptDialog,dialogs}=props;
+  const [method,setMethod]=reactExports.useState('cash'),[panel,setPanel]=reactExports.useState(null);
+  const [totalDraft,setTotalDraft]=reactExports.useState((order.totalMinor/100).toFixed(2));
+  const [editError,setEditError]=reactExports.useState('');
+  reactExports.useEffect(()=>{setTotalDraft((order.totalMinor/100).toFixed(2));setEditError('');},[order.id,order.totalMinor]);
+  const parsedTotal=parseMoneyInput(totalDraft),totalDirty=parsedTotal!==order.totalMinor;
+  const payAmount=parseMoneyInput(amountInput),received=parseMoneyInput(tenderedInput);
+  const part=split?.parts?.find(p=>p.id===splitPartId);
+  const change=received!=null&&payAmount!=null?Math.max(0,received-payAmount):0;
+  const invalidAmount=payAmount==null||payAmount<=0||payAmount>remaining||(part&&payAmount>part.amountMinor-part.paidMinor);
+  const cashShort=method==='cash'&&(received==null||payAmount==null||received<payAmount);
+  const closed=order.status==='closed';
+  const canTake=useAuthStore(s=>s.hasPermission('payment.take'));
+  const blocked=busy||closed||hasUnknown||totalDirty||invalidAmount||cashShort||!canTake;
+  const saveTotal=async()=>{
+    if(busy||closed||hasUnknown)return;
+    if(parsedTotal==null||parsedTotal<0){setEditError(psLang4('Məbləği düzgün yazın','Tutarı doğru yazın','Enter a valid amount','Введите правильную сумму'));return;}
+    if(parsedTotal<(order.paidMinor||0)){setEditError(t.payment.targetBelowPaid);return;}
+    setEditError('');try{await onEditTotal(totalDraft);}catch(e){setEditError(e?.message||t.common.error);}
+  };
+  const items=(order.items||[]).filter(i=>i.status!=='voided');
+  const minimum=typeof order.minimumTableMinor==='number'?order.minimumTableMinor:(order.depositMinor||0);
+  const amount=payAmount??remaining;
+  const suggestions=[...new Set([amount,Math.ceil(amount/2000)*2000,Math.ceil(amount/5000)*5000])].filter(v=>v>=amount&&v>0).slice(0,3);
+  /* POS_TOUCH_FIXES_1126 */ const [psCashPresets,setPsCashPresets]=reactExports.useState(()=>{try{return JSON.parse(localStorage.getItem("ps-cash-presets")||"[]").filter(v=>Number.isInteger(v)&&v>0).slice(0,12);}catch{return [];}});
+  const [psAskPreset,psPresetDialog]=usePrompt();
+  const psSavePresets=list=>{setPsCashPresets(list);try{localStorage.setItem("ps-cash-presets",JSON.stringify(list));}catch{}};
+  const psAddPreset=async()=>{const raw=await psAskPreset(psText("Alınan məbləğ şablonu (₼)"),{placeholder:"50"});if(raw==null)return;const v=parseMoneyInput(raw);if(v==null||v<=0){toast(psText("Məbləği düzgün yazın"),"warning");return;}psSavePresets([...new Set([...psCashPresets,v])].sort((a,b)=>a-b).slice(0,12));};
+  const iconButton=(label,icon,action,disabled=false,attributes={})=>h('button',{type:'button',className:'pm-pay-button',disabled,onClick:action,...attributes},h(PsPaymentIcon,{name:icon}),h('span',null,label));
+  return h('div',{className:'pm-payment ps-payment-workspace'},
+    h('header',{className:'pm-payment-heading'},h('div',{className:'pm-payment-identity'},iconButton(t.common.back,'returns',onBack,busy),h('div',null,
+      h('h1',null,t.payment.title),h('p',null,order.tableLabel,' · #',order.orderNumber))),
+      iconButton(printingBill?t.payment.customerBillPrinting:t.payment.customerBill,'printer',onPrint,busy||printingBill,{'data-payment-action':'print'})),
+    hasUnknown&&h('div',{className:'pm-pay-warning',role:'alert'},h('span',null,t.payment.unresolved),h('button',{type:'button',onClick:refresh,disabled:busy},t.common.retry)),
+    h('main',{className:'pm-payment-columns'},
+      h('section',{className:'pm-pay-receipt','aria-label':t.order.total},
+        h('header',null,h(PsPaymentIcon,{name:'documents'}),h('h2',null,t.payment.receipt),h('span',null,items.length)),
+        h('div',{className:'pm-pay-items',tabIndex:0},items.map((item,index)=>h('div',{key:item.id||index,className:'pm-pay-item'},
+          h('span',{className:'pm-pay-item-qty'},item.quantity||1,'×'),h('span',{className:'pm-pay-item-name'},item.name||item.nameAz||item.nameEn),
+          h('strong',null,formatMoney(item.lineTotalMinor??Math.round((item.unitPriceMinor||0)*(item.quantity||1))))))),
+        h('div',{className:'pm-pay-summary'},h('dl',null,
+          h('div',null,h('dt',null,t.order.subtotal),h('dd',null,formatMoney(order.subtotalMinor??order.totalMinor))),
+          (order.discountMinor||0)>0&&h('div',null,h('dt',null,t.order.discount),h('dd',null,'−',formatMoney(order.discountMinor))),
+          minimum>0&&h('div',null,h('dt',null,typeof order.minimumTableMinor==='number'?psText('Minimum masa fərqi'):psText('Köhnə depozit əlavəsi')),h('dd',null,formatMoney(minimum))),
+          (order.paidMinor||0)>0&&h('div',null,h('dt',null,t.order.paid),h('dd',null,formatMoney(order.paidMinor)))),
+          h('div',{className:'pm-pay-final-total'},h('label',{htmlFor:'pm-pay-total'},t.order.total),
+            h('div',{className:'pm-pay-final-input'},h('input',{
+              id:'pm-pay-total',inputMode:'decimal',autoComplete:'off',value:totalDraft,disabled:busy||closed||hasUnknown,
+              'aria-label':psLang4('Yekun məbləği dəyiş','Toplam tutarı değiştir','Change the final total','Изменить итоговую сумму'),
+              onChange:e=>{setTotalDraft(e.target.value);setEditError('');},onKeyDown:e=>{if(e.key==='Enter'){e.preventDefault();void saveTotal();}}
+            }),h('span',{'aria-hidden':true},'₼'),h('button',{type:'button',className:'pm-pay-apply',disabled:busy||closed||hasUnknown||!totalDirty,onClick:()=>void saveTotal(),'data-payment-action':'total'},psLang4('Dəyiş','Değiştir','Change','Изменить')))),
+          editError&&h('p',{className:'pm-pay-field-error',role:'alert'},editError),
+          totalDirty&&!editError&&h('div',{className:'pm-pay-total-draft'},h('span',null,t.payment.targetTotal,': ',parsedTotal==null?'—':formatMoney(parsedTotal)),h('button',{type:'button',disabled:busy,onClick:()=>setTotalDraft((order.totalMinor/100).toFixed(2))},t.order.cancel)),
+          payments.length>0&&iconButton(psText('Ödənişlər')+' · '+payments.length,'documents',()=>setPanel('history'),false,{'data-payment-action':'history'}))),
+      h('section',{className:'pm-pay-checkout','aria-label':t.payment.due},
+        h('div',{className:'pm-pay-due'},h('div',null,h('span',null,part?.label||t.payment.due),h('strong',null,formatMoney(amount))),h(PsPaymentIcon,{name:'cash'})),
+        split&&h('div',{className:'pm-pay-split-parts','aria-label':t.payment.splitOpen},split.parts.map(p=>h('button',{
+          key:p.id,type:'button',disabled:busy||p.paidMinor>=p.amountMinor,'aria-pressed':splitPartId===p.id,onClick:()=>onPart(p)
+        },h('span',null,p.label),h('strong',null,formatMoney(Math.max(0,p.amountMinor-p.paidMinor)))))),
+        h('div',{className:'pm-pay-methods','aria-label':psText('Ödəniş üsulu')},['cash','card'].map(value=>h('button',{
+          key:value,type:'button',disabled:busy||closed,'aria-pressed':method===value,onClick:()=>setMethod(value),'data-payment-method':value
+        },h(PsPaymentIcon,{name:value==='cash'?'cash':'income'}),h('span',null,value==='cash'?t.payment.cash:t.payment.card),h('span',{className:'pm-pay-method-check','aria-hidden':true},method===value?'✓':'')))),
+        splitMode&&h('label',{className:'pm-pay-field'},t.payment.amount,h('input',{inputMode:'decimal',value:amountInput,disabled:busy||closed,onChange:e=>setAmountInput(e.target.value),'data-payment-field':'amount'})),
+        method==='cash'&&remaining>0&&!closed&&h('div',{className:'pm-pay-cash-fields'},
+          h('label',{className:'pm-pay-field'},t.payment.tendered,h('div',{className:'pm-pay-money-input'},h('input',{inputMode:'decimal',autoComplete:'off',value:tenderedInput,disabled:busy,onChange:e=>setTenderedInput(e.target.value),'data-payment-field':'tendered'}),h('span',{'aria-hidden':true},'₼'))),
+          h('div',{className:'pm-pay-quick'},suggestions.map(value=>h('button',{key:value,type:'button',disabled:busy,onClick:()=>setTenderedInput((value/100).toFixed(2))},formatMoney(value)))),
+          h('div',{className:'pm-pay-presets','aria-label':psText('Alınan məbləğ şablonları')},psCashPresets.map(value=>h('button',{key:value,type:'button',disabled:busy,className:value<amount?'is-short':'',title:psText('Silmək üçün basıb saxlayın'),
+            onClick:()=>setTenderedInput((value/100).toFixed(2)),onContextMenu:e=>{e.preventDefault();psSavePresets(psCashPresets.filter(x=>x!==value));toast(formatMoney(value)+' '+psText('şablonu silindi'),'info');}},formatMoney(value))),
+            h('button',{type:'button',className:'pm-pay-preset-add',disabled:busy,onClick:()=>void psAddPreset(),'aria-label':psText('Şablon əlavə et'),title:psText('Şablon əlavə et')},'+')),
+          h('div',{className:'pm-pay-change'},h('span',null,t.payment.change),h('strong',null,formatMoney(change)))),
+        cardResult&&h('p',{className:'pm-pay-status is-'+cardResult.tone,role:'status'},cardResult.text),
+        method==='cash'&&cashShort&&received!=null&&h('p',{className:'pm-pay-field-error',role:'alert'},t.payment.tenderedShort),
+        h('div',{className:'pm-pay-submit-area'},remaining>0&&!closed&&h('button',{
+          type:'button',className:'pm-pay-submit',disabled:blocked,onClick:()=>method==='cash'?onPayCash():onPayCard(),'data-payment-action':'pay'
+        },h('span',null,busy?(method==='card'?t.payment.processing:t.common.saving):psText('Ödənişi al')),h('strong',null,formatMoney(amount)),h('span',{'aria-hidden':true},'→')),
+          canClose&&h('button',{type:'button',className:'pm-pay-submit',disabled:busy||totalDirty||hasUnknown,onClick:onClose,'data-payment-action':'close'},t.payment.closeOrder)),
+        h('div',{className:'pm-pay-other-actions'},
+          canSplit&&!split&&iconButton(t.payment.splitBill,'partners',onSplit,busy||remaining<=0||totalDirty||hasUnknown,{'data-payment-action':'split'}),
+          iconButton(t.payment.mixed,'trade',onMixed,busy||remaining<=0||closed||totalDirty||hasUnknown,{'data-payment-action':'mixed'}),
+          order.tableId&&iconButton(psText('Masa depoziti'),'cash',()=>setPanel('deposit'),busy||closed||totalDirty||hasUnknown,{'data-payment-action':'deposit'}),
+          iconButton(t.payment.split,'documents',()=>setPanel('partial'),busy||remaining<=0||closed||totalDirty||hasUnknown,{'data-payment-action':'partial'}),
+          order.customerId&&remaining>0&&!closed&&iconButton(psText('Partnyor'),'partners',()=>setPanel('account'),busy||totalDirty||hasUnknown),
+          qrEntry /* QR_TABLE_PAY_1122 */)
+      )),
+    panel&&h(PsPaymentDialog,{title:panel==='deposit'?psText('Masa depoziti'):panel==='history'?psText('Ödənişlər'):panel==='partial'?t.payment.split:t.order.total,
+      onDismiss:busy?undefined:()=>setPanel(null),footer:h('button',{type:'button',className:'pm-pay-button',disabled:busy,onClick:()=>setPanel(null)},t.common.close)},
+      panel==='deposit'?h('div',{className:'pm-pay-deposit'},depositForm):
+      panel==='partial'?h('div',{className:'pm-pay-partial'},h('label',{className:'pm-pay-field'},t.payment.amount,h('input',{inputMode:'decimal',value:amountInput,disabled:busy,onChange:e=>{if(!splitMode)onPartial(true);setAmountInput(e.target.value);}})),h('button',{type:'button',className:'pm-pay-button',disabled:busy,onClick:()=>{onPartial(false);setPanel(null);}},t.order.cancel),h('button',{type:'button',className:'pm-pay-button is-primary',disabled:busy||invalidAmount,onClick:()=>{onPartial(true);setPanel(null);}},t.common.confirmTitle)):
+      panel==='account'?h('div',null,h('p',null,psText('Qalanı '),formatMoney(remaining),' — ',order.partnerName||psText('Partnyor')),h('button',{type:'button',className:'pm-pay-button',disabled:busy,onClick:onAccount},psText(' borcuna yaz və bağla'))):
+      h('div',{className:'pm-pay-history'},payments.map(payment=>{const outcome=cardOutcomeLabel(payment.status,{approved:t.payment.approved,declined:t.payment.declined,needsVerification:t.payment.needsVerification});return h('div',{key:payment.id},
+        h(PsPaymentIcon,{name:payment.method==='cash'?'cash':'income'}),h('span',null,h('strong',null,payment.method==='cash'?t.payment.cash:payment.method==='card'?t.payment.card:t.payment.mixed),h('small',null,outcome?.text||payment.status,payment.cardLast4?' ·••'+payment.cardLast4:'')),
+        h('b',null,formatMoney(payment.amountMinor)),canRefund&&payment.status==='approved'&&!payment.qrPaymentId&&h('button',{type:'button',className:'pm-pay-button',disabled:busy,onClick:()=>{setPanel(null);onRefund(payment);}},t.payment.refund));}))),
+    promptDialog,psPresetDialog,dialogs);
+}
+
+function PsPaymentDialog({title,subtitle,children,footer,wide,onDismiss}) {
+  return psH(PsAdminDialog,{title,onClose:onDismiss||(()=>{}),busy:!onDismiss,className:'pm-pay-dialog'+(wide?' is-wide':'')},
+    subtitle&&psH('p',{className:'pm-pay-dialog-subtitle'},subtitle),children,footer&&psH('div',{className:'pm-pay-dialog-footer'},footer));
+}
+
+/* POS_PAYMENT_ORDER_SCOPE_V1 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* POS_WAITER_PHONES_1124 */
+// Parametrlər → Personal telefonları: APK download QR, the pairing QR the staff app scans,
+// per employee (any role) the 6-digit PIN and tables, and the sign-in journal (who, which phone, when).
+const PS_ROLE_AZ={administrator:"Administrator",manager:"Menecer",supervisor:"Zal rəhbəri",cashier:"Kassir",waiter:"Ofisiant",kitchen:"Mətbəx",storekeeper:"Anbardar"};
+const psRoleName=r=>PS_ROLE_AZ[r]||r||"";
+async function psPhonesCall(payload){const r=await window.possistemPhones?.call(payload);if(!r?.success)throw Error(r?.error?.message||psAdminText("Personal telefonları açılmadı","Personel telefonları açılamadı","Staff phones unavailable"));return r.data;}
+function PsWaiterStaffRow({w,data,busy,save,remove}){
+ const h=psH,t=psAdminText,mine=data.staff?.[w.id],[pin,setPin]=reactExports.useState(""),[tables,setTables]=reactExports.useState(mine?.tables||[]);
+ const payNow=mine?.pay??w.role!=="waiter",[pay,setPay]=reactExports.useState(payNow);
+ reactExports.useEffect(()=>{if(mine){setTables(mine.tables||[])}},[JSON.stringify(mine?.tables||[])]);
+ reactExports.useEffect(()=>setPay(payNow),[payNow]);
+ const owner=id=>Object.entries(data.staff||{}).find(([uid,s])=>uid!==w.id&&(s.tables||[]).includes(id));
+ const areas=[...new Set(data.tables.map(x=>x.areaName))];
+ const toggle=id=>setTables(list=>list.includes(id)?list.filter(x=>x!==id):[...list,id]);
+ const hasPin=!!mine?.hasPin,pinOk=/^\d{6}$/.test(pin);
+ const dirty=pinOk||(hasPin&&(pay!==payNow||JSON.stringify([...tables].sort())!==JSON.stringify([...(mine.tables||[])].sort())));
+ const random=()=>{let p="";do{p=String(Math.floor(100000+Math.random()*900000))}while(/^(\d)\1{5}$/.test(p)||"01234567890".includes(p)||"09876543210".includes(p));setPin(p)};
+ return h("article",{className:"ps-phones-staff"},
+  h("header",null,h("span",{className:"ps-phones-avatar",style:{background:w.color||"#253c77"}},String(w.fullName||"?").split(/\s+/).map(x=>x[0]).slice(0,2).join("")),h("strong",null,w.fullName,h("small",{className:"ps-phones-role"},psRoleName(w.role))),mine?.online?h("span",{className:"ps-qr-state",title:(mine.phones||[]).map(p=>p.model+" · "+(p.via==="internet"?"internet":"Wi-Fi")).join(", ")},t("Telefonda","Telefonda","On phone"),mine.phones?.[0]?" · "+mine.phones[0].model:""):hasPin?h("span",{className:"ps-phones-muted"},t("PIN verilib","PIN verildi","Has PIN")):h("span",{className:"ps-phones-muted"},t("PIN yoxdur","PIN yok","No PIN"))),
+  h("div",{className:"ps-phones-cred"},
+   h("label",{className:"ps-qr-field"},hasPin?t("Yeni PIN (dəyişmək üçün)","Yeni PIN","New PIN"):t("PIN (6 rəqəm)","PIN (6 hane)","PIN (6 digits)"),h("input",{type:"text",inputMode:"numeric",maxLength:6,value:pin,autoComplete:"off",spellCheck:false,placeholder:hasPin?"••••••":"",className:"ps-phones-pin",onChange:e=>setPin(e.target.value.replace(/\D/g,"").slice(0,6))})),
+   h("button",{type:"button",className:"ps-phones-random",disabled:busy,onClick:random},t("Təsadüfi PIN","Rastgele PIN","Random PIN"))),
+  h("p",{className:"ps-qr-help"},t("İşçi telefonda yalnız bu 6 rəqəmi yazır. Telefonda nə edə biləcəyini onun rolu həll edir (İşçilər → Rollar). Hər işçinin PIN-i fərqli olmalıdır.","Personel telefonda sadece bu 6 haneyi yazar.","The employee types only these 6 digits; their role decides what the phone allows.")),
+  h("label",{className:"ps-phones-pay"},h("input",{type:"checkbox",checked:pay,onChange:e=>setPay(e.target.checked)}),h("span",null,t("Telefonda ödəniş alsın (nağd, kart, hesabı bölmək)","Telefonda ödeme alsın","Takes payment on the phone"),h("small",null,t("Rolunda «Ödəniş almaq» icazəsi də olmalıdır. Söndürülübsə, telefonda «Kassirdən ödəniş istə» görünür.","Rolde ödeme izni de olmalı.","The role also needs the payment permission.")))),
+  h("div",{className:"ps-phones-tables"},h("strong",null,t("Masaları","Masaları","Tables"),": ",tables.length?tables.length:t("hamısı (təyin edilməyib)","hepsi","all")),
+   areas.map(a=>h("div",{key:a,className:"ps-phones-area"},h("span",null,a),h("div",null,data.tables.filter(x=>x.areaName===a).map(x=>{const taken=owner(x.id);return h("button",{key:x.id,type:"button","aria-pressed":tables.includes(x.id),className:"ps-phones-table"+(tables.includes(x.id)?" is-on":"")+(taken?" is-taken":""),title:taken?t("İndi: ","Şu an: ","Now: ")+(data.waiters.find(v=>v.id===taken[0])?.fullName||""):"",onClick:()=>toggle(x.id)},x.label)}))))),
+  h("div",{className:"ps-qr-actions"},h("button",{type:"button",className:"primary",disabled:busy||!dirty||(!hasPin&&!pinOk),onClick:async()=>{if(await save({userId:w.id,pin,tables,pay}))setPin("")}},t("Yadda saxla","Kaydet","Save")),pin&&!pinOk?h("span",{className:"ps-phones-muted"},t("PIN 6 rəqəm olmalıdır","PIN 6 hane olmalı","PIN must be 6 digits")):null,mine&&h("button",{type:"button",disabled:busy,onClick:()=>remove(w.id)},t("Telefon girişini bağla","Telefon girişini kapat","Remove phone login"))));
+}
+function PsWaiterPhones(){
+ const h=psH,[data,setData]=reactExports.useState(null),[busy,setBusy]=reactExports.useState(false),[error,setError]=reactExports.useState(""),[confirmRotate,setConfirmRotate]=reactExports.useState(false);
+ const run=async(payload,done)=>{setBusy(true);setError("");try{setData(await psPhonesCall(payload));done&&toast(done,"success");return true;}catch(e){setError(e.message);return false;}finally{setBusy(false);setConfirmRotate(false)}};
+ reactExports.useEffect(()=>{void run({action:"get"});const t=setInterval(()=>{if(!document.hidden)psPhonesCall({action:"get"}).then(setData).catch(()=>{})},20000);return()=>clearInterval(t)},[]);
+ const t=(az,tr,en)=>psAdminText(az,tr,en);
+ const qr=(src,label)=>h("figure",{className:"ps-phones-qr"},h("img",{src,alt:label,width:200,height:200}),h("figcaption",null,label));
+ return h("section",{className:"ps-qr-settings ps-phones"},
+  h("div",{className:"ps-qr-heading"},h("div",null,h("h2",null,t("Personal telefonları","Personel telefonları","Staff phones")),h("p",{className:"ps-qr-help"},t("Bir tətbiq bütün işçilər üçündür: ofisiant sifariş qəbul edir, kassir ödəniş alır, menecer endirim verir və hesabata baxır. Hər kəs öz PIN-i ilə girir, nə görəcəyini rolu həll edir. Yemək hazır olanda, qonaq ofisiant və ya hesab istəyəndə, QR ilə ödəyəndə həmin masanın ofisiantına səsli bildiriş gəlir. Telefon restoranın Wi-Fi-ında bu kompüterə birbaşa qoşulur; Wi-Fi olmayanda internet üzərindən (possistem.az) işləyir.","Garsonlar telefondan masaları görür ve siparişi mutfağa gönderir.","Waiters see their tables and send orders to the kitchen from their phones."))),
+   data&&!data.terminal&&h("span",{className:"ps-qr-state"},data.enabled?t("Açıq","Açık","On"):t("Bağlı","Kapalı","Off"))),
+  error&&h("div",{className:"ps-qr-error",role:"alert"},error),
+  !data?h("p",{className:"ps-qr-help"},t("Yüklənir…","Yükleniyor…","Loading…")):data.terminal?h("div",{className:"ps-qr-error"},t("Bu kompüter əsas kompüterə qoşulub. Personal telefonlarını əsas kompüterdə (Parametrlər → Personal telefonları) qoşun.","Telefonları ana bilgisayarda bağlayın.","Pair phones on the main computer.")):
+  h(reactExports.Fragment,null,
+  h("div",{className:"ps-phones-steps"},
+   h("article",{className:"ps-phones-step"},h("h3",null,"1. ",t("Tətbiqi telefona yükləyin","Uygulamayı yükleyin","Install the app")),
+    h("p",{className:"ps-qr-help"},t("Telefonun kamerası ilə kodu skan edin və APK faylını açın (Android 8 və yeni). Telefon «naməlum mənbə» icazəsi istəsə, icazə verin.","Kodu telefon kamerasıyla okutun.","Scan with the phone camera and open the APK (Android 8+).")),
+    data.apkQr?qr(data.apkQr,t("POSSİSTEM Personal · Android","POSSİSTEM Personel · Android","POSSİSTEM Staff · Android")):null,
+    h("p",{className:"ps-phones-url"},data.apkUrl)),
+   h("article",{className:"ps-phones-step"},h("h3",null,"2. ",t("Telefonu bu kassaya qoşun","Telefonu bağlayın","Pair the phone")),
+    !data.enabled?h("div",null,h("p",{className:"ps-qr-help"},t("Açandan sonra burada qoşulma kodu görünəcək. İşçi tətbiqdə «QR kodu skan et» basıb onu oxudur, sonra öz 6 rəqəmli PIN-i ilə daxil olur.","Açınca bağlantı kodu görünür.","A pairing code appears once switched on.")),h("button",{type:"button",className:"primary",disabled:busy,onClick:()=>run({action:"enable"})},t("Personal telefonlarını aç","Personel telefonlarını aç","Turn on staff phones"))):
+    h("div",null,
+     data.pairingQr?qr(data.pairingQr,t("Personal tətbiqində skan edin","Personel uygulamasında okutun","Scan in the staff app")):h("div",{className:"ps-qr-error"},t("Kompüter yerli şəbəkəyə qoşulmayıb. Wi-Fi və ya kabeli yoxlayın.","Bilgisayar ağa bağlı değil.","This computer is not on a local network.")),
+     data.pairCode?h("div",{className:"ps-phones-code"},h("span",null,t("və ya rəqəmlə qoşun","veya kodla bağlanın","or pair with the code")),h("strong",{"aria-label":data.pairCode.split("").join(" ")},data.pairCode.slice(0,3)+" "+data.pairCode.slice(3)),h("small",null,t("QR oxunmursa: tətbiqdə «Kodla qoşul» basıb bu 6 rəqəmi yazın. Telefon bu kompüterlə eyni Wi-Fi-da olmalıdır. Kod 10 dəqiqədən bir dəyişir.","QR okunmazsa uygulamada «Kodla bağlan» basıp bu 6 haneyi yazın.","Can't scan? Tap «Pair with code» in the app and type these 6 digits."))):null,
+     h("p",{className:"ps-phones-url"},(data.addresses||[]).join(" · ")),
+     data.firewall===false?h("div",{className:"ps-qr-error ps-phones-fw"},h("p",null,t("Windows qoruma divarı (firewall) telefonların bu kompüterə Wi-Fi ilə qoşulmasını bağlaya bilər. «İcazə ver» basın və Windows soruşanda «Bəli» seçin.","Windows güvenlik duvarı telefonları engelleyebilir. «İzin ver»e basın.","Windows Firewall may block the phones. Press Allow.")),h("button",{type:"button",className:"primary",disabled:busy,onClick:()=>run({action:"firewall"},t("İcazə verildi","İzin verildi","Allowed"))},t("İcazə ver","İzin ver","Allow"))):null,
+     h("p",{className:"ps-qr-help"},data.cloud?t("İnternet: açıq. Telefon Wi-Fi-a qoşula bilməyəndə sifarişlər possistem.az üzərindən gedir (bu kompüterdə internet olmalıdır).","İnternet: açık.","Internet: on."):t("İnternet: bu kassa sahibkar hesabına bağlı deyil, telefon yalnız Wi-Fi ilə işləyir.","İnternet: kapalı.","Internet: off.")),
+     h("p",{className:"ps-qr-help"},t("Telefon itəndə «Açarı yenilə» basın: bütün telefonlar ayrılır, qalanlarını yenidən qoşursunuz.","Telefon kaybolursa anahtarı yenileyin.","Lost a phone? Rotate the key.")),
+     h("div",{className:"ps-qr-actions"},
+      confirmRotate?[h("span",{key:"q"},t("Bütün telefonlar ayrılsın?","Tüm telefonlar ayrılsın mı?","Unpair every phone?")),h("button",{key:"y",type:"button",className:"primary",disabled:busy,onClick:()=>run({action:"rotate"},t("Açar yeniləndi. Telefonları yenidən qoşun.","Anahtar yenilendi.","Key rotated."))},t("Bəli, açarı yenilə","Evet","Yes, rotate")),h("button",{key:"n",type:"button",disabled:busy,onClick:()=>setConfirmRotate(false)},t("İmtina","Vazgeç","Cancel"))]:
+      [h("button",{key:"r",type:"button",disabled:busy,onClick:()=>setConfirmRotate(true)},t("Açarı yenilə","Anahtarı yenile","Rotate key")),h("button",{key:"o",type:"button",disabled:busy,onClick:()=>run({action:"disable"})},t("Söndür","Kapat","Turn off"))])))),
+  h("section",{className:"ps-phones-staff-list"},h("h3",null,"3. ",t("İşçilər: PIN və masalar","Personel: PIN ve masalar","Staff: PIN and tables")),
+   h("p",{className:"ps-qr-help"},t("Telefonla işləyəcək hər işçiyə 6 rəqəmli PIN verin. Ofisiantlara masalarını seçin (məs.: Masa 1–10): masanın bildirişləri yalnız ona gedir. Yeni işçini İşçilər bölməsində əlavə edin.","Her personele 6 haneli PIN verin.","Give each employee a 6-digit PIN.")),
+   data.waiters?.length?data.waiters.map(w=>h(PsWaiterStaffRow,{key:w.id,w,data,busy,save:staff=>run({action:"staff",staff},t("Yadda saxlanıldı","Kaydedildi","Saved")),remove:userId=>run({action:"unstaff",userId},t("Telefon girişi bağlandı","Kapatıldı","Removed"))})):h("div",{className:"ps-qr-error"},t("İşçi yoxdur. İşçilər bölməsində işçi əlavə edin.","Personel yok.","No staff yet."))),
+  h(PsPhonesJournal,{data})));
+}
+function PsPhonesJournal({data}){
+ const h=psH,t=(az,tr,en)=>psAdminText(az,tr,en),rows=data.journal||[],who=id=>data.waiters?.find(w=>w.id===id);
+ const when=at=>new Date(at).toLocaleString("az",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+ return h("section",{className:"ps-phones-staff-list"},h("h3",null,"4. ",t("Girişlər","Girişler","Sign-ins")),
+  h("p",{className:"ps-qr-help"},t("Kim, hansı telefonla, nə vaxt girib-çıxıb. Səhv PIN cəhdləri də burada görünür. Son 100 qeyd.","Kim, hangi telefonla, ne zaman girdi.","Who signed in on which phone, and when.")),
+  rows.length?h("table",{className:"ps-phones-journal"},h("thead",null,h("tr",null,[t("Vaxt","Zaman","Time"),t("İşçi","Personel","Employee"),t("Telefon","Telefon","Phone"),t("Nəticə","Sonuç","Result")].map(x=>h("th",{key:x},x)))),
+   h("tbody",null,rows.map((r,i)=>h("tr",{key:i,className:r.ok?"":"is-bad"},h("td",null,when(r.at)),h("td",null,r.name||who(r.userId)?.fullName||"—",r.role?h("small",{className:"ps-phones-role"},psRoleName(r.role)):null),h("td",null,(r.model||"—")+" · "+(r.via==="internet"?"internet":"Wi-Fi")),h("td",null,r.ok?(r.out?t("Çıxdı","Çıktı","Signed out"):t("Girdi","Girdi","Signed in")):(r.reason||t("Səhv PIN","Hatalı PIN","Wrong PIN")))))))
+  :h("p",{className:"ps-phones-muted"},t("Hələ giriş olmayıb.","Henüz giriş yok.","No sign-ins yet.")));
+}
+const PsPhoneIcon = createLucideIcon("smartphone", [["rect", { width: "14", height: "20", x: "5", y: "2", rx: "2", ry: "2", key: "1yt0o3" }], ["path", { d: "M12 18h.01", key: "mhygvu" }]]);
+/* END_POS_WAITER_PHONES_1124 */
+/* POS_TAKEAWAY_PRINTCATS_1124 */
+const PsBagIcon = createLucideIcon("shopping-bag", [["path", { d: "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z", key: "hh9hay" }], ["path", { d: "M3 6h18", key: "d0wm0j" }], ["path", { d: "M16 10a4 4 0 0 1-8 0", key: "1ltviw" }]]);
+/** Masalar → "Paket": a takeaway bill on its own P-n table, straight into the order screen. */
+function PsTakeawayStartButton() {
+  const navigate = useNavigate();
+  const can = useAuthStore((st) => st.hasPermission("order.create"));
+  const [busy, setBusy] = reactExports.useState(false);
+  const lock = reactExports.useRef(false);
+  if (!can) return null;
+  const go = async () => {
+    if (lock.current) return; lock.current = true; setBusy(true);
+    try { const res = await window.pos.delivery.takeaway({}); if (!res.success) { toast(res.error.message, "danger"); return; } navigate("/orders/" + res.data.tableId); }
+    catch (error) { toast(error?.message || psText("Sifariş açılmadı"), "danger"); } finally { lock.current = false; setBusy(false); }
+  };
+  return psH("button", { type: "button", className: "ps-ops-button ps-ops-button--gold ps-takeaway-new", disabled: busy, onClick: () => void go(),
+    title: psAdminText("Masasız paket sifarişi", "Masasız paket sipariş", "Takeaway order, no table") },
+    psH(PsBagIcon, { size: 18, "aria-hidden": true }), psAdminText("Paket", "Paket", "Takeaway"));
+}
+/** Printer → dishes printed here, grouped by category; a ticked category also takes dishes added to it later. */
+function PsPrinterDishPicker({ draft, setDraft, busy, dishOptions, dishCats, dishQuery }) {
+  const L = psAdminText, q = String(dishQuery || "").trim().toLocaleLowerCase("az");
+  const cats = new Set(draft.categoryIds || []), items = new Set(draft.itemIds || []);
+  const byId = new Map(dishCats.map((c) => [c.id, c])), name = (x) => x.nameAz || x.name || x.id;
+  const groups = [...dishCats.map((cat) => ({ cat, items: [] })), { cat: null, items: [] }], at = new Map(dishCats.map((c, i) => [c.id, i]));
+  for (const p of dishOptions) groups[at.get(p.categoryId) ?? groups.length - 1].items.push(p);
+  const toggleCat = (c, on) => setDraft((d) => ({ ...d, categoriesTouched: true, categoryIds: on ? [...new Set([...(d.categoryIds || []), c.id])] : (d.categoryIds || []).filter((id) => id !== c.id) }));
+  const toggleItem = (p, on) => setDraft((d) => ({ ...d, dishesTouched: true, itemIds: on ? [...(d.itemIds || []), p.id] : (d.itemIds || []).filter((id) => id !== p.id) }));
+  const shownGroups = groups.map((g) => {
+    if (!g.items.length && !(g.cat && dishCats.some((x) => x.parentId === g.cat.id))) return null;
+    const catHit = !q || (g.cat && name(g.cat).toLocaleLowerCase("az").includes(q));
+    const shown = catHit ? g.items : g.items.filter((p) => name(p).toLocaleLowerCase("az").includes(q));
+    if (!catHit && !shown.length) return null;
+    const own = g.cat && cats.has(g.cat.id), viaParent = !!(g.cat && !own && g.cat.parentId && cats.has(g.cat.parentId)), whole = own || viaParent;
+    const parent = g.cat && g.cat.parentId && byId.get(g.cat.parentId);
+    return psH("div", { key: g.cat?.id || "none", className: "ps-printer-cat" + (whole ? " is-whole" : "") },
+      g.cat ? psH("label", { className: "ps-printer-cat-head" },
+        psH("input", { type: "checkbox", disabled: busy || viaParent, checked: whole, onChange: (e) => toggleCat(g.cat, e.target.checked) }),
+        psH("span", null, (parent ? name(parent) + " › " : "") + name(g.cat)),
+        psH("small", null, whole ? L("Bütün kateqoriya", "Tüm kategori", "Whole category") : g.items.filter((p) => items.has(p.id)).length + " / " + g.items.length))
+        : psH("p", { className: "ps-printer-cat-head" }, psH("span", null, L("Kateqoriyasız", "Kategorisiz", "No category"))),
+      shown.length ? psH("div", { className: "ps-printer-dishes" }, ...shown.map((p) => psH("label", { key: p.id, className: whole ? "is-covered" : "" },
+        psH("input", { type: "checkbox", disabled: busy || whole, checked: whole || items.has(p.id), onChange: (e) => toggleItem(p, e.target.checked) }), name(p)))) : null);
+  }).filter(Boolean);
+  return psH("div", { className: "ps-printer-cats" },
+    psH("p", { className: "ps-printer-cats-hint" }, L("Kateqoriyanı işarələyin: içindəki bütün yeməklər, sonradan əlavə olunanlar da, bu printerdən çıxır. Ayrı yemək seçmək üçün kateqoriyanı açıq saxlayın.",
+      "Kategoriyi işaretleyin: içindeki tüm ürünler, sonradan eklenenler de, bu yazıcıdan çıkar.", "Tick a category: all its dishes, including ones added later, print here.")),
+    ...(shownGroups.length ? shownGroups : [psH("p", { key: "empty", className: "text-sm text-muted" }, L("Yemək tapılmadı", "Ürün bulunamadı", "No dishes found"))]));
+}
+/* END_POS_TAKEAWAY_PRINTCATS_1124 */
+function PaymentPage(){
+ const {orderId=""}=useParams();
+ return psH(PsPaymentController,{key:orderId});
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* POS_VOID_DIALOG_1122 */
+function psAskVoid({name,total,preset,table,kitchen}){
+ return new Promise(resolve=>{
+  const host=document.createElement('div');document.body.appendChild(host);const root=clientExports.createRoot(host);
+  const done=v=>{root.unmount();host.remove();resolve(v);};
+  const REASONS=[psText('Müştəri imtina etdi'),psText('Səhv sifariş'),psText('Gecikdi'),psText('Məhsul bitib')];
+  function D(){
+   const h=psH,[qty,setQty]=reactExports.useState(Math.min(Math.max(preset||1,1),total)),[reason,setReason]=reactExports.useState(''),[other,setOther]=reactExports.useState('');
+   const why=(reason===psText('Digər')?other:reason).trim(),ok=qty>=1&&qty<=total&&why.length>0;
+   reactExports.useEffect(()=>{const k=e=>{if(e.key==='Escape')done(null);if(e.key==='Enter'&&ok)done({qty,reason:why});};document.addEventListener('keydown',k);return()=>document.removeEventListener('keydown',k);},[qty,why,ok]);
+   const step=d=>setQty(q=>Math.min(total,Math.max(1,q+d)));
+   return h('div',{className:'ps-void-overlay',onClick:e=>{if(e.target===e.currentTarget)done(null);}},
+    h('div',{className:'ps-void-dialog',role:'dialog','aria-modal':'true','aria-labelledby':'ps-void-title'},
+     h('p',{className:'ps-void-kicker'},psText('Ləğv et')+(table?' · '+table:'')),
+     h('h2',{id:'ps-void-title',className:'ps-void-name'},name),
+     h('p',{className:'ps-void-sent'},psText('Mətbəxə göndərilib')+': '+total),
+     total>1&&h('p',{className:'ps-void-q'},psText('Neçə ədəd ləğv olunsun?')),
+     total>1&&h('div',{className:'ps-void-stepper'},
+      h('button',{type:'button',onClick:()=>step(-1),disabled:qty<=1,'aria-label':'−'},'−'),
+      h('output',{'aria-live':'polite'},qty),
+      h('button',{type:'button',onClick:()=>step(1),disabled:qty>=total,'aria-label':'+'},'+'),
+      h('button',{type:'button',className:'ps-void-all',onClick:()=>setQty(total),disabled:qty===total},psText('Hamısı')+' ('+total+')')),
+     h('div',{className:'ps-void-summary'},
+      h('strong',null,qty+' '+psText('ədəd ləğv olunacaq')),
+      total-qty>0&&h('span',null,psText('Masada qalacaq')+': '+(total-qty))),
+     h('p',{className:'ps-void-q'},psText('Ləğv səbəbi')),
+     h('div',{className:'ps-void-reasons'},[...REASONS,psText('Digər')].map(r=>h('button',{key:r,type:'button','aria-pressed':reason===r,className:reason===r?'on':'',onClick:()=>setReason(r)},r))),
+     reason===psText('Digər')&&h('input',{className:'ps-void-other',autoFocus:true,value:other,maxLength:200,placeholder:psText('Səbəbi yazın'),onChange:e=>setOther(e.target.value)}),
+     kitchen&&h('p',{className:'ps-void-kitchen'},psText('Mətbəxə ləğv çeki çap olunacaq: mətbəx bu məhsulu hazırlamayacaq.')),
+     h('div',{className:'ps-void-actions'},
+      h('button',{type:'button',className:'ps-void-cancel',onClick:()=>done(null)},psText('Geri')),
+      h('button',{type:'button',className:'ps-void-go',disabled:!ok,onClick:()=>done({qty,reason:why})},psText('Ləğv et')+' · '+qty))));
+  }
+  root.render(psH(D));
+ });
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* POS_TOUCH_FIXES_1126 */
+window.addEventListener("ps-phone-order", (event) => {
+  const o = event.detail || {};
+  let box = document.getElementById("ps-phone-orders");
+  if (!box) { box = document.createElement("div"); box.id = "ps-phone-orders"; box.setAttribute("role", "status"); box.setAttribute("aria-live", "assertive"); document.body.appendChild(box); }
+  const card = document.createElement("div"); card.className = "ps-phone-order";
+  const text = document.createElement("div"); text.className = "ps-phone-order__text";
+  const title = document.createElement("strong"); title.textContent = (o.label || "Masa") + " — " + psText("Ofisiantdan yeni sifariş");
+  const sub = document.createElement("span"); sub.textContent = [o.waiter, (Number(o.count) || 0) + " " + psText("məhsul"), psText("Kassada qəbul edib mətbəxə göndərin")].filter(Boolean).join(" · ");
+  text.append(title, sub);
+  const close = () => { card.remove(); if (!box.children.length) box.remove(); };
+  const go = document.createElement("button"); go.type = "button"; go.className = "ps-phone-order__go"; go.textContent = psText("Masaya keç");
+  go.onclick = () => { close(); if (o.tableId) location.hash = "#/orders/" + encodeURIComponent(o.tableId); };
+  const x = document.createElement("button"); x.type = "button"; x.className = "ps-phone-order__x"; x.textContent = psText("Bağla"); x.onclick = close;
+  card.append(text, go, x); box.prepend(card);
+  while (box.children.length > 4) box.lastChild.remove();
+  try { const ac = new (window.AudioContext || window.webkitAudioContext)(); [0, 0.22].forEach((at, i) => { const osc = ac.createOscillator(), gain = ac.createGain(); osc.frequency.value = i ? 1175 : 880; gain.gain.setValueAtTime(0.0001, ac.currentTime + at); gain.gain.exponentialRampToValueAtTime(0.25, ac.currentTime + at + 0.02); gain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + at + 0.18); osc.connect(gain).connect(ac.destination); osc.start(ac.currentTime + at); osc.stop(ac.currentTime + at + 0.2); }); setTimeout(() => ac.close(), 800); } catch {}
+});
+
+
+
+
+
+
+
+
+
+
+/* POS_TOUCH_FIXES_1126 */
+let psTableWaitersMap = {}, psTableWaitersTimer = 0;
+const psTableWaitersSubs = new Set();
+function psLoadTableWaiters() {
+  window.possistemPhones?.call({ action: "tables" }).then((r) => {
+    if (!r?.success || !r.data || typeof r.data !== "object") return;
+    psTableWaitersMap = r.data; psTableWaitersSubs.forEach((f) => f(r.data));
+  }).catch(() => {});
+}
+function usePsTableWaiters() {
+  const [map, setMap] = reactExports.useState(psTableWaitersMap);
+  reactExports.useEffect(() => {
+    psTableWaitersSubs.add(setMap);
+    if (psTableWaitersSubs.size === 1) { psLoadTableWaiters(); psTableWaitersTimer = setInterval(psLoadTableWaiters, 30000); }
+    return () => { psTableWaitersSubs.delete(setMap); if (!psTableWaitersSubs.size) clearInterval(psTableWaitersTimer); };
+  }, []);
+  return map;
+}
 
 
 
@@ -33232,11 +35017,11 @@ function PsOperationsWorkspace({ tabs, current, onSelect, children }) {
   } }, /* @__PURE__ */ psH("header", null, /* @__PURE__ */ psH("h2", null, psAdminText("B\xF6lm\u0259l\u0259r", "B\xF6l\xFCmler", "Sections")), /* @__PURE__ */ psH("button", { type: "button", onClick: () => setMenuOpen(false) }, psAdminText("Ba\u011Fla", "Kapat", "Close"))), /* @__PURE__ */ psH("nav", { "aria-label": group.label }, choices()), /* @__PURE__ */ psH(Link, { to: "/admin?group=" + groupId, onClick: () => setMenuOpen(false) }, psAdminText("\u0130dar\u0259etm\u0259y\u0259 qay\u0131t", "Y\xF6netime d\xF6n", "Back to management"))));
 }
 function usePsSaleGrid(itemCount, loading, setPage) {
-  const ref = reactExports.useRef(null);
+  /* POS_TOUCH_FIXES_1126 */ const [psSection, ref] = reactExports.useState(null), psRemeasure = reactExports.useRef(null);
   const previous = reactExports.useRef({ columns: 1, rows: 1, cardHeight: 100, capacity: 1 });
   const [layout, setLayout] = reactExports.useState(previous.current);
   reactExports.useLayoutEffect(() => {
-    const section = ref.current;
+    const section = psSection;
     if (!section) return;
     let active = true, frame = null;
     const request = window.requestAnimationFrame?.bind(window) || ((fn) => setTimeout(fn, 16));
@@ -33244,8 +35029,8 @@ function usePsSaleGrid(itemCount, loading, setPage) {
     const measure = () => {
       frame = null;
       if (!active) return;
-      const grid2 = section.querySelector(".pm-sale-fit");
-      if (!grid2) return;
+      const grid2 = (section.isConnected ? section : document).querySelector(".pm-sale-fit");
+      if (!grid2 || !grid2.isConnected || grid2.clientWidth < 1 || grid2.clientHeight < 1) return;
       const style = getComputedStyle(grid2), font = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
       const horizontal = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
       const vertical = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
@@ -33263,6 +35048,7 @@ function usePsSaleGrid(itemCount, loading, setPage) {
       if (frame !== null) cancel(frame);
       frame = request(measure);
     };
+    psRemeasure.current = measure;
     measure();
     const observer = typeof window.ResizeObserver === "function" ? new window.ResizeObserver(schedule) : null;
     observer?.observe(section);
@@ -33278,7 +35064,8 @@ function usePsSaleGrid(itemCount, loading, setPage) {
       observer?.disconnect();
       window.removeEventListener("resize", schedule);
     };
-  }, [itemCount, loading, setPage]);
+  }, [psSection, itemCount, loading, setPage]);
+  reactExports.useLayoutEffect(() => { psRemeasure.current?.(); }); // every render: cheap, and sets state only when the numbers change
   return { ...layout, ref };
 }
 function PsPaymentLoadError({ message, onRetry, onBack }) {

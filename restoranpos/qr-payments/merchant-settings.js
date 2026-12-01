@@ -1,6 +1,6 @@
 /* QR_PAY_SETTINGS_1116 */
 // Parametrlər → QR ödəniş: the restaurant connects its own Epoint merchant. Guests then pay a table bill
-// by scanning the QR the till shows (Ödəniş → QR ilə ödə) and paying by card on possistem.az; the money
+// by scanning the table's printed QR (QR menu → «Hesabı ödə») and paying by card on possistem.az; the money
 // goes to the restaurant's Epoint account. The private key goes to the server only and is never shown again.
 function PsQrPaySettings(){
  const h=psH,[data,setData]=reactExports.useState(null),[error,setError]=reactExports.useState(""),[busy,setBusy]=reactExports.useState(false);
@@ -28,7 +28,7 @@ function PsQrPaySettings(){
    h("li",null,"epoint.az kabinetinizdə API açarlarını tapın: açıq açar («i» ilə başlayır) və şəxsi açar."),
    h("li",null,"Hər ikisini aşağıya yazıb «Saxla» düyməsini basın."),
    h("li",null,"Göstərilən nəticə (callback) ünvanını Epoint kabinetində qeyd edin. Ödənişin nəticəsini bank bu ünvana göndərir."),
-   h("li",null,"Yoxlamaq üçün 1 ₼-lıq hesab açın: Ödəniş → «QR ilə ödə», telefonla oxudun və ödəyin.")),
+   h("li",null,"QR menyu yayımlanmış olmalıdır: qonaq masadakı QR kodu oxudur və «Hesabı ödə» basır. Yoxlamaq üçün masada 1 ₼-lıq hesab açın və özünüz ödəyin.")),
   h("div",{className:"ps-qr-design"},
    h("label",{className:"ps-qr-field"},"Açıq açar",h("input",{value:publicKey,autoComplete:"off",spellCheck:false,placeholder:"i000000001",onChange:e=>setPublicKey(e.target.value)})),
    h("label",{className:"ps-qr-field"},"Şəxsi açar",h("input",{type:"password",value:privateKey,autoComplete:"new-password",spellCheck:false,placeholder:saved&&!keyChanged?"Saxlanıb · dəyişmək üçün yenisini yazın":"Epoint kabinetindən",onChange:e=>setPrivateKey(e.target.value)}))),

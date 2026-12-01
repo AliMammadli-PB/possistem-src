@@ -1,0 +1,599 @@
+0	ausgewählt
+1	+ Aus dem Lager hinzufügen
+2	+ Menü erstellen
+3	+ Neue Bestellung
+4	+ Unterkategorie
+5	0 = automatisch (nach Spalten)
+6	0 = automatisch. Für genaue Druckbreite und DPI die Druckerdaten verwenden.
+7	0 = automatisch; 26–32 für gute Lesbarkeit
+8	1. Einsatzort des Druckers wählen, dann suchen
+10	4-stelliger Code
+11	: neue Unterkategorie
+12	Ein neues Update ist verfügbar — Einstellungen öffnen
+13	Ein Grund ist erforderlich
+14	Vor der Anmeldung ist eine gültige Lizenz nötig. Ihr E-Mail-Konto trägt den Testzeitraum; ein Aktivierungs-/API-Schlüssel ersetzt das Testende durch die Gültigkeit des Schlüssels.
+15	Angenommen
+16	Zugang
+17	Zugriffsberechtigung erforderlich
+18	Konto und Details
+19	Konto und Restaurantdaten
+20	Konto vorübergehend gesperrt
+21	Aktion
+22	Aktion fehlgeschlagen
+23	Aktionen
+24	Aktivieren
+25	Dieses Terminal aktivieren
+26	Aktivierungsschlüssel
+27	Aktivierungsschlüssel erforderlich
+28	Aktiv
+29	Aktive Mitarbeiter
+30	Hinzufügen
+31	Bereich hinzufügen
+32	Mindestens eine Zahlungsart hinzufügen
+33	Etagen und Tische hinzufügen, umbenennen oder entfernen.
+34	Speisen und Getränke hinzufügen, Preise ändern und Optionen zuordnen.
+35	Gruppe hinzufügen
+36	Option hinzufügen
+37	Kellner hinzufügen oder entfernen. Die Daten bleiben in der lokalen Datenbank dieses Computers.
+38	Mitarbeiter hinzufügen
+39	Tisch hinzufügen
+40	Zahlungsart hinzufügen
+41	Zusätzliche Kaution
+42	Adresse
+43	Korrektur
+44	Verwaltung
+45	Admin-PIN
+46	Admin-Name (Nachrichtenkopf)
+47	Verwaltung
+48	Administrator
+49	Erweitert (manuelles Ziel)
+50	Warnungen: Nachricht, wenn die Kasse offline geht
+51	Alle Aktionen
+52	Alle Bereiche
+53	Alle Filialen
+54	Alle Kassen
+55	Alle Typen
+56	Erlaubte Nummern
+57	Betrag
+58	Betrag (₼)
+59	Betrag ist erforderlich
+60	Ein Aktivierungsschlüssel ersetzt den Testzeitraum durch das Ablaufdatum des Schlüssels.
+61	Ein Ende vor dem Beginn umfasst die Nacht (z. B. 22:00 – 02:00).
+62	Ein Mitarbeiter ist beigetreten.
+63	App-Sprache, Anzeige und Touch
+64	Anwendungsdienst
+65	Rabatt anwenden
+66	Größe anwenden
+67	Genehmigt
+68	Bereichsname
+69	Bereiche / Etagen
+70	Den Bot nach Zahlen fragen
+71	Terminal abfragen
+72	Assistent
+73	Protokoll
+74	Aktivitätsprotokoll
+75	Auto
+76	Frei
+77	Verfügbarer Saldo
+78	Freier Tisch
+79	Ø Bon
+80	Zurück
+81	Zurück zur Verwaltung
+82	Backend nicht verfügbar — warte auf automatische Wiederherstellung
+83	Sicherung
+84	Sicherung erstellt
+85	Sicherungen
+86	Bankeinzahlung
+87	Rechnung übergeben
+88	Rechnung gedruckt
+89	Rechnung geteilt
+90	Hindernisse
+91	Filialadresse
+92	Filialcode
+93	Filialname
+94	Filialtelefon
+95	Erledigt
+96	Geschäftstag
+97	Geschäftstag geschlossen; Z-Bon gesendet, Daten bleiben erhalten
+98	Nach Stunde
+99	CSV-Datei gespeichert
+100	Berechnen
+101	Abbrechen
+102	Karte
+103	Kartenzahlungen heute
+104	Vorsicht: So können Preise per WhatsApp geändert werden. Jede Änderung verlangt einen Code und wird im Preisverlauf gespeichert.
+105	Warenkorb
+106	Warenkorb ist leer
+107	Bar
+108	Kassenkonten
+109	Bargeld außerhalb von Verkäufen eingelegt.
+110	Bargeld vom Inhaber
+111	Einlage
+112	Geldbewegungen
+113	Entnahme
+114	Bar-Erstattungen
+115	Barverkäufe
+116	Bargeld entnommen, keine Ausgabe.
+117	Kasse, Belege und Berichte
+118	Kassierer
+119	Kassierer-Rabatt
+120	Kategorien
+121	Ändern
+122	Position ändern
+123	Status ändern
+124	Tisch wechseln
+125	Anzeige und Sprache ändern
+126	Änderungen: Preis und Ausverkauft-Status
+127	Neue Version suchen und installieren
+128	Nach Updates suchen
+129	Schlüssel prüfen
+130	Druckeinstellungen prüfen
+131	Menge prüfen. Abfall darf den Bestand nicht übersteigen.
+132	Geräte werden geprüft…
+133	Suche nach Updates…
+134	Auswählen
+135	Konto wählen
+136	Wählen Sie Ihr Profil, um die Schicht zu beginnen.
+137	Rabatt entfernen
+138	Suche leeren
+139	Schließen
+140	Z abschließen
+141	Bestellung schließen
+142	Schließt den Geschäftstag und setzt die Kasse zurück. Vollständige X/Z-Momentaufnahmen bleiben in der lokalen Datenbank.
+143	Schließt den Tag; der Verlauf bleibt in der Datenbank
+144	Einklappen
+145	Spalten
+146	Kompakt
+147	Bestätigen
+148	Drucker anschließen und Zweck wählen
+149	Geräte verbinden
+150	Verbindungsfehler
+151	Auf USB-Stick kopiert:
+152	Auf USB-Stick kopieren
+153	Druckerliste konnte nicht gelesen werden
+154	Anzahl
+155	Gäste
+156	Sicherung erstellen
+157	Kampagne erstellen
+158	Währung
+159	Aktueller Saldo
+160	Summe offener Tische
+161	Aktuelle Version: {version}
+162	Eigene Größe
+163	Eigene Größe (mm)
+164	Gastrechnung
+165	Gastrechnung gedruckt; Bestellung bleibt offen
+166	Kunden-E-Mail
+167	Tägliche Verwaltung
+168	Tagesarbeit und Programmeinstellungen
+169	Gefahrenbereich
+170	Übersicht
+171	Datenbank zurückgesetzt — App neu starten
+172	Datum
+173	Datum / Uhrzeit
+174	Tagesumsatz
+175	Schuldenzahlung
+176	Abgelehnt
+177	Löschen
+178	Standort löschen
+179	Standort löschen? Zuerst verknüpfte Kassen und Bestand verschieben. Der Verlauf bleibt erhalten.
+180	Auswahl löschen
+181	Kasse löschen? Zuerst Schicht schließen und Saldo übertragen. Der Verlauf bleibt erhalten.
+182	Diesen Bereich löschen? Seine Tische werden ebenfalls archiviert.
+183	Diese Kategorie löschen?
+184	Diesen Standort löschen? Der Verlauf bleibt erhalten. Zuerst verknüpfte Kassen und Bestand verschieben.
+185	Dieses Produkt löschen?
+186	Diesen Tisch löschen?
+187	Gelöscht
+188	Lieferung
+189	Kaution
+190	Kaution muss null oder größer sein
+191	Kaution aktualisiert
+192	Beschreiben Sie das Problem — das possistem-Supportteam antwortet. Der Zustand dieser Kasse wird automatisch gesendet.
+193	Details
+194	Geräte- und Systemeinstellungen dieser Kasse — Katalog, Personal und Berichte finden Sie unter Verwaltung.
+195	Gerät, Sicherheit und Einstellungen
+196	Gefundene Geräte
+197	Diagnose
+198	Rabatt
+199	Rabatt angewendet
+200	Rabatt entfernt
+201	Anzeige & Sprache
+202	Anzeige und Sprache
+203	Anzeigeeinstellungen übernommen
+204	Anzeigegröße
+205	Belegkorrektur
+206	Fertig
+207	CSV herunterladen
+208	Herunterladen und öffnen
+209	Update wird heruntergeladen
+210	Download… {percent}%
+211	Entwurf
+212	Kassenlade
+213	Offen
+214	E-Kasse und Bonus
+215	Jedes Konto hat eigene Tische, Preise und X/Z-Berichte. Melden Sie sich hier ab, bevor Sie sich als anderes Restaurant anmelden.
+216	Bearbeiten
+217	Kategorien bearbeiten
+218	Standort bearbeiten
+219	Produkt bearbeiten
+220	Bereich bearbeiten
+221	E-Mail
+222	Mitarbeiter
+223	In jeder Zeile Produkt, gültige Menge und Preis eingeben
+224	Grund eingeben
+225	Gültigen positiven Betrag eingeben
+226	Gültiges Ziel eingeben
+227	Telefonnummer mit Ländervorwahl eingeben
+228	PIN eingeben
+229	Persönliche PIN eingeben.
+230	Objekt
+231	Fehler
+232	Jeder benötigte Bereich ist nur einen Tipp entfernt.
+233	Alles für Ihre Gäste
+234	Alles, was nach dieser Sicherung erfasst wurde, wird verworfen.
+235	Beispiel: 994501234567 — ohne führende Null, ohne +
+236	Erwartetes Bargeld
+237	Ausgabe
+238	Abgelaufen
+239	Gültig bis
+240	.cposreq exportieren
+241	CSV exportieren
+242	Eine .cposreq-Anfrage für das Kontrollpanel exportieren, dann die signierte .cposlic-Datei importieren.
+243	Weniger Spalten = größere Schrift (40 empfohlen für 80 mm)
+244	Weniger Spalten = größere Schrift. 40 wird für 80 mm empfohlen.
+245	Zahlen: Tische, Umsatz, Status, Produktsuche
+246	Datei gespeichert
+247	Datei gespeichert unter:
+248	Finanzen
+249	Finanzen & Berichte
+250	Bereich suchen
+251	Bereich suchen…
+252	Drucker suchen
+253	Drucker automatisch finden
+254	Raumplan
+255	Schrifthöhe (px)
+256	Schriftbreite (px)
+257	Frei
+258	Von
+259	Vollständige Details
+260	Vollständiger Name
+261	Vollbild
+262	Geschenkaktionen
+263	Geschenke
+264	An Inhaber gegeben
+265	Zu den Tischen
+266	Kulanzzeit
+267	Bruttoumsatz
+268	Gast am Tisch
+269	Gästeservice
+270	Gäste
+271	Zustandsprüfung
+272	Höhe (px)
+273	Hilfe
+274	Foto bei {count} Produkten ausgeblendet
+275	Ausblenden
+276	Alle Fotos ausblenden
+277	Foto ausblenden
+278	Zurückhalten
+279	Stunde
+280	Wie viele Teile?
+281	Wenn der Bot nicht antwortet, beginnen Sie hier.
+282	Antwortet der gewählte Drucker nicht, versucht das System die anderen Geräte. Bons werden auch gedruckt, wenn der Drucker an einen anderen USB-Port wechselt.
+283	.cposlic importieren
+284	Inaktiv
+285	Falsche PIN
+286	Installation
+287	Installierte Version
+288	Integrationen
+289	Zwischenbon: bar / Karte / gesamt (Kasse wird nicht zurückgesetzt)
+290	Zwischenbericht seit dem letzten Z. Druckt bar, Karte und Gesamt. Setzt die Kasse nicht zurück.
+291	Ungültige E-Mail oder Passwort
+292	Lager & Einkauf
+293	Lagerdaten konnten nicht geladen werden
+294	Artikel erstellt, aber ID fehlt
+295	Positionen verschoben
+296	Art
+297	Küche
+298	Küchendisplay
+299	Sprache
+300	Sprache & Anzeige
+301	Letzte 14 Tage
+302	Letzte eingehende Nachricht
+303	Letzte ausgehende Nachricht
+304	Anordnungsmodus
+305	Bot auf Befehle antworten lassen
+306	Lizenz
+307	Lizenz-ID
+308	Lizenz aktiviert
+309	Mit Menü verknüpfen
+310	Mit Menü verknüpft
+311	Aktiv
+312	Live-Support
+313	Aus Datei laden (USB-Stick)
+314	Daten werden geladen…
+315	Lädt…
+316	Lokaler, sicherer POS-Zugang
+317	Standorte
+318	Logo, QR und Papier
+319	Logo, QR, Kopfzeile und Papierlayout
+320	Protokolle und POS-Dienst
+321	VERWALTUNG
+322	Team, Rollen und Zugriffsrechte verwalten.
+323	Verwaltung
+324	Verwaltungs- und Berichtsseiten
+325	Verwaltungsbereiche
+326	Manager
+327	Manager-/Admin-PIN
+328	Manager-PIN
+329	Als genehmigt markieren
+330	Als abgelehnt markieren
+331	Menü
+332	Menü & Lager
+333	Menü und Tischcodes
+334	Menüinhalt
+335	Menü, Tischcodes und 3D-Modelle
+336	Menü, Team und Tagesarbeit
+337	Zusammenlegen
+338	Tische zusammenlegen
+339	Nachrichtenvorlage
+340	Mindestbestellung
+341	Gemischte Zahlung
+342	Optionsname
+343	Optionen
+344	Einnahmen
+345	Geldbewegungen
+346	Ausgaben
+347	Zwischen den gewählten Zeiten eingenommenes Geld, nach Zahlungszeitpunkt.
+348	Monitor: {width}×{height}
+349	Weitere Aktionen
+350	Morgen-Wechselgeld
+351	Verschieben
+352	Nach unten
+353	Positionen verschieben
+354	Auswahl verschieben
+355	Auswahl verschieben →
+356	Nach oben
+357	Verschoben
+358	Bewegungen
+359	Name
+360	Name ist erforderlich
+361	Prüfung nötig
+362	Nettoumsatz
+363	Neue Kategorie
+364	Neue Lieferung
+365	Neue Optionsgruppe
+366	Neue Bewegung
+367	Neues Produkt
+368	Neuer Einkauf
+369	Neue Reservierung
+370	Neue Zeilen brauchen Name, Menge und Preis
+371	Neuer Lieferant
+372	Neue Summe
+373	Die neue Summe darf nicht unter dem bereits bezahlten Betrag liegen
+374	Nein
+375	Noch keine Konten. Erstellen Sie eine Kasse, Bank oder Tresor mit „Neues Konto“.
+376	Keine aktiven Mitarbeiter
+377	Keine aktiven Bons
+378	Keine Bereiche gefunden
+379	Keine Sicherungen
+380	Keine Kampagnen
+381	Kein Gerät gefunden — Kabel, Treiber und Netzwerk prüfen
+382	Keine Einträge
+383	Kein Standort
+384	Kein passender Bereich. Anderes Wort versuchen.
+385	Noch keine Nachrichten. Beschreiben Sie Ihr Problem.
+386	Keine Bewegungen
+387	Keine Bewegungen in diesem Zeitraum
+388	Kein offener Geschäftstag
+389	Keine Bestellung offen
+390	Keine Berechtigung, Lagerartikel anzulegen
+391	Keine Berechtigung, Rezepte zu bearbeiten
+392	Kein Drucker hat Papier ausgegeben — USB-Kabel, Strom und Netzwerkdrucker prüfen
+393	Kein Drucker ausgewählt
+394	Keine Produkte
+395	Keine Antwort
+396	Keine Ergebnisse
+397	Noch keine Verkäufe. Beginnen Sie die Schicht im Raumplan.
+398	Keine Bereiche gefunden
+399	Diesem Konto sind keine Bereiche zugewiesen.
+400	Kein Tisch eignet sich für diesen Vorgang
+401	Keine Tische in diesem Bereich
+402	Keine ungeklärten Zahlungen
+403	Normal
+404	Nicht bereit für Z
+405	Noch nicht verwendet
+406	Notiz
+407	Notiz / Beleg
+408	Nichts zu verschieben
+409	Besetzt
+410	Offline-Aktivierung
+411	Beim ersten Start E-Mail und Passwort vom Superadmin eingeben. Damit wird die Lizenz aktiviert.
+412	Am Telefon: WhatsApp → Verknüpfte Geräte → Gerät verknüpfen
+413	Nur diese Nummern können dem Bot Befehle geben. Andere erhalten keine Antwort, und Sie werden benachrichtigt. Eine eingegebene Nummer wird mit Speichern ebenfalls hinzugefügt.
+414	Offen
+415	Offene Rechnung
+416	Protokolle öffnen
+417	Protokolle öffnen oder bei Bedarf den POS-Dienst neu starten.
+418	Bestellung öffnen
+419	Offene Bestellungen
+420	Teil öffnen
+421	Kassen öffnen
+422	Überweisung öffnen
+423	Anfangsbestand
+424	Öffnungszeiten
+425	Optionen
+426	Bestellung
+427	Bestellt
+428	Sonstiges
+429	Weitere Sprachen / Details
+430	PIN
+431	PIN (4 Ziffern)
+432	PIN-Code
+433	PIN erforderlich
+434	Seite
+435	Bezahlt
+436	Bezahlte Bestellungen
+437	Papier kam heraus
+438	Papier muss 40–120 mm breit sein; DPI und Spalten prüfen
+439	Papiergröße
+440	Papierbreite
+441	Papierbreite (mm)
+442	Passwort
+443	Bezahlen
+444	Gemischt bezahlen
+445	Jetzt bezahlen
+446	Diesen Teil bezahlen
+447	Zahlung
+448	Zahlungsbelege
+449	Zahlungsarten
+450	Zahlungsbildschirm konnte nicht geöffnet werden
+451	Personal & Service
+452	Periodenende
+453	Periodenbeginn
+454	Periodenbericht an den Drucker gesendet
+455	Telefon
+456	Foto ausgeblendet — die Karte zeigt stattdessen Text
+457	Foto wieder angezeigt
+458	Fenstergröße und Skalierung für kleinere Monitore wählen
+459	Bitte warten und erneut versuchen
+460	Bondrucker per USB anschließen und hier drücken — das Modell muss nicht bekannt sein. Jedes gefundene Gerät druckt eine kurze Testseite; das Gerät, das Papier ausgibt, wird gewählt.
+461	In Zubereitung
+462	Vorschau-Skalierung
+463	Preis
+464	Preis ist erforderlich
+465	Drucken
+466	Bon drucken
+467	Druckbreite (Punkte)
+468	Druckbreite und Spalten passen nicht auf das Papier
+469	Gedruckt
+470	Drucker
+471	Drucker ausgewählt: {name}
+472	Druckereinstellung
+473	Druckereinstellungen gespeichert
+474	Druckereinrichtung
+475	Druckerziel gespeichert
+476	Drucker
+477	Gastrechnung wird gedruckt…
+478	Bon wird gedruckt…
+479	Druckt die aktuelle Rechnung; Tisch und Bestellung bleiben offen
+480	Produkte
+481	Produkte, Einkäufe und Partner
+482	Produkte, Rezepte und Bestand
+483	Einkauf und Verkauf
+484	QR-Bestellungen
+485	QR-Bestellungen und 3D
+486	QR bereit — mit dem Telefon scannen
+487	Menge
+488	In Warteschlange
+489	RESET
+490	Raster
+491	Fertig
+492	Bereit für Z
+493	Grund
+494	Grund ist erforderlich
+495	Bon
+496	Bondichte
+497	Bonkopf und Konto
+498	Bonlogo, Papier und QR
+499	Bonvorschau
+500	Bondruck fehlgeschlagen — Drucker prüfen
+501	Bon gedruckt
+502	Bondrucker
+503	Bondrucker und Papier
+504	Boneinstellungen
+505	Zu druckender Bon
+506	Bons werden nach der Zahlung automatisch per ESC/POS gedruckt
+507	Letzte Befehle
+508	Empfängertelefon (mit Ländervorwahl)
+509	Abgleich
+510	Abgleich
+511	Weniger Animation
+512	Liste aktualisieren
+513	Erstattung
+514	Erstattungsbetrag
+515	Erstattet
+516	Erstattungen
+517	Angemeldet bleiben
+518	Entfernen
+519	Nummer entfernen
+520	{name} entfernen?
+521	Umbenennen
+522	Kategorie umbenennen
+523	Druckmodus
+524	Berichte
+525	Berichte: X-Bericht, Z-Bericht (Z verlangt einen Code)
+526	Anfrage exportiert
+527	Erforderlich
+528	Reserviert
+529	Gesamte Datenbank zurücksetzen
+530	Setzt Betriebsdaten zurück. Dies kann nicht rückgängig gemacht werden.
+531	Neustart & installieren
+532	Kern neu starten
+533	Restaurant
+534	Restaurant-POS
+535	Restaurantkonto
+536	Restaurantdaten
+537	Restaurantdaten gespeichert
+538	Restaurantname
+539	Der Restaurantname darf nicht leer sein
+540	Restaurant-Anmeldung
+541	Restaurant, Drucker und Geräte
+542	Wiederherstellen
+543	Wiederherstellung abgeschlossen — Anwendung neu starten
+544	Aus Sicherung wiederherstellen
+545	Erneut versuchen
+546	Erneut versuchen oder zur Verwaltung zurückkehren. Wenn es anhält, das Diagnoseprotokoll an den Support senden.
+547	Rückgaben
+548	Umsatz, Zahlungen und Kontrolle
+549	Führen Sie Ihr Restaurant mit Leichtigkeit
+550	SUCHERGEBNISSE
+551	BEREICHE
+552	GEWÄHLTER BEREICH
+553	Gehalt
+554	Verkaufseinnahme
+555	Verkaufseinnahmen heute
+556	Verkäufe, Erstattungen, Überweisungen, Gehälter und andere Ein- und Ausgänge.
+557	Beispielbestellung · lesbare Vorschau
+558	Speichern
+559	WhatsApp-Einstellungen speichern
+560	Kaution speichern
+561	Druckeinstellungen speichern
+562	Gespeichert, aber die Liste konnte nicht aktualisiert werden
+563	Speichert…
+564	Zuerst den QR scannen — ohne Verknüpfung wird nichts gesendet
+565	Scannen Sie den QR mit Ihrem Telefon — der Bot wird aktiv und X/Z-Berichte gehen automatisch an WhatsApp. Jedes Restaurant verknüpft hier seine eigene Nummer.
+566	Schemata: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Bildschirmskalierung
+568	Suchen
+569	Erneut suchen
+570	Beim Drucken automatisch suchen
+571	Notiz, Art oder Mitarbeiter suchen
+572	Suchergebnisse
+573	Suche…
+574	Plätze
+575	Bereiche
+576	Auswählen
+577	Kategorie wählen
+578	Alle auswählen
+579	Zuerst einen Bereich wählen
+580	Bereich wählen, um Tische neu anzuordnen.
+581	Mindestens eine Position wählen
+582	Mitarbeiter wählen
+583	Zieltisch wählen
+584	Gewählter Zeitraum
+585	Senden
+586	WhatsApp bei X/Z-Berichten senden
+587	Testnachricht senden
+588	An die Küche senden
+589	Wird gesendet…
+590	Gesendet
+591	Server-Datenbank
+592	Service
+593	Einstellungen
+594	Einstellungsbereich
+595	Schicht · X/Z
+596	WhatsApp-QR anzeigen
+597	Neuen QR anzeigen (andere Nummer)
+598	Alle anzeigen
+599	Foto anzeigen

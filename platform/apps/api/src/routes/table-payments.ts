@@ -11,6 +11,8 @@ import { query } from "../lib/billing/store.js";
 import { BillingError } from "../lib/billing/domain.js";
 import { TablePayments, seal, unseal } from "../lib/table-payments/service.js";
 import { TablePaymentError } from "../lib/table-payments/domain.js";
+import { readQrVisit, requireQrVisitActive } from "../lib/qr-visits.js";
+import { QrError } from "../lib/qr-menu.js";
 
 const uuid = z.string().uuid();
 const selection = z.discriminatedUnion("mode", [
@@ -77,7 +79,7 @@ export async function tablePaymentRoutes(
   const audit = opts.audit ?? writeAudit;
   const payments =
     opts.payments ??
-    new TablePayments(app.db, async (customerId, deviceId, action, payload) => {
+    new TablePayments(app.db, async (customerId, deviceId, action, payload, notice) => {
       notePortalRpc(customerId);
       const out = await runOnTill({
         customerId,
@@ -89,6 +91,7 @@ export async function tablePaymentRoutes(
           action,
           payload,
           cloudExpiresAt: Date.now() + 20_000,
+          ...(notice ? { notice } : {}),
         },
         requestedBy: "table-payment",
         timeoutMs: 20_000,
@@ -111,6 +114,8 @@ export async function tablePaymentRoutes(
         return await handler(req, reply);
       } catch (e) {
         if (e instanceof TablePaymentError)
+          return reply.code(e.statusCode).send({ error: e.message });
+        if (e instanceof QrError)
           return reply.code(e.statusCode).send({ error: e.message });
         if (e instanceof BillingError)
           return reply.code(e.httpStatus).send({ error: e.message });
@@ -276,6 +281,74 @@ export async function tablePaymentRoutes(
         ip: req.ip,
       });
       return result;
+    }),
+  );
+  // The printed table QR (QR menu) → "Hesabı ödə". Only the table's own token can open that table's bill.
+  const qrParams = z
+    .object({
+      menu: z.string().regex(/^[a-f0-9]{48}$/),
+      table: z.string().regex(/^[a-f0-9]{48}$/),
+    })
+    .strict();
+  async function qrTable(menuToken: string, tableToken: string) {
+    const [m] = await query<any>(
+      app.db,
+      sql`SELECT * FROM restaurant_qr_menus WHERE public_token=${menuToken}`,
+    );
+    const table = m?.enabled
+      ? (m.document?.tables ?? []).find(
+          (t: any) => m.table_tokens?.[t.id] === tableToken,
+        )
+      : null;
+    if (!m || !table)
+      throw new TablePaymentError("QR menyu hazırda bağlıdır.", 404);
+    const online =
+      !!m.last_seen_at &&
+      Date.now() - new Date(m.last_seen_at).getTime() < 90_000;
+    return { m, table, online };
+  }
+  app.get(
+    "/public/qr/:menu/:table/pay",
+    { config: { rateLimit: { max: 600, timeWindow: "1 minute" } } },
+    wrap(async (req) => {
+      const p = qrParams.parse(req.params),
+        { m, online } = await qrTable(p.menu, p.table);
+      const ready = await payments.ready(m.customer_id, m.device_id);
+      return { available: ready.available, online };
+    }),
+  );
+  app.post(
+    "/public/qr/:menu/:table/pay",
+    { config: { rateLimit: { max: 20, timeWindow: "1 minute" } } },
+    wrap(async (req) => {
+      const p = qrParams.parse(req.params),
+        { m, table, online } = await qrTable(p.menu, p.table);
+      requireQrVisitActive(
+        await readQrVisit(app.db, m.id, p.table, req.headers["x-qr-session"]),
+      );
+      if (!online)
+        throw new TablePaymentError(
+          "Kassa hazırda oflayndır. Əməkdaşa müraciət edin.",
+          409,
+        );
+      const opened = await payments.openForTable(
+        m.customer_id,
+        m.device_id,
+        String(table.id),
+        (o) => {
+          const v = z
+            .object({
+              sessionId: uuid,
+              secret: z.string().regex(/^[a-f0-9]{64}$/),
+              snapshot,
+            })
+            .parse(o);
+          if (v.snapshot.tableId !== String(table.id))
+            throw new TablePaymentError("Masa hesabı uyğun gəlmir.", 409);
+          return v;
+        },
+      );
+      return { url: opened.url };
     }),
   );
   app.post(

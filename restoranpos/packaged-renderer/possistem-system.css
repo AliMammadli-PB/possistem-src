@@ -2468,6 +2468,203 @@ html body .ps-pin-layout-1930 .ps-staff-pin-error,html body .ps-pin-layout-1930 
 
 
 
+/* POS_1121 */
+.ps-cart-scroll{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.ps-cart-qty{display:inline-block;min-width:1.5rem}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* POS_CART_FIT_1122 */
+.ps-cart-head{display:flex;align-items:baseline;gap:10px;padding:8px 14px!important}.ps-cart-head h2{margin:0!important;font-size:20px!important;line-height:1.2}.ps-cart-head .gold-rule{display:none}
+.ps-cart-scroll{padding:4px 10px!important;scrollbar-width:thin;scrollbar-gutter:stable}
+.ps-cart-scroll li{padding-top:7px!important;padding-bottom:7px!important}.ps-cart-scroll li p.mt-1{margin-top:1px!important}
+.ps-cart-scroll li>div+div{margin-top:5px!important;gap:6px!important}
+.ps-cart-scroll li button.touch-target{min-height:38px!important;height:38px;min-width:38px;padding-top:0;padding-bottom:0;white-space:nowrap}
+.ps-cart-foot{padding:8px 14px!important}.ps-cart-foot [data-zero]{display:none}.ps-cart-foot>div.pt-2{padding-top:2px!important}
+@media(max-width:1250px){.ps-cart-lbl{display:none}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* POS_VOID_DIALOG_1122 */
+.ps-void-overlay{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px;background:rgba(15,23,42,.48)}
+.ps-void-dialog{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--ps-surface,#fff);color:var(--ps-ink,#0f172a);border-radius:18px;padding:22px 24px;box-shadow:0 24px 60px rgba(15,23,42,.28)}
+.ps-void-kicker{margin:0;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--ps-danger,#c2410c)}
+.ps-void-name{margin:2px 0 0;font-size:24px;line-height:1.2;font-weight:800}
+.ps-void-sent{margin:4px 0 14px;font-size:14px;color:var(--ps-muted,#64748b)}
+.ps-void-q{margin:14px 0 8px;font-size:14px;font-weight:700}
+.ps-void-stepper{display:flex;align-items:center;gap:10px}
+.ps-void-stepper button{min-width:56px;height:56px;border-radius:14px;border:1px solid var(--ps-line,#cbd5e1);background:var(--ps-bg,#f8fafc);font-size:26px;font-weight:700;color:inherit}
+.ps-void-stepper button:disabled{opacity:.35}
+.ps-void-stepper output{min-width:64px;text-align:center;font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
+.ps-void-stepper .ps-void-all{margin-left:auto;font-size:15px;padding:0 16px}
+.ps-void-summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.22)}
+.ps-void-summary strong{font-size:18px;color:var(--ps-danger,#b91c1c)}
+.ps-void-summary span{font-size:14px;color:var(--ps-muted,#475569)}
+.ps-void-reasons{display:flex;flex-wrap:wrap;gap:8px}
+.ps-void-reasons button{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--ps-line,#cbd5e1);background:var(--ps-bg,#f8fafc);font-size:15px;font-weight:600;color:inherit}
+.ps-void-reasons button.on{background:var(--ps-brand,#1d4ed8);border-color:var(--ps-brand,#1d4ed8);color:#fff}
+.ps-void-other{width:100%;margin-top:10px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--ps-line,#cbd5e1);font-size:16px;background:var(--ps-surface,#fff);color:inherit}
+.ps-void-kitchen{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:rgba(234,179,8,.14);font-size:14px;line-height:1.4}
+.ps-void-actions{display:flex;gap:10px;margin-top:18px}
+.ps-void-actions button{flex:1;min-height:56px;border-radius:14px;font-size:17px;font-weight:700}
+.ps-void-cancel{border:1px solid var(--ps-line,#cbd5e1);background:var(--ps-bg,#f8fafc);color:inherit}
+.ps-void-go{border:0;background:var(--ps-danger,#dc2626);color:#fff}
+.ps-void-go:disabled{opacity:.4}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* POS_BEEP_VOID_1123 */
+.ps-printer-beep{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--color-hairline,rgba(255,255,255,.14));color:var(--color-muted,#a8a29e);font-size:14px;background:transparent}
+.ps-printer-beep::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.45}
+.ps-printer-beep.is-on{border-color:rgba(22,163,74,.55);background:rgba(22,163,74,.12);color:#16a34a}
+.ps-printer-beep.is-on::before{opacity:1;box-shadow:0 0 0 3px rgba(22,163,74,.22)}
+.ps-printer-beep:disabled{opacity:.45}
+.ps-printer-beep-hint{margin-top:4px;font-size:12px;color:#16a34a}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* POS_TOUCH_FIXES_1126 */
+.ps-catalog-mods .ps-mod-rename{white-space:nowrap;min-height:44px;padding:0 14px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* POS_PHONE_ORDER_1126 */
+#ps-phone-orders{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:2147483000;display:grid;gap:10px;width:min(560px,calc(100vw - 32px))}
+.ps-phone-order{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;border-radius:14px;background:#fff7e0;border:2px solid #e2a312;color:#3d2a00;box-shadow:0 12px 32px #2a1d0033;animation:ps-phone-in .2s ease-out}
+.ps-phone-order__text{flex:1;min-width:0;display:grid;gap:3px}
+.ps-phone-order__text strong{font-size:18px;line-height:1.25}
+.ps-phone-order__text span{font-size:14px;line-height:1.35;color:#6b4d00}
+.ps-phone-order button{min-height:48px;padding:0 16px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+.ps-phone-order__go{background:#155dce;color:#fff;border:0}
+.ps-phone-order__x{background:transparent;color:#6b4d00;border:1px solid #d9b45a}
+@keyframes ps-phone-in{from{opacity:0;transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.ps-phone-order{animation:none}}
+@media(max-width:560px){.ps-phone-order{flex-wrap:wrap}.ps-phone-order__text{flex-basis:100%}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* POS_TILE_WAITER_1126 */
+.table-tile__meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.table-tile__waiter{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;opacity:.85}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* POS_CASH_PRESETS_1126 */
+.pm-pay-presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pm-pay-presets>button{flex:1 0 72px;min-height:48px;padding:8px 10px;border:1px solid #9fbfe4;border-radius:7px;background:#eef5ff;color:#1d4f8f;font:inherit;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pm-pay-presets>button.is-short{opacity:.55}
+.pm-pay-presets>.pm-pay-preset-add{flex:0 0 56px;border-style:dashed;background:#fff;font-size:24px;line-height:1}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* POS_TOUCH_RECEIPT_CSS_START */
 /* Touch-first admin and receipt controls. Container width follows the configured viewport/zoom. */
 .ps-admin-hub{padding:clamp(16px,2.5vw,40px);touch-action:pan-y;}
@@ -2890,6 +3087,12 @@ html body .ps-pin-layout-1930 .ps-staff-pin-error,html body .ps-pin-layout-1930 
 /* Saved physical devices and their explicit print purposes. */
 .ps-printer-setup .ps-printer-role{border:1px solid rgba(105,145,195,.28);border-radius:12px;padding:14px;margin-bottom:10px;background:rgba(130,160,200,.06)}
 .ps-printer-role-status{overflow-wrap:anywhere;word-break:break-word}.ps-printer-setup select{max-width:100%}.ps-printer-section input[type=checkbox]{flex:0 0 auto;accent-color:#1c64c9}
+.ps-printer-routes{margin-top:8px;font-size:13px;color:var(--color-cream,#0f172a)}
+.ps-printer-routes ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.ps-printer-routes li{padding:3px 10px;border:1px solid #cbd8e7;border-radius:999px;background:var(--color-surface,#fff)}
+.ps-printer-routes li.is-cat{border-color:#253c77;font-weight:700}
+.ps-printer-routes p{margin:4px 0 0}
+.ps-printer-routes .is-warn{color:#b45309;font-weight:600}
 
 /* POSSISTEM_CATALOG_STYLE_1924 */
 /* One bounded product scroller: the unified catalogue toolbar must not consume its height twice. */
@@ -3390,8 +3593,7 @@ body:has(.pm-floor)::after{display:none}
 .pm-floor .pm-floor-grid{gap:12px;grid-auto-rows:minmax(130px,1fr)}
 .pm-floor button[aria-label="Yuxarı"],.pm-floor button[aria-label="Aşağı"]{background:#f2f6fc;border:1px solid #d3e0f0;color:#285580;box-shadow:none}
 .pm-floor button[aria-label="Yuxarı"]+span{background:#f2f6fc;color:#416283;border:1px solid #d3e0f0;box-shadow:none}
-@media(min-width:768px){.ps-shell.ps-restaurant-brand:has(.pm-tables) .ps-touch-sidebar:is(:hover,:has(:focus-visible)){margin-right:0!important}}
-@media(min-width:768px) and (max-width:1100px){.ps-shell.ps-restaurant-brand:has(.pm-tables) .ps-touch-sidebar:is(:hover,:has(:focus-visible))~main .pm-floor-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 2026-11-26: the rail opens over the tables instead of pushing them; a touch tap landed on another table as it closed. */
 @media(max-width:900px){.pm-floor .pm-floor-header{padding:12px 16px 16px;gap:14px}.pm-floor-tabs{margin-left:0}.pm-floor .pm-floor-title-line h1{font-size:22px}.pm-floor .table-tile{padding:14px}.pm-floor .table-tile__num{font-size:34px}}
 @media(prefers-reduced-motion:reduce){.ps-shell.ps-restaurant-brand:has(.pm-tables) .ps-touch-sidebar{transition:none!important}}
 @media(max-width:550px){.pm-floor .pm-floor-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:148px;align-content:start;overflow-y:auto;padding:3px}.pm-floor-tabs{width:100%}.pm-floor .pm-floor-tabs button{flex:1;min-width:0;padding:8px 12px}.pm-floor .table-tile__num{font-size:32px}}
@@ -3475,5 +3677,80 @@ body:has(.pm-floor)::after{display:none}
 .ps-qr-pay-callback strong,.ps-qr-pay-callback small{grid-column:1/-1}
 .ps-qr-pay-callback code{overflow-wrap:anywhere;font-size:13px}
 .ps-qr-pay-callback button{min-height:40px;padding:0 14px}
+.ps-table-pay-live{grid-column:1/-1;display:grid;gap:8px;padding:12px 14px;border:1px solid #f0c36a;background:#fff8e6;border-radius:10px;text-align:left}.ps-table-pay-live .ps-table-pay-totals,.ps-table-pay-live .ps-table-pay-buttons{justify-content:flex-start}.ps-table-pay-live strong{color:#7a4b00}
 
 /* END_TABLE_QR_PAYMENT_CSS */
+/* POS_WAITER_PHONES_1124 */
+.ps-phones-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.ps-phones-step,.ps-phones-staff{padding:20px;background:#f5f8fd;border:1px solid #d9e4f2;border-radius:12px}
+.ps-phones-step h3,.ps-phones-staff-list>h3{margin:0 0 4px;font-size:16px}
+.ps-phones-qr{margin:8px 0;display:grid;justify-items:start;gap:6px}
+.ps-phones-qr img{width:200px;height:200px;background:#fff;border-radius:10px;border:1px solid #d9e4f2;padding:6px}
+.ps-phones-qr figcaption,.ps-phones-url,.ps-phones-muted{font-size:12px;color:#5b708b}
+.ps-phones-url{word-break:break-all;margin:4px 0}
+.ps-phones-code{display:grid;gap:2px;margin:4px 0 10px;max-width:340px}
+.ps-phones-code>span{font-size:12px;color:#5b708b}
+.ps-phones-code strong{font:800 34px/1.15 Manrope,system-ui,sans-serif;letter-spacing:.12em;color:#253c77;font-variant-numeric:tabular-nums}
+.ps-phones-code small{font-size:12px;color:#5b708b;line-height:1.4}
+.ps-phones-staff-list{margin-top:24px;display:grid;gap:14px}
+.ps-phones-staff header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ps-phones-staff header strong{font-size:16px;flex:1}
+.ps-phones-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.ps-phones-cred{display:flex;flex-wrap:wrap;align-items:end;gap:12px}
+.ps-phones-cred .ps-qr-field{flex:0 1 240px}
+.ps-phones-pin{letter-spacing:.35em;font-variant-numeric:tabular-nums;font-weight:700}
+.ps-phones-random{min-height:44px;padding:0 16px;border:1px solid #cbd8e7;border-radius:8px;background:#fff;color:#253c77;font:inherit;font-weight:600}
+.ps-phones-fw{display:grid;gap:10px;justify-items:start}
+.ps-phones-fw p{margin:0}
+.ps-phones-cred input{min-height:44px;border:1px solid #cbd8e7;border-radius:8px;padding:0 12px;font:inherit;font-size:15px;background:#fff}
+.ps-phones-tables{margin-top:14px;display:grid;gap:8px;font-size:14px}
+.ps-phones-area{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start}
+.ps-phones-area>span{font-size:12px;font-weight:700;color:#5b708b;padding-top:12px}
+.ps-phones-area>div{display:flex;flex-wrap:wrap;gap:6px}
+.ps-phones-table{min-width:72px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid #cbd8e7;background:#fff;color:#17304f;font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.ps-phones-table.is-taken{border-style:dashed;color:#5b708b}
+.ps-phones-table.is-on{background:#253c77;border-color:#253c77;color:#fff;border-style:solid}
+.ps-phones-pay{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;cursor:pointer}
+.ps-phones-pay input{width:20px;height:20px;margin-top:2px;accent-color:#253c77}
+.ps-phones-pay small{display:block;font-size:12px;color:#5b708b}
+.ps-phones-role{display:block;font-size:12px;font-weight:600;color:#5b708b}
+.ps-phones-journal{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid #d9e4f2;border-radius:12px;overflow:hidden}
+.ps-phones-journal th,.ps-phones-journal td{text-align:left;padding:10px 12px;border-bottom:1px solid #e6edf6;vertical-align:top}
+.ps-phones-journal th{font-size:12px;color:#5b708b;font-weight:700;background:#f5f8fd}
+.ps-phones-journal tr.is-bad td{color:#b42318}
+/* END_POS_WAITER_PHONES_1124 */
+
+/* POS_TAKEAWAY_PRINTCATS_1124 */
+.ps-takeaway-new{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;margin-left:auto;font-weight:700}
+.ps-printer-cats{display:grid;gap:10px;max-height:420px;overflow-y:auto;padding:2px}
+.ps-printer-cats-hint{font-size:13px;color:var(--color-muted,#64748b);margin:0}
+.ps-printer-cat{border:1px solid #cbd8e7;border-radius:8px;background:var(--color-surface,#fff)}
+.ps-printer-cat.is-whole{border-color:#253c77;box-shadow:inset 3px 0 0 #253c77}
+.ps-printer-cat-head{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;margin:0;font-weight:700;color:var(--color-cream,#0f172a);cursor:pointer}
+.ps-printer-cat-head input{width:20px!important;height:20px!important;min-height:20px!important}
+.ps-printer-cat-head span{flex:1}
+.ps-printer-cat-head small{font-weight:600;font-size:12px;color:var(--color-muted,#64748b)}
+.ps-printer-cat.is-whole .ps-printer-cat-head small{color:#253c77}
+.ps-printer-cat .ps-printer-dishes{max-height:none;overflow:visible;padding:0 8px 8px}
+.ps-printer-dishes label.is-covered{opacity:.6}
+/* END_POS_TAKEAWAY_PRINTCATS_1124 */
+
+/* POS_FLOOR_SIZE_1201 */
+@media(min-width:551px){.pm-floor .pm-floor-grid--dense{grid-template-columns:repeat(var(--ps-floor-cols),minmax(0,1fr));grid-template-rows:repeat(var(--ps-floor-rows),minmax(0,1fr));grid-auto-rows:auto;gap:8px}}
+.pm-floor .pm-floor-grid--dense .table-tile{min-height:0;padding:8px 10px;gap:2px}
+.pm-floor .pm-floor-grid--dense .table-tile__num{font-size:30px}
+.pm-floor .pm-floor-grid--dense[data-floor-size="25"] .table-tile__num,.pm-floor .pm-floor-grid--dense[data-floor-size="30"] .table-tile__num{font-size:24px}
+.pm-floor .pm-floor-grid--dense .table-tile__num.table-tile__name{font-size:15px}
+.pm-floor .pm-floor-grid--dense .table-tile__status,.pm-floor .pm-floor-grid--dense .table-tile__waiter{font-size:11px}
+.pm-floor .pm-floor-grid--dense .table-tile__amount{font-size:13px}
+.ps-floor-size{display:grid;gap:12px}
+.ps-floor-size-hint{margin:0;font-size:14px;color:var(--color-muted,#64748b)}
+.ps-floor-size-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ps-floor-size-option{display:grid;justify-items:center;gap:6px;min-height:44px;padding:14px 10px;border:1px solid #cbd8e7;border-radius:12px;background:var(--color-surface,#fff);color:var(--color-cream,#0f172a);cursor:pointer}
+.ps-floor-size-option.is-on{border-color:#253c77;box-shadow:inset 0 0 0 2px #253c77}
+.ps-floor-size-option b{font-size:16px}
+.ps-floor-size-option small{font-size:12px;color:var(--color-muted,#64748b)}
+.ps-floor-size-preview{display:grid;gap:3px;width:84px;height:62px}
+.ps-floor-size-preview i{border-radius:3px;background:#cbd8e7}
+.ps-floor-size-option.is-on .ps-floor-size-preview i{background:#253c77}
+/* END_POS_FLOOR_SIZE_1201 */

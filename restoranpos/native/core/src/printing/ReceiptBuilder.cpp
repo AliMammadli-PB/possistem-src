@@ -509,6 +509,10 @@ RenderedReceipt ReceiptBuilder::kitchenTicket(const std::string& orderId, const 
             if (id.is_string()) onlyIds.push_back(id);
         }
     }
+    // A void ticket (orders.voidItem): the same paper on the same printer, saying what to stop making.
+    const bool isVoid = options.is_object() && options.value("void", false);
+    const auto voidQuantity = isVoid ? options.value("voidQuantity", std::int64_t{0}) : std::int64_t{0};
+    const auto keepQuantity = isVoid ? options.value("keepQuantity", std::int64_t{0}) : std::int64_t{0};
     const auto stations = parseKitchenStations(ctx_.setting("kitchen.stations", "[]"));
     // True when this line belongs on this ticket.
     const auto onTicket = [&](const Json& item) {
@@ -535,6 +539,12 @@ RenderedReceipt ReceiptBuilder::kitchenTicket(const std::string& orderId, const 
     receipt.number = "K-" + crypto::shortCode(6);
 
     std::ostringstream out;
+    if (isVoid) {
+        out << layout::renderSeparator('#', width) << "\n";
+        out << layout::centerColumn("*** LƏĞV ***", width) << "\n";
+        out << layout::centerColumn("BU MƏHSULU HAZIRLAMAYIN", width) << "\n";
+        out << layout::renderSeparator('#', width) << "\n";
+    }
     out << layout::centerColumn(forStation && !stationName.empty() ? "*** " + stationName + " ***"
                                                                   : std::string("*** MƏTBƏX ***"),
                                 width)
@@ -569,7 +579,9 @@ RenderedReceipt ReceiptBuilder::kitchenTicket(const std::string& orderId, const 
     for (const auto& item : order["items"]) {
         const auto status = getOr<std::string>(item, "status", "");
         // Only lines that have actually been sent belong on the pass.
-        if (status == "voided" || status == "draft" || status == "held") continue;
+        if ((status == "voided" && !isVoid) || status == "draft" || status == "held") continue;
+        const std::int64_t quantity = isVoid && voidQuantity > 0 ? voidQuantity : item.value("quantity", std::int64_t{1});
+        const std::string mark = isVoid ? "LƏĞV: " : "";
         // A set menu prints as its parts, each on the printer that part belongs to.
         const auto parts = menuParts(ctx_.db(), getOr<std::string>(item, "productId", ""));
         // itemIds is this round. Without them, a station ticket still skips other
@@ -580,14 +592,14 @@ RenderedReceipt ReceiptBuilder::kitchenTicket(const std::string& orderId, const 
             const auto* target = stationFor(stations, part.productId, part.categoryId, part.parentCategoryId);
             const bool mine = forStation ? (target && target->id == options.value("station", "")) : target == nullptr;
             if (mine) {
-                const auto milli = part.qtyMilli * item.value("quantity", 1);
-                titles.push_back((milli % 1000 == 0 ? std::to_string(milli / 1000)
+                const auto milli = part.qtyMilli * quantity;
+                titles.push_back(mark + (milli % 1000 == 0 ? std::to_string(milli / 1000)
                                                     : std::to_string(milli / 1000) + "." + std::to_string(milli % 1000)) +
                                  " x " + part.name);
             }
         }
         if (parts.empty()) {
-            titles.push_back(std::to_string(item.value("quantity", 1)) + " x " + getOr<std::string>(item, "name", ""));
+            titles.push_back(mark + std::to_string(quantity) + " x " + getOr<std::string>(item, "name", ""));
         } else if (titles.empty()) {
             continue;
         }
@@ -615,6 +627,13 @@ RenderedReceipt ReceiptBuilder::kitchenTicket(const std::string& orderId, const 
         const std::string courseAz = course == "starter" ? "Başlanğıc" : course == "main" ? "Əsas yemək"
                                      : course == "dessert" ? "Desert" : course == "drink" ? "İçki" : course;
         if (!course.empty()) out << "     Kurs: " << courseAz << "\n";
+        if (isVoid) {
+            const std::string reason = options.value("reason", "");
+            if (!reason.empty())
+                for (const auto& line : layout::wrapText("Səbəb: " + reason, width)) out << line << "\n";
+            out << (keepQuantity > 0 ? "Masada qalır: " + std::to_string(keepQuantity) + " x " + getOr<std::string>(item, "name", "")
+                                     : std::string("Hamısı ləğv olundu")) << "\n";
+        }
     }
 
     out << "\n" << layout::renderSeparator('=', width) << "\n";

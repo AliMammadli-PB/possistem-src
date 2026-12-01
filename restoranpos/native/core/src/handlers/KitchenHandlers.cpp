@@ -177,6 +177,65 @@ void registerKitchen(const ContextPtr& ctx) {
             return Json{{"jobId", jobId}, {"status", status}};
         });
 
+    // The phone bridge replaces scope with assignments from its own staff configuration.
+    auto serviceScope = [](const ipc::Request& request) {
+        return serialize(request.payload.value("scope", Json::array()));
+    };
+
+    server.registerHandler("orders.serviceReady", [ctx, serviceScope](const ipc::Request& request) {
+        ctx->requirePermission("order.serve");
+        auto q = ctx->db().prepare(
+            "SELECT o.id AS orderId, o.order_number AS orderNumber, o.table_id AS tableId, "
+            "COALESCE(t.label, 'Paket') AS tableLabel, i.id AS itemId, i.name_snapshot AS itemName, "
+            "i.quantity, i.seat, MIN(j.ready_at) AS readyAt "
+            "FROM kitchen_jobs j JOIN order_items i ON i.id=j.order_item_id "
+            "JOIN orders o ON o.id=i.order_id LEFT JOIN restaurant_tables t ON t.id=o.table_id "
+            "WHERE i.status='ready' AND j.status='ready' AND o.status!='voided' AND o.deleted_at IS NULL "
+            "AND (o.user_id=:actor OR o.table_id IN (SELECT value FROM json_each(:scope))) "
+            "GROUP BY i.id ORDER BY readyAt, i.id LIMIT 200");
+        q.bind(":actor", ctx->session().userId).bind(":scope", serviceScope(request));
+        return Json{{"items", q.rows()}};
+    });
+
+    server.registerHandler("orders.markServed", [ctx, serviceScope](const ipc::Request& request) {
+        ctx->requirePermission("order.serve");
+        const auto itemId = getOr<std::string>(request.payload, "itemId", "");
+        const auto orderId = getOr<std::string>(request.payload, "orderId", "");
+        std::string tableId;
+        {
+            db::Transaction txn(ctx->db());
+            auto line = ctx->db().prepare(
+                "SELECT i.status, o.table_id, o.status FROM order_items i "
+                "JOIN orders o ON o.id=i.order_id WHERE i.id=:item AND o.id=:order AND o.deleted_at IS NULL "
+                "AND (o.user_id=:actor OR o.table_id IN (SELECT value FROM json_each(:scope)))");
+            line.bind(":item", itemId).bind(":order", orderId)
+                .bind(":actor", ctx->session().userId).bind(":scope", serviceScope(request));
+            if (!line.step()) throw PosError::of(protocol::err::kNotFound);
+            if (line.columnText(0) == "served") {
+                txn.commit();
+                return Json{{"itemId", itemId}, {"status", "served"}, {"alreadyServed", true}};
+            }
+            tableId = line.columnText(1);
+            require(line.columnText(0) == "ready" && line.columnText(2) != "voided",
+                    "Yalnız hazır yemək servis edilə bilər");
+            const auto now = nowMs();
+            ctx->db().prepare(
+                "UPDATE kitchen_jobs SET status='completed', completed_at=:now "
+                "WHERE order_item_id=:item AND status='ready'")
+                .bind(":now", now).bind(":item", itemId).exec();
+            require(ctx->db().changes() > 0, "Mətbəx bileti artıq hazır deyil");
+            ctx->db().prepare("UPDATE order_items SET status='served', updated_at=:now WHERE id=:item")
+                .bind(":now", now).bind(":item", itemId).exec();
+            services::OrderService(*ctx).refreshTableStatus(tableId);
+            ctx->audit("orders.markServed", "order_item", itemId,
+                       Json{{"orderId", orderId}, {"tableId", tableId}});
+            txn.commit();
+        }
+        ctx->server().emitEvent(protocol::event::kKdsUpdated, Json{{"orderIds", {orderId}}});
+        if (!tableId.empty()) ctx->server().emitEvent(protocol::event::kTablesUpdated, Json{{"tableIds", {tableId}}});
+        return Json{{"itemId", itemId}, {"status", "served"}, {"alreadyServed", false}};
+    });
+
     server.registerHandler(
         std::string(protocol::method::kKdsBump), [ctx](const ipc::Request& request) {
             ctx->requirePermission("kds.operate");

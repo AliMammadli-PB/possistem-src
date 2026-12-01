@@ -71,7 +71,9 @@ INSERT INTO roles (id, name, description, rank) VALUES
   ('role-administrator', 'administrator', 'Full system access',                  50);
 
 INSERT OR IGNORE INTO permissions (id, key, description) VALUES
+  ('perm-order-serve',     'order.serve',       'Mark ready items as served'),
   ('perm-order-create',    'order.create',      'Create orders'),
+  ('perm-phone-kitchen-send', 'order.kitchen.send', 'Send orders directly to the kitchen from a staff phone'),
   ('perm-order-void',      'order.void',        'Void orders and sent items'),
   ('perm-order-discount',  'order.discount',    'Apply discounts'),
   ('perm-order-transfer',  'order.transfer',    'Transfer, merge and split tables'),
@@ -101,7 +103,7 @@ INSERT OR IGNORE INTO permissions (id, key, description) VALUES
   ('perm-users-manage',    'users.manage',      'Create and deactivate local staff');
 
 INSERT OR IGNORE INTO role_permissions (role_id, permission_id) VALUES
-  ('role-waiter','perm-order-create'), ('role-waiter','perm-order-transfer'),
+  ('role-waiter','perm-order-serve'), ('role-waiter','perm-order-create'), ('role-waiter','perm-order-transfer'),
   ('role-waiter','perm-payment-take'),
 
   ('role-cashier','perm-order-create'), ('role-cashier','perm-payment-take'),
@@ -111,7 +113,7 @@ INSERT OR IGNORE INTO role_permissions (role_id, permission_id) VALUES
 
   ('role-kitchen','perm-kds-operate'),
 
-  ('role-supervisor','perm-order-create'), ('role-supervisor','perm-order-void'),
+  ('role-supervisor','perm-order-serve'), ('role-supervisor','perm-order-create'), ('role-supervisor','perm-order-void'),
   ('role-supervisor','perm-order-discount'), ('role-supervisor','perm-order-transfer'),
   ('role-supervisor','perm-payment-take'), ('role-supervisor','perm-payment-recon'),
   ('role-supervisor','perm-shift-manage'), ('role-supervisor','perm-kds-operate'),
@@ -119,7 +121,7 @@ INSERT OR IGNORE INTO role_permissions (role_id, permission_id) VALUES
   ('role-supervisor','perm-x-report'), ('role-supervisor','perm-cash-manage'),
   ('role-supervisor','perm-split-bill'), ('role-supervisor','perm-gift-override'),
 
-  ('role-manager','perm-order-create'), ('role-manager','perm-order-void'),
+  ('role-manager','perm-order-serve'), ('role-manager','perm-order-create'), ('role-manager','perm-order-void'),
   ('role-manager','perm-order-discount'), ('role-manager','perm-order-transfer'),
   ('role-manager','perm-order-closeother'), ('role-manager','perm-order-price'),
   ('role-manager','perm-payment-take'), ('role-manager','perm-payment-refund'),
@@ -134,7 +136,7 @@ INSERT OR IGNORE INTO role_permissions (role_id, permission_id) VALUES
   ('role-manager','perm-table-layout'), ('role-manager','perm-split-bill'),
   ('role-manager','perm-discount-rules'),
 
-  ('role-administrator','perm-order-create'), ('role-administrator','perm-order-void'),
+  ('role-administrator','perm-order-serve'), ('role-administrator','perm-order-create'), ('role-administrator','perm-order-void'),
   ('role-administrator','perm-order-discount'), ('role-administrator','perm-order-transfer'),
   ('role-administrator','perm-order-closeother'), ('role-administrator','perm-order-price'),
   ('role-administrator','perm-payment-take'), ('role-administrator','perm-payment-refund'),

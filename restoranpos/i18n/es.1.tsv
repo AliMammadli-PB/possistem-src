@@ -1,0 +1,599 @@
+0	seleccionado
+1	+ Añadir desde el almacén
+2	+ Crear menú
+3	+ Nuevo pedido
+4	+ Subcategoría
+5	0 = automático (según columnas)
+6	0 = automático. Use las especificaciones de su impresora para el ancho y DPI exactos.
+7	0 = automático; 26–32 para mejor lectura
+8	1. Elija dónde se usa la impresora y luego busque
+10	Código de 4 dígitos
+11	: nueva subcategoría
+12	Hay una nueva actualización — abra Ajustes
+13	Se requiere un motivo
+14	Se necesita una licencia válida antes de iniciar sesión. Su cuenta de correo lleva el periodo de prueba; una clave de activación/API sustituye el fin de la prueba por la validez de la clave.
+15	Aceptado
+16	Acceso
+17	Se requiere permiso de acceso
+18	Cuenta y datos
+19	Cuenta y datos del restaurante
+20	Cuenta bloqueada temporalmente
+21	Acción
+22	La acción falló
+23	Acciones
+24	Activar
+25	Activar este terminal
+26	Clave de activación
+27	Se requiere la clave de activación
+28	Activo
+29	Personal activo
+30	Añadir
+31	Añadir zona
+32	Añada al menos un medio de pago
+33	Añada plantas y mesas, renómbrelas o elimínelas.
+34	Añada comidas y bebidas, cambie precios y asigne opciones.
+35	Añadir grupo
+36	Añadir opción
+37	Añada o quite camareros. Los datos quedan en la base local de este ordenador.
+38	Añadir empleado
+39	Añadir mesa
+40	Añadir medio de pago
+41	Depósito adicional
+42	Dirección
+43	Ajuste
+44	Admin
+45	PIN de administrador
+46	Nombre del admin (encabezado del mensaje)
+47	Administración
+48	Administrador
+49	Avanzado (destino manual)
+50	Alertas: avisarme cuando la caja quede sin conexión
+51	Todas las acciones
+52	Todas las zonas
+53	Todas las sucursales
+54	Todas las cajas
+55	Todos los tipos
+56	Números permitidos
+57	Importe
+58	Importe (₼)
+59	El importe es obligatorio
+60	Una clave de activación sustituye el periodo de prueba por la caducidad de la clave.
+61	Un final anterior al inicio cubre la noche (p. ej. 22:00 – 02:00).
+62	Se unió un operador.
+63	Idioma, pantalla y táctil
+64	Servicio de la aplicación
+65	Aplicar descuento
+66	Aplicar tamaño
+67	Aprobado
+68	Nombre de la zona
+69	Zonas / plantas
+70	Pida cifras al bot
+71	Consultar el terminal
+72	Asistente
+73	Auditoría
+74	Registro de auditoría
+75	Auto
+76	Disponible
+77	Saldo disponible
+78	Mesa libre
+79	Ticket medio
+80	Atrás
+81	Volver a la gestión
+82	Servidor no disponible — esperando la recuperación automática
+83	Copia de seguridad
+84	Copia creada
+85	Copias de seguridad
+86	Depósito bancario
+87	Cuenta entregada
+88	Cuenta impresa
+89	Cuenta dividida
+90	Bloqueos
+91	Dirección de la sucursal
+92	Código de la sucursal
+93	Nombre de la sucursal
+94	Teléfono de la sucursal
+95	Despachar
+96	Jornada
+97	Jornada cerrada; ticket Z enviado, datos conservados
+98	Por hora
+99	Archivo CSV guardado
+100	Calcular
+101	Cancelar
+102	Tarjeta
+103	Cobros con tarjeta hoy
+104	Cuidado: esto permite cambiar precios por WhatsApp. Cada cambio pide un código y queda en el historial de precios.
+105	Carrito
+106	El carrito está vacío
+107	Efectivo
+108	Cuentas de caja
+109	Efectivo añadido fuera de ventas.
+110	Efectivo del propietario
+111	Entrada de efectivo
+112	Movimientos de dinero
+113	Salida de efectivo
+114	Reembolsos en efectivo
+115	Ventas en efectivo
+116	Efectivo retirado, no es un gasto.
+117	Caja, documentos e informes
+118	Cajero
+119	Descuento del cajero
+120	Categorías
+121	Cambiar
+122	Cambiar posición
+123	Cambiar estado
+124	Cambiar mesa
+125	Cambiar la pantalla y el idioma
+126	Cambios: precio y agotado
+127	Buscar e instalar una nueva versión
+128	Buscar actualizaciones
+129	Comprobar clave
+130	Revise los ajustes de impresión
+131	Revise la cantidad. La merma no puede superar el stock disponible.
+132	Comprobando dispositivos…
+133	Buscando actualizaciones…
+134	Elegir
+135	Elegir cuenta
+136	Elija su perfil para empezar el turno.
+137	Quitar descuento
+138	Borrar búsqueda
+139	Cerrar
+140	Cerrar Z
+141	Cerrar pedido
+142	Cierra la jornada y pone la caja a cero. Las instantáneas X/Z completas quedan en la base local.
+143	Cierra el día; el historial queda en la base
+144	Contraer
+145	Columnas
+146	Compacto
+147	Confirmar
+148	Conecte una impresora y elija su función
+149	Conectar dispositivos
+150	Error de conexión
+151	Copiado al pendrive:
+152	Copiar al pendrive
+153	No se pudo leer la lista de impresoras
+154	Cantidad
+155	Comensales
+156	Crear copia
+157	Crear campaña
+158	Moneda
+159	Saldo actual
+160	Total actual de mesas abiertas
+161	Versión actual: {version}
+162	Tamaño personalizado
+163	Tamaño personalizado (mm)
+164	Cuenta del cliente
+165	Cuenta impresa; el pedido sigue abierto
+166	Correo del cliente
+167	Gestión diaria
+168	Trabajo diario y ajustes de la aplicación
+169	Zona de peligro
+170	Panel
+171	Base reiniciada — reinicie la aplicación
+172	Fecha
+173	Fecha / hora
+174	Ventas del día
+175	Pago de deuda
+176	Rechazado
+177	Eliminar
+178	Eliminar local
+179	¿Eliminar el local? Mueva antes las cajas y el stock vinculados. El historial se conserva.
+180	Eliminar seleccionados
+181	¿Eliminar la caja? Cierre antes su turno y transfiera el saldo. El historial se conserva.
+182	¿Eliminar esta zona? Sus mesas también se archivarán.
+183	¿Eliminar esta categoría?
+184	¿Eliminar este local? El historial se conserva. Mueva antes las cajas y el stock vinculados.
+185	¿Eliminar este producto?
+186	¿Eliminar esta mesa?
+187	Eliminado
+188	Entrega a domicilio
+189	Depósito
+190	El depósito debe ser cero o mayor
+191	Depósito actualizado
+192	Describa el problema — el equipo de soporte de possistem responderá. El estado de esta caja se envía automáticamente.
+193	Detalles
+194	Ajustes del dispositivo y del sistema de esta caja — catálogo, personal e informes están en Admin.
+195	Dispositivo, seguridad y preferencias
+196	Dispositivos encontrados
+197	Diagnóstico
+198	Descuento
+199	Descuento aplicado
+200	Descuento quitado
+201	Pantalla e idioma
+202	Pantalla e idioma
+203	Ajustes de pantalla aplicados
+204	Tamaño de pantalla
+205	Corrección de documento
+206	Hecho
+207	Descargar CSV
+208	Descargar y abrir
+209	Descargando actualización
+210	Descargando… {percent}%
+211	Borrador
+212	Cajón
+213	Pendiente
+214	E-caja y bonos
+215	Cada cuenta tiene sus propias mesas, precios e informes X/Z. Cierre sesión aquí antes de entrar como otro restaurante.
+216	Editar
+217	Editar categorías
+218	Editar local
+219	Editar producto
+220	Editar zona
+221	Correo electrónico
+222	Empleado
+223	Indique producto, cantidad y precio válidos en cada línea
+224	Indique un motivo
+225	Indique un importe positivo válido
+226	Indique un destino válido
+227	Indique el teléfono con el prefijo del país
+228	Introduzca su PIN
+229	Introduzca su PIN personal.
+230	Entidad
+231	Error
+232	Cada sección que necesita está a un toque.
+233	Todo para sus clientes
+234	Todo lo registrado después de esta copia se descartará.
+235	Ejemplo: 994501234567 — sin cero inicial, sin +
+236	Efectivo esperado
+237	Gasto
+238	Caducado
+239	Caduca
+240	Exportar .cposreq
+241	Exportar CSV
+242	Exporte una solicitud .cposreq para el panel de control y luego importe el archivo .cposlic firmado.
+243	Menos columnas = letras más grandes (40 recomendado para 80 mm)
+244	Menos columnas = letras más grandes. Se recomienda 40 para 80 mm.
+245	Cifras: mesas, ventas, estado, búsqueda de productos
+246	Archivo guardado
+247	Archivo guardado en:
+248	Finanzas
+249	Finanzas e informes
+250	Buscar una sección
+251	Buscar una sección…
+252	Buscar impresora
+253	Buscar la impresora automáticamente
+254	Plano del salón
+255	Altura de letra (px)
+256	Ancho de letra (px)
+257	Libre
+258	Desde
+259	Detalle completo
+260	Nombre completo
+261	Pantalla completa
+262	Campañas de regalo
+263	Regalos
+264	Entregado al propietario
+265	Ir a las mesas
+266	Periodo de gracia
+267	Ventas brutas
+268	Cliente sentado
+269	Servicios al cliente
+270	Comensales
+271	Comprobación de estado
+272	Altura (px)
+273	Ayuda
+274	Foto oculta en {count} productos
+275	Ocultar
+276	Ocultar todas las fotos
+277	Ocultar foto
+278	Retener
+279	Hora
+280	¿Cuántas partes?
+281	Si el bot no responde, empiece aquí.
+282	Si la impresora elegida no responde, el sistema prueba los demás dispositivos. Los tickets se imprimen aunque la impresora cambie de puerto USB.
+283	Importar .cposlic
+284	Inactivo
+285	PIN incorrecto
+286	Instalación
+287	Versión instalada
+288	Integraciones
+289	Ticket intermedio: efectivo / tarjeta / total (el cajón no se pone a cero)
+290	Informe intermedio desde el último Z. Imprime efectivo, tarjeta y total. No pone el cajón a cero.
+291	Correo o contraseña no válidos
+292	Almacén y compras
+293	No se pudieron cargar los datos de almacén
+294	Artículo creado, pero falta el id
+295	Artículos movidos
+296	Tipo
+297	Cocina
+298	Pantalla de cocina
+299	Idioma
+300	Idioma y pantalla
+301	Últimos 14 días
+302	Último mensaje recibido
+303	Último mensaje enviado
+304	Modo distribución
+305	Permitir que el bot responda a comandos
+306	Licencia
+307	ID de licencia
+308	Licencia activada
+309	Vincular al menú
+310	Vinculado al menú
+311	Activo
+312	Soporte en vivo
+313	Cargar desde archivo (pendrive)
+314	Cargando datos…
+315	Cargando…
+316	Acceso POS local y seguro
+317	Locales
+318	Logo, QR y papel
+319	Logo, QR, encabezado y diseño del papel
+320	Registros y servicio POS
+321	GESTIÓN
+322	Gestione su equipo, puestos y permisos de acceso.
+323	Gestión
+324	Páginas de gestión e informes
+325	Secciones de gestión
+326	Gerente
+327	PIN de gerente / admin
+328	PIN del gerente
+329	Marcar aprobado
+330	Marcar rechazado
+331	Menú
+332	Menú y almacén
+333	Menú y códigos de mesa
+334	Contenido del menú
+335	Menú, códigos de mesa y modelos 3D
+336	Menú, equipo y trabajo diario
+337	Unir
+338	Unir mesas
+339	Plantilla de mensaje
+340	Pedido mín.
+341	Pago mixto
+342	Nombre de la opción
+343	Opciones
+344	Entradas de dinero
+345	Movimientos de dinero
+346	Salidas de dinero
+347	Dinero cobrado entre las horas elegidas, según la hora de pago.
+348	Monitor: {width}×{height}
+349	Más acciones
+350	Cambio de la mañana
+351	Mover
+352	Bajar
+353	Mover artículos
+354	Mover seleccionados
+355	Mover seleccionados →
+356	Subir
+357	Movido
+358	Movimientos
+359	Nombre
+360	El nombre es obligatorio
+361	Requiere verificación
+362	Ventas netas
+363	Nueva categoría
+364	Nueva entrega
+365	Nuevo grupo de opciones
+366	Nuevo movimiento
+367	Nuevo producto
+368	Nueva compra
+369	Nueva reserva
+370	Las filas nuevas necesitan nombre, cantidad y precio
+371	Nuevo proveedor
+372	Nuevo total
+373	El nuevo total no puede ser menor que lo ya pagado
+374	No
+375	Aún no hay cuentas. Cree una caja, banco o tesorería con «Nueva cuenta».
+376	No hay personal activo
+377	No hay comandas activas
+378	No se encontraron zonas
+379	No hay copias
+380	No hay campañas
+381	No se encontró ningún dispositivo — revise el cable, el controlador y la red
+382	No hay registros
+383	Sin local
+384	Ninguna sección coincide. Pruebe otra palabra.
+385	Aún no hay mensajes. Describa su problema.
+386	No hay movimientos
+387	No hay movimientos en este periodo
+388	No hay jornada abierta
+389	No hay pedido abierto
+390	Sin permiso para crear artículos de almacén
+391	Sin permiso para editar recetas
+392	Ninguna impresora sacó papel — revise el cable USB, la alimentación y que la impresora de red esté en esta red
+393	Ninguna impresora seleccionada
+394	No hay productos
+395	Sin respuesta
+396	Sin resultados
+397	Aún no hay ventas. Empiece el turno desde el plano del salón.
+398	No se encontraron secciones
+399	No hay secciones asignadas a esta cuenta.
+400	Ninguna mesa sirve para esta operación
+401	No hay mesas en esta zona
+402	No hay pagos pendientes
+403	Normal
+404	No listo para Z
+405	Aún sin usar
+406	Nota
+407	Nota / documento
+408	Nada que mover
+409	Ocupada
+410	Activación sin conexión
+411	En el primer inicio, introduzca el correo y la contraseña del superadmin. Así se activa la licencia.
+412	En el teléfono: WhatsApp → Dispositivos vinculados → Vincular un dispositivo
+413	Solo estos números pueden dar órdenes al bot. Los demás no reciben respuesta y usted recibe un aviso. Un número escrito también se añade al pulsar Guardar.
+414	Abierto
+415	Cuenta abierta
+416	Abrir registros
+417	Abra los registros o reinicie el servicio POS si hace falta.
+418	Abrir pedido
+419	Pedidos abiertos
+420	Abrir parte
+421	Abrir cajas
+422	Abrir transferencia
+423	Saldo inicial
+424	Horario de apertura
+425	Opciones
+426	Pedido
+427	Pidiendo
+428	Otro
+429	Otros idiomas / detalles
+430	PIN
+431	PIN (4 dígitos)
+432	Código PIN
+433	PIN requerido
+434	Página
+435	Pagado
+436	Pedidos pagados
+437	Salió papel
+438	El papel debe medir 40–120 mm; revise el DPI y las columnas
+439	Tamaño de papel
+440	Ancho del papel
+441	Ancho del papel (mm)
+442	Contraseña
+443	Pagar
+444	Pagar mixto
+445	Pagar ahora
+446	Pagar esta parte
+447	Pago
+448	Documentos de pago
+449	Medios de pago
+450	No se pudo abrir la pantalla de pago
+451	Personal y servicio
+452	Cierre del periodo
+453	Apertura del periodo
+454	Informe del periodo enviado a la impresora
+455	Teléfono
+456	Foto oculta — la tarjeta muestra texto
+457	Foto visible de nuevo
+458	Elija tamaño de ventana y escala para monitores pequeños
+459	Espere e inténtelo de nuevo
+460	Conecte la impresora de tickets por USB y pulse aquí — no hace falta saber el modelo. Cada dispositivo encontrado imprime una prueba corta y se elige el que saca papel.
+461	En preparación
+462	Escala de la vista previa
+463	Precio
+464	El precio es obligatorio
+465	Imprimir
+466	Imprimir ticket
+467	Ancho imprimible (puntos)
+468	El ancho imprimible y las columnas no caben en el papel
+469	Impreso
+470	Impresora
+471	Impresora elegida: {name}
+472	Ajuste de impresora
+473	Ajustes de impresora guardados
+474	Configuración de impresora
+475	Destino de impresora guardado
+476	Impresoras
+477	Imprimiendo la cuenta…
+478	Imprimiendo ticket…
+479	Imprime la cuenta actual; la mesa y el pedido siguen abiertos
+480	Productos
+481	Productos, compras y socios
+482	Productos, recetas y stock
+483	Compras y ventas
+484	Pedidos QR
+485	Pedidos QR y 3D
+486	QR listo — escanéelo con su teléfono
+487	Cant.
+488	En cola
+489	RESET
+490	Ráster
+491	Listo
+492	Listo para Z
+493	Motivo
+494	El motivo es obligatorio
+495	Ticket
+496	Densidad del ticket
+497	Encabezado del ticket y cuenta
+498	Logo del ticket, papel y QR
+499	Vista previa del ticket
+500	Falló la impresión — revise la impresora
+501	Ticket impreso
+502	Impresora de tickets
+503	Impresora de tickets y papel
+504	Ajustes del ticket
+505	Ticket a imprimir
+506	Los tickets se imprimen automáticamente por ESC/POS tras el pago
+507	Comandos recientes
+508	Teléfono del destinatario (con prefijo)
+509	Conciliar
+510	Conciliación
+511	Reducir animaciones
+512	Actualizar lista
+513	Reembolso
+514	Importe del reembolso
+515	Reembolsado
+516	Reembolsos
+517	Recordarme
+518	Quitar
+519	Quitar número
+520	¿Quitar a {name}?
+521	Renombrar
+522	Renombrar categoría
+523	Modo de impresión
+524	Informes
+525	Informes: informe X, informe Z (Z pide un código)
+526	Solicitud exportada
+527	Obligatorio
+528	Reservada
+529	Reiniciar toda la base de datos
+530	Reinicia los datos operativos. No se puede deshacer.
+531	Reiniciar e instalar
+532	Reiniciar el núcleo
+533	Restaurante
+534	POS de restaurante
+535	Cuenta del restaurante
+536	Datos del restaurante
+537	Datos del restaurante guardados
+538	Nombre del restaurante
+539	El nombre del restaurante no puede estar vacío
+540	Acceso del restaurante
+541	Restaurante, impresoras y dispositivos
+542	Restaurar
+543	Restauración completa — reinicie la aplicación
+544	Restaurar desde copia
+545	Reintentar
+546	Reintente o vuelva a la gestión. Si continúa, envíe el registro de Diagnóstico a soporte.
+547	Devoluciones
+548	Ingresos, pagos y control
+549	Gestione su restaurante con facilidad
+550	RESULTADOS DE BÚSQUEDA
+551	SECCIONES
+552	SECCIÓN SELECCIONADA
+553	Salario
+554	Cobro de venta
+555	Cobros de ventas hoy
+556	Ventas, reembolsos, transferencias, salarios y otras entradas y salidas de dinero.
+557	Pedido de ejemplo · vista previa legible
+558	Guardar
+559	Guardar ajustes de WhatsApp
+560	Guardar depósito
+561	Guardar ajustes de impresión
+562	Guardado, pero la lista no se actualizó
+563	Guardando…
+564	Escanee primero el QR — sin vinculación no se envía nada
+565	Escanee el QR con su teléfono — el bot se activa y los informes X/Z llegan a WhatsApp automáticamente. Cada restaurante vincula aquí su propio número.
+566	Esquemas: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Escala de pantalla
+568	Buscar
+569	Buscar de nuevo
+570	Buscar automáticamente al imprimir
+571	Buscar nota, tipo o empleado
+572	Resultados de búsqueda
+573	Buscando…
+574	Plazas
+575	Secciones
+576	Seleccionar
+577	Elija una categoría
+578	Seleccionar todo
+579	Elija primero una zona
+580	Elija una zona para reordenar las mesas.
+581	Seleccione al menos un artículo
+582	Elegir empleado
+583	Elegir la mesa de destino
+584	Periodo elegido
+585	Enviar
+586	Enviar WhatsApp con los informes X/Z
+587	Enviar mensaje de prueba
+588	Enviar a cocina
+589	Enviando…
+590	Enviado
+591	Base de datos del servidor
+592	Servicio
+593	Ajustes
+594	Sección de ajustes
+595	Turno · X/Z
+596	Mostrar QR de WhatsApp
+597	Mostrar un QR nuevo (otro número)
+598	Mostrar todo
+599	Mostrar foto

@@ -59,6 +59,13 @@ const signature=crypto.sign(null,Buffer.from(JSON.stringify(payload)),fs.readFil
 const signed=path.join(release,'signed.json');fs.writeFileSync(signed,JSON.stringify({payload,signature})+'\n');
 
 
+const publicFeed={restaurant:'pos-updates',market:'marketpos/updates',geyim:'geyimpos/updates',aptek:'aptekpos/updates',topdan:'topdanpos/updates'}[app];
+// 2026-11-27: another line had published Market 1.5.82 and this script replaced it with an older 1.5.81.
+// Never move a live feed backwards or sideways: parallel release lines must bump past what is live.
+{const live=/^version:\s*(\S+)/m.exec(await (await fetch(`https://possistem.az/${publicFeed}/latest.yml?t=${Date.now()}`,{headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(15000)})).text())?.[1];
+ const n=v=>String(v||'0').split('.').map(Number),[a,b]=[n(live),n(version)],cmp=a[0]-b[0]||a[1]-b[1]||a[2]-b[2];
+ if(live&&cmp>=0)throw Error(`live feed already has ${app} ${live}; ${version} would not be newer. Bump past it (check the other release line first).`);}
+
 // Large uploads to the VPS can drop mid-transfer; --partial resumes.
 let uploaded = false;
 for (let attempt = 1; attempt <= 5 && !uploaded; attempt += 1) {
@@ -68,7 +75,7 @@ for (let attempt = 1; attempt <= 5 && !uploaded; attempt += 1) {
 if (!uploaded) throw new Error('upload failed');
 if(!run('ssh',['pos',`mkdir -p ${feed}/v/${version} && chmod 755 ${feed}/v ${feed}/v/${version}`])||!run('scp',['-q',signed,`pos:${feed}/v/${version}/signed.json`]))throw Error('Signed manifest publication failed; feed unchanged.');
 // Check the same public URL the installed app uses BEFORE switching the feed.
-const publicFeed={restaurant:'pos-updates',market:'marketpos/updates',geyim:'geyimpos/updates',aptek:'aptekpos/updates',topdan:'topdanpos/updates'}[app];
+
 const probe=await fetch(`https://possistem.az/${publicFeed}/v/${version}/signed.json`,{headers:{'user-agent':'Mozilla/5.0 Possistem-Signed-Updater/'+app,'cache-control':'no-cache'},signal:AbortSignal.timeout(15000),redirect:'error'});
 if(!probe.ok)throw Error(`Public signed manifest is unavailable (${probe.status}); feed unchanged.`);
 const exposed=await probe.json();

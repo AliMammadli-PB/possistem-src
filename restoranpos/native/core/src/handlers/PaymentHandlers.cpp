@@ -209,11 +209,17 @@ void registerPayments(const ContextPtr& ctx) {
             const auto orderId = getOr<std::string>(request.payload, "orderId", "");
 
             auto stmt = ctx->db().prepare(
+                "WITH refunded AS (SELECT f.payment_id, SUM(f.amount_minor) AS amount "
+                " FROM refunds f JOIN payments fp ON fp.id=f.payment_id "
+                " WHERE f.status='completed' AND fp.order_id=:orderId GROUP BY f.payment_id) "
                 "SELECT p.id, p.method, p.status, p.amount_minor AS amountMinor, "
                 "       p.tip_minor AS tipMinor, p.tendered_minor AS tenderedMinor, "
                 "       p.change_minor AS changeMinor, p.is_deposit AS isDeposit, p.seat, p.card_last4 AS cardLast4, "
-                "       p.created_at AS createdAt, u.full_name AS cashierName, p.qr_payment_id AS qrPaymentId "
-                "FROM payments p LEFT JOIN users u ON u.id = p.user_id "
+                "       p.created_at AS createdAt, u.full_name AS cashierName, p.qr_payment_id AS qrPaymentId, "
+                "       COALESCE(f.amount,0) AS refundedMinor, "
+                "       CASE WHEN p.status IN ('approved','refunded') THEN MAX(0,p.amount_minor-COALESCE(f.amount,0)) "
+                "       ELSE 0 END AS refundableMinor "
+                "FROM payments p LEFT JOIN users u ON u.id = p.user_id LEFT JOIN refunded f ON f.payment_id=p.id "
                 "WHERE p.order_id = :orderId ORDER BY p.created_at");
             stmt.bind(":orderId", orderId);
 
@@ -720,14 +726,17 @@ void registerPayments(const ContextPtr& ctx) {
         });
 
     // ------------------------------------------------------------------ refund
-    server.registerHandler(
-        std::string(protocol::method::kPaymentsRefund), [ctx](const ipc::Request& request) {
+    auto refundPayment = [ctx](const ipc::Request& request) {
+            const bool phoneCash = request.method == "payments.refundCashOnPhone";
+            if (phoneCash) ctx->requirePermission("payment.refund");
             const auto paymentId = getOr<std::string>(request.payload, "paymentId", "");
             const auto amountMinor = getOr<Money>(request.payload, "amountMinor", 0);
             const auto reason = getOr<std::string>(request.payload, "reason", "");
             const auto managerPin = getOr<std::string>(request.payload, "managerPin", "");
 
             require(!reason.empty(), "A reason is required for a refund");
+            if (phoneCash) require(amountMinor > 0 && reason.size() <= 240,
+                                   "Qaytarma məbləği və səbəbi tələb olunur");
 
             const std::string approver =
                 ctx->requireManagerApproval("payment.refund", managerPin, "payments.refund");
@@ -742,8 +751,7 @@ void registerPayments(const ContextPtr& ctx) {
                 db::Transaction txn(ctx->db());
 
                 if (auto replay = idempotency.begin(request.idempotencyKey,
-                                                    std::string(protocol::method::kPaymentsRefund),
-                                                    request.payload)) {
+                                                    request.method, request.payload)) {
                     txn.commit();
                     return *replay;
                 }
@@ -758,6 +766,8 @@ void registerPayments(const ContextPtr& ctx) {
                 const std::string method = original.columnText(1);
                 const std::string reference = original.columnText(3);
                 const bool deposit = original.columnInt(4)!=0;
+                if (phoneCash) require(method == "cash", "Kart və QR ödənişini kassadan qaytarın");
+
                 require(original.columnIsNull(5), "QR kart ödənişini restoranın Epoint kabinetində geri qaytarın və Possistem admini ilə uzlaşdırın.");
                 auto qrOpen=ctx->db().prepare("SELECT 1 FROM qr_payment_sessions WHERE order_id=:id AND state='open'");qrOpen.bind(":id",orderId);require(!qrOpen.step(),"Gözləyən QR ödənişlərini yoxlayıb QR-ni dayandırın; sonra qaytarma edin.");
                 if (method=="card" && deposit) {
@@ -796,7 +806,9 @@ void registerPayments(const ContextPtr& ctx) {
 
             ctx->server().emitEvent(protocol::event::kOrdersUpdated, Json{{"orderIds", {orderId}}});
             return result;
-        });
+        };
+    server.registerHandler(std::string(protocol::method::kPaymentsRefund), refundPayment);
+    server.registerHandler("payments.refundCashOnPhone", refundPayment);
 
     // Developer control over the mock terminal so the decline, timeout and
     // reconciliation paths can be demonstrated without real hardware.

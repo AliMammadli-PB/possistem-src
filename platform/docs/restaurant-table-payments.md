@@ -2,6 +2,10 @@
 
 ## Hazırlanan axın
 
+**2026-11-22 (Restoran 1.10.33 + `deploy-qrtable-20261122.sh`):** QR ödəniş yalnız qonaq üçündür. Qonaq masadakı çap olunmuş QR-ı (QR menyu) oxudur və **Hesabı ödə** basır (`GET/POST /public/qr/:menu/:table/pay`). POST üçün menyunun 30 dəqiqəlik visit sessiyası və onlayn kassa tələb olunur. Server imzalı əmr növbəsi ilə kassaya `qr.payment` / `open {tableId}` göndərir. Kassa masanın açıq hesabı üçün `qrPay.begin` edir: sessiya açıqdırsa mövcudunu qaytarır, yoxdursa yenisini açır. Sonra mövcud ödəniş səhifəsi (`/qr/hesab/<token>`) açılır. Vaxtı bitmiş sessiyanı server bir dəfə dayandırıb yenidən açır; bankda gözləyən ödəniş varsa bu edilmir. Kassirin «QR ilə ödə» düyməsi silinib. Qonaq ödənişə başlayanda ödəniş səhifəsində «Qonaq masadakı QR ilə ödəyir» qutusu çıxır, içində «Nəticəni yoxla» və «QR ödənişi dayandır» var. Bank təsdiqli ödəniş tətbiq olunanda kassada «Masa 1 — 25.00 ₼ QR ilə ödənildi» bildirişi çıxır (`apply` əmrindəki `notice`).
+
+Aşağıdakı mətn əvvəlki, kassirin açdığı axını təsvir edir.
+
 Kassir hesabın **Ödəniş → QR ilə ödə** düyməsini açır. Ekrandakı **dinamik, 30 dəqiqəlik** kod həmin hesab üçündür. Bu, menyu sifarişi üçün çap edilmiş daimi QR-dən ayrıdır. Telefon səhifəsində restoran/masa/sifariş, ümumi məbləğ, ödənilmiş və bankda gözləyən hissə göstərilir.
 
 Qonaq **Hamısını ödə**, **Bərabər böl** və ya **Seçdiyim yeməkləri ödə** seçir. Server dəqiq məbləği əvvəl göstərir, sonra həmin məbləğlə checkout yaradır. Başqa qonağın əməliyyatı məbləği dəyişibsə yeni təsdiq tələb olunur. Epoint-in hosted səhifəsi kartı qəbul edir; POS-da kart nömrəsi/CVV daxil edilmir və saxlanmır.

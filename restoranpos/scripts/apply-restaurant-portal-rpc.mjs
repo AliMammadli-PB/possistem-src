@@ -70,7 +70,7 @@ async function _psPortalBatch(cmd,args){
     }
     const spec=Cn[method];
     if(!_PS_PORTAL_METHODS.has(method)||!spec){results.push(deny("Bu əməliyyat saytdan açıq deyil"));continue}
-    if(method==="settings.set"&&payload.key!=="costing.resetAt"){results.push(deny("Bu parametr saytdan dəyişdirilmir"));continue}
+    if(method==="settings.set"&&!["costing.resetAt","kitchen.stations"].includes(payload.key)){results.push(deny("Bu parametr saytdan dəyişdirilmir"));continue}
     const key=typeof c.idempotencyKey=="string"&&spec.idempotent?c.idempotencyKey.slice(0,120):void 0;
     try{results.push(await et.invoke(method,payload,{...scope,idempotencyKey:key,timeoutMs:Math.min(Math.max(Number(spec.timeout)||8e3,3e3),6e4)}))}
     catch(err){results.push({success:!1,data:null,error:{code:"E_INTERNAL",message:String(err&&err.message||err),retryable:!1}})}

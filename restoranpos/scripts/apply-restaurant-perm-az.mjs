@@ -93,6 +93,7 @@ const KEYS = {
   'license.manage': ['Lisenziya', 'Aktivləşdirmə və lisenziya statusu'],
   'order.closeOther': ['Başqasının sifarişini bağlamaq', 'Öz sifarişi olmayanı da bağlamaq'],
   'order.create': ['Sifariş yaratmaq', 'Yeni sifariş açmaq və məhsul əlavə etmək'],
+  'order.kitchen.send': ['Telefondan birbaşa mətbəxə göndərmək', 'Kassanı gözləmədən Personal tətbiqindən mətbəxə sifariş göndərmək'],
   'order.discount': ['Sifarişə endirim tətbiq etmək', 'Hesaba faiz və ya məbləğlə endirim'],
   'order.priceOverride': ['Qiyməti əl ilə dəyişmək', 'Sifarişdə məhsulun qiymətini dəyişmək'],
   'order.transfer': ['Sifarişi köçürmək', 'Hesabı başqa masaya köçürmək'],

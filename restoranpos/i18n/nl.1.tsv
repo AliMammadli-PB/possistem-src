@@ -1,0 +1,599 @@
+0	geselecteerd
+1	+ Toevoegen uit voorraad
+2	+ Menu maken
+3	+ Nieuwe bestelling
+4	+ Subcategorie
+5	0 = automatisch (op kolommen)
+6	0 = automatisch. Gebruik de printerspecificaties voor exacte afdrukbreedte en DPI.
+7	0 = automatisch; 26–32 voor leesbaarheid
+8	1. Kies waar de printer wordt gebruikt en zoek daarna
+10	4-cijferige code
+11	: nieuwe subcategorie
+12	Er is een nieuwe update — open Instellingen
+13	Een reden is verplicht
+14	Voor het inloggen is een geldige licentie nodig. Uw e-mailaccount heeft de proefperiode; een activerings-/API-sleutel vervangt het einde van de proef door de geldigheid van de sleutel.
+15	Geaccepteerd
+16	Toegang
+17	Toegangsrecht vereist
+18	Account en gegevens
+19	Account en restaurantgegevens
+20	Account tijdelijk geblokkeerd
+21	Actie
+22	Actie mislukt
+23	Acties
+24	Activeren
+25	Deze terminal activeren
+26	Activeringssleutel
+27	Activeringssleutel is verplicht
+28	Actief
+29	Actief personeel
+30	Toevoegen
+31	Ruimte toevoegen
+32	Voeg minstens één betaalwijze toe
+33	Voeg verdiepingen en tafels toe, hernoem of verwijder ze.
+34	Voeg eten en drinken toe, wijzig prijzen en koppel opties.
+35	Groep toevoegen
+36	Optie toevoegen
+37	Voeg obers toe of verwijder ze. De gegevens blijven in de lokale database van deze computer.
+38	Personeel toevoegen
+39	Tafel toevoegen
+40	Betaalwijze toevoegen
+41	Extra borg
+42	Adres
+43	Correctie
+44	Beheer
+45	Beheer-PIN
+46	Naam beheerder (kop van het bericht)
+47	Beheer
+48	Beheerder
+49	Geavanceerd (handmatig doel)
+50	Meldingen: bericht als de kassa offline gaat
+51	Alle acties
+52	Alle ruimtes
+53	Alle filialen
+54	Alle kassa’s
+55	Alle soorten
+56	Toegestane nummers
+57	Bedrag
+58	Bedrag (₼)
+59	Bedrag is verplicht
+60	Een activeringssleutel vervangt de proefperiode door de vervaldatum van de sleutel.
+61	Een einde vóór het begin omvat de nacht (bv. 22:00 – 02:00).
+62	Een medewerker is erbij gekomen.
+63	App-taal, scherm en touch
+64	Applicatiedienst
+65	Korting toepassen
+66	Grootte toepassen
+67	Goedgekeurd
+68	Naam van de ruimte
+69	Ruimtes / verdiepingen
+70	Vraag de bot om cijfers
+71	Terminal opvragen
+72	Assistent
+73	Audit
+74	Auditlogboek
+75	Auto
+76	Vrij
+77	Beschikbaar saldo
+78	Vrije tafel
+79	Gem. bon
+80	Terug
+81	Terug naar beheer
+82	Backend niet beschikbaar — wacht op automatisch herstel
+83	Back-up
+84	Back-up gemaakt
+85	Back-ups
+86	Bankstorting
+87	Rekening gegeven
+88	Rekening afgedrukt
+89	Rekening gesplitst
+90	Blokkades
+91	Adres filiaal
+92	Code filiaal
+93	Naam filiaal
+94	Telefoon filiaal
+95	Afmelden
+96	Werkdag
+97	Werkdag gesloten; Z-bon verzonden, gegevens bewaard
+98	Per uur
+99	CSV-bestand opgeslagen
+100	Berekenen
+101	Annuleren
+102	Kaart
+103	Kaartontvangsten vandaag
+104	Let op: zo kunnen prijzen via WhatsApp worden gewijzigd. Elke wijziging vraagt een code en komt in de prijshistorie.
+105	Winkelmand
+106	Winkelmand is leeg
+107	Contant
+108	Kassarekeningen
+109	Contant geld toegevoegd buiten verkopen.
+110	Contant van eigenaar
+111	Storting
+112	Geldbewegingen
+113	Opname
+114	Contante terugbetalingen
+115	Contante verkopen
+116	Contant opgenomen, geen uitgave.
+117	Kassa, documenten en rapporten
+118	Kassier
+119	Kassierskorting
+120	Categorieën
+121	Wijzigen
+122	Positie wijzigen
+123	Status wijzigen
+124	Tafel wisselen
+125	Scherm en taal wijzigen
+126	Wijzigingen: prijs en uitverkocht
+127	Zoek en installeer een nieuwe versie
+128	Zoeken naar updates
+129	Sleutel controleren
+130	Controleer de afdrukinstellingen
+131	Controleer de hoeveelheid. Verspilling mag de voorraad niet overschrijden.
+132	Apparaten controleren…
+133	Zoeken naar updates…
+134	Kiezen
+135	Rekening kiezen
+136	Kies uw profiel om de dienst te starten.
+137	Korting verwijderen
+138	Zoekopdracht wissen
+139	Sluiten
+140	Z afsluiten
+141	Bestelling sluiten
+142	Sluit de werkdag en zet de lade op nul. Volledige X/Z-momentopnamen blijven in de lokale database.
+143	Sluit de dag; de geschiedenis blijft in de database
+144	Inklappen
+145	Kolommen
+146	Compact
+147	Bevestigen
+148	Sluit een printer aan en kies het doel
+149	Apparaten verbinden
+150	Verbindingsfout
+151	Gekopieerd naar usb-stick:
+152	Kopiëren naar usb-stick
+153	Printerlijst kon niet worden gelezen
+154	Aantal
+155	Couverts
+156	Back-up maken
+157	Campagne maken
+158	Valuta
+159	Huidig saldo
+160	Huidig totaal open tafels
+161	Huidige versie: {version}
+162	Aangepast formaat
+163	Aangepast formaat (mm)
+164	Gastrekening
+165	Gastrekening afgedrukt; bestelling blijft open
+166	E-mail klant
+167	Dagelijks beheer
+168	Dagelijks werk en app-instellingen
+169	Gevarenzone
+170	Dashboard
+171	Database gereset — start de app opnieuw
+172	Datum
+173	Datum / tijd
+174	Dagomzet
+175	Schuldbetaling
+176	Geweigerd
+177	Verwijderen
+178	Locatie verwijderen
+179	Locatie verwijderen? Verplaats eerst gekoppelde kassa’s en voorraad. De geschiedenis blijft bewaard.
+180	Selectie verwijderen
+181	Kassa verwijderen? Sluit eerst de dienst en zet het saldo over. De geschiedenis blijft bewaard.
+182	Deze ruimte verwijderen? De tafels worden ook gearchiveerd.
+183	Deze categorie verwijderen?
+184	Deze locatie verwijderen? De geschiedenis blijft bewaard. Verplaats eerst gekoppelde kassa’s en voorraad.
+185	Dit product verwijderen?
+186	Deze tafel verwijderen?
+187	Verwijderd
+188	Bezorging
+189	Borg
+190	Borg moet nul of hoger zijn
+191	Borg bijgewerkt
+192	Beschrijf het probleem — het supportteam van possistem antwoordt. De status van deze kassa wordt automatisch meegestuurd.
+193	Details
+194	Apparaat- en systeeminstellingen van deze kassa — catalogus, personeel en rapporten staan onder Beheer.
+195	Apparaat, beveiliging en voorkeuren
+196	Gevonden apparaten
+197	Diagnose
+198	Korting
+199	Korting toegepast
+200	Korting verwijderd
+201	Scherm & taal
+202	Scherm en taal
+203	Scherminstellingen toegepast
+204	Schermgrootte
+205	Documentcorrectie
+206	Klaar
+207	CSV downloaden
+208	Downloaden en openen
+209	Update downloaden
+210	Downloaden… {percent}%
+211	Concept
+212	Kassalade
+213	Te betalen
+214	E-kassa en bonus
+215	Elk account heeft eigen tafels, prijzen en X/Z-rapporten. Meld u hier af voordat u inlogt als een ander restaurant.
+216	Bewerken
+217	Categorieën bewerken
+218	Locatie bewerken
+219	Product bewerken
+220	Ruimte bewerken
+221	E-mail
+222	Medewerker
+223	Vul op elke regel een product, geldige hoeveelheid en prijs in
+224	Vul een reden in
+225	Vul een geldig positief bedrag in
+226	Vul een geldig doel in
+227	Vul het telefoonnummer met landcode in
+228	Voer uw PIN in
+229	Voer uw persoonlijke PIN in.
+230	Object
+231	Fout
+232	Elke sectie die u nodig hebt, is één tik weg.
+233	Alles voor uw gasten
+234	Alles wat na deze back-up is vastgelegd, wordt verwijderd.
+235	Voorbeeld: 994501234567 — zonder voorloopnul, zonder +
+236	Verwacht contant
+237	Uitgave
+238	Verlopen
+239	Verloopt
+240	.cposreq exporteren
+241	CSV exporteren
+242	Exporteer een .cposreq-aanvraag voor het controlepaneel en importeer daarna het ondertekende .cposlic-bestand.
+243	Minder kolommen = grotere letters (40 aanbevolen voor 80 mm)
+244	Minder kolommen = grotere letters. 40 wordt aanbevolen voor 80 mm.
+245	Cijfers: tafels, verkoop, status, product zoeken
+246	Bestand opgeslagen
+247	Bestand opgeslagen in:
+248	Financiën
+249	Financiën & rapporten
+250	Een sectie zoeken
+251	Een sectie zoeken…
+252	Printer zoeken
+253	De printer automatisch vinden
+254	Plattegrond
+255	Letterhoogte (px)
+256	Letterbreedte (px)
+257	Vrij
+258	Van
+259	Volledig detail
+260	Volledige naam
+261	Volledig scherm
+262	Cadeaucampagnes
+263	Cadeaus
+264	Aan eigenaar gegeven
+265	Naar de tafels
+266	Respijtperiode
+267	Brutoverkoop
+268	Gast aan tafel
+269	Gastenservice
+270	Gasten
+271	Statuscontrole
+272	Hoogte (px)
+273	Hulp
+274	Foto verborgen bij {count} producten
+275	Verbergen
+276	Alle foto’s verbergen
+277	Foto verbergen
+278	Vasthouden
+279	Uur
+280	Hoeveel delen?
+281	Als de bot niet antwoordt, begin dan hier.
+282	Als de gekozen printer niet antwoordt, probeert het systeem de andere apparaten. Bonnen worden ook afgedrukt als de printer naar een andere usb-poort gaat.
+283	.cposlic importeren
+284	Inactief
+285	Onjuiste PIN
+286	Installatie
+287	Geïnstalleerde versie
+288	Integraties
+289	Tussenbon: contant / kaart / totaal (lade niet op nul)
+290	Tussenrapport sinds de laatste Z. Drukt contant, kaart en totaal af. Zet de lade niet op nul.
+291	Ongeldige e-mail of wachtwoord
+292	Voorraad & inkoop
+293	Voorraadgegevens konden niet worden geladen
+294	Artikel gemaakt maar id ontbreekt
+295	Artikelen verplaatst
+296	Soort
+297	Keuken
+298	Keukenscherm
+299	Taal
+300	Taal & scherm
+301	Laatste 14 dagen
+302	Laatste inkomende bericht
+303	Laatste uitgaande bericht
+304	Indelingsmodus
+305	De bot op opdrachten laten antwoorden
+306	Licentie
+307	Licentie-ID
+308	Licentie geactiveerd
+309	Aan menu koppelen
+310	Aan menu gekoppeld
+311	Actief
+312	Live support
+313	Laden uit bestand (usb-stick)
+314	Gegevens laden…
+315	Laden…
+316	Lokale, veilige POS-toegang
+317	Locaties
+318	Logo, QR en papier
+319	Logo, QR, kop en papierindeling
+320	Logboeken en POS-dienst
+321	BEHEER
+322	Beheer uw team, rollen en toegangsrechten.
+323	Beheer
+324	Beheer- en rapportpagina’s
+325	Beheersecties
+326	Manager
+327	Manager-/beheer-PIN
+328	Manager-PIN
+329	Als goedgekeurd markeren
+330	Als geweigerd markeren
+331	Menu
+332	Menu & voorraad
+333	Menu en tafelcodes
+334	Inhoud van het menu
+335	Menu, tafelcodes en 3D-modellen
+336	Menu, team en dagelijks werk
+337	Samenvoegen
+338	Tafels samenvoegen
+339	Berichtsjabloon
+340	Min. bestelling
+341	Gemengde betaling
+342	Naam van de optie
+343	Opties
+344	Geld in
+345	Geldbewegingen
+346	Geld uit
+347	Geld ontvangen tussen de gekozen tijden, geteld op betaaltijd.
+348	Monitor: {width}×{height}
+349	Meer acties
+350	Wisselgeld ’s ochtends
+351	Verplaatsen
+352	Omlaag
+353	Artikelen verplaatsen
+354	Selectie verplaatsen
+355	Selectie verplaatsen →
+356	Omhoog
+357	Verplaatst
+358	Bewegingen
+359	Naam
+360	Naam is verplicht
+361	Controle nodig
+362	Nettoverkoop
+363	Nieuwe categorie
+364	Nieuwe bezorging
+365	Nieuwe optiegroep
+366	Nieuwe beweging
+367	Nieuw product
+368	Nieuwe inkoop
+369	Nieuwe reservering
+370	Nieuwe regels hebben naam, hoeveelheid en prijs nodig
+371	Nieuwe leverancier
+372	Nieuw totaal
+373	Het nieuwe totaal mag niet lager zijn dan wat al betaald is
+374	Nee
+375	Nog geen rekeningen. Maak een kassa, bank of kluis aan met „Nieuwe rekening”.
+376	Geen actief personeel
+377	Geen actieve bonnen
+378	Geen ruimtes gevonden
+379	Geen back-ups
+380	Geen campagnes
+381	Geen apparaat gevonden — controleer de kabel, het stuurprogramma en de netwerkverbinding
+382	Geen items
+383	Geen locatie
+384	Geen passende sectie. Probeer een ander woord.
+385	Nog geen berichten. Beschrijf uw probleem.
+386	Geen bewegingen
+387	Geen bewegingen in deze periode
+388	Geen open werkdag
+389	Geen bestelling open
+390	Geen recht om voorraadartikelen te maken
+391	Geen recht om recepten te bewerken
+392	Geen printer gaf papier — controleer de usb-kabel, de stroom en of de netwerkprinter op dit netwerk zit
+393	Geen printer gekozen
+394	Geen producten
+395	Geen antwoord
+396	Geen resultaten
+397	Nog geen verkopen. Begin de dienst vanaf de plattegrond.
+398	Geen secties gevonden
+399	Aan dit account zijn geen secties toegewezen.
+400	Geen tafel is geschikt voor deze handeling
+401	Geen tafels in deze ruimte
+402	Geen openstaande betalingen
+403	Normaal
+404	Niet klaar voor Z
+405	Nog niet gebruikt
+406	Notitie
+407	Notitie / document
+408	Niets te verplaatsen
+409	Bezet
+410	Offline activering
+411	Voer bij de eerste start het e-mailadres en wachtwoord van de superadmin in. Daarmee wordt de licentie geactiveerd.
+412	Op de telefoon: WhatsApp → Gekoppelde apparaten → Apparaat koppelen
+413	Alleen deze nummers kunnen de bot opdrachten geven. Anderen krijgen geen antwoord en u krijgt een melding. Een getypt nummer wordt ook toegevoegd met Opslaan.
+414	Open
+415	Open rekening
+416	Logboeken openen
+417	Open de logboeken of herstart de POS-dienst indien nodig.
+418	Bestelling openen
+419	Open bestellingen
+420	Deel openen
+421	Kassa’s openen
+422	Overboeking openen
+423	Beginsaldo
+424	Openingstijden
+425	Opties
+426	Bestelling
+427	Bestellen
+428	Overig
+429	Andere talen / details
+430	PIN
+431	PIN (4 cijfers)
+432	PIN-code
+433	PIN vereist
+434	Pagina
+435	Betaald
+436	Betaalde bestellingen
+437	Papier kwam eruit
+438	Papier moet 40–120 mm zijn; controleer DPI en kolommen
+439	Papierformaat
+440	Papierbreedte
+441	Papierbreedte (mm)
+442	Wachtwoord
+443	Betalen
+444	Gemengd betalen
+445	Nu betalen
+446	Dit deel betalen
+447	Betaling
+448	Betalingsdocumenten
+449	Betaalwijzen
+450	Betaalscherm kon niet openen
+451	Mensen & service
+452	Einde periode
+453	Begin periode
+454	Periodeverslag naar de printer gestuurd
+455	Telefoon
+456	Foto verborgen — de kaart toont tekst
+457	Foto weer zichtbaar
+458	Kies vensterformaat en schaal voor kleinere monitoren
+459	Wacht en probeer het opnieuw
+460	Sluit de bonprinter via usb aan en druk hier — het model hoeft u niet te kennen. Elk gevonden apparaat drukt een korte proefpagina af; het apparaat dat papier geeft, wordt gekozen.
+461	In bereiding
+462	Schaal van het voorbeeld
+463	Prijs
+464	Prijs is verplicht
+465	Afdrukken
+466	Bon afdrukken
+467	Afdrukbreedte (punten)
+468	Afdrukbreedte en kolommen passen niet op het papier
+469	Afgedrukt
+470	Printer
+471	Printer gekozen: {name}
+472	Printerinstelling
+473	Printerinstellingen opgeslagen
+474	Printer instellen
+475	Printerdoel opgeslagen
+476	Printers
+477	Gastrekening afdrukken…
+478	Bon afdrukken…
+479	Drukt de huidige rekening af; tafel en bestelling blijven open
+480	Producten
+481	Producten, inkoop en partners
+482	Producten, recepten en voorraad
+483	Inkoop en verkoop
+484	QR-bestellingen
+485	QR-bestellingen en 3D
+486	QR klaar — scan met uw telefoon
+487	Aantal
+488	In wachtrij
+489	RESET
+490	Raster
+491	Klaar
+492	Klaar voor Z
+493	Reden
+494	Reden is verplicht
+495	Bon
+496	Bondichtheid
+497	Bonkop en account
+498	Bonlogo, papier en QR
+499	Voorbeeld van de bon
+500	Bon afdrukken mislukt — controleer de printer
+501	Bon afgedrukt
+502	Bonprinter
+503	Bonprinter en papier
+504	Boninstellingen
+505	Af te drukken bon
+506	Bonnen worden na betaling automatisch via ESC/POS afgedrukt
+507	Recente opdrachten
+508	Telefoon ontvanger (met landcode)
+509	Afstemmen
+510	Afstemming
+511	Minder animatie
+512	Lijst vernieuwen
+513	Terugbetaling
+514	Terug te betalen bedrag
+515	Terugbetaald
+516	Terugbetalingen
+517	Onthoud mij
+518	Verwijderen
+519	Nummer verwijderen
+520	{name} verwijderen?
+521	Hernoemen
+522	Categorie hernoemen
+523	Afdrukmodus
+524	Rapporten
+525	Rapporten: X-rapport, Z-rapport (Z vraagt een code)
+526	Aanvraag geëxporteerd
+527	Verplicht
+528	Gereserveerd
+529	De hele database resetten
+530	Reset bedrijfsgegevens. Dit kan niet ongedaan worden gemaakt.
+531	Herstarten & installeren
+532	Kern herstarten
+533	Restaurant
+534	Restaurant-POS
+535	Restaurantaccount
+536	Restaurantgegevens
+537	Restaurantgegevens opgeslagen
+538	Naam restaurant
+539	De naam van het restaurant mag niet leeg zijn
+540	Restaurant inloggen
+541	Restaurant, printers en apparaten
+542	Herstellen
+543	Herstel voltooid — start de applicatie opnieuw
+544	Herstellen uit back-up
+545	Opnieuw proberen
+546	Probeer opnieuw of ga terug naar beheer. Blijft het, stuur dan het diagnoselogboek naar support.
+547	Retouren
+548	Omzet, betalingen en toezicht
+549	Run uw restaurant met gemak
+550	ZOEKRESULTATEN
+551	SECTIES
+552	GEKOZEN SECTIE
+553	Salaris
+554	Verkoopontvangst
+555	Verkoopontvangsten vandaag
+556	Verkopen, terugbetalingen, overboekingen, salarissen en ander geld in en uit.
+557	Voorbeeldbestelling · leesbaar voorbeeld
+558	Opslaan
+559	WhatsApp-instellingen opslaan
+560	Borg opslaan
+561	Afdrukinstellingen opslaan
+562	Opgeslagen, maar de lijst kon niet vernieuwen
+563	Opslaan…
+564	Scan eerst de QR — zonder koppeling wordt niets verzonden
+565	Scan de QR met uw telefoon — de bot gaat live en X/Z-rapporten gaan automatisch naar WhatsApp. Elk restaurant koppelt hier zijn eigen nummer.
+566	Schema’s: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Schermschaal
+568	Zoeken
+569	Opnieuw zoeken
+570	Automatisch zoeken tijdens afdrukken
+571	Zoek notitie, soort of medewerker
+572	Zoekresultaten
+573	Zoeken…
+574	Plaatsen
+575	Secties
+576	Selecteren
+577	Kies een categorie
+578	Alles selecteren
+579	Kies eerst een ruimte
+580	Kies een ruimte om tafels te verplaatsen.
+581	Kies minstens één artikel
+582	Personeel kiezen
+583	Doeltafel kiezen
+584	Gekozen periode
+585	Verzenden
+586	WhatsApp sturen bij X/Z-rapporten
+587	Testbericht sturen
+588	Naar de keuken sturen
+589	Verzenden…
+590	Verzonden
+591	Serverdatabase
+592	Service
+593	Instellingen
+594	Instellingensectie
+595	Dienst · X/Z
+596	WhatsApp-QR tonen
+597	Nieuwe QR tonen (ander nummer)
+598	Alles tonen
+599	Foto tonen

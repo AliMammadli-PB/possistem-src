@@ -2,6 +2,7 @@ import {tablePaymentRoutes} from './routes/table-payments.js';
 import {qrScanRoutes} from './routes/qr-scans.js';
 import {qrModelRoutes} from './routes/qr-models.js';
 import {waiterRoutes} from './routes/waiter.js';
+import {waiterPhoneRoutes} from './routes/waiter-phone.js';
 import {cloudBackupRoutes} from './routes/cloud-backups.js';
 import {qrOrderRoutes} from './routes/qr-orders.js';
 import {withinBudget} from './lib/request-budget.js';
@@ -152,6 +153,7 @@ export async function buildApp() {
       await api.register(ownerRoutes);
       await api.register(customerAuthRoutes);
       await api.register(waiterRoutes);
+      await api.register(waiterPhoneRoutes);
       await api.register(customerRoutes);
       await api.register(posRoleCustomerRoutes);
       await api.register(posRemoteRoutes);

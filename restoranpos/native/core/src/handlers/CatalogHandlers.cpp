@@ -38,7 +38,7 @@ Json attachModifiers(Context& ctx, Json groups, bool availableOnly) {
         std::string sql =
             "SELECT id, group_id AS groupId, name_az AS nameAz, name_tr AS nameTr, "
             "       name_en AS nameEn, price_delta_minor AS priceDeltaMinor, "
-            "       is_default AS isDefault, available "
+            "       is_default AS isDefault, available, sort_order AS sortOrder "
             "FROM modifiers WHERE group_id = :groupId";
         if (availableOnly) sql += " AND available = 1";
         sql += " ORDER BY sort_order";

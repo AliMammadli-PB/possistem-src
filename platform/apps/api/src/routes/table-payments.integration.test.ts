@@ -9,6 +9,8 @@ import { TablePayments, seal, unseal } from "../lib/table-payments/service.js";
 import { sign } from "../lib/billing/epoint.js";
 import { tablePaymentRoutes } from "./table-payments.js";
 import { env } from "../env.js";
+import { QR_VISITS_DDL, openQrVisit } from "../lib/qr-visits.js";
+import { TablePaymentError } from "../lib/table-payments/domain.js";
 const url = process.env.TABLE_PAYMENT_TEST_DATABASE_URL;
 if (!url || !new URL(url).pathname.includes("qr_test"))
   throw Error("Use an isolated qr_test database");
@@ -32,15 +34,60 @@ let enabled = true,
   statusResult: any = null,
   denied = false;
 const attempted: string[] = [];
+// The printed table QR: the till opens (or reuses) the native QR session of the table's bill.
+const tableBills = new Map<string, any>(),
+  notices: any[] = [];
+let tableOpens = 0,
+  tableStops = 0;
+function nativeTableBill(tableId: string, total = 1001) {
+  const sessionId = randomUUID(),
+    secret = randomBytes(32).toString("hex");
+  sessions.set(sessionId, secret);
+  return {
+    sessionId,
+    secret,
+    snapshot: {
+      orderId: "order-" + tableId,
+      orderNumber: "0007",
+      tableId,
+      tableLabel: tableId === "table-1" ? "Masa 1" : "Masa 2",
+      revision: "b".repeat(64),
+      totalMinor: total,
+      paidMinor: 0,
+      lines: [{ id: "kebab", name: "Kabab", quantityMilli: 1000, amountMinor: total }],
+    },
+  };
+}
 const sessions = new Map<string, string>(),
   holds = new Map<string, { amount: number; applied: boolean; txn?: string }>();
 const payments = new TablePayments(
   db,
-  async (cid, did, action, p) => {
+  async (cid, did, action, p, notice) => {
     assert.equal(cid, owner);
     assert.equal(did, device);
+    if (action === "open") {
+      if (offline) throw Error("offline");
+      tableOpens++;
+      const bill = tableBills.get(String(p.tableId));
+      if (!bill)
+        // The route's till wrapper turns a till refusal into TablePaymentError(409).
+        throw Object.assign(
+          new TablePaymentError("Bu masada açıq hesab yoxdur. Əməkdaşa müraciət edin.", 409),
+          { definitive: true },
+        );
+      return bill;
+    }
+    if (action === "stop") {
+      if (offline) throw Error("offline");
+      tableStops++;
+      for (const [table, bill] of tableBills)
+        if (bill.sessionId === p.sessionId)
+          tableBills.set(table, nativeTableBill(table, bill.snapshot.totalMinor));
+      return { stopped: true };
+    }
     attempted.push(String(p.intentId));
     if (offline) throw Error("offline");
+    if (action === "apply") notices.push(notice);
     if (denied)
       throw Object.assign(Error("native rejected"), { definitive: true });
     const secret = sessions.get(String(p.sessionId));
@@ -150,6 +197,10 @@ before(async () => {
       "utf8",
     ),
   );
+  await db.$client.unsafe(
+    "CREATE TABLE restaurant_qr_menus(id uuid PRIMARY KEY,customer_id uuid,device_id uuid,public_token text UNIQUE,enabled boolean,revision int,document jsonb,table_tokens jsonb,last_seen_at timestamptz);" +
+      QR_VISITS_DDL,
+  );
   await app.register(tablePaymentRoutes, {
     payments,
     worker: false,
@@ -169,6 +220,10 @@ beforeEach(async () => {
   attempted.length = 0;
   sessions.clear();
   holds.clear();
+  tableBills.clear();
+  notices.length = 0;
+  tableOpens = tableStops = 0;
+  await db.$client.unsafe("TRUNCATE restaurant_qr_menus CASCADE");
 });
 after(async () => {
   await app.close();
@@ -602,4 +657,73 @@ test("offline settlement rotates fairly instead of starving later diners", async
   await payments.sweep();
   await payments.sweep();
   assert.equal(new Set(attempted).size, 16);
+});
+
+async function printedTable() {
+  const menu = randomUUID(),
+    pub = randomBytes(24).toString("hex"),
+    t1 = randomBytes(24).toString("hex"),
+    t2 = randomBytes(24).toString("hex");
+  await db.$client`INSERT INTO restaurant_qr_menus(id,customer_id,device_id,public_token,enabled,revision,document,table_tokens,last_seen_at) VALUES(${menu},${owner},${device},${pub},true,1,${JSON.stringify({ tables: [{ id: "table-1", label: "Masa 1" }, { id: "table-2", label: "Masa 2" }] })}::jsonb,${JSON.stringify({ "table-1": t1, "table-2": t2 })}::jsonb,now())`;
+  const visit = (t: string) => openQrVisit(db, menu, t).then((v) => v.token);
+  return { menu, pub, t1, t2, visit, path: (t: string) => "/public/qr/" + pub + "/" + t + "/pay" };
+}
+test("printed table QR opens that table's own bill; no visit, no bill, offline till and other tables refused", async () => {
+  const q = await printedTable();
+  tableBills.set("table-1", nativeTableBill("table-1"));
+  let r = await api("GET", q.path(q.t1));
+  assert.equal(r.statusCode, 200, r.body);
+  assert.deepEqual(r.json(), { available: true, online: true });
+  assert.equal((await api("POST", q.path(q.t1), {})).statusCode, 403);
+  const v1 = await q.visit(q.t1);
+  r = await api("POST", q.path(q.t1), {}, { "x-qr-session": v1 });
+  assert.equal(r.statusCode, 200, r.body);
+  const url = r.json().url;
+  assert.match(url, /^https:\/\/possistem\.az\/qr\/hesab\/[0-9a-f-]{36}\.[A-Za-z0-9_-]{43}\/$/);
+  assert.equal(r.body.includes(tableBills.get("table-1").secret), false);
+  r = await api("POST", q.path(q.t1), {}, { "x-qr-session": v1 });
+  assert.equal(r.json().url, url, "a second guest gets the same bill");
+  const view = await payments.view(url.split("/")[5]!);
+  assert.equal(view.snapshot.tableLabel, "Masa 1");
+  assert.equal(view.snapshot.tableId, "table-1");
+  // A visit of table 1 cannot open table 2, and table 2 has no open bill.
+  assert.equal((await api("POST", q.path(q.t2), {}, { "x-qr-session": v1 })).statusCode, 403);
+  r = await api("POST", q.path(q.t2), {}, { "x-qr-session": await q.visit(q.t2) });
+  assert.equal(r.statusCode, 409, r.body);
+  assert.match(r.json().error, /açıq hesab yoxdur/);
+  assert.equal((await api("POST", "/public/qr/" + q.pub + "/" + "c".repeat(48) + "/pay", {})).statusCode, 404);
+  await db.$client`UPDATE restaurant_qr_menus SET last_seen_at=now()-interval '5 minutes'`;
+  assert.deepEqual((await api("GET", q.path(q.t1))).json(), { available: true, online: false });
+  r = await api("POST", q.path(q.t1), {}, { "x-qr-session": v1 });
+  assert.equal(r.statusCode, 409);
+  assert.match(r.json().error, /oflayn/);
+  await db.$client`UPDATE restaurant_qr_menus SET last_seen_at=now()`;
+  enabled = false;
+  assert.equal((await api("GET", q.path(q.t1))).json().available, false);
+  assert.equal((await api("POST", q.path(q.t1), {}, { "x-qr-session": v1 })).statusCode, 503);
+  await db.$client`UPDATE restaurant_qr_menus SET enabled=false`;
+  assert.equal((await api("GET", q.path(q.t1))).statusCode, 404);
+});
+test("table QR payment notifies the till with table and amount; an expired link is stopped and reopened once", async () => {
+  const q = await printedTable();
+  tableBills.set("table-1", nativeTableBill("table-1", 2500));
+  const v = await q.visit(q.t1);
+  let r = await api("POST", q.path(q.t1), {}, { "x-qr-session": v });
+  assert.equal(r.statusCode, 200, r.body);
+  const first = r.json().url;
+  await db.$client`UPDATE restaurant_payment_bills SET expires_at=now()-interval '1 minute'`;
+  r = await api("POST", q.path(q.t1), {}, { "x-qr-session": v });
+  assert.equal(r.statusCode, 200, r.body);
+  assert.notEqual(r.json().url, first);
+  assert.equal(tableStops, 1);
+  const b = { token: r.json().url.split("/")[5]! };
+  const p = await checkout(b, { mode: "all" });
+  assert.equal((await callback(b, p)).statusCode, 200);
+  await payments.advance(p.id);
+  assert.equal(applies, 1);
+  // Callback and worker may both apply (idempotent, one payment); every notice names this table and amount,
+  // and the till shows it once per paymentId.
+  const mine = notices.filter((n) => n?.amountMinor === 2500);
+  assert.ok(mine.length >= 1);
+  for (const n of mine) assert.deepEqual(n, { tableLabel: "Masa 1", amountMinor: 2500 });
 });

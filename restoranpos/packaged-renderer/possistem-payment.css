@@ -1,0 +1,85 @@
+/* Checkout controls stay visible; receipt lines scroll inside their own panel. */
+.pm-payment{height:100%;min-height:0;display:flex;flex-direction:column;gap:16px;padding:18px 22px 22px!important;overflow:auto;background:#f2f5fa;color:#1c3656}
+.pm-payment-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-shrink:0}
+.pm-payment-identity{display:flex;align-items:center;gap:14px;min-width:0}
+.pm-payment-heading h1{margin:0;color:#142d4d;font-size:24px;font-weight:700;line-height:1.25}
+.pm-payment-heading p{margin:4px 0 0;color:#5c708b;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.pm-pay-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px}
+.pm-pay-icon .pm-image{width:28px!important;height:28px!important;object-fit:contain}
+.pm-pay-button{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-width:0;min-height:48px;padding:10px 14px;border:1px solid #c9d8eb;border-radius:8px;background:#fff;color:#365778;font:inherit;font-weight:600;font-size:13px;line-height:1.35;text-align:start;cursor:pointer}
+.pm-pay-button .pm-pay-icon{flex-basis:24px;width:24px;height:24px}.pm-pay-button .pm-image{width:24px!important;height:24px!important}
+.pm-pay-button.is-primary{background:#175cd3;border-color:#175cd3;color:#fff}
+.pm-payment-columns{display:grid;grid-template-columns:minmax(280px,.95fr) minmax(340px,1.05fr);gap:18px;flex:1;min-height:0;max-width:1200px;width:100%;margin:0 auto}
+.pm-pay-receipt,.pm-pay-checkout{display:flex;flex-direction:column;min-width:0;min-height:0;padding:20px;border:1px solid #d3dfed;border-radius:12px;background:#fff}
+.pm-pay-receipt>header{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid #e2e9f3}
+.pm-pay-receipt h2{flex:1;margin:0;font-size:17px;font-weight:700;line-height:1.4}
+.pm-pay-receipt>header>span:last-child{min-width:24px;padding:4px 7px;border-radius:6px;background:#f0f4f9;color:#59708d;text-align:center;font-size:12px}
+.pm-pay-items{flex:1;min-height:80px;overflow:auto;padding:8px 0;outline-offset:2px}
+.pm-pay-item{display:flex;align-items:flex-start;gap:9px;padding:12px 0;border-bottom:1px solid #edf1f7;line-height:1.45;font-size:13px}
+.pm-pay-item-qty{flex-shrink:0;color:#637893;font-size:12px;font-variant-numeric:tabular-nums}
+.pm-pay-item-name{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600;color:#2b4566}
+.pm-pay-item>strong{flex-shrink:0;font-size:13px;font-weight:600;color:#234a7c;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.pm-pay-summary{padding-top:12px;border-top:1px solid #dce6f2}
+.pm-pay-summary dl{display:grid;gap:8px;margin:0 0 16px;font-size:13px}
+.pm-pay-summary dl>div{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.pm-pay-summary dt{color:#5a718e}.pm-pay-summary dd{margin:0;color:#1e3e64;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.pm-pay-final-total{padding:13px 14px;border:1px solid #bed3f4;border-radius:9px;background:#f0f6ff}
+.pm-pay-final-total>label{display:block;margin-bottom:6px;color:#345c91;font-size:12px;font-weight:600}
+.pm-pay-final-input{display:flex;align-items:center;gap:8px;min-width:0}
+.pm-pay-final-input>input{flex:1;min-width:0;width:100%;height:48px;padding:4px 0;border:0;background:transparent;color:#173d77;font:inherit;font-size:30px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;direction:ltr;outline-offset:2px}
+.pm-pay-final-input>span{font-size:25px;font-weight:600;color:#345b8d}
+.pm-pay-apply{min-height:48px;padding:8px 12px;border:1px solid #175cd3;border-radius:7px;background:#175cd3;color:white;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pm-pay-apply:disabled{border-color:#b2c9ea;background:#e3edfb;color:#466a9b;cursor:default}
+.pm-pay-total-draft{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#315a92;margin-top:8px}
+.pm-pay-total-draft button{min-height:40px;padding:8px;border:0;background:transparent;color:#315a92;font:inherit;text-decoration:underline;cursor:pointer}
+.pm-pay-summary>.pm-pay-button{width:100%;margin-top:10px;justify-content:flex-start}
+.pm-pay-due{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding:18px;border-radius:10px;background:#edf4ff;color:#19477f}
+.pm-pay-due>div{display:grid;gap:5px}.pm-pay-due>div>span{font-size:13px;line-height:1.4;color:#4b6d99}
+.pm-pay-due strong{font-size:36px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.pm-pay-due .pm-pay-icon{flex-basis:48px;width:48px;height:48px}.pm-pay-due .pm-image{width:48px!important;height:48px!important}
+.pm-pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.pm-pay-methods>button{display:flex;align-items:center;gap:10px;min-width:0;min-height:64px;padding:12px 14px;border:1px solid #d3dfee;border-radius:9px;background:#fff;color:#4e6686;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.pm-pay-methods>button[aria-pressed=true]{border-color:#175cd3;background:#f0f6ff;color:#1653ab;box-shadow:inset 0 0 0 1px #175cd3}
+.pm-pay-method-check{display:grid;place-items:center;margin-inline-start:auto;width:20px;height:20px;border:1px solid #b7c8df;border-radius:50%;color:transparent;font-size:12px;flex-shrink:0}
+[aria-pressed=true]>.pm-pay-method-check{border-color:#175cd3;background:#175cd3;color:#fff}
+.pm-pay-field{display:grid;gap:7px;margin:0 0 12px;font-size:13px;line-height:1.45;color:#526b8d}
+.pm-pay-field input{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1px solid #c0d0e6;border-radius:8px;background:#fff;color:#163a68;font:inherit;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;direction:ltr}
+.pm-pay-money-input{display:flex;align-items:center;border:1px solid #c0d0e6;border-radius:8px;background:#fff;padding-inline-end:14px;color:#48678f}
+.pm-pay-money-input input{border:0;outline-offset:-3px}
+.pm-pay-quick{display:flex;gap:8px;margin-bottom:10px}
+.pm-pay-quick>button{flex:1;min-height:44px;padding:9px 7px;border:1px solid #d0def0;border-radius:7px;background:#f8fbff;color:#40618b;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pm-pay-change{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:13px;color:#5c718c}
+.pm-pay-change strong{font-size:18px;color:#244d80;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.pm-pay-submit-area{margin-top:auto;padding-top:14px}
+.pm-pay-submit{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:58px;padding:14px 18px;border:1px solid #175cd3;border-radius:9px;background:#175cd3;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.pm-pay-submit>strong{margin-inline-start:auto;font-size:18px;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.pm-pay-submit>span:last-child{font-size:22px;line-height:1}
+.pm-pay-submit:disabled{background:#93afd9;border-color:#93afd9;color:#fff;cursor:default}
+.pm-pay-other-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.pm-pay-other-actions .pm-pay-button{padding:9px 10px;font-size:12px}
+.pm-pay-qr{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:48px;margin:0;padding:4px 8px;border:1px solid #c9d8eb;border-radius:8px;background:white}
+.pm-pay-qr:disabled{opacity:.5}
+.pm-payment .ps-table-pay-entry{display:contents!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
+.pm-payment .ps-table-pay-open{min-height:40px;padding:5px;border:0;background:transparent;color:#365778;font-size:12px}
+.pm-pay-warning,.pm-pay-status{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:12px 16px;border:1px solid #e8ca87;border-radius:8px;background:#fff7e5;color:#805b11;font-size:13px;line-height:1.5}
+.pm-pay-warning button{min-height:40px;padding:8px 12px;border:1px solid #d5ba86;border-radius:6px;background:white;color:#805b11;font:inherit;cursor:pointer}
+.pm-pay-status{margin-top:10px}.pm-pay-status.is-success{border-color:#b9d6c7;background:#edf8f2;color:#246444}.pm-pay-status.is-danger{border-color:#e9b9be;background:#fff1f2;color:#a02938}
+.pm-pay-field-error{margin:8px 0 0;color:#a72a35;font-size:12px;line-height:1.5}
+.pm-pay-split-parts{display:flex;gap:8px;overflow:auto;margin:0 0 12px;padding-bottom:4px;min-height:52px}
+.pm-pay-split-parts>button{display:grid;gap:4px;flex:0 0 auto;min-height:48px;padding:8px 12px;border:1px solid #cad9ed;border-radius:7px;background:#fff;color:#32557e;font:inherit;font-size:12px;text-align:start;cursor:pointer}
+.pm-pay-split-parts>button[aria-pressed=true]{border-color:#175cd3;background:#eef5ff}
+.pm-pay-split-parts>button:disabled{opacity:.5;cursor:default}
+.pm-pay-history{display:grid;gap:10px;max-height:60dvh;overflow:auto}
+.pm-pay-history>div{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #d6e1ee;border-radius:8px}
+.pm-pay-history>div>span:nth-child(2){display:grid;flex:1;gap:4px;font-size:14px;min-width:0}.pm-pay-history small{font-size:12px;color:#617792}.pm-pay-history b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pm-pay-deposit{max-height:65dvh;overflow:auto}.pm-pay-deposit>section{margin:0!important;border:0!important;padding:0!important;background:transparent!important}
+.pm-pay-deposit .ps-ops-button{width:100%;min-height:48px;border:1px solid #175cd3;background:#175cd3;color:white;border-radius:8px}
+.pm-pay-partial{display:grid;gap:12px}
+.pm-pay-dialog{width:min(600px,calc(100vw - 32px))}.pm-pay-dialog.is-wide{width:min(760px,calc(100vw - 32px))}
+.pm-pay-dialog-subtitle{margin:0 0 16px;color:#58708e;font-size:13px;line-height:1.5}
+.pm-pay-dialog-footer{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid #dae4f1}
+.pm-payment :is(button,input):focus-visible{outline:3px solid #82b2fb;outline-offset:2px}
+.pm-payment button:disabled{cursor:default}
+@media(max-height:790px) and (min-width:901px){.pm-payment{gap:12px;padding:12px 16px 16px!important}.pm-pay-receipt,.pm-pay-checkout{padding:16px}.pm-pay-due{margin-bottom:12px;padding:12px 16px}.pm-pay-due strong{font-size:32px}.pm-pay-methods{margin-bottom:12px}.pm-pay-methods>button{min-height:56px;padding:8px 12px}.pm-pay-field{margin-bottom:8px}.pm-pay-quick{margin-bottom:4px}.pm-pay-change{padding:6px 0}.pm-pay-submit-area{padding-top:8px}.pm-pay-other-actions{margin-top:10px}.pm-pay-other-actions .pm-pay-button{min-height:44px;padding:7px 9px}}
+@media(max-width:900px){.pm-payment{height:auto;min-height:100%;padding:14px!important}.pm-payment-columns{grid-template-columns:1fr}.pm-pay-items{max-height:220px;flex:none}.pm-pay-receipt,.pm-pay-checkout{padding:16px}.pm-pay-submit-area{margin-top:10px}.pm-payment-heading{align-items:flex-start}.pm-payment-heading>.pm-pay-button{font-size:12px;padding:9px;max-width:145px}.pm-payment-identity{gap:10px}.pm-payment-identity>.pm-pay-button>span:last-child{display:none}.pm-payment-identity>.pm-pay-button{padding:10px}.pm-pay-final-input>input{font-size:28px}}
+@media(max-width:480px){.pm-payment-heading h1{font-size:21px}.pm-payment-heading p{font-size:11px}.pm-pay-receipt,.pm-pay-checkout{padding:12px}.pm-pay-methods>button{gap:8px;padding:10px;font-size:13px}.pm-pay-due strong{font-size:30px}.pm-pay-other-actions .pm-pay-icon{flex-basis:22px;width:22px;height:22px}.pm-pay-other-actions .pm-image{width:22px!important;height:22px!important}.pm-pay-history>div{flex-wrap:wrap}}

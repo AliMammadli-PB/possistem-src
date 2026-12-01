@@ -24,6 +24,7 @@ inline PrinterAssignments printerAssignments(const Json& input) {
    if(!seen.insert(role).second)continue;
    require(!result.roles.contains(role),"Bu rol üçün artıq printer seçilib");result.roles[role]=target;clean.push_back(role);
   }
+  require(!row.contains("beep")||row["beep"].is_boolean(),"Printer səs ayarı düzgün deyil");
   row["roles"]=clean;row["main"]=seen.contains("kitchen");
   // A till can also print selected dishes without becoming the main kitchen.
   if(seen.contains("kitchen")||row.value("kind",std::string())=="kitchen")row["kind"]="kitchen";

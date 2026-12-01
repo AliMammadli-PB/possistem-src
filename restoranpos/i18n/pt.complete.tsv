@@ -1,0 +1,3727 @@
+0	 selecionado
+1	+ Adicionar do estoque
+2	+ Criar menu
+3	+ Novo pedido
+4	+ Subcategoria
+5	0 = automático (pelas colunas)
+6	0 = automático. Use as especificações da impressora para largura e DPI exatos.
+7	0 = automático; 26–32 para leitura
+8	1. Escolha onde a impressora é usada e depois pesquise
+9	32h00 AzN
+10	Código de 4 dígitos
+11	: nova subcategoria
+12	Há uma nova atualização — abra Configurações
+13	É necessário um motivo
+14	É preciso uma licença válida antes de entrar. Sua conta de e-mail tem o período de teste; uma chave de ativação/API substitui o fim do teste pela validade da chave.
+15	Aceito
+16	Acesso
+17	Permissão de acesso necessária
+18	Conta e detalhes
+19	Conta e dados do restaurante
+20	Conta temporariamente bloqueada
+21	Ação
+22	A ação falhou
+23	Ações
+24	Ativar
+25	Ativar este terminal
+26	Chave de ativação
+27	A chave de ativação é obrigatória
+28	Ativo
+29	Equipe ativa
+30	Adicionar
+31	Adicionar área
+32	Adicione pelo menos uma forma de pagamento
+33	Adicione andares e mesas, renomeie ou remova.
+34	Adicione comidas e bebidas, altere preços e associe opções.
+35	Adicionar grupo
+36	Adicionar opção
+37	Adicione ou remova garçons. Os dados ficam no banco local deste computador.
+38	Adicionar funcionário
+39	Adicionar mesa
+40	Adicionar forma de pagamento
+41	Depósito adicional
+42	Endereço
+43	Ajuste
+44	Admin
+45	PIN de administrador
+46	Nome do admin (cabeçalho da mensagem)
+47	Administração
+48	Administrador
+49	Avançado (destino manual)
+50	Alertas: avise-me quando o caixa ficar offline
+51	Todas as ações
+52	Todas as áreas
+53	Todas as filiais
+54	Todos os caixas
+55	Todos os tipos
+56	Números permitidos
+57	Valor
+58	Valor (₼)
+59	O valor é obrigatório
+60	Uma chave de ativação substitui o período de teste pela validade da chave.
+61	Um fim antes do início cobre a noite (ex.: 22:00 – 02:00).
+62	Um atendente entrou.
+63	Idioma, tela e toque
+64	Serviço do aplicativo
+65	Aplicar desconto
+66	Aplicar tamanho
+67	Aprovado
+68	Nome da área
+69	Áreas / andares
+70	Peça números ao bot
+71	Consultar o terminal
+72	Assistente
+73	Auditoria
+74	Registro de auditoria
+75	Auto
+76	Disponível
+77	Saldo disponível
+78	Mesa livre
+79	Ticket médio
+80	Voltar
+81	Voltar à gestão
+82	Servidor indisponível — aguardando recuperação automática
+83	Backup
+84	Backup criado
+85	Backups
+86	Depósito bancário
+87	Conta entregue
+88	Conta impressa
+89	Conta dividida
+90	Impedimentos
+91	Endereço da filial
+92	Código da filial
+93	Nome da filial
+94	Telefone da filial
+95	Despachar
+96	Dia de operação
+97	Dia fechado; cupom Z enviado, dados mantidos
+98	Por hora
+99	Arquivo CSV salvo
+100	Calcular
+101	Cancelar
+102	Cartão
+103	Recebimentos em cartão hoje
+104	Cuidado: isso permite alterar preços pelo WhatsApp. Cada alteração pede um código e fica no histórico de preços.
+105	Carrinho
+106	O carrinho está vazio
+107	Dinheiro
+108	Contas de caixa
+109	Dinheiro adicionado fora das vendas.
+110	Dinheiro do proprietário
+111	Entrada de dinheiro
+112	Movimentações de dinheiro
+113	Saída de dinheiro
+114	Reembolsos em dinheiro
+115	Vendas em dinheiro
+116	Dinheiro retirado, não é despesa.
+117	Caixa, documentos e relatórios
+118	Caixa
+119	Desconto do caixa
+120	Categorias
+121	Alterar
+122	Mudar posição
+123	Mudar status
+124	Mudar de mesa
+125	Mudar a tela e o idioma
+126	Alterações: preço e esgotado
+127	Procurar e instalar uma nova versão
+128	Procurar atualizações
+129	Verificar chave
+130	Verifique as configurações de impressão
+131	Verifique a quantidade. A perda não pode exceder o estoque.
+132	Verificando dispositivos…
+133	Procurando atualizações…
+134	Escolher
+135	Escolher conta
+136	Escolha seu perfil para iniciar o turno.
+137	Remover desconto
+138	Limpar busca
+139	Fechar
+140	Fechar Z
+141	Fechar pedido
+142	Fecha o dia e zera a gaveta. Os registros X/Z completos ficam no banco local.
+143	Fecha o dia; o histórico fica no banco
+144	Recolher
+145	Colunas
+146	Compacto
+147	Confirmar
+148	Conecte uma impressora e escolha sua função
+149	Conectar dispositivos
+150	Erro de conexão
+151	Copiado para o pen drive: 
+152	Copiar para o pen drive
+153	Não foi possível ler a lista de impressoras
+154	Quantidade
+155	Pessoas
+156	Criar backup
+157	Criar campanha
+158	Moeda
+159	Saldo atual
+160	Total atual das mesas abertas
+161	Versão atual: {version}
+162	Tamanho personalizado
+163	Tamanho personalizado (mm)
+164	Conta do cliente
+165	Conta impressa; o pedido continua aberto
+166	E-mail do cliente
+167	Gestão diária
+168	Trabalho diário e configurações do aplicativo
+169	Zona de perigo
+170	Painel
+171	Banco zerado — reinicie o aplicativo
+172	Data
+173	Data / hora
+174	Vendas do dia
+175	Pagamento de dívida
+176	Recusado
+177	Excluir
+178	Excluir local
+179	Excluir o local? Mova antes os caixas e o estoque vinculados. O histórico é mantido.
+180	Excluir selecionados
+181	Excluir o caixa? Feche antes o turno e transfira o saldo. O histórico é mantido.
+182	Excluir esta área? As mesas dela também serão arquivadas.
+183	Excluir esta categoria?
+184	Excluir este local? O histórico é mantido. Mova antes os caixas e o estoque vinculados.
+185	Excluir este produto?
+186	Excluir esta mesa?
+187	Excluído
+188	Entrega
+189	Depósito
+190	O depósito deve ser zero ou maior
+191	Depósito atualizado
+192	Descreva o problema — a equipe de suporte da possistem responderá. O estado deste caixa é enviado automaticamente.
+193	Detalhes
+194	Configurações do dispositivo e do sistema deste caixa — catálogo, equipe e relatórios ficam em Admin.
+195	Dispositivo, segurança e preferências
+196	Dispositivos encontrados
+197	Diagnóstico
+198	Desconto
+199	Desconto aplicado
+200	Desconto removido
+201	Tela e idioma
+202	Tela e idioma
+203	Configurações de tela aplicadas
+204	Tamanho da tela
+205	Correção de documento
+206	Concluído
+207	Baixar CSV
+208	Baixar e abrir
+209	Baixando atualização
+210	Baixando… {percent}%
+211	Rascunho
+212	Gaveta
+213	A pagar
+214	E-caixa e bônus
+215	Cada conta tem suas próprias mesas, preços e relatórios X/Z. Saia aqui antes de entrar como outro restaurante.
+216	Editar
+217	Editar categorias
+218	Editar local
+219	Editar produto
+220	Editar área
+221	E-mail
+222	Funcionário
+223	Informe produto, quantidade e preço válidos em cada linha
+224	Informe um motivo
+225	Informe um valor positivo válido
+226	Informe um destino válido
+227	Informe o telefone com o código do país
+228	Digite seu PIN
+229	Digite seu PIN pessoal.
+230	Entidade
+231	Erro
+232	Cada seção de que precisa está a um toque.
+233	Tudo para seus clientes
+234	Tudo o que foi registrado depois deste backup será descartado.
+235	Exemplo: 994501234567 — sem zero inicial, sem +
+236	Dinheiro esperado
+237	Despesa
+238	Expirado
+239	Expira
+240	Exportar .cposreq
+241	Exportar CSV
+242	Exporte uma solicitação .cposreq para o painel de controle e depois importe o arquivo .cposlic assinado.
+243	Menos colunas = letras maiores (40 recomendado para 80 mm)
+244	Menos colunas = letras maiores. 40 é recomendado para 80 mm.
+245	Números: mesas, vendas, status, busca de produtos
+246	Arquivo salvo
+247	Arquivo salvo em:
+248	Finanças
+249	Finanças e relatórios
+250	Encontrar uma seção
+251	Encontrar uma seção…
+252	Encontrar impressora
+253	Encontrar a impressora automaticamente
+254	Planta do salão
+255	Altura da fonte (px)
+256	Largura da fonte (px)
+257	Livre
+258	De
+259	Detalhe completo
+260	Nome completo
+261	Tela cheia
+262	Campanhas de brindes
+263	Brindes
+264	Entregue ao proprietário
+265	Ir para as mesas
+266	Período de carência
+267	Vendas brutas
+268	Cliente sentado
+269	Serviços ao cliente
+270	Pessoas
+271	Verificação de saúde
+272	Altura (px)
+273	Ajuda
+274	Foto oculta em {count} produtos
+275	Ocultar
+276	Ocultar todas as fotos
+277	Ocultar foto
+278	Segurar
+279	Hora
+280	Quantas partes?
+281	Se o bot não responder, comece aqui.
+282	Se a impressora escolhida não responder, o sistema tenta os outros dispositivos. Os cupons saem mesmo se a impressora mudar de porta USB.
+283	Importar .cposlic
+284	Inativo
+285	PIN incorreto
+286	Instalação
+287	Versão instalada
+288	Integrações
+289	Cupom intermediário: dinheiro / cartão / total (gaveta não zerada)
+290	Relatório intermediário desde o último Z. Imprime dinheiro, cartão e total. Não zera a gaveta.
+291	E-mail ou senha inválidos
+292	Estoque e compras
+293	Não foi possível carregar os dados de estoque
+294	Item criado, mas sem id
+295	Itens movidos
+296	Tipo
+297	Cozinha
+298	Tela da cozinha
+299	Idioma
+300	Idioma e tela
+301	Últimos 14 dias
+302	Última mensagem recebida
+303	Última mensagem enviada
+304	Modo de disposição
+305	Deixar o bot responder a comandos
+306	Licença
+307	ID da licença
+308	Licença ativada
+309	Vincular ao menu
+310	Vinculado ao menu
+311	Ativo
+312	Suporte ao vivo
+313	Carregar de arquivo (pen drive)
+314	Carregando dados…
+315	Carregando…
+316	Acesso POS local e seguro
+317	Locais
+318	Logo, QR e papel
+319	Logo, QR, cabeçalho e layout do papel
+320	Logs e serviço POS
+321	GESTÃO
+322	Gerencie sua equipe, funções e permissões de acesso.
+323	Gestão
+324	Páginas de gestão e relatórios
+325	Seções de gestão
+326	Gerente
+327	PIN de gerente / admin
+328	PIN do gerente
+329	Marcar como aprovado
+330	Marcar como recusado
+331	Menu
+332	Menu e estoque
+333	Menu e códigos das mesas
+334	Conteúdo do menu
+335	Menu, códigos das mesas e modelos 3D
+336	Menu, equipe e trabalho diário
+337	Juntar
+338	Juntar mesas
+339	Modelo de mensagem
+340	Pedido mín.
+341	Pagamento misto
+342	Nome da opção
+343	Opções
+344	Entradas
+345	Movimentações de dinheiro
+346	Saídas
+347	Dinheiro recebido entre os horários escolhidos, contado pelo horário do pagamento.
+348	Monitor: {width}×{height}
+349	Mais ações
+350	Troco da manhã
+351	Mover
+352	Mover para baixo
+353	Mover itens
+354	Mover selecionados
+355	Mover selecionados →
+356	Mover para cima
+357	Movido
+358	Movimentações
+359	Nome
+360	O nome é obrigatório
+361	Requer verificação
+362	Vendas líquidas
+363	Nova categoria
+364	Nova entrega
+365	Novo grupo de opções
+366	Nova movimentação
+367	Novo produto
+368	Nova compra
+369	Nova reserva
+370	Linhas novas precisam de nome, quantidade e preço
+371	Novo fornecedor
+372	Novo total
+373	O novo total não pode ser menor que o valor já pago
+374	Não
+375	Ainda não há contas. Crie um caixa, banco ou tesouraria com «Nova conta».
+376	Nenhum funcionário ativo
+377	Nenhuma comanda ativa
+378	Nenhuma área encontrada
+379	Nenhum backup
+380	Nenhuma campanha
+381	Nenhum dispositivo encontrado — verifique o cabo, o driver e a rede
+382	Nenhum registro
+383	Sem local
+384	Nenhuma seção corresponde. Tente outra palavra.
+385	Ainda não há mensagens. Descreva seu problema.
+386	Nenhuma movimentação
+387	Nenhuma movimentação neste período
+388	Nenhum dia aberto
+389	Nenhum pedido aberto
+390	Sem permissão para criar itens de estoque
+391	Sem permissão para editar receitas
+392	Nenhuma impressora soltou papel — verifique o cabo USB, a energia e se a impressora de rede está nesta rede
+393	Nenhuma impressora selecionada
+394	Nenhum produto
+395	Sem resposta
+396	Nenhum resultado
+397	Ainda não há vendas. Comece o turno pela planta do salão.
+398	Nenhuma seção encontrada
+399	Nenhuma seção foi atribuída a esta conta.
+400	Nenhuma mesa serve para esta operação
+401	Nenhuma mesa nesta área
+402	Nenhum pagamento pendente
+403	Normal
+404	Não pronto para Z
+405	Ainda não usado
+406	Observação
+407	Observação / documento
+408	Nada para mover
+409	Ocupada
+410	Ativação offline
+411	No primeiro uso, digite o e-mail e a senha fornecidos pelo superadmin. Isso ativa a licença.
+412	No telefone: WhatsApp → Aparelhos conectados → Conectar um aparelho
+413	Só estes números podem dar comandos ao bot. Os outros não recebem resposta e você é avisado. Um número digitado também é adicionado ao tocar em Salvar.
+414	Aberto
+415	Conta aberta
+416	Abrir logs
+417	Abra os logs ou reinicie o serviço POS se necessário.
+418	Abrir pedido
+419	Pedidos abertos
+420	Abrir parte
+421	Abrir caixas
+422	Abrir transferência
+423	Saldo inicial
+424	Horário de funcionamento
+425	Opções
+426	Pedido
+427	Pedindo
+428	Outro
+429	Outros idiomas / detalhes
+430	PIN
+431	PIN (4 dígitos)
+432	Código PIN
+433	PIN obrigatório
+434	Página
+435	Pago
+436	Pedidos pagos
+437	O papel saiu
+438	O papel deve ter 40–120 mm; verifique DPI e colunas
+439	Tamanho do papel
+440	Largura do papel
+441	Largura do papel (mm)
+442	Senha
+443	Pagar
+444	Pagar misto
+445	Pagar agora
+446	Pagar esta parte
+447	Pagamento
+448	Documentos de pagamento
+449	Formas de pagamento
+450	Não foi possível abrir a tela de pagamento
+451	Pessoas e serviço
+452	Fechamento do período
+453	Abertura do período
+454	Relatório do período enviado à impressora
+455	Telefone
+456	Foto oculta — o cartão mostra texto
+457	Foto exibida novamente
+458	Escolha tamanho de janela e escala para monitores menores
+459	Aguarde e tente novamente
+460	Conecte a impressora de cupons via USB e toque aqui — não é preciso saber o modelo. Cada dispositivo encontrado imprime um teste curto e é escolhido o que solta papel.
+461	Preparando
+462	Escala da prévia
+463	Preço
+464	O preço é obrigatório
+465	Imprimir
+466	Imprimir cupom
+467	Largura imprimível (pontos)
+468	A largura imprimível e as colunas não cabem no papel
+469	Impresso
+470	Impressora
+471	Impressora escolhida: {name}
+472	Configuração da impressora
+473	Configurações da impressora salvas
+474	Configuração de impressora
+475	Destino da impressora salvo
+476	Impressoras
+477	Imprimindo a conta…
+478	Imprimindo cupom…
+479	Imprime a conta atual; a mesa e o pedido continuam abertos
+480	Produtos
+481	Produtos, compras e parceiros
+482	Produtos, receitas e estoque
+483	Compras e vendas
+484	Pedidos QR
+485	Pedidos QR e 3D
+486	QR pronto — escaneie com o telefone
+487	Qtd
+488	Na fila
+489	RESET
+490	Raster
+491	Pronto
+492	Pronto para Z
+493	Motivo
+494	O motivo é obrigatório
+495	Cupom
+496	Densidade do cupom
+497	Cabeçalho do cupom e conta
+498	Logo do cupom, papel e QR
+499	Prévia do cupom
+500	Falha na impressão — verifique a impressora
+501	Cupom impresso
+502	Impressora de cupons
+503	Impressora de cupons e papel
+504	Configurações do cupom
+505	Cupom a imprimir
+506	Os cupons são impressos automaticamente via ESC/POS após o pagamento
+507	Comandos recentes
+508	Telefone do destinatário (com código do país)
+509	Conciliar
+510	Conciliação
+511	Reduzir animações
+512	Atualizar lista
+513	Reembolso
+514	Valor do reembolso
+515	Reembolsado
+516	Reembolsos
+517	Lembrar de mim
+518	Remover
+519	Remover número
+520	Remover {name}?
+521	Renomear
+522	Renomear categoria
+523	Modo de impressão
+524	Relatórios
+525	Relatórios: relatório X, relatório Z (Z pede um código)
+526	Solicitação exportada
+527	Obrigatório
+528	Reservada
+529	Zerar todo o banco de dados
+530	Zera os dados operacionais. Não pode ser desfeito.
+531	Reiniciar e instalar
+532	Reiniciar o núcleo
+533	Restaurante
+534	POS de restaurante
+535	Conta do restaurante
+536	Dados do restaurante
+537	Dados do restaurante salvos
+538	Nome do restaurante
+539	O nome do restaurante não pode ficar vazio
+540	Acesso do restaurante
+541	Restaurante, impressoras e dispositivos
+542	Restaurar
+543	Restauração concluída — reinicie o aplicativo
+544	Restaurar do backup
+545	Tentar novamente
+546	Tente novamente ou volte à gestão. Se continuar, envie o log de Diagnóstico ao suporte.
+547	Devoluções
+548	Receitas, pagamentos e controle
+549	Administre seu restaurante com facilidade
+550	RESULTADOS DA BUSCA
+551	SEÇÕES
+552	SEÇÃO SELECIONADA
+553	Salário
+554	Recebimento de venda
+555	Recebimentos de vendas hoje
+556	Vendas, reembolsos, transferências, salários e outras entradas e saídas.
+557	Pedido de exemplo · prévia legível
+558	Salvar
+559	Salvar configurações do WhatsApp
+560	Salvar depósito
+561	Salvar configurações de impressão
+562	Salvo, mas a lista não foi atualizada
+563	Salvando…
+564	Escaneie o QR primeiro — sem vínculo nada é enviado
+565	Escaneie o QR com seu telefone — o bot entra no ar e os relatórios X/Z vão para o WhatsApp automaticamente. Cada restaurante vincula aqui seu próprio número.
+566	Esquemas: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Escala da tela
+568	Buscar
+569	Buscar novamente
+570	Buscar automaticamente ao imprimir
+571	Buscar observação, tipo ou funcionário
+572	Resultados da busca
+573	Buscando…
+574	Lugares
+575	Seções
+576	Selecionar
+577	Escolha uma categoria
+578	Selecionar tudo
+579	Escolha uma área primeiro
+580	Escolha uma área para reorganizar as mesas.
+581	Selecione pelo menos um item
+582	Escolher funcionário
+583	Escolher a mesa de destino
+584	Período escolhido
+585	Enviar
+586	Enviar WhatsApp com os relatórios X/Z
+587	Enviar mensagem de teste
+588	Enviar para a cozinha
+589	Enviando…
+590	Enviado
+591	Banco de dados do servidor
+592	Serviço
+593	Configurações
+594	Seção de configurações
+595	Turno · X/Z
+596	Mostrar QR do WhatsApp
+597	Mostrar um novo QR (outro número)
+598	Mostrar tudo
+599	Mostrar foto
+600	Mostrando os primeiros 5.000 movimentos. Escolha um período mais curto.
+601	Mostrando a foto nos produtos {count}
+602	Margem lateral (px)
+603	Entrar
+604	sair
+605	Sair da conta
+606	Sair desta conta? O próximo login abre os próprios dados dessa conta.
+607	Conectado
+608	Simular tempo limite
+609	Tamanho, zoom, idioma e movimento
+610	Vendido
+611	Dividir
+612	Dividir igualmente
+613	Dividir a conta
+614	Funcionários
+615	Equipe adicionada
+616	Login da equipe
+617	Pessoal, mesas e entrega
+618	Iniciar um novo pedido
+619	Comece seu turno com acesso seguro
+620	Status
+621	Status alterado
+622	Legenda
+623	Subtotal
+624	Supervisor
+625	Pagamento do fornecedor
+626	Apoiar
+627	Trocar
+628	Trocar tabelas
+629	Trocar de conta
+630	Trocar de equipe
+631	Sincronizar
+632	Sistema
+633	Mesa
+634	Administrador de mesa
+635	Nome da tabela
+636	O nome da tabela é obrigatório
+637	Posição da mesa
+638	Posição da mesa salva
+639	Estado da tabela
+640	Status da tabela
+641	Transferência de mesa
+642	Tabela {label}
+643	Tabelas
+644	Toque em uma mesa e escolha o que deseja fazer.
+645	Toque em uma célula vazia ou desloque uma célula com as setas.
+646	Alvo
+647	Sequência de destino
+648	ID fiscal
+649	Licitado
+650	O valor oferecido é menor que o pagamento
+651	terminal
+652	Terminal…
+653	Mensagem de teste enviada → {phone}
+654	Impressão de teste
+655	Falha no teste de impressão: {error}
+656	A impressão de teste vai para o dispositivo selecionado – uma página de teste completa deve sair
+657	Não foi possível enviar o recibo do teste. Verifique a conexão e tente a próxima impressora.
+658	Recibo de teste impresso: {target}
+659	Texto
+660	Envie «X REPORT», «TABLES» ou «SALES» do seu telefone e o bot responde. "HELP" lista todos os comandos.
+661	O núcleo do PDV está ocupado - aguardando um trabalho de impressão, aguarde
+662	O QR é atualizado a cada 20 segundos – mantenha-o aberto
+663	O valor supera o saldo atual.
+664	O valor está acima do saldo atual.
+665	O aplicativo será reiniciado durante a instalação.
+666	O arquivo de backup está faltando
+667	O depósito é adicionado ao total. Por exemplo, 34 + 6 = 40 AZN.
+668	O arquivo copiado para a unidade flash não está criptografado – mantenha a unidade segura. O banco de dados atual é mantido de lado antes do carregamento.
+669	O nome e os dados de contato impressos na parte superior de cada recibo.
+670	A impressora não está conectada. O recibo fica na fila e é impresso quando a impressora volta.
+671	A opção mais segura: pergunta ao próprio terminal o que aconteceu
+672	A sessão reside no servidor, portanto, os alertas de relatório continuam funcionando enquanto a caixa registradora está desligada.
+673	A string de destino não pode estar vazia
+674	O terminal ainda não consegue responder – tente novamente mais tarde
+675	Não há outra conta ativa. Crie uma conta em contas Cash. Seu saldo é retido.
+676	Este número do WhatsApp está vinculado a outro restaurante. Cada restaurante precisa de seu próprio número – caso contrário, os dois bots responderão a mesma mensagem.
+677	Esta ação precisa de um PIN de administrador
+678	Isso fecha o dia útil e imprime o relatório Z. Continuar?
+679	Esta versão mais antiga do PDV omite as vendas. Atualize-o para ver todos os movimentos.
+680	Esta seção não pôde abrir
+681	Até no servidor
+682	Tempo
+683	Tempo restante
+684	Dica
+685	Pontas
+686	Para
+687	Para pagar
+688	Hoje entra/sai
+689	Vendas hoje
+690	Principais produtos
+691	Total
+692	Total de recebimentos de cartão
+693	Receitas totais
+694	Vendas totais
+695	Total de receitas de vendas
+696	Os totais cobrem todos os movimentos no período selecionado. A pesquisa filtra apenas a lista.
+697	Troca
+698	Transferir
+699	Transferir tudo
+700	Transferência entre contas
+701	Transferência não disponível
+702	Transferindo…
+703	As transferências usam o saldo atual. As receitas de vendas não são fundos ou lucros restantes.
+704	A avaliação expirou – insira uma chave de ativação
+705	Período de teste: ilimitado/sem data de término
+706	Período de teste: {plan} — até {until} ({days} dias restantes)
+707	Experimente um termo de pesquisa diferente.
+708	Tente novamente
+709	Experimente: receitas, impressoras…
+710	Desativar isso mantém o link, mas interrompe as mensagens
+711	Tipo
+712	Digite RESET primeiro
+713	Digite RESET para confirmar
+714	Digite seu nome
+715	Normalmente 58 ou 80; insira qualquer mm que você precisar
+716	Escala da IU
+717	Desconhecido
+718	Desvincular WhatsApp
+719	Os pagamentos não resolvidos permanecem
+720	Até 10 números extras
+721	Atualização disponível: {version}
+722	Atualizar controles
+723	Atualização baixada – clique para instalar
+724	Erro de atualização
+725	Atualização pronta: {version}
+726	Atualizações
+727	As atualizações funcionam no aplicativo instalado.
+728	Atualizações, WhatsApp, registros
+729	Uso
+730	Use 75–85% em telas pequenas para que os controles caibam
+731	CUBA
+732	Válido
+733	Variáveis: {admin} · {title} · {body}
+734	Verificação
+735	Verificando acesso…
+736	Impressora virtual — sem saída de papel
+737	Vazio
+738	Garçom
+739	Garçom removido
+740	Esperando
+741	Aguardando o QR…
+742	Bem-vindo
+743	O que está acontecendo?
+744	WhatsApp
+745	Bot de alerta do WhatsApp
+746	bot do WhatsApp
+747	WhatsApp já está vinculado
+748	WhatsApp vinculado – o bot está ativo
+749	Sessão WhatsApp
+750	Configurações do WhatsApp salvas
+751	WhatsApp desvinculado
+752	Quais comandos são permitidos
+753	Para qual tabela os itens do {label} devem ser movidos?
+754	Para qual mesa a fatura do {label} deve ir? Escolher uma mesa ocupada troca as duas notas.
+755	Em qual tabela o pedido no {label} deve ser mesclado?
+756	Dia inteiro
+757	Largo
+758	Largura (px)
+759	Relatório X
+760	Relatório X criado e enviado para impressora
+761	Resultado do relatório X
+762	Sim
+763	Sim, restaurar
+764	Você
+765	Você está atualizado
+766	Você também pode usar as teclas numéricas
+767	Z Fechar
+768	equipe ativa
+769	aparece off-line
+770	colunas
+771	conectando…
+772	conexão caiu
+773	pontos
+774	por exemplo sem ervas, maionese extra
+775	por exemplo digite 280 em vez de 287 – o desconto é calculado para você
+776	saudável
+777	vinculado – o bot está ativo
+778	número principal
+779	movimentos de dinheiro
+780	nunca
+781	nunca registrado
+782	não configurado – comandos de bot não podem ser executados
+783	não vinculado
+784	agora
+785	pago
+786	possistem
+787	servidor não reportou — atualize a API de controle
+788	tabelas
+789	não salvo
+790	aguardando digitalização
+791	Dispositivo(s) {count} encontrados
+792	{days}d {hours}h
+793	{from} → {to}
+794	{from} ⇄ {to}
+795	Pedidos {orders} · Pagamentos {payments} · Dias úteis {days} serão perdidos
+796	< Gerenciamento
+797	\nCliente: 
+798	 (este computador)
+799	 (todos os locais)
+800	 (todos: 
+801	 (funcionário)
+802	 (vazio)
+803	 (preço de localização)
+804	 (não confirmado)
+805	 Não contado 
+806	 Os itens que não foram contados permanecem inalterados.
+807	 Você pode tentar novamente.
+808	 insira um número neste intervalo
+809	 código de barras não encontrado
+810	 cobrar sua dívida e fechar
+811	 cobrado em sua dívida
+812	 retornou uma resposta inválida. Atualize o PDV.
+813	 dias
+814	 dias 
+815	 dias restantes
+816	 você não tem permissão.
+817	 você não tem permissão. Pergunte ao gerente.
+818	 dentro de
+819	 funcionário
+820	 é retirado do caixa.
+821	 registrada como dívida do transportador
+822	 é registrado como dívida do transportador; retire-o no correio em Delivery à noite.
+823	 itens (por preço de compra)
+824	 itens (valor faltante)
+825	 itens contados
+826	 itens carregados
+827	 os detalhes do item foram copiados. Edite e salve — um novo item será criado. Dois itens não podem compartilhar um código de barras.
+828	 item do cardápio · 
+829	 produto
+830	 produtos movidos
+831	 produtos não movidos
+832	 produtos excluídos
+833	 produtos – excluir?
+834	 produtos não foram adicionados. 
+835	 o lote expira em 3 dias (
+836	 lote está sob verificação de qualidade
+837	 porções
+838	 impressora e finalidades de impressão salvas
+839	 impressora salva
+840	 fatura
+841	 horas restantes
+842	 oferta
+843	 selecionado · 
+844	 ordem · 
+845	 não excluído
+846	 - excluir? Os itens voltam para o estoque e o valor é debitado novamente da dívida.
+847	 - excluir? Os itens saem do estoque e o valor é retirado da dívida do fornecedor.
+848	 fornecedor
+849	 é adicionado à dívida do fornecedor.
+850	 impressora
+851	 atualizado
+852	 · Já aqui
+853	 · Receita pronta
+854	 · a conta está acima do depósito, nada adicionado
+855	 · opcional
+856	 · retornou 
+857	 · recebido 
+858	 · ordem 
+859	 · carregado 
+860	 · Escolha um tamanho
+861	 · tamanho (cm)
+862	 · no máximo 
+863	 pagamento · 
+864	 produto excluído
+865	 produtos – excluir?
+866	 não foi possível mover os produtos
+867	 produtos movidos
+868	 peças
+869	 peças (sem custo)
+870	 - dinheiro hoje 
+871	 - correção
+872	 - produtos prontos
+873	 — o estoque é escasso para os pratos vendidos; registrar um recibo.
+874	 - fixar a data de validade
+875	 - mover
+876	 - pagamento
+877	 - escolha um tamanho
+878	 ✓ confirmado
+879	) - retirado de uso
+888	+ Adicione um produto pronto
+889	+ Adicionar impressora
+890	+ Linha
+891	+ Nova compra
+894	Entre 1 e 
+895	1. Escolha os ingredientes
+896	2. Quantidade por porção
+897	Expira em 3 dias
+898	Gerenciar modelos 3D no site
+899	: a quantidade não é válida
+900	: insira um preço válido
+901	: no máximo 
+903	O PIN fica bloqueado até que uma assinatura ou uso gratuito concedido pelo administrador esteja ativo.
+904	Nenhuma resposta de assinatura recebida; Não estou adivinhando o vencimento.
+905	Não foi possível abrir os detalhes da assinatura. Verifique-os na página Conta e pagamento.
+906	Verifique sua conexão e tente novamente.
+907	O acesso PIN requer uma assinatura ativa ou concessão de acesso de administrador.
+908	Nome (por exemplo, tomate)
+909	Nome/motivo
+910	Nome ou código de barras
+911	Nome ou telefone
+912	Pesquise por nome, código de barras ou SKU…
+913	Um administrador deve atribuir o PDV do restaurante. Pagar por outro PDV não desbloqueia este.
+914	Permissão de administrador
+915	Digite o nome
+916	Status de ativação e licença
+917	Máscara de sub-rede
+918	A subcategoria não foi criada
+919	Nome da subcategoria
+920	Digite o nome da subcategoria.
+921	Máscara de sub-rede
+922	Compras
+923	Valor recebido (₼)
+924	Fracassado
+925	Comprar
+926	Compra (a crédito)
+927	Compra (₼)
+928	Valor de compra
+929	Pagar uma fatura de compra
+930	Volume de compra
+931	Faturas de compra
+932	Faturas de compra e devoluções, por localização. As dívidas estão sob Sócios.
+933	Faturas de compra, devoluções, localização de lojas
+934	Fatura de compra recebida
+935	A fatura de compra não foi criada.
+936	Excluir faturas de compra e devoluções de compra
+937	Editar faturas de compra e devoluções de compra
+938	Preço de compra (custo, ₼)
+939	Preço de compra (₼)
+940	Preparar pedidos de compra e receber mercadorias.
+941	Os preços de compra e venda devem ser números válidos
+942	Compra criada
+943	Comprar: 
+944	Editar compra
+945	Compras
+946	Excluir compra
+948	Principais e subcategorias
+949	Item de estoque
+950	Saldo de estoque
+951	Escolha uma loja.
+952	Lista de estoque
+953	Alterar linha de estoque
+954	Estoque e inventário
+955	Cartões de estoque e ingredientes
+956	Crie e edite estoque e ingredientes
+957	Ingrediente de estoque
+958	Carregar em estoque
+959	Carregado em estoque
+960	Preço do lote mais antigo ainda em estoque
+961	Transferência entre lojas
+962	Lojista
+963	O valor do estoque não pôde ser lido.
+964	Cobertura da loja
+966	Para descartar (expirado)
+967	Ver o registro de auditoria
+968	Sugestões automáticas (
+969	Pesquisa: código de barras / nome / preço / PLU
+970	Pesquisar: item/lote/fornecedor
+971	Pesquisa: fatura nº. / fornecedor / nota
+972	Pesquisa: motivo/nota/até
+973	Pesquisa: motivo/nota/não.
+974	Buscar
+975	Salário mensal (₼)
+976	Salário mensal
+977	Salário mensal (₼)
+978	Dispositivos POS da mesma empresa compartilham dados automaticamente enquanto estão online. A última atualização é mostrada em cada filial.
+979	Azerbaijão
+980	O endereço muda sempre que as chaves mudam; insira o novo no painel do Epoint.
+981	Descrição
+982	Aberto
+983	Abertura…
+984	Abertura…
+985	Aberto
+986	Chave pública
+987	A chave pública é a letra “i” seguida de dígitos (por exemplo, i000000001). Copie-o exatamente do painel do Epoint.
+988	Conta aberta
+989	Contagem aberta
+990	Descrição
+991	Nenhuma impressora de rede (LAN) foi encontrada.
+992	Procure por Xprinter na rede
+993	Abaixo
+994	Backup e restauração
+995	Ganhe e gaste pontos
+996	Cartão via terminal bancário
+997	Esperando no banco: 
+998	Digitalize um código de barras ou digite o nome, digite
+999	Atualizar itens que possuem código de barras (nome, preço, categoria)
+1000	A largura de impressão deve corresponder às especificações físicas da impressora.
+1001	Baixe cartões impressos
+1002	Método de impressão
+1003	O banco de dados e as imagens estão sendo copiados com segurança…
+1004	Negociação
+1005	Fechado
+1006	O dinheiro retirado do computador ao qual está vinculado vai para esta caixa registradora. Faça login no outro computador e atualize a lista. Uma caixa registradora deve ser atribuída antes da venda.
+1007	Quantidade, preço, desconto, garçom e parceiro em venda fechada
+1008	Exclua uma venda fechada – dinheiro, dívidas e ações são devolvidos
+1009	Verificação de conexão e dispositivo
+1010	Sem conexão.
+1011	Fechado
+1012	Fechado por
+1013	Por quem fechou (caixa)
+1014	Off-line
+1015	Começar
+1016	Detalhes do cabeçalho e do restaurante
+1017	Escolha outro arquivo
+1018	Fechar o pedido de outra pessoa
+1019	Imprima o documento
+1020	Adapte-se à rede do computador
+1021	Vários itens encontrados — escolha na lista
+1022	Mais um
+1023	Um a menos
+1024	Escolha produtos da mesma categoria para combinar
+1025	Esgotado/negativo
+1026	Almoço de negócios
+1027	Nós devemos 
+1028	Nos deve
+1029	Pontos de bônus
+1030	Dívida recebida
+1031	Dívida paga
+1032	Registre dívidas e aceite pagamentos de dívidas
+1033	Cobrado em dívida: 
+1034	Será retirado da dívida
+1035	Preço do tamanho
+1036	Opções de tamanho
+1037	Vazio: sem meia porção
+1038	Nenhuma confirmação de que ele abriu no navegador.
+1039	Este PDV não está atribuído à conta
+1040	Este PDV não está atribuído à sua conta
+1041	Este núcleo POS não suporta edição protegida. Atualize o aplicativo.
+1042	Já existe um item com este nome. Nenhum novo cartão foi criado.
+1043	Já existe um prato do menu com este nome. Nenhum novo cartão foi criado.
+1044	Já existe um salão com este nome.
+1045	Nenhum item corresponde a esta pesquisa
+1046	Nenhum produto corresponde a esta pesquisa
+1047	Compras este mês
+1048	Este código de barras já pertence a outro produto
+1049	Quais recibos este dispositivo deve imprimir? Você pode escolher mais de um trabalho.
+1050	Neste período
+1051	Nenhuma compra neste período
+1052	Nenhum estoque conta neste período
+1053	Sem perdas neste período
+1054	Não há devoluções neste período
+1055	Sem lucro neste período
+1056	Nenhuma venda neste período
+1057	Sem despesas neste período
+1058	Nenhuma entrega neste período
+1059	Desta vez (
+1060	Loja desta filial
+1061	Nenhum item neste filtro
+1062	Hoje
+1063	Expira hoje
+1064	Vendas totais hoje
+1065	Cartão hoje
+1066	Dinheiro hoje
+1067	Esta conta não tem permissão de backup.
+1068	O PDV do restaurante não está atribuído a esta conta.
+1069	O PDV do restaurante não foi atribuído a esta conta.
+1070	Alterar o preço desta fatura
+1071	O backup completo na nuvem está desativado para esta conta.
+1072	Alterar o preço desta fatura
+1073	Essa semana
+1074	Esta caixa registradora não possui módulo de pagamento QR.
+1075	Este computador
+1076	Este computador é uma caixa extra. A caixa principal leva o backup na nuvem.
+1077	Restaurar para este computador
+1078	Este é o link do exemplo de configuração. Insira seu próprio link.
+1079	Sempre este fornecedor para este item
+1080	Retire este produto da venda
+1081	Não foi possível ler o estoque deste produto. Não trate isso como zero.
+1082	Esta cópia não está mais no servidor. Atualize a lista.
+1083	Pratos impressos aqui
+1084	Não sobrou nada para devolver desta fatura
+1085	Este é o link do exemplo de configuração. Insira seu próprio link.
+1086	Esta venda não tem pagamento para reembolso – edite-a se necessário
+1087	Nenhum lote para esta seleção
+1088	Nenhum parceiro para esta seleção
+1089	Nenhuma compra com este status
+1090	Esta questão precisa de uma versão mais recente do PDV do restaurante.
+1091	Nenhum prato corresponde a este filtro
+1092	Pratos impressos por esta impressora
+1093	Não substituí o custo existente deste prato. Confira em Custeio.
+1094	Já existe uma mesa com o mesmo nome neste salão. Nenhuma segunda cópia foi criada.
+1095	Existe uma mesa com o mesmo nome neste salão.
+1096	Para esta ação 
+1097	Reabra NEWEST para esta ação.
+1098	O backup na nuvem ainda não foi verificado.
+1099	O caixa deve estar ativado para backup na nuvem.
+1100	Restaurar da nuvem
+1101	Acesso negado
+1102	Alocação
+1103	Cada dispositivo foi testado. Se a impressora estiver na rede, digite seu endereço.
+1104	Todas as categorias
+1105	Todos os garçons
+1106	Todos os pratos – cozinha principal
+1107	Sim - isso 
+1108	Restaurar, confirmação do PIN e nota.
+1109	O período atual já está pago. Nenhum segundo pagamento foi aberto.
+1110	Preparando a resposta.
+1111	Status do dispositivo e da conexão
+1112	Total de compras
+1113	Total de compras (₼)
+1114	Perdas totais
+1115	Lucro total
+1116	Vendas totais
+1117	Vendas totais (₼)
+1118	Total: 
+1119	Escolha uma imagem menor.
+1120	Pague para continuar
+1121	Presença
+1122	Transporte
+1123	Gateway padrão
+1124	Depósito recebido. A mesa permanece aberta.
+1125	Depósito alterado
+1126	Depósito de troco
+1127	Registre o depósito
+1128	Confira o valor do depósito e o número do RRN no boleto.
+1129	O suporte não pôde abrir
+1130	Registrar outras receitas
+1131	Use a pesquisa para encontrar outros itens.
+1132	Nota: esta é uma impressora virtual, não imprime papel – apenas grava em um arquivo
+1133	Registrar outras receitas
+1134	O arquivo não pôde ser aberto.
+1135	Diretamente 
+1136	Lucro do período: 
+1137	Período:
+1138	Ontem
+1139	Editar: 
+1140	Insira um valor válido
+1141	Editar: 
+1142	Exportar
+1143	O suporte não pôde abrir
+1144	Escreva para apoiar
+1145	O tipo de alteração não é válido.
+1146	Confira o resultado da mudança no gerenciamento de tabelas.
+1147	A mudança não corresponde ao plano mostrado anteriormente. Construa o plano novamente.
+1148	Valor
+1149	Valor (₼)
+1150	Por valor
+1151	Backups e restauração
+1152	Regras de desconto
+1153	Defina regras de desconto
+1154	Descontos
+1155	No painel do Epoint
+1156	Escolha o Xprinter na rede Ethernet pelo seu endereço MAC. As configurações de rede do computador não mudam.
+1157	Nenhuma planilha encontrada no arquivo Excel
+1158	Exportar para Excel ou PDF
+1159	Importar itens do Excel
+1160	Verifique o estoque real
+1161	Total da fatura
+1162	Insira o número da fatura
+1163	Preço da fatura
+1164	Fatura salva
+1165	Fatura confirmada — a dívida é calculada pelo preço da fatura
+1166	O arquivo não pôde ser aberto.
+1167	O arquivo não pôde ser lido
+1168	Arquivo salvo: 
+1169	O arquivo não foi salvo
+1170	Escolha um arquivo
+1171	Arquivo carregado: 
+1172	Nenhum código de barras e quantidade encontrados no arquivo
+1173	O arquivo não possui linhas
+1174	Contar a partir de um arquivo
+1175	Atualize o PDV do restaurante para abrir o arquivo.
+1176	Salve o arquivo
+1177	Filiais – cada uma com suas caixas registradoras, saldo e vendas do dia.
+1178	Mudar de ramo
+1179	Armazéns e caixas registradoras de filiais
+1180	Estoque de filial
+1181	Gerenciar filial remota
+1182	Motivo da mudança de preço
+1183	Insira um preço válido
+1184	Configurações de recibo salvas
+1185	Layout de recibo
+1186	Logotipo do recibo
+1187	Visualize o recibo
+1188	Diferença
+1189	Diferença (+/-)
+1190	Diferença (no preço de compra)
+1191	Diferença (₼)
+1192	Diferença no preço de compra (₼)
+1193	Diferença no preço de venda (₼)
+1194	Diferente
+1195	Atraso
+1196	Conta e função de login
+1197	Alfândega
+1198	Enviando até
+1199	Nenhum trabalho selecionado
+1200	A imagem não pôde ser lida
+1201	A maior parte da imagem é preta. Escolha um logotipo com fundo branco ou transparente.
+1202	Aparência
+1203	Disposição
+1204	Selecione visível
+1205	Registre o endereço do resultado mostrado (callback) no painel do Epoint. O banco envia o resultado do pagamento para este endereço.
+1206	Itens esperados
+1207	Lucro esperado
+1208	Lucro esperado (₼)
+1209	Esperado: 
+1210	Por favor, aguarde…
+1211	Abertura, fechamento do dia e relatório Z
+1212	O dia ainda não está pronto para encerrar. Verifique novamente.
+1213	Faça o relatório do final do dia
+1214	Reconciliar o caixa até o final do dia
+1215	Faça um relatório provisório durante o dia
+1216	Principais números do dia
+1217	Principais números do dia
+1218	Números de receita e vendas
+1219	Registro de presença
+1220	Não veio
+1221	Receber mercadorias recebidas em estoque
+1222	Abra o arquivo HTML em um navegador e escolha Imprimir/PDF. Coloque as cartas em suas mesas.
+1223	Todos
+1224	Todos chegaram
+1225	Tudo em estoque
+1226	De qual caixa/tesouro
+1227	Pago de qual caixa/tesouro
+1228	Pago a partir do qual até
+1229	Para qual caixa/tesouro
+1230	Dentro de qual categoria
+1231	Funciona em qual local
+1232	Qual impressora deve imprimir
+1233	De qual pagamento
+1234	Não – tente o próximo
+1235	Escolha uma imagem pronta (opcional)
+1236	Imagens de capa prontas
+1237	Pesquise produtos prontos
+1238	Receita pronta
+1239	Insira um número válido de porções para a receita pronta
+1240	Fotos de capa prontas
+1241	Ou escolha uma foto pronta (opcional)
+1242	Correndo agora
+1243	Pronto
+1244	Veja pedidos sendo preparados
+1245	Nenhum pedido QR ainda.
+1246	A conta mudou.
+1247	A conta mudou. O recibo do teste não foi enviado.
+1248	Desconto na fatura por porcentagem ou valor
+1249	Exporte os dados do relatório como um arquivo.
+1250	Exportar o relatório
+1251	Veja os pagamentos efetuados na fatura
+1252	Resolver
+1253	Mova a conta para outra mesa
+1254	Divida a conta em vários pagamentos
+1255	Dividir a conta
+1256	Pessoal e direitos de acesso
+1257	Turnos e assiduidade do pessoal.
+1258	Nenhuma impressora foi encontrada. Verifique o cabo ou digite o endereço.
+1259	Confirme o presente
+1260	Estoque alvo
+1261	Ainda não há faturas de compra
+1262	Nenhuma compra ainda
+1265	Nenhum produto adicionado ainda
+1266	Ainda não há devoluções
+1267	Insira ambos abaixo e pressione «Salvar».
+1268	Dê a cada produto um tamanho diferente.
+1269	Custo médio, atualizado a cada recebimento
+1270	Não foi possível carregar os movimentos
+1271	O custo mudou. Não substituí as alterações de outra pessoa. Reabra-o.
+1272	Visualização de custos
+1273	Com custos
+1274	Sem custos
+1275	Sem custar
+1276	Campanhas e brindes
+1277	Campanhas e brindes
+1278	Configurar e alterar campanhas
+1279	Endereço de cobertura (opcional)
+1280	Imagem da capa
+1281	Fechado
+1282	Os pagamentos com cartão vão para o banco (se for escolhido um local, apenas nas caixas desse local).
+1283	A versão do cartão não pôde ser lida. Escolha o produto novamente.
+1284	Despesas pagas desde o caixa.
+1285	Caixa alterou o total
+1286	Até / tesouro
+1287	A caixa registradora não está aberta
+1288	Até a transferência
+1289	Até o dinheiro entrar e sair
+1290	Até que os detalhes sejam adicionados automaticamente.
+1291	Não até dados
+1292	A caixa registradora não é reconhecida pelo servidor. Ative-o primeiro.
+1293	Não até atribuído
+1294	Até a reconciliação
+1295	Crie caixas registradoras e locais, transfira entre caixas registradoras
+1296	Até o status não poder ser lido. Atualize o PDV.
+1297	Até que o status não foi verificado
+1298	Até ser criado
+1299	Verificando o caixa
+1300	Até operações
+1301	Pago no caixa
+1302	Do caixa/separadamente
+1303	Despesas pagas no caixa - mantimentos, serviços públicos, etc.
+1304	Caixas registradoras e movimentos de dinheiro
+1305	Caixa registradora, tesouraria e banco — saldos, vendas diárias e transferências.
+1306	Em caixas registradoras
+1307	Vá para as caixas registradoras
+1308	Verifique as contas e o valor.
+1309	Abra o caixa
+1310	Edite o caixa
+1311	Digite o nome da caixa registradora
+1312	Peça ao gerente para abrir a caixa registradora.
+1313	Não vinculado a uma caixa registradora
+1314	Até entrada/saída de dinheiro e gaveta
+1315	Caixa alterou o total
+1316	Importar/exportar o catálogo
+1317	A categoria não existe mais.
+1318	Alterar categorias, produtos e preços
+1319	Alterar a categoria
+1320	Nenhuma categoria
+1321	Item sem categoria
+1322	Quantos anular? 1–
+1323	Layout de papel e impressão
+1324	Kebab, grelha
+1325	Margem lateral
+1326	Qualidade
+1327	Problema de qualidade
+1328	Fechado por
+1329	Retornado por
+1330	Quem paga
+1331	História de quem fez o quê
+1332	Do computador
+1333	Corresponder à rede deste computador
+1334	A verificação não pôde ser concluída.
+1335	Falha na cópia. Selecione o texto e pressione Ctrl+C.
+1336	Direitos de uso
+1337	Permissão de uso confirmada
+1338	Permissão de uso confirmada.
+1339	Pagamento de correio
+1340	O relatório do correio não está disponível neste aplicativo.
+1341	Os entregadores não fazem login no caixa: não é necessário PIN, eles são escolhidos no pedido de entrega. Lista: Gestão → Entrega.
+1342	Atribuir um mensageiro
+1343	O comprovante de entrega não foi impresso: 
+1344	Pagamento de correio
+1345	Correio adicionado
+1346	Correio adicionado. Você pode escolhê-los no Delivery.
+1347	Com o correio
+1348	Recebido do correio
+1349	Pagamento do correio — 
+1350	Escolha o correio
+1351	Correios
+1352	Com correios (não pagos)
+1353	Sem faturas não pagas com transportadores
+1354	Entregue ao correio e feche
+1355	Entregue ao correio e vá para o pagamento
+1356	Dê ao mensageiro — #
+1358	Dado ao correio - 
+1359	Dado ao mensageiro - agora aceite o pagamento
+1360	Com o correio
+1361	Sobretaxa de depósito antigo
+1362	Assistente: 
+1363	Transferir faturas
+1364	Ocultar faturas de transferência
+1365	Rua, prédio, apartamento
+1366	Breve descrição
+1367	Âmbar
+1368	Margem lateral
+1369	Escassez/excedente
+1370	Reembolso / bônus
+1371	Pesquise LAN novamente
+1372	O link não pôde ser copiado.
+1373	A licença ainda não foi prorrogada — entre em contato com seu parceiro ou com o POSSISTEM
+1374	Detalhes da licença
+1375	Endereço do logotipo (opcional)
+1376	O logotipo é muito grande
+1377	Configurações de logotipo, QR e papel em um só lugar. A visualização mostra um pedido de amostra; não imprime.
+1378	O chat local não foi salvo.
+1379	Não foi possível salvar o logotipo
+1380	Logotipo salvo
+1381	O logotipo é muito grande
+1382	URL do logotipo (opcional)
+1383	Configurações de logotipo, QR e papel em um só lugar. A visualização mostra um pedido de amostra; não é enviado para impressão.
+1384	Anulado
+1385	Anulado
+1386	Anulado · 
+1387	Anulação…
+1388	Razão nula
+1389	Tempo vazio
+1390	Confirme o vazio
+1391	Fundo de folha de pagamento
+1392	Definir salários, pagar adiantamentos e vencimentos
+1393	Pagamentos de salários
+1394	Salários
+1395	Insira um salário válido
+1396	Insira um salário válido
+1397	O item não foi adicionado ao menu
+1398	Mercadorias recebidas
+1399	Recebimento de mercadorias
+1400	O plano de entrada de mercadorias não é válido.
+1401	Uma linha de recebimento de mercadorias não é válida.
+1402	A entrada de mercadorias não foi impressa — a própria entrada é registrada
+1403	Número de itens
+1404	Nenhum produto encontrado
+1405	O item não foi criado
+1406	Não foi possível carregar os itens
+1407	Vincule-o na seção Itens
+1408	Cartões de itens e ingredientes
+1409	Mover um item de uma loja para outra
+1410	Alterar o item
+1411	Nome do item
+1412	Digite o nome do item
+1413	Tabela/ramo
+1414	Códigos QR da tabela
+1415	O nome da tabela não é válido.
+1416	A tabela não existe mais.
+1417	A tabela mudou ou está com fatura em aberto. Construa um novo plano.
+1418	Pague a conta da mesa por QR
+1419	Itens de mesa
+1420	Não foi possível carregar os detalhes da tabela.
+1421	Os detalhes da tabela não puderam ser abertos.
+1422	A planta baixa não é válida.
+1423	A planta baixa mudou. Construa um novo plano.
+1424	A planta baixa mudou. Verifique novamente.
+1425	Você não tem permissão para alterar a planta baixa.
+1426	Ver reservas de mesa
+1427	Não foi possível confirmar o salvamento da tabela. Confira as tabelas; não será tentado novamente automaticamente.
+1428	A lista de tabelas não pôde ser carregada.
+1429	A operação de tabela não é válida.
+1430	Nome da tabela
+1431	Alterar o status de uma tabela
+1432	Custo (com despesas)
+1433	Nenhum custo inserido
+1434	Ocultar preços de custo
+1435	Mostrar preços de custo
+1436	Custo e lucro
+1437	Alto custo
+1438	Método de custeio:
+1439	Não foi possível carregar o menu
+1440	A vinculação de menu não está disponível neste aplicativo. Atualize o aplicativo e verifique novamente.
+1441	Categoria do cardápio
+1442	Custo do cardápio
+1443	Menu e catálogo
+1444	Menu salvo
+1445	O prato do menu não existe mais.
+1446	Publicar no menu
+1447	Importe e exporte o menu como CSV
+1448	Gerenciar o cardápio
+1449	Corrija o cardápio e os preços
+1450	Publicar menu
+1451	Nome do cardápio
+1452	Digite o nome do menu
+1453	Categoria do cardápio
+1454	Preço do cardápio
+1455	Digite o preço do menu
+1456	Adicione um item ao menu
+1457	Adicionar ao cardápio
+1458	Adicione pelo menos um produto ao menu
+1459	Nome do cardápio
+1460	Preço do cardápio
+1461	Categoria do cardápio
+1462	Menu salvo
+1463	Crie um cardápio
+1464	Abra o produto no menu e escolha este dispositivo como sua impressora. O recibo da caixa registradora pode vir do mesmo dispositivo.
+1465	Cardápios
+1466	Menus (automático)
+1467	Abra o cardápio
+1468	Publique o cardápio
+1469	A mensagem não pôde ser enviada
+1470	A mensagem não foi enviada
+1471	Fundir-se com um lojista existente
+1472	Use uma impressora existente
+1473	Mínimo/alvo
+1474	Pedido mínimo/pacote
+1475	Diferença mínima da tabela
+1476	Valor mínimo: se a fatura for menor, a diferença é adicionada como “Sobra do depósito”
+1477	Estoque mínimo
+1478	Pedido mínimo
+1479	Perto do mínimo
+1480	Abaixo do mínimo
+1481	A quantidade não é válida.
+1482	Diferença de quantidade
+1483	Por quantidade (peso)
+1484	Por quantidade
+1485	Insira uma quantidade válida
+1486	Insira a quantidade
+1487	Insira a quantidade: 
+1488	Tipo de impressão de cozinha
+1489	Cozinha — pratos selecionados
+1490	Cozinha – todos os pratos
+1491	Fundir-se com um funcionário existente do armazém
+1492	Use uma impressora salva
+1493	Duração (min)
+1494	Expirado
+1495	Gerente
+1496	PIN do gerente
+1497	Ambiente
+1498	Comparação (Excel)
+1499	Cliente
+1500	O convidado escaneia o código da tabela; o pedido aguarda aprovação do caixa.
+1501	Pagamento do cliente
+1502	Clientes
+1503	Cliente
+1504	Dívida do cliente
+1505	O cliente recusou
+1506	Gerenciar cartões de clientes
+1507	O cliente pagará ao correio
+1508	Dados do cliente, dívidas e saldos de fidelidade.
+1509	Criar e editar clientes
+1510	Nenhum cliente
+1511	Pagamento do cliente
+1512	O cliente pagou
+1513	Cliente adicionado
+1514	Detalhes do cliente, dívida e pontos
+1515	Cliente: 
+1516	Clientes
+1517	Ver clientes
+1518	Reembolsado ao cliente
+1519	Insira um valor válido
+1520	Recebi o valor do cliente
+1521	Insira o valor
+1522	Dinheiro registrado
+1523	Produto
+1524	O produto não existe mais. Escolha-o novamente na lista.
+1525	Pesquisar produtos
+1526	O produto não foi movido
+1527	O produto foi excluído ou arquivado.
+1528	Lista de produtos
+1529	Pesquisar produto ou SKU…
+1530	Vendas por produto
+1531	Adicionar um produto
+1532	Produto adicionado
+1533	Não foi possível carregar os produtos
+1534	Produtos, preços e categorias
+1535	Nome do produto
+1536	Defina do que o produto é feito
+1537	A contagem de produtos deve ser maior que 0
+1538	Não foi possível carregar os dados.
+1539	Exporte os dados para um arquivo
+1540	Fonte
+1541	Categoria de origem
+1542	Negativo
+1543	Estágio
+1544	Por exemplo: Refrigerantes
+1545	Tela da cozinha
+1546	Veja a vitrine da cozinha
+1547	Gerencie a exibição da cozinha
+1548	Roteamento de tickets de cozinha
+1549	Cozinha – todos os pratos
+1550	Cozinha — pratos selecionados
+1551	Saque registrado
+1552	Reabrir MAIS NOVO.
+1553	Dinheiro 
+1554	Dinheiro + cartão
+1555	Dinheiro, cartão e outros tipos de pagamento
+1556	Quantos anular? 1–
+1557	A crédito (dívida do sócio)
+1558	Número
+1559	Abrir e fechar turnos
+1560	Planeje e mude turnos
+1561	Líder de turno
+1562	Turnos e presença
+1563	Gerenciar a mudança
+1564	Arquivo de amostra
+1565	Item de amostra
+1566	Versão principal
+1567	Caminho principal
+1568	Para que
+1569	Por que é devolvido
+1570	Pessoas
+1571	Transporte
+1572	Endereço do resultado (retorno de chamada)
+1573	Confira o resultado
+1574	Supervisor
+1575	Localização (qual loja)
+1576	Local não atribuído
+1577	Localização e atribuição salarial
+1578	Local criado
+1579	Pessoal, salário e acesso ao armazém
+1580	Nome do local
+1581	Renomeie o local
+1582	Digite o nome do local
+1583	Locais e caixas registradoras vinculadas
+1584	Por locais e caixas registradoras
+1585	Locais, lojas, caixas registradoras e gerenciamento remoto
+1586	Gerenciamento de localização
+1587	Garçom (servindo)
+1588	Por garçons
+1589	Confirme: a conexão da impressora será atualizada
+1590	Eles parecem mais baratos que seu custo. Insira o preço em estoque ou na linha da receita.
+1591	O pagamento online não está aberto no momento. Sua permissão de uso atual não mudou com esta solicitação.
+1592	Ordem ideal
+1593	Atraso médio
+1594	Entrega média
+1595	A criação de um PDF requer uma versão mais recente do PDV do restaurante.
+1596	Teclado PIN
+1597	Limpe o PIN
+1598	Os PINs não coincidem. Digite o novo PIN novamente
+1599	PLU (código de escala)
+1600	Escolha uma imagem PNG, JPEG ou WebP.
+1601	Escolha uma imagem PNG, JPEG ou WebP.
+1602	Nenhuma resposta do PDV: 
+1603	Não foi possível acessar o PDV. Verifique novamente.
+1604	Encaminhado do assistente de PDV\n
+1605	Atualizar menu PDV
+1606	Atualize o menu PDV
+1607	Os dados do PDV não puderam ser carregados.
+1608	Os dados do PDV não puderam ser carregados. Verifique novamente.
+1609	Núcleo de PDV
+1611	Tamanho do pacote (0 = nenhum)
+1612	Exibição de moeda
+1613	Escolha um parceiro
+1614	Parceiro adicionado
+1615	Edite o parceiro
+1616	Configurações da impressora
+1617	As configurações da impressora não podem ser alteradas neste aplicativo.
+1618	Feche totalmente e reabra NEWEST para conectar a impressora.
+1619	Nenhuma resposta da impressora. Verifique a fila em Configurações → Impressora; Não tentarei novamente automaticamente.
+1620	Os detalhes da impressora não puderam ser carregados.
+1621	A lista de impressoras não pôde ser carregada.
+1622	A lista de impressoras não é válida
+1623	A lista de impressoras não pôde ser lida
+1624	O teste da impressora não está disponível neste aplicativo.
+1625	O teste da impressora precisa de gerenciamento de impressora e permissão de impressão.
+1626	Nenhuma impressora encontrada. Conecte o cabo e pesquise USB ou LAN novamente ou digite o endereço.
+1627	Não foi possível carregar as atribuições da impressora
+1628	A impressora está reiniciando, aguarde até 30 segundos…
+1629	A operação da impressora falhou
+1630	Configure impressoras, reimprima e cancele trabalhos
+1631	Nome da impressora
+1632	Escolha um nome e endereço de impressora
+1633	Não foi possível carregar as impressoras
+1634	Carregando impressoras salvas…
+1635	Versão do aplicativo
+1636	Que até o dinheiro entrar
+1637	Escolha a caixa registradora / tesouraria para onde o dinheiro vai
+1638	O link QR não pôde ser salvo
+1639	O serviço QR não pôde abrir
+1640	Pague por QR
+1641	O pagamento QR está ativado
+1642	Pare o bloqueio QR
+1643	Alterar os códigos QR
+1644	Substitua códigos QR
+1645	O link QR não pôde ser salvo
+1646	Menu QR atualizado
+1647	Menu QR atualizado
+1648	Menu QR publicado
+1649	Serviço QR indisponível
+1650	Pagamento QR
+1651	Pagamento QR (Epoint)
+1652	O pagamento QR não foi aberto.
+1653	Interromper o pagamento QR
+1654	Desligue o botão acima para ocultar o QR. Se o link estiver vazio não há QR; o link não é impresso como texto.
+1655	Desligue o botão acima para ocultar o QR. Se o link estiver vazio não há QR; o link não é impresso como texto.
+1656	Documento
+1657	Fatura 
+1658	Documento/nome/nota
+1659	Fatura corrigida
+1660	Fatura excluída
+1661	Faturas
+1662	As faturas não estão disponíveis neste aplicativo.
+1663	Cancelar a fatura
+1664	Escolha a fatura
+1665	Total da fatura
+1666	Mais do que o valor restante para reembolso
+1667	O resto 
+1668	Insira o motivo da correção de estoque.
+1669	O estoque mudou. Construa um novo plano.
+1670	Estoque × preço de compra
+1671	Estoque × preço de venda
+1672	Saldo a pagar
+1673	Equilíbrio: 
+1674	Estoque
+1675	Movimentos de estoque e itens
+1676	Rastreie movimentos de estoque e itens
+1677	Insira um valor de estoque válido: por ex. 12 ou 1.250.
+1678	Corrigir estoque, registrar perdas e desperdícios
+1679	Escolha uma loja para ver o estoque.
+1680	Uma imagem com fundo preto é impressa como um bloco preto. Escolha um logotipo com fundo transparente ou branco.
+1681	Rascunho de compras
+1682	Adicionado ao rascunho
+1683	Misturado
+1684	Devolução / baixa
+1685	O retorno falhou
+1686	O comprovante de devolução não foi impresso
+1687	Devolução – fatura 
+1688	Escolha o valor a reembolsar
+1689	Para reembolsar: 
+1690	Insira o item devolvido e a quantidade
+1691	Escolha o produto ou valor devolvido
+1692	Devolvido
+1693	Devolvido — o valor foi retirado da dívida
+1694	Devolvido: 
+1695	Devolvido
+1696	Corrija o documento de ganho
+1697	Ganho registrado
+1698	Escreva a nota
+1699	Recebimento parcial
+1700	Preço (₼)
+1701	Preço (₼, vazio = última compra)
+1702	Preço alterado (somente esta fatura)
+1703	Motivo da mudança de preço
+1704	Mudança de preço
+1705	Diferença de preço
+1706	Preço: total
+1707	Insira um preço válido
+1708	Alterar o preço manualmente
+1709	Ingrediente sem preço
+1710	O hóspede paga a conta por telefone (Epoint)
+1711	Planeje chegadas de hóspedes e acompanhe reservas.
+1712	Não conectado
+1713	Gerenciar o cronograma
+1714	Veja a programação
+1715	Insira o nome do grupo e o tamanho de cada produto.
+1716	Breve descrição
+1717	Recebido
+1718	Recebido – adicionado ao estoque
+1719	Aceito
+1720	Insira a quantidade a receber
+1721	Recebendo até
+1722	Receber
+1723	Código de recebimento
+1724	Digite o código do recibo
+1725	Imprima o recibo
+1726	cachimbo de água
+1727	Exporte os dados do relatório para um arquivo.
+1728	Editar
+1729	A edição não foi confirmada. Verifique o cartão antes de tentar novamente.
+1730	Receita salva
+1731	Digite o nome da receita
+1732	Receitas
+1733	Veja a receita
+1734	A imagem deve ser menor que 8 MB.
+1735	As dimensões da imagem são muito grandes.
+1736	A imagem não pôde ser lida.
+1737	Remova a imagem
+1738	O nome do restaurante, endereço, telefone e horário de funcionamento aparecem na parte superior do recibo.
+1739	Restaurante, display e impressora
+1740	Restaurante, impressora, recibo e sistema
+1741	Criar, mover e cancelar reservas
+1742	Reserva criada
+1743	Gerenciar reservas
+1744	Custo da receita
+1745	Um nome de função é obrigatório
+1746	Nenhuma finalidade de impressão atribuída
+1747	Funções e permissões
+1748	Crie funções e conceda permissões
+1749	Funções e permissões
+1750	Carregando funções…
+1751	Nome da função
+1752	Rejeitado
+1753	Rejeitado (
+1754	Rejeitado
+1755	Rejeitar
+1756	Prateleira
+1757	Cor
+1758	Vendido, receita e lucro são para o período selecionado
+1759	Vendido
+1760	Vendido (₼)
+1761	Vendido: 
+1762	Caracteres por linha
+1763	Oferta
+1764	Oferta #
+1765	Venda (₼)
+1766	Detalhes da venda/editar
+1767	Venda corrigida
+1768	Valor de venda
+1769	O relatório de vendas não pôde ser carregado corretamente.
+1770	Categoria de vendas
+1771	Por pontos de venda
+1772	Ponto de venda (computador)
+1773	Faturas de vendas
+1774	Faturas de vendas – localização, caixa, garçom, desconto, dívida; devoluções e relatórios.
+1775	Faturas de vendas, devoluções, relatórios
+1776	Faturas de vendas, devoluções e relatório de vendas
+1777	Preço de venda (₼)
+1778	Insira um preço de venda acima de 0 ₼.
+1779	Redefinir as contagens de vendas? As receitas e o estoque não mudam.
+1780	Venda excluída
+1781	Relatórios de vendas e dias úteis
+1782	Relatórios de vendas e operações
+1783	Sem vendas
+1784	Vendas - compras
+1785	Edite a venda
+1786	Nome mostrado à venda
+1787	Mostrar à venda
+1788	Insira um preço promocional para exibi-lo em promoção
+1789	À venda é oferecida «1 porção / Meia porção». Metade da receita é retirada do estoque.
+1790	Lucro das vendas
+1791	Lucro das vendas (₼)
+1792	Vendas
+1793	Ver vendas
+1794	Excluir uma venda
+1795	Encontre a venda e devolva-a
+1796	Detalhes da venda/editar
+1797	Não salvo
+1798	Salvo · digite um novo para alterá-lo
+1799	Salvo
+1800	Continuar contando
+1801	Pague no site
+1802	Contado
+1803	Redefinir itens que não foram contados (os saldos antigos são compensados)
+1804	Redefinir itens não contados
+1805	Não contado
+1806	Contado
+1807	Contando
+1808	Contagem de estoque
+1809	A contagem foi carregada em estoque
+1810	Execute e termine uma contagem de estoque
+1811	Cancelar a contagem? O estoque não é tocado.
+1812	Documento de contagem
+1813	Selecione Till e pratos selecionados e marque Döner. Os tickets de cliente e de preparação utilizam o mesmo dispositivo, separadamente.
+1814	O servidor solicitou uma operação que não corresponde.
+1815	A cópia no servidor está danificada. Escreva para apoiar.
+1816	Cópias no servidor
+1817	O servidor não pôde confirmar o acesso. Verifique a conexão.
+1818	Verifique no servidor
+1819	Nenhuma conexão com o servidor. Verifique novamente.
+1820	Não foi possível conectar-se ao servidor.
+1821	Pratos selecionados — döner, bar, etc.
+1822	Selecionado
+1823	Os produtos selecionados passarão para esta categoria.
+1824	A impressora selecionada não existe mais. Escolha novamente.
+1825	Pratos selecionados — grelhados, bar, etc.
+1826	O salão selecionado não existe mais.
+1828	Adicione o selecionado (
+1829	Receba o pagamento pelo selecionado
+1830	O pedido não abriu
+1831	O pedido está atrasado
+1832	Pedido adicionado à conta. Lembre-se de mandar para a cozinha.
+1833	Regras de pedido
+1834	Preço do pedido
+1835	Alterar status de pedidos
+1836	Prepare uma sugestão de pedido
+1838	Crie um pedido
+1839	O pedido não foi carregado
+1840	Alterar o preço de um produto no pedido
+1841	Desativar pedido
+1842	Entregue o pedido ao mensageiro e mova seu status para
+1843	Mova o pedido
+1844	Cancelar o pedido
+1845	Cancelar o pedido ou um produto nele contido
+1846	Pedidos
+1847	Encomendas e correios
+1848	Pedidos e sua história
+1849	Acompanhe a entrega de pedidos e correios.
+1850	Ver pedidos
+1851	Aplicar um desconto ao pedido
+1852	Verifique o resultado da exclusão em Gerenciamento de tabelas. A operação não será repetida automaticamente.
+1853	O plano de exclusão não é válido.
+1854	Insira o motivo da exclusão
+1855	Quantidade removida
+1856	Excluídos também
+1858	O pedido foi adicionado à conta. Não esqueça de mandar para a cozinha.
+1859	Pare o pedido
+1860	Diagnóstico do sistema
+1861	Configurações do sistema e do restaurante
+1862	Pague no site
+1863	Um fundo preto é impresso como um bloco preto no recibo. Escolha um logotipo com fundo transparente ou branco.
+1864	Lista
+1865	Pesquise na lista: nome/código de barras
+1866	Digitalize com um scanner · automático se deixado vazio
+1867	Último preço de compra
+1868	Custo da última compra (com custos extras)
+1869	O último backup na nuvem falhou. A cópia anterior bem-sucedida é mantida.
+1870	Última atualização: 
+1871	Termo
+1872	A última cópia foi verificada e armazenada no servidor.
+1873	Último preço
+1874	Exclua o último dígito
+1875	Vendas recentes
+1876	Último erro
+1877	Última atualização: 
+1878	Último código de saída
+1879	O PIN padrão não é seguro. Insira um novo PIN de 4 dígitos
+1880	Aplicar IP estático e gateway
+1881	Correção de estoque e baixa
+1882	Balanço de estoque e movimentos de produtos
+1883	Ver saldo de estoque
+1884	Acompanhe o estoque, adicione produtos e gerencie movimentos.
+1885	O bate-papo não foi salvo.
+1886	Desligado
+1887	Desligado
+1888	Reiniciar
+1889	Redefinir e sair
+1890	Desde a redefinição
+1891	Redefinição concluída
+1892	Organizar:
+1893	Razão *
+1894	Digite o motivo
+1895	Resposta errada
+1896	Pedido errado
+1897	Inserido por engano
+1898	Permissões
+1899	Permissões salvas – a equipe as obtém no próximo login
+1900	Documento
+1901	Nenhuma linha
+1902	Caracteres por linha
+1903	Backup completo na nuvem
+1904	Totalmente devolvido
+1905	Pagamento integral
+1906	Completude
+1907	Não encontrado
+1908	Escolha uma data
+1909	Data corrigida – o lote voltou a ser usado
+1910	Escolha uma data
+1911	Data e hora
+1912	Escolha uma data
+1913	Sobremesa
+1914	Fornecedor, funcionário, cliente
+1915	Faça login novamente
+1916	Exportar para o terminal (TXT)
+1917	Carregar do terminal / um arquivo
+1918	Taxa de entrega: 
+1919	Edite a entrega
+1920	Página de teste enviada
+1921	A página de teste não pôde ser enviada: 
+1922	Total alterado: 
+1923	Alterar o valor total
+1924	A transferência falhou
+1925	Insira um valor válido
+1926	Insira um valor válido
+1927	Todos os dispositivos foram testados. Se a impressora estiver na rede, digite seu endereço.
+1928	Todos os pratos – cozinha principal
+1929	Todos os pagamentos
+1930	turco
+1931	Fornecer
+1932	Fornecedor
+1933	Para a conta do fornecedor
+1934	Fornecedor e ordem de compra
+1935	Escolha um fornecedor e itens
+1936	Crie fornecedores, edite pedidos de compra
+1937	Nenhum fornecedor
+1938	Termos do fornecedor
+1939	Fornecedor, funcionário, cliente – dívida e pagamento
+1940	Fornecedores e compras
+1941	Fornecedores e compras
+1942	Fornecedores e clientes
+1943	Fornecedores e clientes — dívidas em um só lugar.
+1944	Ver fornecedores
+1945	Dívida com fornecedores
+1946	O que devemos aos fornecedores
+1947	Escolha o fornecedor
+1948	Escolha o fornecedor ou digite seu nome
+1949	Código do fornecedor
+1950	Pagamento ao fornecedor
+1951	Fornecedores
+1952	Modo de segurança
+1953	Sugestão
+1954	Se necessário
+1955	Reparar
+1956	Claro
+1957	Configurações
+1958	Pesquisar ingredientes
+1959	Ingredientes, porções e custo
+1960	Exportar para a balança
+1961	Na confirmação os itens entram em estoque, 
+1962	Confirmar
+1963	Confirme e receba
+1964	Confirme: a conexão da impressora mudará
+1965	Confirme: códigos antigos deixarão de funcionar
+1966	Confirmado - tornou-se um pedido
+1967	Descrição
+1968	Nenhuma impressora encontrada no USB.
+1969	Nenhuma impressora USB encontrada.
+1970	Pesquise USB novamente
+1971	Preço unitário (₼)
+1972	Exibição de moeda
+1973	Preço da variante
+1974	Gateway padrão
+1975	A hora está errada
+1976	Expirado
+1977	Expirado 
+1978	Expirado (
+1979	Expirado (para descartar)
+1980	Expirado, cancelado
+1981	Na hora certa
+1982	Exporte os dados para um arquivo
+1983	Banco de dados
+1984	Ou um valor (se nenhum produto for escolhido)
+1985	Ou por valor (₼)
+1986	Papel
+1987	As permissões de uma função são definidas na guia “Permissões”.
+1988	Status
+1989	O firewall do Windows bloqueia a resposta da impressora. Pressione “Permitir (Administrador)” e responda “Sim” ao Windows.
+1990	Relatório X
+1991	O relatório X não pôde ser obtido.
+1992	O relatório X não está disponível neste aplicativo.
+1993	Um ingrediente ou unidade foi alterado. Verifique o custo novamente.
+1994	Digite o nome do ingrediente
+1995	Xprinter não encontrado. Verifique se o cabo Ethernet da impressora está conectado ao roteador deste computador.
+1996	Nenhum Xprinter encontrado. Verifique se o cabo Ethernet está conectado ao roteador deste computador.
+1997	Xprinter – IP e gateway
+1998	Xprinter – IP e gateway
+1999	Despesa / caixa
+2000	Despesa excluída
+2001	Adicione a despesa
+2002	Despesas
+2003	Registrar despesas
+2004	Tesouraria
+2005	O dinheiro entra e sai do tesouro por transferência.
+2006	Salvar (não confirmado)
+2007	Salvo
+2008	Ao salvar, o estoque e a dívida do fornecedor são corrigidos para a nova quantidade e preço.
+2009	Somente uma consulta somente leitura é executada.
+2010	Só sem receita
+2011	Somente pedido
+2012	Criado
+2013	Crie e adicione o selecionado
+2014	Preço meia porção
+2015	Preço de meia porção (₼)
+2016	Insira um preço válido para meia porção (deixe em branco caso não haja meia porção).
+2017	Publicado
+2018	Largura da fonte
+2019	Altura da fonte
+2020	Escolha uma impressora
+2021	A impressora está reiniciando, aguarde até 30 segundos…
+2022	Impressora — MAC/IP atual
+2023	Carregando impressoras…
+2024	Nome da impressora
+2025	Não inserido
+2026	Verde
+2027	Backup
+2028	Backup e restauração
+2029	Faça backup e restaure
+2030	Total alterado: 
+2031	Alterar o total final
+2032	Escreva do que é feito o prato – o custo é calculado automaticamente.
+2033	Prato
+2034	Encontre o prato
+2035	Prato ou categoria
+2036	Pesquise prato ou categoria…
+2037	Pratos
+2038	Refeições (dedução)
+2039	Escreva do que é feito o prato – o custo e o lucro são calculados automaticamente.
+2040	Após a confirmação do novo IP, altere também o endereço da impressora no PDV e imprima um recibo de teste.
+2041	Novo endereço IP
+2042	A impressora reportou e confirmou o novo IP, máscara e gateway.
+2043	Novo PIN (4 dígitos, inalterado se estiver vazio)
+2044	Novo PIN (4 dígitos, vazio mantém-no)
+2045	Digite o novo PIN novamente
+2046	Novo pedido QR: 
+2047	Novo pedido QR: 
+2048	Nova fatura de compra
+2049	Quando um novo mês começa, cada funcionário mostra novamente o salário integral.
+2050	Para uma nova chave pública, insira também a chave privada.
+2051	Novo total (estimado)
+2052	Novo funcionário
+2053	Novo item criado
+2054	Nome do novo item
+2055	Novo cliente
+2056	Novo preço (₼) · 
+2057	Abra um novo pedido e adicione produtos
+2058	Nova data de validade
+2059	Novo total (₼) · agora 
+2060	Nome do novo fornecedor
+2061	Nova despesa
+2062	Novo local
+2063	Nova ordem de entrega
+2064	Tentativas de reinicialização
+2065	Reimprimir
+2066	Atualizar
+2067	Os assentos devem ser de 1 a 100.
+2068	Crie um backup local e restaure-o
+2069	A operação local falhou.
+2070	Localização
+2071	Locais
+2073	Edite o local
+2074	Verde
+2075	Não – tente o próximo
+2076	Verifique e faça backup
+2077	A verificação não foi concluída.
+2078	Página de teste enviada
+2079	Página de teste não enviada: 
+2080	Conceda permissão para pular verificações
+2081	Para testar, abra uma nota de 1 ₼: Pagamento → «Pagar por QR», digitalize com um telefone e pague.
+2082	Verificado: ainda não há pagamento ativo ou concessão de acesso gratuito.
+2083	Verificando…
+2084	Verificando…
+2085	Acima
+2086	O administrador deve adicionar o PDV do restaurante à sua conta. Pagar por outro PDV não o desbloqueia.
+2087	Lista compacta
+2088	Relatório Z
+2089	O relatório Z não pôde ser obtido. Verifique o status do dia no Dashboard.
+2090	O relatório Z não está disponível neste aplicativo.
+2091	O nome do salão não é válido.
+2092	O salão não existe mais.
+2093	O salão não existe mais. Construa um novo plano.
+2094	A planta do salão mudou.
+2095	Edite a planta do salão
+2096	Layout de salões e mesas
+2097	Layout de salões e mesas
+2098	A criação do salão não pôde ser confirmada. Verifique o gerenciamento de tabelas.
+2099	Perda
+2100	Vendido com prejuízo
+2102	nome ou telefone
+2103	comprar
+2104	preço de compra
+2105	visualização de estoque
+2106	salário mensal
+2107	abrir
+2108	abrir
+2109	Segunda-feira
+2110	fechado
+2111	outro até
+2112	valor da dívida
+2113	este computador
+2114	Sexta-feira
+2115	Quinta-feira
+2116	no período
+2117	Encontre as chaves API no seu painel epoint.az: a chave pública (começa com «i») e a chave privada.
+2118	em espera
+2119	todos
+2120	preparar
+2121	preparar
+2122	preparando
+2123	preparando
+2124	ainda não fechou
+2125	fechado
+2126	computador 
+2127	anulado
+2130	edição de menu
+2131	enviado para a cozinha
+2132	relevante
+2133	Unid
+2134	edição de produto
+2135	por exemplo Aysel
+2136	por exemplo Bazar LLC
+2137	por exemplo Coca-Cola 1L
+2138	por exemplo Filial 2, Narimanov
+2139	por exemplo Até 1, Tesouro
+2140	por exemplo Até, Cozinha, Churrasqueira, Bar
+2141	por exemplo pão da loja
+2142	por exemplo Tomate
+2143	por exemplo Patrocínio
+2144	por exemplo aluguel de loja
+2145	por exemplo contagem mensal
+2146	por exemplo o caixa Elvin pegou
+2147	por exemplo fatura nº. 123
+2148	por exemplo tocar na porta
+2149	por exemplo motorista, número do carro
+2150	por exemplo inserido por engano, venda de teste
+2151	por exemplo chegou estragado
+2152	por exemplo Bebidas
+2153	por exemplo Geladeira de carne
+2154	enviado para a cozinha
+2155	preço de localização
+2156	correção de estoque
+2157	estoque × compra
+2158	estoque × venda
+2159	por estoque: venda − compra
+2160	preço
+2161	vendido - custo
+2162	oferta
+2163	valor das vendas (devoluções deduzidas)
+2164	vendas - devoluções
+2165	a preço de venda 
+2166	não contado
+2167	pedido/recebimento parcial
+2168	na lista
+2169	razão
+2170	bem-sucedido
+2171	pontos para gastar
+2172	ou pressione.", "Digite a impressora
+2174	Horário de trabalho
+2175	A largura de impressão deve corresponder às especificações físicas da impressora.
+2176	Baixe cartões para impressão
+2177	Imprimir trabalhos
+2178	Método de impressão
+2179	Prazo de entrega (dias)
+2180	Fatura de entrega #
+2181	Pedidos de entrega e relatórios de correio
+2182	Crie entregas e gerencie entregadores
+2183	Entregas e correios
+2184	Gerenciar entrega
+2185	Ver entrega
+2186	Editar entrega
+2187	Entregue
+2188	Ausente
+2189	Configurações de recibo salvas
+2190	Salvar configurações de recibo
+2191	Layout de recibo
+2192	Logotipo do recibo
+2193	Recibo não encontrado
+2194	Imprimir recibos
+2195	Impressão e reimpressão de recibos
+2196	Devoluções mediante recibo e reembolsos
+2197	Visualize o recibo
+2198	Muitos envios. Tente novamente em uma hora.
+2199	sair
+2200	Código de saída
+2201	Prefixo do código de barras de peso
+2202	Por peso (balança)
+2203	Média ponderada
+2204	Nenhum item vendido por peso com PLU
+2205	Edite o documento de pagamento
+2206	Cheque de pagamento
+2207	Pagamentos
+2208	Comparar pagamentos
+2209	Lista combinada de pagamentos
+2210	Verifique o pagamento
+2211	Pagar
+2212	Pago: 
+2213	Pago
+2214	Período pago: 
+2215	Não pago (
+2216	Escolha uma fatura não paga
+2217	A parte não paga é somada à dívida da pessoa que você escolher.
+2218	O valor pago não pode exceder o total
+2219	Receber pagamento
+2220	Pagamento recebido — 
+2221	Escolha o botão para abrir o pagamento.
+2222	O pagamento não pode exceder a dívida
+2223	Editar documento de pagamento
+2224	Pagamento registrado
+2225	Aceitar pagamentos
+2226	A página de pagamento não pôde abrir.
+2227	Pagamento e até
+2228	Método de pagamento
+2229	Aceite o pagamento
+2230	Aceite o pagamento até agora; a conta fecha.
+2231	Reembolsar o pagamento ao cliente
+2232	Escolha o pagamento
+2233	Verifique o pagamento
+2234	Pagamentos
+2235	Não foi possível carregar os pagamentos
+2236	Comparar pagamentos
+2237	Lista única de pagamentos
+2238	Cheques de pagamento
+2239	Ver pagamentos
+2240	Tamanho (
+2241	Unidade de medida
+2242	Opções de tamanho
+2243	Os tamanhos não foram combinados
+2244	Combine tamanhos
+2245	Insira tamanhos e preços válidos. Os tamanhos não devem ser repetidos.
+2246	Primeiro adicione produtos ao menu do PDV.
+2247	Primeiro digite o nome da impressora
+2248	A visualização falhou
+2249	A visualização mostra as configurações escolhidas. Imprima um recibo de teste na impressora física separadamente.
+2250	Falha na visualização
+2251	A visualização mostra as configurações escolhidas. Imprima um recibo de teste na impressora física separadamente.
+2252	Fechar também pedidos que não são seus
+2253	CSV geral
+2254	Saldo total
+2255	Estoque total
+2256	Digite o endereço
+2257	Produto
+2258	Produto/código de barras
+2259	Nome do produto
+2260	Pesquisar produtos
+2261	Produto não encontrado
+2262	Produtos separadamente: 
+2263	Produtos: 
+2264	Adicione por cima
+2266	Método
+2267	Foto da capa
+2268	URL de capa (opcional)
+2269	Quarta-feira
+2270	Terça-feira
+2271	valor do pagamento
+2272	por exemplo Até, Cozinha, Kebab, Bar
+2273	produto
+2274	ABERTURA
+2275	Aluguel
+2276	Permitir (Administrador)
+2277	Importação concluída: 
+2278	Importando…
+2279	Importar
+2280	Saldo inicial (₼)
+2281	Rejeitado
+2282	Motivo da rejeição
+2283	Faça backup agora
+2284	Pago agora (₼) – tudo vai para dívida se estiver vazio
+2285	Sem internet. O assistente só funciona online. A mensagem não foi enviada.
+2286	Sem internet. A reclamação não foi enviada.
+2287	Desperdício
+2288	Desperdiçado / estragado
+2289	Produção
+2290	Seção quente
+2291	O uso está ativo
+2292	Direitos de uso
+2293	Acesso confirmado.
+2294	Usuários
+2295	Perda
+2296	Perda (contagem, correção)
+2297	Perdas
+2298	Valor de perda: 
+2299	Exportar
+2300	Permitir (Administrador)
+2301	Mova-se para dentro
+2302	Mude-se para
+2303	Bebida
+2304	Bebidas / Água
+2305	Abrir e encerrar o dia útil
+2306	Horário de trabalho
+2307	Espaço de trabalho
+2308	Histórico de operação
+2309	Negócios
+2310	Nenhuma empresa atribuída
+2311	Gestão empresarial
+2312	Trabalhando
+2313	Contas de funcionários, atribuição de localização e pagamentos de salários.
+2314	Lista de funcionários
+2315	Criar e desativar funcionários
+2316	Nenhum funcionário — crie um na guia Lista de funcionários.
+2317	Funcionário: 
+2318	Seções de funcionários
+2319	Funcionários, permissões e salários
+2320	Gerenciar funcionários
+2321	Salários mensais, adiantamentos e descontos em refeições.
+2322	Relógio de entrada e saída
+2323	A reclamação não foi enviada: 
+2324	Pastelaria
+2325	Largura da fonte
+2326	Altura da fonte
+2327	Galhos
+2328	Alternar entre filiais
+2329	Nenhuma filial
+2330	Gerencie a filial remotamente
+2331	Nenhuma impressora de rede encontrada.
+2332	Encontre o Xprinter na rede
+2333	Atualize o PDV do restaurante para procurar impressoras na rede.
+2334	A imagem deve ser menor que 8 MB.
+2335	Catálogo de imagens
+2336	Não foi possível ler a imagem
+2337	A imagem não pôde ser lida.
+2338	Imagem – URL HTTPS
+2339	Cartões fotográficos
+2340	Remover imagem
+2341	A imagem é quase toda preta. Escolha um fundo branco ou transparente.
+2342	As dimensões da imagem são muito grandes.
+2343	Termos
+2344	Chave privada
+2345	Sábado
+2346	Manualmente
+2347	Digite
+2348	Pessoa de contato
+2349	Renda extra
+2350	Custos extras - 
+2351	O comando foi enviado, mas as novas configurações não foram confirmadas. Verifique a impressora e a rede e pesquise novamente.
+2352	Operação
+2353	Histórico de operação
+2354	A operação demorou muito. Nenhuma nova operação foi enviada.
+2355	Insira pelo menos um item e quantidade
+2356	É necessária pelo menos uma linha
+2357	Selecione pelo menos uma finalidade de impressão
+2358	Best-seller
+2359	Mais vendidos
+2360	Principal
+2361	Antes
+2362	Primeiro, faça o pagamento no terminal do banco. Insira o RRN de 12 dígitos do recibo.
+2363	Primeiro ative o caixa neste computador.
+2364	Primeiro adicione os produtos
+2365	Digite primeiro o nome da impressora
+2366	Primeiro adicione um fornecedor
+2367	Fatura anterior
+2368	Saldo anterior
+2369	Preços anteriores
+2370	A solicitação anterior não foi concluída. Suas mensagens são mantidas. Se você fez alguma alteração, verifique o resultado na seção relevante; a operação não será repetida automaticamente.
+2371	Substituir
+2372	peças
+2374	— Sem categoria —
+2375	← Lista
+2376	★ Sugestão
+2378	🛵 Dê ao correio
+2379	32.00 ₼
+2380	32.00
+2381	informações
+2382	sucesso
+2383	{ps0}: {ps1}
+2384	perigo
+2385	aviso
+2386	O motivo é obrigatório
+2387	Armazém
+2388	Bens
+2389	Parceiros
+2390	Entrega
+2391	Copiado para o pen drive: 
+2392	Carregar de arquivo (pen drive)
+2393	O arquivo copiado para a unidade flash não está criptografado – mantenha a unidade segura. O banco de dados atual é mantido de lado antes do carregamento.
+2394	Copiar para o pen drive
+2395	Movido
+2396	Digite seu nome
+2397	 : nova subcategoria
+2398	Cancelar
+2399	+ Subcategoria
+2400	+ Adicionar do estoque
+2401	+ Criar menu
+2402	Selecionar tudo
+2403	 selecionado
+2404	Excluir selecionados
+2405	Mover selecionados →
+2406	Mover selecionados
+2407	Selecionar
+2408	Menu
+2409	Conteúdo do menu
+2410	Função excluída
+2411	{ps0}{ps1}
+2412	Gerencie sua equipe, funções e permissões de acesso.
+2413	Ajuste
+2414	Tabela {ps0}
+2415	{ps0} · {ps1}
+2416	A licença está ativa
+2417	Código PIN
+2418	Nenhum pedido aberto
+2419	Quantos anular? 1–
+2420	Entre 1 e 
+2421	razão
+2422	Novo preço (₼) · 
+2423	Insira um preço válido
+2424	Motivo da mudança de preço
+2425	Pedido ativo
+2426	Pedido ativo
+2427	enviado
+2428	enviado
+2429	novo
+2430	novo
+2431	novo – ainda não enviado
+2432	novo – ainda não enviado
+2433	Custo 
+2434	Um a menos
+2435	Mais um
+2436	Alterar o preço desta fatura
+2437	Preço
+2438	Remover novo
+2439	Remover novo
+2440	por exemplo sem ervas, maionese extra
+2441	A conta está sendo preparada...
+2442	 · Peça ao cliente que leia este código por telefone.
+2443	Você pode pagar por todas, compartilhar ou selecionar refeições. As alterações da conta são bloqueadas enquanto o QR está aberto. Fechar esta janela não interrompe o pagamento QR.
+2444	Copiar link
+2445	Tente novamente
+2446	Conta Epoint salva
+2447	O hóspede lê o código QR na mesa com o telefone e paga a conta no site com cartão do banco. Não há necessidade de baixar software. O dinheiro vai diretamente para a conta Epoint do restaurante.
+2448	O pagamento QR ainda não foi aberto no servidor Possystem. Você pode salvar as chaves agora; funcionará assim que for aberto.
+2449	Segurar
+2450	Mover
+2451	A chave privada é armazenada criptografada apenas no servidor e nunca mais é exibida no checkout ou na tela. O pagamento QR ainda está fechado em um restaurante com caixa registradora fiscal SUNMI ativa.
+2452	Caixa alterou o total
+2453	Novo total (₼) · agora 
+2454	Novo total (₼) · agora 
+2455	Insira um valor válido
+2456	Total alterado: 
+2457	A impressora não está conectada. O recibo fica na fila e é impresso quando a impressora volta.
+2458	Parceiro
+2459	Alterar o total final
+2460	Trocar
+2461	JSON
+2462	área de transferência
+2463	Serviço QR indisponível
+2464	Fotos de capa prontas
+2465	Ou escolha uma foto pronta (opcional)
+2466	Escolha uma imagem PNG, JPEG ou WebP.
+2467	A imagem deve ser menor que 8 MB.
+2468	A imagem não pôde ser lida.
+2469	As dimensões da imagem são muito grandes.
+2470	Escolha uma imagem menor.
+2471	Menu QR publicado
+2472	Menu QR publicado
+2473	Menu QR atualizado
+2474	Carregar imagem
+2475	Carregar imagem
+2476	Remover imagem
+2477	Pedidos QR e 3D
+2478	Os convidados escaneiam o código da mesa; o caixa confirma cada pedido.
+2479	Os convidados escaneiam o código da mesa; o caixa confirma cada pedido.
+2480	Publicado
+2481	Off-line
+2482	Gerenciar modelos 3D no site
+2483	Gerenciar modelos 3D no site
+2484	Atualizar menu PDV
+2485	Por favor, aguarde…
+2486	Publicar menu
+2487	Desativar pedido
+2488	Nome do restaurante
+2489	Breve descrição
+2490	URL do logotipo (opcional)
+2491	URL de capa (opcional)
+2492	Logotipo do restaurante
+2493	Logotipo do restaurante
+2494	Foto da capa
+2495	Escolha um logotipo e uma capa em seu computador. Sem capa, a página do convidado abre com o nome, logotipo e cor do restaurante; você também pode escolher uma das fotos prontas. Publique o menu para salvar as alterações.
+2496	Escolha um logotipo e uma capa em seu computador. Sem capa, a página do convidado abre com o nome, logotipo e cor do restaurante; você também pode escolher uma das fotos prontas. Publique o menu para salvar as alterações.
+2497	Cor
+2498	azul
+2499	Azul
+2500	Azul
+2501	verde
+2502	Verde
+2503	Borgonha
+2504	Borgonha
+2505	Borgonha
+2506	âmbar
+2507	Âmbar
+2508	Âmbar
+2509	Disposição
+2510	Cartões fotográficos
+2511	Lista compacta
+2512	Preços, categorias e opções vêm do menu do PDV. Republicar após alterações. A caixa registradora principal e a internet deverão permanecer disponíveis para novos pedidos.
+2513	Preços, categorias e opções vêm do menu do PDV. Republicar após alterações. A caixa registradora principal e a internet deverão permanecer disponíveis para novos pedidos.
+2514	Primeiro adicione produtos ao menu do PDV.
+2515	Primeiro adicione produtos ao menu do PDV.
+2516	Primeiro crie áreas e tabelas.
+2517	Primeiro crie áreas e tabelas.
+2518	Encontrar produto
+2519	Descrição
+2520	Imagem – URL HTTPS
+2521	Códigos QR da tabela
+2522	Confirme: códigos antigos deixarão de funcionar
+2523	Substitua códigos QR
+2524	Baixe cartões para impressão
+2525	Abra o arquivo HTML em um navegador e escolha Imprimir/PDF. Coloque cada carta na mesa correspondente.
+2526	Abra o arquivo HTML em um navegador e escolha Imprimir/PDF. Coloque cada carta na mesa correspondente.
+2527	Abrir menu
+2528	Abrir menu
+2529	Novo pedido QR: 
+2530	Pedido adicionado à conta. Lembre-se de mandar para a cozinha.
+2531	Pedidos QR
+2532	Fechar
+2533	Atualizar
+2534	Nenhum pedido QR ainda.
+2535	Nenhum pedido QR ainda.
+2536	Unid: 
+2537	Unid: 
+2538	Aceitar e abrir fatura
+2539	Aceitar e abrir fatura
+2540	Motivo da rejeição
+2541	Rejeitar
+2542	Rejeitar
+2543	Rejeitado
+2544	Menu, códigos das mesas e modelos 3D
+2545	Integrações
+2546	E-caixa e bônus
+2547	Restaurante
+2548	Conta e detalhes
+2549	Idioma e tela
+2550	Idioma, tela e toque
+2551	Conectar dispositivos
+2552	Impresso
+2553	Logo, QR e papel
+2554	Atualizações
+2555	Procurar e instalar uma nova versão
+2556	Sistema
+2557	Logs e serviço POS
+2558	Backup
+2559	Zona de perigo
+2560	A ação falhou
+2561	Salvo, mas a lista não foi atualizada
+2562	Erro de conexão
+2563	Não foi possível carregar os dados de estoque
+2564	Vendido
+2565	Verifique a quantidade. A perda não pode exceder o estoque.
+2566	Informe um motivo
+2567	Rascunho
+2568	Saldo negativo: 
+2569	Nenhum resultado encontrado.
+2570	parte
+2571	Sem receita
+2572	Sem permissão para editar receitas
+2573	Linhas novas precisam de nome, quantidade e preço
+2574	Sem permissão para criar itens de estoque
+2575	Item criado, mas sem id
+2576	Criar receita
+2577	Nova compra
+2578	Informe produto, quantidade e preço válidos em cada linha
+2579	Novo fornecedor
+2580	O nome é obrigatório
+2581	Informe um valor positivo válido
+2582	— Caixa não selecionado —
+2583	: restante 
+2584	não mais do que
+2585	 · restante 
+2586	Carregando…
+2587	Escolha um fornecedor…
+2588	Todos os produtos
+2589	★ Oferta: o preço mais favorável e o prazo de entrega juntos (cada dia de espera conta 2% a mais). O fornecedor “preferido” é sempre superior.
+2590	Este mês
+2591	 o lote expirou - obsoleto, deve ser descartado (
+2592	Ver lotes →
+2593	Em estoque
+2594	Em revisão
+2595	Geladeira, freezer, prateleira e zonas — as partes são colocadas neles.
+2596	rp-
+2597	Quando o saldo + on-track é reduzido ao mínimo, o sistema cria uma minuta de compra para o fornecedor proposto (até a meta, pelo menos até o pedido ideal). Se o rascunho não for aprovado em Compras → Rascunhos, o pedido não será processado.
+2598	O valor é baseado nas custas próprias da parte, na ausência da parte, pela modalidade escolhida (
+2599	) é calculado.
+2600	kg
+2601	litro
+2602	recipiente
+2603	Selecione um produto em estoque…
+2604	Quantidade
+2605	— Novo fornecedor —
+2606	Escolher…
+2607	 · dívida 
+2608	Armazém principal
+2609	 pode ser devolvido
+2610	Rascunhos
+2611	Devoluções
+2612	Preços dos fornecedores
+2613	Relatório
+2614	Todos os fornecedores
+2615	Todos os objetos
+2616	Fatura 
+2617	Custos adicionais: 
+2618	 — conta · dívida 
+2619	Excluir este local? O histórico é mantido. Mova antes os caixas e o estoque vinculados.
+2620	Excluído
+2621	 objeto · vincular os vaults ao objeto na seção Vaults
+2622	 até
+2623	Hoje: dinheiro 
+2624	 · cartão 
+2625	A bilheteria ainda não está fechada
+2626	Corrija
+2627	Remover
+2628	Abrir caixas
+2629	Nenhum objeto ainda. Crie uma ramificação com "+ Novo objeto" (por exemplo, Filial 1, Narimanov).
+2630	Escreva o saldo original corretamente
+2631	Verifique as contas e o valor.
+2632	Excluir o caixa? Feche antes o turno e transfira o saldo. O histórico é mantido.
+2633	Ponto de venda não conectado ao checkout: 
+2634	Sem local
+2635	Editar local
+2636	Excluir o local? Mova antes os caixas e o estoque vinculados. O histórico é mantido.
+2637	Excluir local
+2638	 — movimentos (exceto vendas)
+2639	Escreva o desconto corretamente
+2640	: quantidade e preço devem estar corretos
+2641	Cartão
+2642	Dinheiro
+2643	Nossa dívida 
+2644	Avançar 
+2645	 —hesab · 
+2646	nossa dívida 
+2647	dívida 
+2648	Mês: 
+2649	Pago
+2650	Custo total
+2651	 custo
+2652	Categoria
+2653	Todos os caixas
+2654	Todos os tipos
+2655	Dívida 
+2656	Nova reserva
+2657	Nova entrega
+2658	+ Novo pedido
+2659	 a caminho · 
+2660	 dívida
+2661	Todos os correios
+2662	Todas as filiais
+2663	 sobrecarga)
+2664	Pago (
+2665	Abrir (
+2666	{ps0}: linha {ps1} salva
+2667	 novo, 
+2668	Linha 
+2669	Todos os armazéns
+2670	MAIS 
+2671	 vendido
+2672	Vinculado ao menu
+2673	Vincular ao menu
+2674	 bens · compra 
+2675	 · vendas 
+2676	 · ganhos esperados 
+2677	 · lucro da venda 
+2678	Mostrando as primeiras 1.500 linhas — restringir por pesquisa.
+2679	Localização
+2680	Localização
+2681	Local não atribuído
+2682	Till não está vinculado a uma filial
+2683	Till não está vinculado a uma filial
+2684	Escolha uma data
+2685	Editar documento de pagamento
+2686	Valor (₼)
+2687	Data e hora
+2688	Motivo
+2689	Observação
+2690	Até / tesouro
+2691	A correção atualiza a dívida e o caixa juntos e preserva a transação anterior no registro de auditoria.
+2692	A correção atualiza a dívida e o caixa juntos e preserva a transação anterior no registro de auditoria.
+2693	Salvar correção
+2694	Salvar correção
+2695	Documento/nome/nota
+2696	Todos os pagamentos
+2697	Todos os pagamentos
+2698	Documento
+2699	Data
+2700	Nome/motivo
+2701	Valor
+2702	Nenhum documento neste período
+2703	Nenhum documento neste período
+2704	Pagamentos
+2705	Pessoal, salário e acesso ao armazém
+2706	As contas dos funcionários e os cartões de folha de pagamento estão vinculados. Os gerentes veem todos os armazéns; a equipe do armazém vê apenas os armazéns atribuídos.
+2707	As contas dos funcionários e os cartões de folha de pagamento estão vinculados. Os gerentes veem todos os armazéns; a equipe do armazém vê apenas os armazéns atribuídos.
+2708	Funcionários
+2709	Salário
+2710	Armazéns
+2711	Armazéns
+2712	Fundir-se com um funcionário existente do armazém
+2713	Salário mensal (₼)
+2714	Nenhuma filial
+2715	Insira um salário válido
+2716	Salvar
+2717	Gerenciar filial remota
+2718	Armazéns e caixas registradoras de filiais
+2719	Dispositivos POS do mesmo proprietário compartilham instantâneos automaticamente enquanto estão online. Cada branch mostra sua última atualização.
+2720	Dispositivos POS do mesmo proprietário compartilham instantâneos automaticamente enquanto estão online. Cada branch mostra sua última atualização.
+2721	Produto/código de barras
+2722	Produto/código de barras
+2723	Nenhuma outra caixa foi carregada ainda. Os dispositivos PDV da filial devem estar abertos e vinculados ao mesmo proprietário.
+2724	Nenhuma outra caixa foi carregada ainda. Os dispositivos PDV da filial devem estar abertos e vinculados ao mesmo proprietário.
+2725	Última atualização: 
+2726	Até
+2727	Até
+2728	Equilíbrio
+2729	Equilíbrio
+2730	Não até dados
+2731	Armazém
+2732	Mal
+2733	Produto
+2734	Estoque
+2735	Estoque
+2736	Nenhum produto encontrado
+2737	Vendas recentes
+2738	Oferta
+2739	Tabela/ramo
+2740	Tabela/ramo
+2741	Não há vendas hoje
+2742	Não há vendas hoje
+2743	Detalhes
+2744	Fatura de entrega #
+2745	Cliente
+2746	Endereço/telefone
+2747	Endereço/telefone
+2748	Correio
+2749	Correio
+2750	Quantidade
+2751	Total: 
+2752	Total: 
+2753	Taxa de entrega: 
+2754	Taxa de entrega: 
+2755	Imprimir fatura
+2756	Imprimir fatura
+2757	Editar entrega
+2758	Detalhes da venda/editar
+2759	Cardápio do restaurante
+2760	Categorias
+2761	Custeio da receita
+2762	Locais
+2763	Contas de caixa
+2764	Funcionários
+2765	Documentos de pagamento
+2766	Renda
+2767	Esta seção não pôde abrir
+2768	Tente novamente ou volte à gestão. Se continuar, envie o log de Diagnóstico ao suporte.
+2769	Tente novamente
+2770	Voltar à gestão
+2771	Devoluções
+2772	Gestão diária
+2773	Menu, equipe e trabalho diário
+2774	Estoque e compras
+2775	Produtos, compras e parceiros
+2776	Serviços ao cliente
+2777	Tudo para seus clientes
+2778	Finanças e relatórios
+2779	Receitas, pagamentos e controle
+2780	Dispositivo, segurança e preferências
+2781	GESTÃO
+2782	Administre seu restaurante com facilidade
+2783	Cada seção de que precisa está a um toque.
+2784	Encontrar uma seção…
+2785	Encontrar uma seção
+2786	Limpar busca
+2787	Seções de gestão
+2788	SEÇÕES
+2789	RESULTADOS DA BUSCA
+2790	SEÇÃO SELECIONADA
+2791	Resultados da busca
+2792	Seções {ps0} encontradas
+2793	Seções {ps0} encontradas
+2794	Nenhuma seção encontrada
+2795	Experimente um termo de pesquisa diferente.
+2796	Carregando dados…
+2797	Custeio da receita
+2798	Despesas
+2799	Renda
+2800	Exportar
+2801	Verifique as configurações de impressão
+2802	O papel deve ter 40–120 mm; verifique DPI e colunas
+2803	A largura imprimível e as colunas não cabem no papel
+2804	Tamanho do papel
+2805	Configuração da impressora
+2806	 milímetros
+2807	Tamanho personalizado
+2808	Tamanho personalizado (mm)
+2809	Largura do papel
+2810	DPI
+2811	Largura imprimível (pontos)
+2812	0 = automático. Use as especificações da impressora para largura e DPI exatos.
+2813	Prévia do cupom
+2814	Pedido de exemplo · prévia legível
+2815	Escala da prévia
+2816	Escala da tela
+2817	Cupom a imprimir
+2818	colunas
+2819	pontos
+2820	Cozinha
+2821	Não foi possível enviar o recibo do teste. Verifique a conexão e tente a próxima impressora.
+2822	O logotipo é muito grande
+2823	A imagem é quase toda preta. Escolha um fundo branco ou transparente.
+2824	Não foi possível salvar o logotipo
+2825	Logotipo salvo
+2826	Não foi possível ler a imagem
+2827	Falha na visualização
+2828	O link QR não pôde ser salvo
+2829	Configurações de recibo salvas
+2830	As atualizações funcionam no aplicativo instalado.
+2831	Configuração de impressora
+2832	1. Escolha onde a impressora é usada e depois pesquise
+2833	Impressora virtual — sem saída de papel
+2834	Nenhuma impressora selecionada
+2835	Alterar
+2836	Encontrar impressora
+2837	Buscando…
+2838	Buscar novamente
+2839	Configurações do cupom
+2840	Logo, QR, cabeçalho e layout do papel
+2841	Serviço do aplicativo
+2842	Abra os logs ou reinicie o serviço POS se necessário.
+2843	Página de teste não enviada: 
+2844	Cada dispositivo foi testado. Se a impressora estiver na rede, digite seu endereço.
+2845	Digite primeiro o nome da impressora
+2846	Nenhuma impressora USB encontrada.
+2847	Nenhuma impressora de rede encontrada.
+2848	Nenhuma impressora encontrada. Conecte o cabo e pesquise USB ou LAN novamente ou digite o endereço.
+2849	Escolha um nome e endereço de impressora
+2850	Selecione pelo menos uma finalidade de impressão
+2851	 impressora e finalidades de impressão salvas
+2852	Remover "{ps0}"?
+2853	Remover "{ps0}"?
+2854	Cozinha – todos os pratos
+2855	Cozinha — pratos selecionados
+2856	Nenhuma finalidade de impressão atribuída
+2857	 impressora
+2858	 impressora
+2859	Nome da impressora
+2860	por exemplo Até, Cozinha, Churrasqueira, Bar
+2861	Buscar
+2862	Use uma impressora salva
+2863	Selecione a impressora
+2864	Selecione a impressora
+2865	OK - este é o 
+2866	OK - este é o 
+2867	 impressora
+2868	Pesquise USB novamente
+2869	Pesquise LAN novamente
+2870	Digite
+2871	Uma página de teste foi enviada para este dispositivo. 
+2872	Uma página de teste foi enviada para este dispositivo. 
+2873	 impressora imprimiu isso?
+2874	 impressora imprimiu isso?
+2875	Não – tente o próximo
+2876	Endereço da impressora
+2877	Endereço da impressora
+2878	Impressora de rede: tcp:IP:9100 · Fila do Windows: digite seu nome
+2879	Página de teste enviada
+2880	Impressão de teste
+2881	Quais recibos este dispositivo deve imprimir? Selecione mais de um, se necessário.
+2882	Quais recibos este dispositivo deve imprimir? Selecione mais de um, se necessário.
+2883	Roteamento de tickets de cozinha
+2884	Todos os pratos – cozinha principal
+2885	Pratos selecionados — grelhados, bar, etc.
+2886	Abra um prato no Menu e escolha esta impressora. Até que os recibos possam usar este mesmo dispositivo.
+2887	Abra um prato no Menu e escolha esta impressora. Até que os recibos possam usar este mesmo dispositivo.
+2888	Pratos impressos aqui
+2889	Selecione Till e pratos selecionados e marque Döner. Os tickets de cliente e de preparação utilizam o mesmo dispositivo, separadamente.
+2890	Encontre o prato
+2891	Voltar
+2892	Trocar impressora
+2893	Trocar impressora
+2894	Nova impressora
+2895	Nova impressora
+2896	Carregando impressoras salvas…
+2897	Impressoras
+2898	Digite o nome da impressora e pressione Pesquisar.
+2899	Digite o nome da impressora e pressione Pesquisar.
+2900	+ Adicionar impressora
+2901	{ps0}. {ps1}
+2902	A verificação não foi concluída.
+2903	Acesso confirmado.
+2904	O PDV do restaurante não foi atribuído a esta conta.
+2905	O servidor não pôde confirmar o acesso. Verifique a conexão.
+2906	Verificado: ainda não há pagamento ativo ou concessão de acesso gratuito.
+2907	A página de pagamento aberta em seu navegador. Verifique novamente aqui após pagar.
+2908	A página de pagamento aberta em seu navegador. Verifique novamente aqui após pagar.
+2909	Verificando assinatura…
+2910	Verificando assinatura…
+2911	POS de restaurante
+2912	Acesso confirmado
+2913	Acesso confirmado
+2914	Este PDV não está atribuído à sua conta
+2915	Pague para continuar
+2916	Faça login novamente para recuperar sua licença de acesso.
+2917	Faça login novamente para recuperar sua licença de acesso.
+2918	Um administrador deve atribuir o PDV do restaurante. Pagar por outro PDV não desbloqueia este.
+2919	Verifique sua conexão e tente novamente.
+2920	O acesso PIN requer uma assinatura ativa ou concessão de acesso de administrador.
+2921	mês
+2922	mês
+2923	Faça login novamente
+2924	Faça login novamente
+2925	Abertura…
+2926	Pague no site
+2927	Verificando…
+2928	Verifique o pagamento
+2929	Sair da conta
+2930	O Firewall do Windows bloqueia a resposta da impressora. Pressione “Permitir (Administrador)” e responda “Sim” ao Windows.
+2931	O Firewall do Windows bloqueia a resposta da impressora. Pressione “Permitir (Administrador)” e responda “Sim” ao Windows.
+2932	Nenhum Xprinter encontrado. Verifique se o cabo Ethernet está conectado ao roteador deste computador.
+2933	Xprinter – IP e gateway
+2934	Selecione uma Ethernet Xprinter por endereço MAC. As configurações de rede do computador permanecem inalteradas.
+2935	Selecione uma Ethernet Xprinter por endereço MAC. As configurações de rede do computador permanecem inalteradas.
+2936	Encontre o Xprinter na rede
+2937	Permitir (Administrador)
+2938	Impressora — MAC/IP atual
+2939	Impressora — MAC/IP atual
+2940	 · gw 
+2941	 · DHCP
+2942	A impressora não está na rede deste computador: impressora 
+2943	A impressora não está na rede deste computador: impressora 
+2944	 (gw 
+2945	computador 
+2946	Corresponder à rede deste computador
+2947	Novo endereço IP
+2948	Máscara de sub-rede
+2949	Gateway padrão
+2950	Após a verificação do novo IP, atualize o endereço da impressora POS e imprima um recibo de teste.
+2951	Após a verificação do novo IP, atualize o endereço da impressora POS e imprima um recibo de teste.
+2952	A impressora está reiniciando, aguarde até 30 segundos…
+2953	Confirme: a conexão da impressora mudará
+2954	Aplicar IP estático e gateway
+2955	A impressora reportou e confirmou o novo IP, máscara e gateway.
+2956	O comando foi enviado, mas as novas configurações não foram confirmadas. Verifique a impressora e a rede e pesquise novamente.
+2957	Acesso negado
+2958	Mudar de ramo
+2959	Gerenciamento de localização
+2960	Verificando o status do checkout da venda.
+2961	Unid
+2962	Categoria
+2963	Subcategoria
+2964	Subcategoria
+2965	Possui subcategorias
+2966	Possui subcategorias
+2967	Mude-se para
+2968	— Nível superior —
+2969	— Nível superior —
+2970	Menu salvo
+2971	Criar cardápio
+2972	Criar cardápio
+2973	Nome do cardápio
+2974	Preço (₼)
+2975	Preço do cardápio
+2976	Definir menus (automático)
+2977	Definir menus (automático)
+2978	Categoria do cardápio
+2979	Adicionar um produto
+2980	Nome do produto
+2981	Pesquisar produtos
+2982	quantidade
+2983	quantidade
+2984	remover
+2985	remover
+2986	Produtos separadamente: 
+2987	Produtos separadamente: 
+2988	Salvo
+2989	Editar: 
+2990	Nome
+2991	Novo PIN (4 dígitos, vazio mantém-no)
+2992	 · Rascunho
+2993	Você não está autorizado para a seção Staff.
+2994	Gerencie a conta de login, atribuição de instalações e salários a partir daqui.
+2995	Uma cópia foi baixada para este computador. Restaurar em Admin → Backup.
+2996	Última cópia bem-sucedida: 
+2997	Código de erro: 
+2998	Todo banco de dados de PDV e imagens de produtos. A cada 6 horas quando o aplicativo estiver aberto e conectado à Internet, no final do dia e quando o aplicativo estiver fechado. Apenas a última cópia de cada caso é armazenada no servidor. Em um novo computador: ative o cofre e depois “Restaurar da nuvem”.
+2999	Não há cópia no servidor para esta conta.
+3000	A restauração substitui todos os dados deste computador pela cópia selecionada. Primeiro, uma cópia de backup é feita e o PIN do administrador é solicitado. A licença deste computador não muda.
+3001	cm
+3002	Uso de teste gratuito
+3003	Expira: 
+3004	rascunho
+3005	rascunho
+3006	em espera
+3007	abrir
+3008	enviado para a cozinha
+3009	preparando
+3010	preparar
+3011	servido
+3012	servido
+3013	pago
+3014	fechado
+3015	anulado
+3016	Menu e estoque
+3017	Produtos, receitas e estoque
+3018	Troca
+3019	Compras e vendas
+3020	Finanças
+3021	Caixa, documentos e relatórios
+3022	Pessoas e serviço
+3023	Pessoal, mesas e entrega
+3024	Configurações
+3025	Restaurante, impressoras e dispositivos
+3026	Conecte uma impressora e escolha sua função
+3027	Logo do cupom, papel e QR
+3028	Tela e idioma
+3029	Mudar a tela e o idioma
+3030	Menu e códigos das mesas
+3031	Conta e dados do restaurante
+3032	Gestão
+3033	Nenhuma seção foi atribuída a esta conta.
+3034	Trabalho diário e configurações do aplicativo
+3035	Experimente: receitas, impressoras…
+3036	Permissão de acesso necessária
+3037	Nenhuma seção corresponde. Tente outra palavra.
+3038	Tabelas
+3039	Status da tabela
+3040	Mesa livre
+3041	Livre
+3042	Conta aberta
+3043	Ativo
+3044	Conta impressa
+3045	Seção de configurações
+3046	Atualizar controles
+3047	Versão instalada
+3048	v
+3049	Baixando atualização
+3050	O aplicativo será reiniciado durante a instalação.
+3051	< Gerenciamento
+3052	Seções
+3053	Não foi possível abrir a tela de pagamento
+3054	Hoje entra/sai
+3055	Receitas totais
+3056	Recebimentos em cartão hoje
+3057	Recebimentos de vendas hoje
+3058	Total de recebimentos de cartão
+3059	Total de receitas de vendas
+3060	Ainda não há contas. Crie um caixa, banco ou tesouraria com «Nova conta».
+3061	Abrir transferência
+3062	Movimentações de dinheiro
+3063	Saldo atual
+3064	Mais ações
+3065	Turno · X/Z
+3066	Depósito - coloque dinheiro
+3067	Despesas – pegue dinheiro
+3068	Editar
+3069	Transferência entre contas
+3070	De
+3071	Escolher conta
+3072	Para
+3073	Não há outra conta ativa. Crie uma conta em contas Cash. Seu saldo é retido.
+3074	Saldo disponível
+3075	Transferir tudo
+3076	O valor supera o saldo atual.
+3077	As transferências usam o saldo atual. As receitas de vendas não são fundos ou lucros restantes.
+3078	Transferindo…
+3079	Transferir
+3080	Recusa
+3081	Saldo inicial
+3082	Recebimento de venda
+3083	Reembolso
+3084	Pagamento do fornecedor
+3085	Pagamento de dívida
+3086	Despesa
+3087	Entradas
+3088	Saídas
+3089	Correção de documento
+3090	movimentos de dinheiro
+3091	Vendas, reembolsos, transferências, salários e outras entradas e saídas.
+3092	Buscar observação, tipo ou funcionário
+3093	Abertura do período
+3094	Cupom
+3095	Saída
+3096	Fechamento do período
+3097	Os totais cobrem todos os movimentos no período selecionado. A pesquisa filtra apenas a lista.
+3098	Esta versão mais antiga do PDV omite as vendas. Atualize-o para ver todos os movimentos.
+3099	Mostrando os primeiros 5.000 movimentos. Escolha um período mais curto.
+3100	Tipo
+3101	Observação / documento
+3102	Agente
+3103	Nenhuma movimentação neste período
+3104	Troco da manhã
+3105	Dinheiro do proprietário
+3106	Outro
+3107	Depósito bancário
+3108	Entregue ao proprietário
+3109	Dinheiro adicionado fora das vendas.
+3110	Dinheiro retirado, não é despesa.
+3111	Escolher
+3112	O valor está acima do saldo atual.
+3113	Salvando…
+3114	Atualize o PDV do restaurante para abrir o arquivo.
+3115	O arquivo não pôde ser aberto.
+3116	O suporte não pôde abrir
+3117	A mensagem não foi enviada
+3118	Falha na cópia. Selecione o texto e pressione Ctrl+C.
+3119	Assistente
+3120	Pergunte sobre estoque, vendas e dinheiro. Posso verificar seus dados permitidos.
+3121	Pergunte sobre estoque, vendas e dinheiro. Posso verificar seus dados permitidos.
+3122	Copiado
+3123	Copiado
+3124	Copiar conversa
+3125	Copiar conversa
+3126	Excluir conversa
+3127	Excluir conversa
+3128	Tipo de suporte
+3129	Tipo de suporte
+3130	Agente
+3131	Nova resposta
+3132	Nova resposta
+3133	Sem internet. O assistente funciona apenas online; você pode escrever novamente quando estiver de volta.
+3134	Sem internet. O assistente funciona apenas online; você pode escrever novamente quando estiver de volta.
+3135	Excluir a conversa do assistente salva neste computador?
+3136	Excluir a conversa do assistente salva neste computador?
+3137	Carregando conversa…
+3138	Carregando conversa…
+3139	Olá! Como posso ajudar?
+3140	Olá! Como posso ajudar?
+3141	Escreva sua mensagem para a equipe de suporte.
+3142	Escreva sua mensagem para a equipe de suporte.
+3143	O que há no meu estoque?
+3144	Venda de hoje
+3145	Quanto dinheiro há na caixa registradora?
+3146	Você
+3147	Agente de suporte
+3148	Agente de suporte
+3149	Esta pergunta foi lida por AI (Groq)
+3150	Esta pergunta foi lida por AI (Groq)
+3151	IA
+3152	PDF
+3153	 MB
+3154	 KB
+3155	Documentos → Possistem → Köməkçi
+3156	Documentos → Possystem → Assistente
+3157	Aberto
+3158	Mostrar na pasta
+3159	Mostrar na pasta
+3160	Salvar uma cópia
+3161	Salvar uma cópia
+3162	Anexo
+3163	Anexo
+3164	Relate esta resposta como errada
+3165	Relate esta resposta como errada
+3166	Relatado ✓
+3167	Relatado ✓
+3168	👎 Resposta errada
+3169	👎 Resposta errada
+3170	Copiar mensagem
+3171	Copiar mensagem
+3172	Cópia
+3173	Cópia
+3174	Pensando, preparando uma resposta
+3175	Pensando, preparando uma resposta
+3176	Pensamento…
+3177	Pensamento…
+3178	Enviando…
+3179	Mensagem
+3180	Mensagem
+3181	Escreva uma mensagem…
+3182	Escreva uma mensagem…
+3183	Enviar
+3184	Escolha o idioma do seu aplicativo
+3185	Idiomas de pesquisa
+3186	Idioma atual
+3187	As alterações de idioma aplicam-se imediatamente.
+3188	Os nomes dos produtos e os dados inseridos permanecem inalterados.
+3189	Nenhum idioma correspondente.
+3190	Mostrar
+3191	Aparência, tamanho da janela e toque
+3192	Selecionado
+3193	Não foi possível salvar o idioma. Por favor, tente novamente.
+3194	Idioma
+3195	Escolha o idioma do seu aplicativo
+3196	Idiomas de pesquisa
+3197	Idioma atual
+3198	As alterações de idioma aplicam-se imediatamente.
+3199	Os nomes dos produtos e os dados inseridos permanecem inalterados.
+3200	Nenhum idioma correspondente.
+3201	Mostrar
+3202	Aparência, tamanho da janela e toque
+3203	Selecionado
+3204	Não foi possível salvar o idioma. Por favor, tente novamente.
+3205	 ({ps0})
+3206	Insira o código de retorno no recibo do cliente.
+3207	R-ABC23XYZ
+3208	Encontrar
+3209	O código está na linha “RETURN CODE” na parte inferior do cheque. Não faz distinção entre maiúsculas e minúsculas e não se importa com hífens.
+3210	Pedido
+3211	Mesa
+3212	Pacote
+3213	Verifique o valor
+3214	Pode ser devolvido
+3215	Devoluções anteriores deste cheque
+3216	De qual pagamento devolver
+3217	Restante: 
+3218	Selecione o produto errado
+3219	 pode ser devolvido
+3220	Retornar
+3221	{ps0} · Você não tem permissão para fazer isso
+3222	Do catálogo
+3223	Nome (AZ)
+3224	 (cozinha principal)
+3225	Cozinha (principal)
+3226	Nome (TR)
+3227	Nome (PT)
+3228	Estação
+3229	Bar
+3230	Curso
+3231	De
+3232	 · {ps0}
+3233	dinheiro
+3234	cartão
+3235	Esta seção não está disponível para sua conta – peça permissão ao seu administrador para role.manage.
+3236	Selecione uma função e ative ou desative cada autoridade. A alteração entra em vigor no próximo login de cada funcionário.
+3237	+ Nova função
+3238	Um administrador sempre tem autoridade total — esta é a única maneira de desfazer um erro cometido nesta tela.
+3239	Salvando…
+3240	Excluir função
+3241	Telefone
+3242	garçom
+3243	caixa
+3244	cozinha
+3245	lojista
+3246	supervisor
+3247	gerente
+3248	correio
+3249	Editar área
+3250	Depósito (₼)
+3251	Depósito ₼
+3252	 · depósito 
+3253	{ps0} ({ps1})
+3254	5 principais
+3255	 parte
+3256	PID
+3257	Fazendo ping…
+3258	Núcleo de ping
+3259	ida e volta 
+3260	 EM
+3261	Elétron
+3262	Cromo
+3263	Nó
+3264	Modo
+3265	Registros
+3266	Abrir pasta de registros
+3267	{ps0}× 
+3268	 · {ps0} mín.
+3269	Licença revogada
+3270	XXXX-XXXX-XXXX
+3271	{ps0}/{ps1}
+3272	 · +{ps0}
+3273	carregando
+3274	funcionários
+3275	 -{ps0}
+3276	alfinete
+3277	Comida {ps0}
+3278	Custo (receita)
+3279	Parceiro: 
+3280	Escolha um parceiro
+3281	1 porção
+3282	porção cheia
+3283	Código QR de pagamento de conta de mesa
+3284	i000000001
+3285	 ·••{ps0}
+3286	Depósito de mesa
+3287	Pré-adquirido · 
+3288	Depósito (valor mínimo): 
+3289	 · o restante do depósito 
+3290	 adicionado à conta
+3291	Novo depósito (₼)
+3292	Se você escrever 0, o depósito será excluído.
+3293	parceiro
+3294	Selecione um parceiro no canto inferior direito da tela do pedido.
+3295	HTML
+3296	Copiar JSON
+3297	visualização de recibo
+3298	Raster: 
+3299	O núcleo do PDV não está disponível.
+3300	Erro
+3301	Reiniciando…
+3302	Tente novamente agora
+3303	Desistir
+3304	Backup automático
+3305	Abra a página de backup para gerenciamento e recuperação completos.
+3306	Página de backup completo
+3307	QR · 
+3308	experiência
+3309	Lotes
+3310	Exportar para Excel
+3311	+ Novo produto
+3312	Estoque atual
+3313	Desperdício
+3314	perda / exclusão
+3315	ajuste de estoque
+3316	Editar produto
+3317	Novo produto
+3318	Código de barras
+3319	Unidade
+3320	O valor é inserido por Fornecimento (compra) ou Ajuste. Se o código de barras ficar vazio, o programa o fornece sozinho.
+3321	Receita - 
+3322	Agora este produto é rastreado como produto acabado no armazém: 1 unidade sai do armazém para cada venda (como cola, água). Se você selecionar um ingrediente, o ingrediente estará esgotado à venda.
+3323	”O barbante da loja deve ser substituído por uma receita pronta?
+3324	 : excluir receita
+3325	Escolha a composição acima.
+3326	+ Novo ingrediente
+3327	Receita
+3328	Nenhum alimento correspondente encontrado.
+3329	 o alimento contém um produto sem etiqueta de preço.
+3330	FIFO
+3331	Porcentagem de custo
+3332	Custo
+3333	Custo %
+3334	 o produto está abaixo do mínimo
+3335	Dívida total
+3336	Com dívida pendente
+3337	+ Novo fornecedor
+3338	Dívida
+3339	Conta
+3340	Dívida atual: 
+3341	 - movimentação de conta
+3342	Nenhuma movimentação
+3343	Não há mais mercadorias esperadas nesta ordem.
+3344	Redefinir quantidades
+3345	Recebimento: entra no armazém e é debitado. Em inspeção: armazenado separadamente, após a inspeção entra no armazém. Rejeição: não entra no armazém, não fica registrado no empréstimo.
+3346	Fatura - 
+3347	Fatura nº.
+3348	Recepção
+3349	Na fatura
+3350	Diferença de quantidade: entre o que está escrito na fatura e o que é efetivamente recebido. Na confirmação, o passivo do fornecedor é recalculado com a quantidade recebida × preço da fatura, e o custo também é atualizado.
+3351	Não há custo adicional
+3352	Verifique agora
+3353	A caminho
+3354	Nenhum item abaixo do mínimo (ou já encomendado)
+3355	Mover para rascunho
+3356	+ Condição do fornecedor
+3357	Mínimo – máximo
+3358	Ainda sem preço – coletado automaticamente após o recebimento
+3359	Nossa dívida
+3360	Lote
+3361	Mude o lugar
+3362	Corrigir a data
+3363	Foi jogado
+3364	Primeiro, na seção "Locais", geladeira, prateleira, etc., crie
+3365	Quantidade (
+3366	Corrija se a data estiver escrita incorretamente: o lote é devolvido para uso e adicionado ao saldo. Se o tempo realmente expirou, selecione "Dispensado".
+3367	 - dar baixa no estoque
+3368	Foi retirado do saldo no dia do vencimento e baixado como prejuízo. Isso marca a festa que está sendo realizada; o restante não diminui novamente.
+3369	O valor recai no relatório de Perdas: 
+3370	+ Nova localização
+3371	Ainda não há alojamento disponível
+3372	Mínimo
+3373	Nenhum produto
+3374	+ Novo recibo de compra
+3375	Porra
+3376	Dívida restante
+3377	Visualizar
+3378	Fatura ✓
+3379	Fatura
+3380	Retornar
+3381	Deduzido da dívida
+3382	Sem rascunhos
+3383	Restante
+3384	Quem
+3385	Localização
+3386	+ Novo produto
+3387	Retornar 
+3388	A mercadoria sai do armazém, o valor é baixado da dívida do fornecedor.
+3389	+ Nova localização
+3390	Novo local
+3391	+ Nova conta
+3392	Nova conta
+3393	— Sem localização —
+3394	— Não fechado —
+3395	Pesquisa: não. /mesa/parceiro
+3396	Tempo
+3397	Localização / caixa
+3398	Garçom
+3399	Desconto
+3400	Pagar
+3401	Ticket médio
+3402	Nenhum produto
+3403	— Sem parceiro —
+3404	Desconto (₼)
+3405	A diferença é lançada na dívida do sócio (se a venda foi por dívida) ou no pagamento; o armazém também é ajustado de acordo com a nova quantidade. Se você escrever a quantidade 0, o produto está esgotado.
+3406	 - reembolso
+3407	 : excluir?
+3408	 — o pagamento sai do caixa, a dívida do sócio é cancelada, os produtos voltam ao armazém. Qaima permanece em “Excluído”.
+3409	Pesquisa: nome/telefone
+3410	+ Novo parceiro
+3411	Cobrar dívidas
+3412	Novo parceiro
+3413	Tipo de parceiro
+3414	— Não selecionado —
+3415	As refeições do colaborador (e de sua família) são debitadas em seu nome no despacho e descontadas do seu salário na seção Salários.
+3416	 - cobrar dívidas
+3417	Nossa dívida: 
+3418	Avançar
+3419	Salário 
+3420	 - pago 
+3421	 - refeições 
+3422	Excel
+3423	+ Custo
+3424	Até / localização
+3425	O dinheiro sai do cofre selecionado e X aparece no relatório.
+3426	Leve um parceiro
+3427	Nenhum funcionário — Crie em Operações → Parceiros.
+3428	Nenhum cliente — Crie na seção Parceiros.
+3429	Adicionar opção
+3430	Pontos
+3431	Gaste mel
+3432	Sem mesa
+3433	Pessoas
+3434	Reserva
+3435	Sem reservas
+3436	Vazio
+3437	Endereço
+3438	O pedido é aberto: clique nos produtos, selecione o transportador e pague com “Enviar para Courier”.
+3439	Abrir pedido
+3440	Não há correio ativo. Adicione na seção Entrega → Correios.
+3441	+ Correio
+3442	Novo correio
+3443	CSV para Excel, PDF para imprimir e enviar.
+3444	CAS (CL-Works)
+3445	DIG (SM)
+3446	Rongta/Aclas
+3447	+ Categoria
+3448	Ainda não há categorias. Comece com "+ Categoria".
+3449	Nova subcategoria
+3450	Nova categoria
+3451	Produto duplicado
+3452	Novo produto
+3453	Os dados do item " foram transferidos. Corrija e salve — será criado um novo item. Não é possível criar um segundo item com o mesmo código de barras.
+3454	Gerar código de barras interno
+3455	automático
+3456	Preço de venda por objeto
+3457	Se deixado em branco, o preço de venda geral aplica-se em todos os lugares.
+3458	Este item está à venda. O nome e o preço também mudarão na venda.
+3459	Ele aparecerá na tela do pedido. O preço de venda é absoluto.
+3460	Permanecerá em estoque apenas como matéria-prima.
+3461	Colunas: Código de Barras, Nome, Compra, Venda, Unidade, Categoria (“Pai/Sub”). A linha do título é reconhecível; caso contrário, é lido nesta ordem. .xlsx, .csv, .txt.
+3462	 linha lida. Primeiras linhas:
+3463	Novo: 
+3464	 · Atualizado: 
+3465	 · Enviado: 
+3466	Importar do Excel
+3467	Nenhuma mercadoria ainda — "+ Novas mercadorias" ou importação do Excel
+3468	A mercadoria pesada (com PLU) é gravada no arquivo da balança. Carregue o arquivo na balança com o software da balança (CL-Works, DIGI, Aclas Link/RLS).
+3469	 serão escritas mercadorias ponderadas (de acordo com o filtro da lista).
+3470	+ Contar
+3471	SMARTS móveis (CSV)
+3472	Contar por telefone
+3473	 linha lida.
+3474	Se vários terminais contarem locais separados, selecione “Override”; "Substituir" se este arquivo for a última contagem.
+3475	Digite possistem.az no telefone ou no navegador do terminal Android → Gestão do restaurante → Operações → Contagem.
+3476	Esta contagem (
+3477	) e leia o código de barras ou escreva seu nome – sua contagem chega imediatamente a este computador. Várias pessoas podem contar ao mesmo tempo.
+3478	A caixa registradora deve estar conectada à Internet.
+3479	+ Nova contagem de inventário
+3480	Nova contagem de inventário
+3481	O saldo atual do armazém é armazenado como “estoque anterior”. Em seguida, as mercadorias são contadas (manualmente, com scanner, com arquivo de terminal ou por telefone) e após comparação a contagem é carregada no armazém.
+3482	+ Renda
+3483	Nova renda
+3484	O dinheiro vai para o caixa selecionado. A sobreposição pode ser editada ou excluída posteriormente – o checkout também é editado.
+3485	nome do cliente
+3486	telefone
+3487	endereço
+3488	Endereço
+3489	observação
+3490	Observação
+3491	Você não está autorizado para essas seções.
+3492	 · Conta vinculada a este caixa
+3493	Precisa de suporte?
+3494	 : salvar como
+3495	Tabela {ps0}, {ps1}{ps2}
+3496	{ps0} · {ps1} {ps2} · {ps3}
+3497	Impressora X
+3498	Novo PIN
+3499	Criar subcategoria
+3500	 será criado em Você pode escolher produtos prontos agora.
+3501	Carregando produtos...
+3502	Não há produtos correspondentes a esta pesquisa.
+3503	As opções de tamanho são movidas juntas. Preço, saldo de estoque e cálculo são salvos.
+3504	Um nome aparecerá na venda. O preço e a receita de cada tamanho são armazenados.
+3505	Pizza marguerita
+3506	Juntar
+3507	Escolha o tamanho que você deseja. O preço e o cálculo de cada tamanho são diferentes.
+3508	As mercadorias são recebidas...
+3509	Nenhum item de estoque correspondente encontrado.
+3510	Aあ
+3511	IVA 18%
+3512	IVA 18%
+3513	Suplemento comercial 18%
+3514	Suplemento comercial 18%
+3515	Isento de IVA
+3516	Isento de IVA
+3517	IVA 0%
+3518	IVA 0%
+3519	Simplificado 2%
+3520	Simplificado 2%
+3521	Simplificado 8%
+3522	Simplificado 8%
+3523	Conecte o registro fiscal. As cobranças do cartão são aprovadas separadamente no terminal do banco.
+3524	Conecte o registro fiscal. As cobranças do cartão são aprovadas separadamente no terminal do banco.
+3525	Endereço IP do dispositivo
+3526	Endereço IP do dispositivo
+3527	Nome de usuário Caspos
+3528	Nome de usuário Caspos
+3529	Senha do Caspos
+3530	Senha do Caspos
+3531	Tipo de imposto
+3532	Tipo de imposto
+3533	Substituições de impostos por produto
+3534	Substituições de impostos por produto
+3535	Informe o código de barras ou código de catálogo dos produtos com classe fiscal diferente.
+3536	Informe o código de barras ou código de catálogo dos produtos com classe fiscal diferente.
+3537	Adicionar um produto
+3538	Cadastre automaticamente novas vendas
+3539	Cadastre automaticamente novas vendas
+3540	Imprima também uma cópia do recibo local
+3541	Imprima também uma cópia do recibo local
+3542	Abra a gaveta de dinheiro após um recebimento de dinheiro
+3543	Abra a gaveta de dinheiro após um recebimento de dinheiro
+3544	As vendas realizadas antes da ativação não são enviadas automaticamente. As credenciais usam armazenamento protegido do sistema operacional.
+3545	As vendas realizadas antes da ativação não são enviadas automaticamente. As credenciais usam armazenamento protegido do sistema operacional.
+3546	Conexão de teste
+3547	Conexão de teste
+3548	Turno e-kassa e relatórios
+3549	Turno e-kassa e relatórios
+3550	Essas operações controlam o dispositivo fiscal. O turno de caixa do PDV local permanece separado.
+3551	Essas operações controlam o dispositivo fiscal. O turno de caixa do PDV local permanece separado.
+3552	Valor, ₼
+3553	Valor, ₼
+3554	Data de início
+3555	Data de início
+3556	Data de término
+3557	Data de término
+3558	Relatório Z periódico
+3559	Relatório Z periódico
+3560	Documentos fiscais
+3561	Documentos fiscais
+3562	Enviar documentos pendentes
+3563	Enviar documentos pendentes
+3564	Aguardando documentos
+3565	Aguardando documentos
+3566	O documento API do operador é necessário.
+3567	O documento API do operador é necessário.
+3568	Registro fiscal (e-kassa)
+3569	Registro fiscal (e-kassa)
+3570	Conecte-o abaixo.
+3571	Conecte-o abaixo.
+3572	Este é um dispositivo: são necessários seu aplicativo de operadora e esse documento.
+3573	Este é um dispositivo: são necessários seu aplicativo de operadora e esse documento.
+3574	A coleta e o gasto de bônus precisam do documento API do parceiro Umico.
+3575	A coleta e o gasto de bônus precisam do documento API do parceiro Umico.
+3576	O E-kassa está disponível no aplicativo Windows.
+3577	O E-kassa está disponível no aplicativo Windows.
+3578	Código de barras/código de catálogo
+3579	Código de barras/código de catálogo
+3580	Não repita o mesmo código do produto.
+3581	Não repita o mesmo código do produto.
+3582	Salvo · digite para substituir
+3583	Salvo · digite para substituir
+3584	Número de série
+3585	Número de série
+3586	Versão do aplicativo
+3587	Registrado
+3588	Registrado
+3589	Verifique o resultado
+3590	Verifique o resultado
+3591	Verifique no dispositivo
+3592	Verifique no dispositivo
+3593	Rejeitado
+3594	Aguardando conexão
+3595	Aguardando conexão
+3596	Concluído
+3597	Concluído
+3598	Pendente
+3599	Pendente
+3600	Tente novamente o mesmo documento
+3601	Tente novamente o mesmo documento
+3602	Ainda não há documentos fiscais.
+3603	Ainda não há documentos fiscais.
+3604	Configurações do E-kassa salvas.
+3605	Configurações do E-kassa salvas.
+3606	Conectado. Você pode ativar o registro automático acima.
+3607	Conectado. Você pode ativar o registro automático acima.
+3608	Mudança: 
+3609	Mudança: 
+3610	fechado
+3611	Isto será executado no dispositivo e-kassa. Confirmar?
+3612	Isto será executado no dispositivo e-kassa. Confirmar?
+3613	Operação E-kassa concluída.
+3614	Operação E-kassa concluída.
+3615	Insira o valor como 0,00.
+3616	Insira o valor como 0,00.
+3617	Status do turno
+3618	Status do turno
+3619	Turno aberto
+3620	Turno aberto
+3621	Relatório X
+3622	Relatório Z · fechar turno
+3623	Relatório Z · fechar turno
+3624	Copiar último recibo
+3625	Copiar último recibo
+3626	Fita de controle
+3627	Fita de controle
+3628	Verifique a impressora
+3629	Verifique a impressora
+3630	Abrir gaveta de dinheiro
+3631	Abrir gaveta de dinheiro
+3632	O registro automático está desativado.
+3633	O registro automático está desativado.
+3634	Alguns documentos estão pendentes. Revise seus erros abaixo.
+3635	Alguns documentos estão pendentes. Revise seus erros abaixo.
+3636	Documentos pendentes verificados.
+3637	Documentos pendentes verificados.
+3638	Escolha um intervalo de datas.
+3639	Escolha um intervalo de datas.
+3640	Novos recibos são registrados automaticamente.
+3641	Novos recibos são registrados automaticamente.
+3642	Primeiro verifique a conexão e o tipo de imposto.
+3643	Primeiro verifique a conexão e o tipo de imposto.
+3644	E-kassa: recibo fiscal registrado.
+3645	E-kassa: recibo fiscal registrado.
+3646	Locais
+3647	Gerencie filiais com a mesma conta de proprietário pela Internet.
+3648	Gerencie filiais com a mesma conta de proprietário pela Internet.
+3649	Filial aberta
+3650	Filial aberta
+3651	On-line
+3652	On-line
+3653	Off-line – últimas informações
+3654	Off-line – últimas informações
+3655	Isso até
+3656	Isso até
+3657	Atualizar o PDV da filial
+3658	Atualizar o PDV da filial
+3659	De volta às filiais
+3660	De volta às filiais
+3661	Gerenciando a filial selecionada. As alterações se aplicam a este ramo.
+3662	Gerenciando a filial selecionada. As alterações se aplicam a este ramo.
+3663	Atualizar relatório
+3664	Atualizar relatório
+3665	Vendas após reembolsos
+3666	Vendas após reembolsos
+3667	Vendas - despesas
+3668	Vendas - despesas
+3669	O custo das mercadorias não é deduzido; isso não é lucro líquido.
+3670	O custo das mercadorias não é deduzido; isso não é lucro líquido.
+3671	Ainda não há filiais. Vincule o outro PDV à mesma conta do proprietário.
+3672	Ainda não há filiais. Vincule o outro PDV à mesma conta do proprietário.
+3673	Operação em andamento…
+3674	Operação em andamento…
+3675	Aguarde a conclusão da operação atual.
+3676	Aguarde a conclusão da operação atual.
+3677	Última conexão: 
+3678	Última conexão: 
+3679	O PDV da agência deve estar aberto e conectado à internet.
+3680	O PDV da agência deve estar aberto e conectado à internet.
+3681	Nova filial
+3682	Nova filial
+3683	Atribuir localização
+3684	Atribuir localização
+3685	Separar do local
+3686	Separar do local
+3687	Renomear até
+3688	Renomear até
+3689	A bilheteria ainda não está fechada
+3690	lavrar
+3691	lavrar
+3692	Nenhum local atribuído
+3693	Nenhum local atribuído
+3694	A localização ficará oculta. A história empresarial é preservada. Mova primeiro suas caixas registradoras para outro local.
+3695	A localização ficará oculta. A história empresarial é preservada. Mova primeiro suas caixas registradoras para outro local.
+3696	A caixa registradora será separada. Sua aplicação, licença e histórico de vendas são preservados.
+3697	A caixa registradora será separada. Sua aplicação, licença e histórico de vendas são preservados.
+3698	Escolha o mesmo nome de filial para caixas registradoras em um local. O stock existente não é recalculado; verificar quantidades.
+3699	Escolha o mesmo nome de filial para caixas registradoras em um local. O stock existente não é recalculado; verificar quantidades.
+3700	Em qual local você está trabalhando?
+3701	Em qual local você está trabalhando?
+3702	Confirme sua localização para este login. Crie locais apenas em Locais.
+3703	Confirme sua localização para este login. Crie locais apenas em Locais.
+3704	Continuar
+3705	Continuar
+3706	Filiais abertas
+3707	Filiais abertas
+3708	Carregando locais…
+3709	Carregando locais…
+3710	Ainda não há localização. Um gerente deve criar um local em Locais e atribuí-lo.
+3711	Ainda não há localização. Um gerente deve criar um local em Locais e atribuí-lo.
+3712	Os locais não estão disponíveis. A atribuição local existente permanece inalterada.
+3713	Os locais não estão disponíveis. A atribuição local existente permanece inalterada.
+3714	Continuar localmente
+3715	Continuar localmente
+3716	A mudança de local não move o estoque antigo. Verifique o nome selecionado.
+3717	A mudança de local não move o estoque antigo. Verifique o nome selecionado.
+3718	Páginas de mercadorias
+3719	Primeira página
+3720	Anterior
+3721	Próximo
+3722	Última página
+3723	Páginas de mercadorias
+3724	Primeira página
+3725	Anterior
+3726	Próximo
+3727	Última página
+3728	Não foi possível verificar o pagamento QR.
+3729	O cliente está a pagar com o QR da mesa
+3730	Enquanto o pagamento QR estiver aberto, a conta não pode ser alterada. Pare-o se o cliente não for pagar.
+3731	pago por QR
+3732	O menu QR tem de estar publicado: o cliente lê o código QR da mesa e toca em «Hesabı ödə». Para testar, abra uma conta de 1 ₼ numa mesa e pague-a você mesmo.
+3733	Quantas unidades anular?
+3734	unid. serão anuladas
+3735	Enviado para a cozinha
+3736	Fica na mesa
+3737	Será impresso um talão de anulação na cozinha: a cozinha não vai preparar este item.
+3738	Demorou demais
+3739	Esgotado
+3740	Som ligado
+3741	Som desligado
+3742	A impressora apita ao imprimir um talão. A impressora precisa de ter besouro próprio.
+3743	Nada de novo para enviar à cozinha
+3744	Renomear
+3745	Nome do adicional
+3746	Nome do grupo
+3747	Novo pedido de um garçom
+3748	Aceite no caixa e envie para a cozinha
+3749	Abrir mesa
+3750	Modelo de valor recebido (₼)
+3751	Modelos de valor recebido
+3752	Mantenha pressionado para remover
+3753	modelo removido
+3754	Adicionar modelo

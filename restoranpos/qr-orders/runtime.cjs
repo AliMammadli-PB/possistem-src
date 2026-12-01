@@ -28,7 +28,7 @@ module.exports=function qrOrders({native,identity,owner,isTerminal,onStale}){
  return handle;
  async function handle(method,payload={}){
   try{
-   if(method==='qr.inbox'){await access(false);return {success:true,data:await cloud('inbox',{})};}
+   if(method==='qr.inbox'){await access(false);const data=await cloud('inbox',{});try{globalThis.__psPhones?.inbox(data);}catch{}return {success:true,data};}
    if(method==='qr.config'){
     await access(true);
     if(payload.action==='get'||!payload.action){

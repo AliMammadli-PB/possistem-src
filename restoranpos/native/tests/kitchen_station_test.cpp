@@ -324,3 +324,133 @@ TEST_CASE("a second send prints only the new dishes", "[printing][stations]") {
     REQUIRE(firstTicket.text.find("Dolma") != std::string::npos);
     REQUIRE(firstTicket.text.find("Piti") == std::string::npos);
 }
+
+TEST_CASE("voiding 2 of 3 sent kebabs prints a LƏĞV ticket where the kebabs went", "[printing][stations][void]") {
+    StationFixture f;
+    const auto [kebabCategory, kebab] = f.dish("Tikə kabab");
+    const auto [saladCategory, salad] = f.dish("Çoban salatı");
+    (void)saladCategory;
+    f.setting("printer.kitchen", "virtual");
+    f.setting("kitchen.stations",
+              pos::Json::array({{{"id", "st-kabab"}, {"name", "KABABÇI"},
+                                 {"printer", "tcp:127.0.0.1:1"}, {"categoryIds", {kebabCategory}}}})
+                  .dump());
+    const auto order = f.call(pos::protocol::method::kOrdersCreate, {{"tableId", "tbl-05"}, {"guestCount", 2}});
+    const std::string orderId = order["id"];
+    f.call(pos::protocol::method::kOrdersAddItem, {{"orderId", orderId}, {"productId", kebab}, {"quantity", 3}});
+    f.call(pos::protocol::method::kOrdersAddItem, {{"orderId", orderId}, {"productId", salad}, {"quantity", 1}});
+    const auto sent = f.call(pos::protocol::method::kOrdersSubmit, {{"orderId", orderId}});
+    std::string kebabLine;
+    for (const auto& item : sent["items"]) if (item.value("productId", "") == kebab) kebabLine = item.value("id", "");
+    REQUIRE_FALSE(kebabLine.empty());
+    const auto before = kitchenJobs(f.fixture(), orderId).size();
+
+    f.call(pos::protocol::method::kOrdersVoidItem,
+           {{"orderId", orderId}, {"itemId", kebabLine}, {"reason", "Müştəri imtina etdi"}, {"quantity", 2}});
+
+    const auto jobs = kitchenJobs(f.fixture(), orderId);
+    REQUIRE(jobs.size() == before + 1);  // only the kebab printer: the salad was not touched
+    const auto& voidJob = jobs.back();
+    REQUIRE(voidJob.printer == "tcp:127.0.0.1:1");
+    REQUIRE(voidJob.options.value("void", false));
+    REQUIRE(voidJob.options.value("voidQuantity", 0) == 2);
+    REQUIRE(voidJob.options.value("keepQuantity", 0) == 1);
+
+    pos::printing::ReceiptBuilder builder(f.fixture().ctx());
+    const auto text = builder.kitchenTicket(orderId, voidJob.options).text;
+    REQUIRE(text.find("*** LƏĞV ***") != std::string::npos);
+    REQUIRE(text.find("KABABÇI") != std::string::npos);
+    REQUIRE(text.find("Masa:") != std::string::npos);
+    REQUIRE(text.find("LƏĞV: 2 x Tikə kabab") != std::string::npos);
+    REQUIRE(text.find("Səbəb: Müştəri imtina etdi") != std::string::npos);
+    REQUIRE(text.find("Masada qalır: 1 x Tikə kabab") != std::string::npos);
+    REQUIRE(text.find("Çoban salatı") == std::string::npos);
+
+    // Voiding the whole salad goes to the main kitchen and says nothing stays.
+    std::string saladLine;
+    for (const auto& item : sent["items"]) if (item.value("productId", "") == salad) saladLine = item.value("id", "");
+    f.call(pos::protocol::method::kOrdersVoidItem, {{"orderId", orderId}, {"itemId", saladLine}, {"reason", "Səhv sifariş"}});
+    const auto all = kitchenJobs(f.fixture(), orderId);
+    REQUIRE(all.size() == before + 2);
+    REQUIRE(all.back().printer == "virtual");
+    const auto main = builder.kitchenTicket(orderId, all.back().options).text;
+    REQUIRE(main.find("LƏĞV: 1 x Çoban salatı") != std::string::npos);
+    REQUIRE(main.find("Hamısı ləğv olundu") != std::string::npos);
+    REQUIRE(main.find("Tikə kabab") == std::string::npos);
+}
+
+TEST_CASE("a dish that never reached the kitchen prints no void ticket", "[printing][stations][void]") {
+    StationFixture f;
+    const auto [category, dish] = f.dish("Dolma");
+    (void)category;
+    const auto order = f.call(pos::protocol::method::kOrdersCreate, {{"tableId", "tbl-06"}, {"guestCount", 1}});
+    const std::string orderId = order["id"];
+    f.call(pos::protocol::method::kOrdersAddItem, {{"orderId", orderId}, {"productId", dish}, {"quantity", 1}});
+    f.call(pos::protocol::method::kOrdersSubmit, {{"orderId", orderId}});
+    const auto withDraft = f.call(pos::protocol::method::kOrdersAddItem, {{"orderId", orderId}, {"productId", dish}, {"quantity", 1}});
+    std::string draftLine;
+    for (const auto& item : withDraft["items"]) if (item.value("status", "") == "draft") draftLine = item.value("id", "");
+    REQUIRE_FALSE(draftLine.empty());
+    const auto before = kitchenJobs(f.fixture(), orderId).size();
+    f.call(pos::protocol::method::kOrdersVoidItem, {{"orderId", orderId}, {"itemId", draftLine}, {"reason", "Səhv"}});
+    REQUIRE(kitchenJobs(f.fixture(), orderId).size() == before);
+}
+
+TEST_CASE("voiding 5 kebabs that went as five lines prints ONE ticket saying 5", "[printing][stations][void]") {
+    StationFixture f;
+    const auto [category, kebab] = f.dish("Tikə kabab");
+    (void)category;
+    f.setting("printer.kitchen", "virtual");
+    const auto order = f.call(pos::protocol::method::kOrdersCreate, {{"tableId", "tbl-07"}, {"guestCount", 4}});
+    const std::string orderId = order["id"];
+    pos::Json sent;
+    for (int i = 0; i < 6; ++i) {  // six taps, each sent on its own: six lines of one kebab
+        f.call(pos::protocol::method::kOrdersAddItem, {{"orderId", orderId}, {"productId", kebab}, {"quantity", 1}});
+        sent = f.call(pos::protocol::method::kOrdersSubmit, {{"orderId", orderId}});
+    }
+    pos::Json lines = pos::Json::array();
+    for (const auto& item : sent["items"])
+        if (item.value("productId", "") == kebab && lines.size() < 5) lines.push_back({{"itemId", item.value("id", "")}, {"quantity", 0}});
+    REQUIRE(lines.size() == 5);
+    const auto before = kitchenJobs(f.fixture(), orderId).size();
+
+    const auto after = f.call(pos::protocol::method::kOrdersVoidItem,
+                              {{"orderId", orderId}, {"lines", lines}, {"reason", "Müştəri imtina etdi"}});
+
+    int voided = 0;
+    for (const auto& item : after["items"]) if (item.value("status", "") == "voided") ++voided;
+    REQUIRE(voided == 5);
+    const auto jobs = kitchenJobs(f.fixture(), orderId);
+    REQUIRE(jobs.size() == before + 1);
+    REQUIRE(jobs.back().options.value("voidQuantity", 0) == 5);
+    REQUIRE(jobs.back().options.value("keepQuantity", 0) == 1);
+    pos::printing::ReceiptBuilder builder(f.fixture().ctx());
+    const auto text = builder.kitchenTicket(orderId, jobs.back().options).text;
+    REQUIRE(text.find("LƏĞV: 5 x Tikə kabab") != std::string::npos);
+    REQUIRE(text.find("Masada qalır: 1 x Tikə kabab") != std::string::npos);
+}
+
+TEST_CASE("an oven printer with ticked dishes and no main kitchen prints only those", "[printing][stations][oven1043]") {
+    StationFixture f;  // Yanar Dönər: "Fırın" prints the oven dishes; drinks print nowhere
+    const auto [ovenCategory, lavash] = f.dish("Qarışıq duble lavaş");
+    const auto [drinkCategory, fanta] = f.dish("Fanta 0.3");
+    (void)ovenCategory; (void)drinkCategory;
+    f.setting("kitchen.stations",
+              pos::Json::array({{{"id", "st-firin"}, {"name", "FIRIN"}, {"printer", "tcp:127.0.0.1:1"},
+                                 {"kind", "kitchen"}, {"roles", pos::Json::array()}, {"itemIds", {lavash}}}})
+                  .dump());
+    const auto order = f.call(pos::protocol::method::kOrdersCreate, {{"tableId", "tbl-04"}, {"guestCount", 1}});
+    const std::string orderId = order["id"];
+    f.call(pos::protocol::method::kOrdersAddItem, {{"orderId", orderId}, {"productId", lavash}, {"quantity", 1}});
+    f.call(pos::protocol::method::kOrdersAddItem, {{"orderId", orderId}, {"productId", fanta}, {"quantity", 1}});
+    f.call(pos::protocol::method::kOrdersSubmit, {{"orderId", orderId}});
+
+    const auto jobs = kitchenJobs(f.fixture(), orderId);
+    REQUIRE(jobs.size() == 1);
+    REQUIRE(jobs[0].options.value("station", "") == "st-firin");
+    pos::printing::ReceiptBuilder builder(f.fixture().ctx());
+    const auto ticket = builder.kitchenTicket(orderId, jobs[0].options).text;
+    REQUIRE(ticket.find("FIRIN") != std::string::npos);
+    REQUIRE(ticket.find("lavaş") != std::string::npos);
+    REQUIRE(ticket.find("Fanta") == std::string::npos);
+}

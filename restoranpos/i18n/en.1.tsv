@@ -1,0 +1,390 @@
+797	\nCustomer:
+798	(this computer)
+799	(all locations)
+800	(all:
+801	(employee)
+802	(void)
+803	(location price)
+804	(unconfirmed)
+805	Not counted
+806	Items that were not counted are left unchanged.
+807	You can try again.
+808	enter a number in this range
+809	barcode not found
+810	charge to their debt and close
+811	charged to their debt
+812	returned an invalid answer. Update the POS.
+813	days
+814	days
+815	days left
+816	you do not have permission.
+817	you do not have permission. Ask the manager.
+818	within
+819	employee
+820	is taken back out of the till.
+821	recorded as the courier’s debt
+822	is recorded as the courier’s debt; collect it from the courier in Delivery in the evening.
+823	items (by purchase price)
+824	items (missing value)
+825	items counted
+826	items loaded
+827	item details were copied. Edit and save — a new item will be created. Two items cannot share a barcode.
+828	menu item ·
+829	product
+830	products moved
+831	products not moved
+832	products deleted
+833	products — delete?
+834	products were not added.
+835	batch expires within 3 days (
+836	batch is under quality check
+837	portions
+838	printer and print jobs saved
+839	printer saved
+840	invoice
+841	hours left
+842	sale
+843	selected ·
+844	order ·
+845	not deleted
+846	— delete? The items go back to stock and the amount is charged to the debt again.
+847	— delete? The items leave stock and the amount is removed from the supplier’s debt.
+848	supplier
+849	is added to the supplier’s debt.
+850	printer
+851	updated
+852	· Already here
+853	· Ready recipe
+854	· bill is above the deposit, nothing added
+855	· optional
+856	· returned
+857	· received
+858	· order
+859	· loaded
+860	· Choose a size
+861	· size (cm)
+862	· at most
+863	payment ·
+864	product deleted
+865	products — delete?
+866	products could not be moved
+867	products moved
+868	pcs
+869	pcs (no cost)
+870	— cash today
+871	— correction
+872	— ready products
+873	— stock is short for the dishes sold; record a receipt.
+874	— fix the expiry date
+875	— move
+876	— payment
+877	— choose a size
+878	✓ confirmed
+879	) — taken out of use
+888	+ Add a ready product
+889	+ Add printer
+890	+ Row
+891	+ New purchase
+894	Between 1 and
+895	1. Choose the ingredients
+896	2. Amount per portion
+897	Expires within 3 days
+898	Manage 3D models on the website
+899	: quantity is not valid
+900	: enter a valid price
+901	: at most
+903	The PIN is locked until a subscription or free use granted by the administrator is active.
+904	No subscription answer received; I am not guessing the expiry.
+905	Subscription details could not open. Check them on the Account and payment page.
+906	Subscription confirmation not received. Check the internet and try again.
+907	PIN sign-in is locked until a subscription or free use granted by the administrator is active.
+908	Name (e.g. Tomato)
+909	Name / reason
+910	Name or barcode
+911	Name or phone
+912	Search by name, barcode or SKU…
+913	The administrator must add Restaurant POS to your account. Paying for another POS does not unlock Restaurant POS.
+914	Administrator permission
+915	Type the name
+916	Activation and license status
+917	Subnet mask
+918	Sub-category was not created
+919	Sub-category name
+920	Type the sub-category name.
+921	Subnet mask
+922	Purchases
+923	Amount received (₼)
+924	Failed
+925	Purchase
+926	Purchase (on credit)
+927	Purchase (₼)
+928	Purchase value
+929	Pay a purchase invoice
+930	Purchase volume
+931	Purchase invoices
+932	Purchase invoices and returns, by location. Debts are under Partners.
+933	Purchase invoices, returns, location stores
+934	Purchase invoice received
+935	The purchase invoice was not created.
+936	Delete purchase invoices and purchase returns
+937	Edit purchase invoices and purchase returns
+938	Purchase price (cost, ₼)
+939	Purchase price (₼)
+940	Prepare purchase orders and receive incoming goods.
+941	Purchase and sale prices must be valid numbers
+942	Purchase created
+943	Purchase:
+944	Edit purchase
+945	Purchases
+946	Delete purchase
+948	Main and sub-categories
+949	Stock item
+950	Stock balance
+951	Choose a store.
+952	Stock list
+953	Change stock line
+954	Stock and inventory
+955	Stock and ingredient cards
+956	Create and edit stock and ingredients
+957	Stock ingredient
+958	Load into stock
+959	Loaded into stock
+960	Price of the oldest batch still in stock
+961	Transfer between stores
+962	Storekeeper
+963	Stock value could not be read.
+964	Store coverage
+966	To discard (expired)
+967	View the audit log
+968	Automatic suggestions (
+969	Search: barcode / name / price / PLU
+970	Search: item / batch / supplier
+971	Search: invoice no. / supplier / note
+972	Search: reason / note / till
+973	Search: reason / note / no.
+974	Search
+975	Monthly salary (₼)
+976	Monthly salary
+977	Monthly salary (₼)
+978	POS devices of the same business share data automatically while online. The last update is shown at every branch.
+979	Azerbaijan
+980	The address changes whenever the keys change; enter the new one in the Epoint dashboard.
+981	Description
+982	Opened
+983	Opening…
+984	Opening…
+985	Open
+986	Public key
+987	The public key is the letter “i” followed by digits (e.g. i000000001). Copy it exactly from the Epoint dashboard.
+988	Open bill
+989	Open count
+990	Description
+991	No network (LAN) printer was found.
+992	Search for Xprinter on the network
+993	Down
+994	Backup and restore
+995	Earn and spend points
+996	Card via bank terminal
+997	Waiting at the bank:
+998	Scan a barcode or type the name, Enter
+999	Update items that have a barcode (name, price, category)
+1000	The print width must match the printer’s physical specification.
+1001	Download print cards
+1002	Print method
+1003	The database and images are being backed up securely…
+1004	Bargaining
+1005	Closed
+1006	Cash taken on the computer it is linked to goes into this till. Sign in on the other computer and refresh the list. A till must be assigned before selling.
+1007	Quantity, price, discount, waiter and partner on a closed sale
+1008	Delete a closed sale — money, debt and stock are returned
+1009	Connection and device check
+1010	No connection.
+1011	Closed
+1012	Closed by
+1013	By who closed (cashier)
+1014	Closed
+1015	Start
+1016	Header and restaurant details
+1017	Choose another file
+1018	Close someone else’s order
+1019	Print the document
+1020	Adapt to the computer’s network
+1021	Several items found — choose from the list
+1022	One more
+1023	One less
+1024	Choose products from the same category to combine
+1025	Out of stock / negative
+1026	Business lunch
+1027	We owe
+1028	Owes us
+1029	Bonus points
+1030	Debt received
+1031	Debt repaid
+1032	Record debts and accept debt payments
+1033	Charged to debt:
+1034	Will be removed from the debt
+1035	Size price
+1036	Size options
+1037	Empty: no half portion
+1038	No confirmation that it opened in the browser.
+1039	This POS is not assigned to the account
+1040	This POS is not assigned to the account
+1041	This POS core does not support protected editing. Update the application.
+1042	An item with this name already exists. No new card was created.
+1043	A menu dish with this name already exists. No new card was created.
+1044	A hall with this name already exists.
+1045	No items match this search
+1046	No products match this search
+1047	Purchases this month
+1048	This barcode already belongs to another product
+1049	Which receipts should this device print? You can choose more than one job.
+1050	In this period
+1051	No purchases in this period
+1052	No stock counts in this period
+1053	No losses in this period
+1054	No returns in this period
+1055	No profit in this period
+1056	No sales in this period
+1057	No expenses in this period
+1058	No deliveries in this period
+1059	This time (
+1060	This branch’s store
+1061	No items in this filter
+1062	Today
+1063	Expires today
+1064	Total sales today
+1065	Card today
+1066	Cash today
+1067	This account has no backup permission.
+1068	Restaurant POS is not assigned to this account.
+1069	Restaurant POS is not assigned to this account.
+1070	Change the price on this bill
+1071	Full cloud backup is off for this account.
+1072	Change the price on this bill
+1073	This week
+1074	This till has no QR payment module.
+1075	This computer
+1076	This computer is an extra till. The main till takes the cloud backup.
+1077	Restore to this computer
+1078	This is the link of the setup example. Enter your own link.
+1079	Always this supplier for this item
+1080	Take this product off sale
+1081	The stock of this product could not be read. Do not treat it as zero.
+1082	This copy is no longer on the server. Refresh the list.
+1083	Dishes printed by this printer
+1084	Nothing left to return from this invoice
+1085	This is the link of the setup example. Enter your own link.
+1086	This sale has no payment to refund — edit it if needed
+1087	No batches for this selection
+1088	No partners for this selection
+1089	No purchases with this status
+1090	This question needs a newer version of Restaurant POS.
+1091	No dishes match this filter
+1092	Dishes printed by this printer
+1093	I did not replace this dish’s existing costing. Check it in Costing.
+1094	A table with the same name already exists in this hall. No second copy was created.
+1095	A table with the same name exists in this hall.
+1096	For this action
+1097	Reopen NEWEST for this action.
+1098	The cloud backup has not been checked yet.
+1099	The till must be activated for cloud backup.
+1100	Restore from the cloud
+1101	You do not have permission for this
+1102	Allocation
+1103	All devices were checked. If the printer is on the network, type its address.
+1104	All categories
+1105	All waiters
+1106	All dishes — main kitchen
+1107	Yes — this
+1108	Restore, PIN confirmation and note.
+1109	The current period is already paid. No second payment was opened.
+1110	Preparing the answer.
+1111	Device and connection status
+1112	Total purchases
+1113	Total purchases (₼)
+1114	Total losses
+1115	Total profit
+1116	Total sales
+1117	Total sales (₼)
+1118	Total:
+1119	Choose a simpler, smaller image.
+1120	Pay to continue
+1121	Attendance
+1122	Transport
+1123	Default gateway
+1124	Deposit received. The table stays open.
+1125	Deposit changed
+1126	Change deposit
+1127	Record the deposit
+1128	Check the deposit amount and the RRN number on the bank slip.
+1129	Support could not open
+1130	Record other income
+1131	Use search to find other items.
+1132	Note: this is a virtual printer, it prints no paper — it only writes to a file
+1133	Record other income
+1134	The file could not open.
+1135	Directly
+1136	Profit for the period:
+1137	Period:
+1138	Yesterday
+1139	Edit:
+1140	Enter a valid amount
+1141	Correction:
+1142	Export
+1143	Support could not open
+1144	Write to support
+1145	The type of change is not valid.
+1146	Check the result of the change in Table management.
+1147	The change does not match the plan shown earlier. Build the plan again.
+1148	Value
+1149	Value (₼)
+1150	By value
+1151	Backups and restore
+1152	Discount rules
+1153	Set discount rules
+1154	Discounts
+1155	From the Epoint dashboard
+1156	Pick the Xprinter on the Ethernet network by its MAC address. The computer’s network settings do not change.
+1157	No sheet found in the Excel file
+1158	Export to Excel or PDF
+1159	Import items from Excel
+1160	Check the actual stock
+1161	Invoice total
+1162	Enter the invoice number
+1163	Invoice price
+1164	Invoice saved
+1165	Invoice confirmed — the debt is calculated at the invoice price
+1166	The file did not open.
+1167	The file could not be read
+1168	File saved:
+1169	The file was not saved
+1170	Choose a file
+1171	File loaded:
+1172	No barcode and quantity found in the file
+1173	The file has no rows
+1174	Count from a file
+1175	Update Restaurant POS to open the file.
+1176	Save the file
+1177	Branches — each with its tills, balance and today’s sales.
+1178	Switch between branches
+1179	Branch stores and tills
+1180	Branch stock
+1181	Manage the branch remotely
+1182	Reason for the price change
+1183	Enter a valid price
+1184	Receipt settings saved
+1185	Receipt layout
+1186	Receipt logo
+1187	Preview the receipt
+1188	Difference
+1189	Difference (+/-)
+1190	Difference (at purchase price)
+1191	Difference (₼)
+1192	Difference at purchase price (₼)
+1193	Difference at sale price (₼)
+1194	Different
+1195	Delay
+1196	Sign-in account and role
+1197	Customs
+1198	Sending till
+1199	No job selected

@@ -685,6 +685,35 @@ void registerSystem(const ContextPtr& ctx) {
         });
 
     // ----------------------------------------------------------------- reports
+    server.registerHandler("phone.workflowCapabilities", [ctx](const ipc::Request&) {
+        ctx->requireAuth();
+        return Json{{"queue", true}, {"service", true}, {"history", true}, {"alerts", true}};
+    });
+
+    server.registerHandler("phone.workflowAlerts", [ctx](const ipc::Request&) {
+        ctx->requirePermission("reports.view");
+        const auto now = nowMs();
+        auto late = ctx->db().prepare(
+            "SELECT j.id, j.order_id AS orderId, COALESCE(t.label,'Paket') AS tableLabel, "
+            "i.name_snapshot AS itemName, j.created_at AS createdAt, j.target_minutes AS targetMinutes "
+            "FROM kitchen_jobs j JOIN orders o ON o.id=j.order_id "
+            "JOIN order_items i ON i.id=j.order_item_id LEFT JOIN restaurant_tables t ON t.id=o.table_id "
+            "WHERE j.status IN ('new','accepted','preparing') AND i.status!='voided' "
+            "AND (:now-j.created_at)/60000 > COALESCE(j.target_minutes,15) ORDER BY j.created_at LIMIT 100");
+        late.bind(":now", now);
+        auto failed = ctx->db().prepare(
+            "SELECT id, order_id AS orderId, kind, target_printer AS printer, last_error AS lastError, "
+            "created_at AS createdAt FROM print_jobs WHERE status='failed' ORDER BY created_at DESC LIMIT 100");
+        auto variance = ctx->db().prepare(
+            "SELECT id, closed_at AS closedAt, closing_cash_minor AS countedMinor, "
+            "expected_cash_minor AS expectedMinor, variance_minor AS varianceMinor "
+            "FROM shifts WHERE status='closed' AND closed_at IS NOT NULL AND closing_cash_minor IS NOT NULL "
+            "ORDER BY closed_at DESC LIMIT 1");
+        Json closing = nullptr;
+        if (variance.step()) closing = variance.row();
+        return Json{{"late", late.rows()}, {"failed", failed.rows()}, {"closing", closing}, {"serverTime", now}};
+    });
+
     server.registerHandler(std::string(protocol::method::kReportsDashboard),
                            [ctx](const ipc::Request&) {
                                ctx->requirePermission("reports.view");

@@ -269,7 +269,7 @@ void appendFooter(std::vector<std::uint8_t>& out, const EscPosOptions& options) 
     append(out, {0x1B, 0x64, static_cast<std::uint8_t>(std::clamp(options.feedLines, 0, 16))});
 
     if (options.beep) {
-        append(out, {0x1B, 0x42, 0x03, 0x02});  // ESC B 3 2
+        append(out, {0x1B, 0x42, 0x04, 0x03});  // ESC B 4 3: four 150 ms beeps
     }
     if (options.cut) {
         append(out, {0x1D, 0x56, 0x00});  // GS V 0 — full cut
@@ -546,11 +546,13 @@ bool sendRawTcp(const std::string& host, int port, const std::vector<std::uint8_
     DWORD tv = static_cast<DWORD>(timeoutMs);
     setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<const char*>(&tv), sizeof(tv));
     setsockopt(sock, SOL_SOCKET, SO_SNDTIMEO, reinterpret_cast<const char*>(&tv), sizeof(tv));
-    // closesocket() waits (at most 3 s) until the printer has the whole ticket,
-    // so the next ticket does not collide with this one still in flight.
+    // Graceful close: Windows keeps delivering the rest after closesocket().
+    // A 3 s linger reset the connection while a busy printer was still taking
+    // a large raster ticket, discarding its tail while the job said "completed".
+    // The next ticket's connect loop above already waits for a busy printer.
     linger lingerOpt{};
-    lingerOpt.l_onoff = 1;
-    lingerOpt.l_linger = 3;
+    lingerOpt.l_onoff = 0;
+    lingerOpt.l_linger = 0;
     setsockopt(sock, SOL_SOCKET, SO_LINGER, reinterpret_cast<const char*>(&lingerOpt), sizeof(lingerOpt));
 
     std::size_t sent = 0;

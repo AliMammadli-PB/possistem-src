@@ -224,6 +224,7 @@ const api = {
     courierReport: (params) => call("delivery.courierReport", params ?? {}),
     listRange: (params) => call("delivery.list", params ?? {}),
     start: (input) => call("delivery.start", input, { timeoutMs: 15000 }),
+    takeaway: (input) => call("takeaway.start", input || {}, { timeoutMs: 15000 }),
     dispatch: (input) => call("delivery.dispatch", input),
     settle: (input, options) => call("delivery.settle", input, options)
   },
@@ -430,7 +431,7 @@ const api = {
     holdItem: (orderId, itemId, held) => call("orders.holdItem", { orderId, itemId, held }),
     removeItem: (orderId, itemId) => call("orders.removeItem", { orderId, itemId }),
     /* OWNER_REQUESTS_1116 */
-    voidItem: (orderId, itemId, reason, managerPin, quantity) => call("orders.voidItem", { orderId, itemId, reason, managerPin, ...(quantity ? { quantity } : {}) }),
+    voidItem: (orderId, itemId, reason, managerPin, quantity, lines) => call("orders.voidItem", { orderId, itemId, reason, managerPin, ...(quantity ? { quantity } : {}), ...(Array.isArray(lines) && lines.length ? { lines } : {}) }),
     setItemPrice: (orderId, itemId, unitPriceMinor, reason, managerPin) => call("orders.setItemPrice", { orderId, itemId, unitPriceMinor, reason, managerPin }),
     applyDiscount: (orderId, discount, managerPin) => call("orders.applyDiscount", { orderId, ...discount, managerPin }),
     setDeposit: (orderId, depositMinor) => call("orders.setDeposit", { orderId, depositMinor }),
@@ -581,4 +582,7 @@ electron.contextBridge.exposeInMainWorld('possistemAccess',{check:(fresh=false,v
 electron.contextBridge.exposeInMainWorld('posPrinterNetwork',{call:(method,payload)=>['print.xprinterDiscover','print.xprinterConfigure','print.xprinterFirewall'].includes(method)?electron.ipcRenderer.invoke(IPC.invoke,{method,payload:payload||{},options:{timeoutMs:method==='print.xprinterFirewall'?180000:60000}}):Promise.resolve({success:false,error:{message:'Not allowed'}})});
 
 /* TABLE_QR_PAYMENT_MAIN_V1 */
-electron.contextBridge.exposeInMainWorld("possistemTablePay",{call:(method,payload)=>["qr.payments.ready","qr.payments.open","qr.payments.stop","qr.payments.status","qr.payments.merchant","qr.payments.saveMerchant"].includes(method) /* QR_PAY_SETTINGS_1116 */?electron.ipcRenderer.invoke(IPC.invoke,{method,payload:payload||{},options:{timeoutMs:60000}}):Promise.resolve({success:false,error:{message:"Not allowed"}})});
+electron.contextBridge.exposeInMainWorld("possistemTablePay",{call:(method,payload)=>["qr.payments.ready","qr.payments.open","qr.payments.stop","qr.payments.status","qr.payments.merchant","qr.payments.saveMerchant","qr.payments.inspect"].includes(method) /* QR_TABLE_PAY_1122 */ /* QR_PAY_SETTINGS_1116 */?electron.ipcRenderer.invoke(IPC.invoke,{method,payload:payload||{},options:{timeoutMs:60000}}):Promise.resolve({success:false,error:{message:"Not allowed"}})});
+
+/* POS_WAITER_PHONES_1124 */
+electron.contextBridge.exposeInMainWorld("possistemPhones",{call:(payload)=>electron.ipcRenderer.invoke(IPC.invoke,{method:"waiter.phones",payload:payload||{},options:{timeoutMs:20000}})});

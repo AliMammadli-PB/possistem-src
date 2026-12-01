@@ -1,0 +1,3727 @@
+0	 valda
+1	+ Lägg till från lager
+2	+ Skapa meny
+3	+ Ny beställning
+4	+ Underkategori
+5	0 = automatiskt (efter kolumner)
+6	0 = automatiskt. Exakt utskriftsbredd och DPI finns i skrivarens specifikation.
+7	0 = automatiskt; 26–32 för läsbarhet
+8	1. Välj var skrivaren används och sök sedan
+9	32.00 AZN
+10	4-siffrig kod
+11	: ny underkategori
+12	En ny uppdatering finns — öppna Inställningar
+13	Ett skäl krävs
+14	En giltig licens krävs före inloggning. Ditt e-postkonto bär provperioden; en aktiverings-/API-nyckel ersätter provperiodens slut med nyckelns giltighet.
+15	Mottagen
+16	Åtkomst
+17	Åtkomstbehörighet krävs
+18	Konto och uppgifter
+19	Konto och restaurangens uppgifter
+20	Kontot är tillfälligt låst
+21	Åtgärd
+22	Åtgärden misslyckades
+23	Åtgärder
+24	Aktivera
+25	Aktivera den här terminalen
+26	Aktiveringsnyckel
+27	Aktiveringsnyckel krävs
+28	Aktiv
+29	Aktiv personal
+30	Lägg till
+31	Lägg till område
+32	Lägg till minst ett betalsätt
+33	Lägg till våningar och bord, byt namn eller ta bort dem.
+34	Lägg till mat och dryck, ändra priser och koppla tillval.
+35	Lägg till grupp
+36	Lägg till tillval
+37	Lägg till eller ta bort servitörer. Data stannar i den här datorns lokala databas.
+38	Lägg till personal
+39	Lägg till bord
+40	Lägg till betalsätt
+41	Extra deposition
+42	Adress
+43	Justering
+44	Admin
+45	Admin-PIN
+46	Adminnamn (meddelandets rubrik)
+47	Administration
+48	Administratör
+49	Avancerat (manuellt mål)
+50	Larm: meddela mig när kassan går offline
+51	Alla åtgärder
+52	Alla områden
+53	Alla filialer
+54	Alla kassor
+55	Alla typer
+56	Tillåtna nummer
+57	Belopp
+58	Belopp (₼)
+59	Belopp krävs
+60	En aktiveringsnyckel ersätter provperioden med nyckelns utgångsdatum.
+61	Ett slut före starten täcker natten (t.ex. 22:00 – 02:00).
+62	En handläggare anslöt.
+63	Appspråk, skärm och pek
+64	Programtjänst
+65	Använd rabatt
+66	Använd storlek
+67	Godkänd
+68	Områdets namn
+69	Områden / våningar
+70	Fråga boten om siffror
+71	Fråga terminalen
+72	Assistent
+73	Granskning
+74	Granskningslogg
+75	Auto
+76	Ledig
+77	Tillgängligt saldo
+78	Ledigt bord
+79	Snittnota
+80	Tillbaka
+81	Tillbaka till hantering
+82	Servern är otillgänglig — väntar på automatisk återställning
+83	Säkerhetskopia
+84	Säkerhetskopia skapad
+85	Säkerhetskopior
+86	Bankinsättning
+87	Nota lämnad
+88	Nota utskriven
+89	Nota delad
+90	Hinder
+91	Filialens adress
+92	Filialens kod
+93	Filialens namn
+94	Filialens telefon
+95	Klarmarkera
+96	Arbetsdag
+97	Arbetsdag stängd; Z-kvitto skickat, data sparad
+98	Per timme
+99	CSV-fil sparad
+100	Beräkna
+101	Avbryt
+102	Kort
+103	Kortbetalningar i dag
+104	Varning: så kan priser ändras via WhatsApp. Varje ändring kräver en kod och skrivs in i prishistoriken.
+105	Varukorg
+106	Varukorgen är tom
+107	Kontant
+108	Kassakonton
+109	Kontanter tillagda utanför försäljning.
+110	Kontanter från ägaren
+111	Insättning
+112	Penningrörelser
+113	Uttag
+114	Kontanta återbetalningar
+115	Kontant försäljning
+116	Kontanter uttagna, inte en utgift.
+117	Kassa, dokument och rapporter
+118	Kassör
+119	Kassörens rabatt
+120	Kategorier
+121	Ändra
+122	Ändra position
+123	Ändra status
+124	Byt bord
+125	Ändra skärm och språk
+126	Ändringar: pris och slutsålt
+127	Sök och installera en ny version
+128	Sök efter uppdateringar
+129	Kontrollera nyckel
+130	Kontrollera utskriftsinställningarna
+131	Kontrollera antalet. Svinn får inte överstiga lagret.
+132	Kontrollerar enheter…
+133	Söker efter uppdateringar…
+134	Välj
+135	Välj konto
+136	Välj din profil för att starta passet.
+137	Ta bort rabatt
+138	Rensa sökning
+139	Stäng
+140	Stäng Z
+141	Stäng beställning
+142	Stänger arbetsdagen och nollställer lådan. Fullständiga X/Z-ögonblicksbilder stannar i den lokala databasen.
+143	Stänger dagen; historiken stannar i databasen
+144	Fäll ihop
+145	Kolumner
+146	Kompakt
+147	Bekräfta
+148	Anslut en skrivare och välj dess uppgift
+149	Anslut enheter
+150	Anslutningsfel
+151	Kopierat till USB-minne: 
+152	Kopiera till USB-minne
+153	Kunde inte läsa skrivarlistan
+154	Antal
+155	Kuvert
+156	Skapa säkerhetskopia
+157	Skapa kampanj
+158	Valuta
+159	Aktuellt saldo
+160	Aktuell summa för öppna bord
+161	Aktuell version: {version}
+162	Egen storlek
+163	Egen storlek (mm)
+164	Gästnota
+165	Gästnota utskriven; beställningen förblir öppen
+166	Kundens e-post
+167	Daglig hantering
+168	Dagligt arbete och appinställningar
+169	Farlig zon
+170	Översikt
+171	Databasen nollställd — starta om appen
+172	Datum
+173	Datum / tid
+174	Dagens försäljning
+175	Skuldbetalning
+176	Avvisad
+177	Radera
+178	Radera plats
+179	Radera platsen? Flytta först kopplade kassor och lager. Historiken sparas.
+180	Radera valda
+181	Radera kassan? Stäng först passet och för över saldot. Historiken sparas.
+182	Radera detta område? Dess bord arkiveras också.
+183	Radera denna kategori?
+184	Radera denna plats? Historiken sparas. Flytta först kopplade kassor och lager.
+185	Radera denna produkt?
+186	Radera detta bord?
+187	Raderad
+188	Leverans
+189	Deposition
+190	Depositionen måste vara noll eller mer
+191	Deposition uppdaterad
+192	Beskriv problemet — possistems support svarar. Kassans status skickas automatiskt.
+193	Detaljer
+194	Enhets- och systeminställningar för denna kassa — katalog, personal och rapporter finns under Admin.
+195	Enhet, säkerhet och inställningar
+196	Hittade enheter
+197	Diagnostik
+198	Rabatt
+199	Rabatt tillämpad
+200	Rabatt borttagen
+201	Skärm och språk
+202	Skärm och språk
+203	Skärminställningar tillämpade
+204	Skärmstorlek
+205	Dokumenträttelse
+206	Klar
+207	Ladda ner CSV
+208	Ladda ner och öppna
+209	Laddar ner uppdatering
+210	Laddar ner… {percent}%
+211	Utkast
+212	Kassalåda
+213	Att betala
+214	E-kassa och bonus
+215	Varje konto har egna bord, priser och X/Z-rapporter. Logga ut här innan du loggar in som en annan restaurang.
+216	Redigera
+217	Redigera kategorier
+218	Redigera plats
+219	Redigera produkt
+220	Redigera område
+221	E-post
+222	Anställd
+223	Ange produkt, giltigt antal och pris på varje rad
+224	Ange ett skäl
+225	Ange ett giltigt positivt belopp
+226	Ange ett giltigt mål
+227	Ange telefonnumret med landsnummer
+228	Ange din PIN
+229	Ange din personliga PIN.
+230	Objekt
+231	Fel
+232	Varje avsnitt du behöver är ett tryck bort.
+233	Allt för dina gäster
+234	Allt som registrerats efter denna säkerhetskopia tas bort.
+235	Exempel: 994501234567 — ingen inledande nolla, inget +
+236	Förväntade kontanter
+237	Utgift
+238	Utgången
+239	Upphör
+240	Exportera .cposreq
+241	Exportera CSV
+242	Exportera en .cposreq-begäran för kontrollpanelen och importera sedan den signerade .cposlic-filen.
+243	Färre kolumner = större bokstäver (40 rekommenderas för 80 mm)
+244	Färre kolumner = större bokstäver. 40 rekommenderas för 80 mm.
+245	Siffror: bord, försäljning, status, produktsök
+246	Fil sparad
+247	Fil sparad i:
+248	Ekonomi
+249	Ekonomi och rapporter
+250	Hitta ett avsnitt
+251	Hitta ett avsnitt…
+252	Hitta skrivare
+253	Hitta skrivaren automatiskt
+254	Planlösning
+255	Teckenhöjd (px)
+256	Teckenbredd (px)
+257	Ledig
+258	Från
+259	Fullständig detalj
+260	Fullständigt namn
+261	Helskärm
+262	Presentkampanjer
+263	Presenter
+264	Lämnat till ägaren
+265	Till borden
+266	Respitperiod
+267	Bruttoförsäljning
+268	Gäst vid bordet
+269	Gästservice
+270	Gäster
+271	Hälsokontroll
+272	Höjd (px)
+273	Hjälp
+274	Fotot dolt på {count} produkter
+275	Dölj
+276	Dölj alla foton
+277	Dölj foto
+278	Håll
+279	Timme
+280	Hur många delar?
+281	Om boten inte svarar, börja här.
+282	Om vald skrivare inte svarar provar systemet de andra enheterna. Kvitton skrivs ut även om skrivaren flyttas till en annan USB-port.
+283	Importera .cposlic
+284	Inaktiv
+285	Fel PIN
+286	Installation
+287	Installerad version
+288	Integrationer
+289	Delkvitto: kontant / kort / totalt (lådan nollställs inte)
+290	Delrapport sedan senaste Z. Skriver ut kontant, kort och totalt. Nollställer inte lådan.
+291	Ogiltig e-post eller lösenord
+292	Lager och inköp
+293	Lagerdata kunde inte laddas
+294	Artikel skapad men id saknas
+295	Artiklar flyttade
+296	Typ
+297	Kök
+298	Köksskärm
+299	Språk
+300	Språk och skärm
+301	Senaste 14 dagarna
+302	Senaste inkommande meddelande
+303	Senaste utgående meddelande
+304	Layoutläge
+305	Låt boten svara på kommandon
+306	Licens
+307	Licens-ID
+308	Licens aktiverad
+309	Koppla till meny
+310	Kopplad till meny
+311	Aktiv
+312	Livesupport
+313	Läs in från fil (USB-minne)
+314	Laddar data…
+315	Laddar…
+316	Lokal och säker POS-åtkomst
+317	Platser
+318	Logotyp, QR och papper
+319	Logotyp, QR, sidhuvud och papperslayout
+320	Loggar och POS-tjänst
+321	HANTERING
+322	Hantera ditt team, roller och behörigheter.
+323	Hantering
+324	Hanterings- och rapportsidor
+325	Hanteringsavsnitt
+326	Chef
+327	Chef-/admin-PIN
+328	Chefens PIN
+329	Markera som godkänd
+330	Markera som avvisad
+331	Meny
+332	Meny och lager
+333	Meny och bordskoder
+334	Menyns innehåll
+335	Meny, bordskoder och 3D-modeller
+336	Meny, team och dagligt arbete
+337	Slå ihop
+338	Slå ihop bord
+339	Meddelandemall
+340	Min. beställning
+341	Blandad betalning
+342	Tillvalets namn
+343	Tillval
+344	Pengar in
+345	Penningrörelser
+346	Pengar ut
+347	Pengar mottagna mellan valda tider, räknat efter betaltid.
+348	Bildskärm: {width}×{height}
+349	Fler åtgärder
+350	Morgonens växel
+351	Flytta
+352	Flytta ned
+353	Flytta artiklar
+354	Flytta valda
+355	Flytta valda →
+356	Flytta upp
+357	Flyttad
+358	Rörelser
+359	Namn
+360	Namn krävs
+361	Behöver kontroll
+362	Nettoförsäljning
+363	Ny kategori
+364	Ny leverans
+365	Ny tillvalsgrupp
+366	Ny rörelse
+367	Ny produkt
+368	Nytt inköp
+369	Ny bokning
+370	Nya rader behöver namn, antal och pris
+371	Ny leverantör
+372	Ny summa
+373	Den nya summan får inte vara lägre än det redan betalda
+374	Nej
+375	Inga konton ännu. Skapa en kassa, bank eller kassaskåp med ”Nytt konto”.
+376	Ingen aktiv personal
+377	Inga aktiva bongar
+378	Inga områden hittades
+379	Inga säkerhetskopior
+380	Inga kampanjer
+381	Ingen enhet hittades — kontrollera kabel, drivrutin och nätverk
+382	Inga poster
+383	Ingen plats
+384	Inget matchande avsnitt. Prova ett annat ord.
+385	Inga meddelanden ännu. Beskriv problemet.
+386	Inga rörelser
+387	Inga rörelser under perioden
+388	Ingen öppen arbetsdag
+389	Ingen beställning öppen
+390	Ingen behörighet att skapa lagerartiklar
+391	Ingen behörighet att redigera recept
+392	Ingen skrivare gav papper — kontrollera USB-kabeln, strömmen och att nätverksskrivaren finns på detta nätverk
+393	Ingen skrivare vald
+394	Inga produkter
+395	Inget svar
+396	Inga resultat
+397	Ingen försäljning ännu. Starta passet från planlösningen.
+398	Inga avsnitt hittades
+399	Inga avsnitt är tilldelade detta konto.
+400	Inget bord passar för denna åtgärd
+401	Inga bord i detta område
+402	Inga olösta betalningar
+403	Normal
+404	Inte redo för Z
+405	Inte använd ännu
+406	Anteckning
+407	Anteckning / dokument
+408	Inget att flytta
+409	Upptagen
+410	Offlineaktivering
+411	Vid första start, ange e-post och lösenord från superadmin. Det aktiverar licensen.
+412	På telefonen: WhatsApp → Länkade enheter → Länka en enhet
+413	Endast dessa nummer kan ge boten kommandon. Andra får inget svar och du får ett meddelande. Ett inskrivet nummer läggs också till med Spara.
+414	Öppen
+415	Öppen nota
+416	Öppna loggar
+417	Öppna loggarna eller starta om POS-tjänsten vid behov.
+418	Öppna beställning
+419	Öppna beställningar
+420	Öppna del
+421	Öppna kassor
+422	Öppna överföring
+423	Ingående saldo
+424	Öppettider
+425	Tillval
+426	Beställning
+427	Beställer
+428	Övrigt
+429	Andra språk / detaljer
+430	PIN
+431	PIN (4 siffror)
+432	PIN-kod
+433	PIN krävs
+434	Sida
+435	Betald
+436	Betalda beställningar
+437	Papper kom ut
+438	Pappret måste vara 40–120 mm; kontrollera DPI och kolumner
+439	Pappersstorlek
+440	Pappersbredd
+441	Pappersbredd (mm)
+442	Lösenord
+443	Betala
+444	Betala blandat
+445	Betala nu
+446	Betala denna del
+447	Betalning
+448	Betalningsdokument
+449	Betalsätt
+450	Betalskärmen kunde inte öppnas
+451	Personal och service
+452	Periodens slut
+453	Periodens början
+454	Periodrapport skickad till skrivaren
+455	Telefon
+456	Foto dolt — kortet visar text
+457	Foto visas igen
+458	Välj fönsterstorlek och skala för mindre skärmar
+459	Vänta och försök igen
+460	Anslut kvittoskrivaren via USB och tryck här — du behöver inte känna till modellen. Varje hittad enhet skriver ut en kort provsida och den som ger papper väljs.
+461	Tillagas
+462	Förhandsvisningens skala
+463	Pris
+464	Pris krävs
+465	Skriv ut
+466	Skriv ut kvitto
+467	Utskriftsbredd (punkter)
+468	Utskriftsbredd och kolumner får inte plats på pappret
+469	Utskriven
+470	Skrivare
+471	Vald skrivare: {name}
+472	Skrivarinställning
+473	Skrivarinställningar sparade
+474	Skrivarinstallation
+475	Skrivarmål sparat
+476	Skrivare
+477	Skriver ut gästnotan…
+478	Skriver ut kvitto…
+479	Skriver ut aktuell nota; bord och beställning förblir öppna
+480	Produkter
+481	Produkter, inköp och partner
+482	Produkter, recept och lager
+483	Inköp och försäljning
+484	QR-beställningar
+485	QR-beställningar och 3D
+486	QR klar — skanna med telefonen
+487	Antal
+488	I kö
+489	RESET
+490	Raster
+491	Klar
+492	Redo för Z
+493	Skäl
+494	Skäl krävs
+495	Kvitto
+496	Kvittots täthet
+497	Kvittots sidhuvud och konto
+498	Kvittologotyp, papper och QR
+499	Förhandsvisning av kvitto
+500	Kvittoutskrift misslyckades — kontrollera skrivaren
+501	Kvitto utskrivet
+502	Kvittoskrivare
+503	Kvittoskrivare och papper
+504	Kvittoinställningar
+505	Kvitto att skriva ut
+506	Kvitton skrivs ut automatiskt via ESC/POS efter betalning
+507	Senaste kommandon
+508	Mottagarens telefon (med landsnummer)
+509	Stäm av
+510	Avstämning
+511	Minska rörelse
+512	Uppdatera listan
+513	Återbetalning
+514	Återbetalningsbelopp
+515	Återbetald
+516	Återbetalningar
+517	Kom ihåg mig
+518	Ta bort
+519	Ta bort nummer
+520	Ta bort {name}?
+521	Byt namn
+522	Byt namn på kategori
+523	Utskriftsläge
+524	Rapporter
+525	Rapporter: X-rapport, Z-rapport (Z kräver en kod)
+526	Begäran exporterad
+527	Obligatoriskt
+528	Reserverat
+529	Nollställ hela databasen
+530	Nollställer driftsdata. Kan inte ångras.
+531	Starta om och installera
+532	Starta om kärnan
+533	Restaurang
+534	Restaurang-POS
+535	Restaurangkonto
+536	Restaurangens uppgifter
+537	Restaurangens uppgifter sparade
+538	Restaurangens namn
+539	Restaurangens namn får inte vara tomt
+540	Restauranginloggning
+541	Restaurang, skrivare och enheter
+542	Återställ
+543	Återställning klar — starta om programmet
+544	Återställ från säkerhetskopia
+545	Försök igen
+546	Försök igen eller gå tillbaka till hanteringen. Om det fortsätter, skicka diagnostikloggen till supporten.
+547	Returer
+548	Intäkter, betalningar och tillsyn
+549	Driv din restaurang enkelt
+550	SÖKRESULTAT
+551	AVSNITT
+552	VALT AVSNITT
+553	Lön
+554	Försäljningsinbetalning
+555	Försäljningsinbetalningar i dag
+556	Försäljning, återbetalningar, överföringar, löner och andra in- och utbetalningar.
+557	Exempelbeställning · läsbar förhandsvisning
+558	Spara
+559	Spara WhatsApp-inställningar
+560	Spara deposition
+561	Spara utskriftsinställningar
+562	Sparat, men listan kunde inte uppdateras
+563	Sparar…
+564	Skanna QR först — inget skickas utan länk
+565	Skanna QR med din telefon — boten aktiveras och X/Z-rapporter skickas automatiskt till WhatsApp. Varje restaurang länkar sitt eget nummer här.
+566	Scheman: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Skärmskala
+568	Sök
+569	Sök igen
+570	Sök automatiskt vid utskrift
+571	Sök anteckning, typ eller anställd
+572	Sökresultat
+573	Söker…
+574	Platser
+575	Avsnitt
+576	Välj
+577	Välj en kategori
+578	Välj alla
+579	Välj först ett område
+580	Välj ett område för att flytta om borden.
+581	Välj minst en artikel
+582	Välj personal
+583	Välj målbord
+584	Vald period
+585	Skicka
+586	Skicka WhatsApp vid X/Z-rapporter
+587	Skicka testmeddelande
+588	Skicka till köket
+589	Skickar…
+590	Skickad
+591	Serverdatabas
+592	Service
+593	Inställningar
+594	Inställningsavsnitt
+595	Pass · X/Z
+596	Visa WhatsApp-QR
+597	Visa en ny QR (annat nummer)
+598	Visa alla
+599	Visa foto
+600	Visar de första 5 000 rörelserna. Välj ett kortare datumintervall.
+601	Visar fotot på {count}-produkter
+602	Sidomarginal (px)
+603	Logga in
+604	Logga ut
+605	Logga ut från kontot
+606	Logga ut från det här kontot? Nästa inloggning öppnar kontots egna data.
+607	Inloggad
+608	Simulera timeout
+609	Storlek, zoom, språk och rörelse
+610	Slutsåld
+611	Split
+612	Dela lika
+613	Dela upp räkningen
+614	Personal
+615	Personal tillsatt
+616	Personal logga in
+617	Personal, bord och leverans
+618	Starta en ny beställning
+619	Starta ditt skift med säker åtkomst
+620	Status
+621	Status ändrad
+622	Texta
+623	Delsumma
+624	Handledare
+625	Leverantörsbetalning
+626	Stöd
+627	Byta
+628	Byt bord
+629	Byt konto
+630	Byt personal
+631	Synkronisera
+632	System
+633	Tabell
+634	Bordsadministratör
+635	Tabellnamn
+636	Tabellnamn krävs
+637	Bordsställning
+638	Tabellpositionen sparad
+639	Tabellstatus
+640	Tabellstatusar
+641	Bordsöverföring
+642	Tabell {label}
+643	Tabeller
+644	Tryck på en tabell och välj vad du vill göra.
+645	Tryck på en tom cell eller tryck på en cell med pilarna.
+646	Mål
+647	Målsträng
+648	Skatte-ID
+649	Anbud
+650	Anbudsbeloppet är lägre än betalningen
+651	Terminal
+652	Terminal…
+653	Testmeddelande skickat → {phone}
+654	Provtryck
+655	Testutskrift misslyckades: {error}
+656	Testutskriften går till den valda enheten – en fullständig testsida bör komma ut
+657	Testkvitto kunde inte skickas. Kontrollera anslutningen och prova nästa skrivare.
+658	Testkvitto tryckt: {target}
+659	Text
+660	Sms:a «X RAPPORT», «TABELL» eller «FÖRSÄLJNING» från din telefon och boten svarar. "HJÄLP" listar varje kommando.
+661	POS-kärnan är upptagen — väntar på ett utskriftsjobb, snälla vänta
+662	QR-koden uppdateras var 20:e sekund – håll den öppen
+663	Beloppet överstiger det aktuella saldot.
+664	Beloppet är över det aktuella saldot.
+665	Applikationen kommer att starta om under installationen.
+666	Säkerhetskopieringsfilen saknas
+667	Depositionen läggs till summan. Till exempel, 34 + 6 = 40 AZN.
+668	Filen som kopieras till flashenheten är inte krypterad – håll enheten säker. Den aktuella databasen hålls åt sidan innan den laddas.
+669	Namn och kontaktuppgifter skrivs ut överst på varje kvitto.
+670	Skrivaren är inte ansluten. Kvittot står i kö och skrivs ut när skrivaren är tillbaka.
+671	Det säkraste alternativet: frågar själva terminalen vad som hände
+672	Sessionen lever på servern, så rapportvarningar fortsätter att fungera medan kassan är avstängd.
+673	Målsträngen får inte vara tom
+674	Terminalen kan fortfarande inte svara — försök igen senare
+675	Det finns inget annat aktivt konto. Skapa ett konto i Kontantkonton. Ditt saldo behålls.
+676	Detta WhatsApp-nummer är kopplat till en annan restaurang. Varje restaurang behöver sitt eget nummer — annars svarar båda botarna på samma meddelande.
+677	Den här åtgärden kräver en chefs-PIN
+678	Detta avslutar arbetsdagen och skriver ut Z-rapporten. Fortsätta?
+679	Denna äldre POS-version utesluter försäljning. Uppdatera den för att se alla rörelser.
+680	Det här avsnittet kunde inte öppnas
+681	Till på servern
+682	Tid
+683	Tid kvar
+684	Dricks
+685	Tips
+686	Till
+687	Att betala
+688	Idag in/ut
+689	Idag försäljning
+690	Toppprodukter
+691	Total
+692	Totala kortkvitton
+693	Totala kvitton
+694	Total försäljning
+695	Totala försäljningskvitton
+696	Summorna täcker alla rörelser under den valda perioden. Sök filtrerar bara listan.
+697	Handel
+698	Överföra
+699	Överför allt
+700	Överföring mellan konton
+701	Överföring inte tillgänglig
+702	Överför...
+703	Överföringar använder det aktuella saldot. Försäljningskvitton är inte kvarvarande medel eller vinst.
+704	Provperioden har löpt ut – ange en aktiveringsnyckel
+705	Provperiod: obegränsad / inget slutdatum
+706	Provperiod: {plan} — tills {until} ({days} dagar kvar)
+707	Prova en annan sökterm.
+708	Försök igen
+709	Prova: recept, skrivare...
+710	Om du stänger av detta behåller länken men stoppar meddelandena
+711	Typ
+712	Skriv RESET först
+713	Skriv RESET för att bekräfta
+714	Skriv dess namn
+715	Typiskt 58 eller 80; ange alla mm du behöver
+716	UI-skala
+717	Okänd
+718	Ta bort länken till WhatsApp
+719	Olösta betalningar kvarstår
+720	Upp till 10 extra nummer
+721	Uppdatering tillgänglig: {version}
+722	Uppdatera kontroller
+723	Uppdatering nedladdad – klicka för att installera
+724	Uppdateringsfel
+725	Uppdatering klar: {version}
+726	Uppdateringar
+727	Uppdateringar fungerar i det installerade programmet.
+728	Uppdateringar, WhatsApp, loggar
+729	Användande
+730	Använd 75–85 % på små skärmar så att kontrollerna passar
+731	MOMS
+732	Giltig
+733	Variabler: {admin} · {title} · {body}
+734	Kontroll
+735	Verifierar åtkomst...
+736	Virtuell skrivare — ingen pappersutmatning
+737	Ogiltig
+738	Servitör
+739	Servitör borttagen
+740	Väntan
+741	Väntar på QR...
+742	Välkomna
+743	Vad händer?
+744	WhatsApp
+745	WhatsApp alert bot
+746	WhatsApp bot
+747	WhatsApp är redan länkad
+748	WhatsApp länkad - boten är live
+749	WhatsApp-session
+750	WhatsApp-inställningar sparade
+751	WhatsApp har tagits bort
+752	Vilka kommandon är tillåtna
+753	Vilket bord ska objekt från {label} flyttas till?
+754	Vilket bord ska räkningen på {label} gå till? Att välja ett upptaget bord byter ut de två räkningarna.
+755	Vilken tabell ska beställningen på {label} slås samman i?
+756	Hela dagen
+757	Bred
+758	Bredd (px)
+759	X Rapport
+760	X-rapport skapad och skickad till skrivaren
+761	X rapportresultat
+762	Ja
+763	Ja, återställ
+764	Du
+765	Du är uppdaterad
+766	Du kan också använda siffertangenterna
+767	Z Stäng
+768	aktiv personal
+769	visas offline
+770	kolumner
+771	ansluter...
+772	anslutningen avbröts
+773	prickar
+774	till exempel inga örter, extra majonnäs
+775	till exempel typ 280 istället för 287 — rabatt beräknas för dig
+776	hälsosam
+777	linked — bot sänder live
+778	huvudnummer
+779	penningrörelser
+780	aldrig
+781	aldrig registrerad
+782	inte konfigurerad — botkommandon kan inte köras
+783	inte länkad
+784	nu
+785	betalas
+786	possistem
+787	servern rapporterade inte — uppdatera kontroll-API:et
+788	tabeller
+789	osparade
+790	väntar på skanning
+791	{count}-enhet(er) hittades
+792	{days}d {hours}h
+793	{from} → {to}
+794	{from} ⇄ {to}
+795	{orders}-beställningar · {payments}-betalningar · {days}-arbetsdagar kommer att gå förlorade
+796	‹ Ledning
+797	\nKund: 
+798	 (denna dator)
+799	 (alla platser)
+800	 (alla: 
+801	 (anställd)
+802	 (ogiltig)
+803	 (platspris)
+804	 (obekräftad)
+805	 Inte räknat 
+806	 Objekt som inte räknades lämnas oförändrade.
+807	 Du kan försöka igen.
+808	 ange ett nummer i detta intervall
+809	 streckkoden hittades inte
+810	 belasta sin skuld och stänga
+811	 belastas med sin skuld
+812	 returnerade ett ogiltigt svar. Uppdatera POS.
+813	 dagar
+814	 dagar 
+815	 dagar kvar
+816	 du har inte tillstånd.
+817	 du har inte tillstånd. Fråga chefen.
+818	 inom
+819	 anställd
+820	 tas tillbaka ur kassan.
+821	 bokförs som kurirens skuld
+822	 registreras som kurirens skuld; hämta det från budet i Leverans på kvällen.
+823	 varor (efter inköpspris)
+824	 föremål (saknat värde)
+825	 artiklar räknas
+826	 föremål laddade
+827	 objektinformationen kopierades. Redigera och spara – ett nytt objekt skapas. Två objekt kan inte dela en streckkod.
+828	 menyalternativ · 
+829	 produkt
+830	 produkter flyttade
+831	 produkter som inte flyttas
+832	 produkter raderade
+833	 produkter — radera?
+834	 produkter har inte lagts till. 
+835	 batch går ut inom 3 dagar (
+836	 batch är under kvalitetskontroll
+837	 portioner
+838	 skrivar- och utskriftsändamål sparas
+839	 skrivaren sparad
+840	 faktura
+841	 timmar kvar
+842	 försäljning
+843	 valt · 
+844	 beställa · 
+845	 inte raderad
+846	 — radera? Varorna återgår till lager och beloppet belastar skulden igen.
+847	 — radera? Varorna lämnar lager och beloppet tas bort från leverantörens skuld.
+848	 leverantör
+849	 läggs till leverantörens skuld.
+850	 skrivare
+851	 uppdaterad
+852	 · Redan här
+853	 · Färdigt recept
+854	 · räkningen är över depositionen, inget tillagt
+855	 · valfritt
+856	 · återvänt 
+857	 · fått 
+858	 · beställa 
+859	 · laddat 
+860	 · Välj en storlek
+861	 · storlek (cm)
+862	 · högst 
+863	 betalning · 
+864	 produkt raderad
+865	 produkter — radera?
+866	 produkter kunde inte flyttas
+867	 produkter flyttade
+868	 st
+869	 st (ingen kostnad)
+870	 – kontanter idag 
+871	 — rättelse
+872	 — färdiga produkter
+873	 — Lagret är ont om de sålda rätterna; spela in ett kvitto.
+874	 — fastställa utgångsdatum
+875	 — flytta
+876	 — betalning
+877	 — välj en storlek
+878	 ✓ bekräftat
+879	) — tas ur bruk
+888	+ Lägg till en färdig produkt
+889	+ Lägg till skrivare
+890	+ Rad
+891	+ Nyköp
+894	Mellan 1 och 
+895	1. Välj ingredienser
+896	2. Mängd per portion
+897	Går ut inom 3 dagar
+898	Hantera 3D-modeller på webbplatsen
+899	: kvantitet är inte giltig
+900	: ange ett giltigt pris
+901	: högst 
+903	PIN-koden är låst tills en prenumeration eller gratis användning som beviljats ​​av administratören är aktiv.
+904	Inget prenumerationssvar mottogs; Jag gissar inte på utgången.
+905	Det gick inte att öppna prenumerationsinformationen. Kontrollera dem på sidan Konto och betalning.
+906	Kontrollera din anslutning och försök igen.
+907	PIN-åtkomst kräver en aktiv prenumeration eller administratörsåtkomst.
+908	Namn (t.ex. tomat)
+909	Namn/orsak
+910	Namn eller streckkod
+911	Namn eller telefon
+912	Sök på namn, streckkod eller SKU...
+913	En administratör måste tilldela restaurang POS. Att betala för en annan POS låser inte upp den här.
+914	Administratörsbehörighet
+915	Skriv namnet
+916	Aktivering och licensstatus
+917	Subnätmask
+918	Underkategori skapades inte
+919	Namn på underkategori
+920	Skriv in underkategorins namn.
+921	Subnätmask
+922	Inköp
+923	Mottaget belopp (₼)
+924	Misslyckades
+925	Köpa
+926	Köp (på kredit)
+927	Köp (₼)
+928	Anskaffningsvärde
+929	Betala en köpefaktura
+930	Inköpsvolym
+931	Inköpsfakturor
+932	Inköpsfakturor och returer, efter plats. Skulder är under Partners.
+933	Inköpsfakturor, returer, lokalisering av butiker
+934	Inköpsfaktura mottagen
+935	Inköpsfakturan skapades inte.
+936	Radera inköpsfakturor och köpreturer
+937	Redigera inköpsfakturor och inköpsreturer
+938	Inköpspris (kostnad, ₼)
+939	Inköpspris (₼)
+940	Förbered inköpsorder och ta emot inkommande varor.
+941	Inköps- och försäljningspriser måste vara giltiga nummer
+942	Köp skapat
+943	Köpa: 
+944	Redigera köp
+945	Inköp
+946	Ta bort köp
+948	Huvud- och underkategorier
+949	Lagervara
+950	Lagersaldo
+951	Välj en butik.
+952	Lagerlista
+953	Byt lagerlinje
+954	Lager och inventarier
+955	Lager- och ingredienskort
+956	Skapa och redigera lager och ingredienser
+957	Lageringrediens
+958	Ladda i lager
+959	Laddas i lager
+960	Priset på den äldsta satsen som fortfarande finns i lager
+961	Överföring mellan butiker
+962	Lagerhållare
+963	Lagervärdet kunde inte avläsas.
+964	Butikstäckning
+966	Att kassera (förfallit)
+967	Se granskningsloggen
+968	Automatiska förslag (
+969	Sök: streckkod / namn / pris / PLU
+970	Sök: artikel / batch / leverantör
+971	Sök: fakturanr. / leverantör / anm
+972	Sök: anledning / notera / till
+973	Sök: anledning / anmärkning / nej.
+974	Sök
+975	Månadslön (₼)
+976	Månadslön
+977	Månadslön (₼)
+978	POS-enheter från samma företag delar data automatiskt när de är online. Den senaste uppdateringen visas vid varje filial.
+979	Azerbajdzjan
+980	Adressen ändras när nycklarna ändras; ange den nya i Epoint-instrumentpanelen.
+981	Beskrivning
+982	Öppnad
+983	Öppning…
+984	Öppning…
+985	Öppen
+986	Offentlig nyckel
+987	Den publika nyckeln är bokstaven "i" följt av siffror (t.ex. i000000001). Kopiera det exakt från Epoint-instrumentpanelen.
+988	Öppen nota
+989	Öppen räkning
+990	Beskrivning
+991	Ingen nätverksskrivare (LAN) hittades.
+992	Sök efter Xprinter i nätverket
+993	Ner
+994	Säkerhetskopiera och återställa
+995	Tjäna och spendera poäng
+996	Kort via bankterminal
+997	Väntar på banken: 
+998	Skanna en streckkod eller skriv namnet, Enter
+999	Uppdatera objekt som har en streckkod (namn, pris, kategori)
+1000	Utskriftsbredden måste matcha skrivarens fysiska specifikation.
+1001	Ladda ner tryckta kort
+1002	Utskriftsmetod
+1003	Databasen och bilderna säkerhetskopieras på ett säkert sätt...
+1004	Förhandlingar
+1005	Stängd
+1006	Kontanter som tas på datorn den är kopplad till går in i denna kassa. Logga in på den andra datorn och uppdatera listan. En kassa måste tilldelas innan försäljning.
+1007	Kvantitet, pris, rabatt, servitör och partner på stängd rea
+1008	Ta bort en stängd försäljning — pengar, skulder och lager returneras
+1009	Anslutning och enhetskontroll
+1010	Ingen anslutning.
+1011	Stängd
+1012	Stängt av
+1013	Av vem som stängde (kassör)
+1014	Off-line
+1015	Start
+1016	Header och restaurangdetaljer
+1017	Välj en annan fil
+1018	Stäng någon annans beställning
+1019	Skriv ut dokumentet
+1020	Anpassa till datorns nätverk
+1021	Flera objekt hittades — välj från listan
+1022	En till
+1023	En mindre
+1024	Välj produkter från samma kategori att kombinera
+1025	Slut i lager / negativ
+1026	Affärslunch
+1027	Vi är skyldiga 
+1028	Är skyldig oss
+1029	Bonuspoäng
+1030	Skuld mottagen
+1031	Skuld återbetald
+1032	Registrera skulder och acceptera skuldbetalningar
+1033	Debiteras på skulden: 
+1034	Kommer att tas bort från skulden
+1035	Storlek pris
+1036	Storleksalternativ
+1037	Tom: ingen halv portion
+1038	Ingen bekräftelse på att den öppnades i webbläsaren.
+1039	Denna POS är inte tilldelad till kontot
+1040	Denna POS är inte tilldelad ditt konto
+1041	Denna POS-kärna stöder inte skyddad redigering. Uppdatera applikationen.
+1042	Ett objekt med detta namn finns redan. Inget nytt kort skapades.
+1043	En menyrätt med detta namn finns redan. Inget nytt kort skapades.
+1044	En hall med detta namn finns redan.
+1045	Inga objekt matchar denna sökning
+1046	Inga produkter matchar denna sökning
+1047	Köp denna månad
+1048	Den här streckkoden tillhör redan en annan produkt
+1049	Vilka kvitton ska den här enheten skriva ut? Du kan välja mer än ett jobb.
+1050	I denna period
+1051	Inga köp under denna period
+1052	Inga lager räknas under denna period
+1053	Inga förluster under denna period
+1054	Inga returer under denna period
+1055	Ingen vinst under denna period
+1056	Ingen försäljning under denna period
+1057	Inga kostnader under denna period
+1058	Inga leveranser under denna period
+1059	Den här gången (
+1060	Denna filials butik
+1061	Inga objekt i detta filter
+1062	I dag
+1063	Går ut idag
+1064	Total försäljning idag
+1065	Kort idag
+1066	Kontanter idag
+1067	Det här kontot har ingen säkerhetskopieringsbehörighet.
+1068	Restaurang POS är inte tilldelad detta konto.
+1069	Restaurang POS har inte tilldelats detta konto.
+1070	Ändra priset på denna räkning
+1071	Full molnsäkerhetskopiering är avstängd för det här kontot.
+1072	Ändra priset på denna räkning
+1073	Denna vecka
+1074	Denna kassa har ingen QR-betalningsmodul.
+1075	Den här datorn
+1076	Den här datorn är en extra kassa. Den huvudsakliga kassan tar molnbackupen.
+1077	Återställ till den här datorn
+1078	Detta är länken till installationsexemplet. Ange din egen länk.
+1079	Alltid denna leverantör för denna artikel
+1080	Ta denna produkt från rea
+1081	Beståndet av denna produkt kunde inte läsas. Behandla det inte som noll.
+1082	Denna kopia finns inte längre på servern. Uppdatera listan.
+1083	Rätter tryckta här
+1084	Inget kvar att returnera från denna faktura
+1085	Detta är länken till installationsexemplet. Ange din egen länk.
+1086	Den här rean har ingen betalning att återbetala – redigera den om det behövs
+1087	Inga partier för detta val
+1088	Inga partners för detta urval
+1089	Inga köp med denna status
+1090	Den här frågan behöver en nyare version av Restaurant POS.
+1091	Inga rätter matchar detta filter
+1092	Rätter tryckta av denna skrivare
+1093	Jag ersatte inte denna maträtts befintliga kostnad. Kontrollera det i Kostnadsberäkning.
+1094	Ett bord med samma namn finns redan i denna sal. Ingen andra kopia skapades.
+1095	Ett bord med samma namn finns i denna sal.
+1096	För denna åtgärd 
+1097	Öppna det NYASTE igen för den här åtgärden.
+1098	Molnsäkerhetskopieringen har inte kontrollerats ännu.
+1099	Kassan måste vara aktiverad för molnsäkerhetskopiering.
+1100	Återställ från molnet
+1101	Åtkomst nekad
+1102	Tilldelning
+1103	Varje enhet prövades. Om skrivaren finns i nätverket anger du dess adress.
+1104	Alla kategorier
+1105	Alla servitörer
+1106	Alla rätter — huvudkök
+1107	Ja - det här 
+1108	Återställ, PIN-bekräftelse och notera.
+1109	Den aktuella perioden är redan betald. Ingen andra betalning öppnades.
+1110	Förbereder svaret.
+1111	Enhets- och anslutningsstatus
+1112	Totala inköp
+1113	Totala köp (₼)
+1114	Totala förluster
+1115	Total vinst
+1116	Total försäljning
+1117	Total försäljning (₼)
+1118	Total: 
+1119	Välj en mindre bild.
+1120	Betala för att fortsätta
+1121	Närvaro
+1122	Transport
+1123	Standard gateway
+1124	Deposition mottagen. Bordet förblir öppet.
+1125	Insättning ändrad
+1126	Ändra insättning
+1127	Registrera insättningen
+1128	Kontrollera insättningsbeloppet och RRN-numret på banksedeln.
+1129	Support kunde inte öppnas
+1130	Registrera andra inkomster
+1131	Använd sök för att hitta andra föremål.
+1132	Obs: det här är en virtuell skrivare, den skriver inte ut något papper – den skriver bara till en fil
+1133	Registrera andra inkomster
+1134	Filen kunde inte öppnas.
+1135	Direkt 
+1136	Periodens resultat: 
+1137	Period:
+1138	I går
+1139	Redigera: 
+1140	Ange ett giltigt belopp
+1141	Redigera: 
+1142	Exportera
+1143	Support kunde inte öppnas
+1144	Skriv till supporten
+1145	Typen av ändring är inte giltig.
+1146	Kontrollera resultatet av förändringen i Tabellhantering.
+1147	Ändringen stämmer inte överens med planen som visats tidigare. Bygg upp planen igen.
+1148	Värde
+1149	Värde (₼)
+1150	Efter värde
+1151	Säkerhetskopiering och återställning
+1152	Rabattregler
+1153	Sätt rabattregler
+1154	Rabatter
+1155	Från Epoint-instrumentpanelen
+1156	Välj Xprinter på Ethernet-nätverket efter dess MAC-adress. Datorns nätverksinställningar ändras inte.
+1157	Inget ark hittades i Excel-filen
+1158	Exportera till Excel eller PDF
+1159	Importera objekt från Excel
+1160	Kontrollera det faktiska lagret
+1161	Faktura totalt
+1162	Ange fakturanummer
+1163	Fakturapris
+1164	Fakturan sparad
+1165	Faktura bekräftad — skulden beräknas till fakturapriset
+1166	Filen kunde inte öppnas.
+1167	Filen kunde inte läsas
+1168	Fil sparad: 
+1169	Filen sparades inte
+1170	Välj en fil
+1171	Fil laddad: 
+1172	Ingen streckkod och kvantitet hittades i filen
+1173	Filen har inga rader
+1174	Räkna från en fil
+1175	Uppdatera Restaurant POS för att öppna filen.
+1176	Spara filen
+1177	Filialer - var och en med sina kassar, saldo och dagens försäljning.
+1178	Byt grenar
+1179	Filiallager och kassar
+1180	Filiallager
+1181	Hantera fjärrgren
+1182	Orsak till prisändringen
+1183	Ange ett giltigt pris
+1184	Kvittoinställningar sparade
+1185	Kvittolayout
+1186	Kvittologotyp
+1187	Förhandsgranska kvittot
+1188	Skillnad
+1189	Skillnad (+/-)
+1190	Skillnad (vid inköpspris)
+1191	Skillnad (₼)
+1192	Skillnad vid inköpspris (₼)
+1193	Skillnad till försäljningspris (₼)
+1194	Olik
+1195	Dröjsmål
+1196	Inloggningskonto och roll
+1197	Tull
+1198	Skickar till
+1199	Inget jobb valt
+1200	Bilden kunde inte läsas
+1201	Det mesta av bilden är svart. Välj en logotyp med vit eller transparent bakgrund.
+1202	Utseende
+1203	Layout
+1204	Välj synlig
+1205	Registrera den visade resultatet (återuppringningsadressen) i Epoint-instrumentpanelen. Banken skickar betalningsresultatet till denna adress.
+1206	Förväntade föremål
+1207	Förväntad vinst
+1208	Förväntad vinst (₼)
+1209	Förväntat: 
+1210	Vänligen vänta...
+1211	Dagsöppning, stängning och Z-rapport
+1212	Dagen är inte redo att avslutas än. Kontrollera igen.
+1213	Ta slutrapporten
+1214	Stäm av kassan vid dagens slut
+1215	Gör en delrapport under dagen
+1216	Dagens nyckeltal
+1217	Dagens nyckeltal
+1218	Intäkter och försäljningssiffror
+1219	Närvarologg
+1220	Kom inte
+1221	Ta emot inkommande varor i lager
+1222	Öppna HTML-filen i en webbläsare och välj Skriv ut / PDF. Lägg korten på deras bord.
+1223	Alla
+1224	Alla anlände
+1225	Allt i lager
+1226	Från vilken kassa / kassa
+1227	Betalas från vilken kassa / skattkammare
+1228	Betalas från vilken till
+1229	Till vilken kassa / skattkammare
+1230	Inom vilken kategori
+1231	Fungerar på vilken plats
+1232	Vilken skrivare ska skriva ut den
+1233	Från vilken betalning
+1234	Nej – prova nästa
+1235	Välj en färdig bild (valfritt)
+1236	Färdiga omslagsbilder
+1237	Sök färdiga produkter
+1238	Färdigt recept
+1239	Ange ett giltigt antal portioner för det färdiga receptet
+1240	Färdiga omslagsbilder
+1241	Eller välj en färdig bild (valfritt)
+1242	Springer nu
+1243	Klar
+1244	Se beställningar som förbereds
+1245	Inga QR-beställningar ännu.
+1246	Lagförslaget har ändrats.
+1247	Lagförslaget har ändrats. Testkvittot skickades inte.
+1248	Rabatt på räkningen i procent eller belopp
+1249	Exportera rapportdata som en fil.
+1250	Exportera rapporten
+1251	Se betalningar som tas på notan
+1252	Lösa
+1253	Flytta räkningen till ett annat bord
+1254	Dela upp räkningen i flera betalningar
+1255	Dela upp räkningen
+1256	Personal och åtkomsträttigheter
+1257	Personalskift och närvaro.
+1258	Ingen skrivare hittades. Kontrollera kabeln eller skriv adressen.
+1259	Bekräfta gåvan
+1260	Målaktie
+1261	Inga inköpsfakturor ännu
+1262	Inga köp ännu
+1265	Inga produkter har lagts till ännu
+1266	Inga returer än
+1267	Ange båda nedan och tryck på «Spara».
+1268	Ge varje produkt en annan storlek.
+1269	Genomsnittlig kostnad, uppdaterad med varje kvitto
+1270	Rörelser kunde inte laddas
+1271	Kostnaden har förändrats. Jag skrev inte över någon annans ändringar. Öppna den igen.
+1272	Kostnadsberäkning
+1273	Med kostnadsberäkning
+1274	Ingen kostnad
+1275	Utan att kosta
+1276	Kampanjer och gåvor
+1277	Kampanjer och gåvor
+1278	Skapa och ändra kampanjer
+1279	Omslagsadress (valfritt)
+1280	Omslagsbild
+1281	Stängd
+1282	Kortbetalningar går till banken (om en plats väljs, endast från den platsens kassar).
+1283	Kortversionen kunde inte läsas. Välj produkten igen.
+1284	Kostnader som betalas från kassan.
+1285	Kassören ändrade summan
+1286	Till / skattkammare
+1287	Kassan är inte öppen
+1288	Tills överföring
+1289	Till cash in och cash out
+1290	Tills detaljer läggs till automatiskt.
+1291	Inga till data
+1292	Kassan känns inte igen av servern. Aktivera den först.
+1293	Ingen förrän tilldelad
+1294	Till försoning
+1295	Skapa kassar och platser, överför mellan kassar
+1296	Tills status inte kunde läsas. Uppdatera POS.
+1297	Tills status inte kontrollerades
+1298	Tills skapat
+1299	Kollar kassan
+1300	Till operationer
+1301	Betalas i kassan
+1302	Från kassan / separat
+1303	Kostnader som betalas från kassan - dagligvaror, verktyg etc.
+1304	Tills och penningrörelser
+1305	Kassa, kassa och bank — saldon, daglig försäljning och överföringar.
+1306	In i kassar
+1307	Gå till kassar
+1308	Kontrollera konton och belopp.
+1309	Öppna kassan
+1310	Redigera kassan
+1311	Skriv kassans namn
+1312	Be chefen att öppna kassan.
+1313	Inte kopplat till en kassa
+1314	Till kassa in/ut och låda
+1315	Kassören ändrade summan
+1316	Importera/exportera katalogen
+1317	Kategorien finns inte längre.
+1318	Ändra kategorier, produkter och priser
+1319	Ändra kategori
+1320	Ingen kategori
+1321	Artikel utan kategori
+1322	Hur många ska annulleras? 1–
+1323	Pappers- och trycklayout
+1324	Kebab, grill
+1325	Sidomarginal
+1326	Kvalitet
+1327	Kvalitetsproblem
+1328	Stängt av
+1329	Återkom av
+1330	Vem betalar
+1331	Historien om vem som gjorde vad
+1332	Från datorn
+1333	Matcha den här datorns nätverk
+1334	Kontrollen kunde inte avslutas.
+1335	Kopieringen misslyckades. Markera texten och tryck på Ctrl+C.
+1336	Användningsrättigheter
+1337	Användningstillstånd bekräftad
+1338	Användningstillstånd bekräftad.
+1339	Budbetalning
+1340	Budrapporten är inte tillgänglig i den här appen.
+1341	Kurirer loggar inte in i kassan: ingen PIN-kod behövs, de väljs på leveransordern. Lista: Management → Leverans.
+1342	Tilldela en kurir
+1343	Budbrevet var inte utskrivet: 
+1344	Budbetalning
+1345	Courier tillade
+1346	Courier tillade. Du kan välja dem i Leverans.
+1347	Med kuriren
+1348	Mottaget från kuriren
+1349	Betalning från kuriren — 
+1350	Välj kurir
+1351	Kurirer
+1352	Med kurirer (obetalda)
+1353	Inga obetalda fakturor med bud
+1354	Ge till kuriren och stäng
+1355	Ge till kuriren och gå till betalning
+1356	Ge till kuriren — #
+1358	Ges till kuriren - 
+1359	Ges till kuriren - ta nu betalningen
+1360	Med kuriren
+1361	Gammalt depositionstillägg
+1362	Assistent: 
+1363	Överföra fakturor
+1364	Dölj överföringsfakturor
+1365	Gata, byggnad, lägenhet
+1366	Kort beskrivning
+1367	Bärnsten
+1368	Sidomarginal
+1369	Brist/överskott
+1370	Cashback / bonus
+1371	Sök LAN igen
+1372	Länken kunde inte kopieras.
+1373	Licensen har inte förlängts ännu — kontakta din partner eller POSSISTEM
+1374	Licensdetaljer
+1375	Logotypadress (valfritt)
+1376	Logotypen är för stor
+1377	Logotyp, QR och pappersinställningar på ett ställe. Förhandsgranskningen visar en provordning; den skrivs inte ut.
+1378	Den lokala chatten sparades inte.
+1379	Logotypen kunde inte sparas
+1380	Logotypen sparad
+1381	Logotypen är för stor
+1382	Logotyp URL (valfritt)
+1383	Logotyp, QR och pappersinställningar på ett ställe. Förhandsgranskningen visar en provordning; den skickas inte till utskrift.
+1384	Ogiltigförklarad
+1385	Ogiltigförklarad
+1386	ogiltigförklarad · 
+1387	Annullerar...
+1388	Ogiltig anledning
+1389	Tom tid
+1390	Bekräfta tomrummet
+1391	Lönefond
+1392	Sätt löner, betala förskott och löner
+1393	Löneutbetalningar
+1394	Löner
+1395	Ange en giltig lön
+1396	Ange en giltig lön
+1397	Objektet lades inte till i menyn
+1398	Varor mottagna
+1399	Varumottagning
+1400	Varumottagningsplanen är inte giltig.
+1401	En varumottagningsrad är inte giltig.
+1402	Varukvittot skrevs inte ut – själva kvittot registreras
+1403	Antal artiklar
+1404	Inga produkter hittades
+1405	Objektet skapades inte
+1406	Objekt kunde inte laddas
+1407	Länka den från avsnittet Objekt
+1408	Artikel- och ingredienskort
+1409	Flytta en vara från en butik till en annan
+1410	Ändra objektet
+1411	Objektets namn
+1412	Skriv objektets namn
+1413	Bord/gren
+1414	Tabell QR-koder
+1415	Tabellnamnet är inte giltigt.
+1416	Tabellen finns inte längre.
+1417	Tabellen har ändrats eller har en öppen räkning. Bygg en ny plan.
+1418	Betala bordsräkningen med QR
+1419	Tabellartiklar
+1420	Det gick inte att läsa in tabelldetaljer.
+1421	Tabelldetaljer kunde inte öppnas.
+1422	Planlösningen är inte giltig.
+1423	Planlösningen har ändrats. Bygg en ny plan.
+1424	Planlösningen har ändrats. Kontrollera igen.
+1425	Du har inte behörighet att ändra planlösningen.
+1426	Se bordsbokningar
+1427	Att spara tabellen kunde inte bekräftas. Kontrollera tabellerna; det kommer inte att försökas igen automatiskt.
+1428	Tabelllistan kunde inte laddas.
+1429	Tabelloperationen är inte giltig.
+1430	Tabellnamn
+1431	Ändra en tabells status
+1432	Kostnad (med utgifter)
+1433	Ingen kostnad angett
+1434	Dölj självkostnadspriser
+1435	Visa självkostnadspriser
+1436	Kostnad och vinst
+1437	Hög kostnad
+1438	Kostnadsmetod:
+1439	Menyn kunde inte laddas
+1440	Menylänkning är inte tillgänglig i den här appen. Uppdatera appen och kolla igen.
+1441	Menykategori
+1442	Menykostnad
+1443	Meny och katalog
+1444	Menyn har sparats
+1445	Menyrätten finns inte längre.
+1446	Publicera på menyn
+1447	Importera och exportera menyn som CSV
+1448	Hantera menyn
+1449	Fixa menyn och priserna
+1450	Publicera meny
+1451	Menynamn
+1452	Skriv in menynamnet
+1453	Menykategori
+1454	Menypris
+1455	Skriv in menypriset
+1456	Lägg till ett objekt i menyn
+1457	Lägg till i menyn
+1458	Lägg till minst en produkt till menyn
+1459	Menynamn
+1460	Menypris
+1461	Menykategori
+1462	Menyn har sparats
+1463	Skapa en meny
+1464	Öppna produkten i menyn och välj den här enheten som skrivare. Kassakvittot kan komma från samma enhet.
+1465	Menyer
+1466	Menyer (automatisk)
+1467	Öppna menyn
+1468	Publicera menyn
+1469	Meddelandet kunde inte skickas
+1470	Meddelandet skickades inte
+1471	Slå samman med en befintlig lagerhållare
+1472	Använd en befintlig skrivare
+1473	Min/mål
+1474	Min beställning/förpackning
+1475	Minsta bordsskillnad
+1476	Minsta belopp: om notan är lägre läggs skillnaden till som "Återstående från insättning"
+1477	Minsta lager
+1478	Minsta beställning
+1479	Nära minimum
+1480	Under minimum
+1481	Kvantiteten är inte giltig.
+1482	Kvantitetsskillnad
+1483	Efter kvantitet (vikt)
+1484	Efter kvantitet
+1485	Ange en giltig kvantitet
+1486	Ange kvantitet
+1487	Ange antal: 
+1488	Typ kökstryck
+1489	Kök — utvalda rätter
+1490	Kök — alla rätter
+1491	Slå samman med en befintlig lageranställd
+1492	Använd en sparad skrivare
+1493	Varaktighet (min)
+1494	Utgången
+1495	Chef
+1496	Chefens PIN
+1497	Miljö
+1498	Jämförelse (Excel)
+1499	Kund
+1500	Gästen skannar bordskoden; beställningen väntar på kassörens godkännande.
+1501	Kundbetalning
+1502	Kunder
+1503	Kund
+1504	Kundskuld
+1505	Kunden tackade nej
+1506	Hantera kundkort
+1507	Kunden betalar kuriren
+1508	Kunduppgifter, skulder och lojalitetssaldon.
+1509	Skapa och redigera kunder
+1510	Inga kunder
+1511	Kundbetalning
+1512	Kunden har betalat
+1513	Kund har lagts till
+1514	Kund-, skuld- och poänguppgifter
+1515	Kund: 
+1516	Kunder
+1517	Se kunder
+1518	Återbetalas till kunden
+1519	Ange ett giltigt belopp
+1520	Jag fick beloppet från kunden
+1521	Ange beloppet
+1522	Kontanter registreras
+1523	Produkt
+1524	Produkten finns inte längre. Välj det igen från listan.
+1525	Sök efter produkter
+1526	Produkten flyttades inte
+1527	Produkten togs bort eller arkiverades.
+1528	Produktlista
+1529	Sök efter produkt eller SKU...
+1530	Försäljning per produkt
+1531	Lägg till en produkt
+1532	Produkten har lagts till
+1533	Det gick inte att ladda produkter
+1534	Produkter, priser och kategorier
+1535	Produktnamn
+1536	Definiera vad produkten är gjord av
+1537	Antalet produkter måste vara större än 0
+1538	Data kunde inte laddas.
+1539	Exportera data till en fil
+1540	Källa
+1541	Källkategori
+1542	Negativ
+1543	Etapp
+1544	Till exempel: Läsk
+1545	Köksskärm
+1546	Se köksdisplayen
+1547	Hantera köksdisplayen
+1548	Köksbiljettdirigering
+1549	Kök — alla rätter
+1550	Kök — utvalda rätter
+1551	Uttag registreras
+1552	Återöppna NYASTE.
+1553	Kontant 
+1554	Kontanter + kort
+1555	Kontanter, kort och andra betalningstyper
+1556	Hur många ska annulleras? 1–
+1557	På kredit (partnerskuld)
+1558	Antal
+1559	Öppna och stäng skift
+1560	Planera och byta skift
+1561	Växla ledning
+1562	Skift och närvaro
+1563	Hantera skiftet
+1564	Exempelfil
+1565	Provobjekt
+1566	Kärnversion
+1567	Kärnväg
+1568	Vad för
+1569	Varför den lämnas tillbaka
+1570	Personer
+1571	Transport
+1572	Resultat (återuppringning) adress
+1573	Kontrollera resultatet
+1574	Handledare
+1575	Plats (vilken butik)
+1576	Plats ej tilldelad
+1577	Plats och löneuppdrag
+1578	Plats skapad
+1579	Personal, lön och lagertillgång
+1580	Platsnamn
+1581	Byt namn på platsen
+1582	Ange platsnamnet
+1583	Platser och kopplade kassar
+1584	Efter platser och kassar
+1585	Platser, butiker, kassar och fjärrhantering
+1586	Platshantering
+1587	Servitör (servering)
+1588	Av servitörer
+1589	Bekräfta: skrivaranslutningen kommer att uppdateras
+1590	De ser billigare ut än vad de kostar. Ange priset i lager eller på receptraden.
+1591	Onlinebetalning är inte öppen just nu. Din nuvarande användningsbehörighet ändrades inte med denna begäran.
+1592	Optimal ordning
+1593	Genomsnittlig fördröjning
+1594	Genomsnittlig leverans
+1595	För att skapa en PDF krävs en nyare version av Restaurant POS.
+1596	PIN-knappsats
+1597	Rensa PIN-koden
+1598	PIN-koderna stämmer inte överens. Ange den nya PIN-koden igen
+1599	PLU (skalkod)
+1600	Välj en PNG-, JPEG- eller WebP-bild.
+1601	Välj en PNG-, JPEG- eller WebP-bild.
+1602	Inget svar från POS: 
+1603	Kunde inte nå POS. Kontrollera igen.
+1604	Vidarebefordrat från POS-assistenten\n
+1605	Uppdatera POS-menyn
+1606	Uppdatera POS-menyn
+1607	POS-data kunde inte laddas.
+1608	POS-data kunde inte laddas. Kontrollera igen.
+1609	POS kärna
+1611	Förpackningsstorlek (0 = ingen)
+1612	Valutavisning
+1613	Välj en partner
+1614	Partner har lagts till
+1615	Redigera partnern
+1616	Skrivarinställningar
+1617	Skrivarinställningar kan inte ändras i den här appen.
+1618	Stäng helt och öppna den NYASTE igen för att ansluta skrivaren.
+1619	Inget svar från skrivaren. Kontrollera kön i Inställningar → Skrivare; Jag kommer inte att försöka igen automatiskt.
+1620	Det gick inte att ladda skrivarinformationen.
+1621	Skrivarlistan kunde inte laddas.
+1622	Skrivarlistan är inte giltig
+1623	Skrivarlistan kunde inte läsas
+1624	Skrivartestet är inte tillgängligt i den här appen.
+1625	Skrivartestet kräver skrivarhantering och utskriftsbehörighet.
+1626	Ingen skrivare hittades. Anslut kabeln och sök USB eller LAN igen, eller skriv adressen.
+1627	Det gick inte att läsa in skrivartilldelningar
+1628	Skrivaren startar om, vänta upp till 30 sekunder...
+1629	Skrivaren misslyckades
+1630	Konfigurera skrivare, skriv ut och avbryt jobb
+1631	Skrivarens namn
+1632	Välj ett skrivarnamn och en adress
+1633	Det gick inte att ladda skrivare
+1634	Laddar sparade skrivare...
+1635	Applikationsversion
+1636	Som tills pengarna går in
+1637	Välj kassan/skattkammaren pengarna går in i
+1638	QR-länken kunde inte sparas
+1639	QR-tjänsten kunde inte öppnas
+1640	Betala med QR
+1641	QR-betalning är på
+1642	Stoppa QR-låset
+1643	Ändra QR-koderna
+1644	Byt ut QR-koder
+1645	QR-länken kunde inte sparas
+1646	QR-menyn uppdaterad
+1647	QR-menyn uppdaterad
+1648	QR-menyn publicerad
+1649	QR-tjänsten är inte tillgänglig
+1650	QR-betalning
+1651	QR-betalning (Epoint)
+1652	QR-betalning öppnades inte.
+1653	Stoppa QR-betalning
+1654	Stäng av strömbrytaren ovan för att dölja QR-koden. Om länken är tom finns det ingen QR; länken skrivs inte ut som text.
+1655	Stäng av strömbrytaren ovan för att dölja QR-koden. Om länken är tom finns det ingen QR; länken skrivs inte ut som text.
+1656	Dokumentera
+1657	Faktura 
+1658	Dokument / namn / notering
+1659	Faktura korrigerad
+1660	Faktura raderad
+1661	Fakturor
+1662	Fakturor är inte tillgängliga i den här appen.
+1663	Annullera fakturan
+1664	Välj faktura
+1665	Faktura totalt
+1666	Mer än det belopp som återstår att återbetala
+1667	Resten 
+1668	Ange anledningen till aktiekorrigeringen.
+1669	Aktien har förändrats. Bygg en ny plan.
+1670	Lager × inköpspris
+1671	Lager × försäljningspris
+1672	Balans att betala
+1673	Saldo: 
+1674	Stock
+1675	Lager- och varurörelser
+1676	Spåra lager och föremåls rörelser
+1677	Ange ett giltigt lagerbelopp: t.ex. 12 eller 1 250.
+1678	Korrigera lager, rekordförlust och svinn
+1679	Välj en butik för att se lagret.
+1680	En bild med svart bakgrund skrivs ut som ett svart block. Välj en logotyp med en transparent eller vit bakgrund.
+1681	Utkast till köp
+1682	Läggs till i utkastet
+1683	Blandad
+1684	Retur/avskrivning
+1685	Returen misslyckades
+1686	Retursedeln skrevs inte ut
+1687	Retur — faktura 
+1688	Välj det belopp som ska återbetalas
+1689	För att återbetala: 
+1690	Ange returvara och antal
+1691	Välj den returnerade produkten eller mängden
+1692	Returnerad
+1693	Återlämnat — beloppet togs bort från skulden
+1694	Returnerad: 
+1695	Returnerad
+1696	Korrigera förstärkningsdokumentet
+1697	Vinst registreras
+1698	Skriv lappen
+1699	Delvis kvitto
+1700	Pris (₼)
+1701	Pris (₼, tom = senaste köp)
+1702	Priset har ändrats (endast den här räkningen)
+1703	Orsak till prisändringen
+1704	Prisförändring
+1705	Prisskillnad
+1706	Pris: totalt
+1707	Ange ett giltigt pris
+1708	Ändra priset manuellt
+1709	Ingrediens utan pris
+1710	Gästen betalar räkningen per telefon (Epoint)
+1711	Planera gästankomster och spårbokningar.
+1712	Ej ansluten
+1713	Hantera schemat
+1714	Se schemat
+1715	Ange gruppnamnet och varje produkts storlek.
+1716	Kort beskrivning
+1717	Mottagen
+1718	Mottaget — läggs till i lager
+1719	Mottagen
+1720	Ange den kvantitet som ska ta emot
+1721	Ta emot till
+1722	Få
+1723	Kvittokod
+1724	Ange kvittokoden
+1725	Skriv ut kvittot
+1726	Vattenpipa
+1727	Exportera rapportdata till en fil.
+1728	Redigera
+1729	Redigeringen bekräftades inte. Kontrollera kortet innan du försöker igen.
+1730	Receptet sparat
+1731	Skriv in receptets namn
+1732	Recept
+1733	Se receptet
+1734	Bilden måste vara mindre än 8 MB.
+1735	Bildmåtten är för stora.
+1736	Bilden kunde inte läsas.
+1737	Ta bort bilden
+1738	Restaurangens namn, adress, telefon och öppettider står högst upp på kvittot.
+1739	Restaurang, display och skrivare
+1740	Restaurang, skrivare, kvitto och system
+1741	Skapa, flytta och avbryt reservationer
+1742	Reservation skapad
+1743	Hantera reservationer
+1744	Recept kostnad
+1745	Ett rollnamn krävs
+1746	Inget trycksyfte tilldelat
+1747	Roller och behörigheter
+1748	Skapa roller och ge behörigheter
+1749	Roller och behörigheter
+1750	Laddar roller...
+1751	Rollnamn
+1752	Avvisad
+1753	Avvisad (
+1754	Avvisad
+1755	Avvisa
+1756	Hylla
+1757	Färg
+1758	Såld, intäkter och vinst är för den valda perioden
+1759	Såld
+1760	Såld (₼)
+1761	Såld: 
+1762	Tecken per rad
+1763	Försäljning
+1764	Försäljningsnummer
+1765	Rea (₼)
+1766	Försäljningsdetaljer / redigera
+1767	Försäljningen korrigerad
+1768	Försäljningsvärde
+1769	Försäljningsrapporten kunde inte laddas korrekt.
+1770	Försäljningskategori
+1771	Via försäljningsställen
+1772	Försäljningsställe (dator)
+1773	Försäljningsfakturor
+1774	Försäljningsfakturor — plats, kassa, servitör, rabatt, skuld; returer och rapporter.
+1775	Försäljningsfakturor, returer, rapporter
+1776	Försäljningsfakturor, returer och försäljningsrapporten
+1777	Försäljningspris (₼)
+1778	Ange ett försäljningspris över 0 ₼.
+1779	Återställa försäljningssiffrorna? Recept och lager ändras inte.
+1780	Försäljning raderad
+1781	Försäljnings- och affärsdagsrapporter
+1782	Försäljnings- och verksamhetsrapporter
+1783	Ingen försäljning
+1784	Försäljning − inköp
+1785	Redigera försäljningen
+1786	Namn visas vid försäljning
+1787	Visa vid försäljning
+1788	Ange ett reapris för att visa det vid rea
+1789	Vid rea erbjuds «1 portion / Halv portion». Hälften av receptet är hämtat från lager.
+1790	Vinst från försäljning
+1791	Vinst från försäljning (₼)
+1792	Försäljning
+1793	Se försäljning
+1794	Ta bort en försäljning
+1795	Hitta rean och återbetala den
+1796	Försäljningsdetaljer / redigera
+1797	Inte sparad
+1798	Sparad · skriv en ny för att ändra den
+1799	Sparad
+1800	Fortsätt att räkna
+1801	Betala på hemsidan
+1802	Räknat
+1803	Återställ poster som inte räknades (gamla saldon rensas)
+1804	Återställ objekt räknas inte
+1805	Inte räknat
+1806	Räknat
+1807	Räkning
+1808	Lagerräkning
+1809	Räkningen laddades in i lager
+1810	Kör och avsluta en lagerräkning
+1811	Avbryta räkningen? Lager berörs inte.
+1812	Räkna dokument
+1813	Välj Till och valda rätter, markera sedan Döner. Kund- och förberedelsebiljetter använder samma enhet, separat.
+1814	Servern bad om en operation som inte matchade.
+1815	Kopian på servern är skadad. Skriv till supporten.
+1816	Kopior på servern
+1817	Servern kunde inte bekräfta åtkomst. Kontrollera anslutningen.
+1818	Kolla på servern
+1819	Ingen anslutning till servern. Kontrollera igen.
+1820	Kunde inte ansluta till servern.
+1821	Utvalda rätter — döner, bar, etc.
+1822	Vald
+1823	De valda produkterna flyttas till denna kategori.
+1824	Den valda skrivaren finns inte längre. Välj igen.
+1825	Utvalda rätter - grill, bar, etc.
+1826	Den valda hallen finns inte längre.
+1828	Lägg till den valda (
+1829	Ta betalt för det valda
+1830	Beställningen öppnades inte
+1831	Beställningen är sen
+1832	Beställning läggs till notan. Kom ihåg att skicka den till köket.
+1833	Beställningsregler
+1834	Beställningspris
+1835	Ändra orderstatus
+1836	Förbered ett beställningsförslag
+1838	Skapa en beställning
+1839	Beställningen laddades inte
+1840	Ändra en produkts pris i beställningen
+1841	Inaktivera beställning
+1842	Ge beställningen till kuriren och flytta dess status vidare
+1843	Flytta ordern
+1844	Avbryt beställningen
+1845	Avbryt beställningen eller en produkt i den
+1846	Order
+1847	Beställningar och bud
+1848	Beställningar och deras historia
+1849	Spåra orderleverans och bud.
+1850	Se beställningar
+1851	Tillämpa rabatt på beställningen
+1852	Kontrollera resultatet av borttagningen i Tabellhantering. Åtgärden kommer inte att försökas igen automatiskt.
+1853	Borttagningsplanen är inte giltig.
+1854	Ange orsaken till borttagningen
+1855	Kvantitet borttagen
+1856	Raderade också
+1858	Beställningen lades till notan. Glöm inte att skicka den till köket.
+1859	Stoppa beställningen
+1860	Systemdiagnostik
+1861	System- och restauranginställningar
+1862	Betala på hemsidan
+1863	En svart bakgrund skrivs ut som ett svart block på kvittot. Välj en logotyp med en transparent eller vit bakgrund.
+1864	Lista
+1865	Sök i listan: namn / streckkod
+1866	Skanna med en skanner · automatisk om den lämnas tom
+1867	Sista köpeskilling
+1868	Kostnad för det senaste köpet (med extra kostnader)
+1869	Den senaste molnsäkerhetskopieringen misslyckades. Den tidigare framgångsrika kopian behålls.
+1870	Senaste uppdatering: 
+1871	Upphörande
+1872	Den senaste kopian kontrollerades och lagrades på servern.
+1873	Sista priset
+1874	Radera den sista siffran
+1875	Senaste försäljningen
+1876	Senaste felet
+1877	Senast uppdaterad: 
+1878	Sista utgångskoden
+1879	Standard-PIN-koden är inte säker. Ange en ny 4-siffrig PIN-kod
+1880	Använd statisk IP och gateway
+1881	Lagerkorrigering och avskrivning
+1882	Lagersaldo och produktrörelser
+1883	Se lagersaldo
+1884	Spåra lager, lägg till produkter och hantera rörelser.
+1885	Chatten sparades inte.
+1886	Avstängd
+1887	Av
+1888	Återställa
+1889	Återställ och avsluta
+1890	Sedan återställningen
+1891	Återställning klar
+1892	Sortera:
+1893	Orsak*
+1894	Ange orsaken
+1895	Fel svar
+1896	Fel ordning
+1897	Angett av misstag
+1898	Behörigheter
+1899	Behörigheter sparade – personalen får dem vid nästa inloggning
+1900	Dokumentera
+1901	Inga rader
+1902	Tecken per rad
+1903	Fullständig backup på molnet
+1904	Helt tillbaka
+1905	Full betalning
+1906	Fullständighet
+1907	Hittade inte
+1908	Välj ett datum
+1909	Datum korrigerat — batchen är åter i användning
+1910	Välj ett datum
+1911	Datum och tid
+1912	Välj ett datum
+1913	Dessert
+1914	Leverantör, anställd, kund
+1915	Logga in igen
+1916	Exportera för terminalen (TXT)
+1917	Ladda från terminalen / en fil
+1918	Leveransavgift: 
+1919	Redigera leveransen
+1920	Testsidan har skickats
+1921	Testsidan kunde inte skickas: 
+1922	Totalt ändrat: 
+1923	Ändra det totala beloppet
+1924	Överföringen misslyckades
+1925	Ange ett giltigt belopp
+1926	Ange ett giltigt belopp
+1927	Alla enheter testades. Om skrivaren finns i nätverket anger du dess adress.
+1928	Alla rätter — huvudkök
+1929	Alla betalningar
+1930	turkiska
+1931	Förse
+1932	Leverantör
+1933	Till leverantörens konto
+1934	Leverantör och inköpsorder
+1935	Välj leverantör och artiklar
+1936	Skapa leverantörer, redigera inköpsorder
+1937	Inga leverantörer
+1938	Leverantörsvillkor
+1939	Leverantör, anställd, kund — skuld och betalning
+1940	Leverantörer och inköp
+1941	Leverantörer och inköp
+1942	Leverantörer och kunder
+1943	Leverantörer och kunder — skulder på ett ställe.
+1944	Se leverantörer
+1945	Skuld till leverantörer
+1946	Vad vi är skyldiga leverantörer
+1947	Välj leverantör
+1948	Välj leverantör eller skriv dess namn
+1949	Leverantörskod
+1950	Betalning till leverantören
+1951	Leverantörer
+1952	Säkert läge
+1953	Förslag
+1954	Om det behövs
+1955	Reparera
+1956	Rensa
+1957	Inställningar
+1958	Sök efter ingredienser
+1959	Ingredienser, portioner och kostnad
+1960	Exportera till vågen
+1961	Vid bekräftelse kommer varorna in i lager, 
+1962	Bekräfta
+1963	Bekräfta och ta emot
+1964	Bekräfta: skrivarens anslutning ändras
+1965	Bekräfta: gamla koder slutar fungera
+1966	Bekräftat — det blev en order
+1967	Beskrivning
+1968	Ingen skrivare hittades på USB.
+1969	Ingen USB-skrivare hittades.
+1970	Sök USB igen
+1971	Enhetspris (₼)
+1972	Valutavisning
+1973	Varierande pris
+1974	Standard gateway
+1975	Tiden är fel
+1976	Utgången
+1977	Utgången 
+1978	Utgått (
+1979	Utgått (för att kassera)
+1980	Utgått, avskriven
+1981	I tid
+1982	Exportera data till en fil
+1983	Databas
+1984	Eller ett belopp (om ingen produkt är vald)
+1985	Eller efter belopp (₼)
+1986	Roll
+1987	En rolls behörigheter ställs in på fliken "Behörigheter".
+1988	Status
+1989	Windows-brandväggen blockerar skrivarens svar. Tryck på "Tillåt (Administratör)" och svara "Ja" till Windows.
+1990	X rapport
+1991	X-anmälan kunde inte tas.
+1992	X-rapporten är inte tillgänglig i den här appen.
+1993	En ingrediens eller enhet har ändrats. Kontrollera kostnaden igen.
+1994	Skriv in ingrediensens namn
+1995	Xprinter hittades inte. Kontrollera att skrivarens Ethernet-kabel är ansluten till den här datorns router.
+1996	Ingen Xprinter hittades. Kontrollera att dess Ethernet-kabel är ansluten till den här datorns router.
+1997	Xprinter — IP och gateway
+1998	Xprinter — IP och gateway
+1999	Kostnad / till
+2000	Utgiften raderad
+2001	Lägg till kostnaden
+2002	Utgifter
+2003	Rekord utgifter
+2004	Treasury
+2005	Pengar kommer in och lämnar statskassan genom överföring.
+2006	Spara (obekräftad)
+2007	Sparad
+2008	Vid sparning korrigeras lagret och leverantörens skuld till den nya kvantiteten och priset.
+2009	Endast en skrivskyddad fråga körs.
+2010	Endast utan recept
+2011	Endast beställning
+2012	Skapad
+2013	Skapa och lägg till det valda
+2014	Halva portionspriset
+2015	Halva portionspriset (₼)
+2016	Ange ett giltigt halv portionspris (låt stå tomt för ingen halv portion).
+2017	Publicerad
+2018	Teckensnittets bredd
+2019	Teckensnittshöjd
+2020	Välj en skrivare
+2021	Skrivaren startar om, vänta upp till 30 sekunder...
+2022	Skrivare — MAC / aktuell IP
+2023	Laddar skrivare...
+2024	Skrivarens namn
+2025	Ej angett
+2026	Grön
+2027	Säkerhetskopia
+2028	Säkerhetskopiera och återställa
+2029	Säkerhetskopiera och återställ
+2030	Totalt ändrat: 
+2031	Ändra slutsumman
+2032	Skriv vad rätten är gjord av — kostnaden beräknas automatiskt.
+2033	Maträtt
+2034	Hitta maträtt
+2035	Maträtt eller kategori
+2036	Sök maträtt eller kategori...
+2037	Disk
+2038	Måltider (avdrag)
+2039	Skriv vad rätten är gjord av — kostnad och vinst beräknas automatiskt.
+2040	När den nya IP-adressen har bekräftats, ändra även skrivaradressen i POS och skriv ut ett testkvitto.
+2041	Ny IP-adress
+2042	Skrivaren rapporterade och bekräftade den nya IP-adressen, masken och gatewayen.
+2043	Ny PIN-kod (4 siffror, oförändrad om tom)
+2044	Ny PIN-kod (4 siffror, tom behåller den)
+2045	Ange den nya PIN-koden igen
+2046	Ny QR-beställning: 
+2047	Ny QR-beställning: 
+2048	Ny inköpsfaktura
+2049	När en ny månad startar visar varje anställd hela lönen igen.
+2050	För en ny offentlig nyckel anger du också den privata nyckeln.
+2051	Ny summa (uppskattad)
+2052	Ny anställd
+2053	Nytt objekt skapat
+2054	Nytt objektnamn
+2055	Ny kund
+2056	Nytt pris (₼) · 
+2057	Öppna en ny beställning och lägg till produkter
+2058	Nytt utgångsdatum
+2059	Ny total (₼) · nu 
+2060	Nytt leverantörsnamn
+2061	Ny utgift
+2062	Ny plats
+2063	Ny leveransorder
+2064	Omstartsförsök
+2065	Omtryck
+2066	Uppdatera
+2067	Platserna måste vara 1–100.
+2068	Skapa en lokal säkerhetskopia och återställ den
+2069	Den lokala operationen misslyckades.
+2070	Plats
+2071	Platser
+2073	Redigera platsen
+2074	Grön
+2075	Nej – försök nästa
+2076	Kontrollera och säkerhetskopiera
+2077	Kontrollen slutfördes inte.
+2078	Testsidan har skickats
+2079	Testsidan har inte skickats: 
+2080	Ge tillstånd att hoppa över kontroller
+2081	För att testa, öppna en sedel på 1 ₼: Betalning → «Betala med QR», skanna med en telefon och betala.
+2082	Markerad: ingen aktiv betalning eller fri tillgång ännu.
+2083	Kontroll…
+2084	Kontroll…
+2085	Upp
+2086	Administratören måste lägga till Restaurant POS till ditt konto. Att betala för en annan POS låser inte upp den.
+2087	Kompakt lista
+2088	Z-rapport
+2089	Z-rapporten kunde inte tas. Kontrollera dagens status på instrumentpanelen.
+2090	Z-rapporten är inte tillgänglig i den här appen.
+2091	Hallens namn är inte giltigt.
+2092	Hallen finns inte längre.
+2093	Hallen finns inte längre. Bygg en ny plan.
+2094	Hallplanen har ändrats.
+2095	Redigera hallplanen
+2096	Hallar och bordsupplägg
+2097	Hallar och bordsupplägg
+2098	Skapandet av hallen kunde inte bekräftas. Kontrollera Tabellhantering.
+2099	Förlust
+2100	Säljes med förlust
+2102	namn eller telefon
+2103	köpa
+2104	inköpspris
+2105	lagervy
+2106	månadslön
+2107	öppna
+2108	öppna
+2109	måndag
+2110	stängd
+2111	en annan till
+2112	skuldbelopp
+2113	denna dator
+2114	fredag
+2115	torsdag
+2116	under perioden
+2117	Hitta API-nycklarna i din epoint.az instrumentpanel: den offentliga nyckeln (börjar med «i») och den privata nyckeln.
+2118	på is
+2119	alla
+2120	redo
+2121	redo
+2122	förbereder
+2123	förbereder
+2124	inte stängt ännu
+2125	stängd
+2126	dator 
+2127	ogiltigförklarad
+2130	menyredigering
+2131	skickas till köket
+2132	relevant
+2133	föremål
+2134	produktredigering
+2135	till exempel Aysel
+2136	till exempel Bazar LLC
+2137	till exempel Coca-Cola 1L
+2138	till exempel Filial 2, Narimanov
+2139	till exempel Till 1, Treasury
+2140	till exempel Till, Kök, Grill, Bar
+2141	till exempel bröd från butiken
+2142	till exempel Tomat
+2143	till exempel Sponsorskap
+2144	till exempel butikshyra
+2145	till exempel månadsräkning
+2146	till exempel Kassören Elvin tog den
+2147	till exempel faktura nr. 123
+2148	till exempel ring på dörren
+2149	till exempel förare, bilnummer
+2150	till exempel inlagt av misstag, provförsäljning
+2151	till exempel kom bortskämda
+2152	till exempel Drycker
+2153	till exempel Kött kylskåp
+2154	skickas till köket
+2155	lägespris
+2156	lagerkorrigering
+2157	lager × köp
+2158	lager × rea
+2159	per lager: rea − köp
+2160	pris
+2161	såld − kostnad
+2162	försäljning
+2163	försäljningsbelopp (avdrag för returer)
+2164	försäljning − returer
+2165	till reapris 
+2166	inte räknas
+2167	beställning / delkvitto
+2168	i listan
+2169	resonera
+2170	framgångsrik
+2171	poäng att spendera
+2172	eller tryck.", "Skriv skrivaren
+2174	Arbetsschema
+2175	Utskriftsbredden måste matcha skrivarens fysiska specifikation.
+2176	Ladda ner utskrivbara kort
+2177	Utskriftsjobb
+2178	Utskriftsmetod
+2179	Leveranstid (dagar)
+2180	Leveransfaktura #
+2181	Leveransordrar och budrapporter
+2182	Skapa leveranser och hantera kurirer
+2183	Leveranser och bud
+2184	Hantera leverans
+2185	Se leverans
+2186	Redigera leverans
+2187	Levereras
+2188	Saknad
+2189	Kvittoinställningar sparade
+2190	Spara kvittoinställningar
+2191	Kvittolayout
+2192	Kvittologotyp
+2193	Kvitto hittades inte
+2194	Skriv ut kvitton
+2195	Kvittoutskrift och omtryck
+2196	Returer mot kvitto och återbetalning
+2197	Förhandsgranska kvittot
+2198	För många uppladdningar. Försök igen om en timme.
+2199	Logga ut
+2200	Avsluta kod
+2201	Vikt streckkodsprefix
+2202	Efter vikt (skala)
+2203	Vägt medelvärde
+2204	Inga varor säljs i vikt med en PLU
+2205	Redigera betalningsdokumentet
+2206	Betalningscheck
+2207	Betalningar
+2208	Jämför betalningar
+2209	Kombinerad lista över betalningar
+2210	Kontrollera betalningen
+2211	Betala
+2212	Betalt: 
+2213	Betald
+2214	Betald period: 
+2215	Obetald (
+2216	Välj en obetald faktura
+2217	Den obetalda delen läggs på skulden för den person du väljer.
+2218	Beloppet som betalas kan inte överstiga summan
+2219	Ta betalt
+2220	Mottagen betalning - 
+2221	Välj knappen för att öppna betalningen.
+2222	Betalningen kan inte överstiga skulden
+2223	Redigera betalningsdokument
+2224	Betalning registrerad
+2225	Acceptera betalningar
+2226	Betalningssidan kunde inte öppnas.
+2227	Betalning och kassaskåp
+2228	Betalningssätt
+2229	Ta betalningen
+2230	Ta betalningen tills nu; räkningen stängs.
+2231	Återbetala betalningen till kunden
+2232	Välj betalning
+2233	Check betalning
+2234	Betalningar
+2235	Betalningar kunde inte laddas
+2236	Jämför betalningar
+2237	Enskild lista över betalningar
+2238	Betalningscheckar
+2239	Visa betalningar
+2240	Storlek (
+2241	Måttenhet
+2242	Storleksalternativ
+2243	Storlekarna kombinerades inte
+2244	Kombinera storlekar
+2245	Ange giltiga storlekar och priser. Storlekar får inte upprepas.
+2246	Lägg först till produkter till POS-menyn.
+2247	Skriv först skrivarens namn
+2248	Förhandsgranskningen misslyckades
+2249	Förhandsgranskningen visar de valda inställningarna. Skriv ut ett testkvitto på den fysiska skrivaren separat.
+2250	Förhandsgranskningen misslyckades
+2251	Förhandsgranskningen visar de valda inställningarna. Skriv ut ett testkvitto på den fysiska skrivaren separat.
+2252	Stäng även beställningar som inte är deras egna
+2253	Allmän CSV
+2254	Totalt saldo
+2255	Totalt lager
+2256	Ange adressen
+2257	Produkt
+2258	Produkt / streckkod
+2259	Produktnamn
+2260	Sök efter produkter
+2261	Produkten hittades inte
+2262	Produkter separat: 
+2263	Produkter: 
+2264	Lägg på toppen
+2266	Metod
+2267	Omslagsfoto
+2268	Omslagsadress (valfritt)
+2269	onsdag
+2270	tisdag
+2271	betalningsbelopp
+2272	till exempel Till, Kök, Kebab, Bar
+2273	produkt
+2274	ÖPPNING
+2275	Hyra
+2276	Tillåt (administratör)
+2277	Import klar: 
+2278	Importerar...
+2279	Importera
+2280	Ingående balans (₼)
+2281	Avvisad
+2282	Orsak till avslag
+2283	Säkerhetskopiera nu
+2284	Betalas nu (₼) — allt går till skuld om det är tomt
+2285	Inget internet. Assistenten arbetar bara online. Meddelandet skickades inte.
+2286	Inget internet. Klagomålet skickades inte.
+2287	Avfall
+2288	Avfall / bortskämd
+2289	Produktion
+2290	Het avsnitt
+2291	Användningen är aktiv
+2292	Användningsrättigheter
+2293	Åtkomst bekräftad.
+2294	Användare
+2295	Förlust
+2296	Förlust (räkning, korrigering)
+2297	Förluster
+2298	Förlustvärde: 
+2299	Exportera
+2300	Tillåt (administratör)
+2301	Flytta in
+2302	Flytta in
+2303	Dryck
+2304	Drycker/vatten
+2305	Öppna och stäng arbetsdagen
+2306	Arbetsschema
+2307	Arbetsyta
+2308	Operationshistorik
+2309	Företag
+2310	Inget företag tilldelat
+2311	Företagsledning
+2312	Arbetssätt
+2313	Medarbetarkonton, platsfördelning och löneutbetalningar.
+2314	Anställd lista
+2315	Skapa och avaktivera anställda
+2316	Inga anställda – skapa en på fliken Medarbetarlista.
+2317	Anställd: 
+2318	Medarbetarsektioner
+2319	Anställda, behörigheter och löner
+2320	Hantera anställda
+2321	Månadslöner, förskott och måltidsavdrag.
+2322	Klocka in och ut
+2323	Klagomålet skickades inte: 
+2324	Bakverk
+2325	Teckensnittets bredd
+2326	Teckensnittshöjd
+2327	Grenar
+2328	Växla mellan grenar
+2329	Ingen gren
+2330	Hantera filialen på distans
+2331	Ingen nätverksskrivare hittades.
+2332	Hitta Xprinter i nätverket
+2333	Uppdatera Restaurant POS för att söka efter skrivare i nätverket.
+2334	Bilden måste vara mindre än 8 MB.
+2335	Bildkatalog
+2336	Bilden kunde inte läsas
+2337	Bilden kunde inte läsas.
+2338	Bild — HTTPS URL
+2339	Fotokort
+2340	Ta bort bild
+2341	Bilden är mestadels svart. Välj en vit eller transparent bakgrund.
+2342	Bildmåtten är för stora.
+2343	Villkor
+2344	Privat nyckel
+2345	lördag
+2346	Manuellt
+2347	Skriv det
+2348	Kontaktperson
+2349	Extra inkomst
+2350	Extra kostnader — 
+2351	Kommandot skickades, men de nya inställningarna bekräftades inte. Kontrollera skrivaren och nätverket och sök sedan igen.
+2352	Drift
+2353	Operationshistorik
+2354	Operationen tog för lång tid. Ingen ny operation skickades.
+2355	Ange minst en vara och ett antal
+2356	Minst en rad behövs
+2357	Välj minst ett utskriftssyfte
+2358	Bästsäljare
+2359	Bästsäljare
+2360	Main
+2361	Före
+2362	Ta först betalningen på bankterminalen. Ange det 12-siffriga RRN från lappen.
+2363	Aktivera först kassan på den här datorn.
+2364	Lägg först till produkterna
+2365	Skriv skrivarens namn först
+2366	Lägg först till en leverantör
+2367	Tidigare faktura
+2368	Tidigare balans
+2369	Tidigare priser
+2370	Den tidigare begäran slutfördes inte. Dina meddelanden sparas. Om du har gjort en ändring, kontrollera resultatet i relevant avsnitt; åtgärden kommer inte att försökas igen automatiskt.
+2371	Ersätta
+2372	st
+2374	— Ingen kategori —
+2375	← Lista
+2376	★ Förslag
+2378	🛵 Ge till bud
+2379	32.00 ₼
+2380	32.00
+2381	info
+2382	framgång
+2383	{ps0}: {ps1}
+2384	fara
+2385	varning
+2386	Skäl krävs
+2387	Lager
+2388	Gods
+2389	Partners
+2390	Leverans
+2391	Kopierat till USB-minne: 
+2392	Läs in från fil (USB-minne)
+2393	Filen som kopieras till flashenheten är inte krypterad – håll enheten säker. Den aktuella databasen hålls åt sidan innan den laddas.
+2394	Kopiera till USB-minne
+2395	Flyttad
+2396	Skriv dess namn
+2397	 : ny underkategori
+2398	Avbryt
+2399	+ Underkategori
+2400	+ Lägg till från lager
+2401	+ Skapa meny
+2402	Välj alla
+2403	 valda
+2404	Radera valda
+2405	Flytta valda →
+2406	Flytta valda
+2407	Välj
+2408	Meny
+2409	Menyns innehåll
+2410	Rollen raderad
+2411	{ps0}{ps1}
+2412	Hantera ditt team, roller och behörigheter.
+2413	Justering
+2414	Tabell {ps0}
+2415	{ps0} · {ps1}
+2416	Licensen är aktiv
+2417	PIN-kod
+2418	Ingen beställning öppen
+2419	Hur många ska annulleras? 1–
+2420	Mellan 1 och 
+2421	resonera
+2422	Nytt pris (₼) · 
+2423	Ange ett giltigt pris
+2424	Orsak till prisändringen
+2425	Aktiv beställning
+2426	Aktiv beställning
+2427	skickas
+2428	skickas
+2429	ny
+2430	ny
+2431	ny — inte skickad ännu
+2432	ny — inte skickad ännu
+2433	Kosta 
+2434	En mindre
+2435	En till
+2436	Ändra priset på denna räkning
+2437	Pris
+2438	Ta bort nya
+2439	Ta bort nya
+2440	till exempel inga örter, extra majonnäs
+2441	Kontot förbereds...
+2442	 · Låt kunden läsa denna kod via telefon.
+2443	Du kan betala för alla, dela eller välja måltider. Kontoändringar är låsta medan QR är öppet. Att stänga detta fönster stoppar inte QR-betalningen.
+2444	Kopiera länk
+2445	Försök igen
+2446	Epoint-kontot har sparats
+2447	Gästen läser QR-koden vid bordet med telefonen och betalar räkningen på sajten med bankkort. Inget behov av att ladda ner programvara. Pengarna går direkt till restaurangens Epoint-konto.
+2448	QR-betalning har ännu inte öppnats på Possystem-servern. Du kan spara nycklarna nu; det kommer att fungera så fort det öppnas.
+2449	Håll
+2450	Flytta
+2451	Den privata nyckeln lagras endast krypterat på servern och visas aldrig igen i kassan eller på skärmen. QR-betalning är fortfarande stängd i en restaurang med ett aktivt SUNMI-skatteregister.
+2452	Kassören ändrade summan
+2453	Ny total (₼) · nu 
+2454	Ny total (₼) · nu 
+2455	Ange ett giltigt belopp
+2456	Totalt ändrat: 
+2457	Skrivaren är inte ansluten. Kvittot står i kö och skrivs ut när skrivaren är tillbaka.
+2458	Partner
+2459	Ändra slutsumman
+2460	Byta
+2461	JSON
+2462	urklipp
+2463	QR-tjänsten är inte tillgänglig
+2464	Färdiga omslagsbilder
+2465	Eller välj en färdig bild (valfritt)
+2466	Välj en PNG-, JPEG- eller WebP-bild.
+2467	Bilden måste vara mindre än 8 MB.
+2468	Bilden kunde inte läsas.
+2469	Bildmåtten är för stora.
+2470	Välj en mindre bild.
+2471	QR-menyn publicerad
+2472	QR-menyn publicerad
+2473	QR-menyn uppdaterad
+2474	Ladda upp bild
+2475	Ladda upp bild
+2476	Ta bort bild
+2477	QR-beställningar och 3D
+2478	Gästerna skannar sin bordskod; kassörskan bekräftar varje beställning.
+2479	Gästerna skannar sin bordskod; kassörskan bekräftar varje beställning.
+2480	Publicerad
+2481	Off-line
+2482	Hantera 3D-modeller på webbplatsen
+2483	Hantera 3D-modeller på webbplatsen
+2484	Uppdatera POS-menyn
+2485	Vänligen vänta...
+2486	Publicera meny
+2487	Inaktivera beställning
+2488	Restaurangens namn
+2489	Kort beskrivning
+2490	Logotyp URL (valfritt)
+2491	Omslagsadress (valfritt)
+2492	Restaurangens logotyp
+2493	Restaurangens logotyp
+2494	Omslagsfoto
+2495	Välj en logotyp och omslag från din dator. Utan omslag öppnas gästsidan med restaurangens namn, logotyp och färg; du kan också välja en av de färdiga bilderna. Publicera menyn för att spara ändringar.
+2496	Välj en logotyp och omslag från din dator. Utan omslag öppnas gästsidan med restaurangens namn, logotyp och färg; du kan också välja en av de färdiga bilderna. Publicera menyn för att spara ändringar.
+2497	Färg
+2498	blå
+2499	Blå
+2500	Blå
+2501	grön
+2502	Grön
+2503	vinröd
+2504	Bourgogne
+2505	Bourgogne
+2506	bärnsten
+2507	Bärnsten
+2508	Bärnsten
+2509	Layout
+2510	Fotokort
+2511	Kompakt lista
+2512	Priser, kategorier och alternativ kommer från POS-menyn. Publicera igen efter ändringar. Huvudkassan och internet måste förbli tillgängliga för nya beställningar.
+2513	Priser, kategorier och alternativ kommer från POS-menyn. Publicera igen efter ändringar. Huvudkassan och internet måste förbli tillgängliga för nya beställningar.
+2514	Lägg först till produkter till POS-menyn.
+2515	Lägg först till produkter till POS-menyn.
+2516	Skapa först områden och tabeller.
+2517	Skapa först områden och tabeller.
+2518	Hitta produkt
+2519	Beskrivning
+2520	Bild — HTTPS URL
+2521	Tabell QR-koder
+2522	Bekräfta: gamla koder slutar fungera
+2523	Byt ut QR-koder
+2524	Ladda ner utskrivbara kort
+2525	Öppna HTML-filen i en webbläsare och välj Skriv ut / PDF. Lägg varje kort på sitt matchande bord.
+2526	Öppna HTML-filen i en webbläsare och välj Skriv ut / PDF. Lägg varje kort på sitt matchande bord.
+2527	Öppna menyn
+2528	Öppna menyn
+2529	Ny QR-beställning: 
+2530	Beställning läggs till notan. Kom ihåg att skicka den till köket.
+2531	QR-beställningar
+2532	Stäng
+2533	Uppdatera
+2534	Inga QR-beställningar ännu.
+2535	Inga QR-beställningar ännu.
+2536	Objekt: 
+2537	Objekt: 
+2538	Acceptera och öppna räkningen
+2539	Acceptera och öppna räkningen
+2540	Orsak till avslag
+2541	Avvisa
+2542	Avvisa
+2543	Avvisad
+2544	Meny, bordskoder och 3D-modeller
+2545	Integrationer
+2546	E-kassa och bonus
+2547	Restaurang
+2548	Konto och uppgifter
+2549	Språk och skärm
+2550	Appspråk, skärm och pek
+2551	Anslut enheter
+2552	Utskriven
+2553	Logotyp, QR och papper
+2554	Uppdateringar
+2555	Sök och installera en ny version
+2556	System
+2557	Loggar och POS-tjänst
+2558	Säkerhetskopia
+2559	Farlig zon
+2560	Åtgärden misslyckades
+2561	Sparat, men listan kunde inte uppdateras
+2562	Anslutningsfel
+2563	Lagerdata kunde inte laddas
+2564	Slutsåld
+2565	Kontrollera antalet. Svinn får inte överstiga lagret.
+2566	Ange ett skäl
+2567	Utkast
+2568	Negativt saldo: 
+2569	Inget resultat hittades.
+2570	del
+2571	Inget recept
+2572	Ingen behörighet att redigera recept
+2573	Nya rader behöver namn, antal och pris
+2574	Ingen behörighet att skapa lagerartiklar
+2575	Artikel skapad men id saknas
+2576	Skapa recept
+2577	Nytt inköp
+2578	Ange produkt, giltigt antal och pris på varje rad
+2579	Ny leverantör
+2580	Namn krävs
+2581	Ange ett giltigt positivt belopp
+2582	— Kassa inte vald —
+2583	: kvar 
+2584	inte mer än
+2585	 · kvar 
+2586	Laddar…
+2587	Välj en leverantör...
+2588	Alla varor
+2589	★ Erbjudande: det mest förmånliga priset och leveranstiden tillsammans (varje dag väntan räknas som 2% mer). Den "föredragna" leverantören är alltid överlägsen.
+2590	Denna månad
+2591	 batch har gått ut — utfasad, måste kasseras (
+2592	Visa partier →
+2593	I lager
+2594	Under granskning
+2595	Kylskåp, frys, hylla och zoner — fester placeras i dem.
+2596	rp-
+2597	När saldot + on-track reduceras till ett minimum skapar systemet ett utkast till köp till den föreslagna leverantören (upp till målet, åtminstone upp till den optimala ordern). Om utkastet inte godkänns i Inköp → Utkast går inte beställningen igenom.
+2598	Värdet baseras på partens egen kostnad, i frånvaro av part, med den valda metoden (
+2599	) beräknas.
+2600	kg
+2601	liter
+2602	behållare
+2603	Välj en lagerprodukt...
+2604	Kvantitet
+2605	— Ny leverantör —
+2606	Välja…
+2607	 · skuld 
+2608	Huvudlager
+2609	 kan returneras
+2610	Utkast
+2611	Returer
+2612	Leverantörspriser
+2613	Rapportera
+2614	Alla leverantörer
+2615	Alla föremål
+2616	Faktura 
+2617	Ytterligare kostnader: 
+2618	 — konto · skuld 
+2619	Radera denna plats? Historiken sparas. Flytta först kopplade kassor och lager.
+2620	Raderad
+2621	 objekt · binda valven till objektet i avsnittet Valv
+2622	 till
+2623	Idag: kontanter 
+2624	 · kort 
+2625	Kassan är inte stängd än
+2626	Rätta till det
+2627	Ta bort
+2628	Öppna kassor
+2629	Inget objekt ännu. Skapa en gren med "+ Nytt objekt" (t.ex. Branch 1, Narimanov).
+2630	Skriv det ursprungliga saldot korrekt
+2631	Kontrollera konton och belopp.
+2632	Radera kassan? Stäng först passet och för över saldot. Historiken sparas.
+2633	Försäljningsställe som inte är anslutet till kassan: 
+2634	Ingen plats
+2635	Redigera plats
+2636	Radera platsen? Flytta först kopplade kassor och lager. Historiken sparas.
+2637	Radera plats
+2638	 — rörelser (andra än försäljning)
+2639	Skriv rabatten rätt
+2640	: kvantitet och pris måste vara korrekta
+2641	Kort
+2642	Kontant
+2643	Vår skuld 
+2644	Förskott 
+2645	 — hesab · 
+2646	vår skuld 
+2647	skuld 
+2648	Månad: 
+2649	Betald
+2650	Total kostnad
+2651	 kosta
+2652	Kategori
+2653	Alla kassor
+2654	Alla typer
+2655	Skuld 
+2656	Ny bokning
+2657	Ny leverans
+2658	+ Ny beställning
+2659	 på väg · 
+2660	 skuld
+2661	Alla kurirer
+2662	Alla filialer
+2663	 över huvudet)
+2664	Betald (
+2665	Öppna (
+2666	{ps0}: {ps1}-raden sparad
+2667	 ny, 
+2668	Linje 
+2669	Alla lager
+2670	PLU 
+2671	 såld
+2672	Kopplad till meny
+2673	Koppla till meny
+2674	 varor · köp 
+2675	 · försäljning 
+2676	 · förväntat resultat 
+2677	 · vinst från försäljning 
+2678	Visar de första 1500 raderna — begränsa genom sökning.
+2679	Plats
+2680	Plats
+2681	Plats ej tilldelad
+2682	Till är inte kopplad till en filial
+2683	Till är inte kopplad till en filial
+2684	Välj ett datum
+2685	Redigera betalningsdokument
+2686	Belopp (₼)
+2687	Datum och tid
+2688	Skäl
+2689	Anteckning
+2690	Till / skattkammare
+2691	Korrigeringen uppdaterar skulder och kontanter tillsammans och bevarar den tidigare transaktionen i revisionsloggen.
+2692	Korrigeringen uppdaterar skulder och kontanter tillsammans och bevarar den tidigare transaktionen i revisionsloggen.
+2693	Spara korrigering
+2694	Spara korrigering
+2695	Dokument / namn / notering
+2696	Alla betalningar
+2697	Alla betalningar
+2698	Dokumentera
+2699	Datum
+2700	Namn/orsak
+2701	Belopp
+2702	Inga dokument under denna period
+2703	Inga dokument under denna period
+2704	Betalningar
+2705	Personal, lön och lagertillgång
+2706	Personalkonton och lönekort är kopplade. Chefer ser alla lager; lagerpersonal ser endast tilldelade lager.
+2707	Personalkonton och lönekort är kopplade. Chefer ser alla lager; lagerpersonal ser endast tilldelade lager.
+2708	Personal
+2709	Lön
+2710	Lager
+2711	Lager
+2712	Slå samman med en befintlig lageranställd
+2713	Månadslön (₼)
+2714	Ingen gren
+2715	Ange en giltig lön
+2716	Spara
+2717	Hantera fjärrgren
+2718	Filiallager och kassar
+2719	POS-enheter under samma ägare delar ögonblicksbilder automatiskt när de är online. Varje gren visar sin senaste uppdatering.
+2720	POS-enheter under samma ägare delar ögonblicksbilder automatiskt när de är online. Varje gren visar sin senaste uppdatering.
+2721	Produkt / streckkod
+2722	Produkt / streckkod
+2723	Ingen annan till har laddats upp ännu. Branch POS-enheter måste vara öppna och länkade till samma ägare.
+2724	Ingen annan till har laddats upp ännu. Branch POS-enheter måste vara öppna och länkade till samma ägare.
+2725	Senast uppdaterad: 
+2726	Till
+2727	Till
+2728	Balans
+2729	Balans
+2730	Inga till data
+2731	Lager
+2732	Mal
+2733	Produkt
+2734	Stock
+2735	Stock
+2736	Inga produkter hittades
+2737	Senaste försäljningen
+2738	Försäljning
+2739	Bord/gren
+2740	Bord/gren
+2741	Ingen försäljning idag
+2742	Ingen försäljning idag
+2743	Detaljer
+2744	Leveransfaktura #
+2745	Kund
+2746	Adress/telefon
+2747	Adress/telefon
+2748	Kurir
+2749	Kurir
+2750	Antal
+2751	Total: 
+2752	Total: 
+2753	Leveransavgift: 
+2754	Leveransavgift: 
+2755	Skriv ut faktura
+2756	Skriv ut faktura
+2757	Redigera leverans
+2758	Försäljningsdetaljer / redigera
+2759	Restaurangmeny
+2760	Kategorier
+2761	Recept kostar
+2762	Platser
+2763	Kassakonton
+2764	Anställda
+2765	Betalningsdokument
+2766	Inkomst
+2767	Det här avsnittet kunde inte öppnas
+2768	Försök igen eller gå tillbaka till hanteringen. Om det fortsätter, skicka diagnostikloggen till supporten.
+2769	Försök igen
+2770	Tillbaka till hantering
+2771	Returer
+2772	Daglig hantering
+2773	Meny, team och dagligt arbete
+2774	Lager och inköp
+2775	Produkter, inköp och partner
+2776	Gästservice
+2777	Allt för dina gäster
+2778	Ekonomi och rapporter
+2779	Intäkter, betalningar och tillsyn
+2780	Enhet, säkerhet och inställningar
+2781	HANTERING
+2782	Driv din restaurang enkelt
+2783	Varje avsnitt du behöver är ett tryck bort.
+2784	Hitta ett avsnitt…
+2785	Hitta ett avsnitt
+2786	Rensa sökning
+2787	Hanteringsavsnitt
+2788	AVSNITT
+2789	SÖKRESULTAT
+2790	VALT AVSNITT
+2791	Sökresultat
+2792	{ps0}-sektioner hittades
+2793	{ps0}-sektioner hittades
+2794	Inga avsnitt hittades
+2795	Prova en annan sökterm.
+2796	Laddar data…
+2797	Recept kostar
+2798	Utgifter
+2799	Inkomst
+2800	Exportera
+2801	Kontrollera utskriftsinställningarna
+2802	Pappret måste vara 40–120 mm; kontrollera DPI och kolumner
+2803	Utskriftsbredd och kolumner får inte plats på pappret
+2804	Pappersstorlek
+2805	Skrivarinställning
+2806	 mm
+2807	Egen storlek
+2808	Egen storlek (mm)
+2809	Pappersbredd
+2810	DPI
+2811	Utskriftsbredd (punkter)
+2812	0 = automatiskt. Exakt utskriftsbredd och DPI finns i skrivarens specifikation.
+2813	Förhandsvisning av kvitto
+2814	Exempelbeställning · läsbar förhandsvisning
+2815	Förhandsvisningens skala
+2816	Skärmskala
+2817	Kvitto att skriva ut
+2818	kolumner
+2819	prickar
+2820	Kök
+2821	Testkvitto kunde inte skickas. Kontrollera anslutningen och prova nästa skrivare.
+2822	Logotypen är för stor
+2823	Bilden är mestadels svart. Välj en vit eller transparent bakgrund.
+2824	Logotypen kunde inte sparas
+2825	Logotypen sparad
+2826	Bilden kunde inte läsas
+2827	Förhandsgranskningen misslyckades
+2828	QR-länken kunde inte sparas
+2829	Kvittoinställningar sparade
+2830	Uppdateringar fungerar i det installerade programmet.
+2831	Skrivarinstallation
+2832	1. Välj var skrivaren används och sök sedan
+2833	Virtuell skrivare — ingen pappersutmatning
+2834	Ingen skrivare vald
+2835	Ändra
+2836	Hitta skrivare
+2837	Söker…
+2838	Sök igen
+2839	Kvittoinställningar
+2840	Logotyp, QR, sidhuvud och papperslayout
+2841	Programtjänst
+2842	Öppna loggarna eller starta om POS-tjänsten vid behov.
+2843	Testsidan har inte skickats: 
+2844	Varje enhet prövades. Om skrivaren finns i nätverket anger du dess adress.
+2845	Skriv skrivarens namn först
+2846	Ingen USB-skrivare hittades.
+2847	Ingen nätverksskrivare hittades.
+2848	Ingen skrivare hittades. Anslut kabeln och sök USB eller LAN igen, eller skriv adressen.
+2849	Välj ett skrivarnamn och en adress
+2850	Välj minst ett utskriftssyfte
+2851	 skrivar- och utskriftsändamål sparas
+2852	Ta bort "{ps0}"?
+2853	Ta bort "{ps0}"?
+2854	Kök — alla rätter
+2855	Kök — utvalda rätter
+2856	Inget trycksyfte tilldelat
+2857	 skrivare
+2858	 skrivare
+2859	Skrivarens namn
+2860	till exempel Till, Kök, Grill, Bar
+2861	Sök
+2862	Använd en sparad skrivare
+2863	Välj skrivare
+2864	Välj skrivare
+2865	OK - det här är 
+2866	OK - det här är 
+2867	 skrivare
+2868	Sök USB igen
+2869	Sök LAN igen
+2870	Skriv det
+2871	En testsida skickades till den här enheten. 
+2872	En testsida skickades till den här enheten. 
+2873	 har skrivaren skrivit ut det?
+2874	 har skrivaren skrivit ut det?
+2875	Nej – försök nästa
+2876	Skrivarens adress
+2877	Skrivarens adress
+2878	Nätverksskrivare: tcp:IP:9100 · Windows-kö: skriv dess namn
+2879	Testsidan har skickats
+2880	Provtryck
+2881	Vilka kvitton ska den här enheten skriva ut? Välj mer än en om det behövs.
+2882	Vilka kvitton ska den här enheten skriva ut? Välj mer än en om det behövs.
+2883	Köksbiljettdirigering
+2884	Alla rätter — huvudkök
+2885	Utvalda rätter - grill, bar, etc.
+2886	Öppna en maträtt i menyn och välj den här skrivaren. Tills kvitton kan använda samma enhet.
+2887	Öppna en maträtt i menyn och välj den här skrivaren. Tills kvitton kan använda samma enhet.
+2888	Rätter tryckta här
+2889	Välj Till och valda rätter, markera sedan Döner. Kund- och förberedelsebiljetter använder samma enhet, separat.
+2890	Hitta maträtt
+2891	Tillbaka
+2892	Byt skrivare
+2893	Byt skrivare
+2894	Ny skrivare
+2895	Ny skrivare
+2896	Laddar sparade skrivare...
+2897	Skrivare
+2898	Skriv skrivarens namn och tryck på Sök.
+2899	Skriv skrivarens namn och tryck på Sök.
+2900	+ Lägg till skrivare
+2901	{ps0}. {ps1}
+2902	Kontrollen slutfördes inte.
+2903	Åtkomst bekräftad.
+2904	Restaurang POS har inte tilldelats detta konto.
+2905	Servern kunde inte bekräfta åtkomst. Kontrollera anslutningen.
+2906	Markerad: ingen aktiv betalning eller fri tillgång ännu.
+2907	Betalningssidan öppnas i din webbläsare. Kolla här igen efter betalning.
+2908	Betalningssidan öppnas i din webbläsare. Kolla här igen efter betalning.
+2909	Kontrollerar prenumeration...
+2910	Kontrollerar prenumeration...
+2911	Restaurang-POS
+2912	Åtkomst bekräftad
+2913	Åtkomst bekräftad
+2914	Denna POS är inte tilldelad ditt konto
+2915	Betala för att fortsätta
+2916	Logga in igen för att hämta din åtkomstlicens.
+2917	Logga in igen för att hämta din åtkomstlicens.
+2918	En administratör måste tilldela restaurang POS. Att betala för en annan POS låser inte upp den här.
+2919	Kontrollera din anslutning och försök igen.
+2920	PIN-åtkomst kräver en aktiv prenumeration eller administratörsåtkomst.
+2921	månad
+2922	månad
+2923	Logga in igen
+2924	Logga in igen
+2925	Öppning…
+2926	Betala på hemsidan
+2927	Kontroll…
+2928	Check betalning
+2929	Logga ut från kontot
+2930	Windows-brandväggen blockerar skrivarens svar. Tryck på "Tillåt (Administratör)" och svara "Ja" till Windows.
+2931	Windows-brandväggen blockerar skrivarens svar. Tryck på "Tillåt (Administratör)" och svara "Ja" till Windows.
+2932	Ingen Xprinter hittades. Kontrollera att dess Ethernet-kabel är ansluten till den här datorns router.
+2933	Xprinter — IP och gateway
+2934	Välj en Ethernet Xprinter efter MAC-adress. Datorns nätverksinställningar förblir oförändrade.
+2935	Välj en Ethernet Xprinter efter MAC-adress. Datorns nätverksinställningar förblir oförändrade.
+2936	Hitta Xprinter i nätverket
+2937	Tillåt (administratör)
+2938	Skrivare — MAC / aktuell IP
+2939	Skrivare — MAC / aktuell IP
+2940	 · gw 
+2941	 · DHCP
+2942	Skrivaren finns inte på den här datorns nätverk: skrivare 
+2943	Skrivaren finns inte på den här datorns nätverk: skrivare 
+2944	 (gw 
+2945	dator 
+2946	Matcha den här datorns nätverk
+2947	Ny IP-adress
+2948	Subnätmask
+2949	Standard gateway
+2950	När den nya IP-adressen har verifierats uppdaterar du POS-skrivaradressen och skriver ut ett testkvitto.
+2951	När den nya IP-adressen har verifierats uppdaterar du POS-skrivaradressen och skriver ut ett testkvitto.
+2952	Skrivaren startar om, vänta upp till 30 sekunder...
+2953	Bekräfta: skrivarens anslutning ändras
+2954	Använd statisk IP och gateway
+2955	Skrivaren rapporterade och bekräftade den nya IP-adressen, masken och gatewayen.
+2956	Kommandot skickades, men de nya inställningarna bekräftades inte. Kontrollera skrivaren och nätverket och sök sedan igen.
+2957	Åtkomst nekad
+2958	Byt grenar
+2959	Platshantering
+2960	Kontrollerar kassastatus för rean.
+2961	föremål
+2962	Kategori
+2963	Underkategori
+2964	Underkategori
+2965	Har underkategorier
+2966	Har underkategorier
+2967	Flytta in
+2968	— Toppnivå —
+2969	— Toppnivå —
+2970	Menyn har sparats
+2971	Skapa meny
+2972	Skapa meny
+2973	Menynamn
+2974	Pris (₼)
+2975	Menypris
+2976	Ställ in menyer (automatisk)
+2977	Ställ in menyer (automatisk)
+2978	Menykategori
+2979	Lägg till en produkt
+2980	Produktnamn
+2981	Sök efter produkter
+2982	kvantitet
+2983	kvantitet
+2984	ta bort
+2985	ta bort
+2986	Produkter separat: 
+2987	Produkter separat: 
+2988	Sparad
+2989	Redigera: 
+2990	Namn
+2991	Ny PIN-kod (4 siffror, tom behåller den)
+2992	 · Utkast
+2993	Du är inte behörig för personalsektionen.
+2994	Hantera inloggningskonto, anläggningsuppdrag och löner härifrån.
+2995	En kopia har laddats ner till den här datorn. Återställ i Admin → Säkerhetskopiering.
+2996	Senaste lyckade kopia: 
+2997	Felkod: 
+2998	Alla POS-databas och produktbilder. Var 6:e ​​timme när applikationen är öppen och ansluten till Internet, i slutet av dagen och när applikationen är stängd. Endast den sista kopian av varje ärende lagras på servern. På en ny dator: aktivera valvet och sedan «Återställ från molnet».
+2999	Det finns ingen kopia på servern för detta konto.
+3000	Återställ ersätter all data på den här datorn med den valda kopian. Först tas en säkerhetskopia, administratörs-PIN tillfrågas. Licensen för den här datorn ändras inte.
+3001	cm
+3002	Gratis provanvändning
+3003	Upphör att gälla: 
+3004	förslag
+3005	förslag
+3006	på is
+3007	öppna
+3008	skickas till köket
+3009	förbereder
+3010	redo
+3011	serveras
+3012	serveras
+3013	betalas
+3014	stängd
+3015	ogiltigförklarad
+3016	Meny och lager
+3017	Produkter, recept och lager
+3018	Handel
+3019	Inköp och försäljning
+3020	Ekonomi
+3021	Kassa, dokument och rapporter
+3022	Personal och service
+3023	Personal, bord och leverans
+3024	Inställningar
+3025	Restaurang, skrivare och enheter
+3026	Anslut en skrivare och välj dess uppgift
+3027	Kvittologotyp, papper och QR
+3028	Skärm och språk
+3029	Ändra skärm och språk
+3030	Meny och bordskoder
+3031	Konto och restaurangens uppgifter
+3032	Hantering
+3033	Inga avsnitt är tilldelade detta konto.
+3034	Dagligt arbete och appinställningar
+3035	Prova: recept, skrivare...
+3036	Åtkomstbehörighet krävs
+3037	Inget matchande avsnitt. Prova ett annat ord.
+3038	Tabeller
+3039	Tabellstatusar
+3040	Ledigt bord
+3041	Ledig
+3042	Öppen nota
+3043	Aktiv
+3044	Nota utskriven
+3045	Inställningsavsnitt
+3046	Uppdatera kontroller
+3047	Installerad version
+3048	v
+3049	Laddar ner uppdatering
+3050	Applikationen kommer att starta om under installationen.
+3051	‹ Ledning
+3052	Avsnitt
+3053	Betalskärmen kunde inte öppnas
+3054	Idag in/ut
+3055	Totala kvitton
+3056	Kortbetalningar i dag
+3057	Försäljningsinbetalningar i dag
+3058	Totala kortkvitton
+3059	Totala försäljningskvitton
+3060	Inga konton ännu. Skapa en kassa, bank eller kassaskåp med ”Nytt konto”.
+3061	Öppna överföring
+3062	Penningrörelser
+3063	Aktuellt saldo
+3064	Fler åtgärder
+3065	Pass · X/Z
+3066	Insättning - sätt pengar
+3067	Utgifter - ta pengar
+3068	Redigera
+3069	Överföring mellan konton
+3070	Från
+3071	Välj konto
+3072	Till
+3073	Det finns inget annat aktivt konto. Skapa ett konto i Kontantkonton. Ditt saldo behålls.
+3074	Tillgängligt saldo
+3075	Överför allt
+3076	Beloppet överstiger det aktuella saldot.
+3077	Överföringar använder det aktuella saldot. Försäljningskvitton är inte kvarvarande medel eller vinst.
+3078	Överför...
+3079	Överföra
+3080	Vägran
+3081	Ingående saldo
+3082	Försäljningsinbetalning
+3083	Återbetalning
+3084	Leverantörsbetalning
+3085	Skuldbetalning
+3086	Utgift
+3087	Pengar in
+3088	Pengar ut
+3089	Dokumenträttelse
+3090	penningrörelser
+3091	Försäljning, återbetalningar, överföringar, löner och andra in- och utbetalningar.
+3092	Sök anteckning, typ eller anställd
+3093	Periodens början
+3094	Kvitto
+3095	Utgång
+3096	Periodens slut
+3097	Summorna täcker alla rörelser under den valda perioden. Sök filtrerar bara listan.
+3098	Denna äldre POS-version utesluter försäljning. Uppdatera den för att se alla rörelser.
+3099	Visar de första 5 000 rörelserna. Välj ett kortare datumintervall.
+3100	Typ
+3101	Anteckning / dokument
+3102	Ombud
+3103	Inga rörelser under perioden
+3104	Morgonens växel
+3105	Kontanter från ägaren
+3106	Övrigt
+3107	Bankinsättning
+3108	Lämnat till ägaren
+3109	Kontanter tillagda utanför försäljning.
+3110	Kontanter uttagna, inte en utgift.
+3111	Välj
+3112	Beloppet är över det aktuella saldot.
+3113	Sparar…
+3114	Uppdatera Restaurant POS för att öppna filen.
+3115	Filen kunde inte öppnas.
+3116	Support kunde inte öppnas
+3117	Meddelandet skickades inte
+3118	Kopieringen misslyckades. Markera texten och tryck på Ctrl+C.
+3119	Assistent
+3120	Fråga om lager, försäljning och kontanter. Jag kan kontrollera dina tillåtna uppgifter.
+3121	Fråga om lager, försäljning och kontanter. Jag kan kontrollera dina tillåtna uppgifter.
+3122	Kopierade
+3123	Kopierade
+3124	Kopiera konversation
+3125	Kopiera konversation
+3126	Ta bort konversation
+3127	Ta bort konversation
+3128	Supporttyp
+3129	Supporttyp
+3130	Ombud
+3131	Nytt svar
+3132	Nytt svar
+3133	Inget internet. Assistenten arbetar bara online; du kan skriva igen när den är tillbaka.
+3134	Inget internet. Assistenten arbetar bara online; du kan skriva igen när den är tillbaka.
+3135	Vill du ta bort assistentkonversationen som sparats på den här datorn?
+3136	Vill du ta bort assistentkonversationen som sparats på den här datorn?
+3137	Läser in konversation...
+3138	Läser in konversation...
+3139	Hej! Hur kan jag hjälpa till?
+3140	Hej! Hur kan jag hjälpa till?
+3141	Skriv ditt meddelande till supportteamet.
+3142	Skriv ditt meddelande till supportteamet.
+3143	Vad finns i mitt lager?
+3144	Dagens rea
+3145	Hur mycket pengar finns i kassan?
+3146	Du
+3147	Supportagent
+3148	Supportagent
+3149	Denna fråga lästes av AI (Groq)
+3150	Denna fråga lästes av AI (Groq)
+3151	AI
+3152	PDF
+3153	 MB
+3154	 KB
+3155	Dokument → Possistem → Köməkçi
+3156	Dokument → Postsystem → Assistent
+3157	Öppen
+3158	Visa i mapp
+3159	Visa i mapp
+3160	Spara en kopia
+3161	Spara en kopia
+3162	Fastsättning
+3163	Fastsättning
+3164	Rapportera detta svar som fel
+3165	Rapportera detta svar som fel
+3166	Anmäld ✓
+3167	Anmäld ✓
+3168	👎 Fel svar
+3169	👎 Fel svar
+3170	Kopiera meddelande
+3171	Kopiera meddelande
+3172	Kopiera
+3173	Kopiera
+3174	Funderar, förbereder ett svar
+3175	Funderar, förbereder ett svar
+3176	Tänkande…
+3177	Tänkande…
+3178	Skickar…
+3179	Meddelande
+3180	Meddelande
+3181	Skriv ett meddelande...
+3182	Skriv ett meddelande...
+3183	Skicka
+3184	Välj ditt applikationsspråk
+3185	Sök efter språk
+3186	Aktuellt språk
+3187	Språkändringar gäller omedelbart.
+3188	Produktnamn och inmatade data förblir oförändrade.
+3189	Inga matchande språk.
+3190	Visa
+3191	Utseende, fönsterstorlek och beröring
+3192	Vald
+3193	Det gick inte att spara språket. Försök igen.
+3194	Språk
+3195	Välj ditt applikationsspråk
+3196	Sök efter språk
+3197	Aktuellt språk
+3198	Språkändringar gäller omedelbart.
+3199	Produktnamn och inmatade data förblir oförändrade.
+3200	Inga matchande språk.
+3201	Visa
+3202	Utseende, fönsterstorlek och beröring
+3203	Vald
+3204	Det gick inte att spara språket. Försök igen.
+3205	 ({ps0})
+3206	Ange returkoden på kundens kvitto.
+3207	R-ABC23XYZ
+3208	Hitta
+3209	Koden finns i "RETURN CODE"-raden längst ner på checken. Det är skiftlägesokänsligt och bryr sig inte om bindestreck.
+3210	Beställning
+3211	Tabell
+3212	Paket
+3213	Kontrollera beloppet
+3214	Den kan lämnas tillbaka
+3215	Tidigare avkastning på denna check
+3216	Från vilken betalning ska returneras
+3217	Återstående: 
+3218	Välj fel produkt
+3219	 kan returneras
+3220	Återvända
+3221	{ps0} · Du får inte göra detta
+3222	Från katalogen
+3223	Namn (AZ)
+3224	 (huvudkök)
+3225	Kök (huvudsak)
+3226	Namn (TR)
+3227	Namn (EN)
+3228	Station
+3229	Bar
+3230	Kurs
+3231	Från
+3232	 · {ps0}
+3233	kontanter
+3234	kort
+3235	Det här avsnittet är inte tillgängligt för ditt konto – fråga din administratör om tillstånd för roles.manage.
+3236	Välj en roll och aktivera eller inaktivera varje auktoritet. Ändringen träder i kraft vid varje anställds nästa inloggning.
+3237	+ Ny roll
+3238	En administratör har alltid full behörighet - detta är det enda sättet att ångra ett fel som gjorts på den här skärmen.
+3239	Sparar…
+3240	Ta bort roll
+3241	Telefon
+3242	servitör
+3243	kassör
+3244	kök
+3245	lagerhållare
+3246	handledare
+3247	chef
+3248	kurir
+3249	Redigera område
+3250	Insättning (₼)
+3251	Insättning ₼
+3252	 · insättning 
+3253	{ps0} ({ps1})
+3254	Topp 5
+3255	 del
+3256	PID
+3257	Pingar...
+3258	Ping kärna
+3259	tur och retur 
+3260	 ms
+3261	Elektron
+3262	Krom
+3263	Nod
+3264	Läge
+3265	Loggar
+3266	Öppna mappen loggar
+3267	{ps0}× 
+3268	 · {ps0} min
+3269	Licensen återkallad
+3270	XXXX-XXXX-XXXX
+3271	{ps0}/{ps1}
+3272	 · +{ps0}
+3273	belastning
+3274	personal
+3275	 — {ps0}
+3276	stift
+3277	{ps0} mat
+3278	Kostnad (recept)
+3279	Partner: 
+3280	Välj en partner
+3281	1 portion
+3282	portionsfull
+3283	Bordskonto betalning QR-kod
+3284	i000000001
+3285	 ·••{ps0}
+3286	Bordsdeposition
+3287	Förköpt · 
+3288	Insättning (minsta belopp): 
+3289	 · återstoden av depositionen 
+3290	 lagts till på kontot
+3291	Ny insättning (₼)
+3292	Om du skriver 0 raderas insättningen.
+3293	partner
+3294	Välj en partner längst ner till höger på beställningsskärmen.
+3295	HTML
+3296	Kopiera JSON
+3297	kvitto-förhandsgranskning
+3298	Raster: 
+3299	POS-kärnan är inte tillgänglig.
+3300	Fel
+3301	Startar om...
+3302	Försök igen nu
+3303	Sluta
+3304	Automatisk säkerhetskopiering
+3305	Öppna säkerhetskopieringssidan för fullständig hantering och återställning.
+3306	Fullständig säkerhetskopieringssida
+3307	QR · 
+3308	exp-
+3309	Partier
+3310	Exportera till Excel
+3311	+ Ny produkt
+3312	Aktuellt lager
+3313	Avfall
+3314	förlust/radering
+3315	lagerjustering
+3316	Redigera produkt
+3317	Ny produkt
+3318	Streckkod
+3319	Enhet
+3320	Belopp anges av Leverans (köp) eller Justering. Om streckkoden lämnas tom ger programmet den av sig själv.
+3321	Recept - 
+3322	Nu spåras denna produkt som en färdig produkt i lagret: 1 enhet kommer ut från lagret för varje försäljning (som cola, vatten). Om du väljer en ingrediens kommer ingrediensen att vara slut i lager vid rea.
+3323	” butikssnöre som ska ersättas med ett färdigt recept?
+3324	 : radera recept
+3325	Välj sammansättning från ovan.
+3326	+ Ny ingrediens
+3327	Recept
+3328	Ingen matchande mat hittades.
+3329	 maten innehåller en produkt utan prislapp.
+3330	FIFO
+3331	Kostnadsprocent
+3332	Kosta
+3333	Kostnad %
+3334	 produkten är under minimum
+3335	Total skuld
+3336	Med utestående skuld
+3337	+ Ny leverantör
+3338	Skuld
+3339	Konto
+3340	Nuvarande skuld: 
+3341	 — kontoförflyttning
+3342	Inga rörelser
+3343	Det finns inga förväntade varor kvar i denna beställning.
+3344	Återställ kvantiteter
+3345	Kvitto: går in på lagret och debiteras. Vid besiktning: förvaras separat, efter besiktning går in i lagret. Avslag: går inte in på lagret, registreras inte i lånet.
+3346	Faktura - 
+3347	Faktura nr.
+3348	Reception
+3349	På faktura
+3350	Kvantitetsskillnad: mellan vad som står på fakturan och vad som faktiskt tas emot. Vid bekräftelse räknas leverantörsansvaret om med mottagen kvantitet × fakturapris och kostnaden uppdateras också.
+3351	Det tillkommer ingen extra kostnad
+3352	Kolla nu
+3353	På väg
+3354	Inga varor under minimum (eller redan beställda)
+3355	Flytta till utkast
+3356	+ Leverantörsskick
+3357	Min – max
+3358	Inget pris ännu – hämtas automatiskt vid mottagandet
+3359	Vår skuld
+3360	Sats
+3361	Byt plats
+3362	Fixa datumet
+3363	Det kastades
+3364	Först, i avsnittet "Platser", skapa kylskåp, hylla, etc.
+3365	Kvantitet (
+3366	Rätta om datumet är felaktigt skrivet: batchen återgår till användning och läggs till saldot. Om det verkligen har gått ut, välj "Avvisat".
+3367	 — avskriva lager
+3368	Den togs bort från saldot den dag den löpte ut och skrevs av som en förlust. Detta markerar festen som kastas; resten minskar inte igen.
+3369	Värdet faller på förlustrapporten: 
+3370	+ Ny plats
+3371	Inget boende ännu tillgängligt
+3372	Minimum
+3373	Inga produkter
+3374	+ Nytt inköpskvitto
+3375	Sperma
+3376	Kvarstående skuld
+3377	Se
+3378	Faktura ✓
+3379	Faktura
+3380	Återvända
+3381	Dras av från skulden
+3382	Inga utkast
+3383	Återstående
+3384	WHO
+3385	Plats
+3386	+ Ny produkt
+3387	Återvända 
+3388	Varorna lämnar lagret, beloppet skrivs av från leverantörens skuld.
+3389	+ Ny plats
+3390	Ny plats
+3391	+ Nytt konto
+3392	Nytt konto
+3393	— Ingen plats —
+3394	— Ej stängd —
+3395	Sök: nej. / bord / partner
+3396	Tid
+3397	Plats / till
+3398	Servitör
+3399	Rabatt
+3400	Betala
+3401	Snittnota
+3402	Inga produkter
+3403	— Ingen partner —
+3404	Rabatt (₼)
+3405	Skillnaden skrivs till delägarens skuld (om försäljningen skett på skuld) eller till betalningen; lagret anpassas också efter den nya kvantiteten. Om du skriver kvantiteten 0 är produkten slutsåld.
+3406	 — återbetalning
+3407	 : radera?
+3408	 — betalningen lämnar kassan, partnerns skuld raderas, produkterna går tillbaka till lagret. Qaima är kvar i "Raderad".
+3409	Sök: namn / telefon
+3410	+ Ny partner
+3411	Samla in skulder
+3412	Ny partner
+3413	Partnertyp
+3414	— Ej valt —
+3415	Den anställdes (och hans familjs) måltider debiteras i hans namn i beställningen och dras av på lönen i sektionen Löner.
+3416	 — samla in skuld
+3417	Vår skuld: 
+3418	Förskott
+3419	Lön 
+3420	 - betalas 
+3421	 - måltider 
+3422	Excel
+3423	+ Kostnad
+3424	Till / plats
+3425	Pengarna kommer ut från det valda valvet och X visas i rapporten.
+3426	Ta en partner
+3427	Inga anställda — Skapa i Operations → Partners.
+3428	Inga kunder — Skapa i avsnittet Partners.
+3429	Lägg till tillval
+3430	Poäng
+3431	Spendera honung
+3432	Inget bord
+3433	Kuvert
+3434	Boka
+3435	Inga reservationer
+3436	Ogiltig
+3437	Adress
+3438	Beställningen öppnas: klicka på produkterna, välj sedan bud och betalning med "Skicka till bud".
+3439	Öppna beställning
+3440	Det finns ingen aktiv kurir. Lägg till från avsnittet Leverans → Kurirer.
+3441	+ Kurir
+3442	Ny kurir
+3443	CSV till Excel, PDF för att skriva ut och skicka.
+3444	CAS (CL-Works)
+3445	DIGI (SM)
+3446	Rongta / Aclas
+3447	+ Kategori
+3448	Det finns inga kategorier än. Börja med "+ Kategori".
+3449	Ny underkategori
+3450	Ny kategori
+3451	Duplicera produkt
+3452	Ny produkt
+3453	Data för objektet " har överförts. Korrigera och spara — ett nytt objekt kommer att skapas. Det är inte möjligt att skapa ett andra objekt med samma streckkod.
+3454	Generera intern streckkod
+3455	automatisk
+3456	Försäljningspris per objekt
+3457	Om det lämnas tomt gäller det allmänna reapriset överallt.
+3458	Denna vara är till salu. Namn och pris kommer också att ändras vid rea.
+3459	Det kommer att visas på beställningsskärmen. Försäljningspriset är absolut.
+3460	Den kommer endast att finnas kvar i lager som råvara.
+3461	Kolumner: streckkod, namn, köp, försäljning, enhet, kategori ("förälder / underordnad"). Titelraden känns igen; annars läses den i denna ordning. .xlsx, .csv, .txt.
+3462	 rad läsa. Första raderna:
+3463	Ny: 
+3464	 · Uppdaterat: 
+3465	 · Skickat: 
+3466	Importera från Excel
+3467	Inga varor ännu — "+ Nya varor" eller Excel-import
+3468	Vägt gods (med PLU) skrivs till vågfilen. Ladda upp filen till vågen med vågens mjukvara (CL-Works, DIGI, Aclas Link / RLS).
+3469	 viktade varor kommer att skrivas (enligt filtret i listan).
+3470	+ Räkna
+3471	Mobile SMARTS (CSV)
+3472	Räkna per telefon
+3473	 rad läsa.
+3474	Om flera terminaler räknar separata platser, välj "Åsidosätt"; "Ersätt" om den här filen är den sista räkningen.
+3475	Ange possisstem.az på telefonen eller i webbläsaren på Android-terminalen → Restauranghantering → Drift → Räkna.
+3476	denna räkning (
+3477	) och läs streckkoden eller skriv ditt namn - din räkning kommer direkt till den här datorn. Flera personer kan räkna samtidigt.
+3478	Kassaapparaten måste vara ansluten till Internet.
+3479	+ Ny lagerräkning
+3480	Ny lagerräkning
+3481	Lagrets nuvarande saldo lagras som "tidigare inventering". Därefter räknas varorna (manuellt, med skanner, med terminalfil eller via telefon) och efter jämförelse laddas räkningen upp till lagret.
+3482	+ Inkomst
+3483	Ny inkomst
+3484	Pengarna går in i den valda kassan. Överlägget kan redigeras eller raderas senare - kassan redigeras också.
+3485	kundnamn
+3486	telefon
+3487	adress
+3488	Adress
+3489	notera
+3490	Anteckning
+3491	Du är inte behörig för dessa avsnitt.
+3492	 · Konto kopplat till denna kassa
+3493	Behöver du support?
+3494	 : spara som
+3495	Tabell {ps0}, {ps1}{ps2}
+3496	{ps0} · {ps1} {ps2} · {ps3}
+3497	Xprinter
+3498	Ny PIN-kod
+3499	Skapa underkategori
+3500	 kommer att skapas i Du kan välja färdiga produkter nu.
+3501	Laddar produkter...
+3502	Det finns inga produkter som matchar denna sökning.
+3503	Storleksalternativ flyttas tillsammans. Pris, lagersaldo och kalkyl sparas.
+3504	Ett namn kommer att dyka upp i rean. Pris och recept för varje storlek lagras.
+3505	Margherita pizza
+3506	Slå ihop
+3507	Välj den storlek du vill ha. Priset och beräkningen av varje storlek är olika.
+3508	Varorna tas emot...
+3509	Inga matchande lagervaror hittades.
+3510	Aあ
+3511	moms 18 %
+3512	moms 18 %
+3513	Handelstillägg 18%
+3514	Handelstillägg 18%
+3515	momsbefriad
+3516	momsbefriad
+3517	moms 0 %
+3518	moms 0 %
+3519	Förenklat 2 %
+3520	Förenklat 2 %
+3521	Förenklat 8 %
+3522	Förenklat 8 %
+3523	Anslut skatteregistret. Kortavgifter godkänns separat på bankterminalen.
+3524	Anslut skatteregistret. Kortavgifter godkänns separat på bankterminalen.
+3525	Enhetens IP-adress
+3526	Enhetens IP-adress
+3527	Caspos användarnamn
+3528	Caspos användarnamn
+3529	Caspos lösenord
+3530	Caspos lösenord
+3531	Skattetyp
+3532	Skattetyp
+3533	Skatt åsidosätter per produkt
+3534	Skatt åsidosätter per produkt
+3535	Ange streckkoden eller katalogkoden för produkter med en annan skatteklass.
+3536	Ange streckkoden eller katalogkoden för produkter med en annan skatteklass.
+3537	Lägg till en produkt
+3538	Registrera nyförsäljning automatiskt
+3539	Registrera nyförsäljning automatiskt
+3540	Skriv även ut en lokal kvittokopia
+3541	Skriv även ut en lokal kvittokopia
+3542	Öppna kassalådan efter ett kassakvitto
+3543	Öppna kassalådan efter ett kassakvitto
+3544	Försäljningar gjorda före aktivering skickas inte automatiskt. Autentiseringsuppgifter använder skyddad OS-lagring.
+3545	Försäljningar gjorda före aktivering skickas inte automatiskt. Autentiseringsuppgifter använder skyddad OS-lagring.
+3546	Testa anslutningen
+3547	Testa anslutningen
+3548	E-kassa skift och rapporter
+3549	E-kassa skift och rapporter
+3550	Dessa operationer styr skatteanordningen. Det lokala kassaskiftet förblir separat.
+3551	Dessa operationer styr skatteanordningen. Det lokala kassaskiftet förblir separat.
+3552	Belopp, ₼
+3553	Belopp, ₼
+3554	Startdatum
+3555	Startdatum
+3556	Slutdatum
+3557	Slutdatum
+3558	Periodisk Z-rapport
+3559	Periodisk Z-rapport
+3560	Skattehandlingar
+3561	Skattehandlingar
+3562	Skicka väntande dokument
+3563	Skicka väntande dokument
+3564	Väntar på dokument
+3565	Väntar på dokument
+3566	Operatörens API-dokument behövs.
+3567	Operatörens API-dokument behövs.
+3568	Skatteregister (e-kassa)
+3569	Skatteregister (e-kassa)
+3570	Anslut den nedan.
+3571	Anslut den nedan.
+3572	Det här är en enhet: dess operatörsapp och det dokumentet behövs.
+3573	Det här är en enhet: dess operatörsapp och det dokumentet behövs.
+3574	Att samla in och spendera bonus behöver Umico partner API-dokument.
+3575	Att samla in och spendera bonus behöver Umico partner API-dokument.
+3576	E-kassa är tillgänglig i Windows-applikationen.
+3577	E-kassa är tillgänglig i Windows-applikationen.
+3578	Streckkod / katalogkod
+3579	Streckkod / katalogkod
+3580	Upprepa inte samma produktkod.
+3581	Upprepa inte samma produktkod.
+3582	Sparad · enter för att ersätta
+3583	Sparad · enter för att ersätta
+3584	Serienummer
+3585	Serienummer
+3586	Applikationsversion
+3587	Registrerad
+3588	Registrerad
+3589	Kontrollera resultatet
+3590	Kontrollera resultatet
+3591	Kontrollera på enheten
+3592	Kontrollera på enheten
+3593	Avvisad
+3594	Väntar på anslutning
+3595	Väntar på anslutning
+3596	Avslutad
+3597	Avslutad
+3598	I avvaktan på
+3599	I avvaktan på
+3600	Försök med samma dokument igen
+3601	Försök med samma dokument igen
+3602	Inga skattedokument ännu.
+3603	Inga skattedokument ännu.
+3604	E-kassa inställningar sparade.
+3605	E-kassa inställningar sparade.
+3606	Ansluten. Du kan aktivera automatisk registrering ovan.
+3607	Ansluten. Du kan aktivera automatisk registrering ovan.
+3608	Flytta: 
+3609	Flytta: 
+3610	stängd
+3611	Detta kommer att köras på e-kassa-enheten. Bekräfta?
+3612	Detta kommer att köras på e-kassa-enheten. Bekräfta?
+3613	E-kassa operation avslutad.
+3614	E-kassa operation avslutad.
+3615	Ange beloppet som 0,00.
+3616	Ange beloppet som 0,00.
+3617	Skiftstatus
+3618	Skiftstatus
+3619	Öppet skift
+3620	Öppet skift
+3621	X rapport
+3622	Z-rapport · stäng skift
+3623	Z-rapport · stäng skift
+3624	Kopiera senaste kvittot
+3625	Kopiera senaste kvittot
+3626	Styrtejp
+3627	Styrtejp
+3628	Kontrollera skrivaren
+3629	Kontrollera skrivaren
+3630	Öppna kassalådan
+3631	Öppna kassalådan
+3632	Automatisk registrering är inaktiverad.
+3633	Automatisk registrering är inaktiverad.
+3634	Vissa dokument väntar. Granska deras fel nedan.
+3635	Vissa dokument väntar. Granska deras fel nedan.
+3636	Väntande dokument kontrolleras.
+3637	Väntande dokument kontrolleras.
+3638	Välj ett datumintervall.
+3639	Välj ett datumintervall.
+3640	Nya kvitton registreras automatiskt.
+3641	Nya kvitton registreras automatiskt.
+3642	Verifiera först anslutning och skattetyp.
+3643	Verifiera först anslutning och skattetyp.
+3644	E-kassa: skattekvitto registrerat.
+3645	E-kassa: skattekvitto registrerat.
+3646	Platser
+3647	Hantera filialer under samma ägarkonto över internet.
+3648	Hantera filialer under samma ägarkonto över internet.
+3649	Öppen gren
+3650	Öppen gren
+3651	Online
+3652	Online
+3653	Offline – senaste informationen
+3654	Offline – senaste informationen
+3655	Denna till
+3656	Denna till
+3657	Uppdatera filialens POS
+3658	Uppdatera filialens POS
+3659	Tillbaka till grenar
+3660	Tillbaka till grenar
+3661	Hantera den valda grenen. Ändringar gäller för denna gren.
+3662	Hantera den valda grenen. Ändringar gäller för denna gren.
+3663	Uppdatera rapporten
+3664	Uppdatera rapporten
+3665	Försäljning efter återbetalning
+3666	Försäljning efter återbetalning
+3667	Försäljning − kostnader
+3668	Försäljning − kostnader
+3669	Varukostnad dras inte av; detta är inte nettovinst.
+3670	Varukostnad dras inte av; detta är inte nettovinst.
+3671	Inga grenar ännu. Länka den andra POS till samma ägarkonto.
+3672	Inga grenar ännu. Länka den andra POS till samma ägarkonto.
+3673	Operation pågår...
+3674	Operation pågår...
+3675	Vänta tills den aktuella åtgärden är klar.
+3676	Vänta tills den aktuella åtgärden är klar.
+3677	Senast anslutna: 
+3678	Senast anslutna: 
+3679	Filialens POS måste vara öppen och ansluten till internet.
+3680	Filialens POS måste vara öppen och ansluten till internet.
+3681	Ny gren
+3682	Ny gren
+3683	Tilldela plats
+3684	Tilldela plats
+3685	Lossa från platsen
+3686	Lossa från platsen
+3687	Byt namn till
+3688	Byt namn till
+3689	Kassan är inte stängd än
+3690	kassar
+3691	kassar
+3692	Ingen plats tilldelad
+3693	Ingen plats tilldelad
+3694	Platsen kommer att döljas. Affärshistoria är bevarad. Flytta dess kassar till en annan plats först.
+3695	Platsen kommer att döljas. Affärshistoria är bevarad. Flytta dess kassar till en annan plats först.
+3696	Kassan kommer att lossas. Dess applikations-, licens- och försäljningshistorik bevaras.
+3697	Kassan kommer att lossas. Dess applikations-, licens- och försäljningshistorik bevaras.
+3698	Välj samma filialnamn för kassar på en plats. Befintligt lager räknas inte om; kontrollera kvantiteter.
+3699	Välj samma filialnamn för kassar på en plats. Befintligt lager räknas inte om; kontrollera kvantiteter.
+3700	Vilken plats arbetar du på?
+3701	Vilken plats arbetar du på?
+3702	Bekräfta din plats för denna inloggning. Skapa platser endast i Locations.
+3703	Bekräfta din plats för denna inloggning. Skapa platser endast i Locations.
+3704	Fortsätta
+3705	Fortsätta
+3706	Öppna grenar
+3707	Öppna grenar
+3708	Laddar platser...
+3709	Laddar platser...
+3710	Ingen plats ännu. En chef måste skapa en plats i Locations och tilldela denna kassa.
+3711	Ingen plats ännu. En chef måste skapa en plats i Locations och tilldela denna kassa.
+3712	Platser är inte tillgängliga. Det befintliga lokala uppdraget förblir oförändrat.
+3713	Platser är inte tillgängliga. Det befintliga lokala uppdraget förblir oförändrat.
+3714	Fortsätt lokalt
+3715	Fortsätt lokalt
+3716	Att byta plats flyttar inte gammalt lager. Kontrollera det valda namnet.
+3717	Att byta plats flyttar inte gammalt lager. Kontrollera det valda namnet.
+3718	Varusidor
+3719	Första sidan
+3720	Tidigare
+3721	Nästa
+3722	Sista sidan
+3723	Varusidor
+3724	Första sidan
+3725	Tidigare
+3726	Nästa
+3727	Sista sidan
+3728	QR-betalningen kunde inte kontrolleras.
+3729	Gästen betalar med bordets QR-kod
+3730	Så länge QR-betalningen är öppen kan notan inte ändras. Stoppa den om gästen inte ska betala.
+3731	betald med QR
+3732	QR-menyn måste vara publicerad: gästen skannar QR-koden på bordet och trycker på «Hesabı ödə». Testa genom att öppna en nota på 1 ₼ vid ett bord och betala den själv.
+3733	Hur många ska makuleras?
+3734	st. makuleras
+3735	Skickat till köket
+3736	Stannar på bordet
+3737	En makuleringslapp skrivs ut i köket: köket tillagar inte denna rätt.
+3738	Tog för lång tid
+3739	Slut
+3740	Ljud på
+3741	Ljud av
+3742	Skrivaren piper när ett kvitto skrivs ut. Skrivaren måste ha en egen summer.
+3743	Inget nytt att skicka till köket
+3744	Byt namn
+3745	Tilläggets namn
+3746	Gruppnamn
+3747	Ny beställning från en servitör
+3748	Godkänn i kassan och skicka till köket
+3749	Öppna bordet
+3750	Mall för mottaget belopp (₼)
+3751	Mallar för mottaget belopp
+3752	Håll intryckt för att ta bort
+3753	mall borttagen
+3754	Lägg till mall

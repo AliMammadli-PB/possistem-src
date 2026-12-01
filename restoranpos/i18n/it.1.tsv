@@ -1,0 +1,599 @@
+0	selezionato
+1	+ Aggiungi dal magazzino
+2	+ Crea menu
+3	+ Nuovo ordine
+4	+ Sottocategoria
+5	0 = automatico (dalle colonne)
+6	0 = automatico. Usa le specifiche della stampante per larghezza e DPI esatti.
+7	0 = automatico; 26–32 per la leggibilità
+8	1. Scegli dove si usa la stampante, poi cerca
+10	Codice a 4 cifre
+11	: nuova sottocategoria
+12	È disponibile un nuovo aggiornamento — apri Impostazioni
+13	Serve un motivo
+14	Prima dell’accesso serve una licenza valida. Il tuo account e-mail ha il periodo di prova; una chiave di attivazione/API sostituisce la fine della prova con la validità della chiave.
+15	Accettato
+16	Accesso
+17	Serve l’autorizzazione di accesso
+18	Account e dettagli
+19	Account e dati del ristorante
+20	Account temporaneamente bloccato
+21	Azione
+22	Azione non riuscita
+23	Azioni
+24	Attiva
+25	Attiva questo terminale
+26	Chiave di attivazione
+27	Serve la chiave di attivazione
+28	Attivo
+29	Personale attivo
+30	Aggiungi
+31	Aggiungi area
+32	Aggiungi almeno un metodo di pagamento
+33	Aggiungi piani e tavoli, rinominali o rimuovili.
+34	Aggiungi cibi e bevande, cambia i prezzi e collega le opzioni.
+35	Aggiungi gruppo
+36	Aggiungi opzione
+37	Aggiungi o rimuovi camerieri. I dati restano nel database locale di questo computer.
+38	Aggiungi personale
+39	Aggiungi tavolo
+40	Aggiungi metodo di pagamento
+41	Deposito aggiuntivo
+42	Indirizzo
+43	Rettifica
+44	Admin
+45	PIN amministratore
+46	Nome admin (intestazione del messaggio)
+47	Amministrazione
+48	Amministratore
+49	Avanzate (destinazione manuale)
+50	Avvisi: scrivimi quando la cassa va offline
+51	Tutte le azioni
+52	Tutte le aree
+53	Tutte le filiali
+54	Tutte le casse
+55	Tutti i tipi
+56	Numeri consentiti
+57	Importo
+58	Importo (₼)
+59	L’importo è obbligatorio
+60	Una chiave di attivazione sostituisce la prova con la scadenza della chiave.
+61	Una fine prima dell’inizio copre la notte (es. 22:00 – 02:00).
+62	Un operatore si è unito.
+63	Lingua, schermo e touch
+64	Servizio dell’applicazione
+65	Applica sconto
+66	Applica dimensione
+67	Approvato
+68	Nome dell’area
+69	Aree / piani
+70	Chiedi i numeri al bot
+71	Interroga il terminale
+72	Assistente
+73	Registro
+74	Registro attività
+75	Auto
+76	Disponibile
+77	Saldo disponibile
+78	Tavolo libero
+79	Scontrino medio
+80	Indietro
+81	Torna alla gestione
+82	Backend non disponibile — attesa del ripristino automatico
+83	Backup
+84	Backup creato
+85	Backup
+86	Versamento in banca
+87	Conto consegnato
+88	Conto stampato
+89	Conto diviso
+90	Blocchi
+91	Indirizzo della filiale
+92	Codice della filiale
+93	Nome della filiale
+94	Telefono della filiale
+95	Evadi
+96	Giornata lavorativa
+97	Giornata chiusa; scontrino Z inviato, dati conservati
+98	Per ora
+99	File CSV salvato
+100	Calcola
+101	Annulla
+102	Carta
+103	Incassi con carta oggi
+104	Attenzione: così i prezzi si possono cambiare via WhatsApp. Ogni modifica chiede un codice ed è registrata nello storico prezzi.
+105	Carrello
+106	Il carrello è vuoto
+107	Contanti
+108	Conti di cassa
+109	Contanti aggiunti fuori dalle vendite.
+110	Contanti dal titolare
+111	Entrata contanti
+112	Movimenti di denaro
+113	Uscita contanti
+114	Rimborsi in contanti
+115	Vendite in contanti
+116	Contanti prelevati, non è una spesa.
+117	Cassa, documenti e report
+118	Cassiere
+119	Sconto del cassiere
+120	Categorie
+121	Cambia
+122	Cambia posizione
+123	Cambia stato
+124	Cambia tavolo
+125	Cambia schermo e lingua
+126	Modifiche: prezzo ed esaurito
+127	Cerca e installa una nuova versione
+128	Cerca aggiornamenti
+129	Verifica chiave
+130	Controlla le impostazioni di stampa
+131	Controlla la quantità. Lo scarto non può superare la giacenza.
+132	Controllo dispositivi…
+133	Ricerca aggiornamenti…
+134	Scegli
+135	Scegli il conto
+136	Scegli il tuo profilo per iniziare il turno.
+137	Rimuovi sconto
+138	Cancella ricerca
+139	Chiudi
+140	Chiudi Z
+141	Chiudi ordine
+142	Chiude la giornata e azzera il cassetto. Le istantanee X/Z complete restano nel database locale.
+143	Chiude la giornata; lo storico resta nel database
+144	Comprimi
+145	Colonne
+146	Compatto
+147	Conferma
+148	Collega una stampante e scegline lo scopo
+149	Collega dispositivi
+150	Errore di connessione
+151	Copiato sulla chiavetta:
+152	Copia sulla chiavetta
+153	Impossibile leggere l’elenco stampanti
+154	Numero
+155	Coperti
+156	Crea backup
+157	Crea campagna
+158	Valuta
+159	Saldo attuale
+160	Totale attuale dei tavoli aperti
+161	Versione attuale: {version}
+162	Formato personalizzato
+163	Formato personalizzato (mm)
+164	Conto cliente
+165	Conto stampato; l’ordine resta aperto
+166	E-mail del cliente
+167	Gestione quotidiana
+168	Lavoro quotidiano e impostazioni dell’app
+169	Zona pericolosa
+170	Dashboard
+171	Database azzerato — riavvia l’app
+172	Data
+173	Data / ora
+174	Vendite del giorno
+175	Pagamento debito
+176	Rifiutato
+177	Elimina
+178	Elimina sede
+179	Eliminare la sede? Sposta prima casse e giacenze collegate. Lo storico resta.
+180	Elimina selezionati
+181	Eliminare la cassa? Chiudi prima il turno e trasferisci il saldo. Lo storico resta.
+182	Eliminare quest’area? Anche i suoi tavoli saranno archiviati.
+183	Eliminare questa categoria?
+184	Eliminare questa sede? Lo storico resta. Sposta prima casse e giacenze collegate.
+185	Eliminare questo prodotto?
+186	Eliminare questo tavolo?
+187	Eliminato
+188	Consegna
+189	Deposito
+190	Il deposito deve essere zero o maggiore
+191	Deposito aggiornato
+192	Descrivi il problema — il supporto possistem risponderà. Lo stato di questa cassa viene inviato automaticamente.
+193	Dettagli
+194	Impostazioni del dispositivo e del sistema di questa cassa — catalogo, personale e report sono in Admin.
+195	Dispositivo, sicurezza e preferenze
+196	Dispositivi trovati
+197	Diagnostica
+198	Sconto
+199	Sconto applicato
+200	Sconto rimosso
+201	Schermo e lingua
+202	Schermo e lingua
+203	Impostazioni schermo applicate
+204	Dimensione schermo
+205	Correzione documento
+206	Fatto
+207	Scarica CSV
+208	Scarica e apri
+209	Download aggiornamento
+210	Download… {percent}%
+211	Bozza
+212	Cassetto
+213	Da pagare
+214	E-cassa e bonus
+215	Ogni account ha i propri tavoli, prezzi e report X/Z. Esci qui prima di accedere come un altro ristorante.
+216	Modifica
+217	Modifica categorie
+218	Modifica sede
+219	Modifica prodotto
+220	Modifica area
+221	E-mail
+222	Dipendente
+223	Inserisci prodotto, quantità e prezzo validi su ogni riga
+224	Inserisci un motivo
+225	Inserisci un importo positivo valido
+226	Inserisci una destinazione valida
+227	Inserisci il numero con il prefisso internazionale
+228	Inserisci il PIN
+229	Inserisci il tuo PIN personale.
+230	Entità
+231	Errore
+232	Ogni sezione è a un tocco.
+233	Tutto per i tuoi ospiti
+234	Tutto ciò che è stato registrato dopo questo backup verrà scartato.
+235	Esempio: 994501234567 — senza zero iniziale, senza +
+236	Contanti previsti
+237	Spesa
+238	Scaduto
+239	Scade
+240	Esporta .cposreq
+241	Esporta CSV
+242	Esporta una richiesta .cposreq per il pannello di controllo, poi importa il file .cposlic firmato.
+243	Meno colonne = lettere più grandi (40 consigliato per 80 mm)
+244	Meno colonne = lettere più grandi. 40 è consigliato per 80 mm.
+245	Numeri: tavoli, vendite, stato, ricerca prodotti
+246	File salvato
+247	File salvato in:
+248	Finanze
+249	Finanze e report
+250	Trova una sezione
+251	Trova una sezione…
+252	Trova stampante
+253	Trova la stampante automaticamente
+254	Pianta della sala
+255	Altezza carattere (px)
+256	Larghezza carattere (px)
+257	Libero
+258	Da
+259	Dettaglio completo
+260	Nome e cognome
+261	Schermo intero
+262	Campagne regalo
+263	Regali
+264	Consegnato al titolare
+265	Vai ai tavoli
+266	Periodo di tolleranza
+267	Vendite lorde
+268	Ospite seduto
+269	Servizi agli ospiti
+270	Ospiti
+271	Controllo stato
+272	Altezza (px)
+273	Aiuto
+274	Foto nascosta su {count} prodotti
+275	Nascondi
+276	Nascondi tutte le foto
+277	Nascondi foto
+278	Sospendi
+279	Ora
+280	Quante parti?
+281	Se il bot non risponde, inizia da qui.
+282	Se la stampante scelta non risponde, il sistema prova gli altri dispositivi. Gli scontrini si stampano anche se la stampante cambia porta USB.
+283	Importa .cposlic
+284	Inattivo
+285	PIN errato
+286	Installazione
+287	Versione installata
+288	Integrazioni
+289	Scontrino intermedio: contanti / carta / totale (cassetto non azzerato)
+290	Report intermedio dall’ultimo Z. Stampa contanti, carta e totale. Non azzera il cassetto.
+291	E-mail o password non validi
+292	Magazzino e acquisti
+293	Impossibile caricare i dati di magazzino
+294	Articolo creato ma manca l’id
+295	Articoli spostati
+296	Tipo
+297	Cucina
+298	Display cucina
+299	Lingua
+300	Lingua e schermo
+301	Ultimi 14 giorni
+302	Ultimo messaggio ricevuto
+303	Ultimo messaggio inviato
+304	Modalità disposizione
+305	Lascia che il bot risponda ai comandi
+306	Licenza
+307	ID licenza
+308	Licenza attivata
+309	Collega al menu
+310	Collegato al menu
+311	Attivo
+312	Supporto dal vivo
+313	Carica da file (chiavetta)
+314	Caricamento dati…
+315	Caricamento…
+316	Accesso POS locale e sicuro
+317	Sedi
+318	Logo, QR e carta
+319	Logo, QR, intestazione e layout della carta
+320	Log e servizio POS
+321	GESTIONE
+322	Gestisci il team, i ruoli e i permessi di accesso.
+323	Gestione
+324	Pagine di gestione e report
+325	Sezioni di gestione
+326	Responsabile
+327	PIN responsabile / admin
+328	PIN del responsabile
+329	Segna come approvato
+330	Segna come rifiutato
+331	Menu
+332	Menu e magazzino
+333	Menu e codici dei tavoli
+334	Contenuto del menu
+335	Menu, codici dei tavoli e modelli 3D
+336	Menu, team e lavoro quotidiano
+337	Unisci
+338	Unisci tavoli
+339	Modello di messaggio
+340	Ordine min.
+341	Pagamento misto
+342	Nome opzione
+343	Opzioni
+344	Entrate
+345	Movimenti di denaro
+346	Uscite
+347	Denaro incassato tra gli orari scelti, contato per ora di pagamento.
+348	Monitor: {width}×{height}
+349	Altre azioni
+350	Fondo cassa del mattino
+351	Sposta
+352	Sposta giù
+353	Sposta articoli
+354	Sposta selezionati
+355	Sposta selezionati →
+356	Sposta su
+357	Spostato
+358	Movimenti
+359	Nome
+360	Il nome è obbligatorio
+361	Da verificare
+362	Vendite nette
+363	Nuova categoria
+364	Nuova consegna
+365	Nuovo gruppo di opzioni
+366	Nuovo movimento
+367	Nuovo prodotto
+368	Nuovo acquisto
+369	Nuova prenotazione
+370	Le nuove righe richiedono nome, quantità e prezzo
+371	Nuovo fornitore
+372	Nuovo totale
+373	Il nuovo totale non può essere inferiore all’importo già pagato
+374	No
+375	Ancora nessun conto. Crea una cassa, banca o tesoreria con «Nuovo conto».
+376	Nessun personale attivo
+377	Nessuna comanda attiva
+378	Nessuna area trovata
+379	Nessun backup
+380	Nessuna campagna
+381	Nessun dispositivo trovato — controlla cavo, driver e rete
+382	Nessuna voce
+383	Nessuna sede
+384	Nessuna sezione corrisponde. Prova un’altra parola.
+385	Ancora nessun messaggio. Descrivi il problema.
+386	Nessun movimento
+387	Nessun movimento in questo periodo
+388	Nessuna giornata aperta
+389	Nessun ordine aperto
+390	Nessun permesso per creare articoli di magazzino
+391	Nessun permesso per modificare le ricette
+392	Nessuna stampante ha emesso carta — controlla cavo USB, alimentazione e che la stampante di rete sia su questa rete
+393	Nessuna stampante selezionata
+394	Nessun prodotto
+395	Nessuna risposta
+396	Nessun risultato
+397	Ancora nessuna vendita. Inizia il turno dalla pianta della sala.
+398	Nessuna sezione trovata
+399	Nessuna sezione è assegnata a questo account.
+400	Nessun tavolo è adatto a questa operazione
+401	Nessun tavolo in quest’area
+402	Nessun pagamento in sospeso
+403	Normale
+404	Non pronto per Z
+405	Non ancora usato
+406	Nota
+407	Nota / documento
+408	Niente da spostare
+409	Occupato
+410	Attivazione offline
+411	Al primo avvio inserisci e-mail e password fornite dal superadmin. Così si attiva la licenza.
+412	Sul telefono: WhatsApp → Dispositivi collegati → Collega un dispositivo
+413	Solo questi numeri possono comandare il bot. Gli altri non ricevono risposta e tu ricevi un avviso. Un numero digitato viene aggiunto anche premendo Salva.
+414	Aperto
+415	Conto aperto
+416	Apri log
+417	Apri i log o riavvia il servizio POS se necessario.
+418	Apri ordine
+419	Ordini aperti
+420	Apri parte
+421	Apri casse
+422	Apri trasferimento
+423	Saldo iniziale
+424	Orari di apertura
+425	Opzioni
+426	Ordine
+427	In ordinazione
+428	Altro
+429	Altre lingue / dettagli
+430	PIN
+431	PIN (4 cifre)
+432	Codice PIN
+433	PIN richiesto
+434	Pagina
+435	Pagato
+436	Ordini pagati
+437	La carta è uscita
+438	La carta deve essere 40–120 mm; controlla DPI e colonne
+439	Formato carta
+440	Larghezza carta
+441	Larghezza carta (mm)
+442	Password
+443	Paga
+444	Paga misto
+445	Paga ora
+446	Paga questa parte
+447	Pagamento
+448	Documenti di pagamento
+449	Metodi di pagamento
+450	Impossibile aprire la schermata di pagamento
+451	Persone e servizio
+452	Chiusura periodo
+453	Apertura periodo
+454	Report del periodo inviato alla stampante
+455	Telefono
+456	Foto nascosta — la scheda mostra il testo
+457	Foto di nuovo visibile
+458	Scegli dimensione finestra e scala per monitor piccoli
+459	Attendi e riprova
+460	Collega la stampante di scontrini via USB e premi qui — non serve conoscere il modello. Ogni dispositivo trovato stampa una breve prova e viene scelto quello che emette carta.
+461	In preparazione
+462	Scala anteprima
+463	Prezzo
+464	Il prezzo è obbligatorio
+465	Stampa
+466	Stampa scontrino
+467	Larghezza stampabile (punti)
+468	Larghezza stampabile e colonne non entrano nella carta
+469	Stampato
+470	Stampante
+471	Stampante scelta: {name}
+472	Impostazione stampante
+473	Impostazioni stampante salvate
+474	Configurazione stampante
+475	Destinazione stampante salvata
+476	Stampanti
+477	Stampa del conto…
+478	Stampa dello scontrino…
+479	Stampa il conto attuale; tavolo e ordine restano aperti
+480	Prodotti
+481	Prodotti, acquisti e partner
+482	Prodotti, ricette e giacenze
+483	Acquisti e vendite
+484	Ordini QR
+485	Ordini QR e 3D
+486	QR pronto — scansionalo con il telefono
+487	Qtà
+488	In coda
+489	RESET
+490	Raster
+491	Pronto
+492	Pronto per Z
+493	Motivo
+494	Il motivo è obbligatorio
+495	Scontrino
+496	Densità dello scontrino
+497	Intestazione scontrino e account
+498	Logo scontrino, carta e QR
+499	Anteprima scontrino
+500	Stampa non riuscita — controlla la stampante
+501	Scontrino stampato
+502	Stampante scontrini
+503	Stampante scontrini e carta
+504	Impostazioni scontrino
+505	Scontrino da stampare
+506	Gli scontrini si stampano automaticamente via ESC/POS dopo il pagamento
+507	Comandi recenti
+508	Telefono del destinatario (con prefisso)
+509	Riconcilia
+510	Riconciliazione
+511	Riduci animazioni
+512	Aggiorna elenco
+513	Rimborso
+514	Importo del rimborso
+515	Rimborsato
+516	Rimborsi
+517	Ricordami
+518	Rimuovi
+519	Rimuovi numero
+520	Rimuovere {name}?
+521	Rinomina
+522	Rinomina categoria
+523	Modalità di stampa
+524	Report
+525	Report: report X, report Z (Z chiede un codice)
+526	Richiesta esportata
+527	Obbligatorio
+528	Prenotato
+529	Azzera tutto il database
+530	Azzera i dati operativi. Non si può annullare.
+531	Riavvia e installa
+532	Riavvia il core
+533	Ristorante
+534	POS ristorante
+535	Account del ristorante
+536	Dati del ristorante
+537	Dati del ristorante salvati
+538	Nome del ristorante
+539	Il nome del ristorante non può essere vuoto
+540	Accesso ristorante
+541	Ristorante, stampanti e dispositivi
+542	Ripristina
+543	Ripristino completato — riavvia l’applicazione
+544	Ripristina da backup
+545	Riprova
+546	Riprova o torna alla gestione. Se continua, invia il log di Diagnostica al supporto.
+547	Resi
+548	Ricavi, pagamenti e controllo
+549	Gestisci il tuo ristorante con facilità
+550	RISULTATI DELLA RICERCA
+551	SEZIONI
+552	SEZIONE SELEZIONATA
+553	Stipendio
+554	Incasso vendita
+555	Incassi vendite oggi
+556	Vendite, rimborsi, trasferimenti, stipendi e altre entrate e uscite.
+557	Ordine di esempio · anteprima leggibile
+558	Salva
+559	Salva impostazioni WhatsApp
+560	Salva deposito
+561	Salva impostazioni di stampa
+562	Salvato, ma l’elenco non si è aggiornato
+563	Salvataggio…
+564	Scansiona prima il QR — senza collegamento non si invia nulla
+565	Scansiona il QR con il tuo telefono — il bot si attiva e i report X/Z arrivano su WhatsApp automaticamente. Ogni ristorante collega qui il proprio numero.
+566	Schemi: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Scala dello schermo
+568	Cerca
+569	Cerca di nuovo
+570	Cerca automaticamente durante la stampa
+571	Cerca nota, tipo o dipendente
+572	Risultati della ricerca
+573	Ricerca…
+574	Posti
+575	Sezioni
+576	Seleziona
+577	Scegli una categoria
+578	Seleziona tutto
+579	Scegli prima un’area
+580	Scegli un’area per riordinare i tavoli.
+581	Seleziona almeno un articolo
+582	Scegli il personale
+583	Scegli il tavolo di destinazione
+584	Periodo scelto
+585	Invia
+586	Invia WhatsApp con i report X/Z
+587	Invia messaggio di prova
+588	Invia in cucina
+589	Invio…
+590	Inviato
+591	Database del server
+592	Servizio
+593	Impostazioni
+594	Sezione impostazioni
+595	Turno · X/Z
+596	Mostra QR WhatsApp
+597	Mostra un nuovo QR (altro numero)
+598	Mostra tutto
+599	Mostra foto

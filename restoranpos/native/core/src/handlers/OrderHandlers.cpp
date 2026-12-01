@@ -1,4 +1,5 @@
 #include "pos/services/SunmiOutbox.hpp"
+#include <algorithm>
 #include <vector>
 #include "pos/services/LicenseService.hpp"
 
@@ -39,7 +40,8 @@ std::vector<std::string> modifierIdsFrom(const Json& payload) {
 /** Fetches the order item and verifies it belongs to the given order. */
 Json requireItem(Context& ctx, const std::string& orderId, const std::string& itemId) {
     auto stmt = ctx.db().prepare(
-        "SELECT id, status, quantity, unit_price_minor, modifier_total_minor, complimentary "
+        "SELECT id, status, quantity, unit_price_minor, modifier_total_minor, complimentary, "
+        "       COALESCE(product_id, '') AS product_id, COALESCE(name_snapshot, '') AS name_snapshot "
         "FROM order_items WHERE id = :itemId AND order_id = :orderId");
     stmt.bind(":itemId", itemId).bind(":orderId", orderId);
 
@@ -47,6 +49,50 @@ Json requireItem(Context& ctx, const std::string& orderId, const std::string& it
         throw PosError(std::string(protocol::err::kNotFound), "Order item was not found");
     }
     return stmt.row();
+}
+
+/**
+ * A dish voided after it went to the kitchen: the cooks work from paper, so every printer the dish was sent to
+ * (main kitchen, or its extra station; a set menu's parts each to their own) gets a "LƏĞV" ticket naming the table,
+ * how many were voided, why, and how many stay on the table. Queued in the caller's transaction, like submit.
+ */
+bool queueVoidTickets(Context& ctx, const std::string& orderId, const std::string& voidedLineId,
+                      std::int64_t quantity, std::int64_t keep, const std::string& reason) {
+    auto info = ctx.db().prepare(
+        "SELECT o.product_id, COALESCE(m.category_id, ''), "
+        "       COALESCE((SELECT c.parent_id FROM menu_categories c WHERE c.id = m.category_id), '') "
+        "FROM order_items o LEFT JOIN menu_items m ON m.id = o.product_id WHERE o.id = :id");
+    info.bind(":id", voidedLineId);
+    if (!info.step()) return false;
+    const std::string productId = info.columnText(0), categoryId = info.columnText(1), parentId = info.columnText(2);
+    const auto stations = printing::parseKitchenStations(ctx.setting("kitchen.stations", "[]"));
+    std::vector<const printing::KitchenStation*> targets;
+    const auto add = [&](const printing::KitchenStation* station) {
+        if (std::find(targets.begin(), targets.end(), station) == targets.end()) targets.push_back(station);
+    };
+    const auto parts = printing::menuParts(ctx.db(), productId);
+    if (parts.empty()) add(printing::stationFor(stations, productId, categoryId, parentId));
+    for (const auto& part : parts) add(printing::stationFor(stations, part.productId, part.categoryId, part.parentCategoryId));
+    const auto now = nowMs();
+    for (const auto* target : targets) {
+        Json payload{{"void", true}, {"itemIds", Json::array({voidedLineId})}, {"voidQuantity", quantity},
+                     {"keepQuantity", keep}, {"reason", reason}};
+        if (target) {
+            payload["station"] = target->id;
+            payload["stationName"] = target->name;
+        }
+        auto job = ctx.db().prepare(
+            "INSERT INTO print_jobs (id, order_id, kind, target_printer, status, payload, "
+            "        next_attempt_at, created_at, updated_at) "
+            "VALUES (:id, :orderId, 'kitchen_ticket', :printer, 'queued', :payload, :now, :now, :now)");
+        job.bind(":id", crypto::uuid4())
+            .bind(":orderId", orderId)
+            .bind(":printer", target ? target->printer : ctx.setting("printer.kitchen", "auto"))
+            .bind(":payload", payload.dump())
+            .bind(":now", now);
+        job.exec();
+    }
+    return !targets.empty();
 }
 
 }  // namespace
@@ -576,78 +622,124 @@ void registerOrders(const ContextPtr& ctx) {
             db::Transaction txn(ctx->db());
 
             orders.requireEditable(orderId);
-            const Json item = requireItem(*ctx, orderId, itemId);
-            require(item.value("status", "") != "voided", "Bu məhsul artıq ləğv olunub");
-            // Optional: void only some of the line ("3 lahmacun, 1 ləğv"). The voided pieces become their own
-            // voided line (reason, approver, reports); the rest stays on the bill and in the kitchen.
-            const std::int64_t lineQuantity = std::max<std::int64_t>(1, item.value("quantity", 1));
-            const std::int64_t voidQuantity = getOr<std::int64_t>(request.payload, "quantity", 0);
-            require(voidQuantity >= 0 && voidQuantity <= lineQuantity, "Ləğv sayı düzgün deyil");
-            const bool partial = voidQuantity > 0 && voidQuantity < lineQuantity;
-
-            if (partial) {
-                const Money unitPrice = item.value("unit_price_minor", Money{0});
-                const Money perUnitModifier = item.value("modifier_total_minor", Money{0}) / lineQuantity;
-                const std::int64_t keep = lineQuantity - voidQuantity;
-                auto seq = ctx->db().prepare("SELECT COALESCE(MAX(line_seq), 0) + 1 FROM order_items WHERE order_id = :orderId");
-                seq.bind(":orderId", orderId);
-                seq.step();
-                const std::int64_t nextSeq = seq.columnInt(0);
-                const auto now = nowMs();
-                auto split = ctx->db().prepare(
-                    "INSERT INTO order_items (id, order_id, product_id, line_seq, name_snapshot, unit_price_minor, "
-                    "  quantity, modifier_total_minor, line_total_minor, status, seat, course, note, held, complimentary, "
-                    "  void_reason, voided_by, sent_at, created_at, updated_at, is_gift, gift_campaign_id, original_price_minor) "
-                    "SELECT :newId, order_id, product_id, :seq, name_snapshot, unit_price_minor, :quantity, :modifierTotal, "
-                    "  :lineTotal, 'voided', seat, course, note, held, complimentary, :reason, :approver, sent_at, created_at, "
-                    "  :now, is_gift, gift_campaign_id, original_price_minor FROM order_items WHERE id = :itemId");
-                split.bind(":newId", crypto::uuid4())
-                    .bind(":seq", nextSeq)
-                    .bind(":quantity", voidQuantity)
-                    .bind(":modifierTotal", perUnitModifier * voidQuantity)
-                    .bind(":lineTotal", services::lineTotal(unitPrice, perUnitModifier, voidQuantity))
-                    .bind(":reason", reason)
-                    .bind(":approver", approver)
-                    .bind(":now", now)
-                    .bind(":itemId", itemId);
-                split.exec();
-                auto shrink = ctx->db().prepare(
-                    "UPDATE order_items SET quantity = :quantity, modifier_total_minor = :modifierTotal, "
-                    "       line_total_minor = :lineTotal, updated_at = :now WHERE id = :itemId");
-                shrink.bind(":quantity", keep)
-                    .bind(":modifierTotal", perUnitModifier * keep)
-                    .bind(":lineTotal", services::lineTotal(unitPrice, perUnitModifier, keep))
-                    .bind(":now", now)
-                    .bind(":itemId", itemId);
-                shrink.exec();
+            // One void may cover several lines of the same dish ("5 kabab" sent as five taps): they are voided
+            // together and the kitchen gets ONE ticket "LƏĞV: 5 x Kabab", not five.
+            std::vector<std::pair<std::string, std::int64_t>> targets;
+            if (request.payload.contains("lines") && request.payload["lines"].is_array()) {
+                for (const auto& l : request.payload["lines"])
+                    targets.emplace_back(l.value("itemId", std::string()), l.value("quantity", std::int64_t{0}));
             } else {
-                auto update = ctx->db().prepare(
-                    "UPDATE order_items SET status = 'voided', void_reason = :reason, "
-                    "       voided_by = :approver, updated_at = :now WHERE id = :itemId");
-                update.bind(":reason", reason)
-                    .bind(":approver", approver)
-                    .bind(":now", nowMs())
-                    .bind(":itemId", itemId);
-                update.exec();
+                targets.emplace_back(itemId, getOr<std::int64_t>(request.payload, "quantity", 0));
+            }
+            require(!targets.empty() && targets.size() <= 200, "Ləğv siyahısı düzgün deyil");
+            std::string ticketLineId, dishProduct, dishName;
+            std::int64_t kitchenQuantity = 0;
+            for (const auto& target : targets) {
+                const std::string& itemId = target.first;
+                for (const auto& other : targets) require(&other == &target || other.first != itemId, "Eyni sətir iki dəfə seçilib");
+                const Json item = requireItem(*ctx, orderId, itemId);
+                require(item.value("status", "") != "voided", "Bu məhsul artıq ləğv olunub");
+                const std::string productId = item.value("product_id", std::string()), name = item.value("name_snapshot", std::string());
+                if (&target == &targets.front()) { dishProduct = productId; dishName = name; }
+                require(dishProduct.empty() ? name == dishName : productId == dishProduct, "Bir ləğvdə yalnız eyni məhsul ola bilər");
+                // Optional: void only some of the line ("3 lahmacun, 1 ləğv"). The voided pieces become their own
+                // voided line (reason, approver, reports); the rest stays on the bill and in the kitchen.
+                const std::int64_t lineQuantity = std::max<std::int64_t>(1, item.value("quantity", 1));
+                const std::int64_t voidQuantity = target.second;
+                require(voidQuantity >= 0 && voidQuantity <= lineQuantity, "Ləğv sayı düzgün deyil");
+                const bool partial = voidQuantity > 0 && voidQuantity < lineQuantity;
 
-                // Pull the matching kitchen ticket so the pass stops making it.
-                auto cancelJob = ctx->db().prepare(
-                    "UPDATE kitchen_jobs SET status = 'completed', completed_at = :now "
-                    "WHERE order_item_id = :itemId AND status != 'completed'");
-                cancelJob.bind(":now", nowMs()).bind(":itemId", itemId);
-                cancelJob.exec();
+                // The kitchen hears about it only if it already has the dish: a draft never left the till, and a
+                // served dish is on the table (that void corrects the bill, the cooks have nothing to stop).
+                const std::string itemStatus = item.value("status", "");
+                const bool kitchenHasIt = itemStatus != "draft" && itemStatus != "held" && itemStatus != "served";
+                const std::string voidedLineId = partial ? crypto::uuid4() : itemId;
+                if (partial) {
+                    const Money unitPrice = item.value("unit_price_minor", Money{0});
+                    const Money perUnitModifier = item.value("modifier_total_minor", Money{0}) / lineQuantity;
+                    const std::int64_t keep = lineQuantity - voidQuantity;
+                    auto seq = ctx->db().prepare("SELECT COALESCE(MAX(line_seq), 0) + 1 FROM order_items WHERE order_id = :orderId");
+                    seq.bind(":orderId", orderId);
+                    seq.step();
+                    const std::int64_t nextSeq = seq.columnInt(0);
+                    const auto now = nowMs();
+                    auto split = ctx->db().prepare(
+                        "INSERT INTO order_items (id, order_id, product_id, line_seq, name_snapshot, unit_price_minor, "
+                        "  quantity, modifier_total_minor, line_total_minor, status, seat, course, note, held, complimentary, "
+                        "  void_reason, voided_by, sent_at, created_at, updated_at, is_gift, gift_campaign_id, original_price_minor) "
+                        "SELECT :newId, order_id, product_id, :seq, name_snapshot, unit_price_minor, :quantity, :modifierTotal, "
+                        "  :lineTotal, 'voided', seat, course, note, held, complimentary, :reason, :approver, sent_at, created_at, "
+                        "  :now, is_gift, gift_campaign_id, original_price_minor FROM order_items WHERE id = :itemId");
+                    split.bind(":newId", voidedLineId)
+                        .bind(":seq", nextSeq)
+                        .bind(":quantity", voidQuantity)
+                        .bind(":modifierTotal", perUnitModifier * voidQuantity)
+                        .bind(":lineTotal", services::lineTotal(unitPrice, perUnitModifier, voidQuantity))
+                        .bind(":reason", reason)
+                        .bind(":approver", approver)
+                        .bind(":now", now)
+                        .bind(":itemId", itemId);
+                    split.exec();
+                    auto shrink = ctx->db().prepare(
+                        "UPDATE order_items SET quantity = :quantity, modifier_total_minor = :modifierTotal, "
+                        "       line_total_minor = :lineTotal, updated_at = :now WHERE id = :itemId");
+                    shrink.bind(":quantity", keep)
+                        .bind(":modifierTotal", perUnitModifier * keep)
+                        .bind(":lineTotal", services::lineTotal(unitPrice, perUnitModifier, keep))
+                        .bind(":now", now)
+                        .bind(":itemId", itemId);
+                    shrink.exec();
+                } else {
+                    auto update = ctx->db().prepare(
+                        "UPDATE order_items SET status = 'voided', void_reason = :reason, "
+                        "       voided_by = :approver, updated_at = :now WHERE id = :itemId");
+                    update.bind(":reason", reason)
+                        .bind(":approver", approver)
+                        .bind(":now", nowMs())
+                        .bind(":itemId", itemId);
+                    update.exec();
+
+                    // Pull the matching kitchen ticket so the pass stops making it.
+                    auto cancelJob = ctx->db().prepare(
+                        "UPDATE kitchen_jobs SET status = 'completed', completed_at = :now "
+                        "WHERE order_item_id = :itemId AND status != 'completed'");
+                    cancelJob.bind(":now", nowMs()).bind(":itemId", itemId);
+                    cancelJob.exec();
+                }
+
+                if (kitchenHasIt) {
+                    if (ticketLineId.empty()) ticketLineId = voidedLineId;
+                    kitchenQuantity += partial ? voidQuantity : lineQuantity;
+                }
+                orders.logEvent(orderId, "item.voided",
+                                Json{{"itemId", itemId}, {"reason", reason}, {"approvedBy", approver},
+                                     {"quantity", partial ? voidQuantity : lineQuantity}, {"kitchenTicket", kitchenHasIt}});
+                ctx->audit("order.void_item", "order_item", itemId,
+                           Json{{"orderId", orderId}, {"reason", reason}}, approver);
             }
 
+            // "Masada qalır": what is still on this bill of the same dish, across all its lines.
+            std::int64_t keepQuantity = 0;
+            {
+                auto left = ctx->db().prepare(
+                    "SELECT COALESCE(SUM(quantity), 0) FROM order_items WHERE order_id = :orderId "
+                    "AND (CASE WHEN :productId != '' THEN COALESCE(product_id, '') = :productId "
+                    "ELSE COALESCE(name_snapshot, '') = :name END) AND status != 'voided'");
+                left.bind(":orderId", orderId).bind(":productId", dishProduct).bind(":name", dishName);
+                if (left.step()) keepQuantity = left.columnInt(0);
+            }
+            const bool ticket = !ticketLineId.empty() &&
+                queueVoidTickets(*ctx, orderId, ticketLineId, kitchenQuantity, keepQuantity, reason);
+
             orders.recalculate(orderId);
-            orders.logEvent(orderId, "item.voided",
-                            Json{{"itemId", itemId}, {"reason", reason}, {"approvedBy", approver},
-                                 {"quantity", partial ? voidQuantity : lineQuantity}});
-            ctx->audit("order.void_item", "order_item", itemId,
-                       Json{{"orderId", orderId}, {"reason", reason}}, approver);
 
             Json order = orders.load(orderId);
             txn.commit();
 
+            if (ticket) {
+                drainPrintQueue(*ctx);
+                ctx->server().emitEvent(protocol::event::kPrintUpdated, Json{{"orderId", orderId}});
+            }
             ctx->server().emitEvent(protocol::event::kKdsUpdated, Json{{"orderIds", {orderId}}});
             return order;
         });
@@ -836,11 +928,25 @@ void registerOrders(const ContextPtr& ctx) {
     // transaction: either the kitchen has the ticket and the bill reflects it,
     // or nothing happened at all. The response is only produced after COMMIT
     // returns, so the UI can never show "sent" for work that was rolled back.
-    server.registerHandler(
-        std::string(protocol::method::kOrdersSubmit), [ctx](const ipc::Request& request) {
+    const auto submitOrder = [ctx](const ipc::Request& request) {
+            const bool phone = request.method == "orders.submitFromPhone";
+            ctx->requirePermission("order.create");
+            std::vector<std::string> selectedIds;
+            bool releaseHeld = false;
+            if (phone) {
+                ctx->requirePermission("order.kitchen.send");
+                const auto ids = request.payload.find("itemIds");
+                require(ids != request.payload.end() && ids->is_array() && !ids->empty() && ids->size() <= 40,
+                        "Mətbəxə göndəriləcək məhsulları seçin");
+                for (const auto& id : *ids) {
+                    require(id.is_string() && !id.get_ref<const std::string&>().empty()
+                                             && id.get_ref<const std::string&>().size() <= 80, "Məhsul düzgün deyil");
+                    selectedIds.push_back(id.get<std::string>());
+                }
+                releaseHeld = getOr<bool>(request.payload, "releaseHeld", false);
+            }
             services::LicenseService(*ctx).requirePaidForSale();
             services::BusinessDayService(*ctx).requireOpenTill();
-            ctx->requirePermission("order.create");
 
             const auto orderId = getOr<std::string>(request.payload, "orderId", "");
             require(!orderId.empty(), "orderId is required");
@@ -855,7 +961,7 @@ void registerOrders(const ContextPtr& ctx) {
                 db::Transaction txn(ctx->db());
 
                 if (auto replay = idempotency.begin(request.idempotencyKey,
-                                                    std::string(protocol::method::kOrdersSubmit),
+                                                    request.method,
                                                     request.payload)) {
                     txn.commit();
                     return *replay;
@@ -866,9 +972,10 @@ void registerOrders(const ContextPtr& ctx) {
 
                 auto pending = ctx->db().prepare(
                     "SELECT id, product_id, name_snapshot, quantity, course "
-                    "FROM order_items WHERE order_id = :orderId AND status = 'draft' "
+                    "FROM order_items WHERE order_id = :orderId "
+                    "AND (status = 'draft' OR (:releaseHeld = 1 AND status = 'held')) "
                     "ORDER BY line_seq");
-                pending.bind(":orderId", orderId);
+                pending.bind(":orderId", orderId).bind(":releaseHeld", releaseHeld ? 1 : 0);
 
                 struct PendingLine {
                     std::string id;
@@ -878,13 +985,15 @@ void registerOrders(const ContextPtr& ctx) {
                 };
                 std::vector<PendingLine> lines;
                 while (pending.step()) {
-                    lines.push_back({pending.columnText(0), pending.columnText(1),
+                    const auto id = pending.columnText(0);
+                    if (phone && std::find(selectedIds.begin(), selectedIds.end(), id) == selectedIds.end()) continue;
+                    lines.push_back({id, pending.columnText(1),
                                      pending.columnText(2), pending.columnText(4)});
                 }
 
                 if (lines.empty()) {
                     throw PosError(std::string(protocol::err::kOrderEmpty),
-                                   "There are no new items to send to the kitchen");
+                                   "Mətbəxə göndəriləcək yeni məhsul yoxdur");
                 }
 
                 const auto now = nowMs();
@@ -898,7 +1007,7 @@ void registerOrders(const ContextPtr& ctx) {
 
                 for (const auto& line : lines) {
                     auto markSent = ctx->db().prepare(
-                        "UPDATE order_items SET status = 'sent', sent_at = :now, updated_at = :now "
+                        "UPDATE order_items SET status = 'sent', held = 0, sent_at = :now, updated_at = :now "
                         "WHERE id = :itemId");
                     markSent.bind(":now", now).bind(":itemId", line.id);
                     markSent.exec();
@@ -969,7 +1078,12 @@ void registerOrders(const ContextPtr& ctx) {
                 // The kitchen ticket is queued inside the same transaction, so a
                 // printer outage can never lose an order that the guest was told
                 // had been sent.
-                if (!mainKitchenIds.empty()) {
+                // With dish printers set up but no "all dishes" kitchen printer, the
+                // other dishes (drinks) have nowhere to print: a ticket for them
+                // would only wait two hours for a printer nobody chose.
+                const auto mainPrinter = ctx->setting("printer.kitchen", "auto");
+                const bool noMainKitchen = !stations.empty() && (mainPrinter.empty() || mainPrinter == "auto");
+                if (!mainKitchenIds.empty() && !noMainKitchen) {
                     auto printJob = ctx->db().prepare(
                         "INSERT INTO print_jobs (id, order_id, kind, target_printer, status, payload, "
                         "        next_attempt_at, created_at, updated_at) "
@@ -979,7 +1093,7 @@ void registerOrders(const ContextPtr& ctx) {
                         // `auto` rather than `virtual`: an unconfigured kitchen used
                         // to spool the ticket to a text file and report success, so
                         // the kitchen simply never got the order.
-                        .bind(":printer", ctx->setting("printer.kitchen", "auto"))
+                        .bind(":printer", mainPrinter)
                         .bind(":payload", Json{{"itemIds", mainKitchenIds}}.dump())
                         .bind(":now", now);
                     printJob.exec();
@@ -1028,7 +1142,9 @@ void registerOrders(const ContextPtr& ctx) {
 
             logger()->info("order {} submitted", orderId);
             return result;
-        });
+    };
+    server.registerHandler(std::string(protocol::method::kOrdersSubmit), submitOrder);
+    server.registerHandler("orders.submitFromPhone", submitOrder);
 
     // ------------------------------------------------------------- close/void
     server.registerHandler(

@@ -1,0 +1,370 @@
+2000	Expense deleted
+2001	Add the expense
+2002	Expenses
+2003	Record expenses
+2004	Treasury
+2005	Money enters and leaves the treasury by transfer.
+2006	Save (unconfirmed)
+2007	Saved
+2008	On save, the stock and the supplier’s debt are corrected to the new quantity and price.
+2009	Only a read-only query is run.
+2010	Only without recipe
+2011	Order only
+2012	Created
+2013	Create and add the selected
+2014	Half portion price
+2015	Half portion price (₼)
+2016	Enter a valid half portion price (leave empty for no half portion).
+2017	Published
+2018	Font width
+2019	Font height
+2020	Choose a printer
+2021	The printer is restarting, wait up to 30 seconds…
+2022	Printer — MAC / current IP
+2023	Loading printers…
+2024	Printer name
+2025	Not entered
+2026	Green
+2027	Backup
+2028	Backup and restore
+2029	Back up and restore
+2030	Total changed:
+2031	Change the final total
+2032	Write what the dish is made of — the cost is calculated automatically.
+2033	Dish
+2034	Search dishes
+2035	Dish or category
+2036	Search dish or category…
+2037	Dishes
+2038	Meals (deduction)
+2039	Write what the dish is made of — cost and profit are calculated automatically.
+2040	After the new IP is confirmed, change the printer address in the POS too and print a test receipt.
+2041	New IP address
+2042	The new IP, mask and gateway were read back from the printer and confirmed.
+2043	New PIN (4 digits, unchanged if empty)
+2044	New PIN (4 digits, unchanged if empty)
+2045	Enter the new PIN again
+2046	New QR order:
+2047	New QR order:
+2048	New purchase invoice
+2049	When a new month starts, each employee shows the full salary again.
+2050	For a new public key, enter the private key too.
+2051	New total (estimated)
+2052	New employee
+2053	New item created
+2054	New item name
+2055	New customer
+2056	New price (₼) ·
+2057	Open a new order and add products
+2058	New expiry date
+2059	New total (₼) · now
+2060	New supplier name
+2061	New expense
+2062	New location
+2063	New delivery order
+2064	Restart attempts
+2065	Reprint
+2066	Refresh
+2067	Seats must be 1–100.
+2068	Create a local backup and restore it
+2069	The local operation failed.
+2070	Location
+2071	Locations
+2073	Edit the location
+2074	Green
+2075	No — check the next one
+2076	Check and back up
+2077	The check did not finish.
+2078	Test sheet sent
+2079	The test sheet was not sent:
+2080	Grant permission to skip checks
+2081	To test, open a 1 ₼ bill: Payment → «Pay by QR», scan with a phone and pay.
+2082	Checked: there is no active payment or free use permission yet.
+2083	Checking…
+2084	Checking…
+2085	Up
+2086	The administrator must add Restaurant POS to your account. Paying for another POS does not unlock it.
+2087	Compact list
+2088	Z report
+2089	The Z report could not be taken. Check the day’s status on the Dashboard.
+2090	The Z report is not available in this app.
+2091	The hall name is not valid.
+2092	The hall no longer exists.
+2093	The hall no longer exists. Build a new plan.
+2094	The hall plan has changed.
+2095	Edit the hall plan
+2096	Halls and table layout
+2097	Halls and table layout
+2098	Creating the hall could not be confirmed. Check Table management.
+2099	Loss
+2100	Sold at a loss
+2102	name or phone
+2103	purchase
+2104	purchase price
+2105	stock view
+2106	monthly salary
+2107	open
+2108	open
+2109	Monday
+2110	closed
+2111	another till
+2112	debt amount
+2113	this computer
+2114	Friday
+2115	Thursday
+2116	in the period
+2117	Find the API keys in your epoint.az dashboard: the public key (starts with «i») and the private key.
+2118	on hold
+2119	all
+2120	ready
+2121	ready
+2122	preparing
+2123	preparing
+2124	not closed yet
+2125	closed
+2126	computer
+2127	voided
+2130	menu editing
+2131	sent to kitchen
+2132	relevant
+2133	product
+2134	product editing
+2135	e.g. Aysel
+2136	e.g. Bazar LLC
+2137	e.g. Coca-Cola 1L
+2138	e.g. Branch 2, Narimanov
+2139	e.g. Till 1, Treasury
+2140	e.g. Till, Kitchen, Kebab, Bar
+2141	e.g. bread from the shop
+2142	e.g. Tomato
+2143	e.g. Sponsorship
+2144	e.g. store rent
+2145	e.g. monthly count
+2146	e.g. cashier Elvin took it
+2147	e.g. invoice no. 123
+2148	e.g. ring at the door
+2149	e.g. driver, car number
+2150	e.g. entered by mistake, test sale
+2151	e.g. arrived spoiled
+2152	e.g. Drinks
+2153	e.g. Meat fridge
+2154	sent to kitchen
+2155	location price
+2156	stock correction
+2157	stock × purchase
+2158	stock × sale
+2159	by stock: sale − purchase
+2160	price
+2161	sold − cost
+2162	sale
+2163	sales amount (returns deducted)
+2164	sales − returns
+2165	at sale price
+2166	not counted
+2167	order / partial receipt
+2168	in the list
+2169	reason
+2170	successful
+2171	points to spend
+2174	Work schedule
+2175	The print width must match the printer’s physical specification.
+2176	Download print cards
+2177	Print jobs
+2178	Print method
+2179	Delivery time (days)
+2180	Delivery invoice #
+2181	Delivery orders and courier reports
+2182	Create deliveries and manage couriers
+2183	Deliveries and couriers
+2184	Manage delivery
+2185	View delivery
+2186	Edit a delivery
+2187	Delivered
+2188	Missing
+2189	Receipt settings saved
+2190	Save receipt settings
+2191	Receipt layout
+2192	Receipt logo
+2193	Receipt not found
+2194	Print receipts
+2195	Receipt printing and reprinting
+2196	Returns against a receipt and refunds
+2197	Preview the receipt
+2198	Too many uploads. Try again in an hour.
+2199	Sign out
+2200	Exit code
+2201	Weight barcode prefix
+2202	By weight (scale)
+2203	Weighted average
+2204	No items sold by weight with a PLU
+2205	Edit the payment document
+2206	Payment check
+2207	Payments
+2208	Compare payments
+2209	Combined list of payments
+2210	Check the payment
+2211	Pay
+2212	Paid:
+2213	Paid
+2214	Paid period:
+2215	Unpaid (
+2216	Choose an unpaid invoice
+2217	The unpaid part is added to the debt of the person you choose.
+2218	The amount paid cannot exceed the total
+2219	Take payment
+2220	Payment received —
+2221	Choose the button to open payment.
+2222	The payment cannot exceed the debt
+2223	Edit the payment document
+2224	Payment recorded
+2225	Accept payments
+2226	The payment page could not open.
+2227	Payment and till
+2228	Payment method
+2229	Take the payment
+2230	Take the payment at the till now; the bill closes.
+2231	Refund the payment to the customer
+2232	Choose the payment
+2233	Check the payment
+2234	Payments
+2235	Payments could not be loaded
+2236	Compare payments
+2237	Single list of payments
+2238	Payment checks
+2239	View payments
+2240	Size (
+2241	Unit of measure
+2242	Size options
+2243	The sizes were not combined
+2244	Combine sizes
+2245	Enter valid sizes and prices. Sizes must not repeat.
+2246	First add products to the POS menu.
+2247	First type the printer name
+2248	The preview failed
+2249	The preview shows the chosen settings. Print a test receipt on the physical printer separately.
+2250	The preview failed
+2251	The preview shows the chosen settings. Print a test receipt on the physical printer separately.
+2252	Also close orders that are not their own
+2253	General CSV
+2254	Total balance
+2255	Total stock
+2256	Enter the address
+2257	Product
+2258	Product / barcode
+2259	Product name
+2260	Search products
+2261	Product not found
+2262	Products separately:
+2263	Products:
+2264	Add on top
+2266	Method
+2267	Cover
+2268	Cover address (optional)
+2269	Wednesday
+2270	Tuesday
+2271	payment amount
+2272	e.g. Till, Kitchen, Kebab, Bar
+2273	product
+2274	OPENING
+2275	Rent
+2276	Allow (Administrator)
+2277	Import finished:
+2278	Importing…
+2279	Import
+2280	Opening balance (₼)
+2281	Declined
+2282	Reason for declining
+2283	Back up now
+2284	Paid now (₼) — all goes to debt if empty
+2285	No internet. The assistant only works online. The message was not sent.
+2286	No internet. The complaint was not sent.
+2287	Waste
+2288	Waste / spoiled
+2289	Production
+2290	Hot section
+2291	Usage is active
+2292	Usage rights
+2293	Usage permission confirmed.
+2294	Users
+2295	Loss
+2296	Loss (count, correction)
+2297	Losses
+2298	Loss value:
+2299	Export
+2300	Allow (Administrator)
+2301	Move inside
+2302	Move inside
+2303	Drink
+2304	Drinks / Water
+2305	Open and close the business day
+2306	Work schedule
+2307	Workspace
+2308	Operation history
+2309	Business
+2310	No business assigned
+2311	Business management
+2312	Working
+2313	Employee accounts, location assignment and salary payments.
+2314	Employee list
+2315	Create and deactivate employees
+2316	No employees — create one on the Employee list tab.
+2317	Employee:
+2318	Employee sections
+2319	Employees, permissions and salaries
+2320	Manage employees
+2321	Monthly salaries, advances and meal deductions.
+2322	Clock in and out
+2323	The complaint was not sent:
+2324	Pastry
+2325	Font width
+2326	Font height
+2327	Branches
+2328	Switch between branches
+2329	No branch
+2330	Manage the branch remotely
+2331	No network (LAN) printer was found.
+2332	Search for Xprinter on the network
+2333	Update Restaurant POS to search for printers on the network.
+2334	The image must be smaller than 8 MB.
+2335	Image catalog
+2336	The image could not be read
+2337	The image could not be read.
+2338	Image — HTTPS address
+2339	Cards with images
+2340	Remove the image
+2341	Most of the image is black. Choose a logo with a white or transparent background.
+2342	The image is too large.
+2343	Terms
+2344	Private key
+2345	Saturday
+2346	Manually
+2347	Type manually
+2348	Contact person
+2349	Extra income
+2350	Extra costs —
+2351	The command was sent, but the printer did not confirm the new settings. Check the printer and the network and search again.
+2352	Operation
+2353	Operation history
+2354	The operation took too long. No new operation was sent.
+2355	Enter at least one item and quantity
+2356	At least one row is needed
+2357	Choose at least one print job
+2358	Best seller
+2359	Best sellers
+2360	Main
+2361	Before
+2362	First take the payment on the bank terminal. Enter the 12-digit RRN from the slip.
+2363	First activate the till on this computer.
+2364	First add the products
+2365	First type the printer name
+2366	First add a supplier
+2367	Previous invoice
+2368	Previous balance
+2369	Previous prices
+2370	The previous request did not finish. Your messages are kept. If you made a change, check the result in the relevant section; the operation will not be retried automatically.
+2371	Replace
+2372	pcs
+2374	— No category —
+2375	← List
+2376	★ Suggestion
+2378	🛵 Give to courier

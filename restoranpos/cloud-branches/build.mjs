@@ -7,7 +7,7 @@ import {patchMarket1535} from '../market-ops/workflows1535.mjs';
 import {patchMarket1536} from '../market-ops/workflows1536.mjs';
 import {patchDocumentRights} from '../market-ops/document-rights.mjs';
 import {patchRegisterLinking} from '../market-ops/register-linking.mjs';
-import {patchWarehousePerformance} from '../market-ops/warehouse-performance.mjs';
+import {patchWarehousePerformanceI18n as patchWarehousePerformance} from './i18n-patch-compat.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');const out=path.resolve(process.argv[2]);
 fs.mkdirSync(out,{recursive:true});for(const file of ['hub.html','hub.css','hub.js','selection.html','selection.js','presence.js'])fs.copyFileSync(path.join(root,'cloud-branches',file),path.join(out,file));
@@ -40,7 +40,8 @@ console.log('Cloud branch hub and remote screens staged:',out);
 // Market's remote screens must contain the same product, partner and document fixes as its local screens.
 const marketRemote=path.join(out,'remote-market');fs.cpSync(remote,marketRemote,{recursive:true});
 for(const file of fs.readdirSync(path.join(marketRemote,'assets')).filter(f=>/^index-.*\.js$/.test(f))){
- const original=fs.readFileSync(path.join(root,'out/renderer/assets',file),'utf8');
+ // Market patches anchor on the Azerbaijani literals; the Restoran i18n catalog wraps them in psText("…").
+ const original=fs.readFileSync(path.join(root,'out/renderer/assets',file),'utf8').replace(/psText\(("(?:[^"\\]|\\.)*")\)/g,'$1');
  let patched=patchWaste1547(patchMarket1536(patchDocumentRights(patchMarket1535(patchMarketWorkflows(patchRegisterLinking(patchWarehousePerformance(patchGoodsEditing(original))))))));
  const salesStart=patched.indexOf('function OpsSales('),salesEnd=patched.indexOf('\nfunction ',salesStart+1);
  if(salesStart<0||salesEnd<0)throw Error('Remote Market sales component missing');

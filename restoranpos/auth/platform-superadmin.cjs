@@ -72,6 +72,17 @@ function createPlatformAuth(deps){
  }
  return {
   accept,login,
+  async verifyPhonePin(pin) {
+   if (!/^\d{10}$/.test(pin)) return deps.fail('E_AUTH', 'POSSİSTEM PIN-i düzgün deyil.');
+   const data = await get();
+   if (!data.record) return deps.fail('E_PLATFORM_PIN_UNAVAILABLE', 'POSSİSTEM PIN-i kassada əlçatan deyil. Kassanı internetə qoşun.');
+   const started = generation;
+   const matched = deps.isSuperAdminPin(data.record, pin);
+   if (!same(await context(), data.context) || started !== generation || record !== data.record) {
+    return deps.fail('E_PLATFORM_PIN_UNAVAILABLE', 'Giriş məlumatları dəyişdi. Yenidən yoxlayın.');
+   }
+   return matched ? { success: true } : deps.fail('E_AUTH', 'POSSİSTEM PIN-i düzgün deyil.');
+  },
   async prefix(digits){
    if(!/^\d{4}$/.test(String(digits)))return {extended:false};
    const data=await get();return {extended:Boolean(data.record&&deps.startsSuperAdmin(data.record,digits)),available:Boolean(data.record),length:10};

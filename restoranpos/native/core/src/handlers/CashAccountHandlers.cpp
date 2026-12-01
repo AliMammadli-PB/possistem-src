@@ -499,7 +499,8 @@ void registerCashAccounts(const ContextPtr& ctx) {
                 "SELECT id, name, COALESCE(warehouse_id, '') AS warehouseId FROM cash_objects "
                 "WHERE active = 1 ORDER BY name");
             auto terminals = ctx->db().prepare(
-                "SELECT id, name, last_seen_at AS lastSeenAt FROM pos_terminals ORDER BY name");
+                "SELECT id, name, last_seen_at AS lastSeenAt FROM pos_terminals "
+                "WHERE id NOT LIKE 'phone-%' ORDER BY name"); // waiter phones (<=1.10.37) are not sales points
             auto terminalRows = terminals.rows();
             const auto current = ctx->saleTerminalId();
             for (auto& t : terminalRows) t["current"] = t.value("id", std::string{}) == current;

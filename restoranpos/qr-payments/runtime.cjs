@@ -1,5 +1,24 @@
 "use strict";
-const ALLOWED_ACTIONS = new Set(["hold", "apply", "release"]);
+// open/stop: a guest pressed "Hesabı ödə" on the table's printed QR (server → signed command queue).
+const ALLOWED_ACTIONS = new Set(["hold", "apply", "release", "open", "stop"]);
+// The till shows "Masa 1 — 25.00 ₼ QR ilə ödəndi" (renderer listens for ps:qr-paid). Display only.
+function notifyPaid(detail) {
+  try {
+    const { BrowserWindow } = require("electron");
+    const js =
+      "window.dispatchEvent(new CustomEvent('ps:qr-paid',{detail:" +
+      JSON.stringify(detail) +
+      "}))";
+    for (const w of BrowserWindow.getAllWindows())
+      w.webContents.executeJavaScript(js).catch(() => {});
+  } catch {}
+}
+// Guests read these; the core's own messages are in English.
+const GUEST_ERRORS = [
+  [/open table bill is required/i, "Bu masanın hesabı artıq ödənilib."],
+  [/this bill is closed/i, "Bu masanın hesabı artıq bağlanıb."],
+  [/terminal payment/i, "Kassada bank terminalı ilə ödəniş gözləyir. Əməkdaşa müraciət edin."],
+];
 // No private native method is exported by preload. These methods run only in
 // main, where the signed cloud command has already passed signature checking.
 module.exports = function ({ invoke, identity, owner, isTerminal, admin }) {
@@ -76,6 +95,11 @@ module.exports = function ({ invoke, identity, owner, isTerminal, admin }) {
           },
         };
       }
+      if (method === "qr.payments.inspect")
+        return {
+          success: true,
+          data: await native("qrPay.inspect", { orderId: payload.orderId }),
+        };
       if (method === "qr.payments.stop") {
         const sessionId =
           payload.sessionId ||
@@ -138,11 +162,42 @@ module.exports = function ({ invoke, identity, owner, isTerminal, admin }) {
       if (!ALLOWED_ACTIONS.has(args.action))
         throw Error("Bu QR əməliyyatı qadağandır.");
       const actor = await admin();
+      if (args.action === "open") {
+        const tableId = String(args.payload?.tableId || "");
+        const table = tableId
+          ? await native("tables.get", { tableId }, actor?.id)
+          : null;
+        if (!table?.orderId) {
+          const e = Error("Bu masada açıq hesab yoxdur. Əməkdaşa müraciət edin.");
+          e.code = "E_NO_BILL";
+          throw e;
+        }
+        let opened;
+        try {
+          opened = await native("qrPay.begin", { orderId: table.orderId }, actor?.id);
+        } catch (e) {
+          const hit = GUEST_ERRORS.find(([re]) => re.test(e.message || ""));
+          throw Object.assign(
+            Error(hit ? hit[1] : "Hesabı indi açmaq olmadı. Əməkdaşa müraciət edin."),
+            { code: e.code || "E_QR_PAYMENT" },
+          );
+        }
+        try { globalThis.__psPhones?.payment("open", { tableId, tableLabel: table.label, amountMinor: (table.totalMinor || 0) - (table.paidMinor || 0) }); } catch {}
+        return { commandId: command.id, ok: true, result: opened };
+      }
       const result = await native(
         "qrPay." + args.action,
         args.payload,
         actor?.id,
       );
+      if (args.action === "apply" && args.notice)
+        notifyPaid({
+          paymentId: result?.paymentId || args.payload?.intentId || "",
+          tableLabel: String(args.notice.tableLabel || ""),
+          amountMinor: Number(args.notice.amountMinor) || 0,
+        });
+      if (args.action === "apply" && args.notice)
+        try { globalThis.__psPhones?.payment("paid", { tableLabel: String(args.notice.tableLabel || ""), amountMinor: Number(args.notice.amountMinor) || 0, id: result?.paymentId || args.payload?.intentId || "" }); } catch {}
       return { commandId: command.id, ok: true, result };
     } catch (e) {
       return {

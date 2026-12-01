@@ -29,6 +29,7 @@ export type Till = (
   deviceId: string,
   action: string,
   payload: Record<string, unknown>,
+  notice?: Record<string, unknown>,
 ) => Promise<any>;
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 const secureEqual = (a: string, b: string) =>
@@ -112,15 +113,20 @@ export class TablePayments {
         old.state !== "open" ||
         new Date(old.expires_at).getTime() <= Date.now()
       )
-        throw new TablePaymentError(
-          "Əvvəlki QR linki bağlanıb. QR ödənişi dayandırıb yenidən açın.",
+        throw Object.assign(
+          new TablePaymentError(
+            "Əvvəlki QR linki bağlanıb. QR ödənişi dayandırıb yenidən açın.",
+          ),
+          { stale: true },
         );
       if (
         old.customer_id !== customer ||
         old.snapshot.revision !== input.snapshot.revision ||
         unseal(old.secret_cipher, customer, "bill") !== input.secret
       )
-        throw new TablePaymentError("Masa hesabı dəyişib.");
+        throw Object.assign(new TablePaymentError("Masa hesabı dəyişib."), {
+          stale: true,
+        });
       return { url: this.url(old), billId: old.id };
     }
     const id = randomUUID(),
@@ -130,6 +136,38 @@ export class TablePayments {
       sql`INSERT INTO restaurant_payment_bills(id,customer_id,device_id,merchant_id,pos_session_id,secret_cipher,public_nonce,snapshot,expires_at) VALUES(${id}::uuid,${customer}::uuid,${device}::uuid,${merchant.id}::uuid,${input.sessionId},${seal(input.secret, customer, "bill")},${nonce},${JSON.stringify(input.snapshot)}::jsonb,now()+interval '30 minutes') RETURNING *`,
     );
     return { url: this.url(b), billId: b.id };
+  }
+  // The guest scanned the table's printed QR and pressed "Hesabı ödə": the till opens (or reuses) the QR
+  // session of that table's bill over the signed command queue, then the bill page opens as usual.
+  // An expired or changed earlier session is stopped (refused while a bank payment is pending) and opened once more.
+  async openForTable(
+    customer: string,
+    device: string,
+    tableId: string,
+    check: (opened: any) => {
+      sessionId: string;
+      secret: string;
+      snapshot: BillSnapshot;
+    },
+  ) {
+    const ready = await this.ready(customer, device);
+    if (!ready.available)
+      throw new TablePaymentError(
+        "Bu restoranda QR ilə ödəniş hələ açılmayıb. Əməkdaşa müraciət edin.",
+        503,
+      );
+    for (let attempt = 0; ; attempt++) {
+      const opened = check(await this.till(customer, device, "open", { tableId }));
+      try {
+        return await this.open(customer, device, opened);
+      } catch (e) {
+        if (attempt > 0 || !(e as any)?.stale) throw e;
+        await this.stop(customer, device, opened.sessionId);
+        await this.till(customer, device, "stop", {
+          sessionId: opened.sessionId,
+        });
+      }
+    }
   }
   async bill(token: string, db = this.db, lock = false, allowExpired = false) {
     const [id, , ...extra] = token.split(".");
@@ -302,7 +340,19 @@ export class TablePayments {
     };
   }
   async invoke(r: any, action: string) {
-    return this.till(r.customer_id, r.device_id, action, this.proof(r, action));
+    // "notice" is display-only: the till shows "Masa 1 — 25.00 ₼ QR ilə ödəndi" after a successful apply.
+    return this.till(
+      r.customer_id,
+      r.device_id,
+      action,
+      this.proof(r, action),
+      action === "apply"
+        ? {
+            tableLabel: String(r.snapshot?.tableLabel ?? ""),
+            amountMinor: Number(r.amount_minor),
+          }
+        : undefined,
+    );
   }
   async gateway(r: any) {
     const [m] = await query<any>(

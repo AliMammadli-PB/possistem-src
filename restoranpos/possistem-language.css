@@ -1,0 +1,38 @@
+@import url("./assets/flags/css/flag-icons.min.css");
+/* Language preferences: native names, stable business values, touch + keyboard. */
+body .ps-admin-workspace[data-page] .ps-settings-stack section.pm-language {
+  padding:0!important; border:0!important; background:transparent; max-width:960px; width:100%;
+}
+.pm-language-current{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px;border:1px solid #c7d9f6;border-radius:10px;background:#f0f6ff;color:#163b77}
+.pm-language-current>div{display:grid;gap:6px;min-width:0}
+.pm-language-kicker{font-size:12px;color:#526987}
+.pm-language-current strong{font-size:23px;line-height:1.35;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.pm-language-code{display:grid;place-items:center;flex-shrink:0;min-width:44px;height:44px;padding:0 8px;background:#175cd3;border-radius:8px;color:#fff;font-size:14px;font-weight:700}
+body .pm-language .pm-language-note{margin:12px 0 22px;color:#536984;font-size:13px;line-height:1.6;max-width:75ch}
+.pm-language-search{margin:0 0 14px}
+.pm-language-search>label{display:block;margin-bottom:7px;font-weight:600;color:#263f5f;font-size:13px}
+.pm-language-search>div{display:flex;gap:8px;align-items:center;max-width:440px}
+.pm-language-search input{min-width:0;width:100%;min-height:48px;padding:11px 14px;border:1px solid #c8d6e8;background:#fff;color:#152b49;border-radius:8px;font:inherit}
+.pm-language-search button{min-width:48px;min-height:48px;border:1px solid #c8d6e8;background:#fff;border-radius:8px;font-size:24px;color:#3f597b}
+.pm-language-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pm-language-list>button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:68px;padding:12px 14px;border:1px solid #d8e2ef;border-radius:9px;background:#fff;text-align:start;color:#1e3452;cursor:pointer;transition:background-color .12s,border-color .12s}
+.pm-language-list>button:hover{background:#f3f7fd;border-color:#9eb8dc}
+.pm-language-list>button.is-selected{background:#edf4ff;border-color:#175cd3;box-shadow:inset 0 0 0 1px #175cd3;color:#114ca7}
+.pm-language-option{display:grid;gap:4px;min-width:0}
+.pm-language-choice,.pm-language-current-name{display:flex;align-items:center;gap:12px;min-width:0}
+.pm-language .pm-language-flag{display:inline-block;flex:0 0 32px;width:32px;height:24px;line-height:24px;border-radius:3px;box-shadow:0 0 0 1px rgba(21,43,73,.12);background-size:contain;background-position:center;background-repeat:no-repeat}
+.pm-language-current .pm-language-flag{flex-basis:40px;width:40px;height:30px;line-height:30px}
+.pm-language-option strong{font-size:15px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.pm-language-option small{font-size:11px;letter-spacing:.04em;color:#637893;text-align:start}
+.pm-language-check{display:grid;place-items:center;width:22px;height:22px;border:1px solid #cbd7e5;border-radius:50%;flex-shrink:0;font-size:14px}
+.is-selected>.pm-language-check{background:#175cd3;border-color:#175cd3;color:#fff}
+.pm-language-list>button:focus-visible,.pm-language-search :is(input,button):focus-visible{outline:3px solid #86b7ff;outline-offset:3px}
+.pm-language-empty{padding:24px 0;color:#5e718a}
+.pm-language-nav-icon{display:grid;place-items:center;width:28px;height:28px;flex-shrink:0;color:#175cd3;background:#eaf2ff;border-radius:6px;font-size:12px;font-weight:700;direction:ltr}
+.pm-settings-picker nav button{min-width:0}
+.pm-settings-picker nav button>span:last-child{min-width:0;overflow-wrap:anywhere;text-align:start}
+html[dir=rtl] .pm-language-search input{text-align:right}
+html[dir=rtl] :is(input[type=number],input[type=tel],input[type=email],input[type=url],.font-mono){direction:ltr;unicode-bidi:isolate}
+@media(max-width:1100px){.pm-language-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pm-language-list{grid-template-columns:1fr}.pm-language-current{padding:14px;gap:12px}.pm-language-current strong{font-size:21px}.pm-language-current .pm-language-code{min-width:36px;height:36px;font-size:12px}.pm-language-current .pm-language-flag{flex-basis:32px;width:32px;height:24px;line-height:24px}.pm-language-current-name{gap:9px}.pm-language-search>div{max-width:none}}
+@media(prefers-reduced-motion:reduce){.pm-language-list>button{transition:none}}

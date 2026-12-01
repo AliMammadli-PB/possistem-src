@@ -9,6 +9,10 @@
 #include <vector>
 
 #include "pos/printing/EscPos.hpp"
+#include "ServiceFixture.hpp"
+#include "pos/Crypto.hpp"
+#include "pos/handlers/Handlers.hpp"
+#include <algorithm>
 
 namespace {
 
@@ -69,5 +73,41 @@ TEST_CASE("tcp print to an absent printer gives up within its timeout", "[printi
     const auto took = std::chrono::steady_clock::now() - started;
     REQUIRE(took < std::chrono::milliseconds(3500));
     REQUIRE_FALSE(error.empty());
+}
+/** Prints one test page to a fake printer whose "Səs" switch is `beep`; returns the bytes it received. */
+static std::vector<char> testPageTo(bool beep) {
+    WSADATA wsa{};
+    WSAStartup(MAKEWORD(2, 2), &wsa);
+    FakePrinter printer(0);
+    ServiceFixture fixture;
+    fixture.openTill();
+    pos::handlers::registerPrinting(fixture.contextPtr());
+    pos::handlers::registerSystem(fixture.contextPtr());
+    const auto call = [&](const std::string& method, pos::Json payload) {
+        pos::ipc::Request request;
+        request.requestId = pos::crypto::uuid4();
+        request.method = method;
+        request.payload = std::move(payload);
+        request.idempotencyKey = pos::crypto::uuid4();
+        return fixture.server().callHandler(request);
+    };
+    const std::string target = "tcp:127.0.0.1:" + std::to_string(printer.port);
+    call("settings.set", {{"key", "kitchen.stations"},
+                          {"value", pos::Json::array({{{"id", "st-k"}, {"name", "Mətbəx"}, {"printer", target},
+                                                       {"roles", {"kitchen"}}, {"beep", beep}}}).dump()}});
+    call("print.enqueue", {{"kind", "test_page"}, {"printer", target}, {"exactTarget", true}});
+    call("print.drain", pos::Json::object());
+    printer.worker.join();
+    return printer.received;
+}
+
+TEST_CASE("a printer with Səs on beeps after its slip; one with Səs off stays silent", "[printing][beep]") {
+    const std::vector<char> beep = {0x1B, 0x42, 0x04, 0x03};
+    const auto loud = testPageTo(true);
+    REQUIRE_FALSE(loud.empty());
+    REQUIRE(std::search(loud.begin(), loud.end(), beep.begin(), beep.end()) != loud.end());
+    const auto quiet = testPageTo(false);
+    REQUIRE_FALSE(quiet.empty());
+    REQUIRE(std::search(quiet.begin(), quiet.end(), beep.begin(), beep.end()) == quiet.end());
 }
 #endif

@@ -1,0 +1,599 @@
+0	wybrano
+1	+ Dodaj z magazynu
+2	+ Utwórz menu
+3	+ Nowe zamówienie
+4	+ Podkategoria
+5	0 = automatycznie (wg kolumn)
+6	0 = automatycznie. Dokładną szerokość druku i DPI podaje specyfikacja drukarki.
+7	0 = automatycznie; 26–32 dla czytelności
+8	1. Wybierz, gdzie używana jest drukarka, i wyszukaj
+10	Kod 4-cyfrowy
+11	: nowa podkategoria
+12	Dostępna jest nowa aktualizacja — otwórz Ustawienia
+13	Wymagany jest powód
+14	Przed zalogowaniem potrzebna jest ważna licencja. Konto e-mail ma okres próbny; klucz aktywacyjny/API zastępuje koniec okresu próbnego ważnością klucza.
+15	Przyjęte
+16	Dostęp
+17	Wymagane uprawnienie dostępu
+18	Konto i dane
+19	Konto i dane restauracji
+20	Konto tymczasowo zablokowane
+21	Akcja
+22	Akcja nie powiodła się
+23	Akcje
+24	Aktywuj
+25	Aktywuj ten terminal
+26	Klucz aktywacyjny
+27	Klucz aktywacyjny jest wymagany
+28	Aktywny
+29	Aktywni pracownicy
+30	Dodaj
+31	Dodaj salę
+32	Dodaj co najmniej jedną formę płatności
+33	Dodawaj piętra i stoliki, zmieniaj nazwy lub usuwaj.
+34	Dodawaj dania i napoje, zmieniaj ceny i przypisuj opcje.
+35	Dodaj grupę
+36	Dodaj opcję
+37	Dodawaj lub usuwaj kelnerów. Dane zostają w lokalnej bazie tego komputera.
+38	Dodaj pracownika
+39	Dodaj stolik
+40	Dodaj formę płatności
+41	Dodatkowa kaucja
+42	Adres
+43	Korekta
+44	Admin
+45	PIN administratora
+46	Nazwa admina (nagłówek wiadomości)
+47	Administracja
+48	Administrator
+49	Zaawansowane (ręczny cel)
+50	Alerty: powiadom mnie, gdy kasa przejdzie offline
+51	Wszystkie akcje
+52	Wszystkie sale
+53	Wszystkie oddziały
+54	Wszystkie kasy
+55	Wszystkie typy
+56	Dozwolone numery
+57	Kwota
+58	Kwota (₼)
+59	Kwota jest wymagana
+60	Klucz aktywacyjny zastępuje okres próbny datą ważności klucza.
+61	Koniec wcześniejszy niż początek obejmuje noc (np. 22:00 – 02:00).
+62	Dołączył konsultant.
+63	Język aplikacji, ekran i dotyk
+64	Usługa aplikacji
+65	Zastosuj rabat
+66	Zastosuj rozmiar
+67	Zatwierdzone
+68	Nazwa sali
+69	Sale / piętra
+70	Zapytaj bota o liczby
+71	Zapytaj terminal
+72	Asystent
+73	Audyt
+74	Dziennik audytu
+75	Auto
+76	Wolny
+77	Dostępne saldo
+78	Wolny stolik
+79	Średni rachunek
+80	Wstecz
+81	Wróć do zarządzania
+82	Serwer niedostępny — czekam na automatyczne przywrócenie
+83	Kopia zapasowa
+84	Kopia utworzona
+85	Kopie zapasowe
+86	Wpłata do banku
+87	Rachunek wydany
+88	Rachunek wydrukowany
+89	Rachunek podzielony
+90	Przeszkody
+91	Adres oddziału
+92	Kod oddziału
+93	Nazwa oddziału
+94	Telefon oddziału
+95	Wydaj
+96	Dzień pracy
+97	Dzień zamknięty; paragon Z wysłany, dane zachowane
+98	Według godzin
+99	Plik CSV zapisany
+100	Oblicz
+101	Anuluj
+102	Karta
+103	Wpływy kartą dziś
+104	Uwaga: pozwala to zmieniać ceny przez WhatsApp. Każda zmiana wymaga kodu i trafia do historii cen.
+105	Koszyk
+106	Koszyk jest pusty
+107	Gotówka
+108	Konta kasowe
+109	Gotówka dodana poza sprzedażą.
+110	Gotówka od właściciela
+111	Wpłata
+112	Ruchy pieniędzy
+113	Wypłata
+114	Zwroty gotówką
+115	Sprzedaż za gotówkę
+116	Gotówka wypłacona, nie jest wydatkiem.
+117	Kasa, dokumenty i raporty
+118	Kasjer
+119	Rabat kasjera
+120	Kategorie
+121	Zmień
+122	Zmień położenie
+123	Zmień status
+124	Zmień stolik
+125	Zmień ekran i język
+126	Zmiany: cena i brak w sprzedaży
+127	Wyszukaj i zainstaluj nową wersję
+128	Sprawdź aktualizacje
+129	Sprawdź klucz
+130	Sprawdź ustawienia druku
+131	Sprawdź ilość. Strata nie może przekroczyć stanu.
+132	Sprawdzanie urządzeń…
+133	Sprawdzanie aktualizacji…
+134	Wybierz
+135	Wybierz konto
+136	Wybierz swój profil, aby rozpocząć zmianę.
+137	Usuń rabat
+138	Wyczyść wyszukiwanie
+139	Zamknij
+140	Zamknij Z
+141	Zamknij zamówienie
+142	Zamyka dzień pracy i zeruje szufladę. Pełne migawki X/Z zostają w lokalnej bazie.
+143	Zamyka dzień; historia zostaje w bazie
+144	Zwiń
+145	Kolumny
+146	Kompaktowo
+147	Potwierdź
+148	Podłącz drukarkę i wybierz jej zadanie
+149	Podłącz urządzenia
+150	Błąd połączenia
+151	Skopiowano na pendrive:
+152	Kopiuj na pendrive
+153	Nie można odczytać listy drukarek
+154	Liczba
+155	Goście
+156	Utwórz kopię
+157	Utwórz kampanię
+158	Waluta
+159	Bieżące saldo
+160	Bieżąca suma otwartych stolików
+161	Bieżąca wersja: {version}
+162	Własny rozmiar
+163	Własny rozmiar (mm)
+164	Rachunek dla gościa
+165	Rachunek wydrukowany; zamówienie pozostaje otwarte
+166	E-mail klienta
+167	Codzienne zarządzanie
+168	Codzienna praca i ustawienia aplikacji
+169	Strefa niebezpieczna
+170	Pulpit
+171	Baza zresetowana — uruchom aplikację ponownie
+172	Data
+173	Data / godzina
+174	Sprzedaż dnia
+175	Spłata długu
+176	Odrzucone
+177	Usuń
+178	Usuń lokalizację
+179	Usunąć lokalizację? Najpierw przenieś powiązane kasy i zapasy. Historia zostaje.
+180	Usuń zaznaczone
+181	Usunąć kasę? Najpierw zamknij zmianę i przenieś saldo. Historia zostaje.
+182	Usunąć tę salę? Jej stoliki też zostaną zarchiwizowane.
+183	Usunąć tę kategorię?
+184	Usunąć tę lokalizację? Historia zostaje. Najpierw przenieś powiązane kasy i zapasy.
+185	Usunąć ten produkt?
+186	Usunąć ten stolik?
+187	Usunięto
+188	Dostawa
+189	Kaucja
+190	Kaucja musi wynosić zero lub więcej
+191	Kaucja zaktualizowana
+192	Opisz problem — zespół wsparcia possistem odpowie. Stan tej kasy jest wysyłany automatycznie.
+193	Szczegóły
+194	Ustawienia urządzenia i systemu tej kasy — katalog, personel i raporty są w Administracji.
+195	Urządzenie, bezpieczeństwo i preferencje
+196	Znalezione urządzenia
+197	Diagnostyka
+198	Rabat
+199	Rabat zastosowany
+200	Rabat usunięty
+201	Ekran i język
+202	Ekran i język
+203	Ustawienia ekranu zastosowane
+204	Rozmiar ekranu
+205	Korekta dokumentu
+206	Gotowe
+207	Pobierz CSV
+208	Pobierz i otwórz
+209	Pobieranie aktualizacji
+210	Pobieranie… {percent}%
+211	Szkic
+212	Szuflada
+213	Do zapłaty
+214	E-kasa i bonusy
+215	Każde konto ma własne stoliki, ceny i raporty X/Z. Wyloguj się tutaj, zanim zalogujesz się jako inna restauracja.
+216	Edytuj
+217	Edytuj kategorie
+218	Edytuj lokalizację
+219	Edytuj produkt
+220	Edytuj salę
+221	E-mail
+222	Pracownik
+223	W każdym wierszu podaj produkt, prawidłową ilość i cenę
+224	Podaj powód
+225	Podaj prawidłową kwotę dodatnią
+226	Podaj prawidłowy cel
+227	Podaj numer telefonu z kodem kraju
+228	Wpisz PIN
+229	Wpisz swój osobisty PIN.
+230	Obiekt
+231	Błąd
+232	Każda potrzebna sekcja jest o jedno dotknięcie.
+233	Wszystko dla Twoich gości
+234	Wszystko zapisane po tej kopii zostanie odrzucone.
+235	Przykład: 994501234567 — bez zera na początku, bez +
+236	Oczekiwana gotówka
+237	Wydatek
+238	Wygasło
+239	Wygasa
+240	Eksportuj .cposreq
+241	Eksportuj CSV
+242	Wyeksportuj żądanie .cposreq dla panelu sterowania, a następnie zaimportuj podpisany plik .cposlic.
+243	Mniej kolumn = większe litery (40 zalecane dla 80 mm)
+244	Mniej kolumn = większe litery. Dla 80 mm zalecane jest 40.
+245	Liczby: stoliki, sprzedaż, status, wyszukiwanie produktu
+246	Plik zapisany
+247	Plik zapisany w:
+248	Finanse
+249	Finanse i raporty
+250	Znajdź sekcję
+251	Znajdź sekcję…
+252	Znajdź drukarkę
+253	Znajdź drukarkę automatycznie
+254	Plan sali
+255	Wysokość czcionki (px)
+256	Szerokość czcionki (px)
+257	Wolny
+258	Od
+259	Pełne szczegóły
+260	Imię i nazwisko
+261	Pełny ekran
+262	Kampanie prezentowe
+263	Prezenty
+264	Przekazano właścicielowi
+265	Przejdź do stolików
+266	Okres karencji
+267	Sprzedaż brutto
+268	Gość przy stoliku
+269	Obsługa gości
+270	Goście
+271	Kontrola stanu
+272	Wysokość (px)
+273	Pomoc
+274	Ukryto zdjęcie przy {count} produktach
+275	Ukryj
+276	Ukryj wszystkie zdjęcia
+277	Ukryj zdjęcie
+278	Wstrzymaj
+279	Godzina
+280	Na ile części?
+281	Jeśli bot nie odpowiada, zacznij tutaj.
+282	Jeśli wybrana drukarka nie odpowiada, system próbuje innych urządzeń. Paragony drukują się nawet po zmianie portu USB.
+283	Importuj .cposlic
+284	Nieaktywny
+285	Nieprawidłowy PIN
+286	Instalacja
+287	Zainstalowana wersja
+288	Integracje
+289	Paragon pośredni: gotówka / karta / suma (szuflada nie jest zerowana)
+290	Raport pośredni od ostatniego Z. Drukuje gotówkę, kartę i sumę. Nie zeruje szuflady.
+291	Nieprawidłowy e-mail lub hasło
+292	Magazyn i zakupy
+293	Nie udało się wczytać danych magazynu
+294	Utworzono pozycję, ale brak id
+295	Pozycje przeniesione
+296	Rodzaj
+297	Kuchnia
+298	Ekran kuchni
+299	Język
+300	Język i ekran
+301	Ostatnie 14 dni
+302	Ostatnia wiadomość przychodząca
+303	Ostatnia wiadomość wychodząca
+304	Tryb układu
+305	Pozwól botowi odpowiadać na polecenia
+306	Licencja
+307	ID licencji
+308	Licencja aktywowana
+309	Powiąż z menu
+310	Powiązano z menu
+311	Aktywne
+312	Wsparcie na żywo
+313	Wczytaj z pliku (pendrive)
+314	Wczytywanie danych…
+315	Wczytywanie…
+316	Lokalny, bezpieczny dostęp do POS
+317	Lokalizacje
+318	Logo, QR i papier
+319	Logo, QR, nagłówek i układ papieru
+320	Logi i usługa POS
+321	ZARZĄDZANIE
+322	Zarządzaj zespołem, rolami i uprawnieniami.
+323	Zarządzanie
+324	Strony zarządzania i raportów
+325	Sekcje zarządzania
+326	Kierownik
+327	PIN kierownika / admina
+328	PIN kierownika
+329	Oznacz jako zatwierdzone
+330	Oznacz jako odrzucone
+331	Menu
+332	Menu i magazyn
+333	Menu i kody stolików
+334	Zawartość menu
+335	Menu, kody stolików i modele 3D
+336	Menu, zespół i codzienna praca
+337	Połącz
+338	Połącz stoliki
+339	Szablon wiadomości
+340	Min. zamówienie
+341	Płatność mieszana
+342	Nazwa opcji
+343	Opcje
+344	Wpływy
+345	Ruchy pieniędzy
+346	Wydatki
+347	Pieniądze przyjęte między wybranymi godzinami, liczone według czasu płatności.
+348	Monitor: {width}×{height}
+349	Więcej akcji
+350	Poranna reszta
+351	Przenieś
+352	W dół
+353	Przenieś pozycje
+354	Przenieś zaznaczone
+355	Przenieś zaznaczone →
+356	W górę
+357	Przeniesiono
+358	Ruchy
+359	Nazwa
+360	Nazwa jest wymagana
+361	Wymaga weryfikacji
+362	Sprzedaż netto
+363	Nowa kategoria
+364	Nowa dostawa
+365	Nowa grupa opcji
+366	Nowy ruch
+367	Nowy produkt
+368	Nowy zakup
+369	Nowa rezerwacja
+370	Nowe wiersze wymagają nazwy, ilości i ceny
+371	Nowy dostawca
+372	Nowa suma
+373	Nowa suma nie może być niższa niż już zapłacono
+374	Nie
+375	Brak kont. Utwórz kasę, bank lub skarbiec przyciskiem „Nowe konto”.
+376	Brak aktywnych pracowników
+377	Brak aktywnych bonów
+378	Nie znaleziono sal
+379	Brak kopii
+380	Brak kampanii
+381	Nie znaleziono urządzenia — sprawdź kabel, sterownik i sieć
+382	Brak wpisów
+383	Brak lokalizacji
+384	Brak pasującej sekcji. Spróbuj innego słowa.
+385	Brak wiadomości. Opisz problem.
+386	Brak ruchów
+387	Brak ruchów w tym okresie
+388	Brak otwartego dnia pracy
+389	Brak otwartego zamówienia
+390	Brak uprawnień do tworzenia pozycji magazynowych
+391	Brak uprawnień do edycji receptur
+392	Żadna drukarka nie wydała papieru — sprawdź kabel USB, zasilanie i czy drukarka sieciowa jest w tej sieci
+393	Nie wybrano drukarki
+394	Brak produktów
+395	Brak odpowiedzi
+396	Brak wyników
+397	Brak sprzedaży. Rozpocznij zmianę z planu sali.
+398	Nie znaleziono sekcji
+399	Temu kontu nie przypisano sekcji.
+400	Żaden stolik nie nadaje się do tej operacji
+401	Brak stolików w tej sali
+402	Brak nierozliczonych płatności
+403	Normalnie
+404	Nie gotowe do Z
+405	Jeszcze nieużywany
+406	Uwaga
+407	Uwaga / dokument
+408	Nic do przeniesienia
+409	Zajęty
+410	Aktywacja offline
+411	Przy pierwszym uruchomieniu wpisz e-mail i hasło od superadmina. To aktywuje licencję.
+412	Na telefonie: WhatsApp → Połączone urządzenia → Połącz urządzenie
+413	Tylko te numery mogą wydawać polecenia botowi. Inni nie dostaną odpowiedzi, a Ty otrzymasz powiadomienie. Wpisany numer dodaje się też po naciśnięciu Zapisz.
+414	Otwarte
+415	Otwarty rachunek
+416	Otwórz logi
+417	Otwórz logi lub w razie potrzeby uruchom ponownie usługę POS.
+418	Otwórz zamówienie
+419	Otwarte zamówienia
+420	Otwórz część
+421	Otwórz kasy
+422	Otwórz przelew
+423	Saldo początkowe
+424	Godziny otwarcia
+425	Opcje
+426	Zamówienie
+427	Zamawianie
+428	Inne
+429	Inne języki / szczegóły
+430	PIN
+431	PIN (4 cyfry)
+432	Kod PIN
+433	Wymagany PIN
+434	Strona
+435	Zapłacono
+436	Opłacone zamówienia
+437	Papier wyszedł
+438	Papier musi mieć 40–120 mm; sprawdź DPI i kolumny
+439	Rozmiar papieru
+440	Szerokość papieru
+441	Szerokość papieru (mm)
+442	Hasło
+443	Zapłać
+444	Zapłać mieszanie
+445	Zapłać teraz
+446	Zapłać tę część
+447	Płatność
+448	Dokumenty płatności
+449	Formy płatności
+450	Nie udało się otworzyć ekranu płatności
+451	Ludzie i obsługa
+452	Zamknięcie okresu
+453	Otwarcie okresu
+454	Raport okresu wysłany do drukarki
+455	Telefon
+456	Zdjęcie ukryte — karta pokazuje tekst
+457	Zdjęcie znów widoczne
+458	Wybierz rozmiar okna i skalę dla mniejszych monitorów
+459	Poczekaj i spróbuj ponownie
+460	Podłącz drukarkę paragonów przez USB i naciśnij tutaj — model nie jest potrzebny. Każde znalezione urządzenie drukuje krótki test, a wybrane zostaje to, które wydało papier.
+461	W przygotowaniu
+462	Skala podglądu
+463	Cena
+464	Cena jest wymagana
+465	Drukuj
+466	Drukuj paragon
+467	Szerokość druku (punkty)
+468	Szerokość druku i kolumny nie mieszczą się na papierze
+469	Wydrukowano
+470	Drukarka
+471	Wybrano drukarkę: {name}
+472	Ustawienie drukarki
+473	Ustawienia drukarki zapisane
+474	Konfiguracja drukarki
+475	Cel drukarki zapisany
+476	Drukarki
+477	Drukowanie rachunku…
+478	Drukowanie paragonu…
+479	Drukuje bieżący rachunek; stolik i zamówienie pozostają otwarte
+480	Produkty
+481	Produkty, zakupy i partnerzy
+482	Produkty, receptury i zapasy
+483	Zakupy i sprzedaż
+484	Zamówienia QR
+485	Zamówienia QR i 3D
+486	QR gotowy — zeskanuj telefonem
+487	Ilość
+488	W kolejce
+489	RESET
+490	Raster
+491	Gotowe
+492	Gotowe do Z
+493	Powód
+494	Powód jest wymagany
+495	Paragon
+496	Gęstość paragonu
+497	Nagłówek paragonu i konto
+498	Logo paragonu, papier i QR
+499	Podgląd paragonu
+500	Druk paragonu nie powiódł się — sprawdź drukarkę
+501	Paragon wydrukowany
+502	Drukarka paragonów
+503	Drukarka paragonów i papier
+504	Ustawienia paragonu
+505	Paragon do druku
+506	Paragony drukują się automatycznie przez ESC/POS po płatności
+507	Ostatnie polecenia
+508	Telefon odbiorcy (z kodem kraju)
+509	Uzgodnij
+510	Uzgadnianie
+511	Ogranicz animacje
+512	Odśwież listę
+513	Zwrot
+514	Kwota zwrotu
+515	Zwrócono
+516	Zwroty
+517	Zapamiętaj mnie
+518	Usuń
+519	Usuń numer
+520	Usunąć {name}?
+521	Zmień nazwę
+522	Zmień nazwę kategorii
+523	Tryb druku
+524	Raporty
+525	Raporty: raport X, raport Z (Z wymaga kodu)
+526	Żądanie wyeksportowane
+527	Wymagane
+528	Zarezerwowany
+529	Zresetuj całą bazę danych
+530	Resetuje dane operacyjne. Nie można tego cofnąć.
+531	Uruchom ponownie i zainstaluj
+532	Uruchom ponownie rdzeń
+533	Restauracja
+534	POS dla restauracji
+535	Konto restauracji
+536	Dane restauracji
+537	Dane restauracji zapisane
+538	Nazwa restauracji
+539	Nazwa restauracji nie może być pusta
+540	Logowanie restauracji
+541	Restauracja, drukarki i urządzenia
+542	Przywróć
+543	Przywracanie zakończone — uruchom aplikację ponownie
+544	Przywróć z kopii
+545	Ponów
+546	Ponów lub wróć do zarządzania. Jeśli się powtarza, przekaż log Diagnostyki do wsparcia.
+547	Zwroty
+548	Przychody, płatności i nadzór
+549	Prowadź restaurację z łatwością
+550	WYNIKI WYSZUKIWANIA
+551	SEKCJE
+552	WYBRANA SEKCJA
+553	Pensja
+554	Wpływ ze sprzedaży
+555	Wpływy ze sprzedaży dziś
+556	Sprzedaż, zwroty, przelewy, pensje i inne wpływy i wydatki.
+557	Przykładowe zamówienie · czytelny podgląd
+558	Zapisz
+559	Zapisz ustawienia WhatsApp
+560	Zapisz kaucję
+561	Zapisz ustawienia druku
+562	Zapisano, ale lista się nie odświeżyła
+563	Zapisywanie…
+564	Najpierw zeskanuj QR — bez połączenia nic nie zostanie wysłane
+565	Zeskanuj QR swoim telefonem — bot zacznie działać, a raporty X/Z będą wysyłane do WhatsApp automatycznie. Każda restauracja łączy tu swój numer.
+566	Schematy: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Skala ekranu
+568	Szukaj
+569	Szukaj ponownie
+570	Szukaj automatycznie podczas druku
+571	Szukaj uwagi, rodzaju lub pracownika
+572	Wyniki wyszukiwania
+573	Szukanie…
+574	Miejsca
+575	Sekcje
+576	Zaznacz
+577	Wybierz kategorię
+578	Zaznacz wszystko
+579	Najpierw wybierz salę
+580	Wybierz salę, aby przestawić stoliki.
+581	Wybierz co najmniej jedną pozycję
+582	Wybierz pracownika
+583	Wybierz stolik docelowy
+584	Wybrany okres
+585	Wyślij
+586	Wysyłaj WhatsApp przy raportach X/Z
+587	Wyślij wiadomość testową
+588	Wyślij do kuchni
+589	Wysyłanie…
+590	Wysłano
+591	Baza danych serwera
+592	Obsługa
+593	Ustawienia
+594	Sekcja ustawień
+595	Zmiana · X/Z
+596	Pokaż QR WhatsApp
+597	Pokaż nowy QR (inny numer)
+598	Pokaż wszystko
+599	Pokaż zdjęcie

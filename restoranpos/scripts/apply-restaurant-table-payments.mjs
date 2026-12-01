@@ -15,7 +15,8 @@ if(ui.includes(uiMarker)){const a=ui.indexOf(uiMarker),b=ui.indexOf(boundary,a);
  ui=once(ui,'function PaymentPage() {',component+'\nfunction PaymentPage() {');
  ui=once(ui,'return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "ps-payment-workspace flex h-full flex-col overflow-auto", children: [','return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "ps-payment-workspace flex h-full flex-col overflow-auto", children: [\n    order.tableId && useAuthStore.getState().hasPermission("payment.take") && jsxRuntimeExports.jsx(PsTableQrPayment,{orderId:order.id,onUpdated:()=>void refresh()}),');
 }
-if(!ui.includes('/* QR_REFUND_UI_GUARD_V1 */')){
+// The compact payment page (apply-restaurant-payment-design.mjs) carries the same guard (!payment.qrPaymentId).
+if(!ui.includes('/* QR_REFUND_UI_GUARD_V1 */')&&!ui.includes('!payment.qrPaymentId')){
  const a=ui.indexOf('function PaymentPage() {'),b=ui.indexOf('function settingsSections(',a),part=ui.slice(a,b);
  const old='p.status === "approved" ? /* @__PURE__ */ jsxRuntimeExports.jsx(';
  const next=once(part,old,'/* QR_REFUND_UI_GUARD_V1 */ p.status === "approved" && !p.qrPaymentId ? /* @__PURE__ */ jsxRuntimeExports.jsx(');

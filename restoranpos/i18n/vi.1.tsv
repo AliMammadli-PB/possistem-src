@@ -1,0 +1,599 @@
+0	đã chọn
+1	+ Thêm từ kho
+2	+ Tạo thực đơn
+3	+ Đơn mới
+4	+ Danh mục con
+5	0 = tự động (theo số cột)
+6	0 = tự động. Xem thông số máy in để biết chính xác độ rộng in và DPI.
+7	0 = tự động; 26–32 để dễ đọc
+8	1. Chọn nơi dùng máy in, rồi tìm kiếm
+10	Mã 4 chữ số
+11	: danh mục con mới
+12	Có bản cập nhật mới — mở Cài đặt
+13	Cần có lý do
+14	Cần giấy phép hợp lệ trước khi đăng nhập. Tài khoản email của bạn có thời gian dùng thử; khóa kích hoạt/API sẽ thay ngày hết dùng thử bằng thời hạn của khóa.
+15	Đã nhận
+16	Truy cập
+17	Cần quyền truy cập
+18	Tài khoản và chi tiết
+19	Tài khoản và thông tin nhà hàng
+20	Tài khoản tạm thời bị khóa
+21	Thao tác
+22	Thao tác thất bại
+23	Thao tác
+24	Kích hoạt
+25	Kích hoạt máy này
+26	Khóa kích hoạt
+27	Cần khóa kích hoạt
+28	Đang hoạt động
+29	Nhân viên đang làm
+30	Thêm
+31	Thêm khu vực
+32	Thêm ít nhất một phương thức thanh toán
+33	Thêm tầng và bàn, đổi tên hoặc xóa.
+34	Thêm món ăn và đồ uống, đổi giá và gắn tùy chọn.
+35	Thêm nhóm
+36	Thêm tùy chọn
+37	Thêm hoặc xóa phục vụ. Dữ liệu nằm trong cơ sở dữ liệu cục bộ của máy này.
+38	Thêm nhân viên
+39	Thêm bàn
+40	Thêm phương thức thanh toán
+41	Tiền cọc thêm
+42	Địa chỉ
+43	Điều chỉnh
+44	Quản trị
+45	PIN quản trị
+46	Tên quản trị (tiêu đề tin nhắn)
+47	Quản trị
+48	Quản trị viên
+49	Nâng cao (đích thủ công)
+50	Cảnh báo: nhắn tôi khi quầy thu ngân mất kết nối
+51	Tất cả thao tác
+52	Tất cả khu vực
+53	Tất cả chi nhánh
+54	Tất cả quầy thu
+55	Tất cả loại
+56	Số được phép
+57	Số tiền
+58	Số tiền (₼)
+59	Cần nhập số tiền
+60	Khóa kích hoạt thay thời gian dùng thử bằng hạn của khóa.
+61	Kết thúc trước giờ bắt đầu nghĩa là qua đêm (vd. 22:00 – 02:00).
+62	Một nhân viên hỗ trợ đã tham gia.
+63	Ngôn ngữ ứng dụng, màn hình và cảm ứng
+64	Dịch vụ ứng dụng
+65	Áp dụng giảm giá
+66	Áp dụng kích thước
+67	Đã duyệt
+68	Tên khu vực
+69	Khu vực / tầng
+70	Hỏi bot số liệu
+71	Hỏi máy POS thẻ
+72	Trợ lý
+73	Kiểm toán
+74	Nhật ký kiểm toán
+75	Tự động
+76	Trống
+77	Số dư khả dụng
+78	Bàn trống
+79	Hóa đơn trung bình
+80	Quay lại
+81	Quay lại quản lý
+82	Máy chủ không khả dụng — đang chờ tự khôi phục
+83	Sao lưu
+84	Đã tạo bản sao lưu
+85	Bản sao lưu
+86	Nộp ngân hàng
+87	Đã đưa hóa đơn
+88	Đã in hóa đơn
+89	Đã tách hóa đơn
+90	Trở ngại
+91	Địa chỉ chi nhánh
+92	Mã chi nhánh
+93	Tên chi nhánh
+94	Điện thoại chi nhánh
+95	Hoàn tất
+96	Ngày kinh doanh
+97	Đã đóng ngày; đã gửi phiếu Z, dữ liệu được giữ
+98	Theo giờ
+99	Đã lưu tệp CSV
+100	Tính
+101	Hủy
+102	Thẻ
+103	Thu bằng thẻ hôm nay
+104	Cẩn thận: điều này cho phép đổi giá qua WhatsApp. Mỗi lần đổi cần mã và được ghi vào lịch sử giá.
+105	Giỏ hàng
+106	Giỏ hàng trống
+107	Tiền mặt
+108	Tài khoản quỹ
+109	Tiền mặt nộp vào ngoài bán hàng.
+110	Tiền mặt từ chủ
+111	Nộp tiền
+112	Dòng tiền
+113	Rút tiền
+114	Hoàn tiền mặt
+115	Bán bằng tiền mặt
+116	Tiền mặt rút ra, không phải chi phí.
+117	Quỹ, chứng từ và báo cáo
+118	Thu ngân
+119	Giảm giá của thu ngân
+120	Danh mục
+121	Đổi
+122	Đổi vị trí
+123	Đổi trạng thái
+124	Đổi bàn
+125	Đổi màn hình và ngôn ngữ
+126	Thay đổi: giá và hết hàng
+127	Kiểm tra và cài phiên bản mới
+128	Kiểm tra cập nhật
+129	Kiểm tra khóa
+130	Kiểm tra cài đặt in
+131	Kiểm tra số lượng. Hao hụt không được vượt tồn kho.
+132	Đang kiểm tra thiết bị…
+133	Đang tìm cập nhật…
+134	Chọn
+135	Chọn tài khoản
+136	Chọn hồ sơ của bạn để bắt đầu ca.
+137	Bỏ giảm giá
+138	Xóa tìm kiếm
+139	Đóng
+140	Chốt Z
+141	Đóng đơn
+142	Đóng ngày kinh doanh và đặt lại ngăn kéo. Ảnh chụp X/Z đầy đủ vẫn ở cơ sở dữ liệu cục bộ.
+143	Đóng ngày; lịch sử vẫn ở cơ sở dữ liệu
+144	Thu gọn
+145	Cột
+146	Gọn
+147	Xác nhận
+148	Kết nối máy in và chọn công việc
+149	Kết nối thiết bị
+150	Lỗi kết nối
+151	Đã sao chép vào USB:
+152	Sao chép vào USB
+153	Không đọc được danh sách máy in
+154	Số lượng
+155	Số khách
+156	Tạo bản sao lưu
+157	Tạo chiến dịch
+158	Tiền tệ
+159	Số dư hiện tại
+160	Tổng các bàn đang mở
+161	Phiên bản hiện tại: {version}
+162	Kích thước tùy chỉnh
+163	Kích thước tùy chỉnh (mm)
+164	Hóa đơn của khách
+165	Đã in hóa đơn khách; đơn vẫn mở
+166	Email khách hàng
+167	Quản lý hằng ngày
+168	Công việc hằng ngày và cài đặt ứng dụng
+169	Vùng nguy hiểm
+170	Bảng điều khiển
+171	Đã đặt lại cơ sở dữ liệu — hãy khởi động lại ứng dụng
+172	Ngày
+173	Ngày / giờ
+174	Doanh thu ngày
+175	Trả nợ
+176	Bị từ chối
+177	Xóa
+178	Xóa địa điểm
+179	Xóa địa điểm? Hãy chuyển quầy thu và tồn kho liên kết trước. Lịch sử được giữ.
+180	Xóa mục đã chọn
+181	Xóa quầy thu? Hãy đóng ca và chuyển số dư trước. Lịch sử được giữ.
+182	Xóa khu vực này? Các bàn của nó cũng được lưu trữ.
+183	Xóa danh mục này?
+184	Xóa địa điểm này? Lịch sử được giữ. Hãy chuyển quầy thu và tồn kho liên kết trước.
+185	Xóa sản phẩm này?
+186	Xóa bàn này?
+187	Đã xóa
+188	Giao hàng
+189	Tiền cọc
+190	Tiền cọc phải từ 0 trở lên
+191	Đã cập nhật tiền cọc
+192	Mô tả sự cố — đội hỗ trợ possistem sẽ trả lời. Trạng thái quầy này được gửi tự động.
+193	Chi tiết
+194	Cài đặt thiết bị và hệ thống cho quầy này — danh mục, nhân viên và báo cáo nằm trong Quản trị.
+195	Thiết bị, bảo mật và tùy chọn
+196	Thiết bị tìm thấy
+197	Chẩn đoán
+198	Giảm giá
+199	Đã áp dụng giảm giá
+200	Đã bỏ giảm giá
+201	Màn hình và ngôn ngữ
+202	Màn hình và ngôn ngữ
+203	Đã áp dụng cài đặt màn hình
+204	Kích thước màn hình
+205	Sửa chứng từ
+206	Xong
+207	Tải CSV
+208	Tải xuống và mở
+209	Đang tải bản cập nhật
+210	Đang tải… {percent}%
+211	Nháp
+212	Ngăn kéo
+213	Cần trả
+214	Máy tính tiền điện tử và điểm thưởng
+215	Mỗi tài khoản có bàn, giá và báo cáo X/Z riêng. Đăng xuất ở đây trước khi đăng nhập bằng nhà hàng khác.
+216	Sửa
+217	Sửa danh mục
+218	Sửa địa điểm
+219	Sửa sản phẩm
+220	Sửa khu vực
+221	Email
+222	Nhân viên
+223	Nhập sản phẩm, số lượng và giá hợp lệ ở mỗi dòng
+224	Nhập lý do
+225	Nhập số tiền dương hợp lệ
+226	Nhập đích hợp lệ
+227	Nhập số điện thoại kèm mã quốc gia
+228	Nhập PIN
+229	Nhập PIN cá nhân của bạn.
+230	Đối tượng
+231	Lỗi
+232	Mọi mục bạn cần chỉ cách một lần chạm.
+233	Mọi thứ cho khách của bạn
+234	Mọi dữ liệu ghi sau bản sao lưu này sẽ bị loại bỏ.
+235	Ví dụ: 994501234567 — không có số 0 đầu, không có +
+236	Tiền mặt dự kiến
+237	Chi phí
+238	Hết hạn
+239	Hết hạn vào
+240	Xuất .cposreq
+241	Xuất CSV
+242	Xuất yêu cầu .cposreq cho bảng điều khiển, rồi nhập tệp .cposlic đã ký.
+243	Ít cột hơn = chữ to hơn (khổ 80 mm nên dùng 40)
+244	Ít cột hơn = chữ to hơn. Khổ 80 mm nên dùng 40.
+245	Số liệu: bàn, doanh thu, trạng thái, tra cứu sản phẩm
+246	Đã lưu tệp
+247	Đã lưu tệp vào:
+248	Tài chính
+249	Tài chính và báo cáo
+250	Tìm mục
+251	Tìm mục…
+252	Tìm máy in
+253	Tự động tìm máy in
+254	Sơ đồ sàn
+255	Chiều cao chữ (px)
+256	Chiều rộng chữ (px)
+257	Trống
+258	Từ
+259	Chi tiết đầy đủ
+260	Họ và tên
+261	Toàn màn hình
+262	Chiến dịch quà tặng
+263	Quà tặng
+264	Đã giao cho chủ
+265	Đến các bàn
+266	Thời gian ân hạn
+267	Doanh thu gộp
+268	Khách đã ngồi
+269	Dịch vụ khách hàng
+270	Số khách
+271	Kiểm tra tình trạng
+272	Chiều cao (px)
+273	Trợ giúp
+274	Đã ẩn ảnh của {count} sản phẩm
+275	Ẩn
+276	Ẩn tất cả ảnh
+277	Ẩn ảnh
+278	Tạm giữ
+279	Giờ
+280	Chia mấy phần?
+281	Nếu bot không trả lời, hãy bắt đầu từ đây.
+282	Nếu máy in đã chọn không phản hồi, hệ thống thử các thiết bị khác. Phiếu vẫn in được dù máy in chuyển sang cổng USB khác.
+283	Nhập .cposlic
+284	Không hoạt động
+285	PIN sai
+286	Cài đặt
+287	Phiên bản đã cài
+288	Tích hợp
+289	Phiếu tạm: tiền mặt / thẻ / tổng (không đặt lại ngăn kéo)
+290	Báo cáo tạm từ lần Z gần nhất. In tiền mặt, thẻ và tổng. Không đặt lại ngăn kéo.
+291	Email hoặc mật khẩu không đúng
+292	Kho và mua hàng
+293	Không tải được dữ liệu kho
+294	Đã tạo mặt hàng nhưng thiếu id
+295	Đã chuyển mặt hàng
+296	Loại
+297	Bếp
+298	Màn hình bếp
+299	Ngôn ngữ
+300	Ngôn ngữ và màn hình
+301	14 ngày qua
+302	Tin nhắn đến gần nhất
+303	Tin nhắn đi gần nhất
+304	Chế độ bố trí
+305	Cho phép bot trả lời lệnh
+306	Giấy phép
+307	ID giấy phép
+308	Đã kích hoạt giấy phép
+309	Liên kết với thực đơn
+310	Đã liên kết với thực đơn
+311	Đang hiển thị
+312	Hỗ trợ trực tuyến
+313	Tải từ tệp (USB)
+314	Đang tải dữ liệu…
+315	Đang tải…
+316	Truy cập POS cục bộ và an toàn
+317	Địa điểm
+318	Logo, QR và giấy
+319	Logo, QR, tiêu đề và bố cục giấy
+320	Nhật ký và dịch vụ POS
+321	QUẢN LÝ
+322	Quản lý đội ngũ, vai trò và quyền truy cập.
+323	Quản lý
+324	Trang quản lý và báo cáo
+325	Các mục quản lý
+326	Quản lý
+327	PIN quản lý / quản trị
+328	PIN quản lý
+329	Đánh dấu đã duyệt
+330	Đánh dấu bị từ chối
+331	Thực đơn
+332	Thực đơn và kho
+333	Thực đơn và mã bàn
+334	Nội dung thực đơn
+335	Thực đơn, mã bàn và mô hình 3D
+336	Thực đơn, đội ngũ và việc hằng ngày
+337	Gộp
+338	Gộp bàn
+339	Mẫu tin nhắn
+340	Đơn tối thiểu
+341	Thanh toán kết hợp
+342	Tên tùy chọn
+343	Tùy chọn
+344	Tiền vào
+345	Dòng tiền
+346	Tiền ra
+347	Tiền nhận được giữa các giờ đã chọn, tính theo thời điểm thanh toán.
+348	Màn hình: {width}×{height}
+349	Thao tác khác
+350	Tiền lẻ buổi sáng
+351	Chuyển
+352	Xuống
+353	Chuyển mặt hàng
+354	Chuyển mục đã chọn
+355	Chuyển mục đã chọn →
+356	Lên
+357	Đã chuyển
+358	Biến động
+359	Tên
+360	Cần nhập tên
+361	Cần xác minh
+362	Doanh thu thuần
+363	Danh mục mới
+364	Đơn giao mới
+365	Nhóm tùy chọn mới
+366	Biến động mới
+367	Sản phẩm mới
+368	Phiếu mua mới
+369	Đặt bàn mới
+370	Dòng mới cần tên, số lượng và giá
+371	Nhà cung cấp mới
+372	Tổng mới
+373	Tổng mới không được thấp hơn số đã trả
+374	Không
+375	Chưa có tài khoản. Tạo quầy thu, ngân hàng hoặc két bằng “Tài khoản mới”.
+376	Không có nhân viên đang làm
+377	Không có phiếu đang chạy
+378	Không tìm thấy khu vực
+379	Chưa có bản sao lưu
+380	Chưa có chiến dịch
+381	Không tìm thấy thiết bị — kiểm tra cáp, trình điều khiển và mạng
+382	Không có mục nào
+383	Không có địa điểm
+384	Không có mục phù hợp. Hãy thử từ khác.
+385	Chưa có tin nhắn. Hãy mô tả sự cố.
+386	Không có biến động
+387	Không có biến động trong kỳ này
+388	Chưa mở ngày kinh doanh
+389	Không có đơn đang mở
+390	Không có quyền tạo mặt hàng kho
+391	Không có quyền sửa công thức
+392	Không máy in nào ra giấy — kiểm tra cáp USB, nguồn điện và máy in mạng có cùng mạng không
+393	Chưa chọn máy in
+394	Không có sản phẩm
+395	Không phản hồi
+396	Không có kết quả
+397	Chưa có doanh thu. Bắt đầu ca từ sơ đồ sàn.
+398	Không tìm thấy mục nào
+399	Tài khoản này chưa được giao mục nào.
+400	Không có bàn phù hợp cho thao tác này
+401	Khu vực này không có bàn
+402	Không có thanh toán chưa xử lý
+403	Bình thường
+404	Chưa sẵn sàng chốt Z
+405	Chưa dùng
+406	Ghi chú
+407	Ghi chú / chứng từ
+408	Không có gì để chuyển
+409	Có khách
+410	Kích hoạt ngoại tuyến
+411	Lần đầu khởi động, nhập email và mật khẩu do superadmin cung cấp. Thao tác này kích hoạt giấy phép.
+412	Trên điện thoại: WhatsApp → Thiết bị đã liên kết → Liên kết thiết bị
+413	Chỉ các số này mới ra lệnh cho bot được. Số khác không được trả lời và bạn nhận thông báo. Số đã nhập cũng được thêm khi bấm Lưu.
+414	Đang mở
+415	Hóa đơn đang mở
+416	Mở nhật ký
+417	Mở nhật ký hoặc khởi động lại dịch vụ POS khi cần.
+418	Mở đơn
+419	Đơn đang mở
+420	Mở phần
+421	Mở quầy thu
+422	Mở chuyển khoản
+423	Số dư đầu kỳ
+424	Giờ mở cửa
+425	Tùy chọn
+426	Đơn hàng
+427	Đang gọi món
+428	Khác
+429	Ngôn ngữ khác / chi tiết
+430	PIN
+431	PIN (4 chữ số)
+432	Mã PIN
+433	Cần PIN
+434	Trang
+435	Đã trả
+436	Đơn đã trả
+437	Giấy đã ra
+438	Giấy phải 40–120 mm; kiểm tra DPI và số cột
+439	Khổ giấy
+440	Chiều rộng giấy
+441	Chiều rộng giấy (mm)
+442	Mật khẩu
+443	Thanh toán
+444	Thanh toán kết hợp
+445	Thanh toán ngay
+446	Thanh toán phần này
+447	Thanh toán
+448	Chứng từ thanh toán
+449	Phương thức thanh toán
+450	Không mở được màn hình thanh toán
+451	Con người và phục vụ
+452	Cuối kỳ
+453	Đầu kỳ
+454	Đã gửi báo cáo kỳ tới máy in
+455	Điện thoại
+456	Đã ẩn ảnh — thẻ hiển thị chữ
+457	Ảnh đã hiện lại
+458	Chọn kích thước cửa sổ và tỷ lệ giao diện cho màn hình nhỏ
+459	Vui lòng chờ và thử lại
+460	Cắm máy in phiếu qua USB rồi bấm vào đây — không cần biết model. Mỗi thiết bị tìm thấy in một trang thử ngắn, thiết bị nào ra giấy sẽ được chọn.
+461	Đang chế biến
+462	Tỷ lệ xem trước
+463	Giá
+464	Cần nhập giá
+465	In
+466	In phiếu
+467	Độ rộng in (điểm)
+468	Độ rộng in và số cột không vừa khổ giấy
+469	Đã in
+470	Máy in
+471	Đã chọn máy in: {name}
+472	Cài đặt máy in
+473	Đã lưu cài đặt máy in
+474	Thiết lập máy in
+475	Đã lưu đích máy in
+476	Máy in
+477	Đang in hóa đơn khách…
+478	Đang in phiếu…
+479	In hóa đơn hiện tại; bàn và đơn vẫn mở
+480	Sản phẩm
+481	Sản phẩm, mua hàng và đối tác
+482	Sản phẩm, công thức và tồn kho
+483	Mua và bán
+484	Đơn QR
+485	Đơn QR và 3D
+486	QR đã sẵn sàng — quét bằng điện thoại
+487	SL
+488	Đang chờ
+489	RESET
+490	Raster
+491	Sẵn sàng
+492	Sẵn sàng chốt Z
+493	Lý do
+494	Cần có lý do
+495	Phiếu
+496	Mật độ phiếu
+497	Tiêu đề phiếu và tài khoản
+498	Logo phiếu, giấy và QR
+499	Xem trước phiếu
+500	In phiếu thất bại — kiểm tra máy in
+501	Đã in phiếu
+502	Máy in phiếu
+503	Máy in phiếu và giấy
+504	Cài đặt phiếu
+505	Phiếu cần in
+506	Phiếu được in tự động qua ESC/POS sau khi thanh toán
+507	Lệnh gần đây
+508	Điện thoại người nhận (kèm mã quốc gia)
+509	Đối soát
+510	Đối soát
+511	Giảm chuyển động
+512	Làm mới danh sách
+513	Hoàn tiền
+514	Số tiền hoàn
+515	Đã hoàn tiền
+516	Hoàn tiền
+517	Ghi nhớ tôi
+518	Xóa
+519	Xóa số
+520	Xóa {name}?
+521	Đổi tên
+522	Đổi tên danh mục
+523	Chế độ in
+524	Báo cáo
+525	Báo cáo: báo cáo X, báo cáo Z (Z cần mã)
+526	Đã xuất yêu cầu
+527	Bắt buộc
+528	Đã đặt trước
+529	Đặt lại toàn bộ cơ sở dữ liệu
+530	Đặt lại dữ liệu vận hành. Không thể hoàn tác.
+531	Khởi động lại và cài đặt
+532	Khởi động lại lõi
+533	Nhà hàng
+534	POS nhà hàng
+535	Tài khoản nhà hàng
+536	Thông tin nhà hàng
+537	Đã lưu thông tin nhà hàng
+538	Tên nhà hàng
+539	Tên nhà hàng không được để trống
+540	Đăng nhập nhà hàng
+541	Nhà hàng, máy in và thiết bị
+542	Khôi phục
+543	Khôi phục xong — hãy khởi động lại ứng dụng
+544	Khôi phục từ bản sao lưu
+545	Thử lại
+546	Thử lại hoặc quay lại quản lý. Nếu vẫn lỗi, gửi nhật ký Chẩn đoán cho bộ phận hỗ trợ.
+547	Trả hàng
+548	Doanh thu, thanh toán và giám sát
+549	Vận hành nhà hàng thật dễ dàng
+550	KẾT QUẢ TÌM KIẾM
+551	CÁC MỤC
+552	MỤC ĐÃ CHỌN
+553	Lương
+554	Thu tiền bán hàng
+555	Thu tiền bán hàng hôm nay
+556	Bán hàng, hoàn tiền, chuyển khoản, lương và các khoản thu chi khác.
+557	Đơn mẫu · xem trước dễ đọc
+558	Lưu
+559	Lưu cài đặt WhatsApp
+560	Lưu tiền cọc
+561	Lưu cài đặt in
+562	Đã lưu, nhưng danh sách chưa làm mới được
+563	Đang lưu…
+564	Hãy quét QR trước — chưa liên kết thì không gửi gì
+565	Quét QR bằng điện thoại của bạn — bot sẽ hoạt động và báo cáo X/Z tự động gửi về WhatsApp. Mỗi nhà hàng liên kết số riêng tại đây.
+566	Định dạng: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Tỷ lệ màn hình
+568	Tìm kiếm
+569	Tìm lại
+570	Tự tìm khi in
+571	Tìm ghi chú, loại hoặc nhân viên
+572	Kết quả tìm kiếm
+573	Đang tìm…
+574	Chỗ ngồi
+575	Các mục
+576	Chọn
+577	Chọn danh mục
+578	Chọn tất cả
+579	Hãy chọn khu vực trước
+580	Chọn khu vực để sắp xếp lại bàn.
+581	Chọn ít nhất một mặt hàng
+582	Chọn nhân viên
+583	Chọn bàn đích
+584	Kỳ đã chọn
+585	Gửi
+586	Gửi WhatsApp khi có báo cáo X/Z
+587	Gửi tin nhắn thử
+588	Gửi xuống bếp
+589	Đang gửi…
+590	Đã gửi
+591	Cơ sở dữ liệu máy chủ
+592	Phí phục vụ
+593	Cài đặt
+594	Mục cài đặt
+595	Ca · X/Z
+596	Hiện QR WhatsApp
+597	Hiện QR mới (số khác)
+598	Hiện tất cả
+599	Hiện ảnh

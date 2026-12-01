@@ -1,0 +1,599 @@
+0	vybráno
+1	+ Přidat ze skladu
+2	+ Vytvořit menu
+3	+ Nová objednávka
+4	+ Podkategorie
+5	0 = automaticky (podle sloupců)
+6	0 = automaticky. Přesnou šířku tisku a DPI najdete ve specifikaci tiskárny.
+7	0 = automaticky; 26–32 pro čitelnost
+8	1. Zvolte, kde se tiskárna používá, a pak hledejte
+10	4místný kód
+11	: nová podkategorie
+12	Je k dispozici nová aktualizace — otevřete Nastavení
+13	Je nutný důvod
+14	Před přihlášením je nutná platná licence. E-mailový účet nese zkušební období; aktivační/API klíč nahradí konec zkoušky platností klíče.
+15	Přijato
+16	Přístup
+17	Je nutné oprávnění k přístupu
+18	Účet a údaje
+19	Účet a údaje restaurace
+20	Účet je dočasně zablokován
+21	Akce
+22	Akce selhala
+23	Akce
+24	Aktivovat
+25	Aktivovat tento terminál
+26	Aktivační klíč
+27	Aktivační klíč je povinný
+28	Aktivní
+29	Aktivní personál
+30	Přidat
+31	Přidat prostor
+32	Přidejte alespoň jeden způsob platby
+33	Přidávejte patra a stoly, přejmenujte je nebo odstraňte.
+34	Přidávejte jídla a nápoje, měňte ceny a připojujte možnosti.
+35	Přidat skupinu
+36	Přidat možnost
+37	Přidávejte nebo odebírejte číšníky. Data zůstávají v místní databázi tohoto počítače.
+38	Přidat zaměstnance
+39	Přidat stůl
+40	Přidat způsob platby
+41	Dodatečná záloha
+42	Adresa
+43	Úprava
+44	Správa
+45	PIN správce
+46	Jméno správce (záhlaví zprávy)
+47	Správa
+48	Správce
+49	Pokročilé (ruční cíl)
+50	Upozornění: napiš mi, když pokladna přejde do offline
+51	Všechny akce
+52	Všechny prostory
+53	Všechny pobočky
+54	Všechny pokladny
+55	Všechny typy
+56	Povolená čísla
+57	Částka
+58	Částka (₼)
+59	Částka je povinná
+60	Aktivační klíč nahradí zkušební období platností klíče.
+61	Konec před začátkem pokrývá noc (např. 22:00 – 02:00).
+62	Připojil se operátor.
+63	Jazyk aplikace, obrazovka a dotyk
+64	Služba aplikace
+65	Použít slevu
+66	Použít velikost
+67	Schváleno
+68	Název prostoru
+69	Prostory / patra
+70	Zeptejte se bota na čísla
+71	Dotázat terminál
+72	Asistent
+73	Audit
+74	Protokol auditu
+75	Auto
+76	Volný
+77	Dostupný zůstatek
+78	Volný stůl
+79	Průměrná účtenka
+80	Zpět
+81	Zpět do správy
+82	Server je nedostupný — čeká se na automatickou obnovu
+83	Záloha
+84	Záloha vytvořena
+85	Zálohy
+86	Vklad do banky
+87	Účet předán
+88	Účet vytištěn
+89	Účet rozdělen
+90	Překážky
+91	Adresa pobočky
+92	Kód pobočky
+93	Název pobočky
+94	Telefon pobočky
+95	Vydat
+96	Pracovní den
+97	Pracovní den uzavřen; účtenka Z odeslána, data zachována
+98	Po hodinách
+99	Soubor CSV uložen
+100	Spočítat
+101	Zrušit
+102	Karta
+103	Platby kartou dnes
+104	Pozor: takto lze ceny měnit přes WhatsApp. Každá změna vyžaduje kód a zapisuje se do historie cen.
+105	Košík
+106	Košík je prázdný
+107	Hotovost
+108	Pokladní účty
+109	Hotovost vložená mimo prodeje.
+110	Hotovost od majitele
+111	Vklad
+112	Pohyby peněz
+113	Výběr
+114	Vrácení v hotovosti
+115	Prodeje za hotové
+116	Vybraná hotovost, není to výdaj.
+117	Pokladna, doklady a přehledy
+118	Pokladní
+119	Sleva pokladního
+120	Kategorie
+121	Změnit
+122	Změnit polohu
+123	Změnit stav
+124	Změnit stůl
+125	Změnit obrazovku a jazyk
+126	Změny: cena a vyprodáno
+127	Vyhledat a nainstalovat novou verzi
+128	Zkontrolovat aktualizace
+129	Ověřit klíč
+130	Zkontrolujte nastavení tisku
+131	Zkontrolujte množství. Odpis nesmí překročit dostupnou zásobu.
+132	Kontrola zařízení…
+133	Hledání aktualizací…
+134	Vybrat
+135	Vyberte účet
+136	Vyberte svůj profil a začněte směnu.
+137	Zrušit slevu
+138	Vymazat hledání
+139	Zavřít
+140	Uzavřít Z
+141	Uzavřít objednávku
+142	Uzavře pracovní den a vynuluje zásuvku. Úplné snímky X/Z zůstávají v místní databázi.
+143	Uzavře den; historie zůstává v databázi
+144	Sbalit
+145	Sloupce
+146	Kompaktní
+147	Potvrdit
+148	Připojte tiskárnu a zvolte její účel
+149	Připojit zařízení
+150	Chyba připojení
+151	Zkopírováno na flash disk:
+152	Kopírovat na flash disk
+153	Seznam tiskáren nelze načíst
+154	Počet
+155	Hosté
+156	Vytvořit zálohu
+157	Vytvořit kampaň
+158	Měna
+159	Aktuální zůstatek
+160	Aktuální součet otevřených stolů
+161	Aktuální verze: {version}
+162	Vlastní velikost
+163	Vlastní velikost (mm)
+164	Účet pro hosta
+165	Účet vytištěn; objednávka zůstává otevřená
+166	E-mail zákazníka
+167	Denní správa
+168	Denní práce a nastavení aplikace
+169	Nebezpečná zóna
+170	Přehled
+171	Databáze vynulována — restartujte aplikaci
+172	Datum
+173	Datum / čas
+174	Denní tržba
+175	Splátka dluhu
+176	Zamítnuto
+177	Smazat
+178	Smazat provozovnu
+179	Smazat provozovnu? Nejprve přesuňte propojené pokladny a zásoby. Historie zůstane.
+180	Smazat vybrané
+181	Smazat pokladnu? Nejprve uzavřete směnu a převeďte zůstatek. Historie zůstane.
+182	Smazat tento prostor? Jeho stoly budou také archivovány.
+183	Smazat tuto kategorii?
+184	Smazat tuto provozovnu? Historie zůstane. Nejprve přesuňte propojené pokladny a zásoby.
+185	Smazat tento produkt?
+186	Smazat tento stůl?
+187	Smazáno
+188	Rozvoz
+189	Záloha
+190	Záloha musí být nula nebo více
+191	Záloha aktualizována
+192	Popište problém — podpora possistem odpoví. Stav této pokladny se odešle automaticky.
+193	Podrobnosti
+194	Nastavení zařízení a systému této pokladny — katalog, personál a přehledy jsou ve Správě.
+195	Zařízení, zabezpečení a předvolby
+196	Nalezená zařízení
+197	Diagnostika
+198	Sleva
+199	Sleva použita
+200	Sleva zrušena
+201	Obrazovka a jazyk
+202	Obrazovka a jazyk
+203	Nastavení obrazovky použito
+204	Velikost obrazovky
+205	Oprava dokladu
+206	Hotovo
+207	Stáhnout CSV
+208	Stáhnout a otevřít
+209	Stahování aktualizace
+210	Stahování… {percent}%
+211	Koncept
+212	Zásuvka
+213	K úhradě
+214	E-pokladna a bonusy
+215	Každý účet má vlastní stoly, ceny a přehledy X/Z. Odhlaste se zde, než se přihlásíte jako jiná restaurace.
+216	Upravit
+217	Upravit kategorie
+218	Upravit provozovnu
+219	Upravit produkt
+220	Upravit prostor
+221	E-mail
+222	Zaměstnanec
+223	Na každý řádek zadejte produkt, platné množství a cenu
+224	Zadejte důvod
+225	Zadejte platnou kladnou částku
+226	Zadejte platný cíl
+227	Zadejte telefon s předvolbou země
+228	Zadejte PIN
+229	Zadejte svůj osobní PIN.
+230	Entita
+231	Chyba
+232	Každá potřebná sekce je na jedno klepnutí.
+233	Vše pro vaše hosty
+234	Vše zapsané po této záloze bude zahozeno.
+235	Příklad: 994501234567 — bez úvodní nuly, bez +
+236	Očekávaná hotovost
+237	Výdaj
+238	Vypršelo
+239	Platí do
+240	Exportovat .cposreq
+241	Exportovat CSV
+242	Exportujte žádost .cposreq pro ovládací panel a pak importujte podepsaný soubor .cposlic.
+243	Méně sloupců = větší písmo (pro 80 mm doporučeno 40)
+244	Méně sloupců = větší písmo. Pro 80 mm se doporučuje 40.
+245	Čísla: stoly, tržby, stav, hledání produktu
+246	Soubor uložen
+247	Soubor uložen do:
+248	Finance
+249	Finance a přehledy
+250	Najít sekci
+251	Najít sekci…
+252	Najít tiskárnu
+253	Najít tiskárnu automaticky
+254	Plán sálu
+255	Výška písma (px)
+256	Šířka písma (px)
+257	Volný
+258	Od
+259	Úplné podrobnosti
+260	Celé jméno
+261	Celá obrazovka
+262	Dárkové kampaně
+263	Dárky
+264	Předáno majiteli
+265	Ke stolům
+266	Doba odkladu
+267	Hrubé tržby
+268	Host u stolu
+269	Služby pro hosty
+270	Hosté
+271	Kontrola stavu
+272	Výška (px)
+273	Nápověda
+274	Fotka skryta u {count} produktů
+275	Skrýt
+276	Skrýt všechny fotky
+277	Skrýt fotku
+278	Pozdržet
+279	Hodina
+280	Na kolik částí?
+281	Pokud bot neodpovídá, začněte zde.
+282	Pokud zvolená tiskárna neodpovídá, systém zkusí ostatní zařízení. Účtenky se tisknou, i když tiskárna změní USB port.
+283	Importovat .cposlic
+284	Neaktivní
+285	Nesprávný PIN
+286	Instalace
+287	Nainstalovaná verze
+288	Integrace
+289	Průběžná účtenka: hotovost / karta / celkem (zásuvka se nenuluje)
+290	Průběžný přehled od posledního Z. Tiskne hotovost, kartu a celkem. Nenuluje zásuvku.
+291	Neplatný e-mail nebo heslo
+292	Sklad a nákup
+293	Data skladu nelze načíst
+294	Položka vytvořena, ale chybí id
+295	Položky přesunuty
+296	Druh
+297	Kuchyně
+298	Kuchyňský displej
+299	Jazyk
+300	Jazyk a obrazovka
+301	Posledních 14 dní
+302	Poslední příchozí zpráva
+303	Poslední odchozí zpráva
+304	Režim rozmístění
+305	Nechat bota odpovídat na příkazy
+306	Licence
+307	ID licence
+308	Licence aktivována
+309	Propojit s menu
+310	Propojeno s menu
+311	Aktivní
+312	Živá podpora
+313	Načíst ze souboru (flash disk)
+314	Načítání dat…
+315	Načítání…
+316	Místní a bezpečný přístup k POS
+317	Provozovny
+318	Logo, QR a papír
+319	Logo, QR, záhlaví a rozvržení papíru
+320	Protokoly a služba POS
+321	SPRÁVA
+322	Spravujte tým, role a přístupová práva.
+323	Správa
+324	Stránky správy a přehledů
+325	Sekce správy
+326	Vedoucí
+327	PIN vedoucího / správce
+328	PIN vedoucího
+329	Označit jako schválené
+330	Označit jako zamítnuté
+331	Menu
+332	Menu a sklad
+333	Menu a kódy stolů
+334	Obsah menu
+335	Menu, kódy stolů a 3D modely
+336	Menu, tým a denní práce
+337	Sloučit
+338	Sloučit stoly
+339	Šablona zprávy
+340	Min. objednávka
+341	Smíšená platba
+342	Název možnosti
+343	Možnosti
+344	Příjmy
+345	Pohyby peněz
+346	Výdaje
+347	Peníze přijaté mezi zvolenými časy, podle času platby.
+348	Monitor: {width}×{height}
+349	Další akce
+350	Ranní drobné
+351	Přesunout
+352	Dolů
+353	Přesunout položky
+354	Přesunout vybrané
+355	Přesunout vybrané →
+356	Nahoru
+357	Přesunuto
+358	Pohyby
+359	Název
+360	Název je povinný
+361	Vyžaduje ověření
+362	Čisté tržby
+363	Nová kategorie
+364	Nový rozvoz
+365	Nová skupina možností
+366	Nový pohyb
+367	Nový produkt
+368	Nový nákup
+369	Nová rezervace
+370	Nové řádky potřebují název, množství a cenu
+371	Nový dodavatel
+372	Nový součet
+373	Nový součet nesmí být nižší než už zaplaceno
+374	Ne
+375	Zatím žádné účty. Vytvořte pokladnu, banku nebo trezor tlačítkem „Nový účet“.
+376	Žádný aktivní personál
+377	Žádné aktivní bony
+378	Nenalezeny žádné prostory
+379	Žádné zálohy
+380	Žádné kampaně
+381	Nenalezeno žádné zařízení — zkontrolujte kabel, ovladač a síť
+382	Žádné záznamy
+383	Bez provozovny
+384	Žádná odpovídající sekce. Zkuste jiné slovo.
+385	Zatím žádné zprávy. Popište problém.
+386	Žádné pohyby
+387	V tomto období žádné pohyby
+388	Žádný otevřený pracovní den
+389	Žádná otevřená objednávka
+390	Bez oprávnění vytvářet skladové položky
+391	Bez oprávnění upravovat receptury
+392	Žádná tiskárna nevydala papír — zkontrolujte USB kabel, napájení a zda je síťová tiskárna v této síti
+393	Není vybrána tiskárna
+394	Žádné produkty
+395	Bez odpovědi
+396	Žádné výsledky
+397	Zatím žádné prodeje. Začněte směnu z plánu sálu.
+398	Nenalezeny žádné sekce
+399	Tomuto účtu nejsou přiřazeny žádné sekce.
+400	Pro tuto operaci se nehodí žádný stůl
+401	V tomto prostoru nejsou stoly
+402	Žádné nevyřešené platby
+403	Normální
+404	Nepřipraveno na Z
+405	Zatím nepoužito
+406	Poznámka
+407	Poznámka / doklad
+408	Není co přesunout
+409	Obsazeno
+410	Offline aktivace
+411	Při prvním spuštění zadejte e-mail a heslo od superadmina. Tím se aktivuje licence.
+412	V telefonu: WhatsApp → Propojená zařízení → Propojit zařízení
+413	Pouze tato čísla mohou botovi zadávat příkazy. Ostatní nedostanou odpověď a vy dostanete upozornění. Zadané číslo se přidá i tlačítkem Uložit.
+414	Otevřeno
+415	Otevřený účet
+416	Otevřít protokoly
+417	Otevřete protokoly nebo podle potřeby restartujte službu POS.
+418	Otevřít objednávku
+419	Otevřené objednávky
+420	Otevřít část
+421	Otevřít pokladny
+422	Otevřít převod
+423	Počáteční zůstatek
+424	Otevírací doba
+425	Možnosti
+426	Objednávka
+427	Objednává se
+428	Jiné
+429	Další jazyky / podrobnosti
+430	PIN
+431	PIN (4 číslice)
+432	PIN kód
+433	Vyžadován PIN
+434	Strana
+435	Zaplaceno
+436	Zaplacené objednávky
+437	Papír vyjel
+438	Papír musí mít 40–120 mm; zkontrolujte DPI a sloupce
+439	Velikost papíru
+440	Šířka papíru
+441	Šířka papíru (mm)
+442	Heslo
+443	Zaplatit
+444	Zaplatit smíšeně
+445	Zaplatit nyní
+446	Zaplatit tuto část
+447	Platba
+448	Platební doklady
+449	Způsoby platby
+450	Obrazovku platby nelze otevřít
+451	Lidé a obsluha
+452	Konec období
+453	Začátek období
+454	Přehled za období odeslán do tiskárny
+455	Telefon
+456	Fotka skryta — karta zobrazuje text
+457	Fotka opět zobrazena
+458	Zvolte velikost okna a měřítko pro menší monitory
+459	Počkejte a zkuste to znovu
+460	Připojte tiskárnu účtenek přes USB a stiskněte zde — model znát nemusíte. Každé nalezené zařízení vytiskne krátkou zkoušku a vybere se to, které vydá papír.
+461	Připravuje se
+462	Měřítko náhledu
+463	Cena
+464	Cena je povinná
+465	Tisk
+466	Tisknout účtenku
+467	Šířka tisku (body)
+468	Šířka tisku a sloupce se nevejdou na papír
+469	Vytištěno
+470	Tiskárna
+471	Vybraná tiskárna: {name}
+472	Nastavení tiskárny
+473	Nastavení tiskárny uloženo
+474	Připojení tiskárny
+475	Cíl tiskárny uložen
+476	Tiskárny
+477	Tisk účtu…
+478	Tisk účtenky…
+479	Vytiskne aktuální účet; stůl a objednávka zůstávají otevřené
+480	Produkty
+481	Produkty, nákupy a partneři
+482	Produkty, receptury a zásoby
+483	Nákup a prodej
+484	QR objednávky
+485	QR objednávky a 3D
+486	QR připraven — naskenujte telefonem
+487	Množ.
+488	Ve frontě
+489	RESET
+490	Rastr
+491	Hotovo
+492	Připraveno na Z
+493	Důvod
+494	Důvod je povinný
+495	Účtenka
+496	Hustota účtenky
+497	Záhlaví účtenky a účet
+498	Logo účtenky, papír a QR
+499	Náhled účtenky
+500	Tisk účtenky selhal — zkontrolujte tiskárnu
+501	Účtenka vytištěna
+502	Tiskárna účtenek
+503	Tiskárna účtenek a papír
+504	Nastavení účtenky
+505	Účtenka k tisku
+506	Účtenky se po platbě tisknou automaticky přes ESC/POS
+507	Nedávné příkazy
+508	Telefon příjemce (s předvolbou)
+509	Odsouhlasit
+510	Odsouhlasení
+511	Omezit animace
+512	Obnovit seznam
+513	Vrácení
+514	Částka k vrácení
+515	Vráceno
+516	Vrácení
+517	Zapamatovat si mě
+518	Odebrat
+519	Odebrat číslo
+520	Odebrat {name}?
+521	Přejmenovat
+522	Přejmenovat kategorii
+523	Režim tisku
+524	Přehledy
+525	Přehledy: přehled X, přehled Z (Z vyžaduje kód)
+526	Žádost exportována
+527	Povinné
+528	Rezervováno
+529	Vynulovat celou databázi
+530	Vynuluje provozní data. Nelze vrátit zpět.
+531	Restartovat a nainstalovat
+532	Restartovat jádro
+533	Restaurace
+534	POS pro restaurace
+535	Účet restaurace
+536	Údaje restaurace
+537	Údaje restaurace uloženy
+538	Název restaurace
+539	Název restaurace nesmí být prázdný
+540	Přihlášení restaurace
+541	Restaurace, tiskárny a zařízení
+542	Obnovit
+543	Obnova dokončena — restartujte aplikaci
+544	Obnovit ze zálohy
+545	Zkusit znovu
+546	Zkuste to znovu nebo se vraťte do správy. Pokud to trvá, pošlete protokol Diagnostiky podpoře.
+547	Vratky
+548	Příjmy, platby a dohled
+549	Řiďte restauraci snadno
+550	VÝSLEDKY HLEDÁNÍ
+551	SEKCE
+552	VYBRANÁ SEKCE
+553	Mzda
+554	Příjem z prodeje
+555	Příjmy z prodejů dnes
+556	Prodeje, vrácení, převody, mzdy a další příjmy a výdaje.
+557	Ukázková objednávka · čitelný náhled
+558	Uložit
+559	Uložit nastavení WhatsApp
+560	Uložit zálohu
+561	Uložit nastavení tisku
+562	Uloženo, ale seznam se neobnovil
+563	Ukládání…
+564	Nejprve naskenujte QR — bez propojení se nic neodešle
+565	Naskenujte QR svým telefonem — bot se spustí a přehledy X/Z půjdou do WhatsAppu automaticky. Každá restaurace zde propojí své číslo.
+566	Schémata: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Měřítko obrazovky
+568	Hledat
+569	Hledat znovu
+570	Hledat automaticky při tisku
+571	Hledat poznámku, druh nebo zaměstnance
+572	Výsledky hledání
+573	Hledání…
+574	Místa
+575	Sekce
+576	Vybrat
+577	Vyberte kategorii
+578	Vybrat vše
+579	Nejprve vyberte prostor
+580	Vyberte prostor pro přeskupení stolů.
+581	Vyberte alespoň jednu položku
+582	Vyberte zaměstnance
+583	Vyberte cílový stůl
+584	Zvolené období
+585	Odeslat
+586	Posílat WhatsApp s přehledy X/Z
+587	Odeslat testovací zprávu
+588	Odeslat do kuchyně
+589	Odesílání…
+590	Odesláno
+591	Databáze serveru
+592	Obsluha
+593	Nastavení
+594	Sekce nastavení
+595	Směna · X/Z
+596	Zobrazit QR WhatsApp
+597	Zobrazit nový QR (jiné číslo)
+598	Zobrazit vše
+599	Zobrazit fotku

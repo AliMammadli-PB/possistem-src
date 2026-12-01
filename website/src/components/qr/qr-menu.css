@@ -231,3 +231,8 @@
 .qr-session-time{margin:12px 0;padding:10px 14px;border:1px solid #cbd8e8;border-radius:8px;background:#f1f6fd;color:#294e7c;font-size:13px;font-variant-numeric:tabular-nums}
 
 .qr-3d-link{min-width:48px;min-height:40px;border:1px solid var(--qr-rule)!important;border-radius:8px;color:var(--qr-accent)!important;font-weight:700!important;background:var(--qr-soft)!important}.qr-3d-entry{display:grid;gap:8px;margin-bottom:16px}.qr-3d-entry .qr-primary{min-height:48px;width:100%}.qr-3d-entry small{color:var(--qr-muted)}
+/* Table QR → "Hesabı ödə" (2026-11-22) */
+.qr-band-row{gap:10px;justify-content:space-between}
+.qr-pay-bill{flex:none;min-height:34px;margin:4px 0;padding:6px 14px;border-radius:999px;border:0;background:var(--qr-on-accent);color:var(--qr-accent);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.qr-pay-bill:disabled{opacity:.7;cursor:progress}
+.qr-pay-bill:focus-visible{outline:3px solid var(--qr-on-accent);outline-offset:2px}

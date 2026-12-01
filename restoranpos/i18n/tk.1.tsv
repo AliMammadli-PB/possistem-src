@@ -1,0 +1,599 @@
+0	saýlandy
+1	+ Ammardan goşmak
+2	+ Menýu döretmek
+3	+ Täze sargyt
+4	+ Içki kategoriýa
+5	0 = awtomatik (sütünler boýunça)
+6	0 = awtomatik. Takyk çap giňligini we DPI-ni printeriň häsiýetnamasyndan alyň.
+7	0 = awtomatik; okamak üçin 26–32
+8	1. Printeriň nirede ulanylýandygyny saýlaň, soň gözläň
+10	4 sanly kod
+11	: täze içki kategoriýa
+12	Täze täzelenme bar — Sazlamalary açyň
+13	Sebäp gerek
+14	Girmezden öň hereketdäki ygtyýarnama gerek. Email hasabyňyzda synag möhleti bar; işjeňleşdiriş/API açary synagyň soňuny açaryň möhleti bilen çalyşýar.
+15	Kabul edildi
+16	Giriş
+17	Giriş rugsady gerek
+18	Hasap we maglumatlar
+19	Hasap we restoranyň maglumatlary
+20	Hasap wagtlaýyn bloklandy
+21	Hereket
+22	Hereket ýerine ýetirilmedi
+23	Hereketler
+24	Işjeňleşdirmek
+25	Bu terminaly işjeňleşdirmek
+26	Işjeňleşdiriş açary
+27	Işjeňleşdiriş açary gerek
+28	Işjeň
+29	Işjeň işgärler
+30	Goşmak
+31	Zal goşmak
+32	Iň bolmanda bir töleg usulyny goşuň
+33	Gatlary we stollary goşuň, adyny üýtgediň ýa-da pozuň.
+34	Nahar we içgileri goşuň, bahalary üýtgediň we opsiýalary baglaň.
+35	Topar goşmak
+36	Opsiýa goşmak
+37	Ofisiantlary goşuň ýa-da aýyryň. Maglumatlar şu kompýuteriň ýerli bazasynda galýar.
+38	Işgär goşmak
+39	Stol goşmak
+40	Töleg usulyny goşmak
+41	Goşmaça depozit
+42	Salgy
+43	Düzediş
+44	Admin
+45	Admin PIN
+46	Adminiň ady (habaryň sözbaşysy)
+47	Dolandyryş
+48	Administrator
+49	Giňişleýin (el bilen salgy)
+50	Duýduryşlar: kassa oflaýn bolanda habar beriň
+51	Ähli hereketler
+52	Ähli zallar
+53	Ähli şahamçalar
+54	Ähli kassalar
+55	Ähli görnüşler
+56	Rugsat berlen belgiler
+57	Mukdar
+58	Mukdar (₼)
+59	Mukdar gerek
+60	Işjeňleşdiriş açary synag möhletini açaryň möhleti bilen çalyşýar.
+61	Başlangyçdan öň gutarmak gijäni öz içine alýar (mysal üçin 22:00 – 02:00).
+62	Operator goşuldy.
+63	Programmanyň dili, ekran we sensor
+64	Programma hyzmaty
+65	Arzanladyşy ulanmak
+66	Ölçegi ulanmak
+67	Tassyklandy
+68	Zalyň ady
+69	Zallar / gatlar
+70	Botdan sanlary soraň
+71	Terminaldan soramak
+72	Kömekçi
+73	Barlag
+74	Barlag žurnaly
+75	Awto
+76	Boş
+77	Elýeterli galyndy
+78	Boş stol
+79	Ortaça çek
+80	Yza
+81	Dolandyryşa gaýtmak
+82	Serwer elýeterli däl — awtomatik dikeldilmegine garaşylýar
+83	Ätiýaçlyk nusga
+84	Nusga döredildi
+85	Ätiýaçlyk nusgalar
+86	Banka tabşyrmak
+87	Hasap berildi
+88	Hasap çap edildi
+89	Hasap bölündi
+90	Päsgelçilikler
+91	Şahamçanyň salgysy
+92	Şahamçanyň kody
+93	Şahamçanyň ady
+94	Şahamçanyň telefony
+95	Bermek
+96	Iş güni
+97	Iş güni ýapyldy; Z çek iberildi, maglumatlar saklandy
+98	Sagat boýunça
+99	CSV faýl saklandy
+100	Hasaplamak
+101	Ýatyrmak
+102	Kart
+103	Şu gün kart bilen girdeji
+104	Seresap boluň: şeýlelikde bahalary WhatsApp arkaly üýtgedip bolýar. Her üýtgeşme kod soraýar we bahalaryň taryhyna ýazylýar.
+105	Sebet
+106	Sebet boş
+107	Nagt
+108	Kassa hasaplary
+109	Satuwdan daşary goýlan nagt.
+110	Eýesinden nagt
+111	Girdeji
+112	Pul hereketi
+113	Çykdajy
+114	Nagt yzyna gaýtarmalar
+115	Nagt satuwlar
+116	Alnan nagt, çykdajy däl.
+117	Kassa, resminamalar we hasabatlar
+118	Kassir
+119	Kassiriň arzanladyşy
+120	Kategoriýalar
+121	Üýtgetmek
+122	Ýerini üýtgetmek
+123	Ýagdaýyny üýtgetmek
+124	Stoly çalyşmak
+125	Ekrany we dili üýtgetmek
+126	Üýtgeşmeler: baha we gutarandygy
+127	Täze wersiýany barlap gurnamak
+128	Täzelenmeleri barlamak
+129	Açary barlamak
+130	Çap sazlamalaryny barlaň
+131	Mukdary barlaň. Ýitgi galyndydan köp bolup bilmez.
+132	Enjamlar barlanýar…
+133	Täzelenmeler gözlenýär…
+134	Saýlamak
+135	Hasaby saýlaň
+136	Smena başlamak üçin profiliňizi saýlaň.
+137	Arzanladyşy aýyrmak
+138	Gözlegi arassalamak
+139	Ýapmak
+140	Z ýapmak
+141	Sargydy ýapmak
+142	Iş gününi ýapýar we çekmäni nollaýar. Doly X/Z nusgalary ýerli bazada galýar.
+143	Güni ýapýar; taryh bazada galýar
+144	Ýygnamak
+145	Sütünler
+146	Ykjam
+147	Tassyklamak
+148	Printeri birikdiriň we wezipesini saýlaň
+149	Enjamlary birikdiriň
+150	Baglanyşyk ýalňyşlygy
+151	Fleşka göçürildi:
+152	Fleşka göçürmek
+153	Printerleriň sanawyny okap bolmady
+154	Sany
+155	Myhmanlar
+156	Nusga döretmek
+157	Aksiýa döretmek
+158	Pul birligi
+159	Häzirki galyndy
+160	Açyk stollaryň häzirki jemi
+161	Häzirki wersiýa: {version}
+162	Öz ölçegi
+163	Öz ölçegi (mm)
+164	Myhmanyň hasaby
+165	Hasap çap edildi; sargyt açyk galýar
+166	Müşderiniň emaili
+167	Gündelik dolandyryş
+168	Gündelik iş we programma sazlamalary
+169	Howply zona
+170	Panel
+171	Baza nollandy — programmany täzeden işlediň
+172	Sene
+173	Sene / wagt
+174	Günüň satuwy
+175	Bergi tölegi
+176	Ret edildi
+177	Pozmak
+178	Obýekti pozmak
+179	Obýekt pozulsynmy? Ilki bilen baglanyşykly kassalary we galyndyny göçüriň. Taryh saklanýar.
+180	Saýlananlary pozmak
+181	Kassa pozulsynmy? Ilki smenany ýapyň we galyndyny geçiriň. Taryh saklanýar.
+182	Bu zal pozulsynmy? Onuň stollary hem arhiwlener.
+183	Bu kategoriýa pozulsynmy?
+184	Bu obýekt pozulsynmy? Taryh saklanýar. Ilki bilen baglanyşykly kassalary we galyndyny göçüriň.
+185	Bu önüm pozulsynmy?
+186	Bu stol pozulsynmy?
+187	Pozuldy
+188	Eltip bermek
+189	Depozit
+190	Depozit nol ýa-da ondan köp bolmaly
+191	Depozit täzelendi
+192	Meseläni beýan ediň — possistem goldaw topary jogap berer. Bu kassanyň ýagdaýy awtomatik iberilýär.
+193	Jikme-jiklikler
+194	Bu kassanyň enjam we ulgam sazlamalary — katalog, işgärler we hasabatlar Admin bölüminde.
+195	Enjam, howpsuzlyk we sazlamalar
+196	Tapylan enjamlar
+197	Diagnostika
+198	Arzanladyş
+199	Arzanladyş ulanyldy
+200	Arzanladyş aýryldy
+201	Ekran we dil
+202	Ekran we dil
+203	Ekran sazlamalary ulanyldy
+204	Ekranyň ölçegi
+205	Resminamany düzetmek
+206	Taýýar
+207	CSV ýüklemek
+208	Ýükläp açmak
+209	Täzelenme ýüklenýär
+210	Ýüklenýär… {percent}%
+211	Garalama
+212	Çekme
+213	Tölenmeli
+214	E-kassa we bonus
+215	Her hasabyň öz stollary, bahalary we X/Z hasabatlary bar. Başga restoran hökmünde girmezden öň şu ýerden çykyň.
+216	Redaktirlemek
+217	Kategoriýalary redaktirlemek
+218	Obýekti redaktirlemek
+219	Önümi redaktirlemek
+220	Zaly redaktirlemek
+221	Email
+222	Işgär
+223	Her setire önüm, dogry mukdar we baha giriziň
+224	Sebäbini giriziň
+225	Dogry položitel mukdar giriziň
+226	Dogry salgy giriziň
+227	Telefony ýurt kody bilen giriziň
+228	PIN giriziň
+229	Şahsy PIN-iňizi giriziň.
+230	Obýekt
+231	Ýalňyşlyk
+232	Gerek bolan her bölüm bir basyşda.
+233	Myhmanlaryňyz üçin hemme zat
+234	Bu nusgadan soň ýazylan hemme zat aýrylar.
+235	Mysal: 994501234567 — başda nolsuz, + belgisiz
+236	Garaşylýan nagt
+237	Çykdajy
+238	Möhleti geçen
+239	Möhleti
+240	.cposreq eksport
+241	CSV eksport
+242	Dolandyryş paneli üçin .cposreq haýyşyny eksport ediň, soňra gol çekilen .cposlic faýlyny import ediň.
+243	Az sütün = uly harp (80 mm üçin 40 maslahat berilýär)
+244	Az sütün = uly harp. 80 mm üçin 40 maslahat berilýär.
+245	Sanlar: stollar, satuw, ýagdaý, önüm gözlemek
+246	Faýl saklandy
+247	Faýl saklandy:
+248	Maliýe
+249	Maliýe we hasabatlar
+250	Bölüm tapmak
+251	Bölüm tapmak…
+252	Printer tapmak
+253	Printeri awtomatik tapmak
+254	Zalyň meýilnamasy
+255	Şriftiň beýikligi (px)
+256	Şriftiň giňligi (px)
+257	Boş
+258	-dan
+259	Doly jikme-jiklik
+260	Doly ady
+261	Doly ekran
+262	Sowgat aksiýalary
+263	Sowgatlar
+264	Eýesine berildi
+265	Stollara geçmek
+266	Ýeňillik döwri
+267	Umumy satuw
+268	Myhman stolda
+269	Myhmanlara hyzmat
+270	Myhmanlar
+271	Ýagdaýy barlamak
+272	Beýiklik (px)
+273	Kömek
+274	Surat {count} önümde gizlendi
+275	Gizlemek
+276	Ähli suratlary gizlemek
+277	Suraty gizlemek
+278	Saklamak
+279	Sagat
+280	Näçe bölege?
+281	Bot jogap bermese, şu ýerden başlaň.
+282	Saýlanan printer jogap bermese, ulgam beýleki enjamlary synap görýär. Printer başga USB porta geçse-de çekler çap edilýär.
+283	.cposlic import
+284	Işjeň däl
+285	PIN nädogry
+286	Gurnamak
+287	Gurnalan wersiýa
+288	Integrasiýalar
+289	Aralyk çek: nagt / kart / jemi (çekme nollanmaýar)
+290	Soňky Z-den bäri aralyk hasabat. Nagdy, karty we jemi çap edýär. Çekmäni nollamaýar.
+291	Email ýa-da parol nädogry
+292	Ammar we satyn alyş
+293	Ammar maglumatlaryny ýükläp bolmady
+294	Önüm döredildi, ýöne id ýok
+295	Önümler göçürildi
+296	Görnüşi
+297	Aşhana
+298	Aşhana ekrany
+299	Dil
+300	Dil we ekran
+301	Soňky 14 gün
+302	Soňky gelen habar
+303	Soňky iberilen habar
+304	Ýerleşdiriş tertibi
+305	Bota buýruklara jogap bermäge rugsat bermek
+306	Ygtyýarnama
+307	Ygtyýarnama ID
+308	Ygtyýarnama işjeňleşdirildi
+309	Menýu bilen baglamak
+310	Menýu bilen baglandy
+311	Işjeň
+312	Göni goldaw
+313	Faýldan ýüklemek (fleşka)
+314	Maglumatlar ýüklenýär…
+315	Ýüklenýär…
+316	Ýerli we howpsuz POS girişi
+317	Obýektler
+318	Logotip, QR we kagyz
+319	Logotip, QR, sözbaşy we kagyzyň görnüşi
+320	Žurnallar we POS hyzmaty
+321	DOLANDYRYŞ
+322	Topary, wezipeleri we giriş hukuklaryny dolandyryň.
+323	Dolandyryş
+324	Dolandyryş we hasabat sahypalary
+325	Dolandyryş bölümleri
+326	Menejer
+327	Menejer / admin PIN
+328	Menejeriň PIN-i
+329	Tassyklandy diýip bellemek
+330	Ret edildi diýip bellemek
+331	Menýu
+332	Menýu we ammar
+333	Menýu we stol kodlary
+334	Menýunyň düzümi
+335	Menýu, stol kodlary we 3D modeller
+336	Menýu, topar we gündelik iş
+337	Birleşdirmek
+338	Stollary birleşdirmek
+339	Habar nusgasy
+340	Iň az sargyt
+341	Garyşyk töleg
+342	Opsiýanyň ady
+343	Opsiýalar
+344	Girdeji
+345	Pul hereketi
+346	Çykdajy
+347	Saýlanan sagatlaryň arasynda alnan pul, töleg wagty boýunça.
+348	Monitor: {width}×{height}
+349	Başga hereketler
+350	Irdenki ownuk pul
+351	Göçürmek
+352	Aşak
+353	Önümleri göçürmek
+354	Saýlananlary göçürmek
+355	Saýlananlary göçürmek →
+356	Ýokary
+357	Göçürildi
+358	Hereketler
+359	Ady
+360	Ady gerek
+361	Barlag gerek
+362	Arassa satuw
+363	Täze kategoriýa
+364	Täze eltip bermek
+365	Opsiýalaryň täze topary
+366	Täze hereket
+367	Täze önüm
+368	Täze satyn alyş
+369	Täze bron
+370	Täze setirlere at, mukdar we baha gerek
+371	Täze üpjün ediji
+372	Täze jemi
+373	Täze jemi eýýäm tölenenden az bolup bilmez
+374	Ýok
+375	Entek hasaplar ýok. «Täze hasap» arkaly kassa, bank ýa-da gazna dörediň.
+376	Işjeň işgär ýok
+377	Işjeň sargyt ýok
+378	Zallar tapylmady
+379	Nusgalar ýok
+380	Aksiýalar ýok
+381	Enjam tapylmady — kabeli, draýweri we tory barlaň
+382	Ýazgy ýok
+383	Obýektsiz
+384	Laýyk bölüm ýok. Başga söz synap görüň.
+385	Entek habar ýok. Meseläni beýan ediň.
+386	Hereket ýok
+387	Bu döwürde hereket ýok
+388	Açyk iş güni ýok
+389	Açyk sargyt ýok
+390	Ammar önümlerini döretmäge rugsat ýok
+391	Reseptleri redaktirlemäge rugsat ýok
+392	Hiç bir printer kagyz çykarmady — USB kabelini, toky we tor printeriniň şu torda bardygyny barlaň
+393	Printer saýlanmady
+394	Önüm ýok
+395	Jogap ýok
+396	Netije ýok
+397	Entek satuw ýok. Smenany zalyň meýilnamasyndan başlaň.
+398	Bölümler tapylmady
+399	Bu hasaba bölüm bellenmedi.
+400	Bu amal üçin laýyk stol ýok
+401	Bu zalda stol ýok
+402	Çözülmedik töleg ýok
+403	Adaty
+404	Z üçin taýýar däl
+405	Entek ulanylmadyk
+406	Bellik
+407	Bellik / resminama
+408	Göçürere zat ýok
+409	Eýeli
+410	Oflaýn işjeňleşdirmek
+411	Ilkinji gezek işledeniňizde superadminiň beren emailini we parolyny giriziň. Bu ygtyýarnamany işjeňleşdirýär.
+412	Telefonda: WhatsApp → Baglanyşykly enjamlar → Enjamy baglamak
+413	Bota diňe şu belgiler buýruk berip biler. Beýlekilere jogap berilmeýär, size bolsa habar gelýär. Ýazylan belgi Saklamak arkaly hem goşulýar.
+414	Açyk
+415	Açyk hasap
+416	Žurnallary açmak
+417	Žurnallary açyň ýa-da gerek bolsa POS hyzmatyny täzeden işlediň.
+418	Sargydy açmak
+419	Açyk sargytlar
+420	Bölegi açmak
+421	Kassalary açmak
+422	Geçirimi açmak
+423	Başlangyç galyndy
+424	Iş wagty
+425	Opsiýalar
+426	Sargyt
+427	Sargyt edilýär
+428	Başga
+429	Başga diller / jikme-jiklikler
+430	PIN
+431	PIN (4 san)
+432	PIN kod
+433	PIN gerek
+434	Sahypa
+435	Tölendi
+436	Tölenen sargytlar
+437	Kagyz çykdy
+438	Kagyz 40–120 mm bolmaly; DPI we sütünleri barlaň
+439	Kagyzyň ölçegi
+440	Kagyzyň giňligi
+441	Kagyzyň giňligi (mm)
+442	Parol
+443	Tölemek
+444	Garyşyk tölemek
+445	Häzir tölemek
+446	Şu bölegi tölemek
+447	Töleg
+448	Töleg resminamalary
+449	Töleg usullary
+450	Töleg ekranyny açyp bolmady
+451	Adamlar we hyzmat
+452	Döwrüň soňy
+453	Döwrüň başy
+454	Döwrüň hasabaty printere iberildi
+455	Telefon
+456	Surat gizlendi — kartda tekst
+457	Surat ýene görkezildi
+458	Kiçi monitorlar üçin penjiräniň ölçegini we masştaby saýlaň
+459	Garaşyň we gaýtadan synanyşyň
+460	Çek printerini USB arkaly birikdiriň we şu ýere basyň — modeli bilmek hökman däl. Tapylan her enjam gysga synag çap edýär we kagyz çykarany saýlanýar.
+461	Taýýarlanýar
+462	Öňünden görmegiň masştaby
+463	Baha
+464	Baha gerek
+465	Çap etmek
+466	Çeki çap etmek
+467	Çap giňligi (nokatlar)
+468	Çap giňligi we sütünler kagyza sygmaýar
+469	Çap edildi
+470	Printer
+471	Saýlanan printer: {name}
+472	Printer sazlamasy
+473	Printer sazlamalary saklandy
+474	Printeri birikdirmek
+475	Printeriň salgysy saklandy
+476	Printerler
+477	Hasap çap edilýär…
+478	Çek çap edilýär…
+479	Häzirki hasaby çap edýär; stol we sargyt açyk galýar
+480	Önümler
+481	Önümler, satyn alyş we hyzmatdaşlar
+482	Önümler, reseptler we galyndy
+483	Satyn alyş we satuw
+484	QR sargytlar
+485	QR sargytlar we 3D
+486	QR taýýar — telefon bilen skanirläň
+487	Sany
+488	Nobatda
+489	RESET
+490	Rastr
+491	Taýýar
+492	Z üçin taýýar
+493	Sebäp
+494	Sebäp gerek
+495	Çek
+496	Çekiň dykyzlygy
+497	Çekiň sözbaşysy we hasap
+498	Çekiň logotipi, kagyz we QR
+499	Çeki öňünden görmek
+500	Çek çap edilmedi — printeri barlaň
+501	Çek çap edildi
+502	Çek printeri
+503	Çek printeri we kagyz
+504	Çek sazlamalary
+505	Çap ediljek çek
+506	Tölegden soň çekler ESC/POS arkaly awtomatik çap edilýär
+507	Soňky buýruklar
+508	Alyjynyň telefony (ýurt kody bilen)
+509	Deňeşdirmek
+510	Deňeşdirme
+511	Animasiýany azaltmak
+512	Sanawy täzelemek
+513	Yzyna gaýtarmak
+514	Gaýtarylýan mukdar
+515	Gaýtaryldy
+516	Gaýtarmalar
+517	Meni ýatda sakla
+518	Aýyrmak
+519	Belgini aýyrmak
+520	{name} aýrylsynmy?
+521	Adyny üýtgetmek
+522	Kategoriýanyň adyny üýtgetmek
+523	Çap tertibi
+524	Hasabatlar
+525	Hasabatlar: X hasabat, Z hasabat (Z kod soraýar)
+526	Haýyş eksport edildi
+527	Hökmany
+528	Bronlanan
+529	Tutuş bazany nollamak
+530	Iş maglumatlaryny nollaýar. Yzyna gaýtaryp bolmaýar.
+531	Täzeden işletmek we gurnamak
+532	Özegi täzeden işletmek
+533	Restoran
+534	Restoran POS
+535	Restoranyň hasaby
+536	Restoranyň maglumatlary
+537	Restoranyň maglumatlary saklandy
+538	Restoranyň ady
+539	Restoranyň ady boş bolup bilmez
+540	Restorana girmek
+541	Restoran, printerler we enjamlar
+542	Dikeltmek
+543	Dikeltmek tamamlandy — programmany täzeden işlediň
+544	Nusgadan dikeltmek
+545	Gaýtalamak
+546	Gaýtalaň ýa-da dolandyryşa gaýdyň. Dowam etse, Diagnostika žurnalyny goldaw toparyna iberiň.
+547	Gaýtarmalar
+548	Girdeji, tölegler we gözegçilik
+549	Restorany aňsat dolandyryň
+550	GÖZLEG NETIJELERI
+551	BÖLÜMLER
+552	SAÝLANAN BÖLÜM
+553	Aýlyk
+554	Satuwdan girdeji
+555	Şu günki satuwdan girdeji
+556	Satuwlar, gaýtarmalar, geçirimler, aýlyklar we beýleki girdeji-çykdajylar.
+557	Nusga sargyt · amatly görnüş
+558	Saklamak
+559	WhatsApp sazlamalaryny saklamak
+560	Depoziti saklamak
+561	Çap sazlamalaryny saklamak
+562	Saklandy, ýöne sanaw täzelenmedi
+563	Saklanýar…
+564	Ilki QR-y skanirläň — baglanyşyksyz hiç zat iberilmeýär
+565	QR-y öz telefonyňyz bilen skanirläň — bot işläp başlaýar we X/Z hasabatlary WhatsApp-a awtomatik iberilýär. Her restoran şu ýerde öz belgisini baglaýar.
+566	Shemalar: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Ekranyň masştaby
+568	Gözlemek
+569	Gaýtadan gözlemek
+570	Çap edilende awtomatik gözlemek
+571	Gözleg: bellik, görnüş ýa-da işgär
+572	Gözleg netijeleri
+573	Gözlenýär…
+574	Orunlar
+575	Bölümler
+576	Saýlamak
+577	Kategoriýa saýlaň
+578	Hemmesini saýlamak
+579	Ilki zaly saýlaň
+580	Stollary täzeden ýerleşdirmek üçin zaly saýlaň.
+581	Iň bolmanda bir önüm saýlaň
+582	Işgäri saýlaň
+583	Maksat stoly saýlaň
+584	Saýlanan döwür
+585	Ibermek
+586	X/Z hasabatlarynda WhatsApp ibermek
+587	Synag habaryny ibermek
+588	Aşhana ibermek
+589	Iberilýär…
+590	Iberildi
+591	Serweriň bazasy
+592	Hyzmat
+593	Sazlamalar
+594	Sazlamalar bölümi
+595	Smena · X/Z
+596	WhatsApp QR görkezmek
+597	Täze QR görkezmek (başga belgi)
+598	Hemmesini görkezmek
+599	Suraty görkezmek

@@ -61,7 +61,7 @@ void verifyAssistantTable(Context& ctx, const Json& expected) {
         require(expected.contains(field), "Masa planı natamamdır");
         if (expected[field] != current[field]) throw PosError(std::string(protocol::err::kConflict), "Masa dəyişib. Planı yenidən təsdiqləyin.");
     }
-    require(current["areaId"] != "area-delivery", "Çatdırılma hesabı masa planından silinə bilməz");
+    require(current["areaId"] != "area-delivery" && current["areaId"] != "area-takeaway", "Çatdırılma və paket hesabı masa planından silinə bilməz");
     auto open = ctx.db().prepare("SELECT COUNT(*) FROM orders WHERE table_id = :id AND status IN ('draft','open','sent','partially_paid')");
     open.bind(":id", id);
     if (open.step() && open.columnInt(0) > 0) throw PosError(std::string(protocol::err::kConflict), "Masanın açıq hesabı var. Əvvəl hesabı bağlayın.");
@@ -800,7 +800,7 @@ void registerTables(const ContextPtr& ctx) {
                 require(request.payload.contains("assistantExpected"), "Masa planı tələb olunur");
                 verifyAssistantTable(*ctx, request.payload["assistantExpected"]);
                 require(request.payload["assistantExpected"]["id"] == id, "Masa planı uyğun deyil");
-                require(areaId != "area-delivery" && seats <= 100 && label.size() <= 240, "Masa məlumatı düzgün deyil");
+                require(areaId != "area-delivery" && areaId != "area-takeaway" && seats <= 100 && label.size() <= 240, "Masa məlumatı düzgün deyil");
                 auto duplicate = ctx->db().prepare("SELECT id FROM restaurant_tables WHERE active = 1 AND area_id = :area AND label = :label COLLATE NOCASE AND id <> :id");
                 duplicate.bind(":area", areaId).bind(":label", label).bind(":id", id);
                 if (duplicate.step()) throw PosError(std::string(protocol::err::kConflict), "Bu zalda eyni adlı masa var.");

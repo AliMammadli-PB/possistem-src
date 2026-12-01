@@ -1,0 +1,396 @@
+1600	Choose a PNG, JPEG or WebP image.
+1601	Choose a PNG, JPEG or WebP image.
+1602	No answer from the POS:
+1603	Could not reach the POS. Check again.
+1604	Forwarded from the POS assistant\n
+1605	Refresh the POS menu
+1606	Refresh the POS menu
+1607	POS data could not be loaded.
+1608	POS data could not be loaded. Check again.
+1609	POS core
+1611	Pack size (0 = none)
+1612	Currency display
+1613	Choose a partner
+1614	Partner added
+1615	Edit the partner
+1616	Printer settings
+1617	Printer settings cannot be changed in this app.
+1618	Fully close and reopen NEWEST to connect the printer.
+1619	No answer from the printer. Check the queue in Settings → Printer; I will not retry automatically.
+1620	Printer details could not be loaded.
+1621	The printer list could not be loaded.
+1622	The printer list is not valid
+1623	The printer list could not be read
+1624	The printer test is not available in this app.
+1625	The printer test needs printer management and print permission.
+1626	No printer found. Plug in the cable and search again by USB or LAN, or type the address.
+1627	Printer assignments could not be loaded
+1628	The printer is restarting, wait up to 30 seconds…
+1629	The printer operation failed
+1630	Set up printers, reprint and cancel jobs
+1631	Printer name
+1632	Choose the printer’s name and address
+1633	Printers could not be loaded
+1634	Loading printers…
+1635	Application version
+1636	Which till the money goes into
+1637	Choose the till / treasury the money goes into
+1638	The QR link could not be saved
+1639	The QR service could not open
+1640	Pay by QR
+1641	QR payment is on
+1642	Stop the QR lock
+1643	Change the QR codes
+1644	Change the QR codes
+1645	The QR link was not saved
+1646	QR menu updated
+1647	QR menu updated
+1648	QR menu published
+1649	The QR service did not open
+1650	QR payment
+1651	QR payment (Epoint)
+1652	QR payment did not open.
+1653	Stop QR payment
+1654	Turn off the switch above to hide the QR. If the link is empty there is no QR; the link is not printed as text.
+1655	Turn off the switch above to hide the QR. If the link is empty there is no QR; the link is not printed as text.
+1656	Invoice
+1657	Invoice
+1658	Invoice / name / note
+1659	Invoice corrected
+1660	Invoice deleted
+1661	Invoices
+1662	Invoices are not available in this app.
+1663	Cancel the invoice
+1664	Choose the invoice
+1665	Invoice total
+1666	More than the amount left to refund
+1667	The rest
+1668	Enter the reason for the stock correction.
+1669	The stock has changed. Build a new plan.
+1670	Stock × purchase price
+1671	Stock × sale price
+1672	Balance to pay
+1673	Balance:
+1674	Stock
+1675	Stock and item movements
+1676	Track stock and item movements
+1677	Enter a valid stock amount: e.g. 12 or 1,250.
+1678	Correct stock, record loss and waste
+1679	Choose a store to see the stock.
+1680	An image with a black background prints as a black block. Choose a logo with a transparent or white background.
+1681	Draft purchases
+1682	Added to the draft
+1683	Mixed
+1684	Return / write-off
+1685	The return failed
+1686	The return slip was not printed
+1687	Return — invoice
+1688	Choose the amount to refund
+1689	To refund:
+1690	Enter the returned item and quantity
+1691	Choose the returned product or amount
+1692	Returned
+1693	Returned — the amount was removed from the debt
+1694	Returned:
+1695	Returned
+1696	Correct the gain document
+1697	Gain recorded
+1698	Write the note
+1699	Partial receipt
+1700	Price (₼)
+1701	Price (₼, empty = last purchase)
+1702	Price changed (this bill only)
+1703	Reason for the price change
+1704	Price change
+1705	Price difference
+1706	Price: total
+1707	Enter a valid price
+1708	Change the price manually
+1709	Ingredient without a price
+1710	The guest pays the bill by phone (Epoint)
+1711	Plan guest arrivals and track reservations.
+1712	Not connected
+1713	Manage the schedule
+1714	View the schedule
+1715	Enter the group name and each product’s size.
+1716	Short description
+1717	Received
+1718	Received — added to stock
+1719	Received
+1720	Enter the quantity to receive
+1721	Receiving till
+1722	Receive
+1723	Receipt code
+1724	Enter the receipt code
+1725	Print the receipt
+1726	Hookah
+1727	Export the report data to a file.
+1728	Edit
+1729	The edit was not confirmed. Check the card before trying again.
+1730	Recipe saved
+1731	Type the recipe name
+1732	Recipes
+1733	View the recipe
+1734	The image must be smaller than 8 MB.
+1735	The image dimensions are too large.
+1736	The image could not be read.
+1737	Remove the image
+1738	The restaurant name, address, phone and opening hours appear at the top of the receipt.
+1739	Restaurant, display and printer
+1740	Restaurant, printer, receipt and system
+1741	Create, move and cancel reservations
+1742	Reservation created
+1743	Manage reservations
+1744	Recipe cost
+1745	A role name is required
+1746	No role selected
+1747	Roles and permissions
+1748	Create roles and grant permissions
+1749	Roles and permissions
+1750	Loading roles…
+1751	Role name
+1752	Rejected
+1753	Rejected (
+1754	Rejected
+1755	Reject
+1756	Shelf
+1757	Colour
+1758	Sold, revenue and profit are for the selected period
+1759	Sold
+1760	Sold (₼)
+1761	Sold:
+1762	Characters per line
+1763	Sale
+1764	Sale #
+1765	Sale (₼)
+1766	Sale details / edit
+1767	Sale corrected
+1768	Sale value
+1769	The sales report could not be loaded correctly.
+1770	Sales category
+1771	By points of sale
+1772	Point of sale (computer)
+1773	Sales invoices
+1774	Sales invoices — location, till, waiter, discount, debt; returns and reports.
+1775	Sales invoices, returns, reports
+1776	Sales invoices, returns and the sales report
+1777	Sale price (₼)
+1778	Enter a sale price above 0 ₼.
+1779	Reset the sales counts? Recipes and stock do not change.
+1780	Sale deleted
+1781	Sales and business day reports
+1782	Sales and operations reports
+1783	No sales
+1784	Sales − purchases
+1785	Edit the sale
+1786	Name shown at sale
+1787	Show at sale
+1788	Enter a sale price to show it at sale
+1789	At sale «1 portion / Half portion» is offered. Half the recipe is taken from stock.
+1790	Profit from sales
+1791	Profit from sales (₼)
+1792	Sales
+1793	View sales
+1794	Delete a sale
+1795	Find the sale and refund it
+1796	Sale details / edit
+1797	Not saved
+1798	Saved · type a new one to change it
+1799	Saved
+1800	Continue counting
+1801	Pay on the website
+1802	Counted
+1803	Reset items that were not counted (old balances are cleared)
+1804	Reset items not counted
+1805	Not counted
+1806	Counted
+1807	Counting
+1808	Stock count
+1809	The count was loaded into stock
+1810	Run and finish a stock count
+1811	Cancel the count? Stock is not touched.
+1812	Count document
+1813	Select Till and selected dishes, then check Döner. Customer and preparation tickets use the same device, separately.
+1814	The server asked for an operation that does not match.
+1815	The copy on the server is damaged. Write to support.
+1816	Copies on the server
+1817	No confirmation from the server. Check the internet.
+1818	Check on the server
+1819	No connection to the server. Check again.
+1820	Could not connect to the server.
+1821	Selected dishes — döner, bar, etc.
+1822	Selected
+1823	The selected products will move to this category.
+1824	The selected printer no longer exists. Choose again.
+1825	Selected dishes — döner, bar, etc.
+1826	The selected hall no longer exists.
+1828	Add the selected (
+1829	Take payment for the selected
+1830	The order did not open
+1831	The order is late
+1832	The order was added to the bill. Do not forget to send it to the kitchen.
+1833	Order rules
+1834	Order price
+1835	Change order statuses
+1836	Prepare an order suggestion
+1838	Create an order
+1839	The order did not load
+1840	Change a product’s price in the order
+1841	Stop the order
+1842	Give the order to the courier and move its status on
+1843	Move the order
+1844	Cancel the order
+1845	Cancel the order or a product in it
+1846	Orders
+1847	Orders and couriers
+1848	Orders and their history
+1849	Track order delivery and couriers.
+1850	View orders
+1851	Apply a discount to the order
+1852	Check the result of the deletion in Table management. The operation will not be retried automatically.
+1853	The deletion plan is not valid.
+1854	Enter the reason for deletion
+1855	Quantity removed
+1856	Deleted ones too
+1858	The order was added to the bill. Do not forget to send it to the kitchen.
+1859	Stop the order
+1860	System diagnostics
+1861	System and restaurant settings
+1862	Pay on the website
+1863	A black background prints as a black block on the receipt. Choose a logo with a transparent or white background.
+1864	List
+1865	Search the list: name / barcode
+1866	Scan with a scanner · automatic if left empty
+1867	Last purchase price
+1868	Cost of the last purchase (with extra costs)
+1869	The last cloud backup failed. The previous successful copy is kept.
+1870	Last update:
+1871	Expiry
+1872	The last copy was checked and stored on the server.
+1873	Last price
+1874	Delete the last digit
+1875	Recent sales
+1876	Last error
+1877	Last update:
+1878	Last exit code
+1879	The default PIN is not safe. Enter a new 4-digit PIN
+1880	Apply static IP and gateway
+1881	Stock correction and write-off
+1882	Stock balance and product movements
+1883	View stock balance
+1884	Track stock, add products and manage movements.
+1885	The chat was not saved.
+1886	Turned off
+1887	Off
+1888	Reset
+1889	Reset and exit
+1890	Since the reset
+1891	Reset done
+1892	Sort:
+1893	Reason *
+1894	Enter the reason
+1895	Wrong answer
+1896	Wrong order
+1897	Entered by mistake
+1898	Permissions
+1899	Permissions saved — staff get them at their next sign-in
+1900	Document
+1901	No rows
+1902	Characters per line
+1903	Full cloud backup
+1904	Fully returned
+1905	Full payment
+1906	Completeness
+1907	Not found
+1908	Choose a date
+1909	Date corrected — the batch is back in use
+1910	Choose a date
+1911	Date and time
+1912	Choose the date
+1913	Dessert
+1914	Supplier, employee, customer
+1915	Sign in again
+1916	Export for the terminal (TXT)
+1917	Load from the terminal / a file
+1918	Delivery fee:
+1919	Edit the delivery
+1920	Test page sent
+1921	The test page could not be sent:
+1922	Total changed:
+1923	Change the total amount
+1924	The transfer failed
+1925	Enter a valid amount
+1926	Enter a valid amount
+1927	All devices were tried. If the printer is on the network, type its address.
+1928	All dishes — main kitchen
+1929	All payments
+1930	Turkish
+1931	Supply
+1932	Supplier
+1933	To the supplier’s account
+1934	Supplier and purchase order
+1935	Choose a supplier and items
+1936	Create suppliers, edit purchase orders
+1937	No suppliers
+1938	Supplier terms
+1939	Supplier, employee, customer — debt and payment
+1940	Suppliers and purchasing
+1941	Suppliers and purchases
+1942	Suppliers and customers
+1943	Suppliers and customers — debts in one place.
+1944	View suppliers
+1945	Debt to suppliers
+1946	What we owe suppliers
+1947	Choose the supplier
+1948	Choose the supplier or type its name
+1949	Supplier code
+1950	Payment to the supplier
+1951	Suppliers
+1952	Safe mode
+1953	Suggestion
+1954	If required
+1955	Repair
+1956	Clear
+1957	Settings
+1958	Search ingredients
+1959	Ingredients, portions and cost
+1960	Export to the scale
+1961	On confirmation the items enter stock,
+1962	Confirm
+1963	Confirm and receive
+1964	Confirm: the printer connection will be updated
+1965	Confirm: the old codes will stop working
+1966	Confirmed — it became an order
+1967	Description
+1968	No printer found on USB.
+1969	No printer found on USB.
+1970	Search USB again
+1971	Unit price (₼)
+1972	Currency display
+1973	Variant price
+1974	Default gateway
+1975	The time is wrong
+1976	Expired
+1977	Expired
+1978	Expired (
+1979	Expired (to discard)
+1980	Expired, written off
+1981	On time
+1982	Export the data to a file
+1983	Database
+1984	Or an amount (if no product is chosen)
+1985	Or by amount (₼)
+1986	Role
+1987	A role’s permissions are set on the «Permissions» tab.
+1988	Status
+1989	The Windows firewall blocks the printer’s answer. Press “Allow (Administrator)” and answer “Yes” to Windows.
+1990	X report
+1991	The X report could not be taken.
+1992	The X report is not available in this app.
+1993	An ingredient or unit has changed. Check the costing again.
+1994	Type the ingredient name
+1995	Xprinter not found. Check that the printer’s Ethernet cable is connected to this computer’s router.
+1996	Xprinter not found. Check that the printer’s Ethernet cable is connected to this computer’s router.
+1997	Xprinter — IP and gateway
+1998	Xprinter — IP and gateway
+1999	Expense / till

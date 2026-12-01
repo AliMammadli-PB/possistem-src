@@ -1,0 +1,3727 @@
+0	 selectat
+1	+ Adaugă din stoc
+2	+ Creează meniu
+3	+ Comandă nouă
+4	+ Subcategorie
+5	0 = automat (după coloane)
+6	0 = automat. Folosiți specificațiile imprimantei pentru lățimea și DPI exacte.
+7	0 = automat; 26–32 pentru lizibilitate
+8	1. Alegeți unde se folosește imprimanta, apoi căutați
+9	32.00 AZN
+10	Cod din 4 cifre
+11	: subcategorie nouă
+12	Este disponibilă o actualizare nouă — deschideți Setări
+13	Este necesar un motiv
+14	Înainte de autentificare este nevoie de o licență validă. Contul de e-mail are perioada de probă; o cheie de activare/API înlocuiește sfârșitul probei cu valabilitatea cheii.
+15	Acceptat
+16	Acces
+17	Este necesară permisiunea de acces
+18	Cont și detalii
+19	Cont și datele restaurantului
+20	Cont blocat temporar
+21	Acțiune
+22	Acțiunea a eșuat
+23	Acțiuni
+24	Activează
+25	Activează acest terminal
+26	Cheie de activare
+27	Cheia de activare este obligatorie
+28	Activ
+29	Personal activ
+30	Adaugă
+31	Adaugă zonă
+32	Adăugați cel puțin o metodă de plată
+33	Adăugați etaje și mese, redenumiți-le sau ștergeți-le.
+34	Adăugați mâncăruri și băuturi, modificați prețuri și atașați opțiuni.
+35	Adaugă grup
+36	Adaugă opțiune
+37	Adăugați sau eliminați ospătari. Datele rămân în baza locală a acestui calculator.
+38	Adaugă angajat
+39	Adaugă masă
+40	Adaugă metodă de plată
+41	Depozit suplimentar
+42	Adresă
+43	Ajustare
+44	Admin
+45	PIN administrator
+46	Nume admin (antetul mesajului)
+47	Administrare
+48	Administrator
+49	Avansat (țintă manuală)
+50	Alerte: anunță-mă când casa trece offline
+51	Toate acțiunile
+52	Toate zonele
+53	Toate filialele
+54	Toate casele
+55	Toate tipurile
+56	Numere permise
+57	Sumă
+58	Sumă (₼)
+59	Suma este obligatorie
+60	O cheie de activare înlocuiește perioada de probă cu expirarea cheii.
+61	Un sfârșit înaintea începutului acoperă noaptea (ex. 22:00 – 02:00).
+62	Un operator s-a alăturat.
+63	Limba aplicației, ecran și atingere
+64	Serviciul aplicației
+65	Aplică reducerea
+66	Aplică dimensiunea
+67	Aprobat
+68	Numele zonei
+69	Zone / etaje
+70	Cereți cifre botului
+71	Interoghează terminalul
+72	Asistent
+73	Audit
+74	Jurnal de audit
+75	Auto
+76	Liber
+77	Sold disponibil
+78	Masă liberă
+79	Bon mediu
+80	Înapoi
+81	Înapoi la administrare
+82	Server indisponibil — se așteaptă recuperarea automată
+83	Copie de rezervă
+84	Copie creată
+85	Copii de rezervă
+86	Depunere la bancă
+87	Nota predată
+88	Nota tipărită
+89	Nota împărțită
+90	Blocaje
+91	Adresa filialei
+92	Codul filialei
+93	Numele filialei
+94	Telefonul filialei
+95	Servit
+96	Zi de lucru
+97	Zi închisă; bon Z trimis, datele păstrate
+98	Pe oră
+99	Fișier CSV salvat
+100	Calculează
+101	Anulează
+102	Card
+103	Încasări cu cardul azi
+104	Atenție: astfel prețurile pot fi schimbate prin WhatsApp. Fiecare schimbare cere un cod și intră în istoricul prețurilor.
+105	Coș
+106	Coșul este gol
+107	Numerar
+108	Conturi de casă
+109	Numerar adăugat în afara vânzărilor.
+110	Numerar de la proprietar
+111	Intrare numerar
+112	Mișcări de bani
+113	Ieșire numerar
+114	Rambursări în numerar
+115	Vânzări în numerar
+116	Numerar retras, nu este o cheltuială.
+117	Casă, documente și rapoarte
+118	Casier
+119	Reducerea casierului
+120	Categorii
+121	Schimbă
+122	Schimbă poziția
+123	Schimbă starea
+124	Schimbă masa
+125	Schimbă ecranul și limba
+126	Modificări: preț și stoc epuizat
+127	Caută și instalează o versiune nouă
+128	Caută actualizări
+129	Verifică cheia
+130	Verificați setările de tipărire
+131	Verificați cantitatea. Pierderea nu poate depăși stocul disponibil.
+132	Se verifică dispozitivele…
+133	Se caută actualizări…
+134	Alege
+135	Alegeți contul
+136	Alegeți profilul pentru a începe tura.
+137	Elimină reducerea
+138	Șterge căutarea
+139	Închide
+140	Închide Z
+141	Închide comanda
+142	Închide ziua de lucru și resetează sertarul. Instantaneele X/Z complete rămân în baza locală.
+143	Închide ziua; istoricul rămâne în bază
+144	Restrânge
+145	Coloane
+146	Compact
+147	Confirmă
+148	Conectați o imprimantă și alegeți-i rolul
+149	Conectați dispozitive
+150	Eroare de conexiune
+151	Copiat pe stick: 
+152	Copiază pe stick
+153	Lista imprimantelor nu a putut fi citită
+154	Număr
+155	Persoane
+156	Creează copie
+157	Creează campanie
+158	Monedă
+159	Sold curent
+160	Totalul curent al meselor deschise
+161	Versiunea curentă: {version}
+162	Dimensiune proprie
+163	Dimensiune proprie (mm)
+164	Nota clientului
+165	Nota tipărită; comanda rămâne deschisă
+166	E-mailul clientului
+167	Administrare zilnică
+168	Lucru zilnic și setările aplicației
+169	Zonă periculoasă
+170	Tablou de bord
+171	Baza resetată — reporniți aplicația
+172	Dată
+173	Dată / oră
+174	Vânzări zilnice
+175	Plată datorie
+176	Respins
+177	Șterge
+178	Șterge locația
+179	Ștergeți locația? Mutați mai întâi casele și stocul asociate. Istoricul se păstrează.
+180	Șterge selecția
+181	Ștergeți casa? Închideți mai întâi tura și transferați soldul. Istoricul se păstrează.
+182	Ștergeți această zonă? Mesele ei vor fi și ele arhivate.
+183	Ștergeți această categorie?
+184	Ștergeți această locație? Istoricul se păstrează. Mutați mai întâi casele și stocul asociate.
+185	Ștergeți acest produs?
+186	Ștergeți această masă?
+187	Șters
+188	Livrare
+189	Depozit
+190	Depozitul trebuie să fie zero sau mai mare
+191	Depozit actualizat
+192	Descrieți problema — echipa de suport possistem va răspunde. Starea acestei case se trimite automat.
+193	Detalii
+194	Setările dispozitivului și sistemului acestei case — catalogul, personalul și rapoartele sunt în Admin.
+195	Dispozitiv, securitate și preferințe
+196	Dispozitive găsite
+197	Diagnostic
+198	Reducere
+199	Reducere aplicată
+200	Reducere eliminată
+201	Ecran și limbă
+202	Ecran și limbă
+203	Setările ecranului aplicate
+204	Dimensiunea ecranului
+205	Corectare document
+206	Gata
+207	Descarcă CSV
+208	Descarcă și deschide
+209	Se descarcă actualizarea
+210	Se descarcă… {percent}%
+211	Ciornă
+212	Sertar
+213	De plată
+214	E-casă și bonus
+215	Fiecare cont are propriile mese, prețuri și rapoarte X/Z. Deconectați-vă aici înainte de a intra ca alt restaurant.
+216	Editează
+217	Editează categoriile
+218	Editează locația
+219	Editează produsul
+220	Editează zona
+221	E-mail
+222	Angajat
+223	Introduceți pe fiecare rând un produs, o cantitate și un preț valide
+224	Introduceți un motiv
+225	Introduceți o sumă pozitivă validă
+226	Introduceți o țintă validă
+227	Introduceți numărul de telefon cu prefixul țării
+228	Introduceți PIN-ul
+229	Introduceți PIN-ul personal.
+230	Entitate
+231	Eroare
+232	Fiecare secțiune necesară e la o atingere distanță.
+233	Totul pentru oaspeții dvs.
+234	Tot ce s-a înregistrat după această copie va fi eliminat.
+235	Exemplu: 994501234567 — fără zero inițial, fără +
+236	Numerar așteptat
+237	Cheltuială
+238	Expirat
+239	Expiră
+240	Exportă .cposreq
+241	Exportă CSV
+242	Exportați o cerere .cposreq pentru panoul de control, apoi importați fișierul .cposlic semnat.
+243	Mai puține coloane = litere mai mari (40 recomandat pentru 80 mm)
+244	Mai puține coloane = litere mai mari. 40 este recomandat pentru 80 mm.
+245	Cifre: mese, vânzări, stare, căutare produs
+246	Fișier salvat
+247	Fișier salvat în:
+248	Finanțe
+249	Finanțe și rapoarte
+250	Găsiți o secțiune
+251	Găsiți o secțiune…
+252	Găsește imprimanta
+253	Găsește imprimanta automat
+254	Planul sălii
+255	Înălțimea fontului (px)
+256	Lățimea fontului (px)
+257	Liber
+258	De la
+259	Detaliu complet
+260	Nume complet
+261	Ecran complet
+262	Campanii cadou
+263	Cadouri
+264	Predat proprietarului
+265	Mergi la mese
+266	Perioadă de grație
+267	Vânzări brute
+268	Oaspete la masă
+269	Servicii pentru oaspeți
+270	Persoane
+271	Verificare stare
+272	Înălțime (px)
+273	Ajutor
+274	Fotografia ascunsă la {count} produse
+275	Ascunde
+276	Ascunde toate fotografiile
+277	Ascunde fotografia
+278	Reține
+279	Oră
+280	Câte părți?
+281	Dacă botul nu răspunde, începeți de aici.
+282	Dacă imprimanta aleasă nu răspunde, sistemul încearcă celelalte dispozitive. Bonurile se tipăresc chiar dacă imprimanta trece pe alt port USB.
+283	Importă .cposlic
+284	Inactiv
+285	PIN incorect
+286	Instalare
+287	Versiune instalată
+288	Integrări
+289	Bon intermediar: numerar / card / total (sertarul nu se resetează)
+290	Raport intermediar de la ultimul Z. Tipărește numerar, card și total. Nu resetează sertarul.
+291	E-mail sau parolă invalide
+292	Stoc și achiziții
+293	Datele de stoc nu au putut fi încărcate
+294	Articol creat, dar lipsește id-ul
+295	Articole mutate
+296	Tip
+297	Bucătărie
+298	Ecranul bucătăriei
+299	Limbă
+300	Limbă și ecran
+301	Ultimele 14 zile
+302	Ultimul mesaj primit
+303	Ultimul mesaj trimis
+304	Mod aranjare
+305	Lăsați botul să răspundă la comenzi
+306	Licență
+307	ID licență
+308	Licență activată
+309	Leagă de meniu
+310	Legat de meniu
+311	Activ
+312	Suport live
+313	Încarcă din fișier (stick)
+314	Se încarcă datele…
+315	Se încarcă…
+316	Acces POS local și sigur
+317	Locații
+318	Logo, QR și hârtie
+319	Logo, QR, antet și aspectul hârtiei
+320	Jurnale și serviciul POS
+321	ADMINISTRARE
+322	Gestionați echipa, rolurile și permisiunile de acces.
+323	Administrare
+324	Pagini de administrare și rapoarte
+325	Secțiuni de administrare
+326	Manager
+327	PIN manager / admin
+328	PIN manager
+329	Marchează aprobat
+330	Marchează respins
+331	Meniu
+332	Meniu și stoc
+333	Meniu și coduri de masă
+334	Conținutul meniului
+335	Meniu, coduri de masă și modele 3D
+336	Meniu, echipă și lucru zilnic
+337	Unește
+338	Unește mesele
+339	Șablon de mesaj
+340	Comandă min.
+341	Plată mixtă
+342	Numele opțiunii
+343	Opțiuni
+344	Intrări
+345	Mișcări de bani
+346	Ieșiri
+347	Bani încasați între orele alese, socotiți după ora plății.
+348	Monitor: {width}×{height}
+349	Mai multe acțiuni
+350	Mărunțiș de dimineață
+351	Mută
+352	Mută în jos
+353	Mută articole
+354	Mută selecția
+355	Mută selecția →
+356	Mută în sus
+357	Mutat
+358	Mișcări
+359	Nume
+360	Numele este obligatoriu
+361	Necesită verificare
+362	Vânzări nete
+363	Categorie nouă
+364	Livrare nouă
+365	Grup nou de opțiuni
+366	Mișcare nouă
+367	Produs nou
+368	Achiziție nouă
+369	Rezervare nouă
+370	Rândurile noi necesită nume, cantitate și preț
+371	Furnizor nou
+372	Total nou
+373	Totalul nou nu poate fi sub suma deja plătită
+374	Nu
+375	Încă nu există conturi. Creați o casă, bancă sau trezorerie cu „Cont nou”.
+376	Niciun angajat activ
+377	Niciun bon activ
+378	Nu s-au găsit zone
+379	Nicio copie
+380	Nicio campanie
+381	Niciun dispozitiv găsit — verificați cablul, driverul și rețeaua
+382	Nicio înregistrare
+383	Fără locație
+384	Nicio secțiune potrivită. Încercați alt cuvânt.
+385	Încă nu există mesaje. Descrieți problema.
+386	Nicio mișcare
+387	Nicio mișcare în această perioadă
+388	Nicio zi de lucru deschisă
+389	Nicio comandă deschisă
+390	Fără permisiune de a crea articole de stoc
+391	Fără permisiune de a edita rețete
+392	Nicio imprimantă n-a scos hârtie — verificați cablul USB, alimentarea și dacă imprimanta de rețea e în această rețea
+393	Nicio imprimantă selectată
+394	Niciun produs
+395	Niciun răspuns
+396	Niciun rezultat
+397	Încă nu există vânzări. Începeți tura din planul sălii.
+398	Nu s-au găsit secțiuni
+399	Acestui cont nu i s-au atribuit secțiuni.
+400	Nicio masă nu se potrivește acestei operațiuni
+401	Nicio masă în această zonă
+402	Nicio plată nerezolvată
+403	Normal
+404	Nu e gata pentru Z
+405	Încă nefolosit
+406	Notă
+407	Notă / document
+408	Nimic de mutat
+409	Ocupată
+410	Activare offline
+411	La prima pornire introduceți e-mailul și parola primite de la superadmin. Așa se activează licența.
+412	Pe telefon: WhatsApp → Dispozitive conectate → Conectează un dispozitiv
+413	Doar aceste numere pot da comenzi botului. Ceilalți nu primesc răspuns, iar dvs. primiți o notificare. Un număr tastat se adaugă și apăsând Salvează.
+414	Deschis
+415	Notă deschisă
+416	Deschide jurnalele
+417	Deschideți jurnalele sau reporniți serviciul POS dacă e nevoie.
+418	Deschide comanda
+419	Comenzi deschise
+420	Deschide partea
+421	Deschide casele
+422	Deschide transferul
+423	Sold inițial
+424	Program
+425	Opțiuni
+426	Comandă
+427	Se comandă
+428	Altele
+429	Alte limbi / detalii
+430	PIN
+431	PIN (4 cifre)
+432	Cod PIN
+433	PIN obligatoriu
+434	Pagină
+435	Plătit
+436	Comenzi plătite
+437	A ieșit hârtie
+438	Hârtia trebuie să aibă 40–120 mm; verificați DPI și coloanele
+439	Dimensiunea hârtiei
+440	Lățimea hârtiei
+441	Lățimea hârtiei (mm)
+442	Parolă
+443	Plătește
+444	Plătește mixt
+445	Plătește acum
+446	Plătește această parte
+447	Plată
+448	Documente de plată
+449	Metode de plată
+450	Ecranul de plată nu s-a putut deschide
+451	Oameni și servicii
+452	Închiderea perioadei
+453	Deschiderea perioadei
+454	Raportul perioadei trimis la imprimantă
+455	Telefon
+456	Fotografie ascunsă — cardul afișează text
+457	Fotografia afișată din nou
+458	Alegeți dimensiunea ferestrei și scala pentru monitoare mici
+459	Așteptați și încercați din nou
+460	Conectați imprimanta de bonuri prin USB și apăsați aici — nu trebuie să știți modelul. Fiecare dispozitiv găsit tipărește o probă scurtă și se alege cel care scoate hârtie.
+461	În preparare
+462	Scala previzualizării
+463	Preț
+464	Prețul este obligatoriu
+465	Tipărește
+466	Tipărește bonul
+467	Lățime tipăribilă (puncte)
+468	Lățimea tipăribilă și coloanele nu încap pe hârtie
+469	Tipărit
+470	Imprimantă
+471	Imprimantă aleasă: {name}
+472	Setare imprimantă
+473	Setările imprimantei salvate
+474	Configurare imprimantă
+475	Ținta imprimantei salvată
+476	Imprimante
+477	Se tipărește nota…
+478	Se tipărește bonul…
+479	Tipărește nota curentă; masa și comanda rămân deschise
+480	Produse
+481	Produse, achiziții și parteneri
+482	Produse, rețete și stoc
+483	Achiziții și vânzări
+484	Comenzi QR
+485	Comenzi QR și 3D
+486	QR gata — scanați-l cu telefonul
+487	Cant.
+488	În așteptare
+489	RESET
+490	Raster
+491	Gata
+492	Gata pentru Z
+493	Motiv
+494	Motivul este obligatoriu
+495	Bon
+496	Densitatea bonului
+497	Antetul bonului și contul
+498	Logo bon, hârtie și QR
+499	Previzualizare bon
+500	Tipărirea bonului a eșuat — verificați imprimanta
+501	Bon tipărit
+502	Imprimantă de bonuri
+503	Imprimantă de bonuri și hârtie
+504	Setările bonului
+505	Bon de tipărit
+506	Bonurile se tipăresc automat prin ESC/POS după plată
+507	Comenzi recente
+508	Telefonul destinatarului (cu prefix)
+509	Reconciliază
+510	Reconciliere
+511	Reduce animațiile
+512	Reîmprospătează lista
+513	Rambursare
+514	Suma rambursării
+515	Rambursat
+516	Rambursări
+517	Ține-mă minte
+518	Elimină
+519	Elimină numărul
+520	Eliminați {name}?
+521	Redenumește
+522	Redenumește categoria
+523	Mod de tipărire
+524	Rapoarte
+525	Rapoarte: raport X, raport Z (Z cere un cod)
+526	Cerere exportată
+527	Obligatoriu
+528	Rezervată
+529	Resetează toată baza de date
+530	Resetează datele operaționale. Nu se poate anula.
+531	Repornește și instalează
+532	Repornește nucleul
+533	Restaurant
+534	POS pentru restaurant
+535	Contul restaurantului
+536	Datele restaurantului
+537	Datele restaurantului salvate
+538	Numele restaurantului
+539	Numele restaurantului nu poate fi gol
+540	Autentificare restaurant
+541	Restaurant, imprimante și dispozitive
+542	Restaurează
+543	Restaurare finalizată — reporniți aplicația
+544	Restaurează din copie
+545	Reîncearcă
+546	Reîncercați sau reveniți la administrare. Dacă persistă, trimiteți jurnalul Diagnostic la suport.
+547	Retururi
+548	Venituri, plăți și control
+549	Conduceți restaurantul cu ușurință
+550	REZULTATE CĂUTARE
+551	SECȚIUNI
+552	SECȚIUNE SELECTATĂ
+553	Salariu
+554	Încasare din vânzare
+555	Încasări din vânzări azi
+556	Vânzări, rambursări, transferuri, salarii și alte intrări și ieșiri.
+557	Comandă exemplu · previzualizare lizibilă
+558	Salvează
+559	Salvează setările WhatsApp
+560	Salvează depozitul
+561	Salvează setările de tipărire
+562	Salvat, dar lista nu s-a reîmprospătat
+563	Se salvează…
+564	Scanați mai întâi QR-ul — fără conectare nu se trimite nimic
+565	Scanați QR-ul cu telefonul — botul pornește și rapoartele X/Z ajung automat pe WhatsApp. Fiecare restaurant își leagă aici numărul.
+566	Scheme: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Scala ecranului
+568	Caută
+569	Caută din nou
+570	Caută automat la tipărire
+571	Căutați notă, tip sau angajat
+572	Rezultatele căutării
+573	Se caută…
+574	Locuri
+575	Secțiuni
+576	Selectează
+577	Alegeți o categorie
+578	Selectează tot
+579	Alegeți mai întâi o zonă
+580	Alegeți o zonă pentru a rearanja mesele.
+581	Selectați cel puțin un articol
+582	Alegeți angajatul
+583	Alegeți masa țintă
+584	Perioada aleasă
+585	Trimite
+586	Trimite WhatsApp la rapoartele X/Z
+587	Trimite un mesaj de test
+588	Trimite la bucătărie
+589	Se trimite…
+590	Trimis
+591	Baza de date a serverului
+592	Serviciu
+593	Setări
+594	Secțiune de setări
+595	Tură · X/Z
+596	Arată QR-ul WhatsApp
+597	Arată un QR nou (alt număr)
+598	Arată tot
+599	Arată fotografia
+600	Afișează primele 5.000 de mișcări. Alegeți un interval de date mai scurt.
+601	Se afișează fotografia pe produsele {count}
+602	Marja laterală (px)
+603	Conectare
+604	Sign out
+605	Deconectați-vă de la cont
+606	Deconectați-vă de la acest cont? Următoarea conectare deschide datele contului respectiv.
+607	Conectat
+608	Simulați timeout
+609	Dimensiune, zoom, limba și mișcare
+610	Epuizat
+611	Despică
+612	Împărțiți în mod egal
+613	Împărțiți factura
+614	Personal
+615	A adăugat personal
+616	Conectarea personalului
+617	Personal, mese și livrare
+618	Începeți o nouă comandă
+619	Începeți-vă tura cu acces securizat
+620	Stare
+621	Starea sa schimbat
+622	Subtitlu
+623	Subtotal
+624	Supraveghetor
+625	Plata furnizorului
+626	Sprijin
+627	Schimbați
+628	Schimbați mesele
+629	Schimbați contul
+630	Schimbați personalul
+631	Sincronizare
+632	Sistem
+633	Masă
+634	Administrator tabel
+635	Numele tabelului
+636	Numele tabelului este obligatoriu
+637	Poziția mesei
+638	Poziția la masă a fost salvată
+639	Starea tabelului
+640	Stare de tabel
+641	Transfer de masă
+642	Tabelul {label}
+643	Mesele
+644	Atingeți un tabel și alegeți ce doriți să faceți.
+645	Atingeți o celulă goală sau deplasați o celulă cu săgețile.
+646	Ţintă
+647	Șir țintă
+648	Cod fiscal
+649	Adresat
+650	Suma oferită este mai mică decât plata
+651	Terminal
+652	Terminal…
+653	Mesaj de testare trimis → {phone}
+654	Test de imprimare
+655	Testul de imprimare a eșuat: {error}
+656	Imprimarea de testare merge la dispozitivul selectat - ar trebui să apară o pagină de test completă
+657	Chitanța de testare nu a putut fi trimisă. Verificați conexiunea și încercați următoarea imprimantă.
+658	Chitanța de testare tipărită: {target}
+659	Text
+660	Trimiteți mesajul «X RAPORT», «TABLES» sau «SALES» de pe telefon și robotul răspunde. „HELP” listează fiecare comandă.
+661	Nucleul POS este ocupat - așteptați o lucrare de imprimare, așteptați
+662	QR-ul se reîmprospătează la fiecare 20 de secunde - ține-l deschis
+663	Suma depășește soldul curent.
+664	Suma este peste soldul curent.
+665	Aplicația va reporni în timpul instalării.
+666	Fișierul de rezervă lipsește
+667	Depozitul se adaugă la total. De exemplu, 34 + 6 = 40 AZN.
+668	Fișierul copiat pe unitatea flash nu este criptat - păstrați unitatea în siguranță. Baza de date curentă este ținută deoparte înainte de încărcare.
+669	Numele și detaliile de contact tipărite în partea de sus a fiecărei chitanțe.
+670	Imprimanta nu este conectată. Chitanța este pusă în coadă și se tipărește când imprimanta este înapoi.
+671	Cea mai sigură opțiune: întreabă terminalul însuși ce s-a întâmplat
+672	Sesiunea se află pe server, așa că alertele de raport continuă să funcționeze cât timp caseta este oprită.
+673	Șirul țintă nu poate fi gol
+674	Terminalul încă nu poate răspunde — încercați din nou mai târziu
+675	Nu există alt cont activ. Creați un cont în conturi de numerar. Echilibrul tău este păstrat.
+676	Acest număr WhatsApp este legat de alt restaurant. Fiecare restaurant are nevoie de propriul său număr - altfel ambii roboți răspund la același mesaj.
+677	Această acțiune necesită un cod PIN de manager
+678	Aceasta închide ziua lucrătoare și tipărește raportul Z. Continua?
+679	Această versiune POS mai veche omite vânzările. Actualizați-l pentru a vedea toate mișcările.
+680	Această secțiune nu s-a putut deschide
+681	Până pe server
+682	Timp
+683	Timp rămas
+684	Sfat
+685	Sfaturi
+686	La
+687	Să plătească
+688	Azi in/out
+689	Azi vânzări
+690	Produse de top
+691	Total
+692	Total încasări de card
+693	Total încasări
+694	Vânzări totale
+695	Total încasări din vânzări
+696	Totalurile acoperă toate mișcările din perioada selectată. Căutarea filtrează numai lista.
+697	Comerț
+698	Transfer
+699	Transferați tot
+700	Transfer între conturi
+701	Transferul nu este disponibil
+702	Se transferă…
+703	Transferurile folosesc soldul curent. Chitanțele de vânzare nu sunt fonduri rămase sau profit.
+704	Perioada de încercare a expirat — introduceți o cheie de activare
+705	Perioada de probă: nelimitat / fără dată de încheiere
+706	Perioada de probă: {plan} — până la {until} ({days} zile rămase)
+707	Încercați un alt termen de căutare.
+708	Încearcă din nou
+709	Încercați: rețete, imprimante...
+710	Dezactivarea acestei opțiuni păstrează linkul, dar oprește mesajele
+711	Tip
+712	Tastați mai întâi RESET
+713	Tastați RESET pentru a confirma
+714	Introduceți numele acestuia
+715	De obicei 58 sau 80; introduceți orice mm aveți nevoie
+716	Scala UI
+717	Necunoscut
+718	Deconectați WhatsApp
+719	Plățile nerezolvate rămân
+720	Până la 10 numere suplimentare
+721	Actualizare disponibilă: {version}
+722	Actualizați controalele
+723	Actualizare descărcată - faceți clic pentru a instala
+724	Eroare de actualizare
+725	Actualizare gata: {version}
+726	Actualizări
+727	Actualizările funcționează în aplicația instalată.
+728	Actualizări, WhatsApp, jurnale
+729	Utilizare
+730	Utilizați 75–85% pe ecrane mici, astfel încât controalele să se potrivească
+731	CUVĂ
+732	Valabil
+733	Variabile: {admin} · {title} · {body}
+734	Verificare
+735	Se verifică accesul...
+736	Imprimantă virtuală — fără ieşire de hârtie
+737	Vidul
+738	Chelner
+739	Chelnerul a fost eliminat
+740	Aşteptare
+741	În așteptarea QR-ului...
+742	Bun venit
+743	Ce se întâmplă?
+744	WhatsApp
+745	Botul de alertă WhatsApp
+746	WhatsApp bot
+747	WhatsApp este deja conectat
+748	WhatsApp conectat - botul este live
+749	Sesiune WhatsApp
+750	Setările WhatsApp au fost salvate
+751	WhatsApp a fost deconectat
+752	Ce comenzi sunt permise
+753	În ce tabel ar trebui să se mute elementele din {label}?
+754	La ce tabel ar trebui să meargă factura de pe {label}? Alegerea unei mese ocupate schimbă cele două bancnote.
+755	În ce tabel ar trebui să fuzioneze comanda de pe {label}?
+756	Toată ziua
+757	Lat
+758	Lățime (px)
+759	X Raport
+760	Raport X creat și trimis la imprimantă
+761	X raportați rezultatul
+762	Da
+763	Da, restaurați
+764	Tu
+765	Ești la curent
+766	De asemenea, puteți utiliza tastele numerice
+767	Z Închidere
+768	personal activ
+769	apare offline
+770	coloane
+771	se conectează…
+772	conexiunea întreruptă
+773	puncte
+774	de ex. fara ierburi, extra maia
+775	de ex. tastați 280 în loc de 287 — reducerea este calculată pentru dvs
+776	sănătos
+777	conectat — botul este live
+778	numărul principal
+779	mișcări de bani
+780	nu
+781	niciodată înregistrat
+782	neconfigurat — comenzile bot nu pot rula
+783	nelegat
+784	acum
+785	plătit
+786	posibil
+787	serverul nu a raportat — actualizați API-ul de control
+788	mesele
+789	nesalvat
+790	în așteptarea scanării
+791	S-au găsit dispozitive {count}
+792	{days}d {hours}h
+793	{from} → {to}
+794	{from} ⇄ {to}
+795	Comenzi {orders} · Plăți {payments} · {days} zile lucrătoare se vor pierde
+796	‹ Management
+797	\nClient: 
+798	 (acest computer)
+799	 (toate locațiile)
+800	 (toate: 
+801	 (angajat)
+802	 (nud)
+803	 (pretul locatiei)
+804	 (neconfirmat)
+805	 Nu se numără 
+806	 Elementele care nu au fost numărate sunt lăsate neschimbate.
+807	 Puteți încerca din nou.
+808	 introduceți un număr în acest interval
+809	 cod de bare nu a fost găsit
+810	 percepe datoria lor și închide
+811	 imputate cu datoria lor
+812	 a returnat un răspuns nevalid. Actualizați POS-ul.
+813	 zile
+814	 zile 
+815	 zile rămase
+816	 nu ai permisiunea.
+817	 nu ai permisiunea. Întreabă managerul.
+818	 în
+819	 angajat
+820	 este scos înapoi din casă.
+821	 înregistrată ca datorie a curierului
+822	 este înregistrată ca datorie a curierului; ridicați-l de la curier în Livrare seara.
+823	 articole (după prețul de achiziție)
+824	 articole (valoare lipsă)
+825	 articolele numărate
+826	 articolele încărcate
+827	 detaliile articolului au fost copiate. Editați și salvați — va fi creat un articol nou. Două articole nu pot partaja un cod de bare.
+828	 element de meniu · 
+829	 produs
+830	 produse mutate
+831	 produsele nu au fost mutate
+832	 produse șterse
+833	 produse — ștergeți?
+834	 produse nu au fost adăugate. 
+835	 lotul expiră în 3 zile (
+836	 lotul este în curs de verificare a calității
+837	 portii
+838	 imprimantă și scopuri de imprimare salvate
+839	 imprimanta salvată
+840	 factura
+841	 ore rămase
+842	 vânzare
+843	 selectat · 
+844	 comanda · 
+845	 nu sters
+846	 — șterge? Articolele revin în stoc, iar suma este încărcată din nou în datorie.
+847	 — șterge? Articolele lasă stoc și suma este scoasă din datoria furnizorului.
+848	 furnizor
+849	 se adaugă la datoria furnizorului.
+850	 imprimanta
+851	 actualizat
+852	 · Deja aici
+853	 · Rețetă gata
+854	 · factura este deasupra depozitului, nimic adăugat
+855	 · optional
+856	 · întors 
+857	 · primit 
+858	 · comanda 
+859	 · încărcat 
+860	 · Alegeți o mărime
+861	 · dimensiune (cm)
+862	 · cel mult 
+863	 plata · 
+864	 produs șters
+865	 produse — ștergeți?
+866	 produsele nu au putut fi mutate
+867	 produse mutate
+868	 buc
+869	 buc (fara cost)
+870	 — cash astăzi 
+871	 — corectare
+872	 - produse gata
+873	 — stocul este scurt pentru preparatele vândute; înregistrați o chitanță.
+874	 — fixați data de expirare
+875	 — mișcă
+876	 — plata
+877	 - alegeți o dimensiune
+878	 ✓ confirmat
+879	) — scos din uz
+888	+ Adăugați un produs gata
+889	+ Adăugați o imprimantă
+890	+ Rând
+891	+ Achiziție nouă
+894	Între 1 și 
+895	1. Alege ingredientele
+896	2. Suma pe porție
+897	Expiră în 3 zile
+898	Gestionați modelele 3D pe site
+899	: cantitatea nu este valabilă
+900	: introduceți un preț valid
+901	: cel mult 
+903	PIN-ul este blocat până când este activ un abonament sau o utilizare gratuită acordată de administrator.
+904	Nu s-a primit niciun răspuns la abonament; Nu ghicesc expirarea.
+905	Detaliile abonamentului nu s-au putut deschide. Verifică-le pe pagina Cont și plată.
+906	Verificați conexiunea și încercați din nou.
+907	Accesul PIN necesită un abonament activ sau acordare de acces de administrator.
+908	Nume (de exemplu, roșie)
+909	Nume/motiv
+910	Nume sau cod de bare
+911	Nume sau telefon
+912	Căutați după nume, cod de bare sau SKU...
+913	Un administrator trebuie să atribuie Restaurant POS. Plata pentru un alt POS nu îl deblochează pe acesta.
+914	Permisiune de administrator
+915	Introduceți numele
+916	Activare și starea licenței
+917	Masca de subrețea
+918	Subcategoria nu a fost creată
+919	Numele subcategoriei
+920	Introduceți numele subcategoriei.
+921	Masca de subrețea
+922	Achizitii
+923	Suma primită (₼)
+924	A eșuat
+925	Cumpărare
+926	Cumpărare (pe credit)
+927	Cumpărare (₼)
+928	Valoarea de cumpărare
+929	Plătiți o factură de achiziție
+930	Volumul de achiziții
+931	Facturi de achizitie
+932	Facturi de achiziție și retururi, după locație. Datoriile sunt sub Parteneri.
+933	Facturi de achiziție, retururi, locații magazine
+934	Factura de achizitie primita
+935	Factura de achiziție nu a fost creată.
+936	Ștergeți facturile de achiziție și retururile de achiziție
+937	Editați facturile de achiziție și retururile de achiziție
+938	Preț de achiziție (cost, ₼)
+939	Preț de achiziție (₼)
+940	Pregătiți comenzile de cumpărare și primiți mărfurile primite.
+941	Prețurile de cumpărare și de vânzare trebuie să fie numere valide
+942	Achiziție creată
+943	Cumpărare: 
+944	Editați achiziția
+945	Achizitii
+946	Șterge achiziția
+948	Principalele și subcategorii
+949	Articol de stoc
+950	Soldul stocurilor
+951	Alege un magazin.
+952	Lista stocurilor
+953	Schimbați linia de stoc
+954	Stoc și inventar
+955	Carduri de stoc și ingrediente
+956	Creați și editați stoc și ingrediente
+957	Ingredient de stoc
+958	Încărcați în stoc
+959	Încărcat în stoc
+960	Prețul celui mai vechi lot încă în stoc
+961	Transfer între magazine
+962	Depozitar
+963	Valoarea stocului nu a putut fi citită.
+964	Acoperirea magazinului
+966	A renunța (a expirat)
+967	Vizualizați jurnalul de audit
+968	Sugestii automate (
+969	Caută: cod de bare / nume / preț / PLU
+970	Caută: articol / lot / furnizor
+971	Cautare: factura nr. / furnizor / notă
+972	Caută: motiv / notă / până
+973	Caută: motiv / notă / nr.
+974	Caută
+975	Salariu lunar (₼)
+976	Salariul lunar
+977	Salariu lunar (₼)
+978	Dispozitivele POS ale aceleiași companii partajează automat date în timp ce sunt online. Ultima actualizare este afișată la fiecare filială.
+979	Azerbaidjan
+980	Adresa se schimbă ori de câte ori se schimbă cheile; introduceți-l pe cel nou în tabloul de bord Epoint.
+981	Descriere
+982	Deschis
+983	Deschidere…
+984	Deschidere…
+985	Deschis
+986	Cheie publică
+987	Cheia publică este litera „i” urmată de cifre (de exemplu, i000000001). Copiați-l exact din tabloul de bord Epoint.
+988	Notă deschisă
+989	Numărătoare deschisă
+990	Descriere
+991	Nu a fost găsită nicio imprimantă de rețea (LAN).
+992	Căutați Xprinter în rețea
+993	Jos
+994	Backup și restaurare
+995	Câștigați și cheltuiți puncte
+996	Card prin terminal bancar
+997	Asteptand la banca: 
+998	Scanați un cod de bare sau introduceți numele, Enter
+999	Actualizați articolele care au un cod de bare (nume, preț, categorie)
+1000	Lățimea de imprimare trebuie să se potrivească cu specificațiile fizice ale imprimantei.
+1001	Descărcați carduri de imprimare
+1002	Metoda de imprimare
+1003	Baza de date și imaginile sunt susținute în siguranță...
+1004	negociere
+1005	Închis
+1006	Banii luați de pe computerul la care este conectat intră în această casă. Conectați-vă pe celălalt computer și reîmprospătați lista. Un till trebuie atribuit înainte de vânzare.
+1007	Cantitate, preț, reducere, chelner și partener la o vânzare închisă
+1008	Ștergeți o vânzare închisă - banii, datoria și stocurile sunt returnate
+1009	Verificarea conexiunii și a dispozitivului
+1010	Nicio conexiune.
+1011	Închis
+1012	Închis de
+1013	De cine a închis (casier)
+1014	Offline
+1015	Început
+1016	Antet și detalii restaurant
+1017	Alege alt fișier
+1018	Închideți comanda altcuiva
+1019	Imprimați documentul
+1020	Adaptați-vă la rețeaua computerului
+1021	Mai multe articole găsite — alegeți din listă
+1022	încă unul
+1023	Unul mai puțin
+1024	Alegeți produse din aceeași categorie pentru a combina
+1025	Stoc epuizat / negativ
+1026	Pranz de afaceri
+1027	Suntem datori 
+1028	Ne datorează
+1029	Puncte bonus
+1030	Datoria primită
+1031	Datoria rambursată
+1032	Înregistrați datoriile și acceptați plățile datoriilor
+1033	Debit la datorie: 
+1034	Va fi scos din datorie
+1035	Pret marimea
+1036	Opțiuni de dimensiune
+1037	Gol: fără jumătate de porție
+1038	Nicio confirmare că s-a deschis în browser.
+1039	Acest POS nu este alocat contului
+1040	Acest POS nu este alocat contului dvs
+1041	Acest nucleu POS nu acceptă editarea protejată. Actualizați aplicația.
+1042	Un articol cu ​​acest nume există deja. Nu a fost creat niciun card nou.
+1043	Un fel de mâncare din meniu cu acest nume există deja. Nu a fost creat niciun card nou.
+1044	O sală cu acest nume există deja.
+1045	Niciun articol nu corespunde acestei căutări
+1046	Niciun produs nu corespunde acestei căutări
+1047	Achizitii luna aceasta
+1048	Acest cod de bare aparține deja unui alt produs
+1049	Ce chitanțe ar trebui să imprime acest dispozitiv? Puteți alege mai multe locuri de muncă.
+1050	În această perioadă
+1051	Nicio achiziție în această perioadă
+1052	Nu există stocuri în această perioadă
+1053	Fără pierderi în această perioadă
+1054	Fără returnări în această perioadă
+1055	Niciun profit în această perioadă
+1056	Nu există vânzări în această perioadă
+1057	Fără cheltuieli în această perioadă
+1058	Fara livrari in aceasta perioada
+1059	De data asta (
+1060	Magazinul acestei filiale
+1061	Nu există articole în acest filtru
+1062	Astăzi
+1063	Expiră astăzi
+1064	Vânzări totale astăzi
+1065	Card astăzi
+1066	Cash astăzi
+1067	Acest cont nu are permisiunea de backup.
+1068	Restaurant POS nu este alocat acestui cont.
+1069	Restaurant POS nu a fost alocat acestui cont.
+1070	Modificați prețul de pe această factură
+1071	Backup complet în cloud este dezactivat pentru acest cont.
+1072	Modificați prețul de pe această factură
+1073	În această săptămână
+1074	Acest până nu are modul de plată QR.
+1075	Acest computer
+1076	Acest computer este o casă în plus. Caza principală ia backup-ul în cloud.
+1077	Restaurați pe acest computer
+1078	Acesta este linkul exemplului de configurare. Introduceți propriul link.
+1079	Întotdeauna acest furnizor pentru acest articol
+1080	Scoateți acest produs din vânzare
+1081	Stocul acestui produs nu a putut fi citit. Nu-l tratați ca zero.
+1082	Această copie nu se mai află pe server. Reîmprospătați lista.
+1083	Vase tipărite aici
+1084	Nu a mai rămas nimic de returnat de pe această factură
+1085	Acesta este linkul exemplului de configurare. Introduceți propriul link.
+1086	Această vânzare nu are nicio plată pentru rambursare - editați-o dacă este necesar
+1087	Nu există loturi pentru această selecție
+1088	Nu există parteneri pentru această selecție
+1089	Nu există achiziții cu acest statut
+1090	Această întrebare necesită o versiune mai nouă a Restaurant POS.
+1091	Niciun fel de mâncare nu se potrivește cu acest filtru
+1092	Vase tipărite de această imprimantă
+1093	Nu am înlocuit costurile existente ale acestui fel de mâncare. Verificați-l în Costing.
+1094	O masă cu același nume există deja în această sală. Nu a fost creată o a doua copie.
+1095	În această sală există o masă cu același nume.
+1096	Pentru aceasta actiune 
+1097	Redeschideți CEL MAI NOU pentru această acțiune.
+1098	Backup-ul în cloud nu a fost încă verificat.
+1099	Caseta trebuie activată pentru backup în cloud.
+1100	Restaurați din cloud
+1101	Acces interzis
+1102	Alocare
+1103	Fiecare dispozitiv a fost încercat. Dacă imprimanta se află în rețea, introduceți adresa acesteia.
+1104	Toate categoriile
+1105	Toți chelnerii
+1106	Toate felurile de mâncare - bucătărie principală
+1107	Da — asta 
+1108	Restaurare, confirmare PIN și notă.
+1109	Perioada curentă este deja plătită. Nu a fost deschisă o a doua plată.
+1110	Pregătirea răspunsului.
+1111	Starea dispozitivului și a conexiunii
+1112	Total achiziții
+1113	Total achiziții (₼)
+1114	Pierderi totale
+1115	Profit total
+1116	Vânzări totale
+1117	Vânzări totale (₼)
+1118	Total: 
+1119	Alegeți o imagine mai mică.
+1120	Plătește pentru a continua
+1121	Prezența
+1122	Transport
+1123	Gateway implicit
+1124	Depozit primit. Masa rămâne deschisă.
+1125	Depozitul schimbat
+1126	Schimbați depozitul
+1127	Înregistrați depozitul
+1128	Verificați suma depozitului și numărul RRN de pe talonul bancar.
+1129	Asistența nu s-a putut deschide
+1130	Înregistrați alte venituri
+1131	Utilizați căutarea pentru a găsi alte articole.
+1132	Notă: aceasta este o imprimantă virtuală, nu imprimă hârtie - scrie doar într-un fișier
+1133	Înregistrați alte venituri
+1134	Fișierul nu s-a putut deschide.
+1135	Direct 
+1136	Profit pentru perioada: 
+1137	Perioadă:
+1138	Ieri
+1139	Edita: 
+1140	Introduceți o sumă validă
+1141	Edita: 
+1142	Export
+1143	Asistența nu s-a putut deschide
+1144	Scrie pentru a sprijini
+1145	Tipul de modificare nu este valabil.
+1146	Verificați rezultatul modificării în managementul tabelului.
+1147	Modificarea nu se potrivește cu planul prezentat mai devreme. Construiește din nou planul.
+1148	Valoare
+1149	Valoare (₼)
+1150	După valoare
+1151	Backup și restaurare
+1152	Reguli de reducere
+1153	Stabiliți reguli de reducere
+1154	Reduceri
+1155	Din tabloul de bord Epoint
+1156	Alegeți Xprinter din rețeaua Ethernet după adresa MAC. Setările de rețea ale computerului nu se modifică.
+1157	Nu s-a găsit nicio foaie în fișierul Excel
+1158	Exportați în Excel sau PDF
+1159	Importați articole din Excel
+1160	Verificați stocul real
+1161	Total factura
+1162	Introduceți numărul facturii
+1163	Pretul pe factura
+1164	Factura salvată
+1165	Factură confirmată — datoria este calculată la prețul facturii
+1166	Fișierul nu a putut fi deschis.
+1167	Fișierul nu a putut fi citit
+1168	Fișier salvat: 
+1169	Fișierul nu a fost salvat
+1170	Alegeți un fișier
+1171	Fișier încărcat: 
+1172	Nu s-a găsit niciun cod de bare și cantitate în fișier
+1173	Fișierul nu are rânduri
+1174	Numărați dintr-un fișier
+1175	Actualizați Restaurant POS pentru a deschide fișierul.
+1176	Salvați fișierul
+1177	Sucursale - fiecare cu casele sale, soldul și vânzările de astăzi.
+1178	Schimbați ramurile
+1179	Depozite sucursale și casete
+1180	Stoc de sucursale
+1181	Gestionați sucursala la distanță
+1182	Motivul modificării prețului
+1183	Introduceți un preț valid
+1184	Setările de chitanță au fost salvate
+1185	Aspect chitanță
+1186	Sigla chitanței
+1187	Previzualizează chitanța
+1188	Diferenţă
+1189	Diferență (+/-)
+1190	Diferența (la prețul de achiziție)
+1191	Diferență (₼)
+1192	Diferența la prețul de achiziție (₼)
+1193	Diferența la prețul de vânzare (₼)
+1194	Diferit
+1195	Întârziere
+1196	Conectați-vă cont și rol
+1197	Vamă
+1198	Trimit până la
+1199	Nicio lucrare selectată
+1200	Imaginea nu a putut fi citită
+1201	Cea mai mare parte a imaginii este neagră. Alegeți un logo cu fundal alb sau transparent.
+1202	Aspect
+1203	Aspect
+1204	Selectați vizibil
+1205	Înregistrați adresa rezultatului afișat (callback) în tabloul de bord Epoint. Banca trimite rezultatul plății la această adresă.
+1206	Articole așteptate
+1207	Profitul așteptat
+1208	Profit așteptat (₼)
+1209	Așteptată: 
+1210	Va rugam asteptati…
+1211	Deschiderea zilei, închiderea și raportul Z
+1212	Ziua nu este încă gata să se închidă. Verificați din nou.
+1213	Luați raportul de la sfârșitul zilei
+1214	Reconciliați până la sfârșitul zilei
+1215	Luați un raport intermediar în timpul zilei
+1216	Cifrele cheie ale zilei
+1217	Cifrele cheie ale zilei
+1218	Cifrele de venituri și vânzări
+1219	Jurnalul de prezență
+1220	Nu a venit
+1221	Primiți mărfurile primite în stoc
+1222	Deschideți fișierul HTML într-un browser și alegeți Print / PDF. Așezați cărțile pe mesele lor.
+1223	Toate
+1224	Au sosit toate
+1225	Toate în stoc
+1226	Din care pana / vistierie
+1227	Plătit din care casă/trezorerie
+1228	Plătit de la care până
+1229	La care till / vistierie
+1230	În care categorie
+1231	Funcționează în ce locație
+1232	Ce imprimantă ar trebui să o imprime
+1233	Din care plata
+1234	Nu, încercați pe următorul
+1235	Alegeți o imagine gata (opțional)
+1236	Imagini de copertă gata
+1237	Căutați produse gata
+1238	Rețetă gata
+1239	Introduceți un număr valid de porții pentru rețeta gata
+1240	Imagini de copertă gata făcute
+1241	Sau alegeți o imagine gata făcută (opțional)
+1242	Alergă acum
+1243	Gata
+1244	Vedeți comenzile în curs de pregătire
+1245	Încă nu există comenzi QR.
+1246	Factura s-a schimbat.
+1247	Factura s-a schimbat. Chitanța de testare nu a fost trimisă.
+1248	Reducere la factură în procente sau sumă
+1249	Exportați datele raportului ca fișier.
+1250	Exportați raportul
+1251	Vedeți plățile efectuate pe factură
+1252	Așează-te
+1253	Mutați nota la alt tabel
+1254	Împărțiți factura în mai multe plăți
+1255	Împărțiți factura
+1256	Personal și drepturi de acces
+1257	Schimburile de personal și prezența.
+1258	Nu a fost găsită nicio imprimantă. Verificați cablul sau introduceți adresa.
+1259	Confirmați cadoul
+1260	Stoc țintă
+1261	Încă nu există facturi de achiziție
+1262	Nicio achiziție încă
+1265	Niciun produs adăugat încă
+1266	Nicio retur încă
+1267	Introduceți ambele mai jos și apăsați „Salvare”.
+1268	Dați fiecărui produs o dimensiune diferită.
+1269	Cost mediu, actualizat cu fiecare chitanță
+1270	Mișcările nu au putut fi încărcate
+1271	Costul s-a schimbat. Nu am suprascris modificările altcuiva. Redeschide-l.
+1272	Vedere privind costurile
+1273	Cu costuri
+1274	Fără costuri
+1275	Fara a costa
+1276	Campanii și cadouri
+1277	Campanii și cadouri
+1278	Configurați și modificați campaniile
+1279	Adresă de acoperire (opțional)
+1280	Imagine de copertă
+1281	Închis
+1282	Plățile cu cardul ajung la bancă (dacă se alege o locație, doar din casele locației respective).
+1283	Versiunea cardului nu a putut fi citită. Alege din nou produsul.
+1284	Cheltuieli plătite din casă.
+1285	Casiera a schimbat totalul
+1286	Casă / trezorerie
+1287	Casa nu este deschisă
+1288	Până la transfer
+1289	Până la încasare și încasare
+1290	Până când detaliile sunt adăugate automat.
+1291	Nu până la date
+1292	Caseta nu este recunoscută de server. Activați-l mai întâi.
+1293	Nu până la alocat
+1294	Până la împăcare
+1295	Creați case și locații, transferați între casete
+1296	Starea până când nu a putut fi citită. Actualizați POS-ul.
+1297	Până când starea nu a fost verificată
+1298	Până la creat
+1299	Verificarea casei
+1300	Operațiuni până la
+1301	Plătit la casă
+1302	De la casă / separat
+1303	Cheltuieli plătite din casă — alimente, utilități etc.
+1304	Casă și mișcări de bani
+1305	Casă, trezorerie și bancă — solduri, vânzări zilnice și transferuri.
+1306	În casete
+1307	Du-te la case
+1308	Verificați conturile și suma.
+1309	Deschide caseta
+1310	Editează caseta
+1311	Introduceți numele casei
+1312	Cereți managerului să deschidă casieria.
+1313	Nu este legat de o casă
+1314	Până la intrare/ieșire și sertar
+1315	Casiera a schimbat totalul
+1316	Importa/exporta catalogul
+1317	Categoria nu mai există.
+1318	Schimbați categoriile, produsele și prețurile
+1319	Schimbați categoria
+1320	Nicio categorie
+1321	Articol fără categorie
+1322	Câte de anulat? 1–
+1323	Hârtie și aspect de imprimare
+1324	Kebab, grătar
+1325	Marja laterală
+1326	Calitate
+1327	Problema de calitate
+1328	Închis de
+1329	Întors de
+1330	Cine plătește
+1331	Istoria cine a făcut ce
+1332	De pe computer
+1333	Potriviți rețeaua acestui computer
+1334	Verificarea nu s-a putut termina.
+1335	Copierea eșuată. Selectați textul și apăsați Ctrl+C.
+1336	Drepturi de utilizare
+1337	Permisiunea de utilizare a fost confirmată
+1338	Permisiunea de utilizare a fost confirmată.
+1339	Plata prin curier
+1340	Raportul curierului nu este disponibil în această aplicație.
+1341	Curierii nu se conectează la casă: nu este nevoie de PIN, sunt aleși în comanda de livrare. Lista: Management → Livrare.
+1342	Atribuiți un curier
+1343	Talonul de curier nu a fost tipărit: 
+1344	Plata prin curier
+1345	A adăugat curier
+1346	A adăugat curier. Le puteți alege în Livrare.
+1347	Cu curierul
+1348	Primit de la curier
+1349	Plata de la curier - 
+1350	Alege curierul
+1351	Curieri
+1352	Cu curieri (neplatit)
+1353	Fără facturi neplătite cu curieri
+1354	Da la curier si inchide
+1355	Da la curier si treci la plata
+1356	Dă curierului — #
+1358	dat curierului - 
+1359	Dat curierului — acum ia plata
+1360	Cu curierul
+1361	Supliment pentru depozit vechi
+1362	Asistent: 
+1363	Transfer facturi
+1364	Ascunde facturile de transfer
+1365	Stradă, clădire, apartament
+1366	Scurtă descriere
+1367	Chihlimbar
+1368	Marja laterală
+1369	Lipsa / surplus
+1370	Cashback / bonus
+1371	Căutați din nou în LAN
+1372	Linkul nu a putut fi copiat.
+1373	Licența nu a fost încă extinsă — contactați partenerul dvs. sau POSSISTEM
+1374	Detalii de licență
+1375	Adresa siglei (opțional)
+1376	Logo-ul este prea mare
+1377	Setări pentru logo, QR și hârtie într-un singur loc. Previzualizarea arată un exemplu de comandă; nu se tipărește.
+1378	Chatul local nu a fost salvat.
+1379	Logo-ul nu a putut fi salvat
+1380	Logo-ul a fost salvat
+1381	Logo-ul este prea mare
+1382	Adresa URL a siglei (opțional)
+1383	Setări pentru logo, QR și hârtie într-un singur loc. Previzualizarea arată un exemplu de comandă; nu este trimis la tipar.
+1384	Anulat
+1385	Anulat
+1386	Anulat · 
+1387	Se anulează…
+1388	Motivul nul
+1389	Timp gol
+1390	Confirmați golul
+1391	Fondul de salarii
+1392	Stabiliți salarii, plătiți avansuri și salarii
+1393	Plățile salariale
+1394	Salariile
+1395	Introduceți un salariu valabil
+1396	Introduceți un salariu valabil
+1397	Elementul nu a fost adăugat în meniu
+1398	Bunuri primite
+1399	Recepție marfă
+1400	Planul de primire a mărfurilor nu este valabil.
+1401	O linie de primire a mărfurilor nu este validă.
+1402	Bonul de mărfuri nu a fost tipărit - chitanța în sine este înregistrată
+1403	Numărul de articole
+1404	Nu s-au găsit produse
+1405	Elementul nu a fost creat
+1406	Articolele nu au putut fi încărcate
+1407	Conectați-l din secțiunea Articole
+1408	Carduri cu articole și ingrediente
+1409	Mutați un articol dintr-un magazin în altul
+1410	Schimbați elementul
+1411	Numele articolului
+1412	Introduceți numele articolului
+1413	Masa / ramura
+1414	Tabelul de coduri QR
+1415	Numele tabelului nu este valid.
+1416	Tabelul nu mai există.
+1417	Masa s-a schimbat sau are o factură deschisă. Construiește un nou plan.
+1418	Plătiți factura la masă prin QR
+1419	Elemente de masă
+1420	Detaliile tabelului nu au putut fi încărcate.
+1421	Detaliile tabelului nu s-au putut deschide.
+1422	Planul de etaj nu este valabil.
+1423	Planul de etaj s-a schimbat. Construiește un nou plan.
+1424	Planul de etaj s-a schimbat. Verificați din nou.
+1425	Nu aveți permisiunea de a schimba planul de etaj.
+1426	Vezi rezervări de masă
+1427	Salvarea tabelului nu a putut fi confirmată. Verificați tabelele; nu va fi reîncercat automat.
+1428	Lista tabelelor nu a putut fi încărcată.
+1429	Operația de tabel nu este validă.
+1430	Numele tabelului
+1431	Schimbați starea unui tabel
+1432	Cost (cu cheltuieli)
+1433	Nu a fost introdus niciun cost
+1434	Ascunde prețurile de cost
+1435	Afișați prețurile de cost
+1436	Cost și profit
+1437	Cost ridicat
+1438	Metoda de calcul a costurilor:
+1439	Meniul nu a putut fi încărcat
+1440	Conectarea meniului nu este disponibilă în această aplicație. Actualizați aplicația și verificați din nou.
+1441	Categoria de meniu
+1442	Costul meniului
+1443	Meniu și catalog
+1444	Meniu salvat
+1445	Felul de mâncare din meniu nu mai există.
+1446	Publicați în meniu
+1447	Importați și exportați meniul ca CSV
+1448	Gestionați meniul
+1449	Fixați meniul și prețurile
+1450	Publicare meniul
+1451	Numele meniului
+1452	Introduceți numele meniului
+1453	Categoria de meniu
+1454	Pretul meniului
+1455	Introduceți prețul meniului
+1456	Adăugați un articol în meniu
+1457	Adăugați în meniu
+1458	Adăugați cel puțin un produs în meniu
+1459	Numele meniului
+1460	Pretul meniului
+1461	Categoria de meniu
+1462	Meniu salvat
+1463	Creați un meniu
+1464	Deschideți produsul în meniu și alegeți acest dispozitiv ca imprimantă. Bonul de casă poate proveni de la același dispozitiv.
+1465	Meniuri
+1466	Meniuri (automat)
+1467	Deschide meniul
+1468	Publicați meniul
+1469	Mesajul nu a putut fi trimis
+1470	Mesajul nu a fost trimis
+1471	Fuzionați cu un depozitar existent
+1472	Utilizați o imprimantă existentă
+1473	Min/țintă
+1474	Comanda minima/pachet
+1475	Diferența minimă de masă
+1476	Suma minimă: dacă factura este mai mică, diferența se adaugă ca „Rămas din depozit”
+1477	Stoc minim
+1478	Comanda minima
+1479	Aproape de minim
+1480	Sub minim
+1481	Cantitatea nu este valabila.
+1482	Diferența de cantitate
+1483	După cantitate (greutate)
+1484	După cantitate
+1485	Introduceți o cantitate validă
+1486	Introduceți cantitatea
+1487	Introdu cantitatea: 
+1488	Tip de imprimare bucatarie
+1489	Bucătărie - feluri de mâncare alese
+1490	Bucătărie - toate felurile de mâncare
+1491	Fuzionați cu un angajat existent al depozitului
+1492	Utilizați o imprimantă salvată
+1493	Durata (min)
+1494	Expirat
+1495	Manager
+1496	PIN manager
+1497	Mediu
+1498	Comparație (Excel)
+1499	Client
+1500	Invitatul scanează codul de masă; comanda așteaptă aprobarea casieriei.
+1501	Plata clientului
+1502	Clienții
+1503	Client
+1504	Datoria clientului
+1505	Clientul a refuzat
+1506	Gestionați cardurile clienților
+1507	Clientul va plati curierul
+1508	Detalii clienți, datorii și solduri de fidelitate.
+1509	Creați și editați clienți
+1510	Fără clienți
+1511	Plata clientului
+1512	Clientul a plătit
+1513	Client adăugat
+1514	Detalii despre client, datorii și puncte
+1515	Client: 
+1516	Clienții
+1517	Vedeți clienții
+1518	Rambursat clientului
+1519	Introduceți o sumă validă
+1520	Am primit suma de la client
+1521	Introduceți suma
+1522	Înregistrare în numerar
+1523	Produs
+1524	Produsul nu mai exista. Alege-l din nou din listă.
+1525	Caută produse
+1526	Produsul nu a fost mutat
+1527	Produsul a fost șters sau arhivat.
+1528	Lista de produse
+1529	Căutați produs sau SKU...
+1530	Vânzări pe produs
+1531	Adăugați un produs
+1532	Produs adăugat
+1533	Produsele nu au putut fi încărcate
+1534	Produse, prețuri și categorii
+1535	Numele produsului
+1536	Definiți din ce este făcut produsul
+1537	Numărul de produse trebuie să fie mai mare de 0
+1538	Datele nu au putut fi încărcate.
+1539	Exportați datele într-un fișier
+1540	Sursă
+1541	Categoria sursă
+1542	Negativ
+1543	Etapă
+1544	De exemplu: băuturi răcoritoare
+1545	Ecranul bucătăriei
+1546	Vizualizați afișajul bucătăriei
+1547	Gestionați afișajul bucătăriei
+1548	Dirijarea biletelor de bucătărie
+1549	Bucătărie - toate felurile de mâncare
+1550	Bucătărie - feluri de mâncare alese
+1551	Încasare înregistrată
+1552	Redeschideți CEL MAI NOU.
+1553	Numerar 
+1554	Cash + card
+1555	Numerar, card și alte tipuri de plată
+1556	Câte de anulat? 1–
+1557	Pe credit (datoria partenerului)
+1558	Număr
+1559	Deschideți și închideți turele
+1560	Planificați și schimbați turele
+1561	Plumb de schimbare
+1562	Ture și prezență
+1563	Gestionați tura
+1564	Exemplu de fișier
+1565	Element de probă
+1566	Versiunea de bază
+1567	Calea de bază
+1568	Pentru ce
+1569	De ce este returnat
+1570	Oameni
+1571	Transport
+1572	Adresă rezultat (callback).
+1573	Verificați rezultatul
+1574	Supraveghetor
+1575	Locație (care magazin)
+1576	Locația nu este atribuită
+1577	Locația și repartizarea salariului
+1578	Locație creată
+1579	Acces personal, salariu si depozit
+1580	Numele locației
+1581	Redenumiți locația
+1582	Introduceți numele locației
+1583	Locații și casele legate
+1584	După locații și casete
+1585	Locații, magazine, case și management de la distanță
+1586	Managementul locației
+1587	Chelner (servire)
+1588	De ospătari
+1589	Confirmați: conexiunea la imprimantă va fi actualizată
+1590	Par mai ieftine decât costul lor. Introduceți prețul în stoc sau pe linia de rețete.
+1591	Plata online nu este deschisă în acest moment. Permisiunea dvs. actuală de utilizare nu s-a schimbat cu această solicitare.
+1592	Ordine optima
+1593	Întârziere medie
+1594	Livrare medie
+1595	Crearea unui PDF necesită o versiune mai nouă a Restaurant POS.
+1596	Tastatura PIN
+1597	Ștergeți codul PIN
+1598	PIN-urile nu se potrivesc. Introduceți din nou noul PIN
+1599	PLU (cod scară)
+1600	Alegeți o imagine PNG, JPEG sau WebP.
+1601	Alegeți o imagine PNG, JPEG sau WebP.
+1602	Niciun răspuns de la POS: 
+1603	Nu s-a putut ajunge la POS. Verificați din nou.
+1604	Redirecționat de la asistentul POS\n
+1605	Reîmprospătați meniul POS
+1606	Reîmprospătați meniul POS
+1607	Datele POS nu au putut fi încărcate.
+1608	Datele POS nu au putut fi încărcate. Verificați din nou.
+1609	Miezul POS
+1611	Dimensiunea pachetului (0 = niciunul)
+1612	Afișarea monedei
+1613	Alege un partener
+1614	Partener adăugat
+1615	Editați partenerul
+1616	Setările imprimantei
+1617	Setările imprimantei nu pot fi modificate în această aplicație.
+1618	Închideți complet și redeschideți cele mai noi pentru a conecta imprimanta.
+1619	Niciun răspuns de la imprimantă. Verificați coada în Setări → Imprimantă; Nu voi reîncerca automat.
+1620	Detaliile imprimantei nu au putut fi încărcate.
+1621	Lista de imprimante nu a putut fi încărcată.
+1622	Lista de imprimante nu este validă
+1623	Lista de imprimante nu a putut fi citită
+1624	Testul imprimantei nu este disponibil în această aplicație.
+1625	Testul imprimantei necesită gestionarea imprimantei și permisiunea de imprimare.
+1626	Nu a fost găsită nicio imprimantă. Conectați cablul și căutați din nou USB sau LAN sau introduceți adresa.
+1627	Atribuțiile de imprimantă nu au putut fi încărcate
+1628	Imprimanta repornește, așteptați până la 30 de secunde...
+1629	Operațiunea imprimantei a eșuat
+1630	Configurați imprimante, reimprimați și anulați lucrări
+1631	Numele imprimantei
+1632	Alegeți un nume și o adresă de imprimantă
+1633	Imprimantele nu au putut fi încărcate
+1634	Se încarcă imprimantele salvate...
+1635	Versiunea aplicației
+1636	Care până la intrarea banilor
+1637	Alegeți casieria/trezoreria în care intră banii
+1638	Linkul QR nu a putut fi salvat
+1639	Serviciul QR nu s-a putut deschide
+1640	Plătiți prin QR
+1641	Plata QR este activată
+1642	Opriți blocarea QR
+1643	Schimbați codurile QR
+1644	Înlocuiți codurile QR
+1645	Linkul QR nu a putut fi salvat
+1646	Meniul QR a fost actualizat
+1647	Meniul QR a fost actualizat
+1648	Meniul QR a fost publicat
+1649	Serviciul QR indisponibil
+1650	Plată QR
+1651	Plată QR (Epoint)
+1652	Plata QR nu s-a deschis.
+1653	Opriți plata QR
+1654	Opriți comutatorul de mai sus pentru a ascunde QR-ul. Dacă linkul este gol, nu există QR; linkul nu este tipărit ca text.
+1655	Opriți comutatorul de mai sus pentru a ascunde QR-ul. Dacă linkul este gol, nu există QR; linkul nu este tipărit ca text.
+1656	Document
+1657	Factura 
+1658	Document/nume/notă
+1659	Factura corectata
+1660	Factura ștearsă
+1661	Facturi
+1662	Facturile nu sunt disponibile în această aplicație.
+1663	Anulați factura
+1664	Alege factura
+1665	Total factura
+1666	Mai mult decât suma rămasă de rambursat
+1667	Restul 
+1668	Introduceți motivul corecției stocului.
+1669	Stocul s-a schimbat. Construiește un nou plan.
+1670	Stoc × preț de achiziție
+1671	Stoc × preț de vânzare
+1672	Sold de plătit
+1673	Echilibru: 
+1674	Stoc
+1675	Mișcări de stoc și articole
+1676	Urmăriți mișcările stocurilor și ale articolelor
+1677	Introduceți o sumă de stoc validă: de ex. 12 sau 1.250.
+1678	Stoc corect, pierderi record și risipă
+1679	Alegeți un magazin pentru a vedea stocul.
+1680	O imagine cu un fundal negru se imprimă ca un bloc negru. Alegeți un logo cu fundal transparent sau alb.
+1681	Schiță de achiziții
+1682	Adăugat la schiță
+1683	Amestecat
+1684	Retur / anulare
+1685	Returul a eșuat
+1686	Buletinul de retur nu a fost tipărit
+1687	Retur - factură 
+1688	Alegeți suma de rambursat
+1689	Pentru rambursare: 
+1690	Introduceți articolul returnat și cantitatea
+1691	Alegeți produsul sau suma returnată
+1692	Întors
+1693	Întors — suma a fost scoasă din datorie
+1694	Întors: 
+1695	Întors
+1696	Corectați documentul de câștig
+1697	Câștig înregistrat
+1698	Scrie nota
+1699	Primire parțială
+1700	Preț (₼)
+1701	Preț (₼, gol = ultima achiziție)
+1702	Prețul modificat (numai pentru această factură)
+1703	Motivul modificării prețului
+1704	Modificarea prețului
+1705	Diferența de preț
+1706	Pret: total
+1707	Introduceți un preț valid
+1708	Schimbați prețul manual
+1709	Ingrediente fara pret
+1710	Oaspetele plătește factura prin telefon (Epoint)
+1711	Planificați sosirile oaspeților și urmăriți rezervările.
+1712	Nu este conectat
+1713	Gestionați programul
+1714	Vezi programul
+1715	Introduceți numele grupului și dimensiunea fiecărui produs.
+1716	Scurtă descriere
+1717	Primit
+1718	Primit - adăugat la stoc
+1719	Acceptat
+1720	Introduceți cantitatea de primit
+1721	Primind până la
+1722	Primi
+1723	Cod de chitanță
+1724	Introdu codul de chitanță
+1725	Tipăriți chitanța
+1726	Narghilea
+1727	Exportați datele raportului într-un fișier.
+1728	Editează
+1729	Editarea nu a fost confirmată. Verificați cardul înainte de a încerca din nou.
+1730	Rețeta salvată
+1731	Introduceți numele rețetei
+1732	Rețete
+1733	Vezi reteta
+1734	Imaginea trebuie să fie mai mică de 8 MB.
+1735	Dimensiunile imaginii sunt prea mari.
+1736	Imaginea nu a putut fi citită.
+1737	Eliminați imaginea
+1738	Numele restaurantului, adresa, telefonul și orele de funcționare apar în partea de sus a chitanței.
+1739	Restaurant, afișaj și imprimantă
+1740	Restaurant, imprimantă, chitanță și sistem
+1741	Creați, mutați și anulați rezervările
+1742	Rezervare creată
+1743	Gestionați rezervările
+1744	Costul retetei
+1745	Este necesar un nume de rol
+1746	Nu a fost atribuit niciun scop de tipărire
+1747	Roluri și permisiuni
+1748	Creați roluri și acordați permisiuni
+1749	Roluri și permisiuni
+1750	Se încarcă rolurile...
+1751	Numele rolului
+1752	Respins
+1753	Respins (
+1754	Respins
+1755	Respinge
+1756	Raft
+1757	Culoare
+1758	Vândute, veniturile și profitul sunt pentru perioada selectată
+1759	Vândut
+1760	Vândut (₼)
+1761	Vândut: 
+1762	Caractere pe rând
+1763	Vânzare
+1764	Vanzare #
+1765	Reducere (₼)
+1766	Detalii vânzare/editare
+1767	Vanzarea corectata
+1768	Valoarea vânzării
+1769	Raportul de vânzări nu a putut fi încărcat corect.
+1770	Categoria de vânzări
+1771	Prin punctele de vânzare
+1772	Punct de vânzare (computer)
+1773	Facturi de vânzări
+1774	Facturi de vânzări — locație, casă, ospătar, reducere, datorie; returnări și rapoarte.
+1775	Facturi de vânzări, retururi, rapoarte
+1776	Facturi de vânzări, retururi și raport de vânzări
+1777	Preț de vânzare (₼)
+1778	Introduceți un preț de vânzare peste 0 ₼.
+1779	Resetați numărul de vânzări? Rețetele și stocul nu se modifică.
+1780	Vânzarea a fost ștearsă
+1781	Rapoarte de vânzări și zile lucrătoare
+1782	Rapoarte de vânzări și operațiuni
+1783	Fără vânzări
+1784	Vânzări − cumpărături
+1785	Editați vânzarea
+1786	Numele afișat la vânzare
+1787	Spectacol la vânzare
+1788	Introduceți un preț de vânzare pentru a-l afișa la reducere
+1789	La vanzare se ofera «1 portie / jumatate de portie». Jumatate din reteta este luata din stoc.
+1790	Profit din vanzari
+1791	Profit din vânzări (₼)
+1792	Vânzări
+1793	Vedeți vânzările
+1794	Șterge o vânzare
+1795	Găsiți vânzarea și rambursați-o
+1796	Detalii vânzare/editare
+1797	Nu a fost salvat
+1798	Salvat · introduceți unul nou pentru a-l schimba
+1799	Salvat
+1800	Continuați să numărați
+1801	Plătiți pe site
+1802	Numărate
+1803	Resetați elementele care nu au fost numărate (soldurile vechi sunt șterse)
+1804	Resetați elementele necontorizate
+1805	Nu se numără
+1806	Numărate
+1807	Numărând
+1808	Numărul stocurilor
+1809	Numărul a fost încărcat în stoc
+1810	Rulați și finalizați un număr de stocuri
+1811	Anulați numărarea? Stocul nu este atins.
+1812	Document de numărare
+1813	Selectați Till și feluri de mâncare selectate, apoi bifați Döner. Biletele de client și de pregătire folosesc același dispozitiv, separat.
+1814	Serverul a cerut o operațiune care nu se potrivește.
+1815	Copia de pe server este deteriorată. Scrie pentru a sprijini.
+1816	Copii pe server
+1817	Serverul nu a putut confirma accesul. Verificați conexiunea.
+1818	Verificați pe server
+1819	Nicio conexiune la server. Verificați din nou.
+1820	Nu s-a putut conecta la server.
+1821	Mâncăruri alese — döner, bar etc.
+1822	Selectat
+1823	Produsele selectate vor trece în această categorie.
+1824	Imprimanta selectată nu mai există. Alege din nou.
+1825	Mâncăruri alese — grătar, bar etc.
+1826	Sala selectată nu mai există.
+1828	Adăugați selecția (
+1829	Ia plata pentru cele selectate
+1830	Ordinul nu s-a deschis
+1831	Comanda întârzie
+1832	Comanda adăugată la factură. Nu uitați să-l trimiteți în bucătărie.
+1833	Reguli de ordine
+1834	Pretul comenzii
+1835	Modificați stările comenzii
+1836	Pregătiți o sugestie de comandă
+1838	Creați o comandă
+1839	Comanda nu s-a încărcat
+1840	Modificați prețul unui produs în comandă
+1841	Dezactivați comanda
+1842	Dați comanda curierului și mutați-i starea mai departe
+1843	Mutați comanda
+1844	Anulați comanda
+1845	Anulați comanda sau un produs din ea
+1846	Comenzi
+1847	Comenzi si curieri
+1848	Comenzile și istoricul lor
+1849	Urmăriți livrarea comenzilor și curierii.
+1850	Vizualizați comenzile
+1851	Aplicați o reducere la comandă
+1852	Verificați rezultatul ștergerii în Managementul tabelului. Operația nu va fi reîncercată automat.
+1853	Planul de ștergere nu este valid.
+1854	Introduceți motivul ștergerii
+1855	Cantitate eliminată
+1856	Și cele șterse
+1858	Ordinul a fost adăugat la factura. Nu uitați să-l trimiteți în bucătărie.
+1859	Opriți comanda
+1860	Diagnosticarea sistemului
+1861	Setări de sistem și restaurant
+1862	Plătiți pe site
+1863	Un fundal negru se imprimă ca un bloc negru pe chitanță. Alegeți un logo cu fundal transparent sau alb.
+1864	Listă
+1865	Căutați în listă: nume/cod de bare
+1866	Scanează cu un scaner · automat dacă este lăsat gol
+1867	Ultimul preț de achiziție
+1868	Costul ultimei achiziții (cu costuri suplimentare)
+1869	Ultima copie de rezervă în cloud a eșuat. Copia anterioară de succes este păstrată.
+1870	Ultima actualizare: 
+1871	Expirare
+1872	Ultima copie a fost verificată și stocată pe server.
+1873	Ultimul pret
+1874	Ștergeți ultima cifră
+1875	Vânzări recente
+1876	Ultima eroare
+1877	Ultima actualizare: 
+1878	Ultimul cod de ieșire
+1879	PIN-ul implicit nu este sigur. Introduceți un nou PIN din 4 cifre
+1880	Aplicați IP static și gateway
+1881	Corectarea stocului și anularea
+1882	Bilanțul stocurilor și mișcările produselor
+1883	Vezi soldul stocului
+1884	Urmăriți stocul, adăugați produse și gestionați mișcările.
+1885	Chatul nu a fost salvat.
+1886	Dezactivat
+1887	Oprit
+1888	Resetați
+1889	Resetați și ieșiți
+1890	De la resetare
+1891	Resetare finalizată
+1892	Sorta:
+1893	Motivul *
+1894	Introduceți motivul
+1895	Răspuns greșit
+1896	Ordine greșită
+1897	Intrat din greseala
+1898	Permisiuni
+1899	Permisiuni salvate – personalul le primește la următoarea conectare
+1900	Document
+1901	Fără rânduri
+1902	Caractere pe rând
+1903	Backup complet în cloud
+1904	Total returnat
+1905	Plata integrala
+1906	Completitudine
+1907	Nu a fost găsit
+1908	Alegeți o dată
+1909	Data corectată — lotul este din nou utilizat
+1910	Alegeți o dată
+1911	Data și ora
+1912	Alegeți o dată
+1913	Desert
+1914	Furnizor, angajat, client
+1915	Conectați-vă din nou
+1916	Export pentru terminal (TXT)
+1917	Încărcați de la terminal / un fișier
+1918	Taxa de livrare: 
+1919	Editați livrarea
+1920	Pagina de test a fost trimisă
+1921	Pagina de test nu a putut fi trimisă: 
+1922	Total schimbat: 
+1923	Modificați suma totală
+1924	Transferul a eșuat
+1925	Introduceți o sumă validă
+1926	Introduceți o sumă validă
+1927	Toate dispozitivele au fost încercate. Dacă imprimanta se află în rețea, introduceți adresa acesteia.
+1928	Toate felurile de mâncare - bucătărie principală
+1929	Toate plățile
+1930	turc
+1931	Livra
+1932	Furnizor
+1933	În contul furnizorului
+1934	Furnizor și comanda de cumpărare
+1935	Alegeți un furnizor și articole
+1936	Creați furnizori, editați comenzile de cumpărare
+1937	Fara furnizori
+1938	Termenii furnizorului
+1939	Furnizor, angajat, client — datorie și plată
+1940	Furnizori si achizitii
+1941	Furnizori și achiziții
+1942	Furnizori și clienți
+1943	Furnizori și clienți — datorii într-un singur loc.
+1944	Vedeți furnizorii
+1945	Datorii către furnizori
+1946	Ce datorăm furnizorilor
+1947	Alege furnizorul
+1948	Alegeți furnizorul sau introduceți numele acestuia
+1949	Cod furnizor
+1950	Plata catre furnizor
+1951	Furnizori
+1952	Modul sigur
+1953	Sugestie
+1954	Dacă este necesar
+1955	Repara
+1956	Clar
+1957	Setări
+1958	Caută ingrediente
+1959	Ingrediente, portii si cost
+1960	Exportați la scară
+1961	La confirmare, articolele intră în stoc, 
+1962	Confirmă
+1963	Confirmați și primiți
+1964	Confirmați: conexiunea la imprimantă se va schimba
+1965	Confirmați: codurile vechi nu vor mai funcționa
+1966	Confirmat - a devenit o comandă
+1967	Descriere
+1968	Nu s-a găsit nicio imprimantă pe USB.
+1969	Nu a fost găsită nicio imprimantă USB.
+1970	Căutați din nou USB
+1971	Preț unitar (₼)
+1972	Afișarea monedei
+1973	Pret varianta
+1974	Gateway implicit
+1975	Ora este greșită
+1976	Expirat
+1977	Expirat 
+1978	A expirat (
+1979	Expirat (pentru a renunța)
+1980	Expirat, anulat
+1981	La timp
+1982	Exportați datele într-un fișier
+1983	Baza de date
+1984	Sau o sumă (dacă nu este ales niciun produs)
+1985	Sau după sumă (₼)
+1986	Rol
+1987	Permisiunile unui rol sunt setate în fila „Permisiuni”.
+1988	Stare
+1989	Firewall-ul Windows blochează răspunsul imprimantei. Apăsați „Permite (Administrator)” și răspundeți „Da” la Windows.
+1990	X raport
+1991	Raportul X nu a putut fi luat.
+1992	Raportul X nu este disponibil în această aplicație.
+1993	Un ingredient sau o unitate s-a schimbat. Verificați din nou costul.
+1994	Introduceți numele ingredientului
+1995	Xprinter nu a fost găsit. Verificați dacă cablul Ethernet al imprimantei este conectat la routerul acestui computer.
+1996	Nu a fost găsit niciun Xprinter. Verificați dacă cablul Ethernet este conectat la routerul acestui computer.
+1997	Xprinter — IP și gateway
+1998	Xprinter — IP și gateway
+1999	Cheltuială / până la
+2000	Cheltuieli șterse
+2001	Adăugați cheltuiala
+2002	Cheltuieli
+2003	Înregistrați cheltuielile
+2004	Trezorerie
+2005	Banii intră și ies din trezorerie prin transfer.
+2006	Salvați (neconfirmat)
+2007	Salvat
+2008	La salvare, stocul și datoria furnizorului sunt corectate la noua cantitate și preț.
+2009	Se execută doar o interogare numai în citire.
+2010	Doar fara reteta
+2011	Numai comanda
+2012	Creat
+2013	Creați și adăugați cele selectate
+2014	Pret jumatate de portie
+2015	Preț pentru jumătate de porție (₼)
+2016	Introduceți un preț valabil pentru jumătate de porție (lasați gol pentru nicio jumătate de porție).
+2017	Publicat
+2018	Lățimea fontului
+2019	Înălțimea fontului
+2020	Alegeți o imprimantă
+2021	Imprimanta repornește, așteptați până la 30 de secunde...
+2022	Imprimantă — MAC / IP curent
+2023	Se încarcă imprimante...
+2024	Numele imprimantei
+2025	Nu a fost introdus
+2026	Verde
+2027	Copie de rezervă
+2028	Backup și restaurare
+2029	Faceți backup și restaurați
+2030	Total schimbat: 
+2031	Modificați totalul final
+2032	Scrieți din ce este făcut vasul — costul este calculat automat.
+2033	farfurie
+2034	Găsiți un fel de mâncare
+2035	Fel de mâncare sau categorie
+2036	Căutați preparat sau categorie...
+2037	feluri de mâncare
+2038	Mese (deducere)
+2039	Scrieți din ce este făcut vasul - costul și profitul sunt calculate automat.
+2040	După confirmarea noului IP, schimbați și adresa imprimantei în POS și imprimați o chitanță de testare.
+2041	Adresă IP nouă
+2042	Imprimanta a raportat și a confirmat noul IP, mască și gateway.
+2043	PIN nou (4 cifre, neschimbat dacă este gol)
+2044	PIN nou (4 cifre, golul îl păstrează)
+2045	Introduceți din nou noul PIN
+2046	Nouă comandă QR: 
+2047	Nouă comandă QR: 
+2048	Factură nouă de cumpărare
+2049	Când începe o nouă lună, fiecare angajat arată din nou salariul integral.
+2050	Pentru o nouă cheie publică, introduceți și cheia privată.
+2051	Total nou (estimat)
+2052	angajat nou
+2053	Element nou creat
+2054	Nume nou articol
+2055	Client nou
+2056	Preț nou (₼) · 
+2057	Deschide o nouă comandă și adaugă produse
+2058	Noua data de expirare
+2059	Total nou (₼) · acum 
+2060	Nume nou furnizor
+2061	Cheltuială nouă
+2062	Locație nouă
+2063	Noua comanda de livrare
+2064	Reporniți încercările
+2065	Retipărire
+2066	Reîmprospăta
+2067	Locurile trebuie să fie de la 1 la 100.
+2068	Creați o copie de rezervă locală și restaurați-o
+2069	Operațiunea locală a eșuat.
+2070	Locaţie
+2071	Locații
+2073	Editați locația
+2074	Verde
+2075	Nu, încercați următorul
+2076	Verificați și faceți backup
+2077	Verificarea nu s-a finalizat.
+2078	Pagina de test a fost trimisă
+2079	Pagina de test nu a fost trimisă: 
+2080	Acordați permisiunea de a omite verificări
+2081	Pentru a testa, deschideți o factură de 1 ₼: Plată → „Plătiți prin QR”, scanați cu un telefon și plătiți.
+2082	Verificat: încă nu există plată activă sau acordare de acces gratuit.
+2083	Control…
+2084	Control…
+2085	Sus
+2086	Administratorul trebuie să adauge Restaurant POS în contul dvs. Plata pentru un alt POS nu îl deblochează.
+2087	Lista compactă
+2088	Raport Z
+2089	Raportul Z nu a putut fi luat. Verificați starea zilei pe tabloul de bord.
+2090	Raportul Z nu este disponibil în această aplicație.
+2091	Numele sălii nu este valid.
+2092	Sala nu mai există.
+2093	Sala nu mai există. Construiește un nou plan.
+2094	Planul sălii s-a schimbat.
+2095	Editați planul sălii
+2096	Amenajarea holurilor și a mesei
+2097	Amenajarea holurilor și a mesei
+2098	Crearea sălii nu a putut fi confirmată. Verificați gestionarea tabelului.
+2099	Pierderi
+2100	Vândut cu pierdere
+2102	nume sau telefon
+2103	cumpărare
+2104	pretul de achizitie
+2105	vizualizare stoc
+2106	salariul lunar
+2107	deschide
+2108	deschide
+2109	luni
+2110	închis
+2111	alta pana
+2112	suma datoriei
+2113	acest computer
+2114	vineri
+2115	joi
+2116	in perioada
+2117	Găsiți cheile API în tabloul de bord epoint.az: cheia publică (începe cu «i») și cheia privată.
+2118	în așteptare
+2119	toate
+2120	gata
+2121	gata
+2122	pregătirea
+2123	pregătirea
+2124	încă neînchis
+2125	închis
+2126	calculator 
+2127	anulat
+2130	editarea meniului
+2131	trimis la bucătărie
+2132	relevante
+2133	articole
+2134	editarea produsului
+2135	de ex. Aysel
+2136	de ex. Bazar SRL
+2137	de ex. Coca-Cola 1L
+2138	de ex. Filiala 2, Narimanov
+2139	de ex. Până la 1, Trezorerie
+2140	de ex. Till, Bucătărie, Grill, Bar
+2141	de ex. pâine de la prăvălie
+2142	de ex. Roșie
+2143	de ex. Sponsorizare
+2144	de ex. inchiriere magazin
+2145	de ex. numărătoarea lunară
+2146	de ex. casierul Elvin a luat-o
+2147	de ex. factura nr. 123
+2148	de ex. sună la uşă
+2149	de ex. șofer, număr de mașină
+2150	de ex. intrat din greseala, vanzare test
+2151	de ex. a ajuns răsfățat
+2152	de ex. Băuturi
+2153	de ex. Frigider pentru carne
+2154	trimis la bucătărie
+2155	pretul locatiei
+2156	corectare stoc
+2157	stoc × achiziție
+2158	stoc × vânzare
+2159	pe stoc: vânzare − cumpărare
+2160	preţ
+2161	vândut − cost
+2162	vânzare
+2163	valoarea vânzărilor (retururile deduse)
+2164	vânzări − retururi
+2165	la pret de vanzare 
+2166	nu se numără
+2167	comanda / primire partiala
+2168	în listă
+2169	motiv
+2170	de succes
+2171	puncte de cheltuit
+2172	sau apăsați.", „Tastați imprimanta
+2174	Program de lucru
+2175	Lățimea de imprimare trebuie să se potrivească cu specificațiile fizice ale imprimantei.
+2176	Descărcați carduri imprimabile
+2177	Lucrări de imprimare
+2178	Metoda de imprimare
+2179	Timp de livrare (zile)
+2180	Factura de livrare #
+2181	Comenzi de livrare si rapoarte de curierat
+2182	Creați livrări și gestionați curierii
+2183	Livrari si curieri
+2184	Gestionați livrarea
+2185	Vezi livrarea
+2186	Editați livrarea
+2187	Livrat
+2188	Lipsă
+2189	Setările de chitanță au fost salvate
+2190	Salvați setările de chitanță
+2191	Aspect chitanță
+2192	Sigla chitanței
+2193	Chitanța nu a fost găsită
+2194	Tipăriți chitanțe
+2195	Imprimare și retipărire chitanțe
+2196	Retururi contra chitanță și rambursări
+2197	Previzualizează chitanța
+2198	Prea multe încărcări. Încercați din nou peste o oră.
+2199	Sign out
+2200	Cod de ieșire
+2201	Prefixul codului de bare pentru greutate
+2202	După greutate (cântar)
+2203	Media ponderată
+2204	Nu există articole vândute la greutate cu un PLU
+2205	Editați documentul de plată
+2206	Cec de plată
+2207	Plăți
+2208	Comparați plățile
+2209	Lista combinată de plăți
+2210	Verificați plata
+2211	Plătește
+2212	Plătit: 
+2213	Plătit
+2214	Perioada plătită: 
+2215	Neplătit (
+2216	Alegeți o factură neplătită
+2217	Partea neachitată se adaugă la datoria persoanei pe care o alegeți.
+2218	Suma plătită nu poate depăși totalul
+2219	Ia plata
+2220	Plata primita - 
+2221	Alegeți butonul pentru a deschide plata.
+2222	Plata nu poate depăși datoria
+2223	Editați documentul de plată
+2224	Plata inregistrata
+2225	Acceptați plăți
+2226	Pagina de plată nu s-a putut deschide.
+2227	Plata si pana
+2228	Modalitate de plată
+2229	Ia plata
+2230	Ia plata până acum; factura se inchide.
+2231	Rambursați plata către client
+2232	Alege plata
+2233	Plata cu cec
+2234	Plăți
+2235	Plățile nu au putut fi încărcate
+2236	Comparați plățile
+2237	Lista unică de plăți
+2238	Cecuri de plată
+2239	Vizualizați plățile
+2240	Dimensiune (
+2241	Unitate de măsură
+2242	Opțiuni de dimensiune
+2243	Dimensiunile nu au fost combinate
+2244	Combinați dimensiuni
+2245	Introduceti marimi si preturi valide. Mărimile nu trebuie să se repete.
+2246	Mai întâi adăugați produse în meniul POS.
+2247	Tastați mai întâi numele imprimantei
+2248	Previzualizarea a eșuat
+2249	Previzualizarea arată setările alese. Imprimați separat o chitanță de testare pe imprimanta fizică.
+2250	Previzualizarea a eșuat
+2251	Previzualizarea arată setările alese. Imprimați separat o chitanță de testare pe imprimanta fizică.
+2252	De asemenea, închideți comenzile care nu sunt proprii
+2253	CSV general
+2254	Sold total
+2255	Stoc total
+2256	Introdu adresa
+2257	Produs
+2258	Produs/cod de bare
+2259	Numele produsului
+2260	Caută produse
+2261	Produsul nu a fost găsit
+2262	Produse separat: 
+2263	Produse: 
+2264	Adăugați deasupra
+2266	Metodă
+2267	Foto de copertă
+2268	Adresa URL de copertă (opțional)
+2269	miercuri
+2270	marţi
+2271	suma de plată
+2272	de ex. Till, Bucătărie, Kebab, Bar
+2273	produs
+2274	DESCHIDERE
+2275	Chirie
+2276	Permite (administrator)
+2277	Import terminat: 
+2278	Se importă...
+2279	Import
+2280	Sold inițial (₼)
+2281	Respins
+2282	Motivul respingerii
+2283	Înapoi acum
+2284	Plătit acum (₼) — totul se duce la datorii dacă este gol
+2285	Fără internet. Asistentul lucrează doar online. Mesajul nu a fost trimis.
+2286	Fără internet. Plângerea nu a fost trimisă.
+2287	Deşeuri
+2288	Deșeuri / stricate
+2289	Productie
+2290	Secțiunea fierbinte
+2291	Utilizarea este activă
+2292	Drepturi de utilizare
+2293	Acces confirmat.
+2294	Utilizatori
+2295	Pierderi
+2296	Pierdere (numărare, corectare)
+2297	Pierderi
+2298	Valoarea pierderii: 
+2299	Export
+2300	Permite (administrator)
+2301	Mută-te înăuntru
+2302	Mută-te în
+2303	Bea
+2304	Băuturi / Apă
+2305	Deschideți și închideți ziua lucrătoare
+2306	Program de lucru
+2307	Spațiul de lucru
+2308	Istoricul operațiunii
+2309	Afaceri
+2310	Nicio afacere atribuită
+2311	Managementul afacerilor
+2312	Lucru
+2313	Conturile angajaților, alocarea locației și plățile salariale.
+2314	Lista angajaților
+2315	Creați și dezactivați angajați
+2316	Fără angajați — creați unul în fila Lista de angajați.
+2317	Angajat: 
+2318	Secțiile angajaților
+2319	Angajati, permisiuni si salarii
+2320	Gestionați angajații
+2321	Salarii lunare, avansuri și deduceri de masă.
+2322	Ceas înăuntru și ieșit
+2323	Reclamația nu a fost trimisă: 
+2324	Patiserie
+2325	Lățimea fontului
+2326	Înălțimea fontului
+2327	Ramuri
+2328	Comutați între ramuri
+2329	Nicio ramură
+2330	Gestionați sucursala de la distanță
+2331	Nu a fost găsită nicio imprimantă de rețea.
+2332	Găsiți Xprinter în rețea
+2333	Actualizați Restaurant POS pentru a căuta imprimante în rețea.
+2334	Imaginea trebuie să fie mai mică de 8 MB.
+2335	Catalog de imagini
+2336	Imaginea nu a putut fi citită
+2337	Imaginea nu a putut fi citită.
+2338	Imagine — URL HTTPS
+2339	Carduri foto
+2340	Eliminați imaginea
+2341	Imaginea este în mare parte neagră. Alegeți un fundal alb sau transparent.
+2342	Dimensiunile imaginii sunt prea mari.
+2343	Termeni
+2344	Cheie privată
+2345	sâmbătă
+2346	Manual
+2347	Tastați-l
+2348	Persoana de contact
+2349	Venituri suplimentare
+2350	Costuri suplimentare - 
+2351	Comanda a fost trimisă, dar noile setări nu au fost confirmate. Verificați imprimanta și rețeaua, apoi căutați din nou.
+2352	Operațiunea
+2353	Istoricul operațiunii
+2354	Operația a durat prea mult. Nu a fost trimisă nicio operațiune nouă.
+2355	Introduceți cel puțin un articol și o cantitate
+2356	Este necesar cel puțin un rând
+2357	Selectați cel puțin un scop de imprimare
+2358	Cel mai vândut
+2359	Cele mai bine vândute
+2360	Principal
+2361	Înainte
+2362	Mai întâi luați plata pe terminalul bancar. Introduceți RRN din 12 cifre din fișă.
+2363	Mai întâi activați caseta pe acest computer.
+2364	Mai întâi adăugați produsele
+2365	Introduceți mai întâi numele imprimantei
+2366	Mai întâi adăugați un furnizor
+2367	Factura anterioară
+2368	Bilantul anterior
+2369	Preturile anterioare
+2370	Cererea anterioară nu s-a terminat. Mesajele dvs. sunt păstrate. Dacă ați făcut o modificare, verificați rezultatul în secțiunea relevantă; operațiunea nu va fi reîncercată automat.
+2371	Înlocui
+2372	buc
+2374	— Fără categorie —
+2375	← Lista
+2376	★ Sugestie
+2378	🛵 Dă la curier
+2379	32.00 ₼
+2380	32.00
+2381	info
+2382	succes
+2383	{ps0}: {ps1}
+2384	Pericol
+2385	avertizare
+2386	Motivul este obligatoriu
+2387	Depozit
+2388	Bunuri
+2389	Parteneri
+2390	Livrare
+2391	Copiat pe stick: 
+2392	Încarcă din fișier (stick)
+2393	Fișierul copiat pe unitatea flash nu este criptat - păstrați unitatea în siguranță. Baza de date curentă este ținută deoparte înainte de încărcare.
+2394	Copiază pe stick
+2395	Mutat
+2396	Introduceți numele acestuia
+2397	 : subcategorie nouă
+2398	Anulează
+2399	+ Subcategorie
+2400	+ Adaugă din stoc
+2401	+ Creează meniu
+2402	Selectează tot
+2403	 selectat
+2404	Șterge selecția
+2405	Mută selecția →
+2406	Mută selecția
+2407	Selectează
+2408	Meniu
+2409	Conținutul meniului
+2410	Rolul a fost șters
+2411	{ps0}{ps1}
+2412	Gestionați echipa, rolurile și permisiunile de acces.
+2413	Ajustare
+2414	Tabelul {ps0}
+2415	{ps0} · {ps1}
+2416	Licența este activă
+2417	Cod PIN
+2418	Nicio comandă deschisă
+2419	Câte de anulat? 1–
+2420	Între 1 și 
+2421	motiv
+2422	Preț nou (₼) · 
+2423	Introduceți un preț valid
+2424	Motivul modificării prețului
+2425	Comanda activă
+2426	Comanda activă
+2427	trimis
+2428	trimis
+2429	nou
+2430	nou
+2431	nou - nu a fost trimis încă
+2432	nou - nu a fost trimis încă
+2433	Cost 
+2434	Unul mai puțin
+2435	încă unul
+2436	Modificați prețul de pe această factură
+2437	Preț
+2438	Eliminați nou
+2439	Eliminați nou
+2440	de ex. fara ierburi, extra maia
+2441	Se pregătește contul...
+2442	 · Rugați clientul să citească acest cod prin telefon.
+2443	Puteți plăti pentru toate, puteți partaja sau selecta mesele. Modificările contului sunt blocate în timp ce QR este deschis. Închiderea acestei ferestre nu oprește plata QR.
+2444	Copiați linkul
+2445	Încearcă din nou
+2446	Cont Epoint salvat
+2447	Oaspetele citește codul QR la masă cu telefonul și plătește factura pe site cu un card bancar. Nu este nevoie să descărcați software. Banii merg direct în contul Epoint al restaurantului.
+2448	Plata QR nu a fost încă deschisă pe serverul Possystem. Puteți salva cheile acum; va funcționa imediat ce se deschide.
+2449	Reține
+2450	Mută
+2451	Cheia privată este stocată criptată doar pe server și nu mai este afișată niciodată la casă sau pe ecran. Plata QR este încă închisă într-un restaurant cu o casă de marcat fiscală SUNMI activă.
+2452	Casiera a schimbat totalul
+2453	Total nou (₼) · acum 
+2454	Total nou (₼) · acum 
+2455	Introduceți o sumă validă
+2456	Total schimbat: 
+2457	Imprimanta nu este conectată. Chitanța este pusă în coadă și se tipărește când imprimanta este înapoi.
+2458	Partener
+2459	Modificați totalul final
+2460	Schimbați
+2461	JSON
+2462	clipboard
+2463	Serviciul QR indisponibil
+2464	Imagini de copertă gata făcute
+2465	Sau alegeți o imagine gata făcută (opțional)
+2466	Alegeți o imagine PNG, JPEG sau WebP.
+2467	Imaginea trebuie să fie mai mică de 8 MB.
+2468	Imaginea nu a putut fi citită.
+2469	Dimensiunile imaginii sunt prea mari.
+2470	Alegeți o imagine mai mică.
+2471	Meniul QR a fost publicat
+2472	Meniul QR a fost publicat
+2473	Meniul QR a fost actualizat
+2474	Încărcați imaginea
+2475	Încărcați imaginea
+2476	Eliminați imaginea
+2477	Comenzi QR și 3D
+2478	Oaspeții își scanează codul de masă; casieria confirmă fiecare comandă.
+2479	Oaspeții își scanează codul de masă; casieria confirmă fiecare comandă.
+2480	Publicat
+2481	Offline
+2482	Gestionați modelele 3D pe site
+2483	Gestionați modelele 3D pe site
+2484	Reîmprospătați meniul POS
+2485	Va rugam asteptati…
+2486	Publicare meniul
+2487	Dezactivați comanda
+2488	Numele restaurantului
+2489	Scurtă descriere
+2490	Adresa URL a siglei (opțional)
+2491	Adresa URL de copertă (opțional)
+2492	Logo restaurant
+2493	Logo restaurant
+2494	Foto de copertă
+2495	Alegeți un logo și o copertă de pe computer. Fără copertă, pagina de oaspeți se deschide cu numele, logo-ul și culoarea restaurantului; puteți alege și una dintre imaginile gata făcute. Publicați meniul pentru a salva modificările.
+2496	Alegeți un logo și o copertă de pe computer. Fără copertă, pagina de oaspeți se deschide cu numele, logo-ul și culoarea restaurantului; puteți alege și una dintre imaginile gata făcute. Publicați meniul pentru a salva modificările.
+2497	Culoare
+2498	albastru
+2499	Albastru
+2500	Albastru
+2501	verde
+2502	Verde
+2503	Burgundia
+2504	Burgundia
+2505	Burgundia
+2506	chihlimbar
+2507	Chihlimbar
+2508	Chihlimbar
+2509	Aspect
+2510	Carduri foto
+2511	Lista compactă
+2512	Prețurile, categoriile și opțiunile vin din meniul POS. Republicați după modificări. Casa principală și internetul trebuie să rămână disponibile pentru comenzi noi.
+2513	Prețurile, categoriile și opțiunile vin din meniul POS. Republicați după modificări. Casa principală și internetul trebuie să rămână disponibile pentru comenzi noi.
+2514	Mai întâi adăugați produse în meniul POS.
+2515	Mai întâi adăugați produse în meniul POS.
+2516	Mai întâi creați zone și tabele.
+2517	Mai întâi creați zone și tabele.
+2518	Găsiți produs
+2519	Descriere
+2520	Imagine — URL HTTPS
+2521	Tabelul de coduri QR
+2522	Confirmați: codurile vechi nu vor mai funcționa
+2523	Înlocuiți codurile QR
+2524	Descărcați carduri imprimabile
+2525	Deschideți fișierul HTML într-un browser și alegeți Print / PDF. Așezați fiecare carte pe masa sa de potrivire.
+2526	Deschideți fișierul HTML într-un browser și alegeți Print / PDF. Așezați fiecare carte pe masa sa de potrivire.
+2527	Deschide meniul
+2528	Deschide meniul
+2529	Nouă comandă QR: 
+2530	Comanda adăugată la factură. Nu uitați să-l trimiteți în bucătărie.
+2531	Comenzi QR
+2532	Închide
+2533	Reîmprospăta
+2534	Încă nu există comenzi QR.
+2535	Încă nu există comenzi QR.
+2536	articole: 
+2537	articole: 
+2538	Acceptați și deschideți factura
+2539	Acceptați și deschideți factura
+2540	Motivul respingerii
+2541	Respinge
+2542	Respinge
+2543	Respins
+2544	Meniu, coduri de masă și modele 3D
+2545	Integrări
+2546	E-casă și bonus
+2547	Restaurant
+2548	Cont și detalii
+2549	Limbă și ecran
+2550	Limba aplicației, ecran și atingere
+2551	Conectați dispozitive
+2552	Tipărit
+2553	Logo, QR și hârtie
+2554	Actualizări
+2555	Caută și instalează o versiune nouă
+2556	Sistem
+2557	Jurnale și serviciul POS
+2558	Copie de rezervă
+2559	Zonă periculoasă
+2560	Acțiunea a eșuat
+2561	Salvat, dar lista nu s-a reîmprospătat
+2562	Eroare de conexiune
+2563	Datele de stoc nu au putut fi încărcate
+2564	Epuizat
+2565	Verificați cantitatea. Pierderea nu poate depăși stocul disponibil.
+2566	Introduceți un motiv
+2567	Ciornă
+2568	Sold negativ: 
+2569	Nu a fost găsit niciun rezultat.
+2570	porţiune
+2571	Fără rețetă
+2572	Fără permisiune de a edita rețete
+2573	Rândurile noi necesită nume, cantitate și preț
+2574	Fără permisiune de a crea articole de stoc
+2575	Articol creat, dar lipsește id-ul
+2576	Creați o rețetă
+2577	Achiziție nouă
+2578	Introduceți pe fiecare rând un produs, o cantitate și un preț valide
+2579	Furnizor nou
+2580	Numele este obligatoriu
+2581	Introduceți o sumă pozitivă validă
+2582	— Casiera nu a fost selectată —
+2583	: rămânând 
+2584	nu mai mult de
+2585	 · rămânând 
+2586	Se încarcă…
+2587	Alegeți un furnizor...
+2588	Toate bunurile
+2589	★ Oferta: prețul cel mai avantajos și timpul de livrare împreună (în fiecare zi așteptarea contează cu 2% mai mult). Furnizorul „preferat” este întotdeauna superior.
+2590	Luna aceasta
+2591	 lotul a expirat - depreciat, trebuie aruncat (
+2592	Vizualizați loturile →
+2593	În stoc
+2594	În curs de revizuire
+2595	Frigider, congelator, raft și zone — în ele sunt plasate petreceri.
+2596	rp-
+2597	Atunci când soldul + on-track este redus la minim, sistemul creează un proiect de achiziție furnizorului propus (până la țintă, cel puțin până la comanda optimă). Dacă proiectul nu este aprobat în Achiziții → Schițe, comanda nu trece.
+2598	Valoarea se bazează pe costul propriu al părții, în absența unei părți, prin metoda aleasă (
+2599	) se calculează.
+2600	kg
+2601	litru
+2602	recipient
+2603	Selectați un produs de stoc...
+2604	Cantitate
+2605	— Furnizor nou —
+2606	Alege…
+2607	 · datorie 
+2608	Depozitul principal
+2609	 poate fi returnat
+2610	Ciorne
+2611	Retururi
+2612	Preturile furnizorilor
+2613	Raport
+2614	Toți furnizorii
+2615	Toate obiectele
+2616	Factura 
+2617	Costuri suplimentare: 
+2618	 — cont · datorie 
+2619	Ștergeți această locație? Istoricul se păstrează. Mutați mai întâi casele și stocul asociate.
+2620	Șters
+2621	 obiect · legați seifurile de obiectul din secțiunea Vaults
+2622	 până
+2623	Astăzi: numerar 
+2624	 · card 
+2625	Biroul de bilete nu este încă închis
+2626	Corectează-l
+2627	Elimină
+2628	Deschide casele
+2629	Niciun obiect încă. Creați o ramură cu „+ Obiect nou” (ex. Ramura 1, Narimanov).
+2630	Scrieți corect soldul inițial
+2631	Verificați conturile și suma.
+2632	Ștergeți casa? Închideți mai întâi tura și transferați soldul. Istoricul se păstrează.
+2633	Punctul de vânzare neconectat la casă: 
+2634	Fără locație
+2635	Editează locația
+2636	Ștergeți locația? Mutați mai întâi casele și stocul asociate. Istoricul se păstrează.
+2637	Șterge locația
+2638	 — mișcări (altele decât vânzările)
+2639	Scrie corect reducerea
+2640	: cantitatea și prețul trebuie să fie corecte
+2641	Card
+2642	Numerar
+2643	Datoria noastră 
+2644	Avans 
+2645	 — hesab · 
+2646	datoria noastră 
+2647	creanţă 
+2648	Lună: 
+2649	Plătit
+2650	Costul total
+2651	 cost
+2652	Categorie
+2653	Toate casele
+2654	Toate tipurile
+2655	Creanţă 
+2656	Rezervare nouă
+2657	Livrare nouă
+2658	+ Comandă nouă
+2659	 drum · 
+2660	 creanţă
+2661	Toți curierii
+2662	Toate filialele
+2663	 deasupra capului)
+2664	Plătit (
+2665	Deschide (
+2666	{ps0}: rândul {ps1} salvat
+2667	 nou, 
+2668	Linia 
+2669	Toate depozitele
+2670	PLU 
+2671	 vândut
+2672	Legat de meniu
+2673	Leagă de meniu
+2674	 bunuri · cumpărare 
+2675	 · vânzări 
+2676	 · câștigurile așteptate 
+2677	 · profit din vânzare 
+2678	Se afișează primele 1500 de rânduri — restrângeți după căutare.
+2679	Locaţie
+2680	Locaţie
+2681	Locația nu este atribuită
+2682	Till nu este legat de o ramură
+2683	Till nu este legat de o ramură
+2684	Alegeți o dată
+2685	Editați documentul de plată
+2686	Sumă (₼)
+2687	Data și ora
+2688	Motiv
+2689	Notă
+2690	Casă / trezorerie
+2691	Corecția actualizează împreună datoria și numerarul și păstrează tranzacția anterioară în jurnalul de audit.
+2692	Corecția actualizează împreună datoria și numerarul și păstrează tranzacția anterioară în jurnalul de audit.
+2693	Salvați corecția
+2694	Salvați corecția
+2695	Document/nume/notă
+2696	Toate plățile
+2697	Toate plățile
+2698	Document
+2699	Dată
+2700	Nume/motiv
+2701	Sumă
+2702	Nu există documente în această perioadă
+2703	Nu există documente în această perioadă
+2704	Plăți
+2705	Acces personal, salariu si depozit
+2706	Conturile de personal și cardurile de salarizare sunt legate. Managerii văd toate depozitele; personalul depozitului vede doar depozitele alocate.
+2707	Conturile de personal și cardurile de salarizare sunt legate. Managerii văd toate depozitele; personalul depozitului vede doar depozitele alocate.
+2708	Personal
+2709	Salariu
+2710	Depozite
+2711	Depozite
+2712	Fuzionați cu un angajat existent al depozitului
+2713	Salariu lunar (₼)
+2714	Nicio ramură
+2715	Introduceți un salariu valabil
+2716	Salvează
+2717	Gestionați sucursala la distanță
+2718	Depozite sucursale și casete
+2719	Dispozitivele POS aflate sub același proprietar partajează automat instantanee în timp ce sunt online. Fiecare ramură își arată ultima actualizare.
+2720	Dispozitivele POS aflate sub același proprietar partajează automat instantanee în timp ce sunt online. Fiecare ramură își arată ultima actualizare.
+2721	Produs/cod de bare
+2722	Produs/cod de bare
+2723	Niciun alt till nu a încărcat încă. Dispozitivele POS de filială trebuie să fie deschise și conectate la același proprietar.
+2724	Niciun alt till nu a încărcat încă. Dispozitivele POS de filială trebuie să fie deschise și conectate la același proprietar.
+2725	Ultima actualizare: 
+2726	Până
+2727	Până
+2728	Echilibru
+2729	Echilibru
+2730	Nu până la date
+2731	Depozit
+2732	Mal
+2733	Produs
+2734	Stoc
+2735	Stoc
+2736	Nu s-au găsit produse
+2737	Vânzări recente
+2738	Vânzare
+2739	Masa / ramura
+2740	Masa / ramura
+2741	Nu există vânzări astăzi
+2742	Nu există vânzări astăzi
+2743	Detalii
+2744	Factura de livrare #
+2745	Client
+2746	Adresa/telefon
+2747	Adresa/telefon
+2748	Curier
+2749	Curier
+2750	Număr
+2751	Total: 
+2752	Total: 
+2753	Taxa de livrare: 
+2754	Taxa de livrare: 
+2755	Imprimați factura
+2756	Imprimați factura
+2757	Editați livrarea
+2758	Detalii vânzare/editare
+2759	Meniul restaurantului
+2760	Categorii
+2761	Costul retetei
+2762	Locații
+2763	Conturi de casă
+2764	Angajatii
+2765	Documente de plată
+2766	Venituri
+2767	Această secțiune nu s-a putut deschide
+2768	Reîncercați sau reveniți la administrare. Dacă persistă, trimiteți jurnalul Diagnostic la suport.
+2769	Încearcă din nou
+2770	Înapoi la administrare
+2771	Retururi
+2772	Administrare zilnică
+2773	Meniu, echipă și lucru zilnic
+2774	Stoc și achiziții
+2775	Produse, achiziții și parteneri
+2776	Servicii pentru oaspeți
+2777	Totul pentru oaspeții dvs.
+2778	Finanțe și rapoarte
+2779	Venituri, plăți și control
+2780	Dispozitiv, securitate și preferințe
+2781	ADMINISTRARE
+2782	Conduceți restaurantul cu ușurință
+2783	Fiecare secțiune necesară e la o atingere distanță.
+2784	Găsiți o secțiune…
+2785	Găsiți o secțiune
+2786	Șterge căutarea
+2787	Secțiuni de administrare
+2788	SECȚIUNI
+2789	REZULTATE CĂUTARE
+2790	SECȚIUNE SELECTATĂ
+2791	Rezultatele căutării
+2792	Secțiuni {ps0} găsite
+2793	Secțiuni {ps0} găsite
+2794	Nu s-au găsit secțiuni
+2795	Încercați un alt termen de căutare.
+2796	Se încarcă datele…
+2797	Costul retetei
+2798	Cheltuieli
+2799	Venituri
+2800	Export
+2801	Verificați setările de tipărire
+2802	Hârtia trebuie să aibă 40–120 mm; verificați DPI și coloanele
+2803	Lățimea tipăribilă și coloanele nu încap pe hârtie
+2804	Dimensiunea hârtiei
+2805	Setare imprimantă
+2806	 mm
+2807	Dimensiune proprie
+2808	Dimensiune proprie (mm)
+2809	Lățimea hârtiei
+2810	DPI
+2811	Lățime tipăribilă (puncte)
+2812	0 = automat. Folosiți specificațiile imprimantei pentru lățimea și DPI exacte.
+2813	Previzualizare bon
+2814	Comandă exemplu · previzualizare lizibilă
+2815	Scala previzualizării
+2816	Scala ecranului
+2817	Bon de tipărit
+2818	coloane
+2819	puncte
+2820	Bucătărie
+2821	Chitanța de testare nu a putut fi trimisă. Verificați conexiunea și încercați următoarea imprimantă.
+2822	Logo-ul este prea mare
+2823	Imaginea este în mare parte neagră. Alegeți un fundal alb sau transparent.
+2824	Logo-ul nu a putut fi salvat
+2825	Logo-ul a fost salvat
+2826	Imaginea nu a putut fi citită
+2827	Previzualizarea a eșuat
+2828	Linkul QR nu a putut fi salvat
+2829	Setările de chitanță au fost salvate
+2830	Actualizările funcționează în aplicația instalată.
+2831	Configurare imprimantă
+2832	1. Alegeți unde se folosește imprimanta, apoi căutați
+2833	Imprimantă virtuală — fără ieşire de hârtie
+2834	Nicio imprimantă selectată
+2835	Schimbă
+2836	Găsește imprimanta
+2837	Se caută…
+2838	Caută din nou
+2839	Setările bonului
+2840	Logo, QR, antet și aspectul hârtiei
+2841	Serviciul aplicației
+2842	Deschideți jurnalele sau reporniți serviciul POS dacă e nevoie.
+2843	Pagina de test nu a fost trimisă: 
+2844	Fiecare dispozitiv a fost încercat. Dacă imprimanta se află în rețea, introduceți adresa acesteia.
+2845	Introduceți mai întâi numele imprimantei
+2846	Nu a fost găsită nicio imprimantă USB.
+2847	Nu a fost găsită nicio imprimantă de rețea.
+2848	Nu a fost găsită nicio imprimantă. Conectați cablul și căutați din nou USB sau LAN sau introduceți adresa.
+2849	Alegeți un nume și o adresă de imprimantă
+2850	Selectați cel puțin un scop de imprimare
+2851	 imprimantă și scopuri de imprimare salvate
+2852	Eliminați „{ps0}”?
+2853	Eliminați „{ps0}”?
+2854	Bucătărie - toate felurile de mâncare
+2855	Bucătărie - feluri de mâncare alese
+2856	Nu a fost atribuit niciun scop de tipărire
+2857	 imprimanta
+2858	 imprimanta
+2859	Numele imprimantei
+2860	de ex. Till, Bucătărie, Grill, Bar
+2861	Caută
+2862	Utilizați o imprimantă salvată
+2863	Selectați imprimanta
+2864	Selectați imprimanta
+2865	OK - acesta este 
+2866	OK - acesta este 
+2867	 imprimanta
+2868	Căutați din nou USB
+2869	Căutați din nou în LAN
+2870	Tastați-l
+2871	A fost trimisă o pagină de test către acest dispozitiv. 
+2872	A fost trimisă o pagină de test către acest dispozitiv. 
+2873	 imprimanta a tipărit-o?
+2874	 imprimanta a tipărit-o?
+2875	Nu, încercați următorul
+2876	Adresa imprimantei
+2877	Adresa imprimantei
+2878	Imprimantă de rețea: tcp:IP:9100 · Coada Windows: introduceți numele acesteia
+2879	Pagina de test a fost trimisă
+2880	Test de imprimare
+2881	Ce chitanțe ar trebui să imprime acest dispozitiv? Selectați mai multe dacă este necesar.
+2882	Ce chitanțe ar trebui să imprime acest dispozitiv? Selectați mai multe dacă este necesar.
+2883	Dirijarea biletelor de bucătărie
+2884	Toate felurile de mâncare - bucătărie principală
+2885	Mâncăruri alese — grătar, bar etc.
+2886	Deschideți o antenă în Meniu și alegeți această imprimantă. Till chitanțele pot folosi același dispozitiv.
+2887	Deschideți o antenă în Meniu și alegeți această imprimantă. Till chitanțele pot folosi același dispozitiv.
+2888	Vase tipărite aici
+2889	Selectați Till și feluri de mâncare selectate, apoi bifați Döner. Biletele de client și de pregătire folosesc același dispozitiv, separat.
+2890	Găsiți un fel de mâncare
+2891	Înapoi
+2892	Schimbați imprimanta
+2893	Schimbați imprimanta
+2894	Imprimantă nouă
+2895	Imprimantă nouă
+2896	Se încarcă imprimantele salvate...
+2897	Imprimante
+2898	Tastați numele imprimantei și apăsați Căutare.
+2899	Tastați numele imprimantei și apăsați Căutare.
+2900	+ Adăugați o imprimantă
+2901	{ps0}. {ps1}
+2902	Verificarea nu s-a finalizat.
+2903	Acces confirmat.
+2904	Restaurant POS nu a fost alocat acestui cont.
+2905	Serverul nu a putut confirma accesul. Verificați conexiunea.
+2906	Verificat: încă nu există plată activă sau acordare de acces gratuit.
+2907	Pagina de plată s-a deschis în browser. Verificați din nou aici după ce ați plătit.
+2908	Pagina de plată s-a deschis în browser. Verificați din nou aici după ce ați plătit.
+2909	Se verifică abonamentul...
+2910	Se verifică abonamentul...
+2911	POS pentru restaurant
+2912	Acces confirmat
+2913	Acces confirmat
+2914	Acest POS nu este alocat contului dvs
+2915	Plătește pentru a continua
+2916	Conectați-vă din nou pentru a vă recupera licența de acces.
+2917	Conectați-vă din nou pentru a vă recupera licența de acces.
+2918	Un administrator trebuie să atribuie Restaurant POS. Plata pentru un alt POS nu îl deblochează pe acesta.
+2919	Verificați conexiunea și încercați din nou.
+2920	Accesul PIN necesită un abonament activ sau acordare de acces de administrator.
+2921	lună
+2922	lună
+2923	Conectați-vă din nou
+2924	Conectați-vă din nou
+2925	Deschidere…
+2926	Plătiți pe site
+2927	Control…
+2928	Plata cu cec
+2929	Deconectați-vă de la cont
+2930	Paravanul de protecție Windows blochează răspunsul imprimantei. Apăsați „Permite (Administrator)” și răspundeți „Da” la Windows.
+2931	Paravanul de protecție Windows blochează răspunsul imprimantei. Apăsați „Permite (Administrator)” și răspundeți „Da” la Windows.
+2932	Nu a fost găsit niciun Xprinter. Verificați dacă cablul Ethernet este conectat la routerul acestui computer.
+2933	Xprinter — IP și gateway
+2934	Selectați un Ethernet Xprinter după adresa MAC. Setările de rețea ale computerului rămân neschimbate.
+2935	Selectați un Ethernet Xprinter după adresa MAC. Setările de rețea ale computerului rămân neschimbate.
+2936	Găsiți Xprinter în rețea
+2937	Permite (administrator)
+2938	Imprimantă — MAC / IP curent
+2939	Imprimantă — MAC / IP curent
+2940	 · gw 
+2941	 · DHCP
+2942	Imprimanta nu se află în rețeaua acestui computer: imprimantă 
+2943	Imprimanta nu se află în rețeaua acestui computer: imprimantă 
+2944	 (gw 
+2945	calculator 
+2946	Potriviți rețeaua acestui computer
+2947	Adresă IP nouă
+2948	Masca de subrețea
+2949	Gateway implicit
+2950	După ce noul IP este verificat, actualizați adresa imprimantei POS și imprimați o chitanță de testare.
+2951	După ce noul IP este verificat, actualizați adresa imprimantei POS și imprimați o chitanță de testare.
+2952	Imprimanta repornește, așteptați până la 30 de secunde...
+2953	Confirmați: conexiunea la imprimantă se va schimba
+2954	Aplicați IP static și gateway
+2955	Imprimanta a raportat și a confirmat noul IP, mască și gateway.
+2956	Comanda a fost trimisă, dar noile setări nu au fost confirmate. Verificați imprimanta și rețeaua, apoi căutați din nou.
+2957	Acces interzis
+2958	Schimbați ramurile
+2959	Managementul locației
+2960	Verificarea stării de plată pentru vânzare.
+2961	articole
+2962	Categorie
+2963	Subcategorie
+2964	Subcategorie
+2965	Are subcategorii
+2966	Are subcategorii
+2967	Mută-te în
+2968	— Nivel superior —
+2969	— Nivel superior —
+2970	Meniu salvat
+2971	Creați meniu
+2972	Creați meniu
+2973	Numele meniului
+2974	Preț (₼)
+2975	Pretul meniului
+2976	Set meniuri (automat)
+2977	Set meniuri (automat)
+2978	Categoria de meniu
+2979	Adăugați un produs
+2980	Numele produsului
+2981	Caută produse
+2982	cantitate
+2983	cantitate
+2984	elimina
+2985	elimina
+2986	Produse separat: 
+2987	Produse separat: 
+2988	Salvat
+2989	Edita: 
+2990	Nume
+2991	PIN nou (4 cifre, golul îl păstrează)
+2992	 · Ciornă
+2993	Nu sunteți autorizat pentru secțiunea Personal.
+2994	Gestionați contul de autentificare, atribuirea unității și salariile de aici.
+2995	O copie a fost descărcată pe acest computer. Restaurare în Administrare → Backup.
+2996	Ultima copie reușită: 
+2997	Cod de eroare: 
+2998	Toate bazele de date POS și imaginile produselor. La fiecare 6 ore când aplicația este deschisă și conectată la Internet, la sfârșitul zilei și când aplicația este închisă. Doar ultima copie a fiecărui caz este stocată pe server. Pe un computer nou: activați seiful, apoi „Restaurați din cloud”.
+2999	Nu există nicio copie pe server pentru acest cont.
+3000	Restaurare înlocuiește toate datele de pe acest computer cu copia selectată. Mai întâi se face o copie de rezervă, se cere PIN-ul de administrator. Licența pentru acest computer nu se modifică.
+3001	cm
+3002	Utilizare de probă gratuită
+3003	Expiră: 
+3004	proiect
+3005	proiect
+3006	în așteptare
+3007	deschide
+3008	trimis la bucătărie
+3009	pregătirea
+3010	gata
+3011	servit
+3012	servit
+3013	plătit
+3014	închis
+3015	anulat
+3016	Meniu și stoc
+3017	Produse, rețete și stoc
+3018	Comerț
+3019	Achiziții și vânzări
+3020	Finanțe
+3021	Casă, documente și rapoarte
+3022	Oameni și servicii
+3023	Personal, mese și livrare
+3024	Setări
+3025	Restaurant, imprimante și dispozitive
+3026	Conectați o imprimantă și alegeți-i rolul
+3027	Logo bon, hârtie și QR
+3028	Ecran și limbă
+3029	Schimbă ecranul și limba
+3030	Meniu și coduri de masă
+3031	Cont și datele restaurantului
+3032	Administrare
+3033	Acestui cont nu i s-au atribuit secțiuni.
+3034	Lucru zilnic și setările aplicației
+3035	Încercați: rețete, imprimante...
+3036	Este necesară permisiunea de acces
+3037	Nicio secțiune potrivită. Încercați alt cuvânt.
+3038	Mesele
+3039	Stare de tabel
+3040	Masă liberă
+3041	Liber
+3042	Notă deschisă
+3043	Activ
+3044	Nota tipărită
+3045	Secțiune de setări
+3046	Actualizați controalele
+3047	Versiune instalată
+3048	v
+3049	Se descarcă actualizarea
+3050	Aplicația va reporni în timpul instalării.
+3051	‹ Management
+3052	Secțiuni
+3053	Ecranul de plată nu s-a putut deschide
+3054	Azi in/out
+3055	Total încasări
+3056	Încasări cu cardul azi
+3057	Încasări din vânzări azi
+3058	Total încasări de card
+3059	Total încasări din vânzări
+3060	Încă nu există conturi. Creați o casă, bancă sau trezorerie cu „Cont nou”.
+3061	Deschide transferul
+3062	Mișcări de bani
+3063	Sold curent
+3064	Mai multe acțiuni
+3065	Tură · X/Z
+3066	Depozit - pune bani
+3067	Cheltuieli — luați bani
+3068	Editează
+3069	Transfer între conturi
+3070	De la
+3071	Alegeți contul
+3072	La
+3073	Nu există alt cont activ. Creați un cont în conturi de numerar. Echilibrul tău este păstrat.
+3074	Sold disponibil
+3075	Transferați tot
+3076	Suma depășește soldul curent.
+3077	Transferurile folosesc soldul curent. Chitanțele de vânzare nu sunt fonduri rămase sau profit.
+3078	Se transferă…
+3079	Transfer
+3080	Refuz
+3081	Sold inițial
+3082	Încasare din vânzare
+3083	Rambursare
+3084	Plata furnizorului
+3085	Plată datorie
+3086	Cheltuială
+3087	Intrări
+3088	Ieșiri
+3089	Corectare document
+3090	mișcări de bani
+3091	Vânzări, rambursări, transferuri, salarii și alte intrări și ieșiri.
+3092	Căutați notă, tip sau angajat
+3093	Deschiderea perioadei
+3094	Bon
+3095	Ieșire
+3096	Închiderea perioadei
+3097	Totalurile acoperă toate mișcările din perioada selectată. Căutarea filtrează numai lista.
+3098	Această versiune POS mai veche omite vânzările. Actualizați-l pentru a vedea toate mișcările.
+3099	Afișează primele 5.000 de mișcări. Alegeți un interval de date mai scurt.
+3100	Tip
+3101	Notă / document
+3102	Agent
+3103	Nicio mișcare în această perioadă
+3104	Mărunțiș de dimineață
+3105	Numerar de la proprietar
+3106	Altele
+3107	Depunere la bancă
+3108	Predat proprietarului
+3109	Numerar adăugat în afara vânzărilor.
+3110	Numerar retras, nu este o cheltuială.
+3111	Alege
+3112	Suma este peste soldul curent.
+3113	Se salvează…
+3114	Actualizați Restaurant POS pentru a deschide fișierul.
+3115	Fișierul nu a putut fi deschis.
+3116	Asistența nu s-a putut deschide
+3117	Mesajul nu a fost trimis
+3118	Copierea eșuată. Selectați textul și apăsați Ctrl+C.
+3119	Asistent
+3120	Întrebați despre inventar, vânzări și numerar. Pot verifica datele tale permise.
+3121	Întrebați despre inventar, vânzări și numerar. Pot verifica datele tale permise.
+3122	Copiat
+3123	Copiat
+3124	Copiați conversația
+3125	Copiați conversația
+3126	Șterge conversația
+3127	Șterge conversația
+3128	Tip suport
+3129	Tip suport
+3130	Agent
+3131	Răspuns nou
+3132	Răspuns nou
+3133	Fără internet. Asistentul lucrează doar online; poți scrie din nou când se întoarce.
+3134	Fără internet. Asistentul lucrează doar online; poți scrie din nou când se întoarce.
+3135	Ștergeți conversația cu asistent salvată pe acest computer?
+3136	Ștergeți conversația cu asistent salvată pe acest computer?
+3137	Se încarcă conversația...
+3138	Se încarcă conversația...
+3139	Buna ziua! Cum pot ajuta?
+3140	Buna ziua! Cum pot ajuta?
+3141	Scrieți mesajul dvs. echipei de asistență.
+3142	Scrieți mesajul dvs. echipei de asistență.
+3143	Ce am în hash-ul meu?
+3144	Vanzarea de azi
+3145	Câți bani sunt în casa de marcat?
+3146	Tu
+3147	Agent suport
+3148	Agent suport
+3149	Această întrebare a fost citită de AI (Groq)
+3150	Această întrebare a fost citită de AI (Groq)
+3151	AI
+3152	PDF
+3153	 MB
+3154	 KB
+3155	Documente → Possistem → Köməkçi
+3156	Documente → Possystem → Asistent
+3157	Deschis
+3158	Afișați în dosar
+3159	Afișați în dosar
+3160	Salvați o copie
+3161	Salvați o copie
+3162	Atașament
+3163	Atașament
+3164	Raportați acest răspuns ca fiind greșit
+3165	Raportați acest răspuns ca fiind greșit
+3166	Raportat ✓
+3167	Raportat ✓
+3168	👎 Răspuns greșit
+3169	👎 Răspuns greșit
+3170	Copiați mesajul
+3171	Copiați mesajul
+3172	Copie
+3173	Copie
+3174	Gândirea, pregătirea unui răspuns
+3175	Gândirea, pregătirea unui răspuns
+3176	Gândire…
+3177	Gândire…
+3178	Se trimite…
+3179	Mesaj
+3180	Mesaj
+3181	Scrie un mesaj...
+3182	Scrie un mesaj...
+3183	Trimite
+3184	Alegeți limba aplicației dvs
+3185	Căutați limbi
+3186	Limba actuală
+3187	Modificările de limbă se aplică imediat.
+3188	Numele produselor și datele introduse rămân neschimbate.
+3189	Nicio limbă care se potrivește.
+3190	Afişa
+3191	Aspect, dimensiunea ferestrei și atingere
+3192	Selectat
+3193	Nu s-a putut salva limba. Vă rugăm să încercați din nou.
+3194	Limbă
+3195	Alegeți limba aplicației dvs
+3196	Căutați limbi
+3197	Limba actuală
+3198	Modificările de limbă se aplică imediat.
+3199	Numele produselor și datele introduse rămân neschimbate.
+3200	Nicio limbă care se potrivește.
+3201	Afişa
+3202	Aspect, dimensiunea ferestrei și atingere
+3203	Selectat
+3204	Nu s-a putut salva limba. Vă rugăm să încercați din nou.
+3205	 ({ps0})
+3206	Introdu codul de retur pe bonul clientului.
+3207	R-ABC23XYZ
+3208	Găsi
+3209	Codul se află în linia „COD DE RETURNARE” din partea de jos a cecului. Nu ține seama de majuscule și nu-i pasă de cratime.
+3210	Comandă
+3211	Masă
+3212	Pachet
+3213	Verificați suma
+3214	Poate fi returnat
+3215	Retururile anterioare ale acestui cec
+3216	Din care plată să returneze
+3217	Rămâne: 
+3218	Selectați produsul greșit
+3219	 poate fi returnat
+3220	Reveni
+3221	{ps0} · Nu aveți voie să faceți acest lucru
+3222	Din catalog
+3223	Nume (AZ)
+3224	 (bucatarie principala)
+3225	Bucătărie (principală)
+3226	Nume (TR)
+3227	Nume (EN)
+3228	Gara
+3229	Bar
+3230	Curs
+3231	De la
+3232	 · {ps0}
+3233	numerar
+3234	card
+3235	Această secțiune nu este disponibilă pentru contul dvs. - cereți administratorului dvs. permisiunea roles.manage.
+3236	Selectați un rol și activați sau dezactivați fiecare autoritate. Modificarea intră în vigoare la următoarea conectare a fiecărui angajat.
+3237	+ Rol nou
+3238	Un administrator are întotdeauna autoritate deplină - aceasta este singura modalitate de a anula o eroare făcută pe acest ecran.
+3239	Se salvează…
+3240	Ștergeți rolul
+3241	Telefon
+3242	Chelner
+3243	casier
+3244	bucătărie
+3245	depozitar
+3246	supraveghetor
+3247	manager
+3248	curier
+3249	Editează zona
+3250	Depozit (₼)
+3251	Depozit ₼
+3252	 · depozit 
+3253	{ps0} ({ps1})
+3254	Top 5
+3255	 porţiune
+3256	PID
+3257	ping...
+3258	Ping core
+3259	dus-întors 
+3260	 Domnișoară
+3261	Electron
+3262	Crom
+3263	Nodul
+3264	Modul
+3265	Bușteni
+3266	Deschideți folderul jurnal
+3267	{ps0}× 
+3268	 · {ps0} min
+3269	Licență revocată
+3270	XXXX-XXXX-XXXX
+3271	{ps0}/{ps1}
+3272	 · +{ps0}
+3273	încărcare
+3274	personal
+3275	 — {ps0}
+3276	pin
+3277	{ps0} mâncare
+3278	Cost (rețetă)
+3279	Partener: 
+3280	Alege un partener
+3281	1 portie
+3282	porțiune plină
+3283	Cod QR de plată în cont de masă
+3284	i000000001
+3285	 ·••{ps0}
+3286	Depozit de masă
+3287	Pre-achizitionat · 
+3288	Depozit (suma minimă): 
+3289	 · restul depozitului 
+3290	 adăugat la cont
+3291	Depozit nou (₼)
+3292	Dacă scrieți 0, depozitul este șters.
+3293	partener
+3294	Selectați un partener în partea dreaptă jos a ecranului de comandă.
+3295	HTML
+3296	Copiați JSON
+3297	chitanță-previzualizare
+3298	Raster: 
+3299	Nucleul POS nu este disponibil.
+3300	Eroare
+3301	Se repornește…
+3302	Reîncercați acum
+3303	Renunță
+3304	Backup automat
+3305	Deschideți pagina de rezervă pentru gestionarea și recuperarea completă.
+3306	Pagina de rezervă completă
+3307	QR · 
+3308	exp-
+3309	Loturi
+3310	Exportați în Excel
+3311	+ Produs nou
+3312	Stoc curent
+3313	Deşeuri
+3314	pierdere / ștergere
+3315	ajustarea stocurilor
+3316	Editează produsul
+3317	Produs nou
+3318	Cod de bare
+3319	Unitate
+3320	Suma este introdusă prin Aprovizionare (cumpărare) sau Ajustare. Dacă codul de bare este lăsat gol, programul îl dă singur.
+3321	reteta - 
+3322	Acum acest produs este urmărit ca produs finit în depozit: 1 unitate iese din depozit pentru fiecare vânzare (cum ar fi cola, apă). Dacă selectați un ingredient, ingredientul va fi epuizat la reducere.
+3323	” magazin șir pentru a fi înlocuit cu o rețetă gata făcută?
+3324	 : ștergeți rețeta
+3325	Alegeți compoziția de mai sus.
+3326	+ Ingredient nou
+3327	Reţetă
+3328	Nu s-a găsit niciun aliment potrivit.
+3329	 mâncarea conține un produs fără etichetă de preț.
+3330	FIFO
+3331	Procentul de cost
+3332	Cost
+3333	% cost
+3334	 produsul este sub minimul
+3335	Datoria totală
+3336	Cu datorii restante
+3337	+ Furnizor nou
+3338	Creanţă
+3339	Cont
+3340	Datoria curenta: 
+3341	 — mișcarea contului
+3342	Nicio mișcare
+3343	Nu au mai rămas bunuri așteptate în această ordine.
+3344	Resetați cantitățile
+3345	Chitanță: intră în depozit și se debitează. În inspecție: depozitat separat, după inspecție intră în depozit. Respingere: nu intră în depozit, nu este înregistrată în împrumut.
+3346	factura - 
+3347	Factura nr.
+3348	Recepţie
+3349	In factura
+3350	Diferența cantitativă: între ceea ce este scris pe factură și ceea ce se primește efectiv. La confirmare, răspunderea furnizorului este recalculată cu cantitatea primită × prețul facturii, iar costul este de asemenea actualizat.
+3351	Nu există costuri suplimentare
+3352	Verificați acum
+3353	Drum
+3354	Nu există articole sub minimul (sau deja la comandă)
+3355	Mutați la schiță
+3356	+ starea furnizorului
+3357	Min – max
+3358	Încă nu există preț - colectat automat la primire
+3359	Datoria noastră
+3360	Lot
+3361	Schimbați locul
+3362	Fixați data
+3363	A fost aruncat
+3364	Mai întâi, în secțiunea „Locații”, creați frigider, raft etc
+3365	cantitate (
+3366	Corectați dacă data este scrisă greșit: lotul este returnat pentru utilizare și adăugat la sold. Dacă a expirat într-adevăr, selectați „Renunțat”.
+3367	 - anularea stocului
+3368	A fost scos din sold în ziua în care a expirat și anulat ca pierdere. Aceasta marchează petrecerea care este aruncată; restul nu scade din nou.
+3369	Valoarea se încadrează în raportul Pierdere: 
+3370	+ Locație nouă
+3371	Nu există încă cazare disponibilă
+3372	Minim
+3373	Niciun produs
+3374	+ Noua chitanta de cumparare
+3375	Cum
+3376	Datorii rămase
+3377	Vedere
+3378	Factură ✓
+3379	Factura
+3380	Reveni
+3381	Dedus din datorie
+3382	Fără schițe
+3383	Rămânând
+3384	OMS
+3385	Locaţie
+3386	+ Produs nou
+3387	Reveni 
+3388	Marfa iese din depozit, suma este radiata din datoria furnizorului.
+3389	+ Locație nouă
+3390	Locație nouă
+3391	+ Cont nou
+3392	Cont nou
+3393	— Fără locație —
+3394	— Nu este închis —
+3395	Cautare: nu. / masa / partener
+3396	Timp
+3397	Locație / până la
+3398	Chelner
+3399	Reducere
+3400	Plătește
+3401	Bon mediu
+3402	Niciun produs
+3403	— Fără partener —
+3404	Reducere (₼)
+3405	Diferența se înscrie în datoria asociatului (dacă vânzarea a fost pe datorie) sau la plată; depozitul se regleaza si in functie de noua cantitate. Dacă scrieți cantitatea 0, produsul este epuizat.
+3406	 — rambursare
+3407	 : șterge?
+3408	 — plata iese din casa de marcat, se sterge datoria partenerului, produsele se intorc la depozit. Qaima rămâne în „Șters”.
+3409	Caută: nume/telefon
+3410	+ Partener nou
+3411	Încasează datorii
+3412	Partener nou
+3413	Tip partener
+3414	— Neselectat —
+3415	Mesele angajatului (și ale familiei sale) sunt debitate pe numele lui în ordine și deduse din salariu în secțiunea Salarii.
+3416	 - colectarea datoriilor
+3417	Datoria noastră: 
+3418	Avans
+3419	Salariu 
+3420	 - plătit 
+3421	 - mesele 
+3422	Excela
+3423	+ Cost
+3424	Pana / locatie
+3425	Banii ies din seiful selectat și X apare în raport.
+3426	Luați un partener
+3427	Fără angajați — Creați în Operațiuni → Parteneri.
+3428	Fără clienți — Creați în secțiunea Parteneri.
+3429	Adaugă opțiune
+3430	Puncte
+3431	Cheltuiește miere
+3432	Fără masă
+3433	Persoane
+3434	Rezervaţie
+3435	Fără rezervări
+3436	Vidul
+3437	Adresă
+3438	Comanda este deschisă: faceți clic pe produse, apoi selectați curierul și plata cu „Trimite la Curier”.
+3439	Deschide comanda
+3440	Nu există curier activ. Adăugați din secțiunea Livrare → Curieri.
+3441	+ curier
+3442	Curier nou
+3443	CSV în Excel, PDF pentru imprimare și trimitere.
+3444	CAS (CL-Works)
+3445	DIGI (SM)
+3446	Rongta / Aclas
+3447	+ Categorie
+3448	Nu există încă categorii. Începeți cu „+ Categorie”.
+3449	Subcategorie nouă
+3450	Categorie nouă
+3451	Produs duplicat
+3452	Produs nou
+3453	Datele articolului „ au fost transferate. Corectați și salvați — va fi creat un nou articol. Nu este posibil să creați un al doilea articol cu ​​același cod de bare.
+3454	Generați cod de bare intern
+3455	automat
+3456	Pret de vanzare pe obiect
+3457	Dacă este lăsat necompletat, prețul general de vânzare se aplică peste tot.
+3458	Acest articol este de vânzare. Numele și prețul se vor schimba și la vânzare.
+3459	Va apărea pe ecranul de comandă. Pretul de vanzare este absolut.
+3460	Va rămâne în stoc doar ca materie primă.
+3461	Coloane: Cod de bare, Nume, Cumpărare, Vânzare, Unitate, Categorie („Parinte/Sub”). Linia de titlu este recunoscută; in caz contrar se citeste in aceasta ordine. .xlsx, .csv, .txt.
+3462	 linia citită. Primele rânduri:
+3463	Nou: 
+3464	 · Actualizat: 
+3465	 · Trimis: 
+3466	Import din Excel
+3467	Nu există încă mărfuri — „+ Bunuri noi” sau import Excel
+3468	Mărfurile cântărite (cu PLU) sunt scrise în fișierul cântarului. Încărcați fișierul pe cântar cu software-ul cântarului (CL-Works, DIGI, Acla Link / RLS).
+3469	 se vor scrie marfa ponderata (conform filtrului din lista).
+3470	+ Numără
+3471	Mobile SMARTS (CSV)
+3472	Numărați la telefon
+3473	 linia citită.
+3474	Dacă mai multe terminale numără locații separate, selectați „Override”; „Înlocuiește” dacă acest fișier este ultimul număr.
+3475	Introduceți possistem.az pe telefon sau în browserul terminalului Android → Gestionare restaurant → Operații → Numărătoare.
+3476	Acest număr (
+3477	) și citiți codul de bare sau scrieți-vă numele — numărul dvs. vine imediat pe acest computer. Mai multe persoane pot număra în același timp.
+3478	Casa de marcat trebuie să fie conectată la internet.
+3479	+ Număr de inventar nou
+3480	Număr de inventar nou
+3481	Soldul curent al depozitului este stocat ca „inventar anterior”. Apoi mărfurile sunt numărate (manual, cu un scanner, cu un fișier terminal sau telefonic) și după comparare numărătoarea este încărcată în depozit.
+3482	+ Venituri
+3483	Venituri noi
+3484	Banii intră în casieria selectată. Suprapunerea poate fi editată sau ștearsă mai târziu — și checkout-ul este editat.
+3485	customerName
+3486	telefon
+3487	adresa
+3488	Adresă
+3489	nota
+3490	Notă
+3491	Nu sunteți autorizat pentru aceste secțiuni.
+3492	 · Cont legat de această casierie
+3493	Ai nevoie de sprijin?
+3494	 : salvează ca
+3495	Tabelul {ps0}, {ps1}{ps2}
+3496	{ps0} · {ps1} {ps2} · {ps3}
+3497	Xprinter
+3498	PIN nou
+3499	Creați o subcategorie
+3500	 va fi creat în Puteți alege produse gata făcute acum.
+3501	Se încarcă produsele...
+3502	Nu există produse care să corespundă acestei căutări.
+3503	Opțiunile de dimensiune sunt mutate împreună. Prețul, soldul stocului și calculul sunt salvate.
+3504	Un nume va apărea în vânzare. Prețul și rețeta fiecărei mărimi sunt stocate.
+3505	Pizza Margherita
+3506	Unește
+3507	Alegeți dimensiunea dorită. Prețul și calculul fiecărei mărimi sunt diferite.
+3508	Se primesc marfa...
+3509	Nu s-au găsit articole din stoc care se potrivesc.
+3510	Aあ
+3511	TVA 18%
+3512	TVA 18%
+3513	Supliment comercial 18%
+3514	Supliment comercial 18%
+3515	scutit de TVA
+3516	scutit de TVA
+3517	TVA 0%
+3518	TVA 0%
+3519	simplificat 2%
+3520	simplificat 2%
+3521	simplificat 8%
+3522	simplificat 8%
+3523	Conectați registrul fiscal. Debitările cardului sunt aprobate separat pe terminalul bancar.
+3524	Conectați registrul fiscal. Debitările cardului sunt aprobate separat pe terminalul bancar.
+3525	Adresa IP a dispozitivului
+3526	Adresa IP a dispozitivului
+3527	Nume de utilizator Caspos
+3528	Nume de utilizator Caspos
+3529	Parola Caspos
+3530	Parola Caspos
+3531	Tip de taxă
+3532	Tip de taxă
+3533	Anulări de taxe pe produs
+3534	Anulări de taxe pe produs
+3535	Introduceți codul de bare sau codul de catalog al produselor cu o clasă fiscală diferită.
+3536	Introduceți codul de bare sau codul de catalog al produselor cu o clasă fiscală diferită.
+3537	Adăugați un produs
+3538	Înregistrați automat vânzări noi
+3539	Înregistrați automat vânzări noi
+3540	De asemenea, imprimați o copie locală a chitanței
+3541	De asemenea, imprimați o copie locală a chitanței
+3542	Deschideți sertarul de numerar după o chitanță de numerar
+3543	Deschideți sertarul de numerar după o chitanță de numerar
+3544	Vânzările făcute înainte de activare nu sunt trimise automat. Acreditările folosesc stocarea protejată a sistemului de operare.
+3545	Vânzările făcute înainte de activare nu sunt trimise automat. Acreditările folosesc stocarea protejată a sistemului de operare.
+3546	Testați conexiunea
+3547	Testați conexiunea
+3548	E-kassa schimb și rapoarte
+3549	E-kassa schimb și rapoarte
+3550	Aceste operațiuni controlează dispozitivul fiscal. Schimbul de numerar POS local rămâne separat.
+3551	Aceste operațiuni controlează dispozitivul fiscal. Schimbul de numerar POS local rămâne separat.
+3552	Suma, ₼
+3553	Suma, ₼
+3554	Data de începere
+3555	Data de începere
+3556	Data de încheiere
+3557	Data de încheiere
+3558	Raport periodic Z
+3559	Raport periodic Z
+3560	Documente fiscale
+3561	Documente fiscale
+3562	Trimiteți documente în așteptare
+3563	Trimiteți documente în așteptare
+3564	În așteptarea documentelor
+3565	În așteptarea documentelor
+3566	Este necesar documentul API al operatorului.
+3567	Este necesar documentul API al operatorului.
+3568	Registrul fiscal (e-kassa)
+3569	Registrul fiscal (e-kassa)
+3570	Conectați-l mai jos.
+3571	Conectați-l mai jos.
+3572	Acesta este un dispozitiv: sunt necesare aplicația de operator și acel document.
+3573	Acesta este un dispozitiv: sunt necesare aplicația de operator și acel document.
+3574	Colectarea și cheltuirea bonusului necesită documentul API al partenerului Umico.
+3575	Colectarea și cheltuirea bonusului necesită documentul API al partenerului Umico.
+3576	E-kassa este disponibil în aplicația Windows.
+3577	E-kassa este disponibil în aplicația Windows.
+3578	Cod de bare / cod de catalog
+3579	Cod de bare / cod de catalog
+3580	Nu repetați același cod de produs.
+3581	Nu repetați același cod de produs.
+3582	Salvat · introduceți pentru a înlocui
+3583	Salvat · introduceți pentru a înlocui
+3584	Număr de serie
+3585	Număr de serie
+3586	Versiunea aplicației
+3587	Înregistrat
+3588	Înregistrat
+3589	Verificați rezultatul
+3590	Verificați rezultatul
+3591	Verificați pe dispozitiv
+3592	Verificați pe dispozitiv
+3593	Respins
+3594	Se așteaptă conexiunea
+3595	Se așteaptă conexiunea
+3596	Terminat
+3597	Terminat
+3598	În așteptare
+3599	În așteptare
+3600	Reîncercați același document
+3601	Reîncercați același document
+3602	Nu există documente fiscale încă.
+3603	Nu există documente fiscale încă.
+3604	Setările E-kassa au fost salvate.
+3605	Setările E-kassa au fost salvate.
+3606	Conectat. Puteți activa înregistrarea automată mai sus.
+3607	Conectat. Puteți activa înregistrarea automată mai sus.
+3608	Schimbare: 
+3609	Schimbare: 
+3610	închis
+3611	Aceasta va rula pe dispozitivul e-kassa. Confirma?
+3612	Aceasta va rula pe dispozitivul e-kassa. Confirma?
+3613	Operațiunea E-kassa finalizată.
+3614	Operațiunea E-kassa finalizată.
+3615	Introduceți suma ca 0,00.
+3616	Introduceți suma ca 0,00.
+3617	Starea schimbului
+3618	Starea schimbului
+3619	Schimb deschis
+3620	Schimb deschis
+3621	X raport
+3622	Raport Z · închidere tură
+3623	Raport Z · închidere tură
+3624	Copiați ultima chitanță
+3625	Copiați ultima chitanță
+3626	Banda de control
+3627	Banda de control
+3628	Verificați imprimanta
+3629	Verificați imprimanta
+3630	Deschide sertarul de numerar
+3631	Deschide sertarul de numerar
+3632	Înregistrarea automată este dezactivată.
+3633	Înregistrarea automată este dezactivată.
+3634	Unele documente sunt în așteptare. Examinați erorile lor mai jos.
+3635	Unele documente sunt în așteptare. Examinați erorile lor mai jos.
+3636	Documente în așteptare verificate.
+3637	Documente în așteptare verificate.
+3638	Alegeți un interval de date.
+3639	Alegeți un interval de date.
+3640	Noile chitanțe sunt înregistrate automat.
+3641	Noile chitanțe sunt înregistrate automat.
+3642	Mai întâi verificați conexiunea și tipul de taxă.
+3643	Mai întâi verificați conexiunea și tipul de taxă.
+3644	E-kassa: bon fiscal înregistrat.
+3645	E-kassa: bon fiscal înregistrat.
+3646	Locații
+3647	Gestionați sucursalele sub același cont de proprietar pe internet.
+3648	Gestionați sucursalele sub același cont de proprietar pe internet.
+3649	Deschide ramura
+3650	Deschide ramura
+3651	Online
+3652	Online
+3653	Offline — ultima informație
+3654	Offline — ultima informație
+3655	Asta până
+3656	Asta până
+3657	Actualizați POS-ul sucursalei
+3658	Actualizați POS-ul sucursalei
+3659	Înapoi la ramuri
+3660	Înapoi la ramuri
+3661	Gestionarea sucursalei selectate. Modificările se aplică acestei filiale.
+3662	Gestionarea sucursalei selectate. Modificările se aplică acestei filiale.
+3663	Actualizează raportul
+3664	Actualizează raportul
+3665	Vânzări după rambursări
+3666	Vânzări după rambursări
+3667	Vânzări − cheltuieli
+3668	Vânzări − cheltuieli
+3669	Costul mărfurilor nu este dedus; acesta nu este profit net.
+3670	Costul mărfurilor nu este dedus; acesta nu este profit net.
+3671	Încă nu există ramuri. Conectați celălalt POS la același cont de proprietar.
+3672	Încă nu există ramuri. Conectați celălalt POS la același cont de proprietar.
+3673	Operațiune în curs...
+3674	Operațiune în curs...
+3675	Așteptați ca operațiunea curentă să se termine.
+3676	Așteptați ca operațiunea curentă să se termine.
+3677	Ultima conectare: 
+3678	Ultima conectare: 
+3679	POS-ul sucursalei trebuie să fie deschis și conectat la internet.
+3680	POS-ul sucursalei trebuie să fie deschis și conectat la internet.
+3681	Filiala noua
+3682	Filiala noua
+3683	Atribuiți locația
+3684	Atribuiți locația
+3685	Desprindeți de locație
+3686	Desprindeți de locație
+3687	Redenumiți până
+3688	Redenumiți până
+3689	Biroul de bilete nu este încă închis
+3690	casele
+3691	casele
+3692	Nicio locație alocată
+3693	Nicio locație alocată
+3694	Locația va fi ascunsă. Istoricul afacerilor este păstrat. Mutați mai întâi casele în altă locație.
+3695	Locația va fi ascunsă. Istoricul afacerilor este păstrat. Mutați mai întâi casele în altă locație.
+3696	Casa va fi detașată. Aplicația, licența și istoricul vânzărilor sale sunt păstrate.
+3697	Casa va fi detașată. Aplicația, licența și istoricul vânzărilor sale sunt păstrate.
+3698	Alegeți același nume de sucursală pentru casele la un loc. Stocul existent nu este recalculat; verifica cantitățile.
+3699	Alegeți același nume de sucursală pentru casele la un loc. Stocul existent nu este recalculat; verifica cantitățile.
+3700	În ce locație lucrezi?
+3701	În ce locație lucrezi?
+3702	Confirmați locația dvs. pentru această conectare. Creați locații numai în Locații.
+3703	Confirmați locația dvs. pentru această conectare. Creați locații numai în Locații.
+3704	Continua
+3705	Continua
+3706	Deschide filiale
+3707	Deschide filiale
+3708	Se încarcă locațiile…
+3709	Se încarcă locațiile…
+3710	Nicio locație încă. Un manager trebuie să creeze o locație în Locații și să atribuie aceasta casetă.
+3711	Nicio locație încă. Un manager trebuie să creeze o locație în Locații și să atribuie aceasta casetă.
+3712	Locațiile nu sunt disponibile. Atribuirea locală existentă rămâne neschimbată.
+3713	Locațiile nu sunt disponibile. Atribuirea locală existentă rămâne neschimbată.
+3714	Continuați local
+3715	Continuați local
+3716	Schimbarea locației nu mută stocul vechi. Verificați numele selectat.
+3717	Schimbarea locației nu mută stocul vechi. Verificați numele selectat.
+3718	Pagini de mărfuri
+3719	Prima pagină
+3720	Anterior
+3721	Următorul
+3722	Ultima pagina
+3723	Pagini de mărfuri
+3724	Prima pagină
+3725	Anterior
+3726	Următorul
+3727	Ultima pagina
+3728	Plata QR nu a putut fi verificată.
+3729	Clientul plătește cu QR-ul mesei
+3730	Cât timp plata QR este deschisă, nota nu poate fi modificată. Opriți-o dacă clientul nu plătește.
+3731	plătit prin QR
+3732	Meniul QR trebuie publicat: clientul scanează codul QR de pe masă și apasă «Hesabı ödə». Pentru test, deschideți o notă de 1 ₼ la o masă și plătiți-o singur.
+3733	Câte bucăți se anulează?
+3734	buc. vor fi anulate
+3735	Trimis la bucătărie
+3736	Rămâne la masă
+3737	În bucătărie se va tipări un bon de anulare: bucătăria nu va pregăti acest produs.
+3738	A durat prea mult
+3739	Stoc epuizat
+3740	Sunet pornit
+3741	Sunet oprit
+3742	Imprimanta emite un semnal sonor la tipărirea bonului. Imprimanta trebuie să aibă buzzer propriu.
+3743	Nimic nou de trimis la bucătărie
+3744	Redenumește
+3745	Numele suplimentului
+3746	Numele grupului
+3747	Comandă nouă de la un ospătar
+3748	Acceptați-o la casă și trimiteți-o la bucătărie
+3749	Deschide masa
+3750	Șablon sumă primită (₼)
+3751	Șabloane sumă primită
+3752	Țineți apăsat pentru a elimina
+3753	șablon eliminat
+3754	Adaugă șablon

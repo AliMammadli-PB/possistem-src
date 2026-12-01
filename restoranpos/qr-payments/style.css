@@ -12,3 +12,4 @@
 .ps-qr-pay-callback strong,.ps-qr-pay-callback small{grid-column:1/-1}
 .ps-qr-pay-callback code{overflow-wrap:anywhere;font-size:13px}
 .ps-qr-pay-callback button{min-height:40px;padding:0 14px}
+.ps-table-pay-live{grid-column:1/-1;display:grid;gap:8px;padding:12px 14px;border:1px solid #f0c36a;background:#fff8e6;border-radius:10px;text-align:left}.ps-table-pay-live .ps-table-pay-totals,.ps-table-pay-live .ps-table-pay-buttons{justify-content:flex-start}.ps-table-pay-live strong{color:#7a4b00}

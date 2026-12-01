@@ -1,12 +1,15 @@
 /* Printer purposes share a physical device; kitchen capabilities remain available to dish routing. */
 function psPrinterRoles(row){if(Array.isArray(row?.roles))return row.roles.filter(r=>["receipt","kitchen","warehouse"].includes(r));const kind=row?.kind;return kind==="receipt"||kind==="warehouse"?[kind]:kind==="kitchen"&&row.main?["kitchen"]:[];}
 function psPrinterKind(row){return row?.kind==="kitchen"||psPrinterRoles(row).includes("kitchen")?"kitchen":psPrinterRoles(row).includes("receipt")?"receipt":psPrinterRoles(row).includes("warehouse")?"warehouse":row?.kind||"kitchen";}
+/* A printer that prints only the dishes ticked for it ("Fırın", "Bar"). Matching its address alone
+   used to make it the main kitchen on every load, so it printed every dish and its list was ignored. */
+function psHasDishes(row){return !psPrinterRoles(row).includes("kitchen")&&((row?.itemIds||[]).length>0||(row?.categoryIds||[]).length>0);}
 function psIsMainKitchen(row){return psPrinterRoles(row).includes("kitchen");}
 function psExtraKitchenPrinters(list){return (Array.isArray(list)?list:[]).filter(row=>psPrinterKind(row)==="kitchen"&&!psIsMainKitchen(row));}
 function psReconcilePrinterRoles(raw,current,names={receipt:"Kassa",kitchen:"Mətbəx",warehouse:"Anbar"}) {
   const saved=raw.map(row=>({...row,roles:psPrinterRoles(row)}));
   for(const role of ["receipt","kitchen","warehouse"]){
-    const target=current[role];let row=saved.find(s=>s.roles.includes(role)&&s.printer===target)||saved.find(s=>s.printer===target);
+    const target=current[role];let row=saved.find(s=>s.roles.includes(role)&&s.printer===target)||saved.find(s=>s.printer===target&&!(role==="kitchen"&&psHasDishes(s)));
     for(const item of saved)item.roles=item.roles.filter(r=>r!==role);
     if(!target||target==="auto"||/^virtual\b/i.test(target))continue;
     if(!row){let id="st-"+role;while(saved.some(s=>s.id===id))id+="-role";row={id,name:names[role],printer:target,kind:role,roles:[],itemIds:[],categoryIds:[]};saved.push(row);}
@@ -47,6 +50,8 @@ function PsKitchenStations() {
   const [dishOptions,setDishOptions]=reactExports.useState([]),[dishQuery,setDishQuery]=reactExports.useState(""),[dishError,setDishError]=reactExports.useState("");
   reactExports.useEffect(()=>{if(!draft?.kitchenEnabled)return;let live=true;void window.pos.products.list({}).then(r=>{if(!r.success)throw Error(r.error?.message||"Menyu alınmadı");if(live){setDishOptions(r.data.products||[]);setDishError("")}}).catch(e=>{if(live)setDishError(e.message)});return()=>{live=false}},[draft?.id,draft?.kitchenEnabled]);
 
+  const [menu,setMenu]=reactExports.useState({items:[],cats:[]});
+  reactExports.useEffect(()=>{let live=true;void Promise.all([window.pos.products.list({}),window.pos.products.categories()]).then(([p,c])=>{if(live)setMenu({items:p.success?p.data.products||[]:[],cats:c.success?c.data.categories||[]:[]});}).catch(()=>{});return()=>{live=false};},[stations]);
   reactExports.useEffect(() => {
     let off=false;
     void(async()=>{try{
@@ -147,6 +152,25 @@ function PsKitchenStations() {
   const yes = "touch-target rounded-xl border border-success/60 bg-success/15 px-4 py-2 text-sm text-success disabled:opacity-40";
   const field = "mt-1 w-full rounded-xl border border-hairline bg-elevated px-3 py-2 text-sm text-cream";
 
+  /** What this device prints from the menu, so nobody has to open it to check. */
+  const dishesOf = row => {
+    if(psPrinterKind(row)!=="kitchen")return null;
+    const nm=x=>x.nameAz||x.name||x.id;
+    const shared=stations.filter(s=>s.id!==row.id&&s.printer===row.printer);
+    if(psIsMainKitchen(row)){
+      const ignored=(row.itemIds||[]).length+(row.categoryIds||[]).length;
+      return h("div",{className:"ps-printer-routes"},
+        h("p",null,L("Başqa printerə seçilməyən bütün yeməklər və içkilər buradan «MƏTBƏX» çeki kimi çıxır.","Başka yazıcıya seçilmeyen tüm ürünler buradan «MUTFAK» fişi olarak çıkar.","Every dish not assigned elsewhere prints here as the kitchen ticket.")),
+        ignored?h("p",{className:"is-warn"},L("Bu printer üçün əvvəl seçilmiş "+ignored+" yemək/kateqoriya nəzərə alınmır, çünki «Bütün yeməklər» seçilib. Yalnız onlar çıxsın deyə «Dəyişdir» → «Seçilmiş yeməklər» seçin.","Seçili ürünler dikkate alınmıyor: «Seçili ürünler» seçin.","Its ticked dishes are ignored while it prints all dishes.")):null,
+        shared.some(psHasDishes)?h("p",{className:"is-warn"},L("Diqqət: bu cihaz həm də «"+shared.filter(psHasDishes).map(s=>s.name).join(", ")+"» printeridir. Ona görə oradan seçilmiş yeməklərdən başqa hər şey də çıxır.","Dikkat: bu cihaz aynı zamanda başka bir yazıcı olarak kayıtlı.","This device is also another printer, so everything prints on it.")):null);
+    }
+    const cats=(row.categoryIds||[]).map(id=>menu.cats.find(c=>c.id===id)).filter(Boolean),items=(row.itemIds||[]).map(id=>menu.items.find(p=>p.id===id)).filter(Boolean);
+    const main=stations.find(s=>s.id!==row.id&&psIsMainKitchen(s)&&s.printer===row.printer);
+    return h("div",{className:"ps-printer-routes"},
+      cats.length||items.length?h("ul",null,...cats.map(c=>h("li",{key:"c"+c.id,className:"is-cat"},nm(c),L(" — bütün kateqoriya"," — tüm kategori"," — whole category"))),...items.map(p=>h("li",{key:p.id},nm(p))))
+        :h("p",{className:"is-warn"},L("Heç bir yemək seçilməyib: bu printerdən mətbəx çeki çıxmır. «Dəyişdir» basıb yeməkləri seçin.","Hiç ürün seçilmedi.","No dishes ticked: nothing prints here yet.")),
+      main?h("p",{className:"is-warn"},L("Diqqət: bu cihaz həm də «"+main.name+"» (bütün yeməklər) printeridir. Ona görə buradan digər yeməklər də (məs. içkilər) «MƏTBƏX» çeki kimi çıxır.","Dikkat: bu cihaz aynı zamanda ana mutfak yazıcısı.","This device is also the main kitchen printer, so other dishes print here too.")):null);
+  };
   const saved = stations.map((row) => h("div", { key: row.id, className: "ps-printer-role" },
     h("div", { className: "flex flex-wrap items-center gap-3" },
       h("div", { className: "min-w-0 flex-1" },
@@ -154,7 +178,8 @@ function PsKitchenStations() {
         h("p", { className: "ps-printer-role-status is-ready" }, row.printer),
         h("p", { className: "mt-1 text-xs text-muted" }, kindLabel(row))),
       h("button", { type: "button", disabled: busy, className: "ps-printer-find-button", onClick: () => edit(row) }, L("Dəyişdir", "Değiştir", "Change")),
-      h("button", { type: "button", disabled: busy, className: quiet, onClick: () => void remove(row) }, L("Sil", "Sil", "Remove")))));
+      h("button", { type: "button", disabled: busy, className: quiet, onClick: () => void remove(row) }, L("Sil", "Sil", "Remove"))),
+    dishesOf(row)));
 
   let wizard = null;
   if (draft) {

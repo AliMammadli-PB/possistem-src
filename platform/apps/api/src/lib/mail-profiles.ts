@@ -31,7 +31,7 @@ export function listMailProfiles(): MailProfile[] {
     }
   }
 
-  const supportTo = (process.env.SMTP_SUPPORT_TO ?? 'canurek3@gmail.com').trim();
+  const supportTo = (process.env.SMTP_SUPPORT_TO ?? '').trim();
   return [
     { id: 'canurek', label: 'Canurek', email: supportTo, protected: false },
     { id: 'support', label: 'Dəstək', email: env.emailSupport, protected: false },

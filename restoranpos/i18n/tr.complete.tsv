@@ -1,0 +1,3727 @@
+0	 seçildi
+1	+ Depodan ekle
+2	+ Menü oluştur
+3	+ Yeni sipariş
+4	+ Alt kategori
+5	0 = otomatik (sütuna göre)
+6	0 = otomatik. Kesin baskı genişliği ve DPI için yazıcı özelliklerini kullanın.
+7	0 = otomatik; okunabilirlik için 26–32
+8	1. Yazıcının yerini seçip arayın
+9	32.00 AZN
+10	4 haneli kod
+11	içinde alt kategori
+12	Yeni güncelleme var — Ayarlara gidin
+13	Sebep gerekli
+14	Girişten önce geçerli bir lisans gerekir. E-posta hesabınızdaki deneme süresi geçerlidir; API/aktivasyon anahtarı girildiğinde yeni bitiş tarihi denemenin üzerine yazılır.
+15	Kabul
+16	Giriş
+17	Erişim izni gerekiyor
+18	Hesap ve bilgiler
+19	Hesap ve restoran bilgileri
+20	Hesap geçici olarak kilitli
+21	Olay
+22	İşlem başarısız
+23	İşlemler
+24	Aktive et
+25	Bu terminali aktifleştirin
+26	Aktivasyon anahtarı
+27	Aktivasyon anahtarı gerekli
+28	Aktif
+29	Aktif personel
+30	Ekle
+31	Salon ekle
+32	En az bir tender ekleyin
+33	Salon ve masa ekleyin, ad değiştirin veya silin.
+34	Yemek ve içecek ekleyin, fiyat değiştirin, ekstraları bağlayın.
+35	Grup ekle
+36	Ekstra ekle
+37	Garson ekleyin veya silin. Veriler bu bilgisayarın yerel veritabanında kalır.
+38	Personel ekle
+39	Masa ekle
+40	Tender ekle
+41	Eklenecek depozito
+42	Adres
+43	Düzeltme
+44	Yönetim
+45	Yönetici PIN
+46	Yönetici adı (mesaj başlığı)
+47	Yönetim
+48	Yönetici
+49	Gelişmiş (manuel hedef)
+50	Uyarı: kasa çevrimdışı olunca kendi yazsın
+51	Tüm olaylar
+52	Tüm alanlar
+53	Tüm şubeler
+54	Tüm kasalar
+55	Tüm türler
+56	İzinli numaralar
+57	Tutar
+58	Tutar (₼)
+59	Tutar gerekli
+60	Aktivasyon anahtarı deneme süresinin yerine geçer (yeni bitiş tarihi uygulanır).
+61	Bitiş saati başlangıçtan küçükse geceyi kapsar (ör. 22:00 – 02:00).
+62	Operatör bağlandı.
+63	Uygulama dili, görünüm ve dokunmatik
+64	Uygulama hizmeti
+65	İndirimi uygula
+66	Boyutu uygula
+67	Onaylandı
+68	Salon adı
+69	Salonlar / bölgeler
+70	Bota yazıp bilgi alma
+71	Terminale sor
+72	Yardımcı
+73	Denetim
+74	Denetim günlüğü
+75	Otomatik
+76	Boş
+77	Aktarılabilir bakiye
+78	Boş masa
+79	Ortalama fiş
+80	Geri
+81	Yönetime dön
+82	Backend yok — otomatik kurtarma bekleniyor
+83	Yedek
+84	Yedek oluşturuldu
+85	Yedekler
+86	Bankaya teslim
+87	Hesap verildi
+88	Fiş yazdırıldı
+89	Hesap bölündü
+90	Engeller
+91	Şube adresi
+92	Şube kodu
+93	Şube adı
+94	Şube telefonu
+95	Teslim
+96	İş günü
+97	İş günü kapatıldı; Z fişi gönderildi, veri saklandı
+98	Saat bazında
+99	CSV dosyası kaydedildi
+100	Hesapla
+101	Vazgeç
+102	Kart
+103	Bugün kartla
+104	Dikkat: bu izinle WhatsApp üzerinden fiyat değiştirilebilir. Fiyat değişikliği onay kodu ister ve geçmişe yazılır.
+105	Sepet
+106	Sepet boş
+107	Kasa
+108	Kasalar
+109	Satış dışı giriş.
+110	Sahipten nakit
+111	Giriş
+112	Kasa hareketleri
+113	Çıkış
+114	Nakit iade
+115	Nakit satış
+116	Satış dışı çıkış.
+117	Kasa, belge ve rapor
+118	Kasiyer
+119	Kasiyer indirimi
+120	Kategoriler
+121	Para üstü
+122	Konumunu değiştir
+123	Durumu değiştir
+124	Masa değiştir
+125	Görünümü ve dili değiştirin
+126	Değişiklik: fiyat ve stok (bitti/var)
+127	Yeni sürümü kontrol edin ve kurun
+128	Güncellemeleri kontrol et
+129	Kontrol et
+130	Yazdırma ayarlarını kontrol edin
+131	Miktarı kontrol edin. Fire mevcut stoku aşamaz.
+132	Cihazlar deneniyor…
+133	Güncelleme kontrol ediliyor…
+134	Seçin
+135	Kasa seçin
+136	Vardiyanıza başlamak için profilinizi seçin.
+137	İndirimi sil
+138	Aramayı temizle
+139	Kapat
+140	Z kapat
+141	Siparişi kapat
+142	İş gününü kapatır ve kasayı sıfırlar. Tam X/Z snapshot’lar yerel veritabanında saklanır.
+143	Günü kapatır; kayıtlar veritabanında kalır
+144	Kapat
+145	Sütun sayısı
+146	Sıkı
+147	Onayla
+148	Yazıcı bağlayın ve görevini seçin
+149	Cihazları bağlayın
+150	Bağlantı hatası
+151	USB belleğe kopyalandı: 
+152	USB’ye kopyala
+153	Yazıcı listesi okunamadı
+154	Sayı
+155	Misafir
+156	Yedek oluştur
+157	Kampanya oluştur
+158	Para birimi
+159	Güncel bakiye
+160	Açık masalardaki toplam
+161	Mevcut sürüm: {version}
+162	Özel boyut
+163	Özel boyut (mm)
+164	Müşteri adisyonu
+165	Müşteri adisyonu yazdırıldı; sipariş açık kaldı
+166	Müşteri e-posta
+167	Günlük yönetim
+168	Günlük işler ve uygulama ayarları
+169	Tehlikeli bölge
+170	Panel
+171	Veritabanı sıfırlandı — uygulamayı yeniden başlatın
+172	Tarih
+173	Tarih / saat
+174	Gün satışı
+175	Borç ödemesi
+176	Reddedildi
+177	Sil
+178	İşletmeyi sil
+179	İşletme silinsin mi? Önce kasaları ve stoku taşıyın. Geçmiş korunur.
+180	Seçilenleri sil
+181	Kasa silinsin mi? Vardiyayı kapatın ve bakiyeyi aktarın. Geçmiş korunur.
+182	Bu salon silinsin mi? İçindeki masalar da arşivlenir.
+183	Bu kategori silinsin mi?
+184	İşletme silinsin mi? Geçmiş korunur. Önce kasaları ve stoku taşıyın.
+185	Bu ürün silinsin mi?
+186	Bu masa silinsin mi?
+187	Silindi
+188	Teslimat
+189	Depozito
+190	Depozito 0 veya daha büyük olmalıdır
+191	Depozito güncellendi
+192	Sorunu yazın — possistem destek ekibi yanıtlayacak. Kasanın durumu otomatik gönderilir.
+193	Ayrıntılar
+194	Bu kasanın cihaz ve sistem ayarları — katalog, personel ve raporlar Yönetim bölümündedir.
+195	Cihaz, güvenlik ve ayarlar
+196	Bulunan cihazlar
+197	Tanılama
+198	İndirim
+199	İndirim uygulandı
+200	İndirim silindi
+201	Ekran ve dil
+202	Ekran ve dil
+203	Ekran ayarları uygulandı
+204	Ekran boyutu
+205	Belge düzeltmesi
+206	Bitir
+207	CSV indir
+208	İndir ve aç
+209	Güncelleme indiriliyor
+210	İndiriliyor… {percent}%
+211	Taslak
+212	Kasa
+213	Kalan
+214	E-kassa ve bonus
+215	Her hesabın kendi masaları, fiyatları ve X/Z raporları vardır. Başka bir hesapla girmek için önce buradan çıkın.
+216	Düzenle
+217	Kategorileri düzenle
+218	İşletmeyi düzenle
+219	Ürünü düzenle
+220	Salonu düzenle
+221	E-posta
+222	Çalışan
+223	Her satıra ürün, geçerli miktar ve fiyat girin
+224	Neden girin
+225	Geçerli pozitif tutar girin
+226	Geçerli bir hedef girin
+227	Telefon numarasını ülke koduyla yazın
+228	PIN girin
+229	Kişisel PIN kodunuzu girin.
+230	Nesne
+231	Hata
+232	İşiniz için gereken bölümler bir dokunuş uzağınızda.
+233	Misafirleriniz için her adımda
+234	Bu yedekten sonraki tüm veriler silinecek.
+235	Örnek: 905321234567 — baştaki sıfır ve + olmadan
+236	Beklenen nakit
+237	Gider
+238	Süresi doldu
+239	Bitiş
+240	.cposreq dışa aktar
+241	CSV indir
+242	Kontrol paneli için .cposreq isteği dışa aktarın, ardından imzalı .cposlic dosyasını içe aktarın.
+243	Az sütun = daha büyük harfler (80 mm için 40 önerilir)
+244	Az sütun = daha büyük harfler. 80 mm için 40 önerilir.
+245	Bilgi: masalar, satış, durum, ürün arama
+246	Dosya kaydedildi
+247	Dosya kaydedildi:
+248	Finans
+249	Finans ve raporlar
+250	Bölüm ara
+251	Bölüm ara…
+252	Yazıcı bul
+253	Yazıcıyı otomatik bul
+254	Salon planı
+255	Font yüksekliği (px)
+256	Font genişliği (px)
+257	Boş
+258	Başlangıç
+259	Tüm detay
+260	Ad soyad
+261	Tam ekran
+262	Hediye kampanyaları
+263	Hediyeler
+264	Sahibe verildi
+265	Masalara geç
+266	Ek süre
+267	Toplam satış
+268	Müşteri var
+269	Müşteri hizmetleri
+270	Misafir
+271	Durum kontrolü
+272	Yükseklik (px)
+273	Yardım
+274	{count} ürünün görseli gizlendi
+275	Gizle
+276	Tüm görselleri gizle
+277	Görseli gizle
+278	Beklet
+279	Saat
+280	Kaç parçaya?
+281	Bot yanıt vermiyorsa önce buraya bakın.
+282	Seçili yazıcı yanıt vermezse sistem diğer cihazları dener. Yazıcı başka bir USB portuna geçtiğinde fiş kaybolmaz.
+283	.cposlic içe aktar
+284	Pasif
+285	Yanlış PIN
+286	Kurulum
+287	Yüklü sürüm
+288	Entegrasyonlar
+289	Ara fiş: nakit / kart / toplam (kasa sıfırlanmaz)
+290	Son Z’den bu yana ara rapor. Otomatik fiş: nakit, kart, toplam. Kasa sıfırlanmaz.
+291	E-posta veya parola hatalı
+292	Stok ve tedarik
+293	Stok verileri alınamadı
+294	Ürün oluştu ama id dönmedi
+295	Ürünler taşındı
+296	Tür
+297	Mutfak
+298	Mutfak ekranı
+299	Dil
+300	Dil ve ekran
+301	Son 14 gün
+302	Son gelen mesaj
+303	Son giden mesaj
+304	Plan modu
+305	Bot komutlara cevap versin
+306	Lisans
+307	Lisans ID
+308	Lisans aktifleştirildi
+309	Menüye bağla
+310	Menüye bağlandı
+311	Yayında
+312	Canlı destek
+313	Dosyadan yükle (USB)
+314	Veriler yükleniyor…
+315	Yükleniyor…
+316	Yerel ve güvenli POS girişi
+317	İşletmeler
+318	Logo, QR ve kağıt
+319	Logo, QR kod, başlık ve kağıt görünümü
+320	Günlükler ve POS hizmeti
+321	YÖNETİM
+322	Ekibi, görevleri ve erişim izinlerini yönetin.
+323	Yönetim
+324	Yönetim ve rapor sayfaları
+325	Yönetim bölümleri
+326	Müdür
+327	Yönetici PIN
+328	Yönetici PIN
+329	Onaylandı say
+330	Reddedildi say
+331	Menü
+332	Menü ve stok
+333	Menü ve masa kodları
+334	Menü içeriği
+335	Menü, masa kodları ve 3D modeller
+336	Menü, ekip ve günlük işler
+337	Birleştir
+338	Masaları birleştir
+339	Mesaj şablonu
+340	Min. sipariş
+341	Karışık ödeme
+342	Ekstra adı
+343	Ekstralar
+344	Para girişi
+345	Para hareketleri
+346	Para çıkışı
+347	Seçtiğiniz saat aralığında kasaya giren paranın raporu. Ödeme saatine göre sayılır.
+348	Monitör: {width}×{height}
+349	Diğer işlemler
+350	Sabah bozuk para
+351	Taşı
+352	Aşağı taşı
+353	Ürün taşı
+354	Seçilenleri taşı
+355	Seçilenleri taşı →
+356	Yukarı taşı
+357	Taşındı
+358	Hareketler
+359	Ad
+360	Ad gerekli
+361	Doğrulama gerekli
+362	Net satış
+363	Yeni kategori
+364	Yeni teslimat
+365	Yeni ekstra grubu
+366	Yeni hareket
+367	Yeni ürün
+368	Yeni alım
+369	Yeni rezervasyon
+370	Yeni satırda ad, miktar ve fiyat gerekli
+371	Yeni tedarikçi
+372	Yeni tutar
+373	Yeni tutar ödenmiş tutardan az olamaz
+374	Hayır
+375	Henüz kasa yok. “Yeni kasa” ile satış kasası, banka veya hazine oluşturun.
+376	Aktif personel yok
+377	Aktif bilet yok
+378	Alan bulunamadı
+379	Yedek yok
+380	Kampanya yok
+381	Cihaz bulunamadı — kabloyu, sürücüyü ve ağ bağlantısını kontrol edin
+382	Kayıt yok
+383	İşletmesiz
+384	Uygun bölüm bulunamadı. Başka sözcük deneyin.
+385	Henüz mesaj yok. Sorununuzu yazın.
+386	Hareket yok
+387	Bu dönemde hareket yok
+388	Açık iş günü yok
+389	Sipariş açılmadı
+390	Depoya ürün eklemek için yetki yok
+391	Tarif yazmak için yetki yok
+392	Kağıt çıkaran yazıcı bulunamadı — USB kablosunu, elektriği ve ağ yazıcısının aynı ağda olduğunu kontrol edin
+393	Yazıcı seçilmedi
+394	Ürün yok
+395	Yanıt vermedi
+396	Sonuç yok
+397	Satış yok. Vardiyayı masalardan başlatın.
+398	Bölüm bulunamadı
+399	Bu hesaba bölüm atanmamış.
+400	Bu işlem için uygun masa yok
+401	Bu salonda masa yok
+402	Çözülmemiş ödeme yok
+403	Normal
+404	Z için hazır değil
+405	Henüz kullanılmadı
+406	Not
+407	Not / belge
+408	Taşınacak ürün yok
+409	Dolu
+410	Çevrimdışı aktivasyon
+411	İlk açılışta süper adminden aldığınız e-posta ve parolayı girin. Bu lisans aktivasyonudur.
+412	Telefonda: WhatsApp → Bağlı cihazlar → Cihaz bağla
+413	Yalnız bu numaralar bota komut verebilir. Başka numara yazarsa cevap verilmez, size bildirim gelir. Numarayı yazıp doğrudan «Kaydet» derseniz de eklenir.
+414	Aç
+415	Aktif hesap
+416	Log klasörü
+417	Günlükleri açın, gerekirse POS çekirdeğini yeniden başlatın.
+418	Siparişi aç
+419	Açık siparişler
+420	Açık bölüm
+421	Kasaları aç
+422	Transfer aç
+423	Açılış bakiyesi
+424	Çalışma saatleri
+425	Seçenekler
+426	Sipariş
+427	Sipariş
+428	Diğer
+429	Diğer diller / Ayrıntılar
+430	PIN
+431	PIN (4 rakam)
+432	PIN kodu
+433	PIN gerekli
+434	Sayfa
+435	Ödenen
+436	Ödenmiş sipariş
+437	Kağıt çıktı
+438	Kağıt genişliği 40–120 mm olmalı; DPI ve sütunları kontrol edin
+439	Kağıt boyutu
+440	Kağıt genişliği
+441	Kağıt genişliği (mm)
+442	Parola
+443	Ödeme
+444	Karışık öde
+445	Ödeme yapın
+446	Bu parçayı öde
+447	Ödeme
+448	Ödeme belgeleri
+449	Ödeme türleri
+450	Ödeme ekranı açılamadı
+451	Ekip ve hizmet
+452	Dönem sonu
+453	Dönem başı
+454	Aralık raporu yazdırmaya gönderildi
+455	Telefon
+456	Görsel gizlendi — kart yazılı görünecek
+457	Görsel yeniden gösteriliyor
+458	Küçük monitörler için pencere boyutu ve UI ölçeği seçin
+459	Lütfen bekleyip tekrar deneyin
+460	Fiş yazıcısını USB’ye takıp bu düğmeye basın — modelini bilmeniz gerekmez. Bulunan her cihaza kısa bir deneme sayfası gönderilir, kağıt çıkaran cihaz seçilir.
+461	Hazırlanıyor
+462	Önizleme ölçeği
+463	Fiyat
+464	Fiyat gerekli
+465	Yazdır
+466	Fiş çıkar
+467	Baskı genişliği (nokta)
+468	Baskı alanı ve sütunlar kağıda sığmıyor
+469	Fiş
+470	Yazıcı
+471	Yazıcı seçildi: {name}
+472	Yazıcı ayarı
+473	Yazıcı ayarları kaydedildi
+474	Yazıcı kurulumu
+475	Yazıcı hedefi kaydedildi
+476	Yazıcılar
+477	Müşteri adisyonu yazdırılıyor…
+478	Fiş yazdırılıyor…
+479	Güncel hesabı yazdırır; masa ve sipariş açık kalır
+480	Ürünler
+481	Ürünler, alımlar ve iş ortakları
+482	Ürün, reçete ve stok
+483	Alışlar ve satışlar
+484	QR siparişler
+485	QR sipariş ve 3D
+486	QR hazır — telefonla okutun
+487	Adet
+488	Sırada
+489	SIFIRLA
+490	Raster
+491	Hazır
+492	Z için hazır
+493	Sebep
+494	Neden gerekli
+495	Fiş
+496	Fiş sıklığı
+497	Fiş başlığı ve hesap
+498	Fiş logosu, kağıt ve QR
+499	Fiş önizleme
+500	Fiş yazdırılamadı — yazıcıyı kontrol edin
+501	Fiş yazdırıldı
+502	Fiş yazıcısı
+503	Fiş yazıcısı ve kağıt
+504	Fiş ayarları
+505	Yazdırılacak fiş
+506	Ödemeden sonra fiş ESC/POS ile otomatik yazdırılır
+507	Son komutlar
+508	Mesajı alacak telefon (ülke koduyla)
+509	Mutabakat
+510	Mutabakat
+511	Hareketi azalt
+512	Listeyi yenile
+513	İade
+514	İade tutarı
+515	İade edildi
+516	İade
+517	Beni hatırla
+518	Sil
+519	Numarayı sil
+520	{name} silinsin mi?
+521	Adı değiştir
+522	Kategori adını değiştir
+523	Yazdırma modu
+524	Raporlar
+525	Rapor: X raporu, Z raporu (Z onay kodu ister)
+526	İstek dışa aktarıldı
+527	Zorunlu
+528	Rezerve
+529	Tüm veritabanını sıfırla
+530	Operasyonel veriyi sıfırlar. Geri alınamaz.
+531	Yeniden başlat ve kur
+532	Core yeniden başlat
+533	Restoran
+534	Restoran POS
+535	Restoran hesabı
+536	Restoran bilgileri
+537	Restoran bilgileri kaydedildi
+538	Restoran adı
+539	Restoran adı boş bırakılamaz
+540	Restoran girişi
+541	Restoran, yazıcı ve cihazlar
+542	Geri yükle
+543	Geri yükleme tamamlandı — uygulamayı yeniden başlatın
+544	Yedekten geri yükleme
+545	Yeniden
+546	Tekrar deneyin veya yönetime dönün. Sorun sürerse Tanılama günlüğünü desteğe iletin.
+547	İade
+548	Gelir, ödemeler ve denetim
+549	Restoranı kolayca yönetin
+550	ARAMA SONUÇLARI
+551	BÖLÜMLER
+552	SEÇİLİ BÖLÜM
+553	Maaş
+554	Satış ödemesi
+555	Bugünkü satış ödemesi
+556	Satış, iade, transfer, maaş ve diğer para giriş-çıkışları.
+557	Örnek sipariş · okunabilir önizleme
+558	Kaydet
+559	WhatsApp ayarlarını kaydet
+560	Depozitoyu kaydet
+561	Yazdırma ayarlarını kaydet
+562	Kaydedildi, liste yenilenemedi
+563	Kaydediliyor…
+564	Önce QR okutun — bağlantı olmadan mesaj gitmez
+565	QR kodu kendi telefonunuzla okutun — bot aktifleşir ve X/Z raporları otomatik WhatsApp’a gider. Her restoran kendi numarasını buradan ekler.
+566	Şemalar: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Ekran ölçeği
+568	Ara
+569	Yeniden ara
+570	Yazdırırken otomatik ara
+571	Ara: not, tür veya çalışan
+572	Arama sonuçları
+573	Aranıyor…
+574	Kişi
+575	Bölümler
+576	Seç
+577	Kategori seçin
+578	Tümünü seç
+579	Önce salon seçin
+580	Masa konumlarını düzenlemek için bir alan seçin.
+581	En az bir ürün seçin
+582	Personel seçin
+583	Hedef masayı seçin
+584	Seçilen aralık
+585	Gönder
+586	X/Z raporlarında WhatsApp gönder
+587	Test mesajı gönder
+588	Mutfağa gönder
+589	Gönderiliyor…
+590	Gönderildi
+591	Sunucu veritabanı
+592	Servis
+593	Ayarlar
+594	Ayar bölümü
+595	Vardiya · X/Z
+596	WhatsApp QR göster
+597	Yeni QR göster (başka numara)
+598	Hepsini göster
+599	Görseli göster
+600	İlk 5000 hareket gösteriliyor. Daha kısa tarih aralığı seçin.
+601	{count} ürünün görseli gösteriliyor
+602	Yan boşluk (px)
+603	Giriş
+604	Çıkış
+605	Hesaptan çık
+606	Bu hesaptan çıkılsın mı? Sonraki girişte o hesabın kendi verileri açılacak.
+607	Giriş yapıldı
+608	Timeout simüle et
+609	Ölçü, ölçek, dil ve hareket
+610	Tükendi
+611	Böl
+612	Eşit böl
+613	Hesabı böl
+614	Personel
+615	Personel eklendi
+616	Personel girişi
+617	Çalışanlar, masalar ve teslimat
+618	Yeni sipariş aç
+619	Vardiyanızı güvenli girişle başlatın
+620	Durum
+621	Durum değiştirildi
+622	Alt başlık
+623	Ara toplam
+624	Süpervizör
+625	Tedarikçi ödemesi
+626	Destek
+627	Değiş
+628	Masaları değiştir
+629	Hesabı değiştir
+630	Personeli değiştir
+631	Senkronizasyon
+632	Sistem
+633	Masa
+634	Masa yönetimi
+635	Masa adı
+636	Masa adı gerekli
+637	Masa konumu
+638	Masa konumu kaydedildi
+639	Masa durumu
+640	Masa durumları
+641	Masa taşıma
+642	{label} masası
+643	Masalar
+644	Masaya dokunun ve ne yapmak istediğinizi seçin.
+645	Boş hücreye dokunun veya oklarla bir hücre kaydırın.
+646	Hedef
+647	Hedef metni
+648	Vergi no
+649	Alınan
+650	Alınan tutar ödemeden düşük
+651	Terminal
+652	Terminal…
+653	Test mesajı gönderildi → {phone}
+654	Test yazdır
+655	Test yazdırma başarısız: {error}
+656	Test yazdırma seçili cihaza gider — kağıda tam test sayfası çıkmalı
+657	Test fişi gönderilemedi. Bağlantıyı kontrol edip sonraki cihazı deneyin.
+658	Test fişi yazdırıldı: {target}
+659	Metin
+660	Telefondan «X HESABAT», «MASALAR», «SATIŞ» yazın — bot cevap versin. «KÖMƏK» tüm komutları gösterir.
+661	Kasa çekirdeği meşgul — yazdırma işlemi bekleniyor, lütfen bekleyin
+662	QR her 20 saniyede yenilenir — sayfayı kapatmayın
+663	Tutar güncel bakiyeyi aşıyor.
+664	Tutar bakiyeden fazla.
+665	Kurulum sırasında uygulama yeniden başlayacak.
+666	Yedek dosyası bulunamadı
+667	Depozito toplama eklenir. Örneğin 34 + 6 = 40 AZN.
+668	USB’ye kopyalanan dosya şifresizdir — belleği güvenli yerde saklayın. Yüklemeden önce mevcut veritabanı ayrıca saklanır.
+669	Fişin başlığında yazdırılan ad ve iletişim bilgileri.
+670	Yazıcı bağlı değil. Fiş sırada, yazıcı bağlanınca kendiliğinden basılacak.
+671	En güvenli seçenek: sonucu terminalin kendisine sorar
+672	Oturum sunucuda tutulur — kasa kapalıyken de rapor bildirimleri çalışır.
+673	Hedef metni boş olamaz
+674	Terminal hâlâ yanıt vermiyor — daha sonra tekrar deneyin
+675	Transfer için başka aktif hesap yok. Kasalar bölümünden yeni hesap oluşturun.
+676	Bu WhatsApp numarası başka bir restorana bağlı. Her restoran kendi numarasını kullanmalı — aksi halde iki bot da aynı mesaja yanıt verir.
+677	Bu işlem için yönetici PIN gerekli
+678	Kasa günü kapatılacak ve Z raporu alınacak. Devam edilsin mi?
+679	Bu POS sürümü satışları listeye eklemiyor. Tüm hareketler için POS’u güncelleyin.
+680	Bölüm açılamadı
+681	Kasa sunucuda
+682	Zaman
+683	Kalan süre
+684	Bahşiş
+685	Bahşiş
+686	Bitiş
+687	Ödenecek
+688	Bugün giriş / çıkış
+689	Bugünkü satış
+690	Popüler ürünler
+691	Toplam
+692	Toplam kart ödemesi
+693	Toplam giriş
+694	Toplam satış
+695	Toplam satış ödemesi
+696	Toplamlar seçilen dönemin tüm hareketlerini kapsar. Arama yalnızca listeyi süzer.
+697	Ticaret
+698	Transfer
+699	Tümünü aktar
+700	Kasalar arası transfer
+701	Bu işlem mümkün değil
+702	Aktarılıyor…
+703	Transfer güncel bakiyeden yapılır. Satış ödemesi kasada kalan para veya kâr değildir.
+704	Deneme süresi bitti — aktivasyon anahtarı girin
+705	Deneme süresi: sınırsız / bitiş yok
+706	Deneme süresi: {plan} — {until} ({days} gün kaldı)
+707	Başka bir kelime deneyin.
+708	Tekrar dene
+709	Örneğin: reçete, yazıcı…
+710	Kapatırsanız bağlantı kalır ama mesaj gitmez
+711	Tür
+712	Önce SIFIRLA yazın
+713	Onay için SIFIRLA yazın
+714	Adını yazın
+715	Tipik 58 veya 80; istediğiniz mm yazabilirsiniz
+716	UI ölçeği
+717	Bilinmiyor
+718	WhatsApp bağlantısını kes
+719	Çözülmemiş ödemeler var
+720	En fazla 10 ek numara olabilir
+721	Yeni sürüm var: {version}
+722	Güncelleme yönetimi
+723	Güncelleme indirildi — kurmak için tıklayın
+724	Güncelleme hatası
+725	Güncelleme hazır: {version}
+726	Güncellemeler
+727	Güncelleme yalnızca kurulumla yüklenen uygulamada çalışır.
+728	Güncelleme, WhatsApp, günlükler
+729	Kullanım
+730	Küçük ekranda 75–85% seçin ki düğmeler sığsın
+731	KDV
+732	Geçerli
+733	Değişkenler: {admin} · {title} · {body}
+734	Doğrulama
+735	Giriş doğrulanıyor…
+736	Sanal yazıcı — kağıt basmaz
+737	İptal
+738	Garson
+739	Garson silindi
+740	Bekliyor
+741	QR bekleniyor…
+742	Hoş geldiniz
+743	Ne oluyor?
+744	WhatsApp
+745	WhatsApp bildirim botu
+746	WhatsApp botu
+747	WhatsApp zaten bağlı
+748	WhatsApp bağlandı — bot aktif
+749	WhatsApp oturumu
+750	WhatsApp ayarları kaydedildi
+751	WhatsApp bağlantısı kesildi
+752	Hangi komutlara izin var
+753	{label} masasından ürünler hangi masaya taşınsın?
+754	{label} masasının hesabı hangi masaya geçsin? Dolu masa seçerseniz hesaplar yer değiştirir.
+755	{label} masasının siparişi hangi masaya birleşsin?
+756	Tüm gün
+757	Geniş
+758	Genişlik (px)
+759	X Raporu
+760	X raporu oluşturuldu ve yazıcıya gönderildi
+761	X raporu sonucu
+762	Evet
+763	Evet, geri yükle
+764	Siz
+765	Güncelsiniz
+766	Rakam tuşlarıyla da giriş yapabilirsiniz
+767	Z Kapanış
+768	aktif personel
+769	çevrimdışı görünüyor
+770	sütun
+771	bağlanıyor…
+772	bağlantı koptu
+773	nokta
+774	örn. yeşilliksiz, bol mayonez
+775	Örn. 287 yerine 280 yazın — indirim otomatik hesaplanır
+776	sorunsuz
+777	bağlı — bot aktif
+778	ana numara
+779	para hareketleri
+780	hiç
+781	kayıtlı değil
+782	kurulmamış — bot komutları çalışmaz
+783	bağlı değil
+784	şimdi
+785	ödendi
+786	possistem
+787	sunucu bilgi vermiyor — control API güncelleyin
+788	masa
+789	kaydedilmedi
+790	QR bekliyor — telefonla okutun
+791	{count} cihaz bulundu
+792	{days} gün {hours} saat
+793	{from} → {to}
+794	{from} ⇄ {to}
+795	{orders} sipariş · {payments} ödeme · {days} iş günü kaybolacak
+796	‹ Yönetim
+797	\nMüşteri: 
+798	 (bu bilgisayar)
+799	 (tüm konumlar)
+800	 (Tümü: 
+801	 (çalışan)
+802	 (geçersiz)
+803	 (yer fiyatı)
+804	 (doğrulanmadı)
+805	 sayılmadı 
+806	 Sayılmayan öğeler değişmeden kalır.
+807	 Tekrar deneyebilirsiniz.
+808	 bu aralıkta bir sayı girin
+809	 barkod bulunamadı
+810	 borçlarını tahsil edip kapat
+811	 borçlarına yüklenildi
+812	 geçersiz bir yanıt döndürdü. POS'u güncelleyin.
+813	 günler
+814	 günler 
+815	 kalan günler
+816	 iznin yok.
+817	 iznin yok. Yöneticiye sorun.
+818	 içinde
+819	 çalışan
+820	 kasadan geri alınır.
+821	 kuryenin borcu olarak kaydedildi
+822	 kuryenin borcu olarak kaydedilir; akşam Teslimatta kuryeden teslim alın.
+823	 öğeler (satın alma fiyatına göre)
+824	 öğeler (eksik değer)
+825	 sayılan öğeler
+826	 yüklenen öğeler
+827	 öğe ayrıntıları kopyalandı. Düzenle ve kaydet — yeni bir öğe oluşturulacaktır. İki öğe bir barkodu paylaşamaz.
+828	 menü öğesi · 
+829	 ürün
+830	 ürünler taşındı
+831	 ürünler taşınmadı
+832	 ürünler silindi
+833	 ürünler — silinsin mi?
+834	 ürünler eklenmedi. 
+835	 partinin süresi 3 gün içinde doluyor (
+836	 parti kalite kontrolünden geçiyor
+837	 porsiyonlar
+838	 yazıcısı ve görevleri kaydedildi
+839	 yazıcı kaydedildi
+840	 fatura
+841	 saat kaldı
+842	 satış
+843	 seçilmiş · 
+844	 emir · 
+845	 silinmedi
+846	 - silmek? Ürünler stoğa geri döner ve tutar tekrar borçtan tahsil edilir.
+847	 - silmek? Ürünler stoktan çıkar ve tutar tedarikçinin borcundan kesilir.
+848	 tedarikçi
+849	 tedarikçinin borcuna eklenir.
+850	 yazıcı
+851	 güncellendi
+852	 · Zaten buradayım
+853	 · Hazır tarif
+854	 · fatura depozitodan fazla, hiçbir şey eklenmedi
+855	 · isteğe bağlı
+856	 · geri döndü 
+857	 · kabul edilmiş 
+858	 · emir 
+859	 · yüklü 
+860	 · Bir beden seçin
+861	 · boyut (cm)
+862	 · en fazla 
+863	 ödeme · 
+864	 ürün silindi
+865	 ürünler — silinsin mi?
+866	 ürünler taşınamadı
+867	 ürünler taşındı
+868	 adet
+869	 adet (ücretsiz)
+870	 - bugün nakit 
+871	 — düzeltme
+872	 — hazır ürünler
+873	 — satılan tabaklara göre stok yetersiz; bir makbuz kaydedin.
+874	 - son kullanma tarihini düzeltin
+875	 - taşınmak
+876	 - ödeme
+877	 — bir beden seçin
+878	 ✓ onaylandı
+879	) - kullanımdan kaldırıldı
+888	+ Hazır bir ürün ekleyin
+889	+ Yazıcı ekle
+890	+ Satır
+891	+ Yeni satın alma
+894	1 ile 
+895	1. Malzemeleri seçin
+896	2. Porsiyon başına miktar
+897	3 gün içinde sona eriyor
+898	3D modelleri web sitesinde yönet
+899	: miktar geçerli değil
+900	: geçerli bir fiyat girin
+901	: en fazla 
+903	PIN, yönetici tarafından verilen bir abonelik veya ücretsiz kullanım etkinleşene kadar kilitlenir.
+904	Abonelik yanıtı alınmadı; Son kullanma tarihini tahmin etmiyorum.
+905	Abonelik ayrıntıları açılamadı. Bunları Hesap ve ödeme sayfasında kontrol edin.
+906	Abonelik doğrulanamadı. İnterneti kontrol edin.
+907	Abonelik veya yöneticinin verdiği ücretsiz kullanım etkinleşene kadar PIN kapalıdır.
+908	Ad (örneğin Domates)
+909	Ad / sebep
+910	Ad veya barkod
+911	İsim veya telefon
+912	Ada, barkoda veya SKU'ya göre arayın…
+913	Yönetici hesabınıza Restoran POS eklemelidir. Başka POS ödemesi bunu açmaz.
+914	Yönetici izni
+915	Adı yazın
+916	Etkinleştirme ve lisans durumu
+917	Alt ağ maskesi
+918	Alt kategori oluşturulmadı
+919	Alt kategori adı
+920	Alt kategori adını yazın.
+921	Alt ağ maskesi
+922	Satın almalar
+923	Alınan tutar (₼)
+924	Arızalı
+925	Satın almak
+926	Satın alma (krediyle)
+927	Satın Al (₼)
+928	Satın alma değeri
+929	Bir satın alma faturası ödeyin
+930	Satın alma hacmi
+931	Fatura satın alma
+932	Konuma göre faturaları ve iadeleri satın alın. Borçlar Partners'ın altındadır.
+933	Satın alma faturaları, iadeler, konum mağazaları
+934	Satın alma faturası alındı
+935	Satın alma faturası oluşturulmadı.
+936	Satın alma faturalarını ve satın alma iadelerini silin
+937	Satın alma faturalarını ve satın alma iadelerini düzenleyin
+938	Satın alma fiyatı (maliyet, ₼)
+939	Satın alma fiyatı (₼)
+940	Satınalma siparişlerini hazırlayın ve gelen malları alın.
+941	Alış ve satış fiyatları geçerli rakamlar olmalıdır
+942	Satın alma oluşturuldu
+943	Satın almak: 
+944	Satın alma işlemini düzenle
+945	Satın almalar
+946	Satın alma işlemini sil
+948	Ana ve alt kategoriler
+949	Stok öğesi
+950	Stok bakiyesi
+951	Bir mağaza seçin.
+952	Stok listesi
+953	Stok hattını değiştir
+954	Stok ve envanter
+955	Stok ve içerik kartları
+956	Stok ve malzemeleri oluşturun ve düzenleyin
+957	Stok içeriği
+958	Stoka yükle
+959	Stoklara yüklendi
+960	Halen stokta bulunan en eski partinin fiyatı
+961	Mağazalar arası transfer
+962	kilerci
+963	Stok değeri okunamadı.
+964	Mağaza kapsamı
+966	Atılacak (süresi dolmuş)
+967	Denetim günlüğünü görüntüle
+968	Otomatik öneriler (
+969	Arama: barkod / isim / fiyat / PLU
+970	Arama: ürün / parti / tedarikçi
+971	Arama: fatura no. / tedarikçi / not
+972	Arama: sebep / not / zamana kadar
+973	Arama: neden / not / hayır.
+974	Ara
+975	Aylık maaş (₼)
+976	Aylık maaş
+977	Aylık maaş (₼)
+978	Aynı işletmenin POS cihazları, çevrimiçi durumdayken verileri otomatik olarak paylaşır. Son güncelleme her şubede gösterilmektedir.
+979	Azerbaycan
+980	Anahtarlar değiştiğinde adres de değişir; Epoint kontrol paneline yenisini girin.
+981	Açıklama
+982	Açıldı
+983	Açılıyor…
+984	Açılıyor…
+985	Aç
+986	Ortak anahtar
+987	Genel anahtar “i” harfi ve ardından gelen rakamlardır (örn. i000000001). Bunu tam olarak Epoint kontrol panelinden kopyalayın.
+988	Aktif hesap
+989	Açık sayım
+990	Açıklama
+991	Hiçbir ağ (LAN) yazıcısı bulunamadı.
+992	Ağda Xprinter'ı arayın
+993	Aşağı
+994	Yedekleme ve geri yükleme
+995	Puan kazanın ve harcayın
+996	Banka terminali aracılığıyla kart
+997	Bankada bekliyorum: 
+998	Bir barkod tarayın veya adı yazın, Enter
+999	Barkodu olan öğeleri güncelleme (isim, fiyat, kategori)
+1000	Baskı genişliği yazıcının fiziksel özelliklerine uygun olmalıdır.
+1001	Baskı kartlarını indirin
+1002	Yazdırma yöntemi
+1003	Veritabanı ve görseller güvenli bir şekilde yedekleniyor…
+1004	Pazarlık
+1005	Kapalı
+1006	Bağlı olduğu bilgisayardan alınan nakit bu kasaya gider. Diğer bilgisayarda oturum açın ve listeyi yenileyin. Satıştan önce bir kasa atanmalıdır.
+1007	Kapalı satışta miktar, fiyat, indirim, garson ve ortak
+1008	Kapatılan bir satışı silin — para, borç ve hisse senedi iade edilir
+1009	Bağlantı ve cihaz kontrolü
+1010	Bağlantı yok.
+1011	Kapalı
+1012	Kapatma tarihi:
+1013	Kimin kapattığı (kasiyer)
+1014	Kapalı
+1015	Başlangıç
+1016	Başlık ve restoran ayrıntıları
+1017	Başka bir dosya seç
+1018	Başkasının siparişini kapatma
+1019	Belgeyi yazdır
+1020	Bilgisayarın ağına uyum sağlayın
+1021	Birkaç öğe bulundu; listeden seçim yapın
+1022	Bir adet artır
+1023	Bir adet azalt
+1024	Birleştirmek için aynı kategorideki ürünleri seçin
+1025	Stokta yok / negatif
+1026	İş yemeği
+1027	Borçluyuz 
+1028	Bize borçlu
+1029	Bonus puanları
+1030	Alınan borç
+1031	Borç geri ödendi
+1032	Borçları kaydedin ve borç ödemelerini kabul edin
+1033	Borçlandırıldı: 
+1034	Borçtan silinecek
+1035	Boyut fiyatı
+1036	Boyut seçenekleri
+1037	Boş: yarım porsiyon yok
+1038	Tarayıcıda açıldığına dair onay yok.
+1039	Bu POS hesaba atanmadı
+1040	Bu POS hesaba atanmamış
+1041	Bu POS çekirdeği korumalı düzenlemeyi desteklemiyor. Uygulamayı güncelleyin.
+1042	Bu ada sahip bir öğe zaten mevcut. Yeni kart oluşturulmadı.
+1043	Bu ada sahip bir menü yemeği zaten mevcut. Yeni kart oluşturulmadı.
+1044	Bu isimde bir salon zaten mevcut.
+1045	Bu aramayla eşleşen öğe yok
+1046	Bu aramayla eşleşen ürün yok
+1047	Bu ayki satın almalar
+1048	Bu barkod zaten başka bir ürüne ait
+1049	Bu cihaz hangi makbuzları yazdırmalı? Birden fazla iş seçebilirsiniz.
+1050	Bu dönemde
+1051	Bu dönemde satın alma yok
+1052	Bu dönemde stok sayımı yapılmaz
+1053	Bu dönemde kayıp yok
+1054	Bu dönemde iade yok
+1055	Bu dönemde kâr yok
+1056	Bu dönemde satış yok
+1057	Bu dönemde masraf yok
+1058	Bu dönemde teslimat yok
+1059	Bu sefer (
+1060	Bu şubenin mağazası
+1061	Bu filtrede öğe yok
+1062	Bugün
+1063	Bugün sona eriyor
+1064	Bugünkü toplam satışlar
+1065	Bugünkü kart
+1066	Bugün nakit
+1067	Bu hesabın yedekleme izni yok.
+1068	Restoran POS'u bu hesaba atanmamış.
+1069	Bu hesaba Restoran POS atanmamış.
+1070	Bu hesapta fiyatı değiştir
+1071	Bu hesap için tam bulut yedekleme kapalı.
+1072	Bu hesapta fiyatı değiştir
+1073	Bu hafta
+1074	Bu kasada QR ödeme modülü yoktur.
+1075	Bu bilgisayar
+1076	Bu bilgisayar ekstra bir kasadır. Ana kasa bulut yedeğini alır.
+1077	Bu bilgisayara geri yükle
+1078	Bu kurulum örneğinin bağlantısıdır. Kendi bağlantınızı girin.
+1079	Bu ürün için her zaman bu tedarikçi
+1080	Bu ürünü satıştan kaldırın
+1081	Bu ürünün stok durumu okunamadı. Sıfırmış gibi davranmayın.
+1082	Bu kopya artık sunucuda değil. Listeyi yenileyin.
+1083	Bu yazıcıdan çıkan ürünler
+1084	Bu faturadan iade edilecek bir şey kalmadı
+1085	Bu kurulum örneğinin bağlantısıdır. Kendi bağlantınızı girin.
+1086	Bu satışta geri ödeme yapılacak ödeme yok; gerekirse düzenleyin
+1087	Bu seçim için parti yok
+1088	Bu seçim için ortak yok
+1089	Bu durumla satın alma yok
+1090	Bu sorunun Restoran POS'unun daha yeni bir sürümüne ihtiyacı var.
+1091	Bu filtreyle eşleşen yemek yok
+1092	Bu yazıcının yazdırdığı yemekler
+1093	Bu yemeğin mevcut maliyetini değiştirmedim. Costing'de kontrol edin.
+1094	Bu salonda aynı isimde bir masa zaten mevcut. İkinci bir kopya oluşturulmadı.
+1095	Bu salonda aynı isimde bir masa bulunmaktadır.
+1096	Bu eylem için 
+1097	Bu işlem için YENİ'yi yeniden açın.
+1098	Bulut yedeklemesi henüz kontrol edilmedi.
+1099	Bulut yedekleme için kasanın etkinleştirilmesi gerekir.
+1100	Buluttan geri yükleme
+1101	Buna izniniz yok
+1102	Paylaştırma
+1103	Tüm cihazlar denendi. Yazıcı ağdaysa adresini elle yazın.
+1104	Tüm kategoriler
+1105	Tüm garsonlar
+1106	Tüm yemekler — ana mutfak
+1107	Evet - bu 
+1108	Geri yükleme, PIN onayı ve not.
+1109	Cari dönem zaten ödenmiştir. İkinci ödeme açılmadı.
+1110	Cevap hazırlanıyor.
+1111	Cihaz ve bağlantı durumu
+1112	Toplam satın almalar
+1113	Toplam alımlar (₼)
+1114	Toplam kayıp
+1115	Toplam kâr
+1116	Toplam satış
+1117	Toplam satışlar (₼)
+1118	Toplam: 
+1119	Daha küçük bir resim seçin.
+1120	Devam etmek için ödeme yapın
+1121	Katılım
+1122	Taşıma
+1123	Varsayılan ağ geçidi
+1124	Depozito alındı. Masa açık kalıyor.
+1125	Depozito değiştirildi
+1126	Depozitoyu değiştir
+1127	Depozitoyu kaydedin
+1128	Yatırılan tutarı ve banka dekontu üzerindeki RRN numarasını kontrol edin.
+1129	Destek açılamadı
+1130	Diğer geliri kaydedin
+1131	Diğer öğeleri bulmak için aramayı kullanın.
+1132	Not: bu sanal bir yazıcıdır, kağıt yazdırmaz; yalnızca bir dosyaya yazar
+1133	Diğer geliri kaydedin
+1134	Dosya açılamadı.
+1135	Doğrudan 
+1136	Dönem kârı: 
+1137	Dönem:
+1138	Dün
+1139	Düzenlemek: 
+1140	Tutarı doğru girin
+1141	Düzenle: 
+1142	Dışa aktar
+1143	Destek açılamadı
+1144	Desteğe yazın
+1145	Değişiklik türü geçerli değil.
+1146	Tablo yönetimindeki değişikliğin sonucunu kontrol edin.
+1147	Değişiklik daha önce gösterilen planla eşleşmiyor. Planı yeniden oluşturun.
+1148	Değer
+1149	Değer (₼)
+1150	Değere göre
+1151	Yedeklemeler ve geri yükleme
+1152	İndirim kuralları
+1153	İndirim kurallarını belirleyin
+1154	İndirimler
+1155	Epoint kontrol panelinden
+1156	Ethernet ağındaki Xprinter'ı MAC adresine göre seçin. Bilgisayarın ağ ayarları değişmez.
+1157	Excel dosyasında sayfa bulunamadı
+1158	Excel veya PDF'ye aktar
+1159	Öğeleri Excel'den içe aktarma
+1160	Gerçek stoğu kontrol edin
+1161	Fatura toplamı
+1162	Fatura numarasını girin
+1163	Fatura fiyatı
+1164	Fatura kaydedildi
+1165	Fatura onaylandı — borç, fatura fiyatı üzerinden hesaplanır
+1166	Dosya açılamadı.
+1167	Dosya okunamadı
+1168	Dosya kaydedildi: 
+1169	Dosya kaydedilmedi
+1170	Bir dosya seçin
+1171	Dosya yüklendi: 
+1172	Dosyada barkod ve miktar bulunamadı
+1173	Dosyada satır yok
+1174	Bir dosyadan say
+1175	Dosyayı açmak için güncelleyin.
+1176	Dosyayı kaydet
+1177	Şubeler — her birinin kasaları, bakiyeleri ve bugünkü satışları var.
+1178	Şubeler arası geçiş
+1179	Şubelerin depoları ve kasaları
+1180	Şube stoğu
+1181	Şubeyi uzaktan yönet
+1182	Fiyat değişikliğinin nedeni
+1183	Fiyatı doğru yazın
+1184	Fiş ayarları kaydedildi
+1185	Makbuz düzeni
+1186	Makbuz logosu
+1187	Makbuzu önizleyin
+1188	Fark
+1189	Fark (+/-)
+1190	Fark (satın alma fiyatında)
+1191	Fark (₼)
+1192	Satın alma fiyatındaki fark (₼)
+1193	Satış fiyatındaki fark (₼)
+1194	Farklı
+1195	Gecikme
+1196	Oturum açma hesabı ve rolü
+1197	Gümrük
+1198	Şu tarihe kadar gönderiliyor:
+1199	Hiçbir iş seçilmedi
+1200	Resim okunamadı
+1201	Görüntünün büyük bir kısmı siyahtır. Beyaz veya şeffaf arka plana sahip bir logo seçin.
+1202	Dış görünüş
+1203	Görünüm
+1204	Görünür olanı seç
+1205	Gösterilen sonuç (geri arama) adresini Epoint kontrol paneline kaydedin. Banka ödeme sonucunu bu adrese gönderir.
+1206	Beklenen öğeler
+1207	Beklenen kar
+1208	Beklenen kar (₼)
+1209	Beklenen: 
+1210	Bekleyin…
+1211	Gün açılış, kapanış ve Z raporu
+1212	Gün henüz kapanmaya hazır değil. Tekrar kontrol edin.
+1213	Gün sonu raporunu alın
+1214	Günün sonuna kadar mutabakat sağlayın
+1215	Gün içinde ara rapor alın
+1216	Günün önemli rakamları
+1217	Günün önemli rakamları
+1218	Gelir ve satış rakamları
+1219	Katılım günlüğü
+1220	gelmedi
+1221	Gelen malları stoğa almak
+1222	HTML dosyasını bir tarayıcıda açın ve Yazdır / PDF'yi seçin. Kartları masalarına yerleştirin.
+1223	Tüm
+1224	Hepsi geldi
+1225	Hepsi stokta
+1226	Hangi kasadan / hazineden
+1227	Hangi kasadan / hazineden ödendi
+1228	Şu tarihten itibaren ödendi
+1229	Hangi kasaya / hazineye
+1230	Hangi kategoride
+1231	Hangi lokasyonda çalışıyor
+1232	Hangi yazıcı bunu yazdırmalı
+1233	Hangi ödemeden
+1234	Hayır — sonrakini deneyin
+1235	Hazır bir görsel seçin (isteğe bağlı)
+1236	Hazır kapak görselleri
+1237	Hazır ürünleri arayın
+1238	Hazır tarif
+1239	Hazır tarif için geçerli bir porsiyon sayısı girin
+1240	Hazır kapak görselleri
+1241	Hazır görsel seçin (isteğe bağlı)
+1242	Şimdi koşuyorum
+1243	Hazır
+1244	Hazırlanan siparişleri görün
+1245	Henüz QR sipariş yok.
+1246	Tasarı değişti.
+1247	Tasarı değişti. Test makbuzu gönderilmedi.
+1248	Faturada yüzde veya miktara göre indirim
+1249	Rapor verilerini dosya olarak dışarı aktarın.
+1250	Raporu dışa aktar
+1251	Faturada alınan ödemeleri görün
+1252	Yerleşmek
+1253	Faturayı başka bir masaya taşı
+1254	Faturayı birkaç ödemeye bölün
+1255	Hesabı böl
+1256	Personel ve erişim hakları
+1257	Personel vardiyaları ve katılımı.
+1258	Yazıcı bulunamadı. Kabloyu kontrol edin veya adresi yazın.
+1259	Hediyeyi onayla
+1260	Hedef stok
+1261	Henüz satın alma faturası yok
+1262	Henüz satın alma yok
+1265	Henüz ürün eklenmedi
+1266	Henüz geri dönüş yok
+1267	Her ikisini de aşağıya girin ve «Kaydet» tuşuna basın.
+1268	Her ürüne farklı bir boyut verin.
+1269	Her faturada güncellenen ortalama maliyet
+1270	Hareketler yüklenemedi
+1271	Maliyetlendirme değişti. Başka birinin değişikliklerinin üzerine yazmadım. Tekrar açın.
+1272	Maliyetlendirme görünümü
+1273	Maliyetlendirme ile
+1274	Maliyet yok
+1275	Maliyetlendirmeden
+1276	Kampanyalar ve hediyeler
+1277	Kampanyalar ve hediyeler
+1278	Kampanyaları ayarlama ve değiştirme
+1279	Kapak adresi (isteğe bağlı)
+1280	Kapak resmi
+1281	Kapalı
+1282	Kart ödemeleri bankaya gider (bir konum seçilmişse yalnızca o konumun kasalarından).
+1283	Kart sürümü okunamadı. Ürünü tekrar seçin.
+1284	Kasadan ödenen masraflar.
+1285	Kasiyer toplamı değiştirdi
+1286	Kasa / hazine
+1287	Kasa açık değil
+1288	Transfere kadar
+1289	Nakit giriş ve çıkışa kadar
+1290	Ayrıntılar otomatik olarak eklenene kadar.
+1291	Kasa bilgisi yok
+1292	Kasa sunucu tarafından tanınmıyor. İlk önce onu etkinleştirin.
+1293	atanana kadar hayır
+1294	Uzlaşmaya kadar
+1295	Kasalar ve konumlar oluşturun, kasalar arasında transfer yapın
+1296	Kadar durumu okunamadı. POS'u güncelleyin.
+1297	Durum kontrol edilmeyene kadar
+1298	Oluşturulana kadar
+1299	Kasayı kontrol etmek
+1300	operasyonlara kadar
+1301	Kasada ödenen
+1302	Kasadan / ayrı ayrı
+1303	Kasadan ödenen masraflar - yiyecek, kamu hizmetleri vb.
+1304	Kasalar ve para hareketleri
+1305	Kasalar, hazine ve banka — bakiyeler, günlük satışlar ve transferler.
+1306	Kasalara
+1307	Kasalara git
+1308	Kasaları ve tutarı kontrol edin.
+1309	Kasayı aç
+1310	Kasayı düzenle
+1311	Kasa adını yazın
+1312	Yöneticiden kasayı açmasını isteyin.
+1313	Bir kasaya bağlı değil
+1314	Nakit giriş/çıkış ve çekmeceye kadar
+1315	Kasiyer toplamı değiştirdi
+1316	Kataloğu içe/dışa aktar
+1317	Kategori artık mevcut değil.
+1318	Kategorileri, ürünleri ve fiyatları değiştirme
+1319	Kategoriyi değiştir
+1320	Kategori yok
+1321	Kategorisiz öğe
+1322	Kaç adet iptal edilsin? 1–
+1323	Kağıt ve yazdırma düzeni
+1324	Kebap, ızgara
+1325	Yan kenar boşluğu
+1326	Kalite
+1327	Kalite sorunu
+1328	Kapatma tarihi:
+1329	Gönderen:
+1330	Kim öder
+1331	Kimin ne yaptığının tarihi
+1332	Bilgisayardan
+1333	Bilgisayarın ağına uyarla
+1334	Kontrol tamamlanamadı.
+1335	Kopyalanamadı. Metni seçip Ctrl+C ile kopyalayabilirsiniz.
+1336	Kullanım hakları
+1337	Kullanım izni onaylandı
+1338	Kullanım izni onaylandı.
+1339	Kurye ödemesi
+1340	Kurye raporu bu uygulamada mevcut değil.
+1341	Kuryeler kasada oturum açmazlar: PIN gerekmez, teslimat siparişinde seçilirler. Liste: Yönetim → Teslimat.
+1342	Bir kurye atayın
+1343	Kargo fişi basılmadı: 
+1344	Kurye ödemesi
+1345	Kurye eklendi
+1346	Kurye eklendi. Bunları Teslimat bölümünde seçebilirsiniz.
+1347	Kurye ile
+1348	Kuryeden alındı
+1349	Kuryeden ödeme — 
+1350	Kuryeyi seçin
+1351	Kuryeler
+1352	Kuryelerle (ücretsiz)
+1353	Kuryelerle ödenmemiş fatura yok
+1354	Kuryeye ver ve kapat
+1355	Kuryeye verin ve ödemeye gidin
+1356	Kuryeye ver — #
+1358	Kuryeye verildi - 
+1359	Kuryeye verildi - şimdi ödemeyi alın
+1360	Kurye ile
+1361	Eski depozito ek ücreti
+1362	Asistan: 
+1363	Faturaları aktar
+1364	Transfer faturalarını gizle
+1365	Sokak, bina, daire
+1366	Kısa açıklama
+1367	kehribar
+1368	Yan kenar boşluğu
+1369	Eksiklik / fazlalık
+1370	Para iadesi / bonus
+1371	LAN'da yeniden ara
+1372	Bağlantı kopyalanamadı.
+1373	Lisans henüz uzatılmadı — iş ortağınız veya POSSISTEM ile iletişime geçin
+1374	Lisans ayrıntıları
+1375	Logo adresi (isteğe bağlı)
+1376	Logo çok büyük
+1377	Logo, QR ve kağıt ayarları tek bir yerde. Önizleme örnek bir siparişi gösterir; yazdırmıyor.
+1378	Yerel sohbet kaydedilmedi.
+1379	Logo kaydedilemedi
+1380	Logo kaydedildi
+1381	Logo çok büyük
+1382	Logo adresi (isteğe bağlı)
+1383	Logo, QR ve kağıt ayarları tek bir yerde. Önizleme örnek bir siparişi gösterir; baskıya gönderilmez.
+1384	Geçersiz kılındı
+1385	Geçersiz kılındı
+1386	Geçersiz kılındı ​​· 
+1387	Boşanıyor…
+1388	Geçersiz sebep
+1389	Geçersiz zaman
+1390	Boşluğu onayla
+1391	Bordro fonu
+1392	Maaşları belirleyin, avansları ve maaşları ödeyin
+1393	Maaş ödemeleri
+1394	Maaşlar
+1395	Maaşı doğru girin
+1396	Maaşı doğru girin
+1397	Öğe menüye eklenmedi
+1398	Alınan mallar
+1399	Mal girişi
+1400	Mal giriş planı geçerli değil.
+1401	Mal girişi satırı geçerli değil.
+1402	Mal girişi yazdırılmadı; girişin kendisi kaydedildi
+1403	Öğe sayısı
+1404	Ürün bulunamadı
+1405	Öğe oluşturulmadı
+1406	Öğeler yüklenemedi
+1407	Öğeler bölümünden bağlayın
+1408	Ürün ve içerik kartları
+1409	Bir öğeyi bir mağazadan diğerine taşıma
+1410	Öğeyi değiştir
+1411	Öğe adı
+1412	Öğe adını yazın
+1413	Masa / şube
+1414	Masa QR kodları
+1415	Tablo adı geçerli değil.
+1416	Tablo artık mevcut değil.
+1417	Tablo değişti veya açık fatura var. Yeni bir plan oluşturun.
+1418	Masa faturasını QR ile ödeyin
+1419	Tablo öğeleri
+1420	Tablo ayrıntıları yüklenemedi.
+1421	Tablo ayrıntıları açılamadı.
+1422	Kat planı geçerli değil.
+1423	Kat planı değişti. Yeni bir plan oluşturun.
+1424	Kat planı değişti. Tekrar kontrol edin.
+1425	Kat planını değiştirme izniniz yok.
+1426	Masa rezervasyonlarını görün
+1427	Tablonun kaydedilmesi onaylanamadı. Tabloları kontrol edin; otomatik olarak yeniden denenmeyecektir.
+1428	Tablo listesi yüklenemedi.
+1429	Tablo işlemi geçerli değil.
+1430	Masa adı
+1431	Bir tablonun durumunu değiştirme
+1432	Maliyet (giderlerle birlikte)
+1433	Hiçbir maliyet girilmedi
+1434	Maliyet fiyatlarını gizle
+1435	Maliyet fiyatlarını göster
+1436	Maliyet ve kar
+1437	Yüksek maliyet
+1438	Maliyetlendirme yöntemi:
+1439	Menü yüklenemedi
+1440	Menü bağlantısı bu uygulamada mevcut değil. Uygulamayı güncelleyin ve tekrar kontrol edin.
+1441	Menü kategorisi
+1442	Menü maliyeti
+1443	Menü ve katalog
+1444	Menü kaydedildi
+1445	Menü yemeği artık mevcut değil.
+1446	Menüde yayınla
+1447	Menüyü CSV olarak içe ve dışa aktarın
+1448	Menüyü yönet
+1449	Menüyü ve fiyatları düzeltin
+1450	Menüyü yayınla
+1451	Menü adı
+1452	Menü adını yazın
+1453	Menü kategorisi
+1454	Menü fiyatı
+1455	Menü fiyatını yazın
+1456	Menüye öğe ekleme
+1457	Menüye ekle
+1458	Menüye en az bir ürün ekleyin
+1459	Menü adı
+1460	Menü fiyatı
+1461	Menü kategorisi
+1462	Menü kaydedildi
+1463	Menü oluştur
+1464	Menüde ürünü açın ve bu cihazı Yazıcı olarak seçin. Kasa makbuzu aynı cihazdan gelebilir.
+1465	Menüler
+1466	Menüler (otomatik)
+1467	Menüyü aç
+1468	Menüyü yayınla
+1469	Mesaj gönderilemedi
+1470	Mesaj gönderilemedi
+1471	Mevcut bir mağaza sahibiyle birleşme
+1472	Mevcut bir yazıcıyı kullanın
+1473	Min. / hedef
+1474	Minimum sipariş / paket
+1475	Minimum masa farkı
+1476	Minimum tutar: Faturanın düşük olması durumunda fark “Depozitodan Kalan” olarak eklenir.
+1477	Minimum stok
+1478	Minimum sipariş
+1479	Minimuma yakın
+1480	Minimumun altında
+1481	Miktar geçerli değil.
+1482	Miktar farkı
+1483	Miktara göre (ağırlık)
+1484	Miktara göre
+1485	Geçerli bir miktar girin
+1486	Miktarı girin
+1487	Miktarı girin: 
+1488	Mutfak baskı türü
+1489	Mutfak — seçili yemekler
+1490	Mutfak — tüm yemekler
+1491	Mevcut depo personeliyle birleştir
+1492	Mevcut yazıcıyı kullan
+1493	Süre (dk)
+1494	Süresi doldu
+1495	Müdür
+1496	Yönetici PIN
+1497	Çevre
+1498	Karşılaştırma (Excel)
+1499	Müşteri
+1500	Konuk masa kodunu tarar; sipariş kasiyerin onayını bekler.
+1501	Müşteri ödemesi
+1502	Müşteriler
+1503	Müşteri
+1504	Müşteri borcu
+1505	Müşteri reddetti
+1506	Müşteri kartlarını yönetin
+1507	Müşteri kuryeye ödeme yapacak
+1508	Müşteri ayrıntıları, borçlar ve sadakat bakiyeleri.
+1509	Müşteri oluşturma ve düzenleme
+1510	Müşteri yok
+1511	Müşteri ödemesi
+1512	Müşteri ödedi
+1513	Müşteri eklendi
+1514	Müşteri, borç ve puan detayları
+1515	Müşteri: 
+1516	Müşteriler
+1517	Müşterileri görüntüle
+1518	Müşteriye iade edildi
+1519	Tutarı doğru girin
+1520	Tutarı müşteriden aldım
+1521	Tutarı girin
+1522	Nakit kaydedildi
+1523	Ürün
+1524	Ürün artık mevcut değil. Listeden tekrar seçin.
+1525	Ürün ara
+1526	Ürün taşınmadı
+1527	Ürün silindi veya arşivlendi.
+1528	Ürün listesi
+1529	Ürün veya SKU'yu arayın…
+1530	Ürüne göre satış
+1531	Ürün ekle
+1532	Ürün eklendi
+1533	Ürünler yüklenemedi
+1534	Ürünler, fiyatlar ve kategoriler
+1535	Ürün adı
+1536	Ürünün neyden yapıldığını tanımlayın
+1537	Ürün sayısı 0'dan büyük olmalıdır
+1538	Veriler yüklenemedi.
+1539	Verileri bir dosyaya aktarın
+1540	Kaynak
+1541	Kaynak kategorisi
+1542	Negatif
+1543	Sahne
+1544	Örneğin: Alkolsüz içecekler
+1545	Mutfak ekranı
+1546	Mutfak ekranını görüntüleyin
+1547	Mutfak ekranını yönetin
+1548	Mutfak baskı türü
+1549	Mutfak — tüm yemekler
+1550	Mutfak — seçili yemekler
+1551	Nakit çıkışı kaydedildi
+1552	YENİ'yi yeniden açın.
+1553	Nakit 
+1554	Nakit + kart
+1555	Nakit, kart ve diğer ödeme türleri
+1556	Kaç adet iptal edilsin? 1–
+1557	Kredili (ortak borcu)
+1558	Sayı
+1559	Vardiyaları açma ve kapatma
+1560	Vardiyaları planlayın ve değiştirin
+1561	Vardiya liderliği
+1562	Vardiyalar ve katılım
+1563	Vardiyayı yönet
+1564	Örnek dosya
+1565	Örnek öğe
+1566	Çekirdek sürüm
+1567	Çekirdek yolu
+1568	Ne için
+1569	Neden iade ediliyor
+1570	İnsanlar
+1571	Taşıma
+1572	Sonuç (geri arama) adresi
+1573	Sonucu kontrol edin
+1574	Süpervizör
+1575	Konum (hangi mağaza)
+1576	İşletme atanmamış
+1577	Yer ve maaş tahsisi
+1578	Konum oluşturuldu
+1579	Personel, maaş ve depo erişimi
+1580	Konum adı
+1581	Konumu yeniden adlandırın
+1582	Konum adını yazın
+1583	Konumlar ve bağlantılı kasalar
+1584	Konumlara ve kasalara göre
+1585	Konumlar, mağazalar, kasalar ve uzaktan yönetim
+1586	İşletme yönetimi
+1587	Garson (servis yapan)
+1588	Garsonlar tarafından
+1589	Onayla: yazıcı bağlantısı güncellenecek
+1590	Maliyetlerinden daha ucuz görünüyorlar. Stoktaki veya tarif satırındaki fiyatı girin.
+1591	Online ödeme şu anda açık değil. Bu istekle birlikte mevcut kullanım izniniz değişmedi.
+1592	Optimum düzen
+1593	Ortalama gecikme
+1594	Ortalama teslimat
+1595	PDF oluşturmak için Restoran POS'un daha yeni bir sürümü gerekir.
+1596	PIN tuş takımı
+1597	PIN'i temizle
+1598	PIN'ler eşleşmiyor. Yeni PIN'i tekrar girin
+1599	PLU (ölçek kodu)
+1600	PNG, JPEG veya WebP resmi seçin.
+1601	PNG, JPEG veya WebP resmi seçin.
+1602	POS'tan yanıt yok: 
+1603	POS'a ulaşılamadı. Tekrar kontrol edin.
+1604	POS asistanından yönlendirildi\n
+1605	POS menüsünü yenile
+1606	POS menüsünü yenile
+1607	POS verileri yüklenemedi.
+1608	POS verileri yüklenemedi. Tekrar kontrol edin.
+1609	POS çekirdeği
+1611	Paket boyutu (0 = yok)
+1612	Para birimi ekranı
+1613	Bir ortak seçin
+1614	İş ortağı eklendi
+1615	İş ortağını düzenleyin
+1616	Yazıcı ayarları
+1617	Bu uygulamada yazıcı ayarları değiştirilemez.
+1618	Yazıcıyı bağlamak için YENİ'yi tamamen kapatıp yeniden açın.
+1619	Yazıcıdan yanıt yok. Ayarlar → Yazıcı bölümündeki kuyruğu kontrol edin; Otomatik olarak yeniden denemeyeceğim.
+1620	Yazıcı ayrıntıları yüklenemedi.
+1621	Yazıcı listesi yüklenemedi.
+1622	Yazıcı listesi geçerli değil
+1623	Yazıcı listesi okunamadı
+1624	Yazıcı testi bu uygulamada mevcut değildir.
+1625	Yazıcı testi, yazıcı yönetimine ve yazdırma iznine ihtiyaç duyar.
+1626	Yazıcı bulunamadı. Kabloyu takıp USB veya LAN ile yeniden arayın ya da adresi elle yazın.
+1627	Yazıcı atamaları yüklenemedi
+1628	Yazıcı yeniden başlıyor, 30 saniyeye kadar bekleyin…
+1629	Yazıcı işlemi başarısız oldu
+1630	Yazıcıları kurun, işleri yeniden yazdırın ve iptal edin
+1631	Yazıcının adı
+1632	Yazıcının adını ve adresini seçin
+1633	Yazıcılar yüklenemedi
+1634	Yazıcılar yükleniyor…
+1635	Uygulama sürümü
+1636	Para girene kadar
+1637	Paranın gireceği kasayı/hazineyi seçin
+1638	QR bağlantısı kaydedilemedi
+1639	QR hizmeti açılamadı
+1640	QR ile ödeme
+1641	QR ödemesi açık
+1642	QR kilidini durdur
+1643	QR kodlarını değiştirin
+1644	QR kodlarını değiştir
+1645	QR bağlantısı kaydedilemedi
+1646	QR menü güncellendi
+1647	QR menü güncellendi
+1648	QR menü yayınlandı
+1649	QR hizmeti açılamadı
+1650	QR ödemesi
+1651	QR ödemesi (Epoint)
+1652	QR ödemesi açılmadı.
+1653	QR ödemesini durdur
+1654	QR'yi gizlemek için yukarıdaki anahtarı kapatın. Bağlantı boşsa QR yoktur; bağlantı metin olarak yazdırılmaz.
+1655	QR'yi gizlemek için yukarıdaki anahtarı kapatın. Bağlantı boşsa QR yoktur; bağlantı metin olarak yazdırılmaz.
+1656	Belge
+1657	Fatura 
+1658	Belge / ad / not
+1659	Fatura düzeltildi
+1660	Fatura silindi
+1661	Faturalar
+1662	Faturalar bu uygulamada mevcut değil.
+1663	Faturayı iptal et
+1664	Faturayı seçin
+1665	Fatura toplamı
+1666	İade edilecek tutardan fazlası
+1667	Gerisi 
+1668	Stok düzeltmesinin nedenini girin.
+1669	Stok değişti. Yeni bir plan oluşturun.
+1670	Hisse senedi × satın alma fiyatı
+1671	Stok × satış fiyatı
+1672	Ödeme bakiyesi
+1673	Denge: 
+1674	Stok
+1675	Stok ve ürün hareketleri
+1676	Stok ve ürün hareketlerini takip edin
+1677	Geçerli bir stok tutarı girin: ör. 12 veya 1.250.
+1678	Doğru stok, kayıp ve israfı kaydedin
+1679	Stokları görmek için bir mağaza seçin.
+1680	Siyah arkaplanlı bir görüntü siyah blok olarak yazdırılır. Şeffaf veya beyaz arka plana sahip bir logo seçin.
+1681	Taslak satın almalar
+1682	Taslağa eklendi
+1683	Karışık
+1684	İade / iptal
+1685	Geri dönüş başarısız oldu
+1686	İade fişi basılmadı
+1687	İade – fatura 
+1688	İade edilecek tutarı seçin
+1689	Geri ödeme yapmak için: 
+1690	İade edilen ürünü ve miktarı girin
+1691	İade edilen ürünü veya tutarı seçin
+1692	İade edildi
+1693	İade edildi — tutar borçtan çıkarıldı
+1694	Geri döndü: 
+1695	İade edildi
+1696	Kazanç belgesini düzeltin
+1697	Kazanç kaydedildi
+1698	Notu yaz
+1699	Kısmi makbuz
+1700	Fiyat (₼)
+1701	Fiyat (₼, boş = son satın alma)
+1702	Fiyat değişti (yalnızca bu fatura)
+1703	Fiyat değişikliğinin nedeni
+1704	Fiyat değişikliği
+1705	Fiyat farkı
+1706	Fiyat: toplam
+1707	Fiyatı doğru yazın
+1708	Fiyatı manuel olarak değiştirme
+1709	Fiyatsız içerik
+1710	Misafir faturayı telefonla öder (Epoint)
+1711	Misafir varışlarını planlayın ve rezervasyonları takip edin.
+1712	Bağlı değil
+1713	Programı yönet
+1714	Programı görüntüle
+1715	Grup adını ve her ürünün boyutunu girin.
+1716	Kısa açıklama
+1717	Kabul edilmiş
+1718	Alındı ​​— stoğa eklendi
+1719	Kabul edildi
+1720	Alınacak miktarı girin
+1721	Şu ana kadar alınıyor
+1722	Almak
+1723	Makbuz kodu
+1724	Makbuz kodunu girin
+1725	Makbuzu yazdır
+1726	Nargile
+1727	Rapor verilerini bir dosyaya aktarın.
+1728	Düzenle
+1729	Düzenleme onaylanmadı. Tekrar denemeden önce kartı kontrol edin.
+1730	Tarif kaydedildi
+1731	Tarif adını yazın
+1732	Tarifler
+1733	Tarifi görüntüle
+1734	Resim 8 MB'dan küçük olmalıdır.
+1735	Resim boyutları çok büyük.
+1736	Resim okunamadı.
+1737	Resmi kaldır
+1738	Restoranın adı, adresi, telefonu ve çalışma saatleri makbuzun üst kısmında görünür.
+1739	Restoran, teşhir ve yazıcı
+1740	Restoran, yazıcı, makbuz ve sistem
+1741	Rezervasyonları oluşturun, taşıyın ve iptal edin
+1742	Rezervasyon oluşturuldu
+1743	Rezervasyonları yönet
+1744	Tarif maliyeti
+1745	Rol adı gerekli
+1746	Görev seçilmedi
+1747	Roller ve izinler
+1748	Roller oluşturun ve izinler verin
+1749	Roller ve izinler
+1750	Roller yükleniyor…
+1751	Rol adı
+1752	Reddedildi
+1753	Reddedilmiş (
+1754	Reddedildi
+1755	Reddet
+1756	Raf
+1757	Renk
+1758	Satılan, gelir ve kar seçilen döneme aittir
+1759	Satılmış
+1760	Satıldı (₼)
+1761	Satılmış: 
+1762	Satır başına karakter
+1763	Satış
+1764	Satış #
+1765	Satış (₼)
+1766	Satış ayrıntıları / düzenle
+1767	Satış düzeltildi
+1768	Satış değeri
+1769	Satış raporu doğru şekilde yüklenemedi.
+1770	Satış kategorisi
+1771	Satış noktalarına göre
+1772	Satış noktası (bilgisayar)
+1773	Satış faturaları
+1774	Satış faturaları – konum, kasa, garson, indirim, borç; geri döner ve raporlar.
+1775	Satış faturaları, iadeler, raporlar
+1776	Satış faturaları, iadeler ve satış raporu
+1777	Satış fiyatı (₼)
+1778	0₼'un üzerinde bir satış fiyatı girin.
+1779	Satış sayıları sıfırlansın mı? Tarifler ve stoklar değişmez.
+1780	Satış silindi
+1781	Satış ve iş günü raporları
+1782	Satış ve operasyon raporları
+1783	Satış yok
+1784	Satış – satın almalar
+1785	Satışı düzenle
+1786	Satışta gösterilen isim
+1787	Satışta göster
+1788	İndirimde göstermek için bir satış fiyatı girin
+1789	Satışta «1 porsiyon / Yarım porsiyon» sunulmaktadır. Tarifin yarısı stoktan alınmıştır.
+1790	Satışlardan kar
+1791	Satışlardan elde edilen kar (₼)
+1792	Satış
+1793	Satışları görüntüle
+1794	Bir satışı silme
+1795	İndirimi bulun ve iade edin
+1796	Satış ayrıntıları / düzenle
+1797	Kaydedilmedi
+1798	Kaydedildi · değiştirmek için yeni bir tane yazın
+1799	Kaydedildi
+1800	Saymaya devam et
+1801	Sitede ödeme yap
+1802	sayıldı
+1803	Sayılmayan öğeleri sıfırlayın (eski bakiyeler silinir)
+1804	Sayılmayan öğeleri sıfırla
+1805	sayılmadı
+1806	sayıldı
+1807	Sayma
+1808	Stok sayısı
+1809	Sayım stoğa yüklendi
+1810	Stok sayımını çalıştırın ve bitirin
+1811	Sayım iptal edilsin mi? Stoklara dokunulmuyor.
+1812	Belgeyi say
+1813	Kasa ve seçili ürünleri seçip Döner'i işaretleyin. Müşteri fişi ve döner siparişi aynı cihazdan ayrı çıkar.
+1814	Sunucu eşleşmeyen bir işlem istedi.
+1815	Sunucudaki kopya zarar görmüş. Desteğe yazın.
+1816	Sunucudaki kopyalar
+1817	Sunucu doğrulaması alınamadı. Bağlantıyı kontrol edin.
+1818	Sunucuyu kontrol edin
+1819	Sunucuya bağlantı yok. Tekrar kontrol edin.
+1820	Sunucuya bağlanılamadı.
+1821	Seçilen yemekler – döner, bar vb.
+1822	Seçildi
+1823	Seçilen ürünler bu kategoriye taşınacaktır.
+1824	Seçilen yazıcı artık mevcut değil. Tekrar seçin.
+1825	Seçili yemekler — döner, bar vb.
+1826	Seçilen salon artık mevcut değil.
+1828	Seçileni ekle (
+1829	Seçilenler için ödeme alın
+1830	Sipariş açılmadı
+1831	Sipariş gecikti
+1832	Sipariş hesaba eklendi. Mutfağa göndermeyi unutmayın.
+1833	Sipariş kuralları
+1834	Sipariş fiyatı
+1835	Sipariş durumlarını değiştir
+1836	Sipariş önerisi hazırlayın
+1838	Sipariş oluştur
+1839	Sipariş yüklenmedi
+1840	Siparişte bir ürünün fiyatını değiştirme
+1841	Siparişi durdur
+1842	Siparişi kuryeye verin ve durumunu aktarın
+1843	Siparişi taşı
+1844	Siparişi iptal et
+1845	Siparişi veya içindeki bir ürünü iptal edin
+1846	Siparişler
+1847	Siparişler ve kuryeler
+1848	Siparişler ve geçmişi
+1849	Sipariş teslimatını ve kuryeleri takip edin.
+1850	Siparişleri görüntüle
+1851	Siparişe indirim uygulayın
+1852	Tablo yönetiminde silme işleminin sonucunu kontrol edin. İşlem otomatik olarak yeniden denenmeyecek.
+1853	Silme planı geçerli değil.
+1854	Silme nedenini girin
+1855	Miktar kaldırıldı
+1856	Silinenleri de
+1858	Sipariş faturaya eklendi. Mutfağa göndermeyi unutmayın.
+1859	Siparişi durdur
+1860	Sistem teşhisi
+1861	Sistem ve restoran ayarları
+1862	Sitede ödeme yap
+1863	Fişin üzerinde siyah bir arka plan siyah bir blok olarak yazdırılır. Şeffaf veya beyaz arka plana sahip bir logo seçin.
+1864	Liste
+1865	Listede arayın: ad / barkod
+1866	Tarayıcıyla tarayın · boş bırakılırsa otomatik
+1867	Son satın alma fiyatı
+1868	Son satın almanın maliyeti (ekstra maliyetlerle birlikte)
+1869	Son bulut yedeklemesi başarısız oldu. Önceki başarılı kopya saklanır.
+1870	Son güncelleme: 
+1871	Son kullanma tarihi
+1872	Son kopya kontrol edildi ve sunucuda saklandı.
+1873	Son fiyat
+1874	Son rakamı sil
+1875	Son satışlar
+1876	Son hata
+1877	Son güncelleme: 
+1878	Son çıkış kodu
+1879	Varsayılan PIN güvenli değildir. 4 haneli yeni bir PIN girin
+1880	Statik IP ve ağ geçidini uygula
+1881	Stok düzeltme ve silme
+1882	Stok dengesi ve ürün hareketleri
+1883	Stok bakiyesini görüntüle
+1884	Stoğu takip edin, ürün ekleyin ve hareketleri yönetin.
+1885	Sohbet kaydedilmedi.
+1886	Kapatıldı
+1887	Kapalı
+1888	Sıfırla
+1889	Sıfırla ve çık
+1890	Sıfırlamadan bu yana
+1891	Sıfırlama tamamlandı
+1892	Düzenlemek:
+1893	Sebep *
+1894	Sebebini girin
+1895	Yanlış cevap
+1896	Yanlış sipariş
+1897	Yanlışlıkla girildi
+1898	İzinler
+1899	İzinler kaydedildi; personel bir sonraki oturum açışlarında bu izinleri alır
+1900	Belge
+1901	Satır yok
+1902	Satır başına karakter
+1903	Tam bulut yedekleme
+1904	Tamamen iade edildi
+1905	Tam ödeme
+1906	Tamlık
+1907	Bulunamadı
+1908	Tarih seçin
+1909	Tarih düzeltildi — toplu iş tekrar kullanıma sunuldu
+1910	Tarih seçin
+1911	Tarih ve saat
+1912	Tarih seçin
+1913	Tatlı
+1914	Tedarikçi, çalışan, müşteri
+1915	Tekrar giriş yap
+1916	Terminal için dışa aktarma (TXT)
+1917	Terminalden/bir dosyadan yükle
+1918	Teslimat ücreti: 
+1919	Teslimatı düzenleyin
+1920	Test sayfası gönderildi
+1921	Test sayfası gönderilemedi: 
+1922	Toplam değişiklik: 
+1923	Toplam tutarı değiştir
+1924	Aktarım başarısız oldu
+1925	Tutarı doğru girin
+1926	Tutarı doğru girin
+1927	Tüm cihazlar denendi. Yazıcı ağ üzerindeyse adresini yazın.
+1928	Tüm yemekler — ana mutfak
+1929	Tüm ödemeler
+1930	Türkçe
+1931	Tedarik
+1932	Tedarikçi
+1933	Tedarikçinin hesabına
+1934	Tedarikçi ve satın alma siparişi
+1935	Bir tedarikçi ve ürün seçin
+1936	Tedarikçi oluşturun, satınalma siparişlerini düzenleyin
+1937	Tedarikçi yok
+1938	Tedarikçi şartları
+1939	Tedarikçi, çalışan, müşteri — borç ve ödeme
+1940	Tedarikçiler ve satın alma
+1941	Tedarikçiler ve satın almalar
+1942	Tedarikçiler ve müşteriler
+1943	Tedarikçiler ve müşteriler — borçlar tek yerde.
+1944	Tedarikçileri görüntüle
+1945	Tedarikçilere borç
+1946	Tedarikçilere borcumuz
+1947	Tedarikçiyi seçin
+1948	Tedarikçiyi seçin veya adını yazın
+1949	Tedarikçi kodu
+1950	Tedarikçiye ödeme
+1951	Tedarikçiler
+1952	Güvenli mod
+1953	Telkin
+1954	Gerekirse
+1955	Tamirat
+1956	Temizlemek
+1957	Ayarlar
+1958	İçerikleri arayın
+1959	Malzemeler, porsiyonlar ve maliyet
+1960	Teraziye aktar
+1961	Onaylandıktan sonra ürünler stoğa girer, 
+1962	Onay
+1963	Onaylayın ve alın
+1964	Onayla: yazıcı bağlantısı yenilenecek
+1965	Onayla: eski kodlar kapanacak
+1966	Onaylandı – bu bir emir haline geldi
+1967	Açıklama
+1968	USB'de yazıcı bulunamadı.
+1969	USB'de yazıcı bulunamadı.
+1970	USB'de yeniden ara
+1971	Birim fiyatı (₼)
+1972	Para birimi ekranı
+1973	Varyant fiyatı
+1974	Varsayılan ağ geçidi
+1975	Zaman yanlış
+1976	Süresi doldu
+1977	Süresi doldu 
+1978	Günü geçmiş (
+1979	Süresi dolmuş (atmak için)
+1980	Süresi dolmuş, silinmiş
+1981	zamanında
+1982	Verileri bir dosyaya aktarın
+1983	Veritabanı
+1984	Veya bir miktar (eğer ürün seçilmemişse)
+1985	Veya miktara göre (₼)
+1986	Rol
+1987	Bir rolün izinleri «İzinler» sekmesinde ayarlanır.
+1988	Durum
+1989	Windows güvenlik duvarı yazıcının yanıtını engeller. “İzin Ver (Yönetici)”ye basın ve Windows’a “Evet” yanıtını verin.
+1990	X raporu
+1991	X raporu alınamadı.
+1992	X raporu bu uygulamada mevcut değil.
+1993	Bir içerik veya birim değişti. Maliyeti tekrar kontrol edin.
+1994	İçerik adını yazın
+1995	Xprinter bulunamadı. Yazıcının Ethernet kablosunun bu bilgisayarın yönlendiricisine bağlı olup olmadığını kontrol edin.
+1996	Xprinter bulunamadı. Yazıcının Ethernet kablosunun bu bilgisayarın modemine bağlı olduğunu kontrol edin.
+1997	Xprinter — IP ve ağ geçidi
+1998	Xprinter — IP ve ağ geçidi
+1999	Gider / kasaya kadar
+2000	Gider silindi
+2001	Masrafı ekleyin
+2002	Giderler
+2003	Giderleri kaydedin
+2004	Hazine
+2005	Para hazineye transfer yoluyla girer ve çıkar.
+2006	Kaydet (doğrulanmadı)
+2007	Kaydedildi
+2008	Tasarruf sırasında stok ve tedarikçinin borcu yeni miktar ve fiyata göre düzeltilir.
+2009	Yalnızca salt okunur bir sorgu çalıştırılır.
+2010	Sadece tarifsiz
+2011	Yalnızca sipariş ver
+2012	Oluşturuldu
+2013	Seçileni oluştur ve ekle
+2014	Yarım porsiyon fiyatı
+2015	Yarım porsiyon fiyatı (₼)
+2016	Geçerli bir yarım porsiyon fiyatı girin (yarım porsiyon olmaması durumunda boş bırakın).
+2017	Yayında
+2018	Yazı tipi genişliği
+2019	Yazı tipi yüksekliği
+2020	Bir yazıcı seçin
+2021	Yazıcı yeniden başlıyor, 30 saniyeye kadar bekleyin…
+2022	Yazıcı — MAC / geçerli IP
+2023	Yazıcılar yükleniyor…
+2024	Yazıcının adı
+2025	Girilmedi
+2026	Yeşil
+2027	Yedekleme
+2028	Yedekleme ve geri yükleme
+2029	Yedekleme ve geri yükleme
+2030	Toplam değişti: 
+2031	Toplam tutarı değiştir
+2032	Yemeğin neyden yapıldığını yazın; maliyet otomatik olarak hesaplanır.
+2033	Tabak
+2034	Ürün ara
+2035	Yemek veya kategori
+2036	Yemek veya kategori arayın…
+2037	Bulaşıklar
+2038	Yemekler (kesinti)
+2039	Yemeğin neyden yapıldığını yazın; maliyet ve kâr otomatik olarak hesaplanır.
+2040	Yeni IP onaylandıktan sonra POS'taki yazıcı adresini de değiştirin ve bir test makbuzu yazdırın.
+2041	Yeni IP adresi
+2042	Yeni IP, maske ve ağ geçidi yazıcıdan okunup doğrulandı.
+2043	Yeni PIN (4 haneli, boşsa değiştirilmez)
+2044	Yeni PIN (4 hane, boşsa değişmez)
+2045	Yeni PIN'i tekrar girin
+2046	Yeni QR sipariş: 
+2047	Yeni QR siparişi: 
+2048	Yeni satın alma faturası
+2049	Yeni ay başladığında her çalışan maaşının tamamını tekrar gösterir.
+2050	Yeni bir genel anahtar için özel anahtarı da girin.
+2051	Yeni toplam (tahmini)
+2052	Yeni çalışan
+2053	Yeni öğe oluşturuldu
+2054	Yeni öğe adı
+2055	Yeni müşteri
+2056	Yeni fiyat (₼) · 
+2057	Yeni bir sipariş açın ve ürün ekleyin
+2058	Yeni son kullanma tarihi
+2059	Yeni toplam (₼) · şimdi 
+2060	Yeni tedarikçi adı
+2061	Yeni gider
+2062	Yeni konum
+2063	Yeni teslimat siparişi
+2064	Yeniden başlatma denemeleri
+2065	Yeniden yazdır
+2066	Yenile
+2067	Koltuk sayısı 1-100 arasında olmalıdır.
+2068	Yerel bir yedekleme oluşturun ve geri yükleyin
+2069	Yerel işlem başarısız oldu.
+2070	İşletme
+2071	İşletmeler
+2073	Konumu düzenle
+2074	Yeşil
+2075	Hayır — sonrakini dene
+2076	Kontrol edin ve yedekleyin
+2077	Kontrol tamamlanamadı.
+2078	Test sayfası gönderildi
+2079	Test sayfası gönderilemedi: 
+2080	Kontrolleri atlama izni verin
+2081	Test etmek için 1₼'lük bir fatura açın: Ödeme → «QR ile Ödeme», telefonla tarayın ve ödeme yapın.
+2082	Kontrol edildi: etkin ödeme veya ücretsiz kullanım izni henüz yok.
+2083	Kontrol ediliyor…
+2084	Kontrol ediliyor…
+2085	Yukarı
+2086	Yöneticinin hesabınıza Restoran POS'u eklemesi gerekir. Başka bir POS için ödeme yapmak onun kilidini açmaz.
+2087	Kompakt liste
+2088	Z raporu
+2089	Z raporu alınamadı. Kontrol Panelinden günün durumunu kontrol edin.
+2090	Z raporu bu uygulamada mevcut değil.
+2091	Salon adı geçerli değil.
+2092	Salon artık yok.
+2093	Salon artık yok. Yeni bir plan oluşturun.
+2094	Salonun planı değişti.
+2095	Salon planını düzenleyin
+2096	Salonlar ve masa düzeni
+2097	Salonlar ve masa düzeni
+2098	Salonun oluşturulduğu onaylanamadı. Tablo yönetimini kontrol edin.
+2099	Kayıp
+2100	Zararına satıldı
+2102	isim veya telefon
+2103	satın almak
+2104	satın alma fiyatı
+2105	stok görünümü
+2106	aylık maaş
+2107	açık
+2108	açık
+2109	Pazartesi
+2110	kapandı
+2111	başka bir kasa
+2112	borç tutarı
+2113	bu bilgisayar
+2114	Cuma
+2115	Perşembe
+2116	dönemde
+2117	epoint.az kontrol panelinizde API anahtarlarını bulun: genel anahtar ("i" ile başlar) ve özel anahtar.
+2118	beklemede
+2119	Tümü
+2120	hazır
+2121	hazır
+2122	hazırlanıyor
+2123	hazırlanıyor
+2124	henüz kapanmadı
+2125	kapandı
+2126	bilgisayar 
+2127	iptal edildi
+2130	menü düzenleme
+2131	mutfağa gönderildi
+2132	ilgili
+2133	ürün
+2134	ürün düzenleme
+2135	örneğin Aysel
+2136	örneğin Bazar LLC
+2137	örneğin Coca-Cola 1L
+2138	örneğin Şube 2, Nerimanov
+2139	örneğin 1'e kadar Hazine
+2140	ör. Kasa, Mutfak, Kebapçı, Bar
+2141	örneğin dükkandan ekmek
+2142	örneğin Domates
+2143	örneğin Sponsorluk
+2144	örneğin mağaza kirası
+2145	örneğin aylık sayım
+2146	örneğin kasiyer Elvin aldı
+2147	örneğin fatura numarası 123
+2148	örneğin kapıyı çal
+2149	örneğin sürücü, araba numarası
+2150	örneğin yanlışlıkla girildi, deneme satışı
+2151	örneğin şımarık geldi
+2152	örneğin İçecekler
+2153	örneğin Et buzdolabı
+2154	mutfağa gönderildi
+2155	konum fiyatı
+2156	stok düzeltmesi
+2157	stok × satın alma
+2158	stok × satış
+2159	stok bazında: satış – satın alma
+2160	fiyat
+2161	satılan – maliyet
+2162	satış
+2163	satış tutarı (iadeler düşüldükten sonra)
+2164	satışlar – iadeler
+2165	satış fiyatında 
+2166	sayılmadı
+2167	sipariş / kısmi makbuz
+2168	listede
+2169	neden
+2170	başarılı
+2171	harcanacak puanlar
+2172	veya tuşuna basın.", "Yazıcıyı yazın
+2174	Çalışma programı
+2175	Baskı genişliği yazıcının fiziksel özelliklerine uygun olmalıdır.
+2176	Baskı kartlarını indir
+2177	Yazdırma işleri
+2178	Yazdırma yöntemi
+2179	Teslim süresi (gün)
+2180	Teslimat belgesi #
+2181	Teslimat siparişleri ve kurye raporları
+2182	Teslimatlar oluşturun ve kuryeleri yönetin
+2183	Teslimatlar ve kuryeler
+2184	Teslimatı yönet
+2185	Teslimatı görüntüle
+2186	Teslimatı düzenle
+2187	Teslim edilmiş
+2188	Eksik
+2189	Fiş ayarları kaydedildi
+2190	Makbuz ayarlarını kaydet
+2191	Makbuz düzeni
+2192	Makbuz logosu
+2193	Makbuz bulunamadı
+2194	Makbuzları yazdır
+2195	Makbuz yazdırma ve yeniden yazdırma
+2196	Makbuz karşılığında iade ve para iadesi
+2197	Makbuzu önizleyin
+2198	Çok fazla yükleme var. Bir saat sonra tekrar deneyin.
+2199	Çıkış yap
+2200	Çıkış kodu
+2201	Ağırlık barkodu öneki
+2202	Ağırlığa göre (ölçek)
+2203	Ağırlıklı ortalama
+2204	PLU ile ağırlığa göre ürün satılmaz
+2205	Ödeme belgesini düzenleyin
+2206	Ödeme kontrolü
+2207	Ödemeler
+2208	Ödemeleri karşılaştır
+2209	Birleşik ödeme listesi
+2210	Ödemeyi kontrol edin
+2211	Ödeme
+2212	Paralı: 
+2213	Ödenen
+2214	Ücretli dönem: 
+2215	ödenmemiş (
+2216	Ödenmemiş bir fatura seçin
+2217	Ödenmeyen kısım seçtiğiniz kişinin borcuna eklenir.
+2218	Ödenen tutar toplam tutarı aşamaz
+2219	Ödeme al
+2220	Ödeme alındı ​​— 
+2221	Ödemeyi açmak için düğmeyi seçin.
+2222	Ödeme borcu aşamaz
+2223	Ödeme belgesini düzenle
+2224	Ödeme kaydedildi
+2225	Ödemeleri kabul et
+2226	Ödeme sayfası açılamadı.
+2227	Ödeme ve vade
+2228	Ödeme yöntemi
+2229	Ödemeyi al
+2230	Şu ana kadar ödemeyi alın; tasarı kapanıyor.
+2231	Ödemeyi müşteriye iade edin
+2232	Ödemeyi seçin
+2233	Ödemeyi kontrol et
+2234	Ödemeler
+2235	Ödemeler yüklenemedi
+2236	Ödemeleri karşılaştır
+2237	Tek ödeme listesi
+2238	Ödeme çekleri
+2239	Ödemeleri görüntüle
+2240	Boyut (
+2241	Ölçü birimi
+2242	Boyut seçenekleri
+2243	Boyutlar birleştirilmedi
+2244	Boyutları birleştir
+2245	Geçerli boyutları ve fiyatları girin. Boyutlar tekrarlanmamalıdır.
+2246	Önce POS menüsüne ürün ekleyin.
+2247	İlk önce yazıcının adını yazın
+2248	Önizleme başarısız oldu
+2249	Önizleme seçilen ayarları gösterir. Fiziksel yazıcıda ayrı olarak bir test makbuzu yazdırın.
+2250	Önizleme başarısız
+2251	Önizleme seçilen ayarları gösterir. Fiziksel yazıcıda ayrı olarak bir test makbuzu yazdırın.
+2252	Ayrıca kendilerine ait olmayan siparişleri de kapatın
+2253	Genel CSV
+2254	Toplam bakiye
+2255	Toplam stok
+2256	Adresi girin
+2257	Ürün
+2258	Ürün / barkod
+2259	Ürün adı
+2260	Ürün ara
+2261	Ürün bulunamadı
+2262	Ürünler ayrı ayrı: 
+2263	Ürünler: 
+2264	Üstüne ekle
+2266	Yöntem
+2267	Kapak görseli
+2268	Kapak adresi (isteğe bağlı)
+2269	Çarşamba
+2270	Salı
+2271	ödeme tutarı
+2272	örneğin Kadar, Mutfak, Kebap, Bar
+2273	ürün
+2274	AÇILIŞ
+2275	Kira
+2276	İzin ver (Yönetici)
+2277	İçe aktarma tamamlandı: 
+2278	İçe aktarılıyor…
+2279	İçe aktarmak
+2280	Açılış bakiyesi (₼)
+2281	Reddedildi
+2282	Ret nedeni
+2283	Şimdi yedekle
+2284	Şimdi ödendi (₼) — eğer boşsa hepsi borca ​​gider
+2285	İnternet yok. Asistan yalnızca çevrimiçi çalışır. Mesaj gönderilmedi.
+2286	İnternet yok. Şikayet gönderilmedi.
+2287	Atık
+2288	Atık / bozulmuş
+2289	Üretme
+2290	Sıcak bölüm
+2291	Kullanım aktif
+2292	Kullanım hakları
+2293	Kullanım izni doğrulandı.
+2294	Kullanıcılar
+2295	Kayıp
+2296	Kayıp (sayma, düzeltme)
+2297	kayıplar
+2298	Kayıp değeri: 
+2299	Dışa aktar
+2300	İzin ver (Yönetici)
+2301	İçeri gir
+2302	İçine taşı
+2303	İçmek
+2304	İçecekler / Su
+2305	İş gününü açma ve kapatma
+2306	Çalışma programı
+2307	Çalışma alanı
+2308	Operasyon geçmişi
+2309	İşletme
+2310	Hiçbir iş atanmadı
+2311	İşletme yönetimi
+2312	Çalışma
+2313	Çalışan hesapları, konum atamaları ve maaş ödemeleri.
+2314	Çalışan listesi
+2315	Çalışan oluşturma ve devre dışı bırakma
+2316	Çalışan yok — Çalışan listesi sekmesinde bir tane oluşturun.
+2317	Çalışan: 
+2318	Çalışan bölümleri
+2319	Çalışanlar, izinler ve maaşlar
+2320	Çalışanları yönetin
+2321	Aylık maaşlar, avanslar ve yemek kesintileri.
+2322	Giriş ve çıkış saati
+2323	Şikayet gönderilemedi: 
+2324	Pasta
+2325	Yazı tipi genişliği
+2326	Yazı tipi yüksekliği
+2327	Şubeler
+2328	Şubeler arasında geçiş yapın
+2329	Şubesiz
+2330	Şubeyi uzaktan yönetin
+2331	Ağda (LAN) yazıcı bulunamadı.
+2332	Ağda Xprinter ara
+2333	Ağdaki yazıcıları aramak için Restoran POS'unu güncelleyin.
+2334	Resim 8 MB'dan küçük olmalıdır.
+2335	Resim kataloğu
+2336	Görsel okunamadı
+2337	Resim okunamadı.
+2338	Resim — HTTPS adresi
+2339	Resimli kartlar
+2340	Resmi kaldır
+2341	Görselin büyük bölümü siyah. Beyaz veya şeffaf arka planlı logo seçin.
+2342	Resim boyutları çok büyük.
+2343	Şartlar
+2344	Özel anahtar
+2345	Cumartesi
+2346	Manuel olarak
+2347	Elle yaz
+2348	İlgili kişi
+2349	Ekstra gelir
+2350	Ekstra maliyetler — 
+2351	Komut gönderildi, ancak yeni ayarlar doğrulanamadı. Yazıcıyı ve ağı kontrol edip tekrar arayın.
+2352	Operasyon
+2353	Operasyon geçmişi
+2354	Operasyon çok uzun sürdü. Yeni bir işlem gönderilmedi.
+2355	En az bir öğe ve miktar girin
+2356	En az bir satır gerekli
+2357	En az bir görev seçin
+2358	En çok satan kitap
+2359	En çok satanlar
+2360	Ana
+2361	Önce
+2362	İlk önce ödemeyi banka terminalinden alın. Fişten 12 haneli RRN'yi girin.
+2363	Öncelikle kasayı bu bilgisayarda etkinleştirin.
+2364	İlk önce ürünleri ekleyin
+2365	Önce yazıcının adını yazın
+2366	İlk önce bir tedarikçi ekleyin
+2367	Önceki fatura
+2368	Önceki bakiye
+2369	Önceki fiyatlar
+2370	Önceki istek tamamlanmadı. Mesajlarınız saklanmaktadır. Değişiklik yaptıysanız ilgili bölümdeki sonucu kontrol ediniz; işlem otomatik olarak yeniden denenmeyecektir.
+2371	Yer değiştirmek
+2372	adet
+2374	— Kategori yok —
+2375	← Liste
+2376	★ Öneri
+2378	🛵 Kuryeye verin
+2379	32.00 ₼
+2380	32.00
+2381	bilgi
+2382	başarı
+2383	{ps0}: {ps1}
+2384	tehlike
+2385	uyarı
+2386	Neden gerekli
+2387	Depo
+2388	Mal
+2389	Ortaklar
+2390	Teslimat
+2391	USB belleğe kopyalandı: 
+2392	Dosyadan yükle (USB)
+2393	USB’ye kopyalanan dosya şifresizdir — belleği güvenli yerde saklayın. Yüklemeden önce mevcut veritabanı ayrıca saklanır.
+2394	USB’ye kopyala
+2395	Taşındı
+2396	Adını yazın
+2397	 içinde alt kategori
+2398	İptal
+2399	+ Alt kategori
+2400	+ Depodan ekle
+2401	+ Menü oluştur
+2402	Tümünü seç
+2403	 seçildi
+2404	Seçilenleri sil
+2405	Seçilenleri taşı →
+2406	Seçilenleri taşı
+2407	Seç
+2408	Menü
+2409	Menü içeriği
+2410	Rol silindi
+2411	{ps0}{ps1}
+2412	Ekibi, görevleri ve erişim izinlerini yönetin.
+2413	Düzeltme
+2414	Tablo {ps0}
+2415	{ps0} · {ps1}
+2416	Lisans aktif
+2417	PIN kodu
+2418	Sipariş açılmadı
+2419	Kaç adet iptal edilsin? 1–
+2420	1 ile 
+2421	neden
+2422	Yeni fiyat (₼) · 
+2423	Fiyatı doğru yazın
+2424	Fiyat değişikliğinin nedeni
+2425	Aktif sipariş
+2426	Aktif sipariş
+2427	gönderildi
+2428	gönderildi
+2429	yeni
+2430	yeni
+2431	yeni — mutfağa gönderilmedi
+2432	yeni — mutfağa gönderilmedi
+2433	Maliyet 
+2434	Bir adet azalt
+2435	Bir adet artır
+2436	Bu hesapta fiyatı değiştir
+2437	Fiyat
+2438	Yeniyi sil
+2439	Yeniyi sil
+2440	örn. yeşilliksiz, bol mayonez
+2441	Hesap hazırlanıyor...
+2442	 · Müşterinin bu kodu telefonda okumasını sağlayın.
+2443	Tamamını ödeyebilir, paylaşabilir veya seçebilirsiniz. QR açıkken hesap değişiklikleri kilitlenir. Bu pencerenin kapatılması QR ödemesini durdurmaz.
+2444	Bağlantıyı kopyala
+2445	Yeniden dene
+2446	Epoint hesabı kaydedildi
+2447	Misafir masadaki QR kodu telefonla okur ve sitedeki faturayı banka kartıyla öder. Yazılım indirmenize gerek yok. Para doğrudan restoranın Epoint hesabına aktarılıyor.
+2448	QR ödemesi henüz Possystem sunucusunda açılmadı. Artık anahtarları kaydedebilirsiniz; açılır açılmaz çalışacaktır.
+2449	Beklet
+2450	Taşı
+2451	Özel anahtar yalnızca sunucuda şifrelenmiş olarak saklanır ve bir daha asla ödeme sırasında veya ekranda görüntülenmez. Aktif bir SUNMI mali kasaya sahip bir restoranda QR ödemesi hala kapalı.
+2452	Kasiyer toplamı değiştirdi
+2453	Yeni toplam (₼) · şimdi 
+2454	Yeni toplam (₼) · şimdi 
+2455	Tutarı doğru girin
+2456	Toplam değişti: 
+2457	Yazıcı bağlı değil. Fiş sırada, yazıcı bağlanınca kendiliğinden basılacak.
+2458	Ortak
+2459	Toplam tutarı değiştir
+2460	Değiş
+2461	JSON
+2462	pano
+2463	QR hizmeti açılamadı
+2464	Hazır kapak görselleri
+2465	Hazır görsel seçin (isteğe bağlı)
+2466	PNG, JPEG veya WebP resmi seçin.
+2467	Resim 8 MB'dan küçük olmalıdır.
+2468	Resim okunamadı.
+2469	Resim boyutları çok büyük.
+2470	Daha küçük bir resim seçin.
+2471	QR menü yayınlandı
+2472	QR menü yayınlandı
+2473	QR menü güncellendi
+2474	Resim yükle
+2475	Resim yükle
+2476	Resmi kaldır
+2477	QR sipariş ve 3D
+2478	Müşteri masa kodunu okutur, sipariş kasiyer onayına gelir.
+2479	Müşteri masa kodunu okutur, sipariş kasiyer onayına gelir.
+2480	Yayında
+2481	Kapalı
+2482	3D modelleri web sitesinde yönet
+2483	3D modelleri web sitesinde yönet
+2484	POS menüsünü yenile
+2485	Bekleyin…
+2486	Menüyü yayınla
+2487	Siparişi durdur
+2488	Restoran adı
+2489	Kısa açıklama
+2490	Logo adresi (isteğe bağlı)
+2491	Kapak adresi (isteğe bağlı)
+2492	Restoran logosu
+2493	Restoran logosu
+2494	Kapak görseli
+2495	Logo ve kapağı bilgisayardan seçin. Kapak yoksa misafir sayfası restoranın adı, logosu ve rengiyle açılır; hazır görsellerden birini de seçebilirsiniz. Değişiklikleri kaydetmek için menüyü yayınlayın.
+2496	Logo ve kapağı bilgisayardan seçin. Kapak yoksa misafir sayfası restoranın adı, logosu ve rengiyle açılır; hazır görsellerden birini de seçebilirsiniz. Değişiklikleri kaydetmek için menüyü yayınlayın.
+2497	Renk
+2498	mavi
+2499	Mavi
+2500	Mavi
+2501	yeşil
+2502	Yeşil
+2503	bordo
+2504	Bordo
+2505	Bordo
+2506	kehribar
+2507	kehribar
+2508	kehribar
+2509	Görünüm
+2510	Resimli kartlar
+2511	Kompakt liste
+2512	Fiyatlar, kategoriler ve seçenekler POS menüsünden alınır. Değişiklikten sonra yeniden yayınlayın. Yeni siparişler için ana kasa ve internet açık olmalıdır.
+2513	Fiyatlar, kategoriler ve seçenekler POS menüsünden alınır. Değişiklikten sonra yeniden yayınlayın. Yeni siparişler için ana kasa ve internet açık olmalıdır.
+2514	Önce POS menüsüne ürün ekleyin.
+2515	Önce POS menüsüne ürün ekleyin.
+2516	Önce salon ve masaları oluşturun.
+2517	Önce salon ve masaları oluşturun.
+2518	Ürün ara
+2519	Açıklama
+2520	Resim — HTTPS adresi
+2521	Masa QR kodları
+2522	Onayla: eski kodlar kapanacak
+2523	QR kodlarını değiştir
+2524	Baskı kartlarını indir
+2525	HTML dosyasını tarayıcıda açıp Yazdır / PDF seçin. Kartları ilgili masalara koyun.
+2526	HTML dosyasını tarayıcıda açıp Yazdır / PDF seçin. Kartları ilgili masalara koyun.
+2527	Menüyü aç
+2528	Menüyü aç
+2529	Yeni QR sipariş: 
+2530	Sipariş hesaba eklendi. Mutfağa göndermeyi unutmayın.
+2531	QR siparişler
+2532	Kapat
+2533	Yenile
+2534	Henüz QR sipariş yok.
+2535	Henüz QR sipariş yok.
+2536	Ürünler: 
+2537	Ürünler: 
+2538	Kabul et ve hesabı aç
+2539	Kabul et ve hesabı aç
+2540	Ret nedeni
+2541	Reddet
+2542	Reddet
+2543	Reddedildi
+2544	Menü, masa kodları ve 3D modeller
+2545	Entegrasyonlar
+2546	E-kassa ve bonus
+2547	Restoran
+2548	Hesap ve bilgiler
+2549	Dil ve ekran
+2550	Uygulama dili, görünüm ve dokunmatik
+2551	Cihazları bağlayın
+2552	Fiş
+2553	Logo, QR ve kağıt
+2554	Güncelleme
+2555	Yeni sürümü kontrol edin ve kurun
+2556	Sistem
+2557	Günlükler ve POS hizmeti
+2558	Yedekleme
+2559	Tehlikeli bölge
+2560	İşlem başarısız
+2561	Kaydedildi, liste yenilenemedi
+2562	Bağlantı hatası
+2563	Stok verileri alınamadı
+2564	Tükendi
+2565	Miktarı kontrol edin. Fire mevcut stoku aşamaz.
+2566	Neden girin
+2567	Taslak
+2568	Negatif bakiye: 
+2569	Sonuç bulunamadı.
+2570	porsiyon
+2571	Tarif yok
+2572	Tarif yazmak için yetki yok
+2573	Yeni satırda ad, miktar ve fiyat gerekli
+2574	Depoya ürün eklemek için yetki yok
+2575	Ürün oluştu ama id dönmedi
+2576	Tarif oluştur
+2577	Yeni alım
+2578	Her satıra ürün, geçerli miktar ve fiyat girin
+2579	Yeni tedarikçi
+2580	Ad gerekli
+2581	Geçerli pozitif tutar girin
+2582	— Kasiyer seçilmedi —
+2583	: geriye kalan 
+2584	en fazla
+2585	 · geriye kalan 
+2586	Yükleniyor…
+2587	Bir tedarikçi seçin…
+2588	Tüm mallar
+2589	★ Teklif: En uygun fiyat ve teslimat süresi bir arada (her gün beklemek %2 daha fazla sayılır). "Tercih edilen" tedarikçi her zaman üstündür.
+2590	Bu ay
+2591	 toplu işlemin süresi doldu — kullanımdan kaldırıldı, atılması gerekiyor (
+2592	Grupları görüntüle →
+2593	Stokta var
+2594	İnceleniyor
+2595	Buzdolabı, dondurucu, raf ve bölgeler — bunlara partiler yerleştirilir.
+2596	rp-
+2597	Bakiye + takip minimuma indirildiğinde sistem, önerilen tedarikçiye (hedefe kadar, en azından optimum siparişe kadar) bir taslak satın alma oluşturur. Taslak, Satın Almalar → Taslaklar bölümünde onaylanmazsa sipariş gerçekleşmez.
+2598	Değer, bir tarafın yokluğunda seçilen yönteme göre tarafın kendi maliyetine dayanır (
+2599	) hesaplanır.
+2600	kilogram
+2601	litre
+2602	konteyner
+2603	Bir stok ürünü seçin…
+2604	Miktar
+2605	— Yeni tedarikçi —
+2606	Seçmek…
+2607	 · borç 
+2608	Ana depo
+2609	 iade edilebilir
+2610	Taslaklar
+2611	İade
+2612	Tedarikçi fiyatları
+2613	Rapor
+2614	Tüm tedarikçiler
+2615	Tüm nesneler
+2616	Fatura 
+2617	Ek maliyetler: 
+2618	 — hesap · borç 
+2619	İşletme silinsin mi? Geçmiş korunur. Önce kasaları ve stoku taşıyın.
+2620	Silindi
+2621	 nesne · kasaları Kasalar bölümündeki nesneye bağlayın
+2622	 kadar
+2623	Bugün: nakit 
+2624	 · kart 
+2625	Gişe henüz kapanmadı
+2626	Düzelt
+2627	Sil
+2628	Kasaları aç
+2629	Henüz bir nesne yok. "+ Yeni nesne" ile bir dal oluşturun (örn. Şube 1, Narimanov).
+2630	Orijinal bakiyeyi doğru yazın
+2631	Kasaları ve tutarı kontrol edin.
+2632	Kasa silinsin mi? Vardiyayı kapatın ve bakiyeyi aktarın. Geçmiş korunur.
+2633	Ödeme sayfasına bağlı olmayan satış noktası: 
+2634	İşletmesiz
+2635	İşletmeyi düzenle
+2636	İşletme silinsin mi? Önce kasaları ve stoku taşıyın. Geçmiş korunur.
+2637	İşletmeyi sil
+2638	 — hareketler (satışlar hariç)
+2639	İndirimi doğru yazın
+2640	: miktar ve fiyat doğru olmalı
+2641	Kart
+2642	Nakit
+2643	borcumuz 
+2644	İlerlemek 
+2645	 — hesab · 
+2646	borcumuz 
+2647	borç 
+2648	Ay: 
+2649	Ödenen
+2650	Toplam maliyet
+2651	 maliyet
+2652	Kategori
+2653	Tüm kasalar
+2654	Tüm türler
+2655	Borç 
+2656	Yeni rezervasyon
+2657	Yeni teslimat
+2658	+ Yeni sipariş
+2659	 yolda · 
+2660	 borç
+2661	Tüm kuryeler
+2662	Tüm şubeler
+2663	 genel gider)
+2664	Paralı (
+2665	Açık (
+2666	{ps0}: {ps1} satırı kaydedildi
+2667	 yeni, 
+2668	Astar 
+2669	Tüm depolar
+2670	PLU 
+2671	 satılmış
+2672	Menüye bağlandı
+2673	Menüye bağla
+2674	 mal · satın alma 
+2675	 · satış 
+2676	 · beklenen kazanç 
+2677	 · satıştan elde edilen kar 
+2678	İlk 1500 satır gösteriliyor — aramaya göre daraltılır.
+2679	İşletme
+2680	İşletme
+2681	İşletme atanmamış
+2682	Kasa şubeye bağlı değil
+2683	Kasa şubeye bağlı değil
+2684	Tarih seçin
+2685	Ödeme belgesini düzenle
+2686	Tutar (₼)
+2687	Tarih ve saat
+2688	Sebep
+2689	Not
+2690	Kasa / hazine
+2691	Düzeltme borcu ve kasa bakiyesini birlikte günceller; önceki işlem denetim kaydında kalır.
+2692	Düzeltme borcu ve kasa bakiyesini birlikte günceller; önceki işlem denetim kaydında kalır.
+2693	Düzeltmeyi kaydet
+2694	Düzeltmeyi kaydet
+2695	Belge / ad / not
+2696	Tüm ödemeler
+2697	Tüm ödemeler
+2698	Belge
+2699	Tarih
+2700	Ad / sebep
+2701	Tutar
+2702	Bu dönemde belge yok
+2703	Bu dönemde belge yok
+2704	Ödemeler
+2705	Personel, maaş ve depo erişimi
+2706	Personel hesabı ile maaş kartı bağlantılıdır. Müdür tüm depoları, depocu yalnız atanmış depoyu görür.
+2707	Personel hesabı ile maaş kartı bağlantılıdır. Müdür tüm depoları, depocu yalnız atanmış depoyu görür.
+2708	Personel
+2709	Maaş
+2710	Depolar
+2711	Depolar
+2712	Mevcut depo personeliyle birleştir
+2713	Aylık maaş (₼)
+2714	Şubesiz
+2715	Maaşı doğru girin
+2716	Kaydet
+2717	Şubeyi uzaktan yönet
+2718	Şubelerin depoları ve kasaları
+2719	Aynı işletmenin POS cihazları internet varken bilgileri otomatik paylaşır. Son güncelleme her şubede gösterilir.
+2720	Aynı işletmenin POS cihazları internet varken bilgileri otomatik paylaşır. Son güncelleme her şubede gösterilir.
+2721	Ürün / barkod
+2722	Ürün / barkod
+2723	Diğer kasa henüz veri göndermedi. Şube POS'u açık ve aynı işletme hesabına bağlı olmalı.
+2724	Diğer kasa henüz veri göndermedi. Şube POS'u açık ve aynı işletme hesabına bağlı olmalı.
+2725	Son güncelleme: 
+2726	Kasa
+2727	Kasa
+2728	Bakiye
+2729	Bakiye
+2730	Kasa bilgisi yok
+2731	Depo
+2732	mal
+2733	Ürün
+2734	Stok
+2735	Stok
+2736	Ürün bulunamadı
+2737	Son satışlar
+2738	Satış
+2739	Masa / şube
+2740	Masa / şube
+2741	Bugün satış yok
+2742	Bugün satış yok
+2743	Ayrıntılar
+2744	Teslimat belgesi #
+2745	Müşteri
+2746	Adres / telefon
+2747	Adres / telefon
+2748	Kurye
+2749	Kurye
+2750	Sayı
+2751	Toplam: 
+2752	Toplam: 
+2753	Teslimat ücreti: 
+2754	Teslimat ücreti: 
+2755	Belgeyi yazdır
+2756	Belgeyi yazdır
+2757	Teslimatı düzenle
+2758	Satış ayrıntıları / düzenle
+2759	Restoran menüsü
+2760	Kategoriler
+2761	Reçete maliyeti
+2762	İşletmeler
+2763	Kasalar
+2764	Çalışanlar
+2765	Ödeme belgeleri
+2766	Gelir
+2767	Bölüm açılamadı
+2768	Tekrar deneyin veya yönetime dönün. Sorun sürerse Tanılama günlüğünü desteğe iletin.
+2769	Yeniden dene
+2770	Yönetime dön
+2771	İade
+2772	Günlük yönetim
+2773	Menü, ekip ve günlük işler
+2774	Stok ve tedarik
+2775	Ürünler, alımlar ve iş ortakları
+2776	Müşteri hizmetleri
+2777	Misafirleriniz için her adımda
+2778	Finans ve raporlar
+2779	Gelir, ödemeler ve denetim
+2780	Cihaz, güvenlik ve ayarlar
+2781	YÖNETİM
+2782	Restoranı kolayca yönetin
+2783	İşiniz için gereken bölümler bir dokunuş uzağınızda.
+2784	Bölüm ara…
+2785	Bölüm ara
+2786	Aramayı temizle
+2787	Yönetim bölümleri
+2788	BÖLÜMLER
+2789	ARAMA SONUÇLARI
+2790	SEÇİLİ BÖLÜM
+2791	Arama sonuçları
+2792	{ps0} bölüm bulundu
+2793	{ps0} bölüm bulundu
+2794	Bölüm bulunamadı
+2795	Başka bir kelime deneyin.
+2796	Veriler yükleniyor…
+2797	Reçete maliyeti
+2798	Giderler
+2799	Gelir
+2800	Dışa aktar
+2801	Yazdırma ayarlarını kontrol edin
+2802	Kağıt genişliği 40–120 mm olmalı; DPI ve sütunları kontrol edin
+2803	Baskı alanı ve sütunlar kağıda sığmıyor
+2804	Kağıt boyutu
+2805	Yazıcı ayarı
+2806	 mm
+2807	Özel boyut
+2808	Özel boyut (mm)
+2809	Kağıt genişliği
+2810	DPI
+2811	Baskı genişliği (nokta)
+2812	0 = otomatik. Kesin baskı genişliği ve DPI için yazıcı özelliklerini kullanın.
+2813	Fiş önizleme
+2814	Örnek sipariş · okunabilir önizleme
+2815	Önizleme ölçeği
+2816	Ekran ölçeği
+2817	Yazdırılacak fiş
+2818	sütun
+2819	nokta
+2820	Mutfak
+2821	Test fişi gönderilemedi. Bağlantıyı kontrol edip sonraki cihazı deneyin.
+2822	Logo çok büyük
+2823	Görselin büyük bölümü siyah. Beyaz veya şeffaf arka planlı logo seçin.
+2824	Logo kaydedilemedi
+2825	Logo kaydedildi
+2826	Görsel okunamadı
+2827	Önizleme başarısız
+2828	QR bağlantısı kaydedilemedi
+2829	Fiş ayarları kaydedildi
+2830	Güncelleme yalnızca kurulumla yüklenen uygulamada çalışır.
+2831	Yazıcı kurulumu
+2832	1. Yazıcının yerini seçip arayın
+2833	Sanal yazıcı — kağıt basmaz
+2834	Yazıcı seçilmedi
+2835	Değiştir
+2836	Yazıcı bul
+2837	Aranıyor…
+2838	Yeniden ara
+2839	Fiş ayarları
+2840	Logo, QR kod, başlık ve kağıt görünümü
+2841	Uygulama hizmeti
+2842	Günlükleri açın, gerekirse POS çekirdeğini yeniden başlatın.
+2843	Test sayfası gönderilemedi: 
+2844	Tüm cihazlar denendi. Yazıcı ağdaysa adresini elle yazın.
+2845	Önce yazıcının adını yazın
+2846	USB'de yazıcı bulunamadı.
+2847	Ağda (LAN) yazıcı bulunamadı.
+2848	Yazıcı bulunamadı. Kabloyu takıp USB veya LAN ile yeniden arayın ya da adresi elle yazın.
+2849	Yazıcının adını ve adresini seçin
+2850	En az bir görev seçin
+2851	 yazıcısı ve görevleri kaydedildi
+2852	"{ps0}" yazıcısı silinsin mi?
+2853	"{ps0}" yazıcısı silinsin mi?
+2854	Mutfak — tüm yemekler
+2855	Mutfak — seçili yemekler
+2856	Görev seçilmedi
+2857	 yazıcısı
+2858	 yazıcısı
+2859	Yazıcının adı
+2860	ör. Kasa, Mutfak, Kebapçı, Bar
+2861	Ara
+2862	Mevcut yazıcıyı kullan
+2863	Yazıcı seçin
+2864	Yazıcı seçin
+2865	Tamam — bu 
+2866	Tamam — bu 
+2867	 yazıcısı
+2868	USB'de yeniden ara
+2869	LAN'da yeniden ara
+2870	Elle yaz
+2871	Bu cihaza test sayfası gönderildi. 
+2872	Bu cihaza test sayfası gönderildi. 
+2873	 yazıcısından kağıt çıktı mı?
+2874	 yazıcısından kağıt çıktı mı?
+2875	Hayır — sonrakini dene
+2876	Yazıcının adresi
+2877	Yazıcının adresi
+2878	Ağ yazıcısı: tcp:IP:9100 · Windows kuyruğu: adını yazın
+2879	Test sayfası gönderildi
+2880	Test yazdır
+2881	Bu cihaz hangi fişleri yazdırsın? Birden fazla görev seçebilirsiniz.
+2882	Bu cihaz hangi fişleri yazdırsın? Birden fazla görev seçebilirsiniz.
+2883	Mutfak baskı türü
+2884	Tüm yemekler — ana mutfak
+2885	Seçili yemekler — döner, bar vb.
+2886	Menüde ürünü açıp Yazıcı alanından bu cihazı seçin. Kasa fişi de aynı cihazdan çıkabilir.
+2887	Menüde ürünü açıp Yazıcı alanından bu cihazı seçin. Kasa fişi de aynı cihazdan çıkabilir.
+2888	Bu yazıcıdan çıkan ürünler
+2889	Kasa ve seçili ürünleri seçip Döner'i işaretleyin. Müşteri fişi ve döner siparişi aynı cihazdan ayrı çıkar.
+2890	Ürün ara
+2891	Geri
+2892	Yazıcıyı değiştir
+2893	Yazıcıyı değiştir
+2894	Yeni yazıcı
+2895	Yeni yazıcı
+2896	Yazıcılar yükleniyor…
+2897	Yazıcılar
+2898	Yazıcının adını yazıp Ara'ya basın.
+2899	Yazıcının adını yazıp Ara'ya basın.
+2900	+ Yazıcı ekle
+2901	{ps0}. {ps1}
+2902	Kontrol tamamlanamadı.
+2903	Kullanım izni doğrulandı.
+2904	Bu hesaba Restoran POS atanmamış.
+2905	Sunucu doğrulaması alınamadı. Bağlantıyı kontrol edin.
+2906	Kontrol edildi: etkin ödeme veya ücretsiz kullanım izni henüz yok.
+2907	Ödeme sayfası tarayıcıda açıldı. Sonrasında burada kontrol edin.
+2908	Ödeme sayfası tarayıcıda açıldı. Sonrasında burada kontrol edin.
+2909	Abonelik kontrol ediliyor…
+2910	Abonelik kontrol ediliyor…
+2911	Restoran POS
+2912	Kullanım izni doğrulandı
+2913	Kullanım izni doğrulandı
+2914	Bu POS hesaba atanmamış
+2915	Devam etmek için ödeme yapın
+2916	Yeni izni almak için tekrar giriş yapın.
+2917	Yeni izni almak için tekrar giriş yapın.
+2918	Yönetici hesabınıza Restoran POS eklemelidir. Başka POS ödemesi bunu açmaz.
+2919	Abonelik doğrulanamadı. İnterneti kontrol edin.
+2920	Abonelik veya yöneticinin verdiği ücretsiz kullanım etkinleşene kadar PIN kapalıdır.
+2921	ay
+2922	ay
+2923	Tekrar giriş yap
+2924	Tekrar giriş yap
+2925	Açılıyor…
+2926	Sitede ödeme yap
+2927	Kontrol ediliyor…
+2928	Ödemeyi kontrol et
+2929	Hesaptan çık
+2930	Windows güvenlik duvarı yazıcının yanıtını engelliyor. “İzin ver (Yönetici)” düğmesine basıp Windows sorusuna “Evet” deyin.
+2931	Windows güvenlik duvarı yazıcının yanıtını engelliyor. “İzin ver (Yönetici)” düğmesine basıp Windows sorusuna “Evet” deyin.
+2932	Xprinter bulunamadı. Yazıcının Ethernet kablosunun bu bilgisayarın modemine bağlı olduğunu kontrol edin.
+2933	Xprinter — IP ve ağ geçidi
+2934	Ethernet ağında Xprinter’i MAC adresiyle seçin. Bilgisayarın ağ ayarları değişmez.
+2935	Ethernet ağında Xprinter’i MAC adresiyle seçin. Bilgisayarın ağ ayarları değişmez.
+2936	Ağda Xprinter ara
+2937	İzin ver (Yönetici)
+2938	Yazıcı — MAC / geçerli IP
+2939	Yazıcı — MAC / geçerli IP
+2940	 · gw 
+2941	 · DHCP
+2942	Yazıcı bu bilgisayarla aynı ağda değil: yazıcı 
+2943	Yazıcı bu bilgisayarla aynı ağda değil: yazıcı 
+2944	 (gw 
+2945	bilgisayar 
+2946	Bilgisayarın ağına uyarla
+2947	Yeni IP adresi
+2948	Alt ağ maskesi
+2949	Varsayılan ağ geçidi
+2950	Yeni IP doğrulandıktan sonra POS yazıcı adresini de değiştirip test fişi basın.
+2951	Yeni IP doğrulandıktan sonra POS yazıcı adresini de değiştirip test fişi basın.
+2952	Yazıcı yeniden başlıyor, 30 saniyeye kadar bekleyin…
+2953	Onayla: yazıcı bağlantısı yenilenecek
+2954	Statik IP ve ağ geçidini uygula
+2955	Yeni IP, maske ve ağ geçidi yazıcıdan okunup doğrulandı.
+2956	Komut gönderildi, ancak yeni ayarlar doğrulanamadı. Yazıcıyı ve ağı kontrol edip tekrar arayın.
+2957	Buna izniniz yok
+2958	Şubeler arası geçiş
+2959	İşletme yönetimi
+2960	Satış için ödeme durumu kontrol ediliyor.
+2961	ürün
+2962	Kategori
+2963	Alt kategori
+2964	Alt kategori
+2965	Alt kategorisi var
+2966	Alt kategorisi var
+2967	İçine taşı
+2968	— Ana kategori —
+2969	— Ana kategori —
+2970	Menü kaydedildi
+2971	Menü oluştur
+2972	Menü oluştur
+2973	Menü adı
+2974	Fiyat (₼)
+2975	Menü fiyatı
+2976	Menüler (otomatik)
+2977	Menüler (otomatik)
+2978	Menü kategorisi
+2979	Ürün ekle
+2980	Ürün adı
+2981	Ürün ara
+2982	adet
+2983	adet
+2984	sil
+2985	sil
+2986	Ürünler ayrı ayrı: 
+2987	Ürünler ayrı ayrı: 
+2988	Kaydedildi
+2989	Düzenle: 
+2990	Ad
+2991	Yeni PIN (4 hane, boşsa değişmez)
+2992	 · Taslak
+2993	Personel bölümü için yetkiniz yok.
+2994	Giriş hesabını, tesis atamasını ve maaşları buradan yönetin.
+2995	Bu bilgisayara bir kopya indirildi. Yönetici → Yedekleme bölümünden geri yükleyin.
+2996	Son başarılı kopya: 
+2997	Hata kodu: 
+2998	Tüm POS veritabanı ve ürün görselleri. Uygulama açık ve internete bağlıyken 6 saatte bir, gün sonunda ve uygulama kapatıldığında. Her vakanın yalnızca son kopyası sunucuda saklanır. Yeni bir bilgisayarda: kasayı etkinleştirin, ardından "Buluttan geri yükle".
+2999	Bu hesabın sunucuda kopyası yok.
+3000	Geri yükleme, bu bilgisayardaki tüm verileri seçilen kopyayla değiştirir. Öncelikle yedek kopya alınır, yönetici PIN'i sorulur. Bu bilgisayarın lisansı değişmez.
+3001	santimetre
+3002	Ücretsiz deneme kullanımı
+3003	Sona erme tarihi: 
+3004	taslak
+3005	taslak
+3006	beklemede
+3007	açık
+3008	mutfağa gönderildi
+3009	hazırlanıyor
+3010	hazır
+3011	servis edildi
+3012	servis edildi
+3013	ödendi
+3014	kapandı
+3015	iptal edildi
+3016	Menü ve stok
+3017	Ürün, reçete ve stok
+3018	Ticaret
+3019	Alışlar ve satışlar
+3020	Finans
+3021	Kasa, belge ve rapor
+3022	Ekip ve hizmet
+3023	Çalışanlar, masalar ve teslimat
+3024	Ayarlar
+3025	Restoran, yazıcı ve cihazlar
+3026	Yazıcı bağlayın ve görevini seçin
+3027	Fiş logosu, kağıt ve QR
+3028	Ekran ve dil
+3029	Görünümü ve dili değiştirin
+3030	Menü ve masa kodları
+3031	Hesap ve restoran bilgileri
+3032	Yönetim
+3033	Bu hesaba bölüm atanmamış.
+3034	Günlük işler ve uygulama ayarları
+3035	Örneğin: reçete, yazıcı…
+3036	Erişim izni gerekiyor
+3037	Uygun bölüm bulunamadı. Başka sözcük deneyin.
+3038	Masalar
+3039	Masa durumları
+3040	Boş masa
+3041	Boş
+3042	Aktif hesap
+3043	Aktif
+3044	Fiş yazdırıldı
+3045	Ayar bölümü
+3046	Güncelleme yönetimi
+3047	Yüklü sürüm
+3048	v
+3049	Güncelleme indiriliyor
+3050	Kurulum sırasında uygulama yeniden başlayacak.
+3051	‹ Yönetim
+3052	Bölümler
+3053	Ödeme ekranı açılamadı
+3054	Bugün giriş / çıkış
+3055	Toplam giriş
+3056	Bugün kartla
+3057	Bugünkü satış ödemesi
+3058	Toplam kart ödemesi
+3059	Toplam satış ödemesi
+3060	Henüz kasa yok. “Yeni kasa” ile satış kasası, banka veya hazine oluşturun.
+3061	Transfer aç
+3062	Para hareketleri
+3063	Güncel bakiye
+3064	Diğer işlemler
+3065	Vardiya · X/Z
+3066	Mevduat - para koy
+3067	Harcama – para alın
+3068	Düzenle
+3069	Kasalar arası transfer
+3070	Nereden
+3071	Kasa seçin
+3072	Nereye
+3073	Transfer için başka aktif hesap yok. Kasalar bölümünden yeni hesap oluşturun.
+3074	Aktarılabilir bakiye
+3075	Tümünü aktar
+3076	Tutar güncel bakiyeyi aşıyor.
+3077	Transfer güncel bakiyeden yapılır. Satış ödemesi kasada kalan para veya kâr değildir.
+3078	Aktarılıyor…
+3079	Transfer
+3080	Reddetme
+3081	Açılış bakiyesi
+3082	Satış ödemesi
+3083	İade
+3084	Tedarikçi ödemesi
+3085	Borç ödemesi
+3086	Gider
+3087	Para girişi
+3088	Para çıkışı
+3089	Belge düzeltmesi
+3090	para hareketleri
+3091	Satış, iade, transfer, maaş ve diğer para giriş-çıkışları.
+3092	Ara: not, tür veya çalışan
+3093	Dönem başı
+3094	Fiş
+3095	Çıkış
+3096	Dönem sonu
+3097	Toplamlar seçilen dönemin tüm hareketlerini kapsar. Arama yalnızca listeyi süzer.
+3098	Bu POS sürümü satışları listeye eklemiyor. Tüm hareketler için POS’u güncelleyin.
+3099	İlk 5000 hareket gösteriliyor. Daha kısa tarih aralığı seçin.
+3100	Tür
+3101	Not / belge
+3102	Temsilci
+3103	Bu dönemde hareket yok
+3104	Sabah bozuk para
+3105	Sahipten nakit
+3106	Diğer
+3107	Bankaya teslim
+3108	Sahibe verildi
+3109	Satış dışı giriş.
+3110	Satış dışı çıkış.
+3111	Seçin
+3112	Tutar bakiyeden fazla.
+3113	Kaydediliyor…
+3114	Dosyayı açmak için güncelleyin.
+3115	Dosya açılamadı.
+3116	Destek açılamadı
+3117	Mesaj gönderilemedi
+3118	Kopyalanamadı. Metni seçip Ctrl+C ile kopyalayabilirsiniz.
+3119	Yardımcı
+3120	Stok, satış ve kasa hakkında sorun. Yetkili verilerinizi kontrol edeyim.
+3121	Stok, satış ve kasa hakkında sorun. Yetkili verilerinizi kontrol edeyim.
+3122	Kopyalandı
+3123	Kopyalandı
+3124	Sohbeti kopyala
+3125	Sohbeti kopyala
+3126	Sohbeti sil
+3127	Sohbeti sil
+3128	Destek türü
+3129	Destek türü
+3130	Temsilci
+3131	Yanıt var
+3132	Yanıt var
+3133	İnternet yok. Yardımcı yalnızca internet varken çalışır.
+3134	İnternet yok. Yardımcı yalnızca internet varken çalışır.
+3135	Bu bilgisayardaki yardımcı sohbeti silinsin mi?
+3136	Bu bilgisayardaki yardımcı sohbeti silinsin mi?
+3137	Sohbet açılıyor…
+3138	Sohbet açılıyor…
+3139	Merhaba! Nasıl yardımcı olabilirim?
+3140	Merhaba! Nasıl yardımcı olabilirim?
+3141	Destek temsilcisine mesajınızı yazın.
+3142	Destek temsilcisine mesajınızı yazın.
+3143	Zulumda ne var?
+3144	Bugünkü satış
+3145	Kasada ne kadar para var?
+3146	Siz
+3147	Destek temsilcisi
+3148	Destek temsilcisi
+3149	Bu soruyu yapay zekâ (Groq) okudu
+3150	Bu soruyu yapay zekâ (Groq) okudu
+3151	yapay zeka
+3152	PDF'ler
+3153	 MB
+3154	 bilgi bankası
+3155	Belgeler → Possistem → Köməkçi
+3156	Belgeler → İşletim Sistemi → Asistan
+3157	Aç
+3158	Klasörde göster
+3159	Klasörde göster
+3160	Başka yere kaydet
+3161	Başka yere kaydet
+3162	Ek dosya
+3163	Ek dosya
+3164	Bu yanıtı hatalı olarak bildir
+3165	Bu yanıtı hatalı olarak bildir
+3166	Bildirildi ✓
+3167	Bildirildi ✓
+3168	👎 Hatalı yanıt
+3169	👎 Hatalı yanıt
+3170	Mesajı kopyala
+3171	Mesajı kopyala
+3172	Kopyala
+3173	Kopyala
+3174	Düşünüyorum, yanıt hazırlanıyor
+3175	Düşünüyorum, yanıt hazırlanıyor
+3176	Düşünüyorum…
+3177	Düşünüyorum…
+3178	Gönderiliyor…
+3179	Mesaj
+3180	Mesaj
+3181	Mesajınızı yazın…
+3182	Mesajınızı yazın…
+3183	Gönder
+3184	Uygulama dilinizi seçin
+3185	Dilleri ara
+3186	Mevcut dil
+3187	Dil değişiklikleri anında uygulanır.
+3188	Ürün adları ve girilen veriler değişmeden kalır.
+3189	Eşleşen dil yok.
+3190	Görüntülemek
+3191	Görünüm, pencere boyutu ve dokunma
+3192	Seçildi
+3193	Dil kaydedilemedi. Lütfen tekrar deneyin.
+3194	Dil
+3195	Uygulama dilinizi seçin
+3196	Dilleri ara
+3197	Mevcut dil
+3198	Dil değişiklikleri anında uygulanır.
+3199	Ürün adları ve girilen veriler değişmeden kalır.
+3200	Eşleşen dil yok.
+3201	Görüntülemek
+3202	Görünüm, pencere boyutu ve dokunma
+3203	Seçildi
+3204	Dil kaydedilemedi. Lütfen tekrar deneyin.
+3205	 ({ps0})
+3206	Müşterinin fişine iade kodunu girin.
+3207	R-ABC23XYZ
+3208	Bulmak
+3209	Kod, çekin alt kısmındaki "DÖNÜŞ KODU" satırında yer almaktadır. Büyük/küçük harfe duyarlı değildir ve kısa çizgileri umursamaz.
+3210	Sipariş
+3211	Masa
+3212	Paket
+3213	Tutarı kontrol et
+3214	İade edilebilir
+3215	Bu çekin önceki getirileri
+3216	Hangi ödemeden geri dönülecek
+3217	Geriye kalan: 
+3218	Yanlış ürünü seçin
+3219	 iade edilebilir
+3220	Geri dönmek
+3221	{ps0} · Bunu yapmanıza izin verilmiyor
+3222	Katalogdan
+3223	İsim (AZ)
+3224	 (ana mutfak)
+3225	Mutfak (ana)
+3226	İsim (TR)
+3227	İsim (TR)
+3228	İstasyon
+3229	Çubuk
+3230	Kurs
+3231	Başlangıç
+3232	 · {ps0}
+3233	peşin
+3234	kart
+3235	Bu bölüm hesabınızda mevcut değil; yöneticinizden role.manage iznini isteyin.
+3236	Bir rol seçin ve her yetkiyi açın veya kapatın. Değişiklik her çalışanın bir sonraki girişinde geçerli olur.
+3237	+ Yeni rol
+3238	Bir yönetici her zaman tam yetkiye sahiptir; bu ekranda yapılan bir hatayı geri almanın tek yolu budur.
+3239	Kaydediliyor…
+3240	Rolü sil
+3241	Telefon
+3242	garson
+3243	kasiyer
+3244	mutfak
+3245	kilerci
+3246	gözetmen
+3247	müdür
+3248	kurye
+3249	Salonu düzenle
+3250	Depozito (₼)
+3251	Depozito ₼
+3252	 · depozito 
+3253	{ps0} ({ps1})
+3254	İlk 5
+3255	 porsiyon
+3256	PID
+3257	Ping atılıyor…
+3258	Ping çekirdeği
+3259	gidiş 
+3260	 Bayan
+3261	Elektron
+3262	Krom
+3263	Düğüm
+3264	Mod
+3265	Günlükler
+3266	Günlükler klasörünü aç
+3267	{ps0}× 
+3268	 · {ps0} dk.
+3269	Lisans iptal edildi
+3270	XXXX-XXXX-XXXX
+3271	{ps0}/{ps1}
+3272	 · +{ps0}
+3273	yükleniyor
+3274	kadro
+3275	 — {ps0}
+3276	pin
+3277	{ps0} gıdası
+3278	Maliyet (tarifi)
+3279	Ortak: 
+3280	Bir ortak seçin
+3281	1 porsiyon
+3282	porsiyon dolu
+3283	Masa hesabı ödeme QR kodu
+3284	i000000001
+3285	 ·••{ps0}
+3286	Masa depozitosu
+3287	Ön sipariş verildi · 
+3288	Depozito (minimum tutar): 
+3289	 · depozitonun geri kalanı 
+3290	 hesaba eklendi
+3291	Yeni depozito (₼)
+3292	0 yazarsanız depozito silinir.
+3293	ortak
+3294	Sipariş ekranının sağ alt kısmından bir iş ortağı seçin.
+3295	HTML
+3296	JSON'u kopyala
+3297	makbuz önizlemesi
+3298	Raster: 
+3299	POS çekirdeği kullanılamıyor.
+3300	Hata
+3301	Yeniden başlatılıyor…
+3302	Şimdi yeniden dene
+3303	Çıkış yapmak
+3304	Otomatik yedekleme
+3305	Tam yönetim ve kurtarma için yedekleme sayfasını açın.
+3306	Tam yedekleme sayfası
+3307	QR · 
+3308	tecrübe
+3309	Gruplar
+3310	Excel'e aktar
+3311	+ Yeni ürün
+3312	Mevcut stok
+3313	Atık
+3314	kayıp / silinme
+3315	stok ayarı
+3316	Ürünü düzenle
+3317	Yeni ürün
+3318	Barkod
+3319	Birim
+3320	Tutar Tedarik (satın alma) veya Ayarlama ile girilir. Barkod boş bırakılırsa program kendisi verir.
+3321	Yemek tarifi - 
+3322	Artık bu ürün depoda bitmiş ürün olarak takip ediliyor: Her satışta depodan 1 adet çıkıyor (kola, su gibi). Bir malzemeyi seçerseniz, malzeme satışta stokta kalmayacaktır.
+3323	” hazır bir tarifle değiştirilecek depo dizesi?
+3324	 : tarifi sil
+3325	Yukarıdan kompozisyonu seçin.
+3326	+ Yeni içerik
+3327	Yemek tarifi
+3328	Eşleşen yiyecek bulunamadı.
+3329	 Gıdanın fiyat etiketi olmayan bir ürün içermesi.
+3330	FIFO
+3331	Maliyet yüzdesi
+3332	Maliyet
+3333	Maliyet %
+3334	 ürün minimumun altında
+3335	Toplam borç
+3336	Ödenmemiş borcu olan
+3337	+ Yeni tedarikçi
+3338	Borç
+3339	Hesap
+3340	Mevcut borç: 
+3341	 — hesap hareketi
+3342	Hareket yok
+3343	Bu siparişte beklenen ürün kalmadı.
+3344	Miktarları sıfırla
+3345	Makbuz: Depoya girer ve borçlandırılır. Muayenede: Muayene depoya girdikten sonra ayrı olarak depolanır. Reddetme: Depoya girmez, krediye kaydedilmez.
+3346	Fatura - 
+3347	Fatura no.
+3348	Resepsiyon
+3349	Faturada
+3350	Miktar farkı: Faturada yazanla gerçekte gelen arasındaki farktır. Onay verildiğinde tedarikçinin sorumluluğu, alınan miktar × fatura fiyatı ile yeniden hesaplanır ve maliyet de güncellenir.
+3351	Ek maliyet yoktur
+3352	Şimdi kontrol et
+3353	Yolda
+3354	Minimumun altında ürün yok (veya zaten siparişte)
+3355	Taslağa taşı
+3356	+ Tedarikçi koşulu
+3357	Min – maksimum
+3358	Henüz fiyat yok; alındıktan sonra otomatik olarak tahsil edilir
+3359	borcumuz
+3360	Grup
+3361	Yeri değiştir
+3362	Tarihi düzelt
+3363	Fırlatıldı
+3364	Öncelikle "Yerler" bölümünde buzdolabı, raf vb. oluşturun
+3365	Miktar (
+3366	Tarih yanlış yazılmışsa düzeltin: parti kullanıma geri gönderilir ve bakiyeye eklenir. Gerçekten zaman aşımına uğradıysa "Görevden Alındı" seçeneğini seçin.
+3367	 - stoktan silin
+3368	Süresinin dolduğu gün bakiyeden silinerek zarar yazıldı. Bu, atılan partiyi işaret eder; kalan bir daha azalmaz.
+3369	Değer Kayıp raporuna düşer: 
+3370	+ Yeni konum
+3371	Henüz konaklama mevcut değil
+3372	Asgari
+3373	Ürün yok
+3374	+ Yeni satın alma makbuzu
+3375	boşalmak
+3376	Kalan borç
+3377	Görüş
+3378	Fatura ✓
+3379	Fatura
+3380	Geri dönmek
+3381	Borçtan düşüldü
+3382	Taslak yok
+3383	Geriye kalan
+3384	DSÖ
+3385	Şube
+3386	+ Yeni ürün
+3387	Geri dönmek 
+3388	Mallar depodan çıkar, tutar tedarikçinin borcundan düşülür.
+3389	+ Yeni konum
+3390	Yeni konum
+3391	+ Yeni hesap
+3392	Yeni hesap
+3393	— Konum yok —
+3394	— Kapalı değil —
+3395	Arama: hayır. / masa / ortak
+3396	Saat
+3397	Konum / tarih
+3398	Garson
+3399	İndirim
+3400	Ödeme
+3401	Ortalama fiş
+3402	Ürün yok
+3403	— Ortak yok —
+3404	İndirim (₼)
+3405	Aradaki fark ortağın borcuna (satış borçlu ise) veya ödemeye yazılır; depo da yeni miktara göre ayarlanır. Adet olarak 0 yazarsanız ürün tükenmiştir.
+3406	 - geri ödemek
+3407	 : silmek?
+3408	 — ödeme kasadan çıkar, ortağın borcu silinir, ürünler depoya geri döner. Qaima "Silindi" durumunda kalıyor.
+3409	Ara: isim / telefon
+3410	+ Yeni ortak
+3411	Borcunu tahsil et
+3412	Yeni ortak
+3413	İş ortağı türü
+3414	— Seçilmedi —
+3415	Maaşlar bölümünde çalışanın (ve ailesinin) yemekleri, sıralamada kendi adına borçlandırılır ve maaşından kesilir.
+3416	 - borcu tahsil etmek
+3417	Borcumuz: 
+3418	İlerlemek
+3419	Maaş 
+3420	 - paralı 
+3421	 - yemekler 
+3422	excel
+3423	+ Maliyet
+3424	Kadar / konum
+3425	Para seçilen kasadan çıkar ve raporda X görünür.
+3426	Bir ortak al
+3427	Çalışan yok — Operasyonlar → İş Ortakları'nda oluşturun.
+3428	Müşteri yok — İş Ortakları bölümünde oluşturun.
+3429	Ekstra ekle
+3430	Puanlar
+3431	Bal harca
+3432	Masa yok
+3433	Misafir
+3434	Rezerv
+3435	Rezervasyon yok
+3436	İptal
+3437	Adres
+3438	Sipariş açılır: Ürünlerin üzerine tıklayın, ardından kargoyu seçin ve "Kuryeye Gönder" ile ödeme yapın.
+3439	Siparişi aç
+3440	Aktif kurye bulunmamaktadır. Teslimat → Kuryeler bölümünden ekleyin.
+3441	+ Kurye
+3442	Yeni kurye
+3443	CSV'den Excel'e, PDF'den yazdırılıp gönderilebilir.
+3444	CAS (CL-Works)
+3445	DIGI (SM)
+3446	Rongta / Aclas
+3447	+ Kategori
+3448	Henüz kategori yok. "+ Kategori" ile başlayın.
+3449	Yeni alt kategori
+3450	Yeni kategori
+3451	Yinelenen ürün
+3452	Yeni ürün
+3453	" öğesinin verileri aktarıldı. Düzeltin ve kaydedin — yeni bir öğe oluşturulacak. Aynı barkodla ikinci bir öğe oluşturmak mümkün değildir.
+3454	Dahili barkod oluştur
+3455	otomatik
+3456	Nesne başına satış fiyatı
+3457	Boş bırakılırsa genel satış fiyatı her yerde geçerlidir.
+3458	Bu ürün satılıktır. Satışta isim ve fiyat da değişecek.
+3459	Sipariş ekranında görünecektir. Satış fiyatı mutlaktır.
+3460	Sadece hammadde olarak stoklarımızda kalacaktır.
+3461	Sütunlar: Barkod, Ad, Satın Alma, Satış, Birim, Kategori ("Ana / Alt"). Başlık satırı tanınabilir; aksi halde bu sırayla okunur. .xlsx, .csv, .txt.
+3462	 satır okundu. İlk satırlar:
+3463	Yeni: 
+3464	 · Güncellendi: 
+3465	 · Gönderildi: 
+3466	Excel'den içe aktar
+3467	Henüz ürün yok — "+ Yeni ürünler" veya Excel içe aktarma
+3468	Tartılan ürünler (PLU ile) terazi dosyasına yazılır. Terazinin yazılımını (CL-Works, DIGI, Aclas Link / RLS) kullanarak dosyayı teraziye yükleyin.
+3469	 ağırlıklı mallar yazılacaktır (listedeki filtreye göre).
+3470	+ Say
+3471	Mobil SMART'lar (CSV)
+3472	Telefonla say
+3473	 satır okundu.
+3474	Birkaç terminal ayrı konumları sayıyorsa "Geçersiz kıl"ı seçin; Bu dosya son sayımsa "Değiştir".
+3475	Telefona veya Android terminalinin tarayıcısına possistem.az yazın → Restoran yönetimi → İşlemler → Sayma.
+3476	Bu sayı (
+3477	) ve barkodu okuyun veya adınızı yazın; sayınız anında bu bilgisayara gelir. Aynı anda birden fazla kişi sayabilir.
+3478	Yazar kasa internete bağlı olmalıdır.
+3479	+ Yeni envanter sayımı
+3480	Yeni envanter sayımı
+3481	Deponun güncel bakiyesi "önceki stok" olarak saklanır. Daha sonra mallar sayılır (manuel olarak, tarayıcıyla, terminal dosyasıyla veya telefonla) ve karşılaştırmanın ardından sayım depoya yüklenir.
+3482	+ Gelir
+3483	Yeni gelir
+3484	Para seçilen kasiyere gider. Kaplama daha sonra düzenlenebilir veya silinebilir; ödeme de düzenlenir.
+3485	müşteriAdı
+3486	telefon
+3487	adres
+3488	Adres
+3489	Not
+3490	Not
+3491	Bu bölümler için yetkiniz yok.
+3492	 · Hesap bu kasiyere bağlı
+3493	Desteğe mi ihtiyacınız var?
+3494	 : farklı kaydet
+3495	Tablo {ps0}, {ps1}{ps2}
+3496	{ps0} · {ps1} {ps2} · {ps3}
+3497	Xprinter
+3498	Yeni PIN
+3499	Alt kategori oluştur
+3500	 Artık hazır ürünleri tercih edebilirsiniz.
+3501	Ürünler yükleniyor...
+3502	Bu aramayla eşleşen ürün yok.
+3503	Boyut seçenekleri birlikte taşınır. Fiyat, stok bakiyesi ve hesaplama kaydedilir.
+3504	Satışta bir isim görünecek. Her boyutun fiyatı ve tarifi saklanır.
+3505	Margherita pizzası
+3506	Birleştir
+3507	İstediğiniz boyutu seçin. Her boyutun fiyatı ve hesaplaması farklıdır.
+3508	Mallar alınıyor...
+3509	Eşleşen stok ürünü bulunamadı.
+3510	Aあ
+3511	KDV %18
+3512	KDV %18
+3513	Ticaret ilavesi %18
+3514	Ticaret ilavesi %18
+3515	KDV muaf
+3516	KDV muaf
+3517	KDV %0
+3518	KDV %0
+3519	Basitleştirilmiş %2
+3520	Basitleştirilmiş %2
+3521	Basitleştirilmiş %8
+3522	Basitleştirilmiş %8
+3523	Mali kasayı bağlayın. Banka terminalinde kart ödemesi ayrıca onaylanır.
+3524	Mali kasayı bağlayın. Banka terminalinde kart ödemesi ayrıca onaylanır.
+3525	Cihaz IP adresi
+3526	Cihaz IP adresi
+3527	Caspos kullanıcı adı
+3528	Caspos kullanıcı adı
+3529	Caspos şifresi
+3530	Caspos şifresi
+3531	Vergi türü
+3532	Vergi türü
+3533	Ürün bazında vergi istisnaları
+3534	Ürün bazında vergi istisnaları
+3535	Farklı vergi türündeki ürünün barkodunu veya katalog kodunu girin.
+3536	Farklı vergi türündeki ürünün barkodunu veya katalog kodunu girin.
+3537	Ürün ekle
+3538	Yeni satışları otomatik gönder
+3539	Yeni satışları otomatik gönder
+3540	Ek yerel fiş kopyası da yazdır
+3541	Ek yerel fiş kopyası da yazdır
+3542	Nakit fişten sonra çekmeceyi aç
+3543	Nakit fişten sonra çekmeceyi aç
+3544	Etkinleştirmeden önceki satışlar otomatik gönderilmez. Şifre güvenli işletim sistemi belleğinde saklanır.
+3545	Etkinleştirmeden önceki satışlar otomatik gönderilmez. Şifre güvenli işletim sistemi belleğinde saklanır.
+3546	Bağlantıyı kontrol et
+3547	Bağlantıyı kontrol et
+3548	E-kassa vardiyası ve raporlar
+3549	E-kassa vardiyası ve raporlar
+3550	Bu işlemler mali cihaz içindir. POS yerel kasa vardiyası ayrı tutulur.
+3551	Bu işlemler mali cihaz içindir. POS yerel kasa vardiyası ayrı tutulur.
+3552	Tutar, ₼
+3553	Tutar, ₼
+3554	Başlangıç tarihi
+3555	Başlangıç tarihi
+3556	Bitiş tarihi
+3557	Bitiş tarihi
+3558	Dönem Z raporu
+3559	Dönem Z raporu
+3560	Mali belgeler
+3561	Mali belgeler
+3562	Bekleyenleri gönder
+3563	Bekleyenleri gönder
+3564	Belge bekleniyor
+3565	Belge bekleniyor
+3566	Operatörün API belgesi gerekli.
+3567	Operatörün API belgesi gerekli.
+3568	Vergi kasası (e-kassa)
+3569	Vergi kasası (e-kassa)
+3570	Aşağıdan bağlanır.
+3571	Aşağıdan bağlanır.
+3572	Bu bir cihazdır: operatör uygulaması ve belgesi gerekli.
+3573	Bu bir cihazdır: operatör uygulaması ve belgesi gerekli.
+3574	Bonus kazanmak ve harcamak için Umico ortak API belgesi gerekli.
+3575	Bonus kazanmak ve harcamak için Umico ortak API belgesi gerekli.
+3576	E-kassa Windows uygulamasında mevcuttur.
+3577	E-kassa Windows uygulamasında mevcuttur.
+3578	Barkod / katalog kodu
+3579	Barkod / katalog kodu
+3580	Aynı ürün kodunu tekrarlamayın.
+3581	Aynı ürün kodunu tekrarlamayın.
+3582	Kayıtlı · değiştirmek için yazın
+3583	Kayıtlı · değiştirmek için yazın
+3584	Seri numarası
+3585	Seri numarası
+3586	Uygulama sürümü
+3587	Kaydedildi
+3588	Kaydedildi
+3589	Sonucu kontrol edin
+3590	Sonucu kontrol edin
+3591	Cihazda kontrol edin
+3592	Cihazda kontrol edin
+3593	Reddedildi
+3594	Bağlantı bekleniyor
+3595	Bağlantı bekleniyor
+3596	Tamamlandı
+3597	Tamamlandı
+3598	Bekliyor
+3599	Bekliyor
+3600	Aynı belgeyle tekrar dene
+3601	Aynı belgeyle tekrar dene
+3602	Henüz mali belge yok.
+3603	Henüz mali belge yok.
+3604	E-kassa ayarları kaydedildi.
+3605	E-kassa ayarları kaydedildi.
+3606	Bağlandı. Otomatik gönderimi yukarıdan açabilirsiniz.
+3607	Bağlandı. Otomatik gönderimi yukarıdan açabilirsiniz.
+3608	Vardiya: 
+3609	Vardiya: 
+3610	kapalı
+3611	Bu işlem e-kassa cihazında yapılacak. Onaylıyor musunuz?
+3612	Bu işlem e-kassa cihazında yapılacak. Onaylıyor musunuz?
+3613	E-kassa işlemi tamamlandı.
+3614	E-kassa işlemi tamamlandı.
+3615	Tutarı 0,00 olarak girin.
+3616	Tutarı 0,00 olarak girin.
+3617	Vardiya durumu
+3618	Vardiya durumu
+3619	Vardiyayı aç
+3620	Vardiyayı aç
+3621	X raporu
+3622	Z raporu · vardiyayı kapat
+3623	Z raporu · vardiyayı kapat
+3624	Son fişin kopyası
+3625	Son fişin kopyası
+3626	Kontrol bandı
+3627	Kontrol bandı
+3628	Yazıcıyı kontrol et
+3629	Yazıcıyı kontrol et
+3630	Para çekmecesini aç
+3631	Para çekmecesini aç
+3632	Otomatik gönderim kapalı.
+3633	Otomatik gönderim kapalı.
+3634	Bazı belgeler bekliyor. Aşağıdaki nedenleri kontrol edin.
+3635	Bazı belgeler bekliyor. Aşağıdaki nedenleri kontrol edin.
+3636	Bekleyen belgeler kontrol edildi.
+3637	Bekleyen belgeler kontrol edildi.
+3638	Tarih aralığını seçin.
+3639	Tarih aralığını seçin.
+3640	Yeni fişler otomatik gönderilir.
+3641	Yeni fişler otomatik gönderilir.
+3642	Önce bağlantıyı ve vergi türünü kontrol edin.
+3643	Önce bağlantıyı ve vergi türünü kontrol edin.
+3644	E-kassa: mali fiş kaydedildi.
+3645	E-kassa: mali fiş kaydedildi.
+3646	İşletmeler
+3647	Aynı işletme hesabındaki şubeleri internet üzerinden yönetin.
+3648	Aynı işletme hesabındaki şubeleri internet üzerinden yönetin.
+3649	İşletmeyi yönet
+3650	İşletmeyi yönet
+3651	Çevrimiçi
+3652	Çevrimiçi
+3653	Çevrimdışı — son bilgi
+3654	Çevrimdışı — son bilgi
+3655	Bu kasa
+3656	Bu kasa
+3657	POS uygulamasını güncelleyin
+3658	POS uygulamasını güncelleyin
+3659	İşletmelere dön
+3660	İşletmelere dön
+3661	Seçilen işletmeyi yönetiyorsunuz. Değişiklikler bu işletmeye uygulanır.
+3662	Seçilen işletmeyi yönetiyorsunuz. Değişiklikler bu işletmeye uygulanır.
+3663	Raporu yenile
+3664	Raporu yenile
+3665	İade sonrası satış
+3666	İade sonrası satış
+3667	Satış − giderler
+3668	Satış − giderler
+3669	Maliyet düşülmemiştir; net kâr değildir.
+3670	Maliyet düşülmemiştir; net kâr değildir.
+3671	Henüz şube bağlanmadı. Diğer POS aynı işletme hesabına bağlı olmalı.
+3672	Henüz şube bağlanmadı. Diğer POS aynı işletme hesabına bağlı olmalı.
+3673	İşlem sürüyor…
+3674	İşlem sürüyor…
+3675	Önce işlemin tamamlanmasını bekleyin.
+3676	Önce işlemin tamamlanmasını bekleyin.
+3677	Son bağlantı: 
+3678	Son bağlantı: 
+3679	Şubedeki POS açık ve internete bağlı olmalı.
+3680	Şubedeki POS açık ve internete bağlı olmalı.
+3681	Yeni işletme
+3682	Yeni işletme
+3683	İşletmeye bağla
+3684	İşletmeye bağla
+3685	İşletmeden ayır
+3686	İşletmeden ayır
+3687	Kasa adını düzenle
+3688	Kasa adını düzenle
+3689	Henüz kasa bağlı değil
+3690	kasa
+3691	kasa
+3692	İşletmeye bağlı değil
+3693	İşletmeye bağlı değil
+3694	İşletme listeden kaldırılır. Geçmiş kayıtlar korunur. Önce bağlı kasaları başka işletmeye taşıyın.
+3695	İşletme listeden kaldırılır. Geçmiş kayıtlar korunur. Önce bağlı kasaları başka işletmeye taşıyın.
+3696	Kasa işletmeden ayrılır. Uygulama, lisans ve satış geçmişi silinmez.
+3697	Kasa işletmeden ayrılır. Uygulama, lisans ve satış geçmişi silinmez.
+3698	Aynı işletmedeki kasalarda aynı adı seçin. Önceki stok yeniden hesaplanmaz; miktarları kontrol edin.
+3699	Aynı işletmedeki kasalarda aynı adı seçin. Önceki stok yeniden hesaplanmaz; miktarları kontrol edin.
+3700	Hangi işletmede çalışıyorsunuz?
+3701	Hangi işletmede çalışıyorsunuz?
+3702	Bu giriş için işletmenizi onaylayın. Yeni işletme yalnız İşletmeler bölümünden oluşturulur.
+3703	Bu giriş için işletmenizi onaylayın. Yeni işletme yalnız İşletmeler bölümünden oluşturulur.
+3704	Devam et
+3705	Devam et
+3706	İşletmelere git
+3707	İşletmelere git
+3708	İşletmeler yükleniyor…
+3709	İşletmeler yükleniyor…
+3710	İşletme yok. Yönetici İşletmeler bölümünde oluşturup bu kasaya bağlamalıdır.
+3711	İşletme yok. Yönetici İşletmeler bölümünde oluşturup bu kasaya bağlamalıdır.
+3712	İşletme listesi alınamadı. Yerel atama değişmez.
+3713	İşletme listesi alınamadı. Yerel atama değişmez.
+3714	Yerel devam et
+3715	Yerel devam et
+3716	İşletme değişikliği eski stoku taşımaz. Seçilen adı kontrol edin.
+3717	İşletme değişikliği eski stoku taşımaz. Seçilen adı kontrol edin.
+3718	Ürün sayfaları
+3719	İlk sayfa
+3720	Öncesi
+3721	Sonraki
+3722	Son sayfa
+3723	Ürün sayfaları
+3724	İlk sayfa
+3725	Öncesi
+3726	Sonraki
+3727	Son sayfa
+3728	QR ödemesi kontrol edilemedi.
+3729	Misafir masadaki QR ile ödüyor
+3730	QR ödeme açıkken hesap değiştirilemez. Misafir ödemeyecekse durdurun.
+3731	QR ile ödendi
+3732	QR menü yayınlanmış olmalı: misafir masadaki QR kodu okutur ve «Hesabı ödə» düğmesine basar. Denemek için masada 1 ₼'lik hesap açın ve kendiniz ödeyin.
+3733	Kaç adet iptal edilsin?
+3734	adet iptal edilecek
+3735	Mutfağa gönderildi
+3736	Masada kalacak
+3737	Mutfakta iptal fişi yazdırılacak: mutfak bu ürünü hazırlamayacak.
+3738	Gecikti
+3739	Ürün bitti
+3740	Ses açık
+3741	Ses kapalı
+3742	Fiş çıktığında yazıcı sesli uyarı verir. Yazıcının kendi buzzer’ı olmalıdır.
+3743	Mutfağa gönderilecek yeni ürün yok
+3744	Adını değiştir
+3745	Ekstranın adı
+3746	Grubun adı
+3747	Garsondan yeni sipariş
+3748	Kasada onaylayıp mutfağa gönderin
+3749	Masaya git
+3750	Alınan tutar şablonu (₼)
+3751	Alınan tutar şablonları
+3752	Silmek için basılı tutun
+3753	şablonu silindi
+3754	Şablon ekle

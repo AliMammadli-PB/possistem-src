@@ -1,0 +1,599 @@
+0	tanlandi
+1	+ Ombordan qo‘shish
+2	+ Menyu yaratish
+3	+ Yangi buyurtma
+4	+ Ichki toifa
+5	0 = avtomatik (ustunlar bo‘yicha)
+6	0 = avtomatik. Aniq chop etish kengligi va DPI printer xususiyatlarida.
+7	0 = avtomatik; o‘qish uchun 26–32
+8	1. Printer qayerda ishlatilishini tanlang, so‘ng qidiring
+10	4 xonali kod
+11	: yangi ichki toifa
+12	Yangi yangilanish bor — Sozlamalarni oching
+13	Sabab kerak
+14	Kirishdan oldin amaldagi litsenziya kerak. Email hisobingizda sinov muddati bor; faollashtirish/API kaliti sinov oxirini kalit muddati bilan almashtiradi.
+15	Qabul qilindi
+16	Kirish
+17	Kirish ruxsati kerak
+18	Hisob va ma’lumotlar
+19	Hisob va restoran ma’lumotlari
+20	Hisob vaqtincha bloklandi
+21	Amal
+22	Amal bajarilmadi
+23	Amallar
+24	Faollashtirish
+25	Ushbu terminalni faollashtirish
+26	Faollashtirish kaliti
+27	Faollashtirish kaliti kerak
+28	Faol
+29	Faol xodimlar
+30	Qo‘shish
+31	Zal qo‘shish
+32	Kamida bitta to‘lov usulini qo‘shing
+33	Qavatlar va stollarni qo‘shing, nomini o‘zgartiring yoki o‘chiring.
+34	Taom va ichimliklar qo‘shing, narxlarni o‘zgartiring va variantlarni bog‘lang.
+35	Guruh qo‘shish
+36	Variant qo‘shish
+37	Ofitsiantlarni qo‘shing yoki olib tashlang. Ma’lumotlar shu kompyuterning mahalliy bazasida qoladi.
+38	Xodim qo‘shish
+39	Stol qo‘shish
+40	To‘lov usulini qo‘shish
+41	Qo‘shimcha depozit
+42	Manzil
+43	Tuzatish
+44	Admin
+45	Admin PIN
+46	Admin ismi (xabar sarlavhasi)
+47	Boshqaruv
+48	Administrator
+49	Qo‘shimcha (qo‘lda manzil)
+50	Ogohlantirishlar: kassa oflayn bo‘lganda xabar bering
+51	Barcha amallar
+52	Barcha zallar
+53	Barcha filiallar
+54	Barcha kassalar
+55	Barcha turlar
+56	Ruxsat etilgan raqamlar
+57	Summa
+58	Summa (₼)
+59	Summa kerak
+60	Faollashtirish kaliti sinov muddatini kalit muddati bilan almashtiradi.
+61	Boshlanishdan oldingi tugash tunni qamraydi (masalan, 22:00 – 02:00).
+62	Operator qo‘shildi.
+63	Dastur tili, ekran va sensor
+64	Dastur xizmati
+65	Chegirmani qo‘llash
+66	O‘lchamni qo‘llash
+67	Tasdiqlandi
+68	Zal nomi
+69	Zallar / qavatlar
+70	Botdan raqamlarni so‘rang
+71	Terminaldan so‘rash
+72	Yordamchi
+73	Audit
+74	Audit jurnali
+75	Avto
+76	Bo‘sh
+77	Mavjud qoldiq
+78	Bo‘sh stol
+79	O‘rtacha chek
+80	Orqaga
+81	Boshqaruvga qaytish
+82	Server mavjud emas — avtomatik tiklanish kutilmoqda
+83	Zaxira nusxa
+84	Nusxa yaratildi
+85	Zaxira nusxalar
+86	Bankka topshirish
+87	Hisob berildi
+88	Hisob chop etildi
+89	Hisob bo‘lindi
+90	To‘siqlar
+91	Filial manzili
+92	Filial kodi
+93	Filial nomi
+94	Filial telefoni
+95	Berish
+96	Ish kuni
+97	Ish kuni yopildi; Z chek yuborildi, ma’lumotlar saqlandi
+98	Soatlar bo‘yicha
+99	CSV fayl saqlandi
+100	Hisoblash
+101	Bekor qilish
+102	Karta
+103	Bugun karta orqali tushum
+104	Ehtiyot bo‘ling: shu bilan narxlarni WhatsApp orqali o‘zgartirish mumkin. Har o‘zgarish kod so‘raydi va narxlar tarixiga yoziladi.
+105	Savat
+106	Savat bo‘sh
+107	Naqd
+108	Kassa hisoblari
+109	Sotuvdan tashqari kiritilgan naqd.
+110	Egasidan naqd
+111	Kirim
+112	Pul harakati
+113	Chiqim
+114	Naqd qaytarishlar
+115	Naqd sotuvlar
+116	Olingan naqd, xarajat emas.
+117	Kassa, hujjatlar va hisobotlar
+118	Kassir
+119	Kassir chegirmasi
+120	Toifalar
+121	O‘zgartirish
+122	Joyini o‘zgartirish
+123	Holatini o‘zgartirish
+124	Stolni almashtirish
+125	Ekran va tilni o‘zgartirish
+126	O‘zgarishlar: narx va tugaganlik
+127	Yangi versiyani tekshirib o‘rnatish
+128	Yangilanishlarni tekshirish
+129	Kalitni tekshirish
+130	Chop etish sozlamalarini tekshiring
+131	Miqdorni tekshiring. Isrof qoldiqdan oshmasligi kerak.
+132	Qurilmalar tekshirilmoqda…
+133	Yangilanishlar qidirilmoqda…
+134	Tanlash
+135	Hisobni tanlang
+136	Smenani boshlash uchun profilingizni tanlang.
+137	Chegirmani olib tashlash
+138	Qidiruvni tozalash
+139	Yopish
+140	Z ni yopish
+141	Buyurtmani yopish
+142	Ish kunini yopadi va tortmani nolga tushiradi. To‘liq X/Z nusxalari mahalliy bazada qoladi.
+143	Kunni yopadi; tarix bazada qoladi
+144	Yig‘ish
+145	Ustunlar
+146	Ixcham
+147	Tasdiqlash
+148	Printerni ulang va vazifasini tanlang
+149	Qurilmalarni ulang
+150	Ulanish xatosi
+151	Fleshkaga nusxalandi:
+152	Fleshkaga nusxalash
+153	Printerlar ro‘yxatini o‘qib bo‘lmadi
+154	Soni
+155	Mehmonlar
+156	Nusxa yaratish
+157	Aksiya yaratish
+158	Valyuta
+159	Joriy qoldiq
+160	Ochiq stollarning joriy jami
+161	Joriy versiya: {version}
+162	O‘z o‘lchami
+163	O‘z o‘lchami (mm)
+164	Mehmon hisobi
+165	Hisob chop etildi; buyurtma ochiq qoladi
+166	Mijoz emaili
+167	Kundalik boshqaruv
+168	Kundalik ish va dastur sozlamalari
+169	Xavfli hudud
+170	Panel
+171	Baza nolga tushirildi — dasturni qayta ishga tushiring
+172	Sana
+173	Sana / vaqt
+174	Kunlik sotuv
+175	Qarz to‘lovi
+176	Rad etildi
+177	O‘chirish
+178	Obyektni o‘chirish
+179	Obyekt o‘chirilsinmi? Avval bog‘liq kassalar va qoldiqni ko‘chiring. Tarix saqlanadi.
+180	Tanlanganlarni o‘chirish
+181	Kassa o‘chirilsinmi? Avval smenani yoping va qoldiqni o‘tkazing. Tarix saqlanadi.
+182	Bu zal o‘chirilsinmi? Uning stollari ham arxivlanadi.
+183	Bu toifa o‘chirilsinmi?
+184	Bu obyekt o‘chirilsinmi? Tarix saqlanadi. Avval bog‘liq kassalar va qoldiqni ko‘chiring.
+185	Bu mahsulot o‘chirilsinmi?
+186	Bu stol o‘chirilsinmi?
+187	O‘chirildi
+188	Yetkazib berish
+189	Depozit
+190	Depozit nol yoki undan ko‘p bo‘lishi kerak
+191	Depozit yangilandi
+192	Muammoni tasvirlang — possistem qo‘llab-quvvatlash xizmati javob beradi. Kassa holati avtomatik yuboriladi.
+193	Batafsil
+194	Ushbu kassaning qurilma va tizim sozlamalari — katalog, xodimlar va hisobotlar Admin bo‘limida.
+195	Qurilma, xavfsizlik va sozlamalar
+196	Topilgan qurilmalar
+197	Diagnostika
+198	Chegirma
+199	Chegirma qo‘llandi
+200	Chegirma olib tashlandi
+201	Ekran va til
+202	Ekran va til
+203	Ekran sozlamalari qo‘llandi
+204	Ekran o‘lchami
+205	Hujjatni tuzatish
+206	Tayyor
+207	CSV yuklab olish
+208	Yuklab olib ochish
+209	Yangilanish yuklanmoqda
+210	Yuklanmoqda… {percent}%
+211	Qoralama
+212	Tortma
+213	To‘lanadigan
+214	E-kassa va bonus
+215	Har bir hisobning o‘z stollari, narxlari va X/Z hisobotlari bor. Boshqa restoran sifatida kirishdan oldin shu yerdan chiqing.
+216	Tahrirlash
+217	Toifalarni tahrirlash
+218	Obyektni tahrirlash
+219	Mahsulotni tahrirlash
+220	Zalni tahrirlash
+221	Email
+222	Xodim
+223	Har bir qatorga mahsulot, to‘g‘ri miqdor va narx kiriting
+224	Sababni kiriting
+225	To‘g‘ri musbat summa kiriting
+226	To‘g‘ri manzil kiriting
+227	Telefonni mamlakat kodi bilan kiriting
+228	PIN kiriting
+229	Shaxsiy PIN kiriting.
+230	Obyekt
+231	Xato
+232	Kerakli har bir bo‘lim bir teginishda.
+233	Mehmonlaringiz uchun hammasi
+234	Bu nusxadan keyin yozilgan hamma narsa o‘chiriladi.
+235	Misol: 994501234567 — boshida nol va + belgisiz
+236	Kutilgan naqd
+237	Xarajat
+238	Muddati o‘tgan
+239	Muddati
+240	.cposreq eksport
+241	CSV eksport
+242	Boshqaruv paneli uchun .cposreq so‘rovini eksport qiling, so‘ng imzolangan .cposlic faylini import qiling.
+243	Kamroq ustun = kattaroq harf (80 mm uchun 40 tavsiya etiladi)
+244	Kamroq ustun = kattaroq harf. 80 mm uchun 40 tavsiya etiladi.
+245	Raqamlar: stollar, sotuv, holat, mahsulot qidirish
+246	Fayl saqlandi
+247	Fayl saqlandi:
+248	Moliya
+249	Moliya va hisobotlar
+250	Bo‘limni topish
+251	Bo‘limni topish…
+252	Printerni topish
+253	Printerni avtomatik topish
+254	Zal rejasi
+255	Shrift balandligi (px)
+256	Shrift kengligi (px)
+257	Bo‘sh
+258	Dan
+259	To‘liq tafsilot
+260	To‘liq ism
+261	To‘liq ekran
+262	Sovg‘a aksiyalari
+263	Sovg‘alar
+264	Egasiga berildi
+265	Stollarga o‘tish
+266	Imtiyozli davr
+267	Yalpi sotuv
+268	Mehmon stolda
+269	Mehmonlarga xizmat
+270	Mehmonlar
+271	Holatni tekshirish
+272	Balandlik (px)
+273	Yordam
+274	Foto {count} ta mahsulotda yashirildi
+275	Yashirish
+276	Barcha fotolarni yashirish
+277	Fotoni yashirish
+278	To‘xtatib turish
+279	Soat
+280	Necha qismga?
+281	Bot javob bermasa, shu yerdan boshlang.
+282	Tanlangan printer javob bermasa, tizim boshqa qurilmalarni sinaydi. Printer boshqa USB portga o‘tsa ham cheklar chop etiladi.
+283	.cposlic import
+284	Nofaol
+285	PIN noto‘g‘ri
+286	O‘rnatish
+287	O‘rnatilgan versiya
+288	Integratsiyalar
+289	Oraliq chek: naqd / karta / jami (tortma nolga tushmaydi)
+290	Oxirgi Z dan beri oraliq hisobot. Naqd, karta va jamini chop etadi. Tortmani nolga tushirmaydi.
+291	Email yoki parol noto‘g‘ri
+292	Ombor va xaridlar
+293	Ombor ma’lumotlarini yuklab bo‘lmadi
+294	Mahsulot yaratildi, lekin id yo‘q
+295	Mahsulotlar ko‘chirildi
+296	Turi
+297	Oshxona
+298	Oshxona ekrani
+299	Til
+300	Til va ekran
+301	Oxirgi 14 kun
+302	Oxirgi kiruvchi xabar
+303	Oxirgi chiquvchi xabar
+304	Joylashtirish rejimi
+305	Botga buyruqlarga javob berishga ruxsat berish
+306	Litsenziya
+307	Litsenziya ID
+308	Litsenziya faollashtirildi
+309	Menyuga bog‘lash
+310	Menyuga bog‘landi
+311	Faol
+312	Jonli yordam
+313	Fayldan yuklash (fleshka)
+314	Ma’lumotlar yuklanmoqda…
+315	Yuklanmoqda…
+316	Mahalliy va xavfsiz POS kirishi
+317	Obyektlar
+318	Logotip, QR va qog‘oz
+319	Logotip, QR, sarlavha va qog‘oz ko‘rinishi
+320	Jurnallar va POS xizmati
+321	BOSHQARUV
+322	Jamoa, lavozimlar va kirish huquqlarini boshqaring.
+323	Boshqaruv
+324	Boshqaruv va hisobot sahifalari
+325	Boshqaruv bo‘limlari
+326	Menejer
+327	Menejer / admin PIN
+328	Menejer PIN
+329	Tasdiqlangan deb belgilash
+330	Rad etilgan deb belgilash
+331	Menyu
+332	Menyu va ombor
+333	Menyu va stol kodlari
+334	Menyu tarkibi
+335	Menyu, stol kodlari va 3D modellar
+336	Menyu, jamoa va kundalik ish
+337	Birlashtirish
+338	Stollarni birlashtirish
+339	Xabar shabloni
+340	Min. buyurtma
+341	Aralash to‘lov
+342	Variant nomi
+343	Variantlar
+344	Kirim
+345	Pul harakati
+346	Chiqim
+347	Tanlangan soatlar orasida olingan pul, to‘lov vaqti bo‘yicha.
+348	Monitor: {width}×{height}
+349	Boshqa amallar
+350	Ertalabki mayda pul
+351	Ko‘chirish
+352	Pastga
+353	Mahsulotlarni ko‘chirish
+354	Tanlanganlarni ko‘chirish
+355	Tanlanganlarni ko‘chirish →
+356	Yuqoriga
+357	Ko‘chirildi
+358	Harakatlar
+359	Nomi
+360	Nomi kerak
+361	Tekshiruv kerak
+362	Sof sotuv
+363	Yangi toifa
+364	Yangi yetkazib berish
+365	Yangi variantlar guruhi
+366	Yangi harakat
+367	Yangi mahsulot
+368	Yangi xarid
+369	Yangi bron
+370	Yangi qatorlarga nom, miqdor va narx kerak
+371	Yangi yetkazib beruvchi
+372	Yangi jami
+373	Yangi jami allaqachon to‘langandan kam bo‘lmasligi kerak
+374	Yo‘q
+375	Hali hisoblar yo‘q. «Yangi hisob» orqali kassa, bank yoki xazina yarating.
+376	Faol xodim yo‘q
+377	Faol buyurtma yo‘q
+378	Zallar topilmadi
+379	Nusxalar yo‘q
+380	Aksiyalar yo‘q
+381	Qurilma topilmadi — kabel, drayver va tarmoqni tekshiring
+382	Yozuvlar yo‘q
+383	Obyektsiz
+384	Mos bo‘lim yo‘q. Boshqa so‘zni sinab ko‘ring.
+385	Hali xabarlar yo‘q. Muammoni tasvirlang.
+386	Harakat yo‘q
+387	Bu davrda harakat yo‘q
+388	Ochiq ish kuni yo‘q
+389	Ochiq buyurtma yo‘q
+390	Ombor mahsulotlarini yaratishga ruxsat yo‘q
+391	Retseptlarni tahrirlashga ruxsat yo‘q
+392	Hech bir printer qog‘oz chiqarmadi — USB kabelini, quvvatni va tarmoq printeri shu tarmoqdami tekshiring
+393	Printer tanlanmagan
+394	Mahsulotlar yo‘q
+395	Javob yo‘q
+396	Natija yo‘q
+397	Hali sotuv yo‘q. Smenani zal rejasidan boshlang.
+398	Bo‘limlar topilmadi
+399	Bu hisobga bo‘limlar biriktirilmagan.
+400	Bu amal uchun mos stol yo‘q
+401	Bu zalda stol yo‘q
+402	Hal qilinmagan to‘lovlar yo‘q
+403	Oddiy
+404	Z ga tayyor emas
+405	Hali ishlatilmagan
+406	Izoh
+407	Izoh / hujjat
+408	Ko‘chiradigan narsa yo‘q
+409	Band
+410	Oflayn faollashtirish
+411	Birinchi ishga tushirishda superadmin bergan email va parolni kiriting. Bu litsenziyani faollashtiradi.
+412	Telefonda: WhatsApp → Bog‘langan qurilmalar → Qurilmani bog‘lash
+413	Botga faqat shu raqamlar buyruq bera oladi. Boshqalarga javob berilmaydi, sizga esa xabar keladi. Kiritilgan raqam Saqlash orqali ham qo‘shiladi.
+414	Ochiq
+415	Ochiq hisob
+416	Jurnallarni ochish
+417	Jurnallarni oching yoki kerak bo‘lsa POS xizmatini qayta ishga tushiring.
+418	Buyurtmani ochish
+419	Ochiq buyurtmalar
+420	Qismni ochish
+421	Kassalarni ochish
+422	O‘tkazmani ochish
+423	Boshlang‘ich qoldiq
+424	Ish vaqti
+425	Variantlar
+426	Buyurtma
+427	Buyurtma berilmoqda
+428	Boshqa
+429	Boshqa tillar / tafsilotlar
+430	PIN
+431	PIN (4 raqam)
+432	PIN kod
+433	PIN kerak
+434	Sahifa
+435	To‘landi
+436	To‘langan buyurtmalar
+437	Qog‘oz chiqdi
+438	Qog‘oz 40–120 mm bo‘lishi kerak; DPI va ustunlarni tekshiring
+439	Qog‘oz o‘lchami
+440	Qog‘oz kengligi
+441	Qog‘oz kengligi (mm)
+442	Parol
+443	To‘lash
+444	Aralash to‘lash
+445	Hozir to‘lash
+446	Shu qismni to‘lash
+447	To‘lov
+448	To‘lov hujjatlari
+449	To‘lov usullari
+450	To‘lov ekranini ochib bo‘lmadi
+451	Odamlar va xizmat
+452	Davr oxiri
+453	Davr boshi
+454	Davr hisoboti printerga yuborildi
+455	Telefon
+456	Foto yashirildi — kartada matn
+457	Foto yana ko‘rsatildi
+458	Kichik monitorlar uchun oyna o‘lchami va masshtabni tanlang
+459	Kuting va qayta urinib ko‘ring
+460	Chek printerini USB orqali ulang va shu yerni bosing — modelni bilish shart emas. Har topilgan qurilma qisqa sinov chop etadi va qog‘oz chiqargani tanlanadi.
+461	Tayyorlanmoqda
+462	Oldindan ko‘rish masshtabi
+463	Narx
+464	Narx kerak
+465	Chop etish
+466	Chekni chop etish
+467	Chop etish kengligi (nuqtalar)
+468	Chop etish kengligi va ustunlar qog‘ozga sig‘maydi
+469	Chop etildi
+470	Printer
+471	Tanlangan printer: {name}
+472	Printer sozlamasi
+473	Printer sozlamalari saqlandi
+474	Printerni ulash
+475	Printer manzili saqlandi
+476	Printerlar
+477	Hisob chop etilmoqda…
+478	Chek chop etilmoqda…
+479	Joriy hisobni chop etadi; stol va buyurtma ochiq qoladi
+480	Mahsulotlar
+481	Mahsulotlar, xaridlar va hamkorlar
+482	Mahsulotlar, retseptlar va qoldiq
+483	Xarid va sotuv
+484	QR buyurtmalar
+485	QR buyurtmalar va 3D
+486	QR tayyor — telefon bilan skanerlang
+487	Soni
+488	Navbatda
+489	RESET
+490	Rastr
+491	Tayyor
+492	Z ga tayyor
+493	Sabab
+494	Sabab kerak
+495	Chek
+496	Chek zichligi
+497	Chek sarlavhasi va hisob
+498	Chek logotipi, qog‘oz va QR
+499	Chekni oldindan ko‘rish
+500	Chek chop etilmadi — printerni tekshiring
+501	Chek chop etildi
+502	Chek printeri
+503	Chek printeri va qog‘oz
+504	Chek sozlamalari
+505	Chop etiladigan chek
+506	To‘lovdan keyin cheklar ESC/POS orqali avtomatik chop etiladi
+507	Oxirgi buyruqlar
+508	Qabul qiluvchi telefoni (mamlakat kodi bilan)
+509	Solishtirish
+510	Solishtirish
+511	Animatsiyani kamaytirish
+512	Ro‘yxatni yangilash
+513	Qaytarish
+514	Qaytariladigan summa
+515	Qaytarildi
+516	Qaytarishlar
+517	Meni eslab qol
+518	Olib tashlash
+519	Raqamni olib tashlash
+520	{name} olib tashlansinmi?
+521	Nomini o‘zgartirish
+522	Toifa nomini o‘zgartirish
+523	Chop etish rejimi
+524	Hisobotlar
+525	Hisobotlar: X hisobot, Z hisobot (Z kod so‘raydi)
+526	So‘rov eksport qilindi
+527	Majburiy
+528	Bron qilingan
+529	Butun bazani nolga tushirish
+530	Ish ma’lumotlarini nolga tushiradi. Qaytarib bo‘lmaydi.
+531	Qayta ishga tushirish va o‘rnatish
+532	Yadroni qayta ishga tushirish
+533	Restoran
+534	Restoran POS
+535	Restoran hisobi
+536	Restoran ma’lumotlari
+537	Restoran ma’lumotlari saqlandi
+538	Restoran nomi
+539	Restoran nomi bo‘sh bo‘lmasligi kerak
+540	Restoran kirishi
+541	Restoran, printerlar va qurilmalar
+542	Tiklash
+543	Tiklash tugadi — dasturni qayta ishga tushiring
+544	Nusxadan tiklash
+545	Qayta urinish
+546	Qayta urinib ko‘ring yoki boshqaruvga qayting. Takrorlansa, Diagnostika jurnalini yordam xizmatiga yuboring.
+547	Qaytarishlar
+548	Daromad, to‘lovlar va nazorat
+549	Restoranni oson boshqaring
+550	QIDIRUV NATIJALARI
+551	BO‘LIMLAR
+552	TANLANGAN BO‘LIM
+553	Maosh
+554	Sotuvdan tushum
+555	Bugungi sotuvdan tushum
+556	Sotuvlar, qaytarishlar, o‘tkazmalar, maoshlar va boshqa kirim-chiqimlar.
+557	Namuna buyurtma · qulay ko‘rinish
+558	Saqlash
+559	WhatsApp sozlamalarini saqlash
+560	Depozitni saqlash
+561	Chop etish sozlamalarini saqlash
+562	Saqlandi, lekin ro‘yxat yangilanmadi
+563	Saqlanmoqda…
+564	Avval QR ni skanerlang — bog‘lanmasdan hech narsa yuborilmaydi
+565	QR ni telefoningiz bilan skanerlang — bot ishga tushadi va X/Z hisobotlari WhatsApp-ga avtomatik yuboriladi. Har bir restoran bu yerda o‘z raqamini bog‘laydi.
+566	Sxemalar: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Ekran masshtabi
+568	Qidirish
+569	Qayta qidirish
+570	Chop etishda avtomatik qidirish
+571	Qidiruv: izoh, tur yoki xodim
+572	Qidiruv natijalari
+573	Qidirilmoqda…
+574	O‘rinlar
+575	Bo‘limlar
+576	Tanlash
+577	Toifani tanlang
+578	Hammasini tanlash
+579	Avval zalni tanlang
+580	Stollarni qayta joylash uchun zalni tanlang.
+581	Kamida bitta mahsulotni tanlang
+582	Xodimni tanlang
+583	Maqsadli stolni tanlang
+584	Tanlangan davr
+585	Yuborish
+586	X/Z hisobotlarida WhatsApp yuborish
+587	Sinov xabarini yuborish
+588	Oshxonaga yuborish
+589	Yuborilmoqda…
+590	Yuborildi
+591	Server bazasi
+592	Xizmat
+593	Sozlamalar
+594	Sozlamalar bo‘limi
+595	Smena · X/Z
+596	WhatsApp QR ni ko‘rsatish
+597	Yangi QR ko‘rsatish (boshqa raqam)
+598	Hammasini ko‘rsatish
+599	Fotoni ko‘rsatish

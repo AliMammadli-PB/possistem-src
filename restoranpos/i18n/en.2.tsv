@@ -1,0 +1,399 @@
+1200	The image could not be read
+1201	Most of the image is black. Choose a logo with a white or transparent background.
+1202	Appearance
+1203	Appearance
+1204	Select visible
+1205	Register the shown result (callback) address in the Epoint dashboard. The bank sends the payment result to this address.
+1206	Expected items
+1207	Expected profit
+1208	Expected profit (₼)
+1209	Expected:
+1210	Please wait…
+1211	Day opening, closing and Z report
+1212	The day is not ready to close yet. Check again.
+1213	Take the end-of-day report
+1214	Reconcile the till at end of day
+1215	Take an interim report during the day
+1216	Key figures of the day
+1217	Key figures of the day
+1218	Revenue and sales figures
+1219	Attendance log
+1220	Did not come
+1221	Receive incoming goods into stock
+1222	Open the HTML file in a browser and choose Print / PDF. Place the cards on their tables.
+1223	All
+1224	All arrived
+1225	All in stock
+1226	From which till / treasury
+1227	Paid from which till / treasury
+1228	Paid from which till
+1229	To which till / treasury
+1230	Inside which category
+1231	Works at which location
+1232	Which printer should print it
+1233	From which payment
+1234	No — try the next one
+1235	Choose a ready image (optional)
+1236	Ready cover images
+1237	Search ready products
+1238	Ready recipe
+1239	Enter a valid number of portions for the ready recipe
+1240	Ready cover images
+1241	Choose a ready image (optional)
+1242	Running now
+1243	Ready
+1244	See orders being prepared
+1245	No QR orders yet.
+1246	The bill has changed.
+1247	The bill has changed. The test receipt was not sent.
+1248	Discount on the bill by percent or amount
+1249	Export report data as a file.
+1250	Export the report
+1251	See payments taken on the bill
+1252	Settle
+1253	Move the bill to another table
+1254	Split the bill into several payments
+1255	Split the bill
+1256	Staff and access rights
+1257	Staff shifts and attendance.
+1258	No printer was found. Check the cable or type the address.
+1259	Confirm the gift
+1260	Target stock
+1261	No purchase invoices yet
+1262	No purchases yet
+1263	No categories yet. Start with "+ Category".
+1264	No items yet — "+ New item" or Excel import
+1265	No products added yet
+1266	No returns yet
+1267	Enter both below and press «Save».
+1268	Give each product a different size.
+1269	Average cost, updated with every receipt
+1270	Movements could not be loaded
+1271	The costing has changed. I did not overwrite someone else’s changes. Reopen it.
+1272	Costing view
+1273	With costing
+1274	No costing
+1275	Without costing
+1276	Campaigns and gifts
+1277	Campaigns and gifts
+1278	Set up and change campaigns
+1279	Cover address (optional)
+1280	Cover image
+1281	Closed
+1282	Card payments go to the bank (if a location is chosen, only from that location’s tills).
+1283	The card version could not be read. Choose the product again.
+1284	Expenses paid from the till.
+1285	Cashier changed the total
+1286	Till / treasury
+1287	The till is not open
+1288	Till transfer
+1289	Till cash in and cash out
+1290	Till details are added automatically.
+1291	No till information
+1292	The till is not recognized by the server. Activate it first.
+1293	No till assigned
+1294	Till reconciliation
+1295	Create tills and locations, transfer between tills
+1296	Till status could not be read. Update the POS.
+1297	Till status was not checked
+1298	Till created
+1299	Checking the till
+1300	Till operations
+1301	Paid at the till
+1302	From the till / separately
+1303	Expenses paid from the till — groceries, utilities, etc.
+1304	Tills and money movements
+1305	Tills, treasury and bank — balances, daily sales and transfers.
+1306	Into tills
+1307	Go to tills
+1308	Check the tills and the amount.
+1309	Open the till
+1310	Edit the till
+1311	Type the till name
+1312	Ask the manager to open the till.
+1313	Not linked to a till
+1314	Till cash in/out and drawer
+1315	Cashier changed the total
+1316	Import/export the catalog
+1317	The category no longer exists.
+1318	Change categories, products and prices
+1319	Change the category
+1320	No category
+1321	Item without category
+1322	How many to void? 1–
+1323	Paper and print layout
+1324	Kebab, grill
+1325	Side margin
+1326	Quality
+1327	Quality problem
+1328	Closed by
+1329	Returned by
+1330	Who pays
+1331	History of who did what
+1332	From the computer
+1333	Adapt to the computer’s network
+1334	The check could not finish.
+1335	Not copied. You can select the text and copy it with Ctrl+C.
+1336	Usage rights
+1337	Usage permission confirmed
+1338	Usage permission confirmed.
+1339	Courier payment
+1340	The courier report is not available in this app.
+1341	Couriers do not sign in to the till: no PIN needed, they are chosen on the delivery order. List: Management → Delivery.
+1342	Assign a courier
+1343	The courier slip was not printed:
+1344	Courier payment
+1345	Courier added
+1346	Courier added. You can choose them in Delivery.
+1347	With the courier
+1348	Received from the courier
+1349	Payment from the courier —
+1350	Choose the courier
+1351	Couriers
+1352	With couriers (unpaid)
+1353	No unpaid invoices with couriers
+1354	Give to the courier and close
+1355	Give to the courier and go to payment
+1356	Give to the courier — #
+1358	Given to the courier —
+1359	Given to the courier — now take the payment
+1360	With the courier
+1361	Old deposit surcharge
+1362	Assistant:
+1363	Transfer invoices
+1364	Hide transfer invoices
+1365	Street, building, flat
+1366	Short description
+1367	Amber
+1368	Side margin
+1369	Shortage / surplus
+1370	Cashback / bonus
+1371	Search the LAN again
+1372	The link could not be copied.
+1373	The license has not been extended yet — contact your partner or POSSISTEM
+1374	License details
+1375	Logo address (optional)
+1376	The logo is too large
+1377	Logo, QR and paper settings in one place. The preview shows a sample order; it does not print.
+1378	The local chat was not saved.
+1379	The logo was not saved
+1380	Logo saved
+1381	The logo is too large
+1382	Logo address (optional)
+1383	Logo, QR and paper settings in one place. The preview shows a sample order; it is not sent to print.
+1384	Voided
+1385	Voided
+1386	Voided ·
+1387	Voiding…
+1388	Void reason
+1389	Void time
+1390	Confirm the void
+1391	Payroll fund
+1392	Set salaries, pay advances and salaries
+1393	Salary payments
+1394	Salaries
+1395	Enter a valid salary
+1396	Enter a valid salary
+1397	The item was not added to the menu
+1398	Goods received
+1399	Goods receipt
+1400	The goods receipt plan is not valid.
+1401	A goods receipt line is not valid.
+1402	The goods receipt was not printed — the receipt itself is recorded
+1403	Number of items
+1404	Item not found
+1405	The item was not created
+1406	Items could not be loaded
+1407	Link it from the Items section
+1408	Item and ingredient cards
+1409	Move an item from one store to another
+1410	Change the item
+1411	Item name
+1412	Type the item name
+1413	Table / branch
+1414	Table QR codes
+1415	The table name is not valid.
+1416	The table no longer exists.
+1417	The table has changed or has an open bill. Build a new plan.
+1418	Pay the table bill by QR
+1419	Table items
+1420	Table details could not be loaded.
+1421	Table details could not open.
+1422	The floor plan is not valid.
+1423	The floor plan has changed. Build a new plan.
+1424	The floor plan has changed. Check again.
+1425	You do not have permission to change the floor plan.
+1426	See table reservations
+1427	Saving the table could not be confirmed. Check the tables; it will not be retried automatically.
+1428	The table list could not be loaded.
+1429	The table operation is not valid.
+1430	Table name
+1431	Change a table’s status
+1432	Cost (with expenses)
+1433	No cost entered
+1434	Hide cost prices
+1435	Show cost prices
+1436	Cost and profit
+1437	High cost
+1438	Costing method:
+1439	The menu could not be loaded
+1440	Menu linking is not available in this app. Update the app and check again.
+1441	Menu category
+1442	Menu cost
+1443	Menu and catalog
+1444	Menu saved
+1445	The menu dish no longer exists.
+1446	Publish on the menu
+1447	Import and export the menu as CSV
+1448	Manage the menu
+1449	Fix the menu and prices
+1450	Publish the menu
+1451	Menu name
+1452	Type the menu name
+1453	Menu category
+1454	Menu price
+1455	Type the menu price
+1456	Add an item to the menu
+1457	Add to the menu
+1458	Add at least one product to the menu
+1459	Menu name
+1460	Menu price
+1461	Menu category
+1462	Menu saved
+1463	Create a menu
+1464	Open the product in the menu and choose this device as its Printer. The till receipt can come from the same device.
+1465	Menus
+1466	Menus (automatic)
+1467	Open the menu
+1468	Publish the menu
+1469	The message could not be sent
+1470	The message was not sent
+1471	Merge with an existing storekeeper
+1472	Use an existing printer
+1473	Min / target
+1474	Min order / pack
+1475	Minimum table difference
+1476	Minimum amount: if the bill is lower, the difference is added as “Left from deposit”
+1477	Minimum stock
+1478	Minimum order
+1479	Close to minimum
+1480	Below minimum
+1481	The quantity is not valid.
+1482	Quantity difference
+1483	By quantity (weight)
+1484	By quantity
+1485	Enter a valid quantity
+1486	Enter the quantity
+1487	Enter the quantity:
+1488	Kitchen print type
+1489	Kitchen — selected dishes
+1490	Kitchen — all dishes
+1491	Merge with an existing storekeeper
+1492	Use an existing printer
+1493	Duration (min)
+1494	Expired
+1495	Manager
+1496	Manager PIN
+1497	Environment
+1498	Comparison (Excel)
+1499	Customer
+1500	The guest scans the table code; the order waits for the cashier’s approval.
+1501	Customer payment
+1502	Customers
+1503	Customer
+1504	Customer debt
+1505	The customer declined
+1506	Manage customer cards
+1507	The customer will pay the courier
+1508	Customer details, debts and loyalty balances.
+1509	Create and edit customers
+1510	No customers
+1511	Customer payment
+1512	The customer has paid
+1513	Customer added
+1514	Customer, debt and points details
+1515	Customer:
+1516	Customers
+1517	View customers
+1518	Refunded to the customer
+1519	Enter a valid amount
+1520	I received the amount from the customer
+1521	Enter the amount
+1522	Cash in recorded
+1523	Product
+1524	The product no longer exists. Choose it again from the list.
+1525	Search products
+1526	The product was not moved
+1527	The product was deleted or archived.
+1528	Product list
+1529	Search product or SKU…
+1530	Sales by product
+1531	Add product
+1532	Product added
+1533	Products could not be loaded
+1534	Products, prices and categories
+1535	Product name
+1536	Define what the product is made of
+1537	The product count must be greater than 0
+1538	Data could not be loaded.
+1539	Export the data to a file
+1540	Source
+1541	Source category
+1542	Negative
+1543	Stage
+1544	For example: Soft drinks
+1545	Kitchen display
+1546	View the kitchen display
+1547	Manage the kitchen display
+1548	Kitchen print type
+1549	Kitchen — all dishes
+1550	Kitchen — selected dishes
+1551	Cash out recorded
+1552	Reopen NEWEST.
+1553	Cash
+1554	Cash + card
+1555	Cash, card and other payment types
+1556	How many to void? 1–
+1557	On credit (partner debt)
+1558	Number
+1559	Open and close shifts
+1560	Plan and change shifts
+1561	Shift lead
+1562	Shifts and attendance
+1563	Manage the shift
+1564	Sample file
+1565	Sample item
+1566	Core version
+1567	Core path
+1568	What for
+1569	Why it is returned
+1570	People
+1571	Transport
+1572	Result (callback) address
+1573	Check the result
+1574	Supervisor
+1575	Location (which store)
+1576	No location assigned
+1577	Location and salary assignment
+1578	Location created
+1579	Location, salary and store assignment
+1580	Location name
+1581	Rename the location
+1582	Type the location name
+1583	Locations and linked tills
+1584	By locations and tills
+1585	Locations, stores, tills and remote management
+1586	Location management
+1587	Waiter (serving)
+1588	By waiters
+1589	Confirm: the printer connection will be updated
+1590	They look cheaper than their cost. Enter the price in stock or on the recipe line.
+1591	Online payment is not open right now. Your current usage permission did not change with this request.
+1592	Optimal order
+1593	Average delay
+1594	Average delivery
+1595	Creating a PDF needs a newer version of Restaurant POS.
+1596	PIN keypad
+1597	Clear the PIN
+1598	The PINs do not match. Enter the new PIN again
+1599	PLU (scale code)

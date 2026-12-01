@@ -144,10 +144,20 @@ void registerAuth(const ContextPtr& ctx) {
         ctx->auditRequired("waiter.provision","user",id,Json{{"accountId",account},{"fullName",name}});
         txn.commit(); return Json{{"id",id},{"fullName",name},{"role","waiter"},{"capability",1}};
     });
+    // The staff phone ("POSSİSTEM Personal"): any active employee the owner gave a phone PIN.
+    // What they may do is still the role's permissions, checked by each handler.
+    server.registerHandler("staff.identity", [ctx](const ipc::Request&) {
+        const auto& s = ctx->requireAuth();
+        require(s.userId != "possistem-admin", "Bu hesab telefonda istifadə edilmir");
+        Json permissions = Json::array(); for (const auto& p : s.permissions) permissions.push_back(p);
+        return Json{{"id",s.userId},{"fullName",s.fullName},{"role",s.role},{"capability",2},{"permissions",permissions}};
+    });
     server.registerHandler("waiter.identity", [ctx](const ipc::Request&) {
         ctx->requirePermission("order.view"); ctx->requirePermission("order.create");
         require(ctx->session().role == "waiter", "Bu giriş yalnız aktiv ofisiant üçündür");
-        return Json{{"id",ctx->session().userId},{"fullName",ctx->session().fullName},{"capability",1}};
+        // The waiter phone shows what the owner allowed (void, transfer, bill print) and re-reads it while open.
+        Json permissions = Json::array(); for (const auto& p : ctx->session().permissions) permissions.push_back(p);
+        return Json{{"id",ctx->session().userId},{"fullName",ctx->session().fullName},{"capability",1},{"permissions",permissions}};
     });
 
 

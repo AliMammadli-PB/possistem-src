@@ -1,0 +1,3727 @@
+0	 selected
+1	+ Add from stock
+2	+ Create menu
+3	+ New order
+4	+ Sub-category
+5	0 = automatic (from columns)
+6	0 = automatic. Use your printer specifications for exact printable width and DPI.
+7	0 = automatic; 26–32 for readability
+8	1. Choose where the printer is used, then search
+9	32.00 AZN
+10	4-digit code
+11	: new sub-category
+12	A new update is available — open Settings
+13	A reason is required
+14	A valid license is required before sign-in. Your email account carries the trial window; entering an activation/API key replaces the trial end date with the key’s validity.
+15	Accepted
+16	Access
+17	Access permission required
+18	Account and details
+19	Account and restaurant details
+20	Account temporarily locked
+21	Action
+22	Action failed
+23	Actions
+24	Activate
+25	Activate this terminal
+26	Activation key
+27	Activation key is required
+28	Active
+29	Active staff
+30	Add
+31	Add area
+32	Add at least one tender
+33	Add floors and tables, rename them, or remove them.
+34	Add food and drinks, change prices, and attach modifiers.
+35	Add group
+36	Add modifier
+37	Add or remove waiters. Data stays in this computer’s local database.
+38	Add staff
+39	Add table
+40	Add tender
+41	Additional deposit
+42	Address
+43	Adjustment
+44	Admin
+45	Admin PIN
+46	Admin name (message heading)
+47	Administration
+48	Administrator
+49	Advanced (manual target)
+50	Alerts: message me when the till goes offline
+51	All actions
+52	All areas
+53	All branches
+54	All tills
+55	All types
+56	Allowed numbers
+57	Amount
+58	Amount (₼)
+59	Amount is required
+60	An activation key replaces the trial period with the key’s expiry.
+61	An end earlier than the start covers the night (e.g. 22:00 – 02:00).
+62	An operator joined.
+63	App language, display and touch
+64	Application service
+65	Apply discount
+66	Apply size
+67	Approved
+68	Area name
+69	Areas / floors
+70	Ask the bot for figures
+71	Ask the terminal
+72	Assistant
+73	Audit
+74	Audit log
+75	Auto
+76	Available
+77	Available balance
+78	Available table
+79	Avg ticket
+80	Back
+81	Back to management
+82	Backend unavailable — waiting for auto-recovery
+83	Backup
+84	Backup created
+85	Backups
+86	Bank deposit
+87	Bill given
+88	Bill printed
+89	Bill split
+90	Blockers
+91	Branch address
+92	Branch code
+93	Branch name
+94	Branch phone
+95	Bump
+96	Business day
+97	Business day closed; Z receipt sent, data retained
+98	By hour
+99	CSV file saved
+100	Calculate
+101	Cancel
+102	Card
+103	Card receipts today
+104	Careful: this lets prices be changed over WhatsApp. Every change asks for a code and is written to price history.
+105	Cart
+106	Cart is empty
+107	Cash
+108	Cash accounts
+109	Cash added outside sales.
+110	Cash from owner
+111	Cash in
+112	Cash movements
+113	Cash out
+114	Cash refunds
+115	Cash sales
+116	Cash taken out, not an expense.
+117	Cash, documents and reports
+118	Cashier
+119	Cashier discount
+120	Categories
+121	Change
+122	Change position
+123	Change status
+124	Change table
+125	Change the display and language
+126	Changes: price and sold-out state
+127	Check for a new version and install
+128	Check for updates
+129	Check key
+130	Check print settings
+131	Check the quantity. Waste cannot exceed available stock.
+132	Checking devices…
+133	Checking for updates…
+134	Choose
+135	Choose account
+136	Choose your profile to start the shift.
+137	Clear discount
+138	Clear search
+139	Close
+140	Close Z
+141	Close order
+142	Closes the business day and resets the drawer. Full X/Z snapshots stay in the local database for history.
+143	Closes the day; history stays in the database
+144	Collapse
+145	Columns
+146	Compact
+147	Confirm
+148	Connect a printer and choose its purpose
+149	Connect devices
+150	Connection error
+151	Copied to flash drive: 
+152	Copy to flash drive
+153	Could not read printer list
+154	Count
+155	Covers
+156	Create backup
+157	Create campaign
+158	Currency
+159	Current balance
+160	Current open-table total
+161	Current version: {version}
+162	Custom size
+163	Custom size (mm)
+164	Customer bill
+165	Customer bill printed; order remains open
+166	Customer email
+167	Daily management
+168	Daily work and application settings
+169	Danger zone
+170	Dashboard
+171	Database reset — restart the app
+172	Date
+173	Date / time
+174	Day sales
+175	Debt payment
+176	Declined
+177	Delete
+178	Delete location
+179	Delete location? Move linked tills and stock first. History is preserved.
+180	Delete selected
+181	Delete the till? Close its shift and transfer its balance first. History is preserved.
+182	Delete this area? Its tables will be archived too.
+183	Delete this category?
+184	Delete this location? History is preserved. Move linked tills and stock first.
+185	Delete this product?
+186	Delete this table?
+187	Deleted
+188	Delivery
+189	Deposit
+190	Deposit must be zero or greater
+191	Deposit updated
+192	Describe the problem — the possistem support team will reply. This till’s state is sent automatically.
+193	Details
+194	Device and system settings for this till — catalog, staff and reports live under Admin.
+195	Device, security and preferences
+196	Devices found
+197	Diagnostics
+198	Discount
+199	Discount applied
+200	Discount cleared
+201	Display & language
+202	Display and language
+203	Display settings applied
+204	Display size
+205	Document correction
+206	Done
+207	Download CSV
+208	Download and open
+209	Downloading update
+210	Downloading… {percent}%
+211	Draft
+212	Drawer
+213	Due
+214	E-kassa and bonus
+215	Each account keeps its own tables, prices and X/Z reports. Sign out here before signing in as another restaurant.
+216	Edit
+217	Edit categories
+218	Edit location
+219	Edit product
+220	Edit zone
+221	Email
+222	Employee
+223	Enter a product, valid quantity and price on every line
+224	Enter a reason
+225	Enter a valid positive amount
+226	Enter a valid target
+227	Enter the phone number with its country code
+228	Enter your PIN
+229	Enter your personal PIN.
+230	Entity
+231	Error
+232	Every section you need is one tap away.
+233	Everything for your guests
+234	Everything recorded after this backup will be discarded.
+235	Example: 994501234567 — no leading zero, no +
+236	Expected cash
+237	Expense
+238	Expired
+239	Expires
+240	Export .cposreq
+241	Export CSV
+242	Export a .cposreq request for the control panel, then import the signed .cposlic file.
+243	Fewer columns = larger letters (40 recommended for 80 mm)
+244	Fewer columns = larger letters. 40 is recommended for 80 mm.
+245	Figures: tables, sales, status, product lookup
+246	File saved
+247	File saved to:
+248	Finance
+249	Finance & reporting
+250	Find a section
+251	Find a section…
+252	Find printer
+253	Find the printer automatically
+254	Floor plan
+255	Font height (px)
+256	Font width (px)
+257	Free
+258	From
+259	Full detail
+260	Full name
+261	Fullscreen
+262	Gift campaigns
+263	Gifts
+264	Given to owner
+265	Go to tables
+266	Grace period
+267	Gross sales
+268	Guest seated
+269	Guest services
+270	Guests
+271	Health check
+272	Height (px)
+273	Help
+274	Hid the photo on {count} products
+275	Hide
+276	Hide all photos
+277	Hide photo
+278	Hold
+279	Hour
+280	How many parts?
+281	If the bot is not answering, start here.
+282	If the selected printer does not answer, the system tries the other devices. Receipts survive the printer moving to another USB port.
+283	Import .cposlic
+284	Inactive
+285	Incorrect PIN
+286	Installation
+287	Installed version
+288	Integrations
+289	Interim receipt: cash / card / total (drawer not reset)
+290	Interim report since last Z. Auto-prints cash, card, and total. Does not reset the drawer.
+291	Invalid email or password
+292	Inventory & purchasing
+293	Inventory data could not load
+294	Item created but id missing
+295	Items moved
+296	Kind
+297	Kitchen
+298	Kitchen display
+299	Language
+300	Language & display
+301	Last 14 days
+302	Last message in
+303	Last message out
+304	Layout mode
+305	Let the bot answer commands
+306	License
+307	License ID
+308	License activated
+309	Link to menu
+310	Linked to menu
+311	Live
+312	Live support
+313	Load from file (flash drive)
+314	Loading data…
+315	Loading…
+316	Local, secure POS access
+317	Locations
+318	Logo, QR and paper
+319	Logo, QR, header and paper layout
+320	Logs and POS service
+321	MANAGEMENT
+322	Manage your team, roles and access permissions.
+323	Management
+324	Management and reporting pages
+325	Management sections
+326	Manager
+327	Manager / admin PIN
+328	Manager PIN
+329	Mark approved
+330	Mark declined
+331	Menu
+332	Menu & stock
+333	Menu and table codes
+334	Menu contents
+335	Menu, table codes and 3D models
+336	Menu, team and daily work
+337	Merge
+338	Merge tables
+339	Message template
+340	Min. order
+341	Mixed payment
+342	Modifier name
+343	Modifiers
+344	Money in
+345	Money movements
+346	Money out
+347	Money taken between the times you choose, counted by when it was paid.
+348	Monitor: {width}×{height}
+349	More actions
+350	Morning change
+351	Move
+352	Move down
+353	Move items
+354	Move selected
+355	Move selected →
+356	Move up
+357	Moved
+358	Movements
+359	Name
+360	Name is required
+361	Needs verification
+362	Net sales
+363	New category
+364	New delivery
+365	New modifier group
+366	New movement
+367	New product
+368	New purchase
+369	New reservation
+370	New rows need name, quantity and price
+371	New supplier
+372	New total
+373	New total cannot be below amount already paid
+374	No
+375	No accounts yet. Create a till, bank or treasury with “New account”.
+376	No active staff
+377	No active tickets
+378	No areas found
+379	No backups
+380	No campaigns
+381	No device found — check the cable, the driver and the network connection
+382	No entries
+383	No location
+384	No matching section. Try another word.
+385	No messages yet. Describe your problem.
+386	No movements
+387	No movements in this period
+388	No open business day
+389	No order is open
+390	No permission to create stock items
+391	No permission to edit recipes
+392	No printer produced paper — check the USB cable, the power, and that the network printer is on this network
+393	No printer selected
+394	No products
+395	No response
+396	No results
+397	No sales yet. Start the shift from the floor.
+398	No sections found
+399	No sections have been assigned to this account.
+400	No table is eligible for this operation
+401	No tables in this area
+402	No unresolved payments
+403	Normal
+404	Not ready for Z
+405	Not used yet
+406	Note
+407	Note / document
+408	Nothing to move
+409	Occupied
+410	Offline activation
+411	On first launch enter the email and password provided by superadmin. This activates the license.
+412	On the phone: WhatsApp → Linked devices → Link a device
+413	Only these numbers can command the bot. Anyone else gets no reply and you get a notice. Typing a number and pressing Save adds it too.
+414	Open
+415	Open bill
+416	Open logs
+417	Open logs or restart the POS service when necessary.
+418	Open order
+419	Open orders
+420	Open split
+421	Open tills
+422	Open transfer
+423	Opening balance
+424	Opening hours
+425	Options
+426	Order
+427	Ordering
+428	Other
+429	Other languages / details
+430	PIN
+431	PIN (4 digits)
+432	PIN code
+433	PIN required
+434	Page
+435	Paid
+436	Paid orders
+437	Paper came out
+438	Paper must be 40–120 mm; check DPI and columns
+439	Paper size
+440	Paper width
+441	Paper width (mm)
+442	Password
+443	Pay
+444	Pay mixed
+445	Pay now
+446	Pay this part
+447	Payment
+448	Payment documents
+449	Payment methods
+450	Payment screen could not open
+451	People & service
+452	Period closing
+453	Period opening
+454	Period report sent to the printer
+455	Phone
+456	Photo hidden — the card shows text instead
+457	Photo shown again
+458	Pick a window size and UI scale for smaller monitors
+459	Please wait and try again
+460	Plug the receipt printer into USB and press this — you do not need to know the model. Every device found gets a short probe page, and the one that produces paper is selected.
+461	Preparing
+462	Preview scale
+463	Price
+464	Price is required
+465	Print
+466	Print receipt
+467	Printable width (dots)
+468	Printable width and columns do not fit the paper
+469	Printed
+470	Printer
+471	Printer selected: {name}
+472	Printer setting
+473	Printer settings saved
+474	Printer setup
+475	Printer target saved
+476	Printers
+477	Printing customer bill…
+478	Printing receipt…
+479	Prints the current bill; the table and order stay open
+480	Products
+481	Products, purchases and partners
+482	Products, recipes and stock
+483	Purchases and sales
+484	QR orders
+485	QR orders and 3D
+486	QR ready — scan it with your phone
+487	Qty
+488	Queued
+489	RESET
+490	Raster
+491	Ready
+492	Ready for Z
+493	Reason
+494	Reason is required
+495	Receipt
+496	Receipt density
+497	Receipt header and account
+498	Receipt logo, paper and QR
+499	Receipt preview
+500	Receipt print failed — check the printer
+501	Receipt printed
+502	Receipt printer
+503	Receipt printer and paper
+504	Receipt settings
+505	Receipt to print
+506	Receipts print automatically over ESC/POS after payment
+507	Recent commands
+508	Recipient phone (with country code)
+509	Reconcile
+510	Reconciliation
+511	Reduce motion
+512	Refresh list
+513	Refund
+514	Refund amount
+515	Refunded
+516	Refunds
+517	Remember me
+518	Remove
+519	Remove number
+520	Remove {name}?
+521	Rename
+522	Rename category
+523	Render mode
+524	Reports
+525	Reports: X report, Z report (Z asks for a code)
+526	Request exported
+527	Required
+528	Reserved
+529	Reset the entire database
+530	Resets operational data. This cannot be undone.
+531	Restart & install
+532	Restart core
+533	Restaurant
+534	Restaurant POS
+535	Restaurant account
+536	Restaurant details
+537	Restaurant details saved
+538	Restaurant name
+539	Restaurant name cannot be empty
+540	Restaurant sign-in
+541	Restaurant, printers and devices
+542	Restore
+543	Restore complete — restart the application
+544	Restore from backup
+545	Retry
+546	Retry or return to management. If it continues, provide the Diagnostics log to support.
+547	Returns
+548	Revenue, payments and oversight
+549	Run your restaurant with ease
+550	SEARCH RESULTS
+551	SECTIONS
+552	SELECTED SECTION
+553	Salary
+554	Sales receipt
+555	Sales receipts today
+556	Sales, refunds, transfers, salaries and other money in and out.
+557	Sample order · readable preview
+558	Save
+559	Save WhatsApp settings
+560	Save deposit
+561	Save print settings
+562	Saved, but the list could not refresh
+563	Saving…
+564	Scan the QR first — nothing is sent without a link
+565	Scan the QR with your own phone — the bot goes live and X/Z reports are sent to WhatsApp automatically. Each restaurant links its own number here.
+566	Schemes: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Screen scale
+568	Search
+569	Search again
+570	Search automatically while printing
+571	Search note, type or employee
+572	Search results
+573	Searching…
+574	Seats
+575	Sections
+576	Select
+577	Select a category
+578	Select all
+579	Select an area first
+580	Select an area to rearrange table positions.
+581	Select at least one item
+582	Select staff
+583	Select the target table
+584	Selected range
+585	Send
+586	Send WhatsApp on X/Z reports
+587	Send a test message
+588	Send to kitchen
+589	Sending…
+590	Sent
+591	Server database
+592	Service
+593	Settings
+594	Settings section
+595	Shift · X/Z
+596	Show WhatsApp QR
+597	Show a new QR (different number)
+598	Show all
+599	Show photo
+600	Showing the first 5,000 movements. Choose a shorter date range.
+601	Showing the photo on {count} products
+602	Side margin (px)
+603	Sign in
+604	Sign out
+605	Sign out of account
+606	Sign out of this account? The next sign-in opens that account’s own data.
+607	Signed in
+608	Simulate timeout
+609	Size, zoom, language and motion
+610	Sold out
+611	Split
+612	Split equally
+613	Split the bill
+614	Staff
+615	Staff added
+616	Staff sign-in
+617	Staff, tables and delivery
+618	Start a new order
+619	Start your shift with secure access
+620	Status
+621	Status changed
+622	Subtitle
+623	Subtotal
+624	Supervisor
+625	Supplier payment
+626	Support
+627	Swap
+628	Swap tables
+629	Switch account
+630	Switch staff
+631	Sync
+632	System
+633	Table
+634	Table admin
+635	Table name
+636	Table name is required
+637	Table position
+638	Table position saved
+639	Table status
+640	Table statuses
+641	Table transfer
+642	Table {label}
+643	Tables
+644	Tap a table and choose what you want to do.
+645	Tap an empty cell, or nudge one cell with the arrows.
+646	Target
+647	Target string
+648	Tax ID
+649	Tendered
+650	Tendered amount is less than payment
+651	Terminal
+652	Terminal…
+653	Test message sent → {phone}
+654	Test print
+655	Test print failed: {error}
+656	Test print goes to the selected device — a full test page should come out
+657	Test receipt could not be sent. Check the connection and try the next printer.
+658	Test receipt printed: {target}
+659	Text
+660	Text «X REPORT», «TABLES» or «SALES» from your phone and the bot answers. "HELP" lists every command.
+661	The POS core is busy — waiting on a print job, please hold on
+662	The QR refreshes every 20 seconds — keep this open
+663	The amount exceeds the current balance.
+664	The amount is above the current balance.
+665	The application will restart during installation.
+666	The backup file is missing
+667	The deposit is added to the total. For example, 34 + 6 = 40 AZN.
+668	The file copied to the flash drive is not encrypted — keep the drive safe. The current database is kept aside before loading.
+669	The name and contact details printed at the top of every receipt.
+670	The printer is not connected. The receipt is queued and prints when the printer is back.
+671	The safest option: asks the terminal itself what happened
+672	The session lives on the server, so report alerts keep working while the till is off.
+673	The target string cannot be empty
+674	The terminal still cannot answer — try again later
+675	There is no other active account. Create an account in Cash accounts. Your balance is retained.
+676	This WhatsApp number is linked to another restaurant. Each restaurant needs its own number — otherwise both bots answer the same message.
+677	This action needs a manager PIN
+678	This closes the business day and prints the Z report. Continue?
+679	This older POS version omits sales. Update it to view all movements.
+680	This section could not open
+681	Till on server
+682	Time
+683	Time remaining
+684	Tip
+685	Tips
+686	To
+687	To pay
+688	Today in / out
+689	Today sales
+690	Top products
+691	Total
+692	Total card receipts
+693	Total receipts
+694	Total sales
+695	Total sales receipts
+696	Totals cover all movements in the selected period. Search filters the list only.
+697	Trade
+698	Transfer
+699	Transfer all
+700	Transfer between accounts
+701	Transfer not available
+702	Transferring…
+703	Transfers use the current balance. Sales receipts are not remaining funds or profit.
+704	Trial expired — enter an activation key
+705	Trial period: unlimited / no end date
+706	Trial period: {plan} — until {until} ({days} days left)
+707	Try a different search term.
+708	Try again
+709	Try: recipes, printers…
+710	Turning this off keeps the link but stops the messages
+711	Type
+712	Type RESET first
+713	Type RESET to confirm
+714	Type its name
+715	Typically 58 or 80; enter any mm you need
+716	UI scale
+717	Unknown
+718	Unlink WhatsApp
+719	Unresolved payments remain
+720	Up to 10 extra numbers
+721	Update available: {version}
+722	Update controls
+723	Update downloaded — click to install
+724	Update error
+725	Update ready: {version}
+726	Updates
+727	Updates work in the installed application.
+728	Updates, WhatsApp, logs
+729	Usage
+730	Use 75–85% on small screens so controls fit
+731	VAT
+732	Valid
+733	Variables: {admin} · {title} · {body}
+734	Verification
+735	Verifying access…
+736	Virtual printer — no paper output
+737	Void
+738	Waiter
+739	Waiter removed
+740	Waiting
+741	Waiting for the QR…
+742	Welcome
+743	What is happening?
+744	WhatsApp
+745	WhatsApp alert bot
+746	WhatsApp bot
+747	WhatsApp is already linked
+748	WhatsApp linked — the bot is live
+749	WhatsApp session
+750	WhatsApp settings saved
+751	WhatsApp unlinked
+752	Which commands are allowed
+753	Which table should items from {label} move to?
+754	Which table should the bill on {label} go to? Picking an occupied table swaps the two bills.
+755	Which table should the order on {label} merge into?
+756	Whole day
+757	Wide
+758	Width (px)
+759	X Report
+760	X report created and sent to printer
+761	X report result
+762	Yes
+763	Yes, restore
+764	You
+765	You are up to date
+766	You can also use the number keys
+767	Z Close
+768	active staff
+769	appears offline
+770	columns
+771	connecting…
+772	connection dropped
+773	dots
+774	e.g. no herbs, extra mayo
+775	e.g. type 280 instead of 287 — discount is calculated for you
+776	healthy
+777	linked — bot is live
+778	main number
+779	money movements
+780	never
+781	never registered
+782	not configured — bot commands cannot run
+783	not linked
+784	now
+785	paid
+786	possistem
+787	server did not report — update the control API
+788	tables
+789	unsaved
+790	waiting for scan
+791	{count} device(s) found
+792	{days}d {hours}h
+793	{from} → {to}
+794	{from} ⇄ {to}
+795	{orders} orders · {payments} payments · {days} business days will be lost
+796	‹ Management
+797	\nCustomer: 
+798	 (this computer)
+799	 (all locations)
+800	 (all: 
+801	 (employee)
+802	 (void)
+803	 (location price)
+804	 (unconfirmed)
+805	 Not counted 
+806	 Items that were not counted are left unchanged.
+807	 You can try again.
+808	 enter a number in this range
+809	 barcode not found
+810	 charge to their debt and close
+811	 charged to their debt
+812	 returned an invalid answer. Update the POS.
+813	 days
+814	 days 
+815	 days left
+816	 you do not have permission.
+817	 you do not have permission. Ask the manager.
+818	 within
+819	 employee
+820	 is taken back out of the till.
+821	 recorded as the courier’s debt
+822	 is recorded as the courier’s debt; collect it from the courier in Delivery in the evening.
+823	 items (by purchase price)
+824	 items (missing value)
+825	 items counted
+826	 items loaded
+827	 item details were copied. Edit and save — a new item will be created. Two items cannot share a barcode.
+828	 menu item · 
+829	 product
+830	 products moved
+831	 products not moved
+832	 products deleted
+833	 products — delete?
+834	 products were not added. 
+835	 batch expires within 3 days (
+836	 batch is under quality check
+837	 portions
+838	 printer and print purposes saved
+839	 printer saved
+840	 invoice
+841	 hours left
+842	 sale
+843	 selected · 
+844	 order · 
+845	 not deleted
+846	 — delete? The items go back to stock and the amount is charged to the debt again.
+847	 — delete? The items leave stock and the amount is removed from the supplier’s debt.
+848	 supplier
+849	 is added to the supplier’s debt.
+850	 printer
+851	 updated
+852	 · Already here
+853	 · Ready recipe
+854	 · bill is above the deposit, nothing added
+855	 · optional
+856	 · returned 
+857	 · received 
+858	 · order 
+859	 · loaded 
+860	 · Choose a size
+861	 · size (cm)
+862	 · at most 
+863	 payment · 
+864	 product deleted
+865	 products — delete?
+866	 products could not be moved
+867	 products moved
+868	 pcs
+869	 pcs (no cost)
+870	 — cash today 
+871	 — correction
+872	 — ready products
+873	 — stock is short for the dishes sold; record a receipt.
+874	 — fix the expiry date
+875	 — move
+876	 — payment
+877	 — choose a size
+878	 ✓ confirmed
+879	) — taken out of use
+888	+ Add a ready product
+889	+ Add printer
+890	+ Row
+891	+ New purchase
+894	Between 1 and 
+895	1. Choose the ingredients
+896	2. Amount per portion
+897	Expires within 3 days
+898	Manage 3D models on the website
+899	: quantity is not valid
+900	: enter a valid price
+901	: at most 
+903	The PIN is locked until a subscription or free use granted by the administrator is active.
+904	No subscription answer received; I am not guessing the expiry.
+905	Subscription details could not open. Check them on the Account and payment page.
+906	Check your connection and try again.
+907	PIN access requires an active subscription or administrator access grant.
+908	Name (e.g. Tomato)
+909	Name / reason
+910	Name or barcode
+911	Name or phone
+912	Search by name, barcode or SKU…
+913	An administrator must assign Restaurant POS. Paying for another POS does not unlock this one.
+914	Administrator permission
+915	Type the name
+916	Activation and license status
+917	Subnet mask
+918	Sub-category was not created
+919	Sub-category name
+920	Type the sub-category name.
+921	Subnet mask
+922	Purchases
+923	Amount received (₼)
+924	Failed
+925	Purchase
+926	Purchase (on credit)
+927	Purchase (₼)
+928	Purchase value
+929	Pay a purchase invoice
+930	Purchase volume
+931	Purchase invoices
+932	Purchase invoices and returns, by location. Debts are under Partners.
+933	Purchase invoices, returns, location stores
+934	Purchase invoice received
+935	The purchase invoice was not created.
+936	Delete purchase invoices and purchase returns
+937	Edit purchase invoices and purchase returns
+938	Purchase price (cost, ₼)
+939	Purchase price (₼)
+940	Prepare purchase orders and receive incoming goods.
+941	Purchase and sale prices must be valid numbers
+942	Purchase created
+943	Purchase: 
+944	Edit purchase
+945	Purchases
+946	Delete purchase
+948	Main and sub-categories
+949	Stock item
+950	Stock balance
+951	Choose a store.
+952	Stock list
+953	Change stock line
+954	Stock and inventory
+955	Stock and ingredient cards
+956	Create and edit stock and ingredients
+957	Stock ingredient
+958	Load into stock
+959	Loaded into stock
+960	Price of the oldest batch still in stock
+961	Transfer between stores
+962	Storekeeper
+963	Stock value could not be read.
+964	Store coverage
+966	To discard (expired)
+967	View the audit log
+968	Automatic suggestions (
+969	Search: barcode / name / price / PLU
+970	Search: item / batch / supplier
+971	Search: invoice no. / supplier / note
+972	Search: reason / note / till
+973	Search: reason / note / no.
+974	Search
+975	Monthly salary (₼)
+976	Monthly salary
+977	Monthly salary (₼)
+978	POS devices of the same business share data automatically while online. The last update is shown at every branch.
+979	Azerbaijan
+980	The address changes whenever the keys change; enter the new one in the Epoint dashboard.
+981	Description
+982	Opened
+983	Opening…
+984	Opening…
+985	Open
+986	Public key
+987	The public key is the letter “i” followed by digits (e.g. i000000001). Copy it exactly from the Epoint dashboard.
+988	Open bill
+989	Open count
+990	Description
+991	No network (LAN) printer was found.
+992	Search for Xprinter on the network
+993	Down
+994	Backup and restore
+995	Earn and spend points
+996	Card via bank terminal
+997	Waiting at the bank: 
+998	Scan a barcode or type the name, Enter
+999	Update items that have a barcode (name, price, category)
+1000	The print width must match the printer’s physical specification.
+1001	Download print cards
+1002	Print method
+1003	The database and images are being backed up securely…
+1004	Bargaining
+1005	Closed
+1006	Cash taken on the computer it is linked to goes into this till. Sign in on the other computer and refresh the list. A till must be assigned before selling.
+1007	Quantity, price, discount, waiter and partner on a closed sale
+1008	Delete a closed sale — money, debt and stock are returned
+1009	Connection and device check
+1010	No connection.
+1011	Closed
+1012	Closed by
+1013	By who closed (cashier)
+1014	Offline
+1015	Start
+1016	Header and restaurant details
+1017	Choose another file
+1018	Close someone else’s order
+1019	Print the document
+1020	Adapt to the computer’s network
+1021	Several items found — choose from the list
+1022	One more
+1023	One less
+1024	Choose products from the same category to combine
+1025	Out of stock / negative
+1026	Business lunch
+1027	We owe 
+1028	Owes us
+1029	Bonus points
+1030	Debt received
+1031	Debt repaid
+1032	Record debts and accept debt payments
+1033	Charged to debt: 
+1034	Will be removed from the debt
+1035	Size price
+1036	Size options
+1037	Empty: no half portion
+1038	No confirmation that it opened in the browser.
+1039	This POS is not assigned to the account
+1040	This POS is not assigned to your account
+1041	This POS core does not support protected editing. Update the application.
+1042	An item with this name already exists. No new card was created.
+1043	A menu dish with this name already exists. No new card was created.
+1044	A hall with this name already exists.
+1045	No items match this search
+1046	No products match this search
+1047	Purchases this month
+1048	This barcode already belongs to another product
+1049	Which receipts should this device print? You can choose more than one job.
+1050	In this period
+1051	No purchases in this period
+1052	No stock counts in this period
+1053	No losses in this period
+1054	No returns in this period
+1055	No profit in this period
+1056	No sales in this period
+1057	No expenses in this period
+1058	No deliveries in this period
+1059	This time (
+1060	This branch’s store
+1061	No items in this filter
+1062	Today
+1063	Expires today
+1064	Total sales today
+1065	Card today
+1066	Cash today
+1067	This account has no backup permission.
+1068	Restaurant POS is not assigned to this account.
+1069	Restaurant POS has not been assigned to this account.
+1070	Change the price on this bill
+1071	Full cloud backup is off for this account.
+1072	Change the price on this bill
+1073	This week
+1074	This till has no QR payment module.
+1075	This computer
+1076	This computer is an extra till. The main till takes the cloud backup.
+1077	Restore to this computer
+1078	This is the link of the setup example. Enter your own link.
+1079	Always this supplier for this item
+1080	Take this product off sale
+1081	The stock of this product could not be read. Do not treat it as zero.
+1082	This copy is no longer on the server. Refresh the list.
+1083	Dishes printed here
+1084	Nothing left to return from this invoice
+1085	This is the link of the setup example. Enter your own link.
+1086	This sale has no payment to refund — edit it if needed
+1087	No batches for this selection
+1088	No partners for this selection
+1089	No purchases with this status
+1090	This question needs a newer version of Restaurant POS.
+1091	No dishes match this filter
+1092	Dishes printed by this printer
+1093	I did not replace this dish’s existing costing. Check it in Costing.
+1094	A table with the same name already exists in this hall. No second copy was created.
+1095	A table with the same name exists in this hall.
+1096	For this action 
+1097	Reopen NEWEST for this action.
+1098	The cloud backup has not been checked yet.
+1099	The till must be activated for cloud backup.
+1100	Restore from the cloud
+1101	Access denied
+1102	Allocation
+1103	Every device was tried. If the printer is on the network, type its address.
+1104	All categories
+1105	All waiters
+1106	All dishes — main kitchen
+1107	Yes — this 
+1108	Restore, PIN confirmation and note.
+1109	The current period is already paid. No second payment was opened.
+1110	Preparing the answer.
+1111	Device and connection status
+1112	Total purchases
+1113	Total purchases (₼)
+1114	Total losses
+1115	Total profit
+1116	Total sales
+1117	Total sales (₼)
+1118	Total: 
+1119	Choose a smaller image.
+1120	Pay to continue
+1121	Attendance
+1122	Transport
+1123	Default gateway
+1124	Deposit received. The table stays open.
+1125	Deposit changed
+1126	Change deposit
+1127	Record the deposit
+1128	Check the deposit amount and the RRN number on the bank slip.
+1129	Support could not open
+1130	Record other income
+1131	Use search to find other items.
+1132	Note: this is a virtual printer, it prints no paper — it only writes to a file
+1133	Record other income
+1134	The file could not open.
+1135	Directly 
+1136	Profit for the period: 
+1137	Period:
+1138	Yesterday
+1139	Edit: 
+1140	Enter a valid amount
+1141	Edit: 
+1142	Export
+1143	Support could not open
+1144	Write to support
+1145	The type of change is not valid.
+1146	Check the result of the change in Table management.
+1147	The change does not match the plan shown earlier. Build the plan again.
+1148	Value
+1149	Value (₼)
+1150	By value
+1151	Backups and restore
+1152	Discount rules
+1153	Set discount rules
+1154	Discounts
+1155	From the Epoint dashboard
+1156	Pick the Xprinter on the Ethernet network by its MAC address. The computer’s network settings do not change.
+1157	No sheet found in the Excel file
+1158	Export to Excel or PDF
+1159	Import items from Excel
+1160	Check the actual stock
+1161	Invoice total
+1162	Enter the invoice number
+1163	Invoice price
+1164	Invoice saved
+1165	Invoice confirmed — the debt is calculated at the invoice price
+1166	The file could not be opened.
+1167	The file could not be read
+1168	File saved: 
+1169	The file was not saved
+1170	Choose a file
+1171	File loaded: 
+1172	No barcode and quantity found in the file
+1173	The file has no rows
+1174	Count from a file
+1175	Update Restaurant POS to open the file.
+1176	Save the file
+1177	Branches — each with its tills, balance and today’s sales.
+1178	Switch branches
+1179	Branch warehouses and tills
+1180	Branch stock
+1181	Manage remote branch
+1182	Reason for the price change
+1183	Enter a valid price
+1184	Receipt settings saved
+1185	Receipt layout
+1186	Receipt logo
+1187	Preview the receipt
+1188	Difference
+1189	Difference (+/-)
+1190	Difference (at purchase price)
+1191	Difference (₼)
+1192	Difference at purchase price (₼)
+1193	Difference at sale price (₼)
+1194	Different
+1195	Delay
+1196	Sign-in account and role
+1197	Customs
+1198	Sending till
+1199	No job selected
+1200	The image could not be read
+1201	Most of the image is black. Choose a logo with a white or transparent background.
+1202	Appearance
+1203	Layout
+1204	Select visible
+1205	Register the shown result (callback) address in the Epoint dashboard. The bank sends the payment result to this address.
+1206	Expected items
+1207	Expected profit
+1208	Expected profit (₼)
+1209	Expected: 
+1210	Please wait…
+1211	Day opening, closing and Z report
+1212	The day is not ready to close yet. Check again.
+1213	Take the end-of-day report
+1214	Reconcile the till at end of day
+1215	Take an interim report during the day
+1216	Key figures of the day
+1217	Key figures of the day
+1218	Revenue and sales figures
+1219	Attendance log
+1220	Did not come
+1221	Receive incoming goods into stock
+1222	Open the HTML file in a browser and choose Print / PDF. Place the cards on their tables.
+1223	All
+1224	All arrived
+1225	All in stock
+1226	From which till / treasury
+1227	Paid from which till / treasury
+1228	Paid from which till
+1229	To which till / treasury
+1230	Inside which category
+1231	Works at which location
+1232	Which printer should print it
+1233	From which payment
+1234	No — try the next one
+1235	Choose a ready image (optional)
+1236	Ready cover images
+1237	Search ready products
+1238	Ready recipe
+1239	Enter a valid number of portions for the ready recipe
+1240	Ready-made cover pictures
+1241	Or pick a ready-made picture (optional)
+1242	Running now
+1243	Ready
+1244	See orders being prepared
+1245	No QR orders yet.
+1246	The bill has changed.
+1247	The bill has changed. The test receipt was not sent.
+1248	Discount on the bill by percent or amount
+1249	Export report data as a file.
+1250	Export the report
+1251	See payments taken on the bill
+1252	Settle
+1253	Move the bill to another table
+1254	Split the bill into several payments
+1255	Split the bill
+1256	Staff and access rights
+1257	Staff shifts and attendance.
+1258	No printer was found. Check the cable or type the address.
+1259	Confirm the gift
+1260	Target stock
+1261	No purchase invoices yet
+1262	No purchases yet
+1265	No products added yet
+1266	No returns yet
+1267	Enter both below and press «Save».
+1268	Give each product a different size.
+1269	Average cost, updated with every receipt
+1270	Movements could not be loaded
+1271	The costing has changed. I did not overwrite someone else’s changes. Reopen it.
+1272	Costing view
+1273	With costing
+1274	No costing
+1275	Without costing
+1276	Campaigns and gifts
+1277	Campaigns and gifts
+1278	Set up and change campaigns
+1279	Cover address (optional)
+1280	Cover image
+1281	Closed
+1282	Card payments go to the bank (if a location is chosen, only from that location’s tills).
+1283	The card version could not be read. Choose the product again.
+1284	Expenses paid from the till.
+1285	Cashier changed the total
+1286	Till / treasury
+1287	The till is not open
+1288	Till transfer
+1289	Till cash in and cash out
+1290	Till details are added automatically.
+1291	No till data
+1292	The till is not recognized by the server. Activate it first.
+1293	No till assigned
+1294	Till reconciliation
+1295	Create tills and locations, transfer between tills
+1296	Till status could not be read. Update the POS.
+1297	Till status was not checked
+1298	Till created
+1299	Checking the till
+1300	Till operations
+1301	Paid at the till
+1302	From the till / separately
+1303	Expenses paid from the till — groceries, utilities, etc.
+1304	Tills and money movements
+1305	Tills, treasury and bank — balances, daily sales and transfers.
+1306	Into tills
+1307	Go to tills
+1308	Check the accounts and amount.
+1309	Open the till
+1310	Edit the till
+1311	Type the till name
+1312	Ask the manager to open the till.
+1313	Not linked to a till
+1314	Till cash in/out and drawer
+1315	Cashier changed the total
+1316	Import/export the catalog
+1317	The category no longer exists.
+1318	Change categories, products and prices
+1319	Change the category
+1320	No category
+1321	Item without category
+1322	How many to void? 1–
+1323	Paper and print layout
+1324	Kebab, grill
+1325	Side margin
+1326	Quality
+1327	Quality problem
+1328	Closed by
+1329	Returned by
+1330	Who pays
+1331	History of who did what
+1332	From the computer
+1333	Match this computer’s network
+1334	The check could not finish.
+1335	Copy failed. Select the text and press Ctrl+C.
+1336	Usage rights
+1337	Usage permission confirmed
+1338	Usage permission confirmed.
+1339	Courier payment
+1340	The courier report is not available in this app.
+1341	Couriers do not sign in to the till: no PIN needed, they are chosen on the delivery order. List: Management → Delivery.
+1342	Assign a courier
+1343	The courier slip was not printed: 
+1344	Courier payment
+1345	Courier added
+1346	Courier added. You can choose them in Delivery.
+1347	With the courier
+1348	Received from the courier
+1349	Payment from the courier — 
+1350	Choose the courier
+1351	Couriers
+1352	With couriers (unpaid)
+1353	No unpaid invoices with couriers
+1354	Give to the courier and close
+1355	Give to the courier and go to payment
+1356	Give to the courier — #
+1358	Given to the courier — 
+1359	Given to the courier — now take the payment
+1360	With the courier
+1361	Old deposit surcharge
+1362	Assistant: 
+1363	Transfer invoices
+1364	Hide transfer invoices
+1365	Street, building, flat
+1366	Short description
+1367	Amber
+1368	Side margin
+1369	Shortage / surplus
+1370	Cashback / bonus
+1371	Search LAN again
+1372	The link could not be copied.
+1373	The license has not been extended yet — contact your partner or POSSISTEM
+1374	License details
+1375	Logo address (optional)
+1376	The logo is too large
+1377	Logo, QR and paper settings in one place. The preview shows a sample order; it does not print.
+1378	The local chat was not saved.
+1379	Logo could not be saved
+1380	Logo saved
+1381	Logo is too large
+1382	Logo URL (optional)
+1383	Logo, QR and paper settings in one place. The preview shows a sample order; it is not sent to print.
+1384	Voided
+1385	Voided
+1386	Voided · 
+1387	Voiding…
+1388	Void reason
+1389	Void time
+1390	Confirm the void
+1391	Payroll fund
+1392	Set salaries, pay advances and salaries
+1393	Salary payments
+1394	Salaries
+1395	Enter a valid salary
+1396	Enter a valid salary
+1397	The item was not added to the menu
+1398	Goods received
+1399	Goods receipt
+1400	The goods receipt plan is not valid.
+1401	A goods receipt line is not valid.
+1402	The goods receipt was not printed — the receipt itself is recorded
+1403	Number of items
+1404	No products found
+1405	The item was not created
+1406	Items could not be loaded
+1407	Link it from the Items section
+1408	Item and ingredient cards
+1409	Move an item from one store to another
+1410	Change the item
+1411	Item name
+1412	Type the item name
+1413	Table / branch
+1414	Table QR codes
+1415	The table name is not valid.
+1416	The table no longer exists.
+1417	The table has changed or has an open bill. Build a new plan.
+1418	Pay the table bill by QR
+1419	Table items
+1420	Table details could not be loaded.
+1421	Table details could not open.
+1422	The floor plan is not valid.
+1423	The floor plan has changed. Build a new plan.
+1424	The floor plan has changed. Check again.
+1425	You do not have permission to change the floor plan.
+1426	See table reservations
+1427	Saving the table could not be confirmed. Check the tables; it will not be retried automatically.
+1428	The table list could not be loaded.
+1429	The table operation is not valid.
+1430	Table name
+1431	Change a table’s status
+1432	Cost (with expenses)
+1433	No cost entered
+1434	Hide cost prices
+1435	Show cost prices
+1436	Cost and profit
+1437	High cost
+1438	Costing method:
+1439	The menu could not be loaded
+1440	Menu linking is not available in this app. Update the app and check again.
+1441	Menu category
+1442	Menu cost
+1443	Menu and catalog
+1444	Menu saved
+1445	The menu dish no longer exists.
+1446	Publish on the menu
+1447	Import and export the menu as CSV
+1448	Manage the menu
+1449	Fix the menu and prices
+1450	Publish menu
+1451	Menu name
+1452	Type the menu name
+1453	Menu category
+1454	Menu price
+1455	Type the menu price
+1456	Add an item to the menu
+1457	Add to the menu
+1458	Add at least one product to the menu
+1459	Menu name
+1460	Menu price
+1461	Menu category
+1462	Menu saved
+1463	Create a menu
+1464	Open the product in the menu and choose this device as its Printer. The till receipt can come from the same device.
+1465	Menus
+1466	Menus (automatic)
+1467	Open the menu
+1468	Publish the menu
+1469	The message could not be sent
+1470	Message was not sent
+1471	Merge with an existing storekeeper
+1472	Use an existing printer
+1473	Min / target
+1474	Min order / pack
+1475	Minimum table difference
+1476	Minimum amount: if the bill is lower, the difference is added as “Left from deposit”
+1477	Minimum stock
+1478	Minimum order
+1479	Close to minimum
+1480	Below minimum
+1481	The quantity is not valid.
+1482	Quantity difference
+1483	By quantity (weight)
+1484	By quantity
+1485	Enter a valid quantity
+1486	Enter the quantity
+1487	Enter the quantity: 
+1488	Kitchen print type
+1489	Kitchen — selected dishes
+1490	Kitchen — all dishes
+1491	Merge with an existing warehouse employee
+1492	Use a saved printer
+1493	Duration (min)
+1494	Expired
+1495	Manager
+1496	Manager PIN
+1497	Environment
+1498	Comparison (Excel)
+1499	Customer
+1500	The guest scans the table code; the order waits for the cashier’s approval.
+1501	Customer payment
+1502	Customers
+1503	Customer
+1504	Customer debt
+1505	The customer declined
+1506	Manage customer cards
+1507	The customer will pay the courier
+1508	Customer details, debts and loyalty balances.
+1509	Create and edit customers
+1510	No customers
+1511	Customer payment
+1512	The customer has paid
+1513	Customer added
+1514	Customer, debt and points details
+1515	Customer: 
+1516	Customers
+1517	View customers
+1518	Refunded to the customer
+1519	Enter a valid amount
+1520	I received the amount from the customer
+1521	Enter the amount
+1522	Cash in recorded
+1523	Product
+1524	The product no longer exists. Choose it again from the list.
+1525	Search products
+1526	The product was not moved
+1527	The product was deleted or archived.
+1528	Product list
+1529	Search product or SKU…
+1530	Sales by product
+1531	Add product
+1532	Product added
+1533	Products could not be loaded
+1534	Products, prices and categories
+1535	Product name
+1536	Define what the product is made of
+1537	The product count must be greater than 0
+1538	Data could not be loaded.
+1539	Export the data to a file
+1540	Source
+1541	Source category
+1542	Negative
+1543	Stage
+1544	For example: Soft drinks
+1545	Kitchen display
+1546	View the kitchen display
+1547	Manage the kitchen display
+1548	Kitchen ticket routing
+1549	Kitchen — all dishes
+1550	Kitchen — selected dishes
+1551	Cash out recorded
+1552	Reopen NEWEST.
+1553	Cash 
+1554	Cash + card
+1555	Cash, card and other payment types
+1556	How many to void? 1–
+1557	On credit (partner debt)
+1558	Number
+1559	Open and close shifts
+1560	Plan and change shifts
+1561	Shift lead
+1562	Shifts and attendance
+1563	Manage the shift
+1564	Sample file
+1565	Sample item
+1566	Core version
+1567	Core path
+1568	What for
+1569	Why it is returned
+1570	People
+1571	Transport
+1572	Result (callback) address
+1573	Check the result
+1574	Supervisor
+1575	Location (which store)
+1576	Location not assigned
+1577	Location and salary assignment
+1578	Location created
+1579	Staff, salary and warehouse access
+1580	Location name
+1581	Rename the location
+1582	Type the location name
+1583	Locations and linked tills
+1584	By locations and tills
+1585	Locations, stores, tills and remote management
+1586	Location management
+1587	Waiter (serving)
+1588	By waiters
+1589	Confirm: the printer connection will be updated
+1590	They look cheaper than their cost. Enter the price in stock or on the recipe line.
+1591	Online payment is not open right now. Your current usage permission did not change with this request.
+1592	Optimal order
+1593	Average delay
+1594	Average delivery
+1595	Creating a PDF needs a newer version of Restaurant POS.
+1596	PIN keypad
+1597	Clear the PIN
+1598	The PINs do not match. Enter the new PIN again
+1599	PLU (scale code)
+1600	Choose a PNG, JPEG or WebP image.
+1601	Choose a PNG, JPEG or WebP image.
+1602	No answer from the POS: 
+1603	Could not reach the POS. Check again.
+1604	Forwarded from the POS assistant\n
+1605	Refresh POS menu
+1606	Refresh the POS menu
+1607	POS data could not be loaded.
+1608	POS data could not be loaded. Check again.
+1609	POS core
+1611	Pack size (0 = none)
+1612	Currency display
+1613	Choose a partner
+1614	Partner added
+1615	Edit the partner
+1616	Printer settings
+1617	Printer settings cannot be changed in this app.
+1618	Fully close and reopen NEWEST to connect the printer.
+1619	No answer from the printer. Check the queue in Settings → Printer; I will not retry automatically.
+1620	Printer details could not be loaded.
+1621	The printer list could not be loaded.
+1622	The printer list is not valid
+1623	The printer list could not be read
+1624	The printer test is not available in this app.
+1625	The printer test needs printer management and print permission.
+1626	No printer found. Plug the cable in and search USB or LAN again, or type the address.
+1627	Printer assignments could not be loaded
+1628	The printer is restarting, wait up to 30 seconds…
+1629	The printer operation failed
+1630	Set up printers, reprint and cancel jobs
+1631	Printer name
+1632	Choose a printer name and address
+1633	Printers could not be loaded
+1634	Loading saved printers…
+1635	Application version
+1636	Which till the money goes into
+1637	Choose the till / treasury the money goes into
+1638	The QR link could not be saved
+1639	The QR service could not open
+1640	Pay by QR
+1641	QR payment is on
+1642	Stop the QR lock
+1643	Change the QR codes
+1644	Replace QR codes
+1645	QR link could not be saved
+1646	QR menu updated
+1647	QR menu updated
+1648	QR menu published
+1649	QR service unavailable
+1650	QR payment
+1651	QR payment (Epoint)
+1652	QR payment did not open.
+1653	Stop QR payment
+1654	Turn off the switch above to hide the QR. If the link is empty there is no QR; the link is not printed as text.
+1655	Turn off the switch above to hide the QR. If the link is empty there is no QR; the link is not printed as text.
+1656	Document
+1657	Invoice 
+1658	Document / name / note
+1659	Invoice corrected
+1660	Invoice deleted
+1661	Invoices
+1662	Invoices are not available in this app.
+1663	Cancel the invoice
+1664	Choose the invoice
+1665	Invoice total
+1666	More than the amount left to refund
+1667	The rest 
+1668	Enter the reason for the stock correction.
+1669	The stock has changed. Build a new plan.
+1670	Stock × purchase price
+1671	Stock × sale price
+1672	Balance to pay
+1673	Balance: 
+1674	Stock
+1675	Stock and item movements
+1676	Track stock and item movements
+1677	Enter a valid stock amount: e.g. 12 or 1,250.
+1678	Correct stock, record loss and waste
+1679	Choose a store to see the stock.
+1680	An image with a black background prints as a black block. Choose a logo with a transparent or white background.
+1681	Draft purchases
+1682	Added to the draft
+1683	Mixed
+1684	Return / write-off
+1685	The return failed
+1686	The return slip was not printed
+1687	Return — invoice 
+1688	Choose the amount to refund
+1689	To refund: 
+1690	Enter the returned item and quantity
+1691	Choose the returned product or amount
+1692	Returned
+1693	Returned — the amount was removed from the debt
+1694	Returned: 
+1695	Returned
+1696	Correct the gain document
+1697	Gain recorded
+1698	Write the note
+1699	Partial receipt
+1700	Price (₼)
+1701	Price (₼, empty = last purchase)
+1702	Price changed (this bill only)
+1703	Reason for the price change
+1704	Price change
+1705	Price difference
+1706	Price: total
+1707	Enter a valid price
+1708	Change the price manually
+1709	Ingredient without a price
+1710	The guest pays the bill by phone (Epoint)
+1711	Plan guest arrivals and track reservations.
+1712	Not connected
+1713	Manage the schedule
+1714	View the schedule
+1715	Enter the group name and each product’s size.
+1716	Short description
+1717	Received
+1718	Received — added to stock
+1719	Accepted
+1720	Enter the quantity to receive
+1721	Receiving till
+1722	Receive
+1723	Receipt code
+1724	Enter the receipt code
+1725	Print the receipt
+1726	Hookah
+1727	Export the report data to a file.
+1728	Edit
+1729	The edit was not confirmed. Check the card before trying again.
+1730	Recipe saved
+1731	Type the recipe name
+1732	Recipes
+1733	View the recipe
+1734	The image must be smaller than 8 MB.
+1735	The image dimensions are too large.
+1736	The image could not be read.
+1737	Remove the image
+1738	The restaurant name, address, phone and opening hours appear at the top of the receipt.
+1739	Restaurant, display and printer
+1740	Restaurant, printer, receipt and system
+1741	Create, move and cancel reservations
+1742	Reservation created
+1743	Manage reservations
+1744	Recipe cost
+1745	A role name is required
+1746	No print purpose assigned
+1747	Roles and permissions
+1748	Create roles and grant permissions
+1749	Roles and permissions
+1750	Loading roles…
+1751	Role name
+1752	Rejected
+1753	Rejected (
+1754	Rejected
+1755	Reject
+1756	Shelf
+1757	Colour
+1758	Sold, revenue and profit are for the selected period
+1759	Sold
+1760	Sold (₼)
+1761	Sold: 
+1762	Characters per line
+1763	Sale
+1764	Sale #
+1765	Sale (₼)
+1766	Sale details / edit
+1767	Sale corrected
+1768	Sale value
+1769	The sales report could not be loaded correctly.
+1770	Sales category
+1771	By points of sale
+1772	Point of sale (computer)
+1773	Sales invoices
+1774	Sales invoices — location, till, waiter, discount, debt; returns and reports.
+1775	Sales invoices, returns, reports
+1776	Sales invoices, returns and the sales report
+1777	Sale price (₼)
+1778	Enter a sale price above 0 ₼.
+1779	Reset the sales counts? Recipes and stock do not change.
+1780	Sale deleted
+1781	Sales and business day reports
+1782	Sales and operations reports
+1783	No sales
+1784	Sales − purchases
+1785	Edit the sale
+1786	Name shown at sale
+1787	Show at sale
+1788	Enter a sale price to show it at sale
+1789	At sale «1 portion / Half portion» is offered. Half the recipe is taken from stock.
+1790	Profit from sales
+1791	Profit from sales (₼)
+1792	Sales
+1793	View sales
+1794	Delete a sale
+1795	Find the sale and refund it
+1796	Sale details / edit
+1797	Not saved
+1798	Saved · type a new one to change it
+1799	Saved
+1800	Continue counting
+1801	Pay on the website
+1802	Counted
+1803	Reset items that were not counted (old balances are cleared)
+1804	Reset items not counted
+1805	Not counted
+1806	Counted
+1807	Counting
+1808	Stock count
+1809	The count was loaded into stock
+1810	Run and finish a stock count
+1811	Cancel the count? Stock is not touched.
+1812	Count document
+1813	Select Till and selected dishes, then check Döner. Customer and preparation tickets use the same device, separately.
+1814	The server asked for an operation that does not match.
+1815	The copy on the server is damaged. Write to support.
+1816	Copies on the server
+1817	The server could not confirm access. Check the connection.
+1818	Check on the server
+1819	No connection to the server. Check again.
+1820	Could not connect to the server.
+1821	Selected dishes — döner, bar, etc.
+1822	Selected
+1823	The selected products will move to this category.
+1824	The selected printer no longer exists. Choose again.
+1825	Selected dishes — grill, bar, etc.
+1826	The selected hall no longer exists.
+1828	Add the selected (
+1829	Take payment for the selected
+1830	The order did not open
+1831	The order is late
+1832	Order added to the bill. Remember to send it to the kitchen.
+1833	Order rules
+1834	Order price
+1835	Change order statuses
+1836	Prepare an order suggestion
+1838	Create an order
+1839	The order did not load
+1840	Change a product’s price in the order
+1841	Disable ordering
+1842	Give the order to the courier and move its status on
+1843	Move the order
+1844	Cancel the order
+1845	Cancel the order or a product in it
+1846	Orders
+1847	Orders and couriers
+1848	Orders and their history
+1849	Track order delivery and couriers.
+1850	View orders
+1851	Apply a discount to the order
+1852	Check the result of the deletion in Table management. The operation will not be retried automatically.
+1853	The deletion plan is not valid.
+1854	Enter the reason for deletion
+1855	Quantity removed
+1856	Deleted ones too
+1858	The order was added to the bill. Do not forget to send it to the kitchen.
+1859	Stop the order
+1860	System diagnostics
+1861	System and restaurant settings
+1862	Pay on the website
+1863	A black background prints as a black block on the receipt. Choose a logo with a transparent or white background.
+1864	List
+1865	Search the list: name / barcode
+1866	Scan with a scanner · automatic if left empty
+1867	Last purchase price
+1868	Cost of the last purchase (with extra costs)
+1869	The last cloud backup failed. The previous successful copy is kept.
+1870	Last update: 
+1871	Expiry
+1872	The last copy was checked and stored on the server.
+1873	Last price
+1874	Delete the last digit
+1875	Recent sales
+1876	Last error
+1877	Last updated: 
+1878	Last exit code
+1879	The default PIN is not safe. Enter a new 4-digit PIN
+1880	Apply static IP and gateway
+1881	Stock correction and write-off
+1882	Stock balance and product movements
+1883	View stock balance
+1884	Track stock, add products and manage movements.
+1885	The chat was not saved.
+1886	Turned off
+1887	Off
+1888	Reset
+1889	Reset and exit
+1890	Since the reset
+1891	Reset done
+1892	Sort:
+1893	Reason *
+1894	Enter the reason
+1895	Wrong answer
+1896	Wrong order
+1897	Entered by mistake
+1898	Permissions
+1899	Permissions saved — staff get them at their next sign-in
+1900	Document
+1901	No rows
+1902	Characters per line
+1903	Full cloud backup
+1904	Fully returned
+1905	Full payment
+1906	Completeness
+1907	Not found
+1908	Choose a date
+1909	Date corrected — the batch is back in use
+1910	Choose a date
+1911	Date and time
+1912	Choose a date
+1913	Dessert
+1914	Supplier, employee, customer
+1915	Sign in again
+1916	Export for the terminal (TXT)
+1917	Load from the terminal / a file
+1918	Delivery fee: 
+1919	Edit the delivery
+1920	Test page sent
+1921	The test page could not be sent: 
+1922	Total changed: 
+1923	Change the total amount
+1924	The transfer failed
+1925	Enter a valid amount
+1926	Enter a valid amount
+1927	All devices were tried. If the printer is on the network, type its address.
+1928	All dishes — main kitchen
+1929	All payments
+1930	Turkish
+1931	Supply
+1932	Supplier
+1933	To the supplier’s account
+1934	Supplier and purchase order
+1935	Choose a supplier and items
+1936	Create suppliers, edit purchase orders
+1937	No suppliers
+1938	Supplier terms
+1939	Supplier, employee, customer — debt and payment
+1940	Suppliers and purchasing
+1941	Suppliers and purchases
+1942	Suppliers and customers
+1943	Suppliers and customers — debts in one place.
+1944	View suppliers
+1945	Debt to suppliers
+1946	What we owe suppliers
+1947	Choose the supplier
+1948	Choose the supplier or type its name
+1949	Supplier code
+1950	Payment to the supplier
+1951	Suppliers
+1952	Safe mode
+1953	Suggestion
+1954	If required
+1955	Repair
+1956	Clear
+1957	Settings
+1958	Search ingredients
+1959	Ingredients, portions and cost
+1960	Export to the scale
+1961	On confirmation the items enter stock, 
+1962	Confirm
+1963	Confirm and receive
+1964	Confirm: printer connection will change
+1965	Confirm: old codes will stop working
+1966	Confirmed — it became an order
+1967	Description
+1968	No printer found on USB.
+1969	No USB printer found.
+1970	Search USB again
+1971	Unit price (₼)
+1972	Currency display
+1973	Variant price
+1974	Default gateway
+1975	The time is wrong
+1976	Expired
+1977	Expired 
+1978	Expired (
+1979	Expired (to discard)
+1980	Expired, written off
+1981	On time
+1982	Export the data to a file
+1983	Database
+1984	Or an amount (if no product is chosen)
+1985	Or by amount (₼)
+1986	Role
+1987	A role’s permissions are set on the «Permissions» tab.
+1988	Status
+1989	The Windows firewall blocks the printer’s answer. Press “Allow (Administrator)” and answer “Yes” to Windows.
+1990	X report
+1991	The X report could not be taken.
+1992	The X report is not available in this app.
+1993	An ingredient or unit has changed. Check the costing again.
+1994	Type the ingredient name
+1995	Xprinter not found. Check that the printer’s Ethernet cable is connected to this computer’s router.
+1996	No Xprinter found. Check that its Ethernet cable is connected to this computer’s router.
+1997	Xprinter — IP and gateway
+1998	Xprinter — IP and gateway
+1999	Expense / till
+2000	Expense deleted
+2001	Add the expense
+2002	Expenses
+2003	Record expenses
+2004	Treasury
+2005	Money enters and leaves the treasury by transfer.
+2006	Save (unconfirmed)
+2007	Saved
+2008	On save, the stock and the supplier’s debt are corrected to the new quantity and price.
+2009	Only a read-only query is run.
+2010	Only without recipe
+2011	Order only
+2012	Created
+2013	Create and add the selected
+2014	Half portion price
+2015	Half portion price (₼)
+2016	Enter a valid half portion price (leave empty for no half portion).
+2017	Published
+2018	Font width
+2019	Font height
+2020	Choose a printer
+2021	The printer is restarting, wait up to 30 seconds…
+2022	Printer — MAC / current IP
+2023	Loading printers…
+2024	Printer name
+2025	Not entered
+2026	Green
+2027	Backup
+2028	Backup and restore
+2029	Back up and restore
+2030	Total changed: 
+2031	Change the final total
+2032	Write what the dish is made of — the cost is calculated automatically.
+2033	Dish
+2034	Find dish
+2035	Dish or category
+2036	Search dish or category…
+2037	Dishes
+2038	Meals (deduction)
+2039	Write what the dish is made of — cost and profit are calculated automatically.
+2040	After the new IP is confirmed, change the printer address in the POS too and print a test receipt.
+2041	New IP address
+2042	The printer reported and confirmed the new IP, mask and gateway.
+2043	New PIN (4 digits, unchanged if empty)
+2044	New PIN (4 digits, empty keeps it)
+2045	Enter the new PIN again
+2046	New QR order: 
+2047	New QR order: 
+2048	New purchase invoice
+2049	When a new month starts, each employee shows the full salary again.
+2050	For a new public key, enter the private key too.
+2051	New total (estimated)
+2052	New employee
+2053	New item created
+2054	New item name
+2055	New customer
+2056	New price (₼) · 
+2057	Open a new order and add products
+2058	New expiry date
+2059	New total (₼) · now 
+2060	New supplier name
+2061	New expense
+2062	New location
+2063	New delivery order
+2064	Restart attempts
+2065	Reprint
+2066	Refresh
+2067	Seats must be 1–100.
+2068	Create a local backup and restore it
+2069	The local operation failed.
+2070	Location
+2071	Locations
+2073	Edit the location
+2074	Green
+2075	No — try the next
+2076	Check and back up
+2077	The check did not complete.
+2078	Test page sent
+2079	Test page not sent: 
+2080	Grant permission to skip checks
+2081	To test, open a 1 ₼ bill: Payment → «Pay by QR», scan with a phone and pay.
+2082	Checked: no active payment or free access grant yet.
+2083	Checking…
+2084	Checking…
+2085	Up
+2086	The administrator must add Restaurant POS to your account. Paying for another POS does not unlock it.
+2087	Compact list
+2088	Z report
+2089	The Z report could not be taken. Check the day’s status on the Dashboard.
+2090	The Z report is not available in this app.
+2091	The hall name is not valid.
+2092	The hall no longer exists.
+2093	The hall no longer exists. Build a new plan.
+2094	The hall plan has changed.
+2095	Edit the hall plan
+2096	Halls and table layout
+2097	Halls and table layout
+2098	Creating the hall could not be confirmed. Check Table management.
+2099	Loss
+2100	Sold at a loss
+2102	name or phone
+2103	purchase
+2104	purchase price
+2105	stock view
+2106	monthly salary
+2107	open
+2108	open
+2109	Monday
+2110	closed
+2111	another till
+2112	debt amount
+2113	this computer
+2114	Friday
+2115	Thursday
+2116	in the period
+2117	Find the API keys in your epoint.az dashboard: the public key (starts with «i») and the private key.
+2118	on hold
+2119	all
+2120	ready
+2121	ready
+2122	preparing
+2123	preparing
+2124	not closed yet
+2125	closed
+2126	computer 
+2127	voided
+2130	menu editing
+2131	sent to kitchen
+2132	relevant
+2133	items
+2134	product editing
+2135	e.g. Aysel
+2136	e.g. Bazar LLC
+2137	e.g. Coca-Cola 1L
+2138	e.g. Branch 2, Narimanov
+2139	e.g. Till 1, Treasury
+2140	e.g. Till, Kitchen, Grill, Bar
+2141	e.g. bread from the shop
+2142	e.g. Tomato
+2143	e.g. Sponsorship
+2144	e.g. store rent
+2145	e.g. monthly count
+2146	e.g. cashier Elvin took it
+2147	e.g. invoice no. 123
+2148	e.g. ring at the door
+2149	e.g. driver, car number
+2150	e.g. entered by mistake, test sale
+2151	e.g. arrived spoiled
+2152	e.g. Drinks
+2153	e.g. Meat fridge
+2154	sent to kitchen
+2155	location price
+2156	stock correction
+2157	stock × purchase
+2158	stock × sale
+2159	by stock: sale − purchase
+2160	price
+2161	sold − cost
+2162	sale
+2163	sales amount (returns deducted)
+2164	sales − returns
+2165	at sale price 
+2166	not counted
+2167	order / partial receipt
+2168	in the list
+2169	reason
+2170	successful
+2171	points to spend
+2172	or press.", "Type the printer
+2174	Work schedule
+2175	The print width must match the printer’s physical specification.
+2176	Download printable cards
+2177	Print jobs
+2178	Print method
+2179	Delivery time (days)
+2180	Delivery invoice #
+2181	Delivery orders and courier reports
+2182	Create deliveries and manage couriers
+2183	Deliveries and couriers
+2184	Manage delivery
+2185	View delivery
+2186	Edit delivery
+2187	Delivered
+2188	Missing
+2189	Receipt settings saved
+2190	Save receipt settings
+2191	Receipt layout
+2192	Receipt logo
+2193	Receipt not found
+2194	Print receipts
+2195	Receipt printing and reprinting
+2196	Returns against a receipt and refunds
+2197	Preview the receipt
+2198	Too many uploads. Try again in an hour.
+2199	Sign out
+2200	Exit code
+2201	Weight barcode prefix
+2202	By weight (scale)
+2203	Weighted average
+2204	No items sold by weight with a PLU
+2205	Edit the payment document
+2206	Payment check
+2207	Payments
+2208	Compare payments
+2209	Combined list of payments
+2210	Check the payment
+2211	Pay
+2212	Paid: 
+2213	Paid
+2214	Paid period: 
+2215	Unpaid (
+2216	Choose an unpaid invoice
+2217	The unpaid part is added to the debt of the person you choose.
+2218	The amount paid cannot exceed the total
+2219	Take payment
+2220	Payment received — 
+2221	Choose the button to open payment.
+2222	The payment cannot exceed the debt
+2223	Edit payment document
+2224	Payment recorded
+2225	Accept payments
+2226	The payment page could not open.
+2227	Payment and till
+2228	Payment method
+2229	Take the payment
+2230	Take the payment at the till now; the bill closes.
+2231	Refund the payment to the customer
+2232	Choose the payment
+2233	Check payment
+2234	Payments
+2235	Payments could not be loaded
+2236	Compare payments
+2237	Single list of payments
+2238	Payment checks
+2239	View payments
+2240	Size (
+2241	Unit of measure
+2242	Size options
+2243	The sizes were not combined
+2244	Combine sizes
+2245	Enter valid sizes and prices. Sizes must not repeat.
+2246	First add products to the POS menu.
+2247	First type the printer name
+2248	The preview failed
+2249	The preview shows the chosen settings. Print a test receipt on the physical printer separately.
+2250	Preview failed
+2251	The preview shows the chosen settings. Print a test receipt on the physical printer separately.
+2252	Also close orders that are not their own
+2253	General CSV
+2254	Total balance
+2255	Total stock
+2256	Enter the address
+2257	Product
+2258	Product / barcode
+2259	Product name
+2260	Search products
+2261	Product not found
+2262	Products separately: 
+2263	Products: 
+2264	Add on top
+2266	Method
+2267	Cover photo
+2268	Cover URL (optional)
+2269	Wednesday
+2270	Tuesday
+2271	payment amount
+2272	e.g. Till, Kitchen, Kebab, Bar
+2273	product
+2274	OPENING
+2275	Rent
+2276	Allow (Administrator)
+2277	Import finished: 
+2278	Importing…
+2279	Import
+2280	Opening balance (₼)
+2281	Declined
+2282	Rejection reason
+2283	Back up now
+2284	Paid now (₼) — all goes to debt if empty
+2285	No internet. The assistant only works online. The message was not sent.
+2286	No internet. The complaint was not sent.
+2287	Waste
+2288	Waste / spoiled
+2289	Production
+2290	Hot section
+2291	Usage is active
+2292	Usage rights
+2293	Access confirmed.
+2294	Users
+2295	Loss
+2296	Loss (count, correction)
+2297	Losses
+2298	Loss value: 
+2299	Export
+2300	Allow (Administrator)
+2301	Move inside
+2302	Move into
+2303	Drink
+2304	Drinks / Water
+2305	Open and close the business day
+2306	Work schedule
+2307	Workspace
+2308	Operation history
+2309	Business
+2310	No business assigned
+2311	Business management
+2312	Available
+2313	Employee accounts, location assignment and salary payments.
+2314	Employee list
+2315	Create and deactivate employees
+2316	No employees — create one on the Employee list tab.
+2317	Employee: 
+2318	Employee sections
+2319	Employees, permissions and salaries
+2320	Manage employees
+2321	Monthly salaries, advances and meal deductions.
+2322	Clock in and out
+2323	The complaint was not sent: 
+2324	Pastry
+2325	Font width
+2326	Font height
+2327	Branches
+2328	Switch between branches
+2329	No branch
+2330	Manage the branch remotely
+2331	No network printer found.
+2332	Find Xprinter on network
+2333	Update Restaurant POS to search for printers on the network.
+2334	The image must be smaller than 8 MB.
+2335	Image catalog
+2336	Image could not be read
+2337	The image could not be read.
+2338	Image — HTTPS URL
+2339	Photo cards
+2340	Remove image
+2341	The image is mostly black. Choose a white or transparent background.
+2342	The image dimensions are too large.
+2343	Terms
+2344	Private key
+2345	Saturday
+2346	Manually
+2347	Type it
+2348	Contact person
+2349	Extra income
+2350	Extra costs — 
+2351	The command was sent, but the new settings were not confirmed. Check the printer and network, then search again.
+2352	Operation
+2353	Operation history
+2354	The operation took too long. No new operation was sent.
+2355	Enter at least one item and quantity
+2356	At least one row is needed
+2357	Select at least one print purpose
+2358	Best seller
+2359	Best sellers
+2360	Main
+2361	Before
+2362	First take the payment on the bank terminal. Enter the 12-digit RRN from the slip.
+2363	First activate the till on this computer.
+2364	First add the products
+2365	Type the printer's name first
+2366	First add a supplier
+2367	Previous invoice
+2368	Previous balance
+2369	Previous prices
+2370	The previous request did not finish. Your messages are kept. If you made a change, check the result in the relevant section; the operation will not be retried automatically.
+2371	Replace
+2372	pcs
+2374	— No category —
+2375	← List
+2376	★ Suggestion
+2378	🛵 Give to courier
+2379	32.00 ₼
+2380	32.00
+2381	info
+2382	success
+2383	{ps0}: {ps1}
+2384	danger
+2385	warning
+2386	Reason is required
+2387	Warehouse
+2388	Goods
+2389	Partners
+2390	Delivery
+2391	Copied to flash drive: 
+2392	Load from file (flash drive)
+2393	The file copied to the flash drive is not encrypted — keep the drive safe. The current database is kept aside before loading.
+2394	Copy to flash drive
+2395	Moved
+2396	Type its name
+2397	 : new sub-category
+2398	Cancel
+2399	+ Sub-category
+2400	+ Add from stock
+2401	+ Create menu
+2402	Select all
+2403	 selected
+2404	Delete selected
+2405	Move selected →
+2406	Move selected
+2407	Select
+2408	Menu
+2409	Menu contents
+2410	Role deleted
+2411	{ps0}{ps1}
+2412	Manage your team, roles and access permissions.
+2413	Adjustment
+2414	Table {ps0}
+2415	{ps0} · {ps1}
+2416	License is active
+2417	PIN code
+2418	No order is open
+2419	How many to void? 1–
+2420	Between 1 and 
+2421	reason
+2422	New price (₼) · 
+2423	Enter a valid price
+2424	Reason for the price change
+2425	Active order
+2426	Active order
+2427	sent
+2428	sent
+2429	new
+2430	new
+2431	new — not sent yet
+2432	new — not sent yet
+2433	Cost 
+2434	One less
+2435	One more
+2436	Change the price on this bill
+2437	Price
+2438	Remove new
+2439	Remove new
+2440	e.g. no herbs, extra mayo
+2441	Account is being prepared...
+2442	 · Have the customer read this code over the phone.
+2443	You can pay for all, share or select meals. Account changes are locked while QR is open. Closing this window does not stop the QR payment.
+2444	Copy link
+2445	Try again
+2446	Epoint account saved
+2447	The guest reads the QR code at the table with the phone and pays the bill on the site with a bank card. No need to download software. The money goes directly to the restaurant's Epoint account.
+2448	QR payment has not yet been opened on the Possystem server. You can save the keys now; it will work as soon as it opens.
+2449	Hold
+2450	Move
+2451	The private key is stored encrypted only on the server and is never displayed again at the checkout or on the screen. QR payment is still closed in a restaurant with an active SUNMI fiscal cash register.
+2452	Cashier changed the total
+2453	New total (₼) · now 
+2454	New total (₼) · now 
+2455	Enter a valid amount
+2456	Total changed: 
+2457	The printer is not connected. The receipt is queued and prints when the printer is back.
+2458	Partner
+2459	Change the final total
+2460	Swap
+2461	JSON
+2462	clipboard
+2463	QR service unavailable
+2464	Ready-made cover pictures
+2465	Or pick a ready-made picture (optional)
+2466	Choose a PNG, JPEG or WebP image.
+2467	The image must be smaller than 8 MB.
+2468	The image could not be read.
+2469	The image dimensions are too large.
+2470	Choose a smaller image.
+2471	QR menu published
+2472	QR menu published
+2473	QR menu updated
+2474	Upload image
+2475	Upload image
+2476	Remove image
+2477	QR orders and 3D
+2478	Guests scan their table code; the cashier confirms each order.
+2479	Guests scan their table code; the cashier confirms each order.
+2480	Published
+2481	Offline
+2482	Manage 3D models on the website
+2483	Manage 3D models on the website
+2484	Refresh POS menu
+2485	Please wait…
+2486	Publish menu
+2487	Disable ordering
+2488	Restaurant name
+2489	Short description
+2490	Logo URL (optional)
+2491	Cover URL (optional)
+2492	Restaurant logo
+2493	Restaurant logo
+2494	Cover photo
+2495	Choose a logo and cover from your computer. Without a cover the guest page opens with the restaurant's name, logo and colour; you can also pick one of the ready-made pictures. Publish the menu to save changes.
+2496	Choose a logo and cover from your computer. Without a cover the guest page opens with the restaurant's name, logo and colour; you can also pick one of the ready-made pictures. Publish the menu to save changes.
+2497	Colour
+2498	blue
+2499	Blue
+2500	Blue
+2501	green
+2502	Green
+2503	burgundy
+2504	Burgundy
+2505	Burgundy
+2506	amber
+2507	Amber
+2508	Amber
+2509	Layout
+2510	Photo cards
+2511	Compact list
+2512	Prices, categories and options come from the POS menu. Republish after changes. The main till and internet must remain available for new orders.
+2513	Prices, categories and options come from the POS menu. Republish after changes. The main till and internet must remain available for new orders.
+2514	First add products to the POS menu.
+2515	First add products to the POS menu.
+2516	First create areas and tables.
+2517	First create areas and tables.
+2518	Find product
+2519	Description
+2520	Image — HTTPS URL
+2521	Table QR codes
+2522	Confirm: old codes will stop working
+2523	Replace QR codes
+2524	Download printable cards
+2525	Open the HTML file in a browser and choose Print / PDF. Place each card on its matching table.
+2526	Open the HTML file in a browser and choose Print / PDF. Place each card on its matching table.
+2527	Open menu
+2528	Open menu
+2529	New QR order: 
+2530	Order added to the bill. Remember to send it to the kitchen.
+2531	QR orders
+2532	Close
+2533	Refresh
+2534	No QR orders yet.
+2535	No QR orders yet.
+2536	Items: 
+2537	Items: 
+2538	Accept and open bill
+2539	Accept and open bill
+2540	Rejection reason
+2541	Reject
+2542	Reject
+2543	Rejected
+2544	Menu, table codes and 3D models
+2545	Integrations
+2546	E-kassa and bonus
+2547	Restaurant
+2548	Account and details
+2549	Language & display
+2550	App language, display and touch
+2551	Connect devices
+2552	Printed
+2553	Logo, QR and paper
+2554	Updates
+2555	Check for a new version and install
+2556	System
+2557	Logs and POS service
+2558	Backup
+2559	Danger zone
+2560	Action failed
+2561	Saved, but the list could not refresh
+2562	Connection error
+2563	Inventory data could not load
+2564	Sold out
+2565	Check the quantity. Waste cannot exceed available stock.
+2566	Enter a reason
+2567	Draft
+2568	Negative balance: 
+2569	No result found.
+2570	portion
+2571	No recipe
+2572	No permission to edit recipes
+2573	New rows need name, quantity and price
+2574	No permission to create stock items
+2575	Item created but id missing
+2576	Create recipe
+2577	New purchase
+2578	Enter a product, valid quantity and price on every line
+2579	New supplier
+2580	Name is required
+2581	Enter a valid positive amount
+2582	— Cashier not selected —
+2583	: remaining 
+2584	no more than
+2585	 · remaining 
+2586	Loading…
+2587	Choose a supplier…
+2588	All goods
+2589	★ Offer: the most favorable price and delivery time together (every day waiting counts as 2% more). The "preferred" supplier is always superior.
+2590	This month
+2591	 batch has expired — deprecated, must be discarded (
+2592	View batches →
+2593	In stock
+2594	Under review
+2595	Refrigerator, freezer, shelf and zones — parties are placed in them.
+2596	rp-
+2597	When the balance + on-track is reduced to a minimum, the system creates a draft purchase to the proposed supplier (up to the target, at least up to the optimal order). If the draft is not approved in Purchases → Drafts, the order does not go through.
+2598	The value is based on the party's own cost, in the absence of a party, by the chosen method (
+2599	) is calculated.
+2600	kg
+2601	litre
+2602	container
+2603	Select a stock product…
+2604	Quantity
+2605	— New supplier —
+2606	Choose…
+2607	 · debt 
+2608	Main warehouse
+2609	 can be returned
+2610	Drafts
+2611	Returns
+2612	Supplier prices
+2613	Report
+2614	All suppliers
+2615	All objects
+2616	Invoice 
+2617	Additional costs: 
+2618	 — account · debt 
+2619	Delete this location? History is preserved. Move linked tills and stock first.
+2620	Deleted
+2621	 object · bind the vaults to the object in the Vaults section
+2622	 till
+2623	Today: cash 
+2624	 · card 
+2625	No tills assigned
+2626	Edit
+2627	Remove
+2628	Open tills
+2629	No object yet. Create a branch with "+ New object" (eg Branch 1, Narimanov).
+2630	Write the original balance correctly
+2631	Check the accounts and amount.
+2632	Delete the till? Close its shift and transfer its balance first. History is preserved.
+2633	Point of sale not connected to the checkout: 
+2634	No location
+2635	Edit location
+2636	Delete location? Move linked tills and stock first. History is preserved.
+2637	Delete location
+2638	 — movements (other than sales)
+2639	Write the discount correctly
+2640	: quantity and price must be correct
+2641	Card
+2642	Cash
+2643	Our debt 
+2644	Advance 
+2645	 — hesab · 
+2646	our debt 
+2647	debt 
+2648	Month: 
+2649	Paid
+2650	Total cost
+2651	 cost
+2652	Category
+2653	All tills
+2654	All types
+2655	Debt 
+2656	New reservation
+2657	New delivery
+2658	+ New order
+2659	 en route · 
+2660	 debt
+2661	All couriers
+2662	All branches
+2663	 overhead)
+2664	Paid (
+2665	Open (
+2666	{ps0}: {ps1} row saved
+2667	 new, 
+2668	Line 
+2669	All warehouses
+2670	PLU 
+2671	 sold
+2672	Linked to menu
+2673	Link to menu
+2674	 goods · purchase 
+2675	 · sales 
+2676	 · expected earnings 
+2677	 · profit from sale 
+2678	Showing first 1500 rows — narrow by search.
+2679	Entity
+2680	Location
+2681	Location not assigned
+2682	Till is not linked to a branch
+2683	Till is not linked to a branch
+2684	Choose a date
+2685	Edit payment document
+2686	Amount (₼)
+2687	Date and time
+2688	Reason
+2689	Note
+2690	Till / treasury
+2691	The correction updates debt and cash together and preserves the previous transaction in the audit log.
+2692	The correction updates debt and cash together and preserves the previous transaction in the audit log.
+2693	Save correction
+2694	Save correction
+2695	Document / name / note
+2696	All payments
+2697	All payments
+2698	Document
+2699	Date
+2700	Name / reason
+2701	Amount
+2702	No documents in this period
+2703	No documents in this period
+2704	Payments
+2705	Staff, salary and warehouse access
+2706	Staff accounts and payroll cards are linked. Managers see all warehouses; warehouse staff see only assigned warehouses.
+2707	Staff accounts and payroll cards are linked. Managers see all warehouses; warehouse staff see only assigned warehouses.
+2708	Staff
+2709	Salary
+2710	Warehouses
+2711	Warehouses
+2712	Merge with an existing warehouse employee
+2713	Monthly salary (₼)
+2714	No branch
+2715	Enter a valid salary
+2716	Save
+2717	Manage remote branch
+2718	Branch warehouses and tills
+2719	POS devices under the same owner share snapshots automatically while online. Each branch shows its last update.
+2720	POS devices under the same owner share snapshots automatically while online. Each branch shows its last update.
+2721	Product / barcode
+2722	Product / barcode
+2723	No other till has uploaded yet. Branch POS devices must be open and linked to the same owner.
+2724	No other till has uploaded yet. Branch POS devices must be open and linked to the same owner.
+2725	Last updated: 
+2726	Till
+2727	Till
+2728	Balance
+2729	Balance
+2730	No till data
+2731	Warehouse
+2732	Mal
+2733	Product
+2734	Stock
+2735	Stock
+2736	No products found
+2737	Recent sales
+2738	Sale
+2739	Table / branch
+2740	Table / branch
+2741	No sales today
+2742	No sales today
+2743	Details
+2744	Delivery invoice #
+2745	Customer
+2746	Address / phone
+2747	Address / phone
+2748	Courier
+2749	Courier
+2750	Count
+2751	Total: 
+2752	Total: 
+2753	Delivery fee: 
+2754	Delivery fee: 
+2755	Print invoice
+2756	Print invoice
+2757	Edit delivery
+2758	Sale details / edit
+2759	Restaurant menu
+2760	Categories
+2761	Recipe costing
+2762	Locations
+2763	Cash accounts
+2764	Employees
+2765	Payment documents
+2766	Income
+2767	This section could not open
+2768	Retry or return to management. If it continues, provide the Diagnostics log to support.
+2769	Try again
+2770	Back to management
+2771	Refunds
+2772	Daily management
+2773	Menu, team and daily work
+2774	Inventory & purchasing
+2775	Products, purchases and partners
+2776	Guest services
+2777	Everything for your guests
+2778	Finance & reporting
+2779	Revenue, payments and oversight
+2780	Device, security and preferences
+2781	MANAGEMENT
+2782	Run your restaurant with ease
+2783	Every section you need is one tap away.
+2784	Find a section…
+2785	Find a section
+2786	Clear search
+2787	Management sections
+2788	SECTIONS
+2789	SEARCH RESULTS
+2790	SELECTED SECTION
+2791	Search results
+2792	{ps0} sections found
+2793	{ps0} sections found
+2794	No sections found
+2795	Try a different search term.
+2796	Loading data…
+2797	Recipe costing
+2798	Expenses
+2799	Income
+2800	Export
+2801	Check print settings
+2802	Paper must be 40–120 mm; check DPI and columns
+2803	Printable width and columns do not fit the paper
+2804	Paper size
+2805	Printer setting
+2806	 mm
+2807	Custom size
+2808	Custom size (mm)
+2809	Paper width
+2810	DPI
+2811	Printable width (dots)
+2812	0 = automatic. Use your printer specifications for exact printable width and DPI.
+2813	Receipt preview
+2814	Sample order · readable preview
+2815	Preview scale
+2816	Screen scale
+2817	Receipt to print
+2818	columns
+2819	dots
+2820	Kitchen
+2821	Test receipt could not be sent. Check the connection and try the next printer.
+2822	Logo is too large
+2823	The image is mostly black. Choose a white or transparent background.
+2824	Logo could not be saved
+2825	Logo saved
+2826	Image could not be read
+2827	Preview failed
+2828	QR link could not be saved
+2829	Receipt settings saved
+2830	Updates work in the installed application.
+2831	Printer setup
+2832	1. Choose where the printer is used, then search
+2833	Virtual printer — no paper output
+2834	No printer selected
+2835	Change
+2836	Find printer
+2837	Searching…
+2838	Search again
+2839	Receipt settings
+2840	Logo, QR, header and paper layout
+2841	Application service
+2842	Open logs or restart the POS service when necessary.
+2843	Test page not sent: 
+2844	Every device was tried. If the printer is on the network, type its address.
+2845	Type the printer's name first
+2846	No USB printer found.
+2847	No network printer found.
+2848	No printer found. Plug the cable in and search USB or LAN again, or type the address.
+2849	Choose a printer name and address
+2850	Select at least one print purpose
+2851	 printer and print purposes saved
+2852	Remove "{ps0}"?
+2853	Remove "{ps0}"?
+2854	Kitchen — all dishes
+2855	Kitchen — selected dishes
+2856	No print purpose assigned
+2857	 printer
+2858	 printer
+2859	Printer name
+2860	e.g. Till, Kitchen, Grill, Bar
+2861	Search
+2862	Use a saved printer
+2863	Select printer
+2864	Select printer
+2865	OK — this is the 
+2866	OK — this is the 
+2867	 printer
+2868	Search USB again
+2869	Search LAN again
+2870	Type it
+2871	A test page was sent to this device. 
+2872	A test page was sent to this device. 
+2873	 printer printed it?
+2874	 printer printed it?
+2875	No — try the next
+2876	Printer address
+2877	Printer address
+2878	Network printer: tcp:IP:9100 · Windows queue: type its name
+2879	Test page sent
+2880	Test print
+2881	Which receipts should this device print? Select more than one if needed.
+2882	Which receipts should this device print? Select more than one if needed.
+2883	Kitchen ticket routing
+2884	All dishes — main kitchen
+2885	Selected dishes — grill, bar, etc.
+2886	Open a dish in the Menu and choose this printer. Till receipts can use this same device.
+2887	Open a dish in the Menu and choose this printer. Till receipts can use this same device.
+2888	Dishes printed here
+2889	Select Till and selected dishes, then check Döner. Customer and preparation tickets use the same device, separately.
+2890	Find dish
+2891	Back
+2892	Change printer
+2893	Change printer
+2894	New printer
+2895	New printer
+2896	Loading saved printers…
+2897	Printers
+2898	Type the printer's name and press Search.
+2899	Type the printer's name and press Search.
+2900	+ Add printer
+2901	{ps0}. {ps1}
+2902	The check did not complete.
+2903	Access confirmed.
+2904	Restaurant POS has not been assigned to this account.
+2905	The server could not confirm access. Check the connection.
+2906	Checked: no active payment or free access grant yet.
+2907	The payment page opened in your browser. Check again here after paying.
+2908	The payment page opened in your browser. Check again here after paying.
+2909	Checking subscription…
+2910	Checking subscription…
+2911	Restaurant POS
+2912	Access confirmed
+2913	Access confirmed
+2914	This POS is not assigned to your account
+2915	Pay to continue
+2916	Sign in again to retrieve your access license.
+2917	Sign in again to retrieve your access license.
+2918	An administrator must assign Restaurant POS. Paying for another POS does not unlock this one.
+2919	Check your connection and try again.
+2920	PIN access requires an active subscription or administrator access grant.
+2921	month
+2922	month
+2923	Sign in again
+2924	Sign in again
+2925	Opening…
+2926	Pay on the website
+2927	Checking…
+2928	Check payment
+2929	Sign out of account
+2930	Windows Firewall blocks the printer’s reply. Press “Allow (Administrator)” and answer “Yes” to Windows.
+2931	Windows Firewall blocks the printer’s reply. Press “Allow (Administrator)” and answer “Yes” to Windows.
+2932	No Xprinter found. Check that its Ethernet cable is connected to this computer’s router.
+2933	Xprinter — IP and gateway
+2934	Select an Ethernet Xprinter by MAC address. The computer’s network settings stay unchanged.
+2935	Select an Ethernet Xprinter by MAC address. The computer’s network settings stay unchanged.
+2936	Find Xprinter on network
+2937	Allow (Administrator)
+2938	Printer — MAC / current IP
+2939	Printer — MAC / current IP
+2940	 · gw 
+2941	 · DHCP
+2942	The printer is not on this computer’s network: printer 
+2943	The printer is not on this computer’s network: printer 
+2944	 (gw 
+2945	computer 
+2946	Match this computer’s network
+2947	New IP address
+2948	Subnet mask
+2949	Default gateway
+2950	After the new IP is verified, update the POS printer address and print a test receipt.
+2951	After the new IP is verified, update the POS printer address and print a test receipt.
+2952	The printer is restarting, wait up to 30 seconds…
+2953	Confirm: printer connection will change
+2954	Apply static IP and gateway
+2955	The printer reported and confirmed the new IP, mask and gateway.
+2956	The command was sent, but the new settings were not confirmed. Check the printer and network, then search again.
+2957	Access denied
+2958	Switch branches
+2959	Location management
+2960	Checking the checkout status for the sale.
+2961	items
+2962	Category
+2963	Sub-category
+2964	Sub-category
+2965	Has sub-categories
+2966	Has sub-categories
+2967	Move into
+2968	— Top level —
+2969	— Top level —
+2970	Menu saved
+2971	Create menu
+2972	Create menu
+2973	Menu name
+2974	Price (₼)
+2975	Menu price
+2976	Set menus (automatic)
+2977	Set menus (automatic)
+2978	Menu category
+2979	Add a product
+2980	Product name
+2981	Search products
+2982	quantity
+2983	quantity
+2984	remove
+2985	remove
+2986	Products separately: 
+2987	Products separately: 
+2988	Saved
+2989	Edit: 
+2990	Name
+2991	New PIN (4 digits, empty keeps it)
+2992	 · Draft
+2993	You are not authorized for the Staff section.
+2994	Manage login account, facility assignment and salaries from here.
+2995	A copy has been downloaded to this computer. Restore in Admin → Backup.
+2996	Last successful copy: 
+2997	Error code: 
+2998	All POS database and product images. Every 6 hours when the application is open and connected to the Internet, at the end of the day and when the application is closed. Only the last copy of each case is stored on the server. On a new computer: activate the vault, then «Restore from the cloud».
+2999	There is no copy on the server for this account.
+3000	Restore replaces all data on this computer with the selected copy. First a backup copy is taken, admin PIN is asked. The license for this computer does not change.
+3001	cm
+3002	Free trial use
+3003	Expires: 
+3004	draft
+3005	draft
+3006	on hold
+3007	open
+3008	sent to kitchen
+3009	preparing
+3010	ready
+3011	served
+3012	served
+3013	paid
+3014	closed
+3015	voided
+3016	Menu & stock
+3017	Products, recipes and stock
+3018	Trade
+3019	Purchases and sales
+3020	Finance
+3021	Cash, documents and reports
+3022	People & service
+3023	Staff, tables and delivery
+3024	Settings
+3025	Restaurant, printers and devices
+3026	Connect a printer and choose its purpose
+3027	Receipt logo, paper and QR
+3028	Display & language
+3029	Change the display and language
+3030	Menu and table codes
+3031	Account and restaurant details
+3032	Management
+3033	No sections have been assigned to this account.
+3034	Daily work and application settings
+3035	Try: recipes, printers…
+3036	Access permission required
+3037	No matching section. Try another word.
+3038	Tables
+3039	Table statuses
+3040	Available table
+3041	Free
+3042	Open bill
+3043	Active
+3044	Bill printed
+3045	Settings section
+3046	Update controls
+3047	Installed version
+3048	v
+3049	Downloading update
+3050	The application will restart during installation.
+3051	‹ Management
+3052	Sections
+3053	Payment screen could not open
+3054	Today in / out
+3055	Total receipts
+3056	Card receipts today
+3057	Sales receipts today
+3058	Total card receipts
+3059	Total sales receipts
+3060	No accounts yet. Create a till, bank or treasury with “New account”.
+3061	Open transfer
+3062	Money movements
+3063	Current balance
+3064	More actions
+3065	Shift · X/Z
+3066	Deposit - put money
+3067	Expenditure — take money
+3068	Edit
+3069	Transfer between accounts
+3070	From
+3071	Choose account
+3072	To
+3073	There is no other active account. Create an account in Cash accounts. Your balance is retained.
+3074	Available balance
+3075	Transfer all
+3076	The amount exceeds the current balance.
+3077	Transfers use the current balance. Sales receipts are not remaining funds or profit.
+3078	Transferring…
+3079	Transfer
+3080	Cancel
+3081	Opening balance
+3082	Sales receipt
+3083	Refund
+3084	Supplier payment
+3085	Debt payment
+3086	Expense
+3087	Money in
+3088	Money out
+3089	Document correction
+3090	money movements
+3091	Sales, refunds, transfers, salaries and other money in and out.
+3092	Search note, type or employee
+3093	Period opening
+3094	Receipt
+3095	Sign out
+3096	Period closing
+3097	Totals cover all movements in the selected period. Search filters the list only.
+3098	This older POS version omits sales. Update it to view all movements.
+3099	Showing the first 5,000 movements. Choose a shorter date range.
+3100	Type
+3101	Note / document
+3102	Agent
+3103	No movements in this period
+3104	Morning change
+3105	Cash from owner
+3106	Other
+3107	Bank deposit
+3108	Given to owner
+3109	Cash added outside sales.
+3110	Cash taken out, not an expense.
+3111	Choose
+3112	The amount is above the current balance.
+3113	Saving…
+3114	Update Restaurant POS to open the file.
+3115	The file could not be opened.
+3116	Support could not open
+3117	Message was not sent
+3118	Copy failed. Select the text and press Ctrl+C.
+3119	Assistant
+3120	Ask about inventory, sales and cash. I can check your permitted data.
+3121	Ask about inventory, sales and cash. I can check your permitted data.
+3122	Copied
+3123	Copied
+3124	Copy conversation
+3125	Copy conversation
+3126	Delete conversation
+3127	Delete conversation
+3128	Support type
+3129	Support type
+3130	Agent
+3131	New reply
+3132	New reply
+3133	No internet. The assistant works only online; you can write again when it is back.
+3134	No internet. The assistant works only online; you can write again when it is back.
+3135	Delete the assistant conversation saved on this computer?
+3136	Delete the assistant conversation saved on this computer?
+3137	Loading conversation…
+3138	Loading conversation…
+3139	Hello! How can I help?
+3140	Hello! How can I help?
+3141	Write your message to the support team.
+3142	Write your message to the support team.
+3143	What's in my stash?
+3144	Today's sale
+3145	How much money is in the cash register?
+3146	You
+3147	Support agent
+3148	Support agent
+3149	This question was read by AI (Groq)
+3150	This question was read by AI (Groq)
+3151	AI
+3152	PDF
+3153	 MB
+3154	 KB
+3155	Documents → Possistem → Köməkçi
+3156	Documents → Possystem → Assistant
+3157	Open
+3158	Show in folder
+3159	Show in folder
+3160	Save a copy
+3161	Save a copy
+3162	Attachment
+3163	Attachment
+3164	Report this answer as wrong
+3165	Report this answer as wrong
+3166	Reported ✓
+3167	Reported ✓
+3168	👎 Wrong answer
+3169	👎 Wrong answer
+3170	Copy message
+3171	Copy message
+3172	Copy
+3173	Copy
+3174	Thinking, preparing a response
+3175	Thinking, preparing a response
+3176	Thinking…
+3177	Thinking…
+3178	Sending…
+3179	Message
+3180	Message
+3181	Write a message…
+3182	Write a message…
+3183	Send
+3184	Choose your application language
+3185	Search languages
+3186	Current language
+3187	Language changes apply immediately.
+3188	Product names and entered data stay unchanged.
+3189	No matching languages.
+3190	Display
+3191	Appearance, window size and touch
+3192	Selected
+3193	Could not save the language. Please try again.
+3194	Language
+3195	Choose your application language
+3196	Search languages
+3197	Current language
+3198	Language changes apply immediately.
+3199	Product names and entered data stay unchanged.
+3200	No matching languages.
+3201	Display
+3202	Appearance, window size and touch
+3203	Selected
+3204	Could not save the language. Please try again.
+3205	 ({ps0})
+3206	Enter the return code on the customer's receipt.
+3207	R-ABC23XYZ
+3208	Find
+3209	The code is in the "RETURN CODE" line at the bottom of the check. It is case insensitive and doesn't care about hyphens.
+3210	Order
+3211	Table
+3212	Package
+3213	Check amount
+3214	It can be returned
+3215	Previous returns on this check
+3216	From which payment to return
+3217	Remaining: 
+3218	Select the wrong product
+3219	 can be returned
+3220	Return
+3221	{ps0} · You are not allowed to do this
+3222	From catalog
+3223	Name (AZ)
+3224	 (main kitchen)
+3225	Kitchen (main)
+3226	Name (TR)
+3227	Name (EN)
+3228	Station
+3229	Bar
+3230	Course
+3231	From
+3232	 · {ps0}
+3233	cash
+3234	card
+3235	This section is not available to your account — ask your administrator for roles.manage permission.
+3236	Select a role and turn each authority on or off. The change takes effect at each employee's next login.
+3237	+ New role
+3238	An administrator always has full authority — this is the only way to undo an error made on this screen.
+3239	Saving…
+3240	Delete role
+3241	Phone
+3242	waiter
+3243	cashier
+3244	kitchen
+3245	storekeeper
+3246	supervisor
+3247	manager
+3248	courier
+3249	Edit zone
+3250	Deposit (₼)
+3251	Deposit ₼
+3252	 · deposit 
+3253	{ps0} ({ps1})
+3254	Top 5
+3255	 portion
+3256	PID
+3257	Pinging…
+3258	Ping core
+3259	round trip 
+3260	 ms
+3261	Electron
+3262	Chromium
+3263	Node
+3264	Mode
+3265	Logs
+3266	Open logs folder
+3267	{ps0}× 
+3268	 · {ps0} min
+3269	License revoked
+3270	XXXX-XXXX-XXXX
+3271	{ps0}/{ps1}
+3272	 · +{ps0}
+3273	loading
+3274	staff
+3275	 — {ps0}
+3276	pin
+3277	{ps0} food
+3278	Cost (recipe)
+3279	Partner: 
+3280	Choose a partner
+3281	1 portion
+3282	portion-full
+3283	Table account payment QR code
+3284	i000000001
+3285	 ·••{ps0}
+3286	Table deposit
+3287	Pre-purchased · 
+3288	Deposit (minimum amount): 
+3289	 · the remainder of the deposit 
+3290	 added to the account
+3291	New deposit (₼)
+3292	If you write 0, the deposit is deleted.
+3293	partner
+3294	Select a partner at the bottom right of the order screen.
+3295	HTML
+3296	Copy JSON
+3297	receipt-preview
+3298	Raster: 
+3299	The POS core is unavailable.
+3300	Error
+3301	Restarting…
+3302	Retry now
+3303	Quit
+3304	Automatic backup
+3305	Open the backup page for full management and recovery.
+3306	Full backup page
+3307	QR · 
+3308	exp-
+3309	Batches
+3310	Export to Excel
+3311	+ New product
+3312	Current stock
+3313	Waste
+3314	loss / deletion
+3315	stock adjustment
+3316	Edit product
+3317	New product
+3318	Barcode
+3319	Unit
+3320	Amount is entered by Supply (purchase) or Adjustment. If the barcode is left empty, the program gives it by itself.
+3321	Recipe — 
+3322	Now this product is tracked as a finished product in the warehouse: 1 unit comes out of the warehouse for each sale (like cola, water). If you select an ingredient, the ingredient will be out of stock on sale.
+3323	” store string to be replaced with a ready-made recipe?
+3324	 : delete recipe
+3325	Choose composition from above.
+3326	+ New ingredient
+3327	Recipe
+3328	No matching food found.
+3329	 the food contains a product without a price tag.
+3330	FIFO
+3331	Cost percentage
+3332	Cost
+3333	Cost %
+3334	 the product is below the minimum
+3335	Total debt
+3336	With outstanding debt
+3337	+ New supplier
+3338	Debt
+3339	Account
+3340	Current debt: 
+3341	 — account movement
+3342	No movements
+3343	There are no expected goods left in this order.
+3344	Reset quantities
+3345	Receipt: enters the warehouse and is debited. In inspection: stored separately, after inspection enters the warehouse. Rejection: does not enter the warehouse, is not recorded in the loan.
+3346	Invoice — 
+3347	Invoice no.
+3348	Reception
+3349	In invoice
+3350	Quantity difference: between what is written on the invoice and what is actually received. On confirmation, the supplier's liability is recalculated with the received quantity × invoice price, and the cost is also updated.
+3351	There is no additional cost
+3352	Check now
+3353	En route
+3354	No items below minimum (or already on order)
+3355	Move to draft
+3356	+ Supplier condition
+3357	Min – max
+3358	No price yet — collected automatically upon receipt
+3359	Our debt
+3360	Batch
+3361	Change the place
+3362	Fix the date
+3363	It was thrown
+3364	First, in the "Locations" section, refrigerator, shelf, etc. create
+3365	Quantity (
+3366	Correct if the date is written incorrectly: the batch is returned to use and added to the balance. If it's really timed out, select "Dismissed".
+3367	 — write off stock
+3368	It was removed from the balance on the day it expired and written off as a loss. This marks the party being thrown; the remainder does not decrease again.
+3369	The value falls on the Loss report: 
+3370	+ New location
+3371	No accommodation available yet
+3372	Minimum
+3373	No products
+3374	+ New purchase receipt
+3375	Cum
+3376	Remaining debt
+3377	View
+3378	Invoice ✓
+3379	Invoice
+3380	Return
+3381	Deducted from debt
+3382	No drafts
+3383	Remaining
+3384	Who
+3385	Location
+3386	+ New product
+3387	Return 
+3388	The goods leave the warehouse, the amount is written off from the supplier's debt.
+3389	+ New location
+3390	New location
+3391	+ New account
+3392	New account
+3393	— No location —
+3394	— Not closed —
+3395	Search: no. / table / partner
+3396	Time
+3397	Location / till
+3398	Waiter
+3399	Discount
+3400	Pay
+3401	Avg ticket
+3402	No products
+3403	— No partner —
+3404	Discount (₼)
+3405	The difference is written to the partner's debt (if the sale was on debt) or to the payment; the warehouse is also adjusted according to the new quantity. If you write the quantity 0, the product is sold out.
+3406	 — refund
+3407	 : delete?
+3408	 — the payment leaves the cash register, the partner's debt is deleted, the products return to the warehouse. Qaima remains in "Deleted".
+3409	Search: name / phone
+3410	+ New partner
+3411	Collect debt
+3412	New partner
+3413	Partner type
+3414	— Not selected —
+3415	The employee's (and his family's) meals are debited in his name in the order and deducted from his salary in the Salaries section.
+3416	 — collect debt
+3417	Our debt: 
+3418	Advance
+3419	Salary 
+3420	 - paid 
+3421	 - meals 
+3422	Excel
+3423	+ Cost
+3424	Till / location
+3425	The money comes out of the selected vault and X appears in the report.
+3426	Take a partner
+3427	No employees — Create in Operations → Partners.
+3428	No customers — Create in the Partners section.
+3429	Add modifier
+3430	Points
+3431	Spend honey
+3432	No table
+3433	Covers
+3434	Reserve
+3435	No reservations
+3436	Void
+3437	Address
+3438	The order is opened: click on the products, then select the courier and payment with "Send to Courier".
+3439	Open order
+3440	There is no active courier. Add from Delivery → Couriers section.
+3441	+ Courier
+3442	New courier
+3443	CSV to Excel, PDF to print and send.
+3444	CAS (CL-Works)
+3445	DIGI (SM)
+3446	Rongta / Aclas
+3447	+ Category
+3448	There are no categories yet. Start with "+ Category".
+3449	New subcategory
+3450	New category
+3451	Duplicate product
+3452	New product
+3453	The data of the " item has been transferred. Correct and save — a new item will be created. It is not possible to create a second item with the same barcode.
+3454	Generate internal barcode
+3455	automatic
+3456	Selling price per object
+3457	If left blank, the general sale price applies everywhere.
+3458	This item is for sale. The name and price will also change on sale.
+3459	It will appear on the order screen. Sale price is absolute.
+3460	It will only remain in stock as raw material.
+3461	Columns: Barcode, Name, Purchase, Sale, Unit, Category ("Parent / Sub"). The title line is recognizable; otherwise it is read in this order. .xlsx, .csv, .txt.
+3462	 line read. First lines:
+3463	New: 
+3464	 · Updated: 
+3465	 · Submitted: 
+3466	Import from Excel
+3467	No goods yet — "+ New goods" or Excel import
+3468	Weighed goods (with PLU) are written to the scale file. Upload the file to the scale with the scale's software (CL-Works, DIGI, Aclas Link / RLS).
+3469	 weighted goods will be written (according to the filter in the list).
+3470	+ Count
+3471	Mobile SMARTS (CSV)
+3472	Count by phone
+3473	 line read.
+3474	If several terminals count separate locations, select "Override"; "Replace" if this file is the last count.
+3475	Enter possistem.az on the phone or in the browser of the Android terminal → Restaurant management → Operations → Counting.
+3476	This count (
+3477	) and read the barcode or write your name — your count comes immediately to this computer. Several people can count at the same time.
+3478	The cash register must be connected to the Internet.
+3479	+ New inventory count
+3480	New inventory count
+3481	The current balance of the warehouse is stored as "previous inventory". Then the goods are counted (manually, with a scanner, with a terminal file or by phone) and after comparison the count is uploaded to the warehouse.
+3482	+ Income
+3483	New income
+3484	The money goes into the selected cashier. The overlay can be edited or deleted later — the checkout is also edited.
+3485	customerName
+3486	phone
+3487	address
+3488	Address
+3489	note
+3490	Note
+3491	You are not authorized for these sections.
+3492	 · Account linked to this cashier
+3493	Need support?
+3494	 : save as
+3495	Table {ps0}, {ps1}{ps2}
+3496	{ps0} · {ps1} {ps2} · {ps3}
+3497	Xprinter
+3498	New PIN
+3499	Create subcategory
+3500	 will be created in You can choose ready-made products now.
+3501	Loading products...
+3502	There are no products matching this search.
+3503	Size options are moved together. Price, stock balance and calculation are saved.
+3504	A name will appear in the sale. The price and recipe of each size is stored.
+3505	Margherita pizza
+3506	Merge
+3507	Choose the size you want. The price and calculation of each size is different.
+3508	Goods are received...
+3509	No matching stock items found.
+3510	Aあ
+3511	VAT 18%
+3512	VAT 18%
+3513	Trade supplement 18%
+3514	Trade supplement 18%
+3515	VAT exempt
+3516	VAT exempt
+3517	VAT 0%
+3518	VAT 0%
+3519	Simplified 2%
+3520	Simplified 2%
+3521	Simplified 8%
+3522	Simplified 8%
+3523	Connect the fiscal register. Card charges are approved separately on the bank terminal.
+3524	Connect the fiscal register. Card charges are approved separately on the bank terminal.
+3525	Device IP address
+3526	Device IP address
+3527	Caspos username
+3528	Caspos username
+3529	Caspos password
+3530	Caspos password
+3531	Tax type
+3532	Tax type
+3533	Per-product tax overrides
+3534	Per-product tax overrides
+3535	Enter the barcode or catalogue code of products with a different tax class.
+3536	Enter the barcode or catalogue code of products with a different tax class.
+3537	Add product
+3538	Automatically register new sales
+3539	Automatically register new sales
+3540	Also print a local receipt copy
+3541	Also print a local receipt copy
+3542	Open the cash drawer after a cash receipt
+3543	Open the cash drawer after a cash receipt
+3544	Sales made before activation are not sent automatically. Credentials use protected OS storage.
+3545	Sales made before activation are not sent automatically. Credentials use protected OS storage.
+3546	Test connection
+3547	Test connection
+3548	E-kassa shift and reports
+3549	E-kassa shift and reports
+3550	These operations control the fiscal device. The local POS cash shift remains separate.
+3551	These operations control the fiscal device. The local POS cash shift remains separate.
+3552	Amount, ₼
+3553	Amount, ₼
+3554	Start date
+3555	Start date
+3556	End date
+3557	End date
+3558	Periodic Z report
+3559	Periodic Z report
+3560	Fiscal documents
+3561	Fiscal documents
+3562	Send pending documents
+3563	Send pending documents
+3564	Waiting for documents
+3565	Waiting for documents
+3566	The operator API document is needed.
+3567	The operator API document is needed.
+3568	Tax register (e-kassa)
+3569	Tax register (e-kassa)
+3570	Connect it below.
+3571	Connect it below.
+3572	This is a device: its operator app and that document are needed.
+3573	This is a device: its operator app and that document are needed.
+3574	Collecting and spending bonus needs the Umico partner API document.
+3575	Collecting and spending bonus needs the Umico partner API document.
+3576	E-kassa is available in the Windows application.
+3577	E-kassa is available in the Windows application.
+3578	Barcode / catalogue code
+3579	Barcode / catalogue code
+3580	Do not repeat the same product code.
+3581	Do not repeat the same product code.
+3582	Saved · enter to replace
+3583	Saved · enter to replace
+3584	Serial number
+3585	Serial number
+3586	Application version
+3587	Registered
+3588	Registered
+3589	Check result
+3590	Check result
+3591	Check on device
+3592	Check on device
+3593	Rejected
+3594	Waiting for connection
+3595	Waiting for connection
+3596	Completed
+3597	Completed
+3598	Pending
+3599	Pending
+3600	Retry the same document
+3601	Retry the same document
+3602	No fiscal documents yet.
+3603	No fiscal documents yet.
+3604	E-kassa settings saved.
+3605	E-kassa settings saved.
+3606	Connected. You can enable automatic registration above.
+3607	Connected. You can enable automatic registration above.
+3608	Shift: 
+3609	Shift: 
+3610	closed
+3611	This will run on the e-kassa device. Confirm?
+3612	This will run on the e-kassa device. Confirm?
+3613	E-kassa operation completed.
+3614	E-kassa operation completed.
+3615	Enter the amount as 0.00.
+3616	Enter the amount as 0.00.
+3617	Shift status
+3618	Shift status
+3619	Open shift
+3620	Open shift
+3621	X report
+3622	Z report · close shift
+3623	Z report · close shift
+3624	Copy last receipt
+3625	Copy last receipt
+3626	Control tape
+3627	Control tape
+3628	Check printer
+3629	Check printer
+3630	Open cash drawer
+3631	Open cash drawer
+3632	Automatic registration is disabled.
+3633	Automatic registration is disabled.
+3634	Some documents are pending. Review their errors below.
+3635	Some documents are pending. Review their errors below.
+3636	Pending documents checked.
+3637	Pending documents checked.
+3638	Choose a date range.
+3639	Choose a date range.
+3640	New receipts are registered automatically.
+3641	New receipts are registered automatically.
+3642	First verify connection and tax type.
+3643	First verify connection and tax type.
+3644	E-kassa: fiscal receipt registered.
+3645	E-kassa: fiscal receipt registered.
+3646	Locations
+3647	Manage branches under the same owner account over the internet.
+3648	Manage branches under the same owner account over the internet.
+3649	Open branch
+3650	Open branch
+3651	Online
+3652	Online
+3653	Offline — last information
+3654	Offline — last information
+3655	This till
+3656	This till
+3657	Update the branch POS
+3658	Update the branch POS
+3659	Back to branches
+3660	Back to branches
+3661	Managing the selected branch. Changes apply to this branch.
+3662	Managing the selected branch. Changes apply to this branch.
+3663	Refresh report
+3664	Refresh report
+3665	Sales after refunds
+3666	Sales after refunds
+3667	Sales − expenses
+3668	Sales − expenses
+3669	Cost of goods is not deducted; this is not net profit.
+3670	Cost of goods is not deducted; this is not net profit.
+3671	No branches yet. Link the other POS to the same owner account.
+3672	No branches yet. Link the other POS to the same owner account.
+3673	Operation in progress…
+3674	Operation in progress…
+3675	Wait for the current operation to finish.
+3676	Wait for the current operation to finish.
+3677	Last connected: 
+3678	Last connected: 
+3679	The branch POS must be open and connected to the internet.
+3680	The branch POS must be open and connected to the internet.
+3681	New branch
+3682	New branch
+3683	Assign location
+3684	Assign location
+3685	Detach from location
+3686	Detach from location
+3687	Rename till
+3688	Rename till
+3689	No tills assigned
+3690	tills
+3691	tills
+3692	No location assigned
+3693	No location assigned
+3694	The location will be hidden. Business history is preserved. Move its tills to another location first.
+3695	The location will be hidden. Business history is preserved. Move its tills to another location first.
+3696	The till will be detached. Its application, licence and sales history are preserved.
+3697	The till will be detached. Its application, licence and sales history are preserved.
+3698	Choose the same branch name for tills at one site. Existing stock is not recalculated; verify quantities.
+3699	Choose the same branch name for tills at one site. Existing stock is not recalculated; verify quantities.
+3700	Which location are you working at?
+3701	Which location are you working at?
+3702	Confirm your location for this sign-in. Create locations only in Locations.
+3703	Confirm your location for this sign-in. Create locations only in Locations.
+3704	Continue
+3705	Continue
+3706	Open branchs
+3707	Open branchs
+3708	Loading locations…
+3709	Loading locations…
+3710	No location yet. A manager must create a location in Locations and assign this till.
+3711	No location yet. A manager must create a location in Locations and assign this till.
+3712	Locations are unavailable. The existing local assignment stays unchanged.
+3713	Locations are unavailable. The existing local assignment stays unchanged.
+3714	Continue locally
+3715	Continue locally
+3716	Changing location does not move old stock. Check the selected name.
+3717	Changing location does not move old stock. Check the selected name.
+3718	Goods pages
+3719	First page
+3720	Previous
+3721	Next
+3722	Last page
+3723	Goods pages
+3724	First page
+3725	Previous
+3726	Next
+3727	Last page
+3728	QR payment could not be checked.
+3729	The guest is paying with the table QR
+3730	While QR payment is open, the bill cannot be changed. Stop it if the guest will not pay.
+3731	paid by QR
+3732	The QR menu must be published: the guest scans the QR code on the table and taps «Hesabı ödə». To test, open a 1 ₼ bill at a table and pay it yourself.
+3733	How many to void?
+3734	pcs will be voided
+3735	Sent to the kitchen
+3736	Stays on the table
+3737	A void ticket will print in the kitchen: the kitchen will not prepare this item.
+3738	Took too long
+3739	Out of stock
+3740	Sound on
+3741	Sound off
+3742	The printer beeps when a slip prints. The printer needs its own buzzer.
+3743	Nothing new to send to the kitchen
+3744	Rename
+3745	Add-on name
+3746	Group name
+3747	New order from a waiter
+3748	Accept it at the till and send it to the kitchen
+3749	Open table
+3750	Cash received preset (₼)
+3751	Cash received presets
+3752	Press and hold to remove
+3753	preset removed
+3754	Add preset

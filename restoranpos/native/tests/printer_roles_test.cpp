@@ -347,3 +347,57 @@ TEST_CASE("a paper waits for its printer and does not give up after five tries",
     auto t=f.fixture().db().prepare("SELECT status FROM print_jobs WHERE id=:id");t.bind(":id",page.at("id").get<std::string>());t.step();
     REQUIRE(t.columnText(0)=="failed");
 }
+
+TEST_CASE("a failed printer neither strands nor hides the other papers", "[printer][queue1043]") {
+    PrinterRoleFixture f;  // receipt printer left on `auto`: every attempt fails at once
+    std::vector<std::string> ids;
+    for (int i = 0; i < 3; ++i) {
+        const auto order = f.call("orders.create", {{"tableId", "tbl-0" + std::to_string(i + 1)}, {"guestCount", 1}});
+        ids.push_back(f.call("print.enqueue", {{"kind", "customer_receipt"}, {"orderId", order.at("id")}}).at("id"));
+    }
+    f.fixture().db().exec("UPDATE print_jobs SET next_attempt_at = 0");
+    f.call("print.drain", pos::Json::object());
+    const auto row = [&](const std::string& id) {
+        auto q = f.fixture().db().prepare("SELECT status, next_attempt_at FROM print_jobs WHERE id = :id");
+        q.bind(":id", id);
+        REQUIRE(q.step());
+        return std::pair{q.columnText(0), q.columnInt(1)};
+    };
+    // Skipped after the first failure: still waiting, and out of the due window with it.
+    for (const auto& id : ids) {
+        CHECK(row(id).first == "retrying");
+        CHECK(row(id).second > pos::nowMs());
+    }
+
+    // A core killed mid-print left a job `processing`: the next pass takes it back.
+    auto stuck = f.fixture().db().prepare("UPDATE print_jobs SET status = 'processing' WHERE id = :id");
+    stuck.bind(":id", ids[0]).exec();
+    f.call("print.drain", pos::Json::object());
+    CHECK(row(ids[0]).first == "retrying");
+}
+
+TEST_CASE("a paper stranded weeks ago is not printed after an update", "[printer][queue1043]") {
+    PrinterRoleFixture f;  // Pizza Home: a bill left `processing` on 5 Nov printed itself after 1.10.43
+    const auto order = f.call("orders.create", {{"tableId", "tbl-05"}, {"guestCount", 1}});
+    const auto fresh = f.call("orders.create", {{"tableId", "tbl-06"}, {"guestCount", 1}});
+    const std::string oldId = f.call("print.enqueue", {{"kind", "customer_bill"}, {"orderId", order.at("id")}}).at("id");
+    const std::string newId = f.call("print.enqueue", {{"kind", "customer_bill"}, {"orderId", fresh.at("id")}}).at("id");
+    auto stuck = f.fixture().db().prepare(
+        "UPDATE print_jobs SET status = 'processing', attempts = 0, created_at = :at WHERE id = :id");
+    stuck.bind(":at", pos::nowMs() - 25LL * 24 * 60 * 60 * 1000).bind(":id", oldId).exec();
+    auto recent = f.fixture().db().prepare("UPDATE print_jobs SET status = 'processing' WHERE id = :id");
+    recent.bind(":id", newId).exec();
+    f.call("print.drain", pos::Json::object());
+    const auto row = [&](const std::string& id) {
+        auto q = f.fixture().db().prepare("SELECT status, attempts FROM print_jobs WHERE id = :id");
+        q.bind(":id", id);
+        REQUIRE(q.step());
+        return std::pair{q.columnText(0), q.columnInt(1)};
+    };
+    CHECK(row(oldId).first == "failed");
+    CHECK(row(oldId).second == 0);  // never sent to a printer
+    CHECK(row(newId).first == "retrying");  // a recent one is still tried
+    // Asked for by hand from the print screen, the old one is tried again.
+    f.call("print.retry", {{"jobId", oldId}});
+    CHECK(row(oldId).second == 1);
+}

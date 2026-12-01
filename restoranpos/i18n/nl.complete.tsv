@@ -1,0 +1,3727 @@
+0	 geselecteerd
+1	+ Toevoegen uit voorraad
+2	+ Menu maken
+3	+ Nieuwe bestelling
+4	+ Subcategorie
+5	0 = automatisch (op kolommen)
+6	0 = automatisch. Gebruik de printerspecificaties voor exacte afdrukbreedte en DPI.
+7	0 = automatisch; 26–32 voor leesbaarheid
+8	1. Kies waar de printer wordt gebruikt en zoek daarna
+9	32.00 AZN
+10	4-cijferige code
+11	: nieuwe subcategorie
+12	Er is een nieuwe update — open Instellingen
+13	Een reden is verplicht
+14	Voor het inloggen is een geldige licentie nodig. Uw e-mailaccount heeft de proefperiode; een activerings-/API-sleutel vervangt het einde van de proef door de geldigheid van de sleutel.
+15	Geaccepteerd
+16	Toegang
+17	Toegangsrecht vereist
+18	Account en gegevens
+19	Account en restaurantgegevens
+20	Account tijdelijk geblokkeerd
+21	Actie
+22	Actie mislukt
+23	Acties
+24	Activeren
+25	Deze terminal activeren
+26	Activeringssleutel
+27	Activeringssleutel is verplicht
+28	Actief
+29	Actief personeel
+30	Toevoegen
+31	Ruimte toevoegen
+32	Voeg minstens één betaalwijze toe
+33	Voeg verdiepingen en tafels toe, hernoem of verwijder ze.
+34	Voeg eten en drinken toe, wijzig prijzen en koppel opties.
+35	Groep toevoegen
+36	Optie toevoegen
+37	Voeg obers toe of verwijder ze. De gegevens blijven in de lokale database van deze computer.
+38	Personeel toevoegen
+39	Tafel toevoegen
+40	Betaalwijze toevoegen
+41	Extra borg
+42	Adres
+43	Correctie
+44	Beheer
+45	Beheer-PIN
+46	Naam beheerder (kop van het bericht)
+47	Beheer
+48	Beheerder
+49	Geavanceerd (handmatig doel)
+50	Meldingen: bericht als de kassa offline gaat
+51	Alle acties
+52	Alle ruimtes
+53	Alle filialen
+54	Alle kassa’s
+55	Alle soorten
+56	Toegestane nummers
+57	Bedrag
+58	Bedrag (₼)
+59	Bedrag is verplicht
+60	Een activeringssleutel vervangt de proefperiode door de vervaldatum van de sleutel.
+61	Een einde vóór het begin omvat de nacht (bv. 22:00 – 02:00).
+62	Een medewerker is erbij gekomen.
+63	App-taal, scherm en touch
+64	Applicatiedienst
+65	Korting toepassen
+66	Grootte toepassen
+67	Goedgekeurd
+68	Naam van de ruimte
+69	Ruimtes / verdiepingen
+70	Vraag de bot om cijfers
+71	Terminal opvragen
+72	Assistent
+73	Audit
+74	Auditlogboek
+75	Auto
+76	Vrij
+77	Beschikbaar saldo
+78	Vrije tafel
+79	Gem. bon
+80	Terug
+81	Terug naar beheer
+82	Backend niet beschikbaar — wacht op automatisch herstel
+83	Back-up
+84	Back-up gemaakt
+85	Back-ups
+86	Bankstorting
+87	Rekening gegeven
+88	Rekening afgedrukt
+89	Rekening gesplitst
+90	Blokkades
+91	Adres filiaal
+92	Code filiaal
+93	Naam filiaal
+94	Telefoon filiaal
+95	Afmelden
+96	Werkdag
+97	Werkdag gesloten; Z-bon verzonden, gegevens bewaard
+98	Per uur
+99	CSV-bestand opgeslagen
+100	Berekenen
+101	Annuleren
+102	Kaart
+103	Kaartontvangsten vandaag
+104	Let op: zo kunnen prijzen via WhatsApp worden gewijzigd. Elke wijziging vraagt een code en komt in de prijshistorie.
+105	Winkelmand
+106	Winkelmand is leeg
+107	Contant
+108	Kassarekeningen
+109	Contant geld toegevoegd buiten verkopen.
+110	Contant van eigenaar
+111	Storting
+112	Geldbewegingen
+113	Opname
+114	Contante terugbetalingen
+115	Contante verkopen
+116	Contant opgenomen, geen uitgave.
+117	Kassa, documenten en rapporten
+118	Kassier
+119	Kassierskorting
+120	Categorieën
+121	Wijzigen
+122	Positie wijzigen
+123	Status wijzigen
+124	Tafel wisselen
+125	Scherm en taal wijzigen
+126	Wijzigingen: prijs en uitverkocht
+127	Zoek en installeer een nieuwe versie
+128	Zoeken naar updates
+129	Sleutel controleren
+130	Controleer de afdrukinstellingen
+131	Controleer de hoeveelheid. Verspilling mag de voorraad niet overschrijden.
+132	Apparaten controleren…
+133	Zoeken naar updates…
+134	Kiezen
+135	Rekening kiezen
+136	Kies uw profiel om de dienst te starten.
+137	Korting verwijderen
+138	Zoekopdracht wissen
+139	Sluiten
+140	Z afsluiten
+141	Bestelling sluiten
+142	Sluit de werkdag en zet de lade op nul. Volledige X/Z-momentopnamen blijven in de lokale database.
+143	Sluit de dag; de geschiedenis blijft in de database
+144	Inklappen
+145	Kolommen
+146	Compact
+147	Bevestigen
+148	Sluit een printer aan en kies het doel
+149	Apparaten verbinden
+150	Verbindingsfout
+151	Gekopieerd naar usb-stick: 
+152	Kopiëren naar usb-stick
+153	Printerlijst kon niet worden gelezen
+154	Aantal
+155	Couverts
+156	Back-up maken
+157	Campagne maken
+158	Valuta
+159	Huidig saldo
+160	Huidig totaal open tafels
+161	Huidige versie: {version}
+162	Aangepast formaat
+163	Aangepast formaat (mm)
+164	Gastrekening
+165	Gastrekening afgedrukt; bestelling blijft open
+166	E-mail klant
+167	Dagelijks beheer
+168	Dagelijks werk en app-instellingen
+169	Gevarenzone
+170	Dashboard
+171	Database gereset — start de app opnieuw
+172	Datum
+173	Datum / tijd
+174	Dagomzet
+175	Schuldbetaling
+176	Geweigerd
+177	Verwijderen
+178	Locatie verwijderen
+179	Locatie verwijderen? Verplaats eerst gekoppelde kassa’s en voorraad. De geschiedenis blijft bewaard.
+180	Selectie verwijderen
+181	Kassa verwijderen? Sluit eerst de dienst en zet het saldo over. De geschiedenis blijft bewaard.
+182	Deze ruimte verwijderen? De tafels worden ook gearchiveerd.
+183	Deze categorie verwijderen?
+184	Deze locatie verwijderen? De geschiedenis blijft bewaard. Verplaats eerst gekoppelde kassa’s en voorraad.
+185	Dit product verwijderen?
+186	Deze tafel verwijderen?
+187	Verwijderd
+188	Bezorging
+189	Borg
+190	Borg moet nul of hoger zijn
+191	Borg bijgewerkt
+192	Beschrijf het probleem — het supportteam van possistem antwoordt. De status van deze kassa wordt automatisch meegestuurd.
+193	Details
+194	Apparaat- en systeeminstellingen van deze kassa — catalogus, personeel en rapporten staan onder Beheer.
+195	Apparaat, beveiliging en voorkeuren
+196	Gevonden apparaten
+197	Diagnose
+198	Korting
+199	Korting toegepast
+200	Korting verwijderd
+201	Scherm & taal
+202	Scherm en taal
+203	Scherminstellingen toegepast
+204	Schermgrootte
+205	Documentcorrectie
+206	Klaar
+207	CSV downloaden
+208	Downloaden en openen
+209	Update downloaden
+210	Downloaden… {percent}%
+211	Concept
+212	Kassalade
+213	Te betalen
+214	E-kassa en bonus
+215	Elk account heeft eigen tafels, prijzen en X/Z-rapporten. Meld u hier af voordat u inlogt als een ander restaurant.
+216	Bewerken
+217	Categorieën bewerken
+218	Locatie bewerken
+219	Product bewerken
+220	Ruimte bewerken
+221	E-mail
+222	Medewerker
+223	Vul op elke regel een product, geldige hoeveelheid en prijs in
+224	Vul een reden in
+225	Vul een geldig positief bedrag in
+226	Vul een geldig doel in
+227	Vul het telefoonnummer met landcode in
+228	Voer uw PIN in
+229	Voer uw persoonlijke PIN in.
+230	Object
+231	Fout
+232	Elke sectie die u nodig hebt, is één tik weg.
+233	Alles voor uw gasten
+234	Alles wat na deze back-up is vastgelegd, wordt verwijderd.
+235	Voorbeeld: 994501234567 — zonder voorloopnul, zonder +
+236	Verwacht contant
+237	Uitgave
+238	Verlopen
+239	Verloopt
+240	.cposreq exporteren
+241	CSV exporteren
+242	Exporteer een .cposreq-aanvraag voor het controlepaneel en importeer daarna het ondertekende .cposlic-bestand.
+243	Minder kolommen = grotere letters (40 aanbevolen voor 80 mm)
+244	Minder kolommen = grotere letters. 40 wordt aanbevolen voor 80 mm.
+245	Cijfers: tafels, verkoop, status, product zoeken
+246	Bestand opgeslagen
+247	Bestand opgeslagen in:
+248	Financiën
+249	Financiën & rapporten
+250	Een sectie zoeken
+251	Een sectie zoeken…
+252	Printer zoeken
+253	De printer automatisch vinden
+254	Plattegrond
+255	Letterhoogte (px)
+256	Letterbreedte (px)
+257	Vrij
+258	Van
+259	Volledig detail
+260	Volledige naam
+261	Volledig scherm
+262	Cadeaucampagnes
+263	Cadeaus
+264	Aan eigenaar gegeven
+265	Naar de tafels
+266	Respijtperiode
+267	Brutoverkoop
+268	Gast aan tafel
+269	Gastenservice
+270	Gasten
+271	Statuscontrole
+272	Hoogte (px)
+273	Hulp
+274	Foto verborgen bij {count} producten
+275	Verbergen
+276	Alle foto’s verbergen
+277	Foto verbergen
+278	Vasthouden
+279	Uur
+280	Hoeveel delen?
+281	Als de bot niet antwoordt, begin dan hier.
+282	Als de gekozen printer niet antwoordt, probeert het systeem de andere apparaten. Bonnen worden ook afgedrukt als de printer naar een andere usb-poort gaat.
+283	.cposlic importeren
+284	Inactief
+285	Onjuiste PIN
+286	Installatie
+287	Geïnstalleerde versie
+288	Integraties
+289	Tussenbon: contant / kaart / totaal (lade niet op nul)
+290	Tussenrapport sinds de laatste Z. Drukt contant, kaart en totaal af. Zet de lade niet op nul.
+291	Ongeldige e-mail of wachtwoord
+292	Voorraad & inkoop
+293	Voorraadgegevens konden niet worden geladen
+294	Artikel gemaakt maar id ontbreekt
+295	Artikelen verplaatst
+296	Soort
+297	Keuken
+298	Keukenscherm
+299	Taal
+300	Taal & scherm
+301	Laatste 14 dagen
+302	Laatste inkomende bericht
+303	Laatste uitgaande bericht
+304	Indelingsmodus
+305	De bot op opdrachten laten antwoorden
+306	Licentie
+307	Licentie-ID
+308	Licentie geactiveerd
+309	Aan menu koppelen
+310	Aan menu gekoppeld
+311	Actief
+312	Live support
+313	Laden uit bestand (usb-stick)
+314	Gegevens laden…
+315	Laden…
+316	Lokale, veilige POS-toegang
+317	Locaties
+318	Logo, QR en papier
+319	Logo, QR, kop en papierindeling
+320	Logboeken en POS-dienst
+321	BEHEER
+322	Beheer uw team, rollen en toegangsrechten.
+323	Beheer
+324	Beheer- en rapportpagina’s
+325	Beheersecties
+326	Manager
+327	Manager-/beheer-PIN
+328	Manager-PIN
+329	Als goedgekeurd markeren
+330	Als geweigerd markeren
+331	Menu
+332	Menu & voorraad
+333	Menu en tafelcodes
+334	Inhoud van het menu
+335	Menu, tafelcodes en 3D-modellen
+336	Menu, team en dagelijks werk
+337	Samenvoegen
+338	Tafels samenvoegen
+339	Berichtsjabloon
+340	Min. bestelling
+341	Gemengde betaling
+342	Naam van de optie
+343	Opties
+344	Geld in
+345	Geldbewegingen
+346	Geld uit
+347	Geld ontvangen tussen de gekozen tijden, geteld op betaaltijd.
+348	Monitor: {width}×{height}
+349	Meer acties
+350	Wisselgeld ’s ochtends
+351	Verplaatsen
+352	Omlaag
+353	Artikelen verplaatsen
+354	Selectie verplaatsen
+355	Selectie verplaatsen →
+356	Omhoog
+357	Verplaatst
+358	Bewegingen
+359	Naam
+360	Naam is verplicht
+361	Controle nodig
+362	Nettoverkoop
+363	Nieuwe categorie
+364	Nieuwe bezorging
+365	Nieuwe optiegroep
+366	Nieuwe beweging
+367	Nieuw product
+368	Nieuwe inkoop
+369	Nieuwe reservering
+370	Nieuwe regels hebben naam, hoeveelheid en prijs nodig
+371	Nieuwe leverancier
+372	Nieuw totaal
+373	Het nieuwe totaal mag niet lager zijn dan wat al betaald is
+374	Nee
+375	Nog geen rekeningen. Maak een kassa, bank of kluis aan met „Nieuwe rekening”.
+376	Geen actief personeel
+377	Geen actieve bonnen
+378	Geen ruimtes gevonden
+379	Geen back-ups
+380	Geen campagnes
+381	Geen apparaat gevonden — controleer de kabel, het stuurprogramma en de netwerkverbinding
+382	Geen items
+383	Geen locatie
+384	Geen passende sectie. Probeer een ander woord.
+385	Nog geen berichten. Beschrijf uw probleem.
+386	Geen bewegingen
+387	Geen bewegingen in deze periode
+388	Geen open werkdag
+389	Geen bestelling open
+390	Geen recht om voorraadartikelen te maken
+391	Geen recht om recepten te bewerken
+392	Geen printer gaf papier — controleer de usb-kabel, de stroom en of de netwerkprinter op dit netwerk zit
+393	Geen printer gekozen
+394	Geen producten
+395	Geen antwoord
+396	Geen resultaten
+397	Nog geen verkopen. Begin de dienst vanaf de plattegrond.
+398	Geen secties gevonden
+399	Aan dit account zijn geen secties toegewezen.
+400	Geen tafel is geschikt voor deze handeling
+401	Geen tafels in deze ruimte
+402	Geen openstaande betalingen
+403	Normaal
+404	Niet klaar voor Z
+405	Nog niet gebruikt
+406	Notitie
+407	Notitie / document
+408	Niets te verplaatsen
+409	Bezet
+410	Offline activering
+411	Voer bij de eerste start het e-mailadres en wachtwoord van de superadmin in. Daarmee wordt de licentie geactiveerd.
+412	Op de telefoon: WhatsApp → Gekoppelde apparaten → Apparaat koppelen
+413	Alleen deze nummers kunnen de bot opdrachten geven. Anderen krijgen geen antwoord en u krijgt een melding. Een getypt nummer wordt ook toegevoegd met Opslaan.
+414	Open
+415	Open rekening
+416	Logboeken openen
+417	Open de logboeken of herstart de POS-dienst indien nodig.
+418	Bestelling openen
+419	Open bestellingen
+420	Deel openen
+421	Kassa’s openen
+422	Overboeking openen
+423	Beginsaldo
+424	Openingstijden
+425	Opties
+426	Bestelling
+427	Bestellen
+428	Overig
+429	Andere talen / details
+430	PIN
+431	PIN (4 cijfers)
+432	PIN-code
+433	PIN vereist
+434	Pagina
+435	Betaald
+436	Betaalde bestellingen
+437	Papier kwam eruit
+438	Papier moet 40–120 mm zijn; controleer DPI en kolommen
+439	Papierformaat
+440	Papierbreedte
+441	Papierbreedte (mm)
+442	Wachtwoord
+443	Betalen
+444	Gemengd betalen
+445	Nu betalen
+446	Dit deel betalen
+447	Betaling
+448	Betalingsdocumenten
+449	Betaalwijzen
+450	Betaalscherm kon niet openen
+451	Mensen & service
+452	Einde periode
+453	Begin periode
+454	Periodeverslag naar de printer gestuurd
+455	Telefoon
+456	Foto verborgen — de kaart toont tekst
+457	Foto weer zichtbaar
+458	Kies vensterformaat en schaal voor kleinere monitoren
+459	Wacht en probeer het opnieuw
+460	Sluit de bonprinter via usb aan en druk hier — het model hoeft u niet te kennen. Elk gevonden apparaat drukt een korte proefpagina af; het apparaat dat papier geeft, wordt gekozen.
+461	In bereiding
+462	Schaal van het voorbeeld
+463	Prijs
+464	Prijs is verplicht
+465	Afdrukken
+466	Bon afdrukken
+467	Afdrukbreedte (punten)
+468	Afdrukbreedte en kolommen passen niet op het papier
+469	Afgedrukt
+470	Printer
+471	Printer gekozen: {name}
+472	Printerinstelling
+473	Printerinstellingen opgeslagen
+474	Printer instellen
+475	Printerdoel opgeslagen
+476	Printers
+477	Gastrekening afdrukken…
+478	Bon afdrukken…
+479	Drukt de huidige rekening af; tafel en bestelling blijven open
+480	Producten
+481	Producten, inkoop en partners
+482	Producten, recepten en voorraad
+483	Inkoop en verkoop
+484	QR-bestellingen
+485	QR-bestellingen en 3D
+486	QR klaar — scan met uw telefoon
+487	Aantal
+488	In wachtrij
+489	RESET
+490	Raster
+491	Klaar
+492	Klaar voor Z
+493	Reden
+494	Reden is verplicht
+495	Bon
+496	Bondichtheid
+497	Bonkop en account
+498	Bonlogo, papier en QR
+499	Voorbeeld van de bon
+500	Bon afdrukken mislukt — controleer de printer
+501	Bon afgedrukt
+502	Bonprinter
+503	Bonprinter en papier
+504	Boninstellingen
+505	Af te drukken bon
+506	Bonnen worden na betaling automatisch via ESC/POS afgedrukt
+507	Recente opdrachten
+508	Telefoon ontvanger (met landcode)
+509	Afstemmen
+510	Afstemming
+511	Minder animatie
+512	Lijst vernieuwen
+513	Terugbetaling
+514	Terug te betalen bedrag
+515	Terugbetaald
+516	Terugbetalingen
+517	Onthoud mij
+518	Verwijderen
+519	Nummer verwijderen
+520	{name} verwijderen?
+521	Hernoemen
+522	Categorie hernoemen
+523	Afdrukmodus
+524	Rapporten
+525	Rapporten: X-rapport, Z-rapport (Z vraagt een code)
+526	Aanvraag geëxporteerd
+527	Verplicht
+528	Gereserveerd
+529	De hele database resetten
+530	Reset bedrijfsgegevens. Dit kan niet ongedaan worden gemaakt.
+531	Herstarten & installeren
+532	Kern herstarten
+533	Restaurant
+534	Restaurant-POS
+535	Restaurantaccount
+536	Restaurantgegevens
+537	Restaurantgegevens opgeslagen
+538	Naam restaurant
+539	De naam van het restaurant mag niet leeg zijn
+540	Restaurant inloggen
+541	Restaurant, printers en apparaten
+542	Herstellen
+543	Herstel voltooid — start de applicatie opnieuw
+544	Herstellen uit back-up
+545	Opnieuw proberen
+546	Probeer opnieuw of ga terug naar beheer. Blijft het, stuur dan het diagnoselogboek naar support.
+547	Retouren
+548	Omzet, betalingen en toezicht
+549	Run uw restaurant met gemak
+550	ZOEKRESULTATEN
+551	SECTIES
+552	GEKOZEN SECTIE
+553	Salaris
+554	Verkoopontvangst
+555	Verkoopontvangsten vandaag
+556	Verkopen, terugbetalingen, overboekingen, salarissen en ander geld in en uit.
+557	Voorbeeldbestelling · leesbaar voorbeeld
+558	Opslaan
+559	WhatsApp-instellingen opslaan
+560	Borg opslaan
+561	Afdrukinstellingen opslaan
+562	Opgeslagen, maar de lijst kon niet vernieuwen
+563	Opslaan…
+564	Scan eerst de QR — zonder koppeling wordt niets verzonden
+565	Scan de QR met uw telefoon — de bot gaat live en X/Z-rapporten gaan automatisch naar WhatsApp. Elk restaurant koppelt hier zijn eigen nummer.
+566	Schema’s: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Schermschaal
+568	Zoeken
+569	Opnieuw zoeken
+570	Automatisch zoeken tijdens afdrukken
+571	Zoek notitie, soort of medewerker
+572	Zoekresultaten
+573	Zoeken…
+574	Plaatsen
+575	Secties
+576	Selecteren
+577	Kies een categorie
+578	Alles selecteren
+579	Kies eerst een ruimte
+580	Kies een ruimte om tafels te verplaatsen.
+581	Kies minstens één artikel
+582	Personeel kiezen
+583	Doeltafel kiezen
+584	Gekozen periode
+585	Verzenden
+586	WhatsApp sturen bij X/Z-rapporten
+587	Testbericht sturen
+588	Naar de keuken sturen
+589	Verzenden…
+590	Verzonden
+591	Serverdatabase
+592	Service
+593	Instellingen
+594	Instellingensectie
+595	Dienst · X/Z
+596	WhatsApp-QR tonen
+597	Nieuwe QR tonen (ander nummer)
+598	Alles tonen
+599	Foto tonen
+600	Toont de eerste 5.000 bewegingen. Kies een korter datumbereik.
+601	Het tonen van de foto op {count}-producten
+602	Zijmarge (px)
+603	Log in
+604	Meld u af
+605	Meld u af bij uw account
+606	Uitloggen bij dit account? Bij de volgende aanmelding worden de eigen gegevens van dat account geopend.
+607	Ingelogd
+608	Simuleer een time-out
+609	Grootte, zoom, taal en beweging
+610	Uitverkocht
+611	Splitsen
+612	Gelijkelijk verdelen
+613	Splits de rekening
+614	Personeel
+615	Personeel toegevoegd
+616	Aanmelden personeel
+617	Personeel, tafels en bezorging
+618	Start een nieuwe bestelling
+619	Begin uw dienst met beveiligde toegang
+620	Status
+621	Status gewijzigd
+622	Ondertitel
+623	Subtotaal
+624	Toezichthouder
+625	Betaling leverancier
+626	Steun
+627	Ruil
+628	Wissel tafels om
+629	Van account wisselen
+630	Wissel van personeel
+631	Synchroniseren
+632	Systeem
+633	Tafel
+634	Tabelbeheerder
+635	Tabelnaam
+636	Tabelnaam is vereist
+637	Tafelpositie
+638	Tafelpositie opgeslagen
+639	Tabelstatus
+640	Tabelstatussen
+641	Tabeloverdracht
+642	Tabel {label}
+643	Tafels
+644	Tik op een tafel en kies wat je wilt doen.
+645	Tik op een lege cel of verplaats één cel met de pijlen.
+646	Doel
+647	Doeltekenreeks
+648	Belastingnummer
+649	Aanbesteed
+650	Het aangeboden bedrag is minder dan de betaling
+651	Terminal
+652	Terminal…
+653	Testbericht verzonden → {phone}
+654	Proefafdruk
+655	Testafdruk mislukt: {error}
+656	De testafdruk gaat naar het geselecteerde apparaat; er zou een volledige testpagina moeten verschijnen
+657	Testontvangst kon niet worden verzonden. Controleer de verbinding en probeer de volgende printer.
+658	Testbon afgedrukt: {target}
+659	Tekst
+660	Sms «X RAPPORT», «TAFELS» of «VERKOOP» vanaf uw telefoon en de bot antwoordt. "HELP" vermeldt elk commando.
+661	De POS-kern is bezig. Wacht op een afdruktaak, even geduld a.u.b
+662	De QR wordt elke 20 seconden vernieuwd. Houd deze open
+663	Het bedrag overschrijdt het huidige saldo.
+664	Het bedrag ligt boven het huidige saldo.
+665	De applicatie wordt tijdens de installatie opnieuw opgestart.
+666	Het back-upbestand ontbreekt
+667	De borg wordt bij het totaal opgeteld. Bijvoorbeeld 34 + 6 = 40 AZN.
+668	Het bestand dat naar de flashdrive is gekopieerd, is niet gecodeerd. Bewaar de schijf op een veilige plaats. De huidige database wordt apart gehouden voordat deze wordt geladen.
+669	De naam en contactgegevens worden bovenaan elke kassabon afgedrukt.
+670	De printer is niet aangesloten. De bon wordt in de wachtrij geplaatst en afgedrukt wanneer de printer terug is.
+671	De veiligste optie: vraagt ​​de terminal zelf wat er is gebeurd
+672	De sessie bevindt zich op de server, dus rapportwaarschuwingen blijven werken terwijl de kassa is uitgeschakeld.
+673	De doelreeks mag niet leeg zijn
+674	De terminal kan nog steeds niet antwoorden. Probeer het later opnieuw
+675	Er is geen ander actief account. Maak een account aan in Geldrekeningen. Uw saldo blijft behouden.
+676	Dit WhatsApp-nummer is gekoppeld aan een ander restaurant. Elk restaurant heeft een eigen nummer nodig, anders beantwoorden beide bots hetzelfde bericht.
+677	Voor deze actie is een managerpincode vereist
+678	Hiermee wordt de werkdag gesloten en wordt het Z-rapport afgedrukt. Doorgaan?
+679	Deze oudere POS-versie laat de verkoop achterwege. Update het om alle bewegingen te bekijken.
+680	Deze sectie kan niet worden geopend
+681	Tot op de server
+682	Tijd
+683	Resterende tijd
+684	Tip
+685	Tips
+686	Naar
+687	Om te betalen
+688	Vandaag in/uit
+689	Vandaag verkoop
+690	Topproducten
+691	Totaal
+692	Totaal kaartontvangsten
+693	Totaal ontvangsten
+694	Totale omzet
+695	Totaal verkoopbewijzen
+696	Totalen omvatten alle bewegingen in de geselecteerde periode. Zoeken filtert alleen de lijst.
+697	Handel
+698	Overdracht
+699	Alles overbrengen
+700	Overboeking tussen accounts
+701	Overdracht niet beschikbaar
+702	Overdragen…
+703	Bij overboekingen wordt gebruik gemaakt van het huidige saldo. Verkoopbewijzen zijn geen resterende gelden of winst.
+704	Proefperiode verlopen: voer een activeringssleutel in
+705	Proefperiode: onbeperkt / geen einddatum
+706	Proefperiode: {plan} — tot {until} ({days} dagen resterend)
+707	Probeer een andere zoekterm.
+708	Probeer het opnieuw
+709	Probeer: recepten, printers…
+710	Als u dit uitschakelt, blijft de link behouden, maar worden de berichten gestopt
+711	Type
+712	Typ eerst RESET
+713	Typ RESET om te bevestigen
+714	Typ de naam
+715	Meestal 58 of 80; voer de gewenste mm in
+716	UI-schaal
+717	Onbekend
+718	WhatsApp ontkoppelen
+719	Er blijven onopgeloste betalingen bestaan
+720	Tot 10 extra nummers
+721	Update beschikbaar: {version}
+722	Besturingselementen bijwerken
+723	Update gedownload — klik om te installeren
+724	Updatefout
+725	Update klaar: {version}
+726	Updates
+727	Updates werken in de geïnstalleerde applicatie.
+728	Updates, WhatsApp, logboeken
+729	Gebruik
+730	Gebruik 75-85% op kleine schermen, zodat de bedieningselementen passen
+731	VAT
+732	Geldig
+733	Variabelen: {admin} · {title} · {body}
+734	Verificatie
+735	Toegang verifiëren…
+736	Virtuele printer — geen papieruitvoer
+737	Leegte
+738	Bediende
+739	Ober verwijderd
+740	Wachten
+741	Wachten op de QR-code...
+742	Welkom
+743	Wat gebeurt er?
+744	WhatsAppen
+745	WhatsApp-waarschuwingsbot
+746	WhatsApp-bot
+747	WhatsApp is al gekoppeld
+748	WhatsApp gekoppeld - de bot is live
+749	WhatsApp-sessie
+750	WhatsApp-instellingen opgeslagen
+751	WhatsApp ontkoppeld
+752	Welke commando's zijn toegestaan
+753	Naar welke tabel moeten items uit {label} worden verplaatst?
+754	Naar welke tafel moet de rekening op {label} gaan? Als u een bezette tafel kiest, worden de twee bankbiljetten verwisseld.
+755	In welke tabel moet de bestelling op {label} worden samengevoegd?
+756	Hele dag
+757	Breed
+758	Breedte (px)
+759	X-rapport
+760	X-rapport gemaakt en naar de printer gestuurd
+761	X rapportresultaat
+762	Ja
+763	Ja, herstellen
+764	Jij
+765	Je bent op de hoogte
+766	U kunt ook de cijfertoetsen gebruiken
+767	Z Sluiten
+768	actief personeel
+769	verschijnt offline
+770	kolommen
+771	verbinden…
+772	verbinding verbroken
+773	stippen
+774	bijv. geen kruiden, extra mayonaise
+775	bijv. type 280 in plaats van 287 — korting wordt voor u berekend
+776	gezond
+777	gekoppeld - bot is live
+778	hoofdnummer
+779	geldbewegingen
+780	nooit
+781	nooit geregistreerd
+782	niet geconfigureerd: botopdrachten kunnen niet worden uitgevoerd
+783	niet gekoppeld
+784	nu
+785	betaald
+786	mogelijk
+787	server rapporteerde niet: update de controle-API
+788	tafels
+789	niet opgeslagen
+790	wachten op scannen
+791	{count}-apparaat(en) gevonden
+792	{days}d {hours}h
+793	{from} → {to}
+794	{from} ⇄ {to}
+795	{orders}-bestellingen · {payments}-betalingen · {days}-werkdagen gaan verloren
+796	‹ Beheer
+797	\nKlant: 
+798	 (deze computer)
+799	 (alle locaties)
+800	 (alle: 
+801	 (medewerker)
+802	 (leegte)
+803	 (locatieprijs)
+804	 (niet bevestigd)
+805	 Niet geteld 
+806	 Items die niet zijn meegeteld, blijven ongewijzigd.
+807	 Je kunt het opnieuw proberen.
+808	 voer een getal in dit bereik in
+809	 streepjescode niet gevonden
+810	 hun schulden afbetalen en afsluiten
+811	 ten laste van hun schulden gebracht
+812	 heeft een ongeldig antwoord geretourneerd. Werk het kassasysteem bij.
+813	 dagen
+814	 dagen 
+815	 dagen over
+816	 je hebt geen toestemming.
+817	 je hebt geen toestemming. Vraag het aan de beheerder.
+818	 binnenin
+819	 medewerker
+820	 wordt weer uit de kassa gehaald.
+821	 geregistreerd als schuld van de koerier
+822	 wordt geregistreerd als schuld van de koerier; haal het 's avonds op bij de koerier in Delivery.
+823	 artikelen (op aankoopprijs)
+824	 artikelen (ontbrekende waarde)
+825	 artikelen geteld
+826	 artikelen geladen
+827	 itemdetails zijn gekopieerd. Bewerken en opslaan – er wordt een nieuw item gemaakt. Twee artikelen kunnen geen streepjescode delen.
+828	 menu-item · 
+829	 product
+830	 producten verplaatst
+831	 producten niet verplaatst
+832	 producten verwijderd
+833	 producten — verwijderen?
+834	 producten zijn niet toegevoegd. 
+835	 batch verloopt binnen 3 dagen (
+836	 batch staat onder kwaliteitscontrole
+837	 porties
+838	 printer- en printdoeleinden opgeslagen
+839	 printer opgeslagen
+840	 factuur
+841	 uur over
+842	 verkoop
+843	 geselecteerd · 
+844	 volgorde · 
+845	 niet verwijderd
+846	 - verwijderen? De artikelen gaan terug naar de voorraad en het bedrag wordt weer ten laste van de schuld gebracht.
+847	 - verwijderen? De artikelen verlaten de voorraad en het bedrag wordt van de leveranciersschuld afgeschreven.
+848	 leverancier
+849	 wordt toegevoegd aan de leveranciersschuld.
+850	 printer
+851	 bijgewerkt
+852	 · Hier al
+853	 · Klaar recept
+854	 · rekening ligt boven de borg, niets toegevoegd
+855	 · optioneel
+856	 · teruggekeerd 
+857	 · ontvangen 
+858	 · volgorde 
+859	 · geladen 
+860	 · Kies een maat
+861	 · maat (cm)
+862	 · hoogstens 
+863	 betaling · 
+864	 product verwijderd
+865	 producten — verwijderen?
+866	 producten konden niet worden verplaatst
+867	 producten verplaatst
+868	 stuks
+869	 stuks (geen kosten)
+870	 – contant vandaag 
+871	 – correctie
+872	 - kant-en-klare producten
+873	 — er is te weinig voorraad van de verkochte gerechten; noteer een ontvangstbewijs.
+874	 — de vervaldatum vaststellen
+875	 - beweging
+876	 - betaling
+877	 - kies een maat
+878	 ✓ bevestigd
+879	) — buiten gebruik gesteld
+888	+ Voeg een kant-en-klaar product toe
+889	+ Printer toevoegen
+890	+ Rij
+891	+ Nieuwe aankoop
+894	Tussen 1 en 
+895	1. Kies de ingrediënten
+896	2. Hoeveelheid per portie
+897	Verloopt binnen 3 dagen
+898	Beheer 3D-modellen op de website
+899	: hoeveelheid is niet geldig
+900	: voer een geldige prijs in
+901	: hoogstens 
+903	De pincode is vergrendeld totdat een door de beheerder verleend abonnement of gratis gebruik actief is.
+904	Geen abonnementsantwoord ontvangen; Ik gok niet op de vervaldatum.
+905	Abonnementsgegevens kunnen niet worden geopend. Controleer ze op de pagina Account en betaling.
+906	Controleer uw verbinding en probeer het opnieuw.
+907	Voor pincodetoegang is een actief abonnement of beheerderstoegang vereist.
+908	Naam (bijv. Tomaat)
+909	Naam / reden
+910	Naam of streepjescode
+911	Naam of telefoon
+912	Zoek op naam, barcode of SKU…
+913	Een beheerder moet Restaurant POS toewijzen. Betalen voor een ander POS ontgrendelt dit POS niet.
+914	Beheerdertoestemming
+915	Typ de naam
+916	Activering en licentiestatus
+917	Subnetmasker
+918	Subcategorie is niet gemaakt
+919	Naam van subcategorie
+920	Typ de naam van de subcategorie.
+921	Subnetmasker
+922	Aankopen
+923	Ontvangen bedrag (₼)
+924	Mislukt
+925	Aankoop
+926	Aankoop (op krediet)
+927	Aankoop (₼)
+928	Aankoopwaarde
+929	Betaal een aankoopfactuur
+930	Aankoopvolume
+931	Aankoopfacturen
+932	Inkoopfacturen en retouren, per locatie. Schulden staan ​​onder Partners.
+933	Inkoopfacturen, retouren, locatie winkels
+934	Aankoopfactuur ontvangen
+935	De inkoopfactuur is niet aangemaakt.
+936	Verwijder inkoopfacturen en inkoopretouren
+937	Aankoopfacturen en aankoopretouren bewerken
+938	Aankoopprijs (kosten, ₼)
+939	Aankoopprijs (₼)
+940	Inkooporders voorbereiden en binnenkomende goederen ontvangen.
+941	Aan- en verkoopprijzen moeten geldige cijfers zijn
+942	Aankoop gemaakt
+943	Aankoop: 
+944	Aankoop bewerken
+945	Aankopen
+946	Aankoop verwijderen
+948	Hoofd- en subcategorieën
+949	Voorraadartikel
+950	Voorraadsaldo
+951	Kies een winkel.
+952	Voorraadlijst
+953	Wijzig de voorraadlijn
+954	Voorraad en inventaris
+955	Voorraad- en ingrediëntenkaarten
+956	Aanmaken en bewerken van bouillon en ingrediënten
+957	Voorraad ingrediënt
+958	In voorraad laden
+959	Op voorraad geladen
+960	Prijs van de oudste partij die nog op voorraad is
+961	Overdracht tussen winkels
+962	Winkelier
+963	De aandelenwaarde kon niet worden gelezen.
+964	Winkeldekking
+966	Weggooien (verlopen)
+967	Bekijk het auditlogboek
+968	Automatische suggesties (
+969	Zoek: barcode / naam / prijs / PLU
+970	Zoek: artikel / batch / leverancier
+971	Zoek: factuurnr. / leverancier / opmerking
+972	Zoek: reden / opmerking / kassa
+973	Zoek: reden / opmerking / nee.
+974	Zoeken
+975	Maandsalaris (₼)
+976	Maandelijks salaris
+977	Maandsalaris (₼)
+978	POS-apparaten van hetzelfde bedrijf delen automatisch gegevens terwijl ze online zijn. Bij ieder filiaal wordt de laatste update getoond.
+979	Azerbeidzjan
+980	Het adres verandert wanneer de sleutels veranderen; voer de nieuwe in het Epoint-dashboard in.
+981	Beschrijving
+982	Geopend
+983	Opening…
+984	Opening…
+985	Open
+986	Openbare sleutel
+987	De publieke sleutel is de letter “i” gevolgd door cijfers (bijvoorbeeld i000000001). Kopieer het exact vanuit het Epoint-dashboard.
+988	Open rekening
+989	Open telling
+990	Beschrijving
+991	Er is geen netwerkprinter (LAN) gevonden.
+992	Zoek naar Xprinter op het netwerk
+993	Omlaag
+994	Back-up en herstel
+995	Punten verdienen en uitgeven
+996	Kaart via bankterminal
+997	Wachten bij de bank: 
+998	Scan een streepjescode of typ de naam, Enter
+999	Artikelen bijwerken die een streepjescode hebben (naam, prijs, categorie)
+1000	De afdrukbreedte moet overeenkomen met de fysieke specificaties van de printer.
+1001	Printkaarten downloaden
+1002	Afdrukmethode
+1003	Er wordt veilig een back-up gemaakt van de database en de afbeeldingen...
+1004	Onderhandelen
+1005	Gesloten
+1006	Het geld dat wordt opgenomen op de computer waaraan het is gekoppeld, gaat naar deze kassa. Meld u aan op de andere computer en vernieuw de lijst. Er moet een kassa worden toegewezen voordat er wordt verkocht.
+1007	Hoeveelheid, prijs, korting, ober en partner op een gesloten verkoop
+1008	Verwijder een gesloten verkoop – geld, schulden en aandelen worden teruggegeven
+1009	Verbindings- en apparaatcontrole
+1010	Geen verbinding.
+1011	Gesloten
+1012	Gesloten door
+1013	Door wie heeft gesloten (kassier)
+1014	Offline
+1015	Begin
+1016	Kop- en restaurantdetails
+1017	Kies een ander bestand
+1018	Sluit de bestelling van iemand anders
+1019	Druk het document af
+1020	Pas u aan het computernetwerk aan
+1021	Verschillende items gevonden: kies uit de lijst
+1022	Nog één
+1023	Eén minder
+1024	Kies producten uit dezelfde categorie om te combineren
+1025	Niet op voorraad / negatief
+1026	Zakenlunch
+1027	Wij zijn verschuldigd 
+1028	Is ons schuldig
+1029	Bonuspunten
+1030	Schuld ontvangen
+1031	Schuld afgelost
+1032	Registreer schulden en accepteer schuldbetalingen
+1033	Ten laste van de schulden: 
+1034	Zal van de schuld worden verwijderd
+1035	Maat prijs
+1036	Grootte opties
+1037	Leeg: geen halve portie
+1038	Geen bevestiging dat het in de browser is geopend.
+1039	Dit POS is niet aan het account toegewezen
+1040	Dit POS is niet aan uw account toegewezen
+1041	Deze POS-kern ondersteunt geen beveiligd bewerken. Update de applicatie.
+1042	Er bestaat al een item met deze naam. Er is geen nieuwe kaart aangemaakt.
+1043	Er bestaat al een menugerecht met deze naam. Er is geen nieuwe kaart aangemaakt.
+1044	Er bestaat al een hal met deze naam.
+1045	Er zijn geen items die overeenkomen met deze zoekopdracht
+1046	Er zijn geen producten die overeenkomen met deze zoekopdracht
+1047	Aankopen deze maand
+1048	Deze barcode hoort al bij een ander product
+1049	Welke bonnen moet dit apparaat afdrukken? Je kunt meer dan één baan kiezen.
+1050	In deze periode
+1051	Geen aankopen in deze periode
+1052	Er wordt in deze periode geen voorraad geteld
+1053	Geen verliezen in deze periode
+1054	Geen retouren in deze periode
+1055	Geen winst in deze periode
+1056	Geen verkoop in deze periode
+1057	Geen kosten in deze periode
+1058	Geen leveringen in deze periode
+1059	Deze keer (
+1060	De winkel van dit filiaal
+1061	Geen items in dit filter
+1062	Vandaag
+1063	Verloopt vandaag
+1064	Totale omzet vandaag
+1065	Kaart vandaag
+1066	Contant vandaag
+1067	Dit account heeft geen back-uprechten.
+1068	Restaurant POS is niet aan dit account toegewezen.
+1069	Restaurant POS is niet aan dit account toegewezen.
+1070	Wijzig de prijs op deze factuur
+1071	Volledige cloudback-up is uitgeschakeld voor dit account.
+1072	Wijzig de prijs op deze factuur
+1073	Deze week
+1074	Deze kassa heeft geen QR-betaalmodule.
+1075	Deze computer
+1076	Deze computer is een extra kassa. De hoofdkassa neemt de cloudback-up.
+1077	Herstel naar deze computer
+1078	Dit is de link van het installatievoorbeeld. Voer uw eigen link in.
+1079	Altijd deze leverancier voor dit artikel
+1080	Haal dit product uit de verkoop
+1081	De voorraad van dit product kon niet worden afgelezen. Beschouw het niet als nul.
+1082	Deze kopie staat niet meer op de server. Vernieuw de lijst.
+1083	Gerechten hier afgedrukt
+1084	Van deze factuur valt niets meer terug te geven
+1085	Dit is de link van het installatievoorbeeld. Voer uw eigen link in.
+1086	Voor deze verkoop is geen betaling vereist. Bewerk deze indien nodig
+1087	Geen batches voor deze selectie
+1088	Geen partners voor deze selectie
+1089	Geen aankopen met deze status
+1090	Voor deze vraag is een nieuwere versie van Restaurant POS nodig.
+1091	Er zijn geen gerechten die overeenkomen met dit filter
+1092	Gerechten bedrukt door deze printer
+1093	Ik heb de bestaande kosten van dit gerecht niet vervangen. Controleer het in Kostenberekening.
+1094	In deze hal staat al een tafel met dezelfde naam. Er is geen tweede kopie gemaakt.
+1095	In deze hal staat een tafel met dezelfde naam.
+1096	Voor deze actie 
+1097	Heropen NIEUWSTE voor deze actie.
+1098	De cloudback-up is nog niet gecontroleerd.
+1099	Voor cloudback-up moet de kassa worden geactiveerd.
+1100	Herstellen vanuit de cloud
+1101	Toegang geweigerd
+1102	Toewijzing
+1103	Elk apparaat werd geprobeerd. Als de printer zich op het netwerk bevindt, typt u het adres ervan.
+1104	Alle categorieën
+1105	Alle obers
+1106	Alle gerechten — hoofdkeuken
+1107	Ja – dit 
+1108	Herstellen, pincodebevestiging en notitie.
+1109	De huidige periode is al betaald. Er is geen tweede betaling geopend.
+1110	Het antwoord voorbereiden.
+1111	Apparaat- en verbindingsstatus
+1112	Totaal aankopen
+1113	Totaal aantal aankopen (₼)
+1114	Totale verliezen
+1115	Totale winst
+1116	Totale omzet
+1117	Totale omzet (₼)
+1118	Totaal: 
+1119	Kies een kleinere afbeelding.
+1120	Betaal om door te gaan
+1121	Aanwezigheid
+1122	Vervoer
+1123	Standaardgateway
+1124	Aanbetaling ontvangen. De tafel blijft open.
+1125	Borg gewijzigd
+1126	Aanbetaling wijzigen
+1127	Registreer de aanbetaling
+1128	Controleer het stortingsbedrag en het RRN-nummer op het bankafschrift.
+1129	Ondersteuning kon niet worden geopend
+1130	Overige inkomsten registreren
+1131	Gebruik de zoekfunctie om andere items te vinden.
+1132	Let op: dit is een virtuele printer, hij drukt geen papier af, hij schrijft alleen naar een bestand
+1133	Overige inkomsten registreren
+1134	Het bestand kon niet worden geopend.
+1135	Direct 
+1136	Winst over de periode: 
+1137	Periode:
+1138	Gisteren
+1139	Bewerking: 
+1140	Vul een geldig bedrag in
+1141	Bewerking: 
+1142	Exporteren
+1143	Ondersteuning kon niet worden geopend
+1144	Schrijf ter ondersteuning
+1145	Het type wijziging is niet geldig.
+1146	Controleer het resultaat van de wijziging in Tabelbeheer.
+1147	De wijziging komt niet overeen met het eerder getoonde plan. Bouw het plan opnieuw op.
+1148	Waarde
+1149	Waarde (₼)
+1150	Op waarde
+1151	Back-ups en herstel
+1152	Kortingsregels
+1153	Stel kortingsregels in
+1154	Kortingen
+1155	Vanuit het Epoint-dashboard
+1156	Kies de Xprinter op het Ethernet-netwerk op basis van het MAC-adres. De netwerkinstellingen van de computer veranderen niet.
+1157	Geen blad gevonden in het Excel-bestand
+1158	Exporteren naar Excel of PDF
+1159	Items importeren uit Excel
+1160	Controleer de werkelijke voorraad
+1161	Factuur totaal
+1162	Vul het factuurnummer in
+1163	Factuurprijs
+1164	Factuur opgeslagen
+1165	Factuur bevestigd — de schuld wordt berekend tegen de factuurprijs
+1166	Het bestand kon niet worden geopend.
+1167	Het bestand kon niet worden gelezen
+1168	Bestand opgeslagen: 
+1169	Het bestand is niet opgeslagen
+1170	Kies een bestand
+1171	Bestand geladen: 
+1172	Geen barcode en hoeveelheid gevonden in het bestand
+1173	Het bestand bevat geen rijen
+1174	Tel uit een bestand
+1175	Update Restaurant POS om het bestand te openen.
+1176	Sla het bestand op
+1177	Vestigingen – elk met zijn kassa's, saldo en de huidige omzet.
+1178	Wissel van vestiging
+1179	Filiaalmagazijnen en kassa's
+1180	Voorraad filiaal
+1181	Beheer externe vestiging
+1182	Reden van de prijswijziging
+1183	Voer een geldige prijs in
+1184	Boninstellingen opgeslagen
+1185	Indeling van de ontvangst
+1186	Ontvangstlogo
+1187	Bekijk een voorbeeld van de bon
+1188	Verschil
+1189	Verschil (+/-)
+1190	Verschil (tegen aankoopprijs)
+1191	Verschil (₼)
+1192	Verschil bij aankoopprijs (₼)
+1193	Verschil bij verkoopprijs (₼)
+1194	Verschillend
+1195	Vertraging
+1196	Inlogaccount en rol
+1197	Douane
+1198	Verzenden tot
+1199	Geen taak geselecteerd
+1200	De afbeelding kon niet worden gelezen
+1201	Het grootste deel van het beeld is zwart. Kies een logo met een witte of transparante achtergrond.
+1202	Verschijning
+1203	Indeling
+1204	Selecteer zichtbaar
+1205	Registreer het getoonde resultaat(terugbel)adres in het Epoint dashboard. De bank stuurt het betaalresultaat naar dit adres.
+1206	Verwachte artikelen
+1207	Verwachte winst
+1208	Verwachte winst (₼)
+1209	Verwacht: 
+1210	Even geduld a.u.b....
+1211	Dagopening, afsluiting en Z-rapport
+1212	De dag is nog niet klaar om af te sluiten. Controleer opnieuw.
+1213	Neem het eindedagrapport
+1214	Aan het einde van de dag de kassa afstemmen
+1215	Maak overdag een tussenrapportage
+1216	Kerncijfers van de dag
+1217	Kerncijfers van de dag
+1218	Omzet- en verkoopcijfers
+1219	Aanwezigheidslogboek
+1220	Niet gekomen
+1221	Ontvangen van binnenkomende goederen in voorraad
+1222	Open het HTML-bestand in een browser en kies Afdrukken / PDF. Plaats de kaarten op hun tafels.
+1223	Alle
+1224	Ze zijn allemaal aangekomen
+1225	Alles op voorraad
+1226	Waarvan kassa/kas
+1227	Betaald waaruit kassa/kas
+1228	Betaald vanaf welke tot
+1229	Naar welke kassa/kas
+1230	Binnen welke categorie
+1231	Werkt op welke locatie
+1232	Welke printer moet het afdrukken
+1233	Van welke betaling
+1234	Nee, probeer de volgende
+1235	Kies een kant-en-klare afbeelding (optioneel)
+1236	Klaar omslagafbeeldingen
+1237	Zoek kant-en-klare producten
+1238	Klaar recept
+1239	Voer een geldig aantal porties in voor het kant-en-klare recept
+1240	Kant-en-klare omslagfoto's
+1241	Of kies een kant-en-klare foto (optioneel)
+1242	Nu aan het rennen
+1243	Klaar
+1244	Zie hoe bestellingen worden voorbereid
+1245	Nog geen QR-bestellingen.
+1246	Het wetsvoorstel is gewijzigd.
+1247	Het wetsvoorstel is gewijzigd. De testbon is niet verzonden.
+1248	Korting op de factuur per percentage of bedrag
+1249	Rapportgegevens exporteren als bestand.
+1250	Exporteer het rapport
+1251	Bekijk de betalingen die op de rekening zijn opgenomen
+1252	Schikken
+1253	Verplaats de rekening naar een andere tafel
+1254	Splits de factuur in verschillende betalingen
+1255	Splits de rekening
+1256	Personeel en toegangsrechten
+1257	Personeelswisselingen en aanwezigheid.
+1258	Er is geen printer gevonden. Controleer de kabel of typ het adres.
+1259	Bevestig het geschenk
+1260	Doel voorraad
+1261	Nog geen aankoopfacturen
+1262	Nog geen aankopen
+1265	Nog geen producten toegevoegd
+1266	Nog geen retourzendingen
+1267	Vul beide hieronder in en druk op «Opslaan».
+1268	Geef elk product een ander formaat.
+1269	Gemiddelde kosten, bijgewerkt bij elke kassabon
+1270	Bewegingen konden niet worden geladen
+1271	De kostenberekening is veranderd. Ik heb de wijzigingen van iemand anders niet overschreven. Open het opnieuw.
+1272	Kostenweergave
+1273	Met kostenberekening
+1274	Geen kosten
+1275	Zonder kosten
+1276	Campagnes en geschenken
+1277	Campagnes en geschenken
+1278	Campagnes opzetten en wijzigen
+1279	Coveradres (optioneel)
+1280	Omslagafbeelding
+1281	Gesloten
+1282	Kaartbetalingen gaan naar de bank (als er een locatie wordt gekozen, alleen vanaf de kassa's van die locatie).
+1283	De kaartversie kon niet worden gelezen. Kies het product opnieuw.
+1284	Kosten betaald vanaf de kassa.
+1285	Kassier heeft het totaal gewijzigd
+1286	Kassa / schatkist
+1287	De kassa is niet open
+1288	Tot overdracht
+1289	Tot het in- en uitbetalen
+1290	Tot details automatisch worden toegevoegd.
+1291	Geen kassagegevens
+1292	De kassa wordt niet herkend door de server. Activeer deze eerst.
+1293	Geen kassa toegewezen
+1294	Tot verzoening
+1295	Creëer kassa's en locaties, wissel tussen kassa's
+1296	Kassastatus kon niet worden gelezen. Werk het kassasysteem bij.
+1297	De kassastatus is niet gecontroleerd
+1298	Tot gemaakt
+1299	Het controleren van de kassa
+1300	Tot operaties
+1301	Betaald aan de kassa
+1302	Van de kassa / apart
+1303	Uitgaven betaald uit de kassa: boodschappen, nutsvoorzieningen, enz.
+1304	Kassa's en geldbewegingen
+1305	Kassa's, schatkist en bank - saldi, dagelijkse verkopen en overboekingen.
+1306	In kassa's
+1307	Ga naar kassa's
+1308	Controleer de rekeningen en het bedrag.
+1309	Open de kassa
+1310	Bewerk de kassa
+1311	Typ de kassanaam
+1312	Vraag de manager om de kassa te openen.
+1313	Niet gekoppeld aan een kassa
+1314	Tot contant geld in/uit en lade
+1315	Kassier heeft het totaal gewijzigd
+1316	Importeer/exporteer de catalogus
+1317	De categorie bestaat niet meer.
+1318	Wijzig categorieën, producten en prijzen
+1319	Wijzig de categorie
+1320	Geen categorie
+1321	Artikel zonder categorie
+1322	Hoeveel te annuleren? 1–
+1323	Papier- en printlay-out
+1324	Kebab, grill
+1325	Zijmarge
+1326	Kwaliteit
+1327	Kwaliteitsprobleem
+1328	Gesloten door
+1329	Teruggestuurd door
+1330	Wie betaalt
+1331	Geschiedenis van wie wat deed
+1332	Vanaf de computer
+1333	Match het netwerk van deze computer
+1334	De cheque kon niet worden voltooid.
+1335	Kopiëren mislukt. Selecteer de tekst en druk op Ctrl+C.
+1336	Gebruiksrechten
+1337	Gebruikstoestemming bevestigd
+1338	Gebruikstoestemming bevestigd.
+1339	Koerier betaling
+1340	Het koeriersrapport is niet beschikbaar in deze app.
+1341	Koeriers melden zich niet aan bij de kassa: geen pincode nodig, zij worden gekozen op de bezorgopdracht. Lijst: Beheer → Levering.
+1342	Wijs een koerier aan
+1343	De koeriersbon is niet afgedrukt: 
+1344	Koerier betaling
+1345	Koerier toegevoegd
+1346	Koerier toegevoegd. U kunt ze kiezen bij Levering.
+1347	Met de koerier
+1348	Ontvangen van de koerier
+1349	Betaling door de koerier — 
+1350	Kies de koerier
+1351	Koeriers
+1352	Met koeriers (onbetaald)
+1353	Geen onbetaalde facturen bij koeriers
+1354	Geef aan de koerier en sluit af
+1355	Geef het aan de koerier en ga naar de betaling
+1356	Geef aan de koerier — #
+1358	Gegeven aan de koerier — 
+1359	Gegeven aan de koerier - neem nu de betaling aan
+1360	Met de koerier
+1361	Oude borgtoeslag
+1362	Assistent: 
+1363	Facturen overboeken
+1364	Overboekingsfacturen verbergen
+1365	Straat, gebouw, vlak
+1366	Korte beschrijving
+1367	Amber
+1368	Zijmarge
+1369	Tekort/overschot
+1370	Cashback/bonus
+1371	Zoek LAN opnieuw
+1372	De link kon niet worden gekopieerd.
+1373	De licentie is nog niet verlengd. Neem contact op met uw partner of POSSISTEM
+1374	Licentiegegevens
+1375	Logo-adres (optioneel)
+1376	Het logo is te groot
+1377	Logo-, QR- en papierinstellingen op één plek. Het voorbeeld toont een voorbeeldbestelling; het wordt niet afgedrukt.
+1378	De lokale chat is niet opgeslagen.
+1379	Logo kon niet worden opgeslagen
+1380	Logo opgeslagen
+1381	Logo is te groot
+1382	Logo-URL (optioneel)
+1383	Logo-, QR- en papierinstellingen op één plek. Het voorbeeld toont een voorbeeldbestelling; het wordt niet verzonden om af te drukken.
+1384	Ongeldig gemaakt
+1385	Ongeldig gemaakt
+1386	Ongeldig gemaakt · 
+1387	Ongeldig maken...
+1388	Ongeldige reden
+1389	Maak tijd ongeldig
+1390	Bevestig de leegte
+1391	Loonfonds
+1392	Stel salarissen vast, betaal voorschotten en salarissen
+1393	Salarisbetalingen
+1394	Salarissen
+1395	Vul een geldig salaris in
+1396	Vul een geldig salaris in
+1397	Het item is niet aan het menu toegevoegd
+1398	Ontvangen goederen
+1399	Goederenontvangst
+1400	Het goederenontvangstplan is niet geldig.
+1401	Een goederenontvangstregel is niet geldig.
+1402	De goederenontvangst is niet afgedrukt; de ontvangst zelf is geregistreerd
+1403	Aantal artikelen
+1404	Geen producten gevonden
+1405	Het item is niet gemaakt
+1406	Artikelen konden niet worden geladen
+1407	Koppel het vanuit de sectie Items
+1408	Artikel- en ingrediëntenkaarten
+1409	Verplaats een artikel van de ene winkel naar de andere
+1410	Wijzig het artikel
+1411	Artikelnaam
+1412	Typ de itemnaam
+1413	Tafel / tak
+1414	Tabel QR-codes
+1415	De tabelnaam is niet geldig.
+1416	De tabel bestaat niet meer.
+1417	De tafel is veranderd of heeft een openstaande rekening. Bouw een nieuw plan.
+1418	Betaal de tafelrekening via QR
+1419	Tafelartikelen
+1420	Tabeldetails kunnen niet worden geladen.
+1421	Tabeldetails kunnen niet worden geopend.
+1422	De plattegrond is niet geldig.
+1423	De plattegrond is gewijzigd. Bouw een nieuw plan.
+1424	De plattegrond is gewijzigd. Controleer opnieuw.
+1425	U heeft geen toestemming om de plattegrond te wijzigen.
+1426	Zie tafelreserveringen
+1427	Het opslaan van de tabel kon niet worden bevestigd. Controleer de tabellen; het wordt niet automatisch opnieuw geprobeerd.
+1428	De tabellijst kan niet worden geladen.
+1429	De tabelbewerking is niet geldig.
+1430	Tabelnaam
+1431	Wijzig de status van een tabel
+1432	Kosten (met uitgaven)
+1433	Geen kosten ingevoerd
+1434	Kostprijzen verbergen
+1435	Kostprijzen weergeven
+1436	Kosten en winst
+1437	Hoge kosten
+1438	Berekeningsmethode:
+1439	Het menu kon niet worden geladen
+1440	Menukoppeling is niet beschikbaar in deze app. Update de app en controleer opnieuw.
+1441	Menucategorie
+1442	Menukosten
+1443	Menukaart en catalogus
+1444	Menu opgeslagen
+1445	Het menugerecht bestaat niet meer.
+1446	Publiceer op het menu
+1447	Importeer en exporteer het menu als CSV
+1448	Beheer de menukaart
+1449	Corrigeer het menu en de prijzen
+1450	Publiceer menu
+1451	Menunaam
+1452	Typ de menunaam
+1453	Menucategorie
+1454	Menuprijs
+1455	Typ de menuprijs
+1456	Voeg een item toe aan het menu
+1457	Voeg toe aan het menu
+1458	Voeg minimaal één product toe aan het menu
+1459	Menunaam
+1460	Menuprijs
+1461	Menucategorie
+1462	Menu opgeslagen
+1463	Maak een menukaart
+1464	Open het product in het menu en kies dit apparaat als printer. De kassabon kan van hetzelfde apparaat komen.
+1465	Menu's
+1466	Menu's (automatisch)
+1467	Open het menu
+1468	Publiceer de menukaart
+1469	Het bericht kon niet worden verzonden
+1470	Bericht is niet verzonden
+1471	Samenvoegen met een bestaande winkelier
+1472	Gebruik een bestaande printer
+1473	Min./doel
+1474	Min. bestelling/verpakking
+1475	Minimaal tafelverschil
+1476	Minimumbedrag: als de rekening lager is, wordt het verschil opgeteld als “Overgelaten van storting”
+1477	Minimale voorraad
+1478	Minimale bestelling
+1479	Bijna minimaal
+1480	Onder het minimum
+1481	De hoeveelheid is niet geldig.
+1482	Hoeveelheidsverschil
+1483	Op hoeveelheid (gewicht)
+1484	Op hoeveelheid
+1485	Voer een geldig aantal in
+1486	Voer het aantal in
+1487	Vul het aantal in: 
+1488	Afdruktype keuken
+1489	Keuken — geselecteerde gerechten
+1490	Keuken — alle gerechten
+1491	Samenvoegen met een bestaande magazijnmedewerker
+1492	Gebruik een opgeslagen printer
+1493	Duur (min)
+1494	Verlopen
+1495	Manager
+1496	Manager-PIN
+1497	Omgeving
+1498	Vergelijking (Excel)
+1499	Klant
+1500	De gast scant de tafelcode; de bestelling wacht op goedkeuring van de kassamedewerker.
+1501	Klantbetaling
+1502	Klanten
+1503	Klant
+1504	Schulden van klanten
+1505	De klant weigerde
+1506	Beheer klantenkaarten
+1507	De klant betaalt de koerier
+1508	Klantgegevens, schulden en loyaliteitssaldi.
+1509	Klanten aanmaken en bewerken
+1510	Geen klanten
+1511	Klantbetaling
+1512	De klant heeft betaald
+1513	Klant toegevoegd
+1514	Klant-, schulden- en puntengegevens
+1515	Klant: 
+1516	Klanten
+1517	Bekijk klanten
+1518	Terugbetaald aan de klant
+1519	Vul een geldig bedrag in
+1520	Ik heb het bedrag ontvangen van de klant
+1521	Voer het bedrag in
+1522	Contant geld geregistreerd
+1523	Product
+1524	Het product bestaat niet meer. Kies het opnieuw uit de lijst.
+1525	Zoek producten
+1526	Het product is niet verplaatst
+1527	Het product is verwijderd of gearchiveerd.
+1528	Productlijst
+1529	Zoek product of SKU…
+1530	Verkoop per product
+1531	Voeg een product toe
+1532	Product toegevoegd
+1533	Producten konden niet worden geladen
+1534	Producten, prijzen en categorieën
+1535	Productnaam
+1536	Bepaal waar het product van gemaakt is
+1537	Het productaantal moet groter zijn dan 0
+1538	Gegevens konden niet worden geladen.
+1539	Exporteer de gegevens naar een bestand
+1540	Bron
+1541	Broncategorie
+1542	Negatief
+1543	Fase
+1544	Bijvoorbeeld: Frisdranken
+1545	Keukenscherm
+1546	Bekijk het keukendisplay
+1547	Beheer het keukendisplay
+1548	Routing van keukentickets
+1549	Keuken — alle gerechten
+1550	Keuken — geselecteerde gerechten
+1551	Uitbetaling geregistreerd
+1552	Heropen NIEUWSTE.
+1553	Contant 
+1554	Contant + kaart
+1555	Contant geld, kaart en andere betaalmethoden
+1556	Hoeveel te annuleren? 1–
+1557	Op krediet (partnerschuld)
+1558	Nummer
+1559	Open- en sluitdiensten
+1560	Plan en verander diensten
+1561	Verschuif de leiding
+1562	Ploegen en aanwezigheid
+1563	Beheer de dienst
+1564	Voorbeeldbestand
+1565	Voorbeeldartikel
+1566	Kernversie
+1567	Kern pad
+1568	Waarvoor
+1569	Waarom het wordt geretourneerd
+1570	Mensen
+1571	Vervoer
+1572	Resultaat (terugbel)adres
+1573	Controleer het resultaat
+1574	Toezichthouder
+1575	Locatie (welke winkel)
+1576	Locatie niet toegewezen
+1577	Locatie en salaristoewijzing
+1578	Locatie aangemaakt
+1579	Toegang tot personeel, salaris en magazijn
+1580	Naam van locatie
+1581	Hernoem de locatie
+1582	Typ de locatienaam
+1583	Locaties en gekoppelde kassa's
+1584	Op locaties en kassa's
+1585	Locaties, winkels, kassa's en beheer op afstand
+1586	Locatiebeheer
+1587	Ober (bedienend)
+1588	Door obers
+1589	Bevestigen: de printerverbinding wordt bijgewerkt
+1590	Ze zien er goedkoper uit dan hun kosten. Vul de prijs in op voorraad of op de receptregel.
+1591	Online betalen is momenteel niet mogelijk. Uw huidige gebruiksrechten zijn met dit verzoek niet gewijzigd.
+1592	Optimale volgorde
+1593	Gemiddelde vertraging
+1594	Gemiddelde bezorging
+1595	Voor het maken van een PDF is een nieuwere versie van Restaurant POS nodig.
+1596	PIN-toetsenbord
+1597	Wis de pincode
+1598	De pincodes komen niet overeen. Voer de nieuwe pincode opnieuw in
+1599	PLU (schaalcode)
+1600	Kies een PNG-, JPEG- of WebP-afbeelding.
+1601	Kies een PNG-, JPEG- of WebP-afbeelding.
+1602	Geen antwoord van de kassa: 
+1603	Kon het POS niet bereiken. Controleer opnieuw.
+1604	Doorgestuurd vanuit de POS-assistent\n
+1605	Vernieuw het POS-menu
+1606	Vernieuw het POS-menu
+1607	POS-gegevens konden niet worden geladen.
+1608	POS-gegevens konden niet worden geladen. Controleer opnieuw.
+1609	POS-kern
+1611	Verpakkingsgrootte (0 = geen)
+1612	Valutaweergave
+1613	Kies een partner
+1614	Partner toegevoegd
+1615	Bewerk de partner
+1616	Printerinstellingen
+1617	Printerinstellingen kunnen in deze app niet worden gewijzigd.
+1618	Sluit volledig en open NIEUWSTE opnieuw om de printer aan te sluiten.
+1619	Geen antwoord van de printer. Controleer de wachtrij in Instellingen → Printer; Ik zal het niet automatisch opnieuw proberen.
+1620	Printergegevens konden niet worden geladen.
+1621	De printerlijst kan niet worden geladen.
+1622	De printerlijst is niet geldig
+1623	De printerlijst kon niet worden gelezen
+1624	De printertest is niet beschikbaar in deze app.
+1625	Voor de printertest zijn printerbeheer en afdruktoestemming vereist.
+1626	Geen printer gevonden. Sluit de kabel aan en zoek opnieuw naar USB of LAN, of typ het adres.
+1627	Printertoewijzingen konden niet worden geladen
+1628	De printer wordt opnieuw opgestart. Wacht maximaal 30 seconden...
+1629	De printerbewerking is mislukt
+1630	Printers instellen, taken opnieuw afdrukken en annuleren
+1631	Printernaam
+1632	Kies een printernaam en -adres
+1633	Printers konden niet worden geladen
+1634	Opgeslagen printers laden…
+1635	Applicatieversie
+1636	Waar het geld in gaat
+1637	Kies de kassa/kas waar het geld naartoe gaat
+1638	De QR-link kon niet worden opgeslagen
+1639	De QR-service kan niet worden geopend
+1640	Betaal via QR
+1641	QR-betaling staat aan
+1642	Stop het QR-slot
+1643	Wijzig de QR-codes
+1644	Vervang QR-codes
+1645	QR-link kan niet worden opgeslagen
+1646	QR-menu bijgewerkt
+1647	QR-menu bijgewerkt
+1648	QR-menu gepubliceerd
+1649	QR-service niet beschikbaar
+1650	QR-betaling
+1651	QR-betaling (Epoint)
+1652	QR-betaling is niet geopend.
+1653	Stop de QR-betaling
+1654	Schakel de schakelaar hierboven uit om de QR te verbergen. Als de link leeg is, is er geen QR; de link wordt niet als tekst afgedrukt.
+1655	Schakel de schakelaar hierboven uit om de QR te verbergen. Als de link leeg is, is er geen QR; de link wordt niet als tekst afgedrukt.
+1656	Document
+1657	Factuur 
+1658	Document / naam / notitie
+1659	Factuur gecorrigeerd
+1660	Factuur verwijderd
+1661	Facturen
+1662	Facturen zijn niet beschikbaar in deze app.
+1663	Annuleer de factuur
+1664	Kies de factuur
+1665	Factuur totaal
+1666	Meer dan het bedrag dat nog moet worden terugbetaald
+1667	De rest 
+1668	Vul de reden van de voorraadcorrectie in.
+1669	De voorraad is veranderd. Bouw een nieuw plan.
+1670	Voorraad × aankoopprijs
+1671	Voorraad × verkoopprijs
+1672	Saldo om te betalen
+1673	Evenwicht: 
+1674	Voorraad
+1675	Voorraad- en artikelbewegingen
+1676	Volg voorraad- en artikelbewegingen
+1677	Voer een geldig voorraadbedrag in: b.v. 12 of 1.250.
+1678	Correcte voorraad, recordverlies en verspilling
+1679	Kies een winkel om de voorraad te zien.
+1680	Een afbeelding met een zwarte achtergrond wordt afgedrukt als een zwart blok. Kies een logo met een transparante of witte achtergrond.
+1681	Conceptaankopen
+1682	Toegevoegd aan het ontwerp
+1683	Gemengd
+1684	Teruggave/afschrijving
+1685	De terugkeer mislukte
+1686	De retourbon is niet afgedrukt
+1687	Retour – factuur 
+1688	Kies het bedrag dat u wilt terugbetalen
+1689	Om terug te betalen: 
+1690	Vul het geretourneerde artikel en het aantal in
+1691	Kies het geretourneerde product of bedrag
+1692	Teruggegeven
+1693	Teruggegeven - het bedrag is van de schuld verwijderd
+1694	Geretourneerd: 
+1695	Teruggegeven
+1696	Corrigeer het winstdocument
+1697	Winst geregistreerd
+1698	Schrijf de notitie
+1699	Gedeeltelijke ontvangst
+1700	Prijs (₼)
+1701	Prijs (₼, leeg = laatste aankoop)
+1702	Prijs gewijzigd (alleen deze factuur)
+1703	Reden van de prijswijziging
+1704	Prijswijziging
+1705	Prijs verschil
+1706	Prijs: totaal
+1707	Voer een geldige prijs in
+1708	Wijzig de prijs handmatig
+1709	Ingrediënt zonder prijs
+1710	De gast betaalt de rekening telefonisch (Epoint)
+1711	Plan aankomsten van gasten en houd reserveringen bij.
+1712	Niet verbonden
+1713	Beheer het schema
+1714	Bekijk het schema
+1715	Voer de groepsnaam en de maat van elk product in.
+1716	Korte beschrijving
+1717	Ontvangen
+1718	Ontvangen — toegevoegd aan voorraad
+1719	Geaccepteerd
+1720	Voer het te ontvangen aantal in
+1721	Ontvangst tot
+1722	Ontvangen
+1723	Ontvangstcode
+1724	Voer de ontvangstcode in
+1725	Druk de bon af
+1726	Hookah
+1727	Exporteer de rapportgegevens naar een bestand.
+1728	Bewerken
+1729	De bewerking is niet bevestigd. Controleer de kaart voordat u het opnieuw probeert.
+1730	Recept opgeslagen
+1731	Typ de receptnaam
+1732	Recepten
+1733	Bekijk het recept
+1734	De afbeelding moet kleiner zijn dan 8 MB.
+1735	De afmetingen van de afbeelding zijn te groot.
+1736	De afbeelding kon niet worden gelezen.
+1737	Verwijder de afbeelding
+1738	De naam van het restaurant, het adres, het telefoonnummer en de openingstijden verschijnen bovenaan de kassabon.
+1739	Restaurant, display en printer
+1740	Restaurant, printer, kassabon en systeem
+1741	Reserveringen maken, verplaatsen en annuleren
+1742	Reservering gemaakt
+1743	Beheer reserveringen
+1744	Receptkosten
+1745	Een rolnaam is vereist
+1746	Er is geen printdoel toegewezen
+1747	Rollen en machtigingen
+1748	Maak rollen aan en verleen machtigingen
+1749	Rollen en machtigingen
+1750	Rollen laden…
+1751	Rolnaam
+1752	Afgewezen
+1753	Afgewezen (
+1754	Afgewezen
+1755	Afwijzen
+1756	Plank
+1757	Kleur
+1758	Verkocht, omzet en winst gelden voor de geselecteerde periode
+1759	Verkocht
+1760	Verkocht (₼)
+1761	Verkocht: 
+1762	Tekens per regel
+1763	Verkoop
+1764	Verkoop #
+1765	Uitverkoop (₼)
+1766	Verkoopdetails / bewerken
+1767	Verkoop gecorrigeerd
+1768	Verkoopwaarde
+1769	Het verkooprapport kon niet correct worden geladen.
+1770	Verkoopcategorie
+1771	Via verkooppunten
+1772	Verkooppunt (computer)
+1773	Verkoopfacturen
+1774	Verkoopfacturen - locatie, kassa, ober, korting, schulden; rendementen en rapporten.
+1775	Verkoopfacturen, retouren, rapporten
+1776	Verkoopfacturen, retouren en het verkooprapport
+1777	Verkoopprijs (₼)
+1778	Voer een verkoopprijs boven 0 ₼ in.
+1779	De verkooptellingen resetten? Recepten en bouillon veranderen niet.
+1780	Verkoop verwijderd
+1781	Verkoop- en werkdagrapportages
+1782	Verkoop- en operationele rapporten
+1783	Geen verkoop
+1784	Verkoop − aankopen
+1785	Bewerk de verkoop
+1786	Naam getoond bij verkoop
+1787	Tonen bij verkoop
+1788	Voer een uitverkoopprijs in om deze in de uitverkoop weer te geven
+1789	In de uitverkoop wordt «1 portie / Halve portie» aangeboden. De helft van het recept is uit voorraad gehaald.
+1790	Winst uit verkoop
+1791	Winst uit omzet (₼)
+1792	Verkoop
+1793	Bekijk verkopen
+1794	Een verkoop verwijderen
+1795	Vind de verkoop en betaal deze terug
+1796	Verkoopdetails / bewerken
+1797	Niet opgeslagen
+1798	Opgeslagen · typ een nieuwe om deze te wijzigen
+1799	Opgeslagen
+1800	Ga door met tellen
+1801	Betaal op de website
+1802	Geteld
+1803	Items resetten die niet zijn geteld (oude saldi worden gewist)
+1804	Reset items die niet zijn geteld
+1805	Niet geteld
+1806	Geteld
+1807	Tellen
+1808	Voorraadtelling
+1809	De telling werd in de voorraad geladen
+1810	Voer een voorraadtelling uit en voltooi deze
+1811	De telling annuleren? De voorraad wordt niet aangeraakt.
+1812	Document tellen
+1813	Selecteer Kassa en geselecteerde gerechten en vink vervolgens Döner aan. Klant- en voorbereidingstickets gebruiken afzonderlijk hetzelfde apparaat.
+1814	De server heeft om een ​​bewerking gevraagd die niet overeenkomt.
+1815	De kopie op de server is beschadigd. Schrijf ter ondersteuning.
+1816	Kopieën op de server
+1817	De server kon de toegang niet bevestigen. Controleer de verbinding.
+1818	Controleer op de server
+1819	Geen verbinding met de server. Controleer opnieuw.
+1820	Kan geen verbinding maken met de server.
+1821	Geselecteerde gerechten — döner, bar, enz.
+1822	Gekozen
+1823	De geselecteerde producten worden naar deze categorie verplaatst.
+1824	De geselecteerde printer bestaat niet meer. Kies opnieuw.
+1825	Geselecteerde gerechten — grill, bar, enz.
+1826	De geselecteerde hal bestaat niet meer.
+1828	Voeg de geselecteerde toe (
+1829	Neem de betaling voor de geselecteerde
+1830	De bestelling is niet geopend
+1831	De bestelling is te laat
+1832	Bestelling toegevoegd aan de rekening. Vergeet niet om het naar de keuken te sturen.
+1833	Bestelregels
+1834	Bestelprijs
+1835	Wijzig de bestelstatus
+1836	Maak een bestelsuggestie
+1838	Maak een bestelling aan
+1839	De bestelling is niet geladen
+1840	Wijzig de prijs van een product in de bestelling
+1841	Schakel bestellen uit
+1842	Geef de bestelling door aan de koerier en zet de status ervan op
+1843	Verplaats de bestelling
+1844	Annuleer de bestelling
+1845	Annuleer de bestelling of een product daarin
+1846	Bestellingen
+1847	Bestellingen en koeriers
+1848	Bestellingen en hun geschiedenis
+1849	Volg de bezorging van bestellingen en koeriers.
+1850	Bekijk bestellingen
+1851	Pas een korting toe op de bestelling
+1852	Controleer het resultaat van de verwijdering in Tabelbeheer. De bewerking wordt niet automatisch opnieuw geprobeerd.
+1853	Het verwijderingsplan is niet geldig.
+1854	Voer de reden voor verwijdering in
+1855	Aantal verwijderd
+1856	Ook verwijderd
+1858	De bestelling is aan de rekening toegevoegd. Vergeet niet om het naar de keuken te sturen.
+1859	Stop de bestelling
+1860	Systeemdiagnostiek
+1861	Systeem- en restaurantinstellingen
+1862	Betaal op de website
+1863	Een zwarte achtergrond wordt als een zwart blok op de bon afgedrukt. Kies een logo met een transparante of witte achtergrond.
+1864	Lijst
+1865	Zoek in de lijst: naam / barcode
+1866	Scannen met een scanner · automatisch indien leeg gelaten
+1867	Laatste aankoopprijs
+1868	Kosten van de laatste aankoop (met extra kosten)
+1869	De laatste cloudback-up is mislukt. De vorige succesvolle kopie wordt bewaard.
+1870	Laatste update: 
+1871	Vervaldatum
+1872	De laatste kopie werd gecontroleerd en opgeslagen op de server.
+1873	Laatste prijs
+1874	Verwijder het laatste cijfer
+1875	Recente verkopen
+1876	Laatste fout
+1877	Laatst bijgewerkt: 
+1878	Laatste exitcode
+1879	De standaardpincode is niet veilig. Voer een nieuwe pincode van vier cijfers in
+1880	Pas een statisch IP-adres en een gateway toe
+1881	Voorraadcorrectie en afschrijving
+1882	Voorraadbalans en productbewegingen
+1883	Voorraadsaldo bekijken
+1884	Volg de voorraad, voeg producten toe en beheer bewegingen.
+1885	De chat is niet opgeslagen.
+1886	Uitgeschakeld
+1887	Uit
+1888	Opnieuw instellen
+1889	Resetten en afsluiten
+1890	Sinds de reset
+1891	Resetten voltooid
+1892	Soort:
+1893	Reden *
+1894	Voer de reden in
+1895	Verkeerd antwoord
+1896	Verkeerde volgorde
+1897	Per ongeluk ingevoerd
+1898	Machtigingen
+1899	Machtigingen opgeslagen: medewerkers krijgen ze bij de volgende aanmelding
+1900	Document
+1901	Geen rijen
+1902	Tekens per regel
+1903	Volledige cloudback-up
+1904	Volledig geretourneerd
+1905	Volledige betaling
+1906	Volledigheid
+1907	Niet gevonden
+1908	Kies een datum
+1909	Datum gecorrigeerd — de batch is weer in gebruik
+1910	Kies een datum
+1911	Datum en tijd
+1912	Kies een datum
+1913	Nagerecht
+1914	Leverancier, medewerker, klant
+1915	Meld u opnieuw aan
+1916	Exporteren voor de terminal (TXT)
+1917	Laden vanaf de terminal / een bestand
+1918	Bezorgkosten: 
+1919	Bewerk de levering
+1920	Testpagina verzonden
+1921	De testpagina kon niet worden verzonden: 
+1922	Totaal veranderd: 
+1923	Wijzig het totaalbedrag
+1924	De overdracht is mislukt
+1925	Vul een geldig bedrag in
+1926	Vul een geldig bedrag in
+1927	Alle apparaten zijn geprobeerd. Als de printer zich op het netwerk bevindt, typt u het adres ervan.
+1928	Alle gerechten — hoofdkeuken
+1929	Alle betalingen
+1930	Turks
+1931	Levering
+1932	Leverancier
+1933	Op rekening van de leverancier
+1934	Leverancier en inkooporder
+1935	Kies een leverancier en artikelen
+1936	Leveranciers aanmaken, inkooporders bewerken
+1937	Geen leveranciers
+1938	Voorwaarden van leveranciers
+1939	Leverancier, werknemer, klant – schulden en betalingen
+1940	Leveranciers en inkoop
+1941	Leveranciers en aankopen
+1942	Leveranciers en klanten
+1943	Leveranciers en klanten – schulden op één plek.
+1944	Bekijk leveranciers
+1945	Schulden aan leveranciers
+1946	Wat wij leveranciers verschuldigd zijn
+1947	Kies de leverancier
+1948	Kies de leverancier of typ de naam ervan
+1949	Leverancierscode
+1950	Betaling aan de leverancier
+1951	Leveranciers
+1952	Veilige modus
+1953	Suggestie
+1954	Indien nodig
+1955	Reparatie
+1956	Duidelijk
+1957	Instellingen
+1958	Zoek ingrediënten
+1959	Ingrediënten, porties en kosten
+1960	Exporteren naar de weegschaal
+1961	Bij bevestiging worden de artikelen in de voorraad opgenomen, 
+1962	Bevestigen
+1963	Bevestig en ontvang
+1964	Bevestig: de printerverbinding zal veranderen
+1965	Bevestig: oude codes werken niet meer
+1966	Bevestigd – het werd een bestelling
+1967	Beschrijving
+1968	Geen printer gevonden op USB.
+1969	Geen USB-printer gevonden.
+1970	Zoek opnieuw naar USB
+1971	Eenheidsprijs (₼)
+1972	Valutaweergave
+1973	Variante prijs
+1974	Standaardgateway
+1975	De tijd is verkeerd
+1976	Verlopen
+1977	Verlopen 
+1978	Verlopen (
+1979	Verlopen (om weg te gooien)
+1980	Verlopen, afgeschreven
+1981	Op tijd
+1982	Exporteer de gegevens naar een bestand
+1983	Database
+1984	Of een bedrag (als er geen product is gekozen)
+1985	Of per bedrag (₼)
+1986	Rol
+1987	De machtigingen van een rol worden ingesteld op het tabblad ‘Toestemmingen’.
+1988	Status
+1989	De Windows-firewall blokkeert het antwoord van de printer. Druk op “Toestaan ​​(Beheerder)” en antwoord “Ja” op Windows.
+1990	X-rapport
+1991	Het X-rapport kon niet worden gemaakt.
+1992	Het X-rapport is niet beschikbaar in deze app.
+1993	Een ingrediënt of eenheid is gewijzigd. Controleer de kostprijs opnieuw.
+1994	Typ de naam van het ingrediënt
+1995	Xprinter niet gevonden. Controleer of de Ethernet-kabel van de printer is aangesloten op de router van deze computer.
+1996	Geen Xprinter gevonden. Controleer of de Ethernet-kabel is aangesloten op de router van deze computer.
+1997	Xprinter — IP en gateway
+1998	Xprinter — IP en gateway
+1999	Kosten / tot
+2000	Kosten verwijderd
+2001	Voeg de kosten toe
+2002	Uitgaven
+2003	Kosten registreren
+2004	Schatkist
+2005	Geld komt binnen en verlaat de schatkist via overboeking.
+2006	Opslaan (onbevestigd)
+2007	Opgeslagen
+2008	Bij het opslaan worden de voorraad en de leveranciersschuld gecorrigeerd naar de nieuwe hoeveelheid en prijs.
+2009	Er wordt alleen een alleen-lezen-query uitgevoerd.
+2010	Alleen zonder recept
+2011	Alleen bestellen
+2012	Gemaakt
+2013	Maak de geselecteerde aan en voeg deze toe
+2014	Halve portieprijs
+2015	Prijs halve portie (₼)
+2016	Voer een geldige prijs voor een halve portie in (laat leeg als er geen halve portie is).
+2017	Gepubliceerd
+2018	Lettertype breedte
+2019	Letterhoogte
+2020	Kies een printer
+2021	De printer wordt opnieuw opgestart. Wacht maximaal 30 seconden...
+2022	Printer — MAC/huidige IP
+2023	Printers laden…
+2024	Printernaam
+2025	Niet ingevoerd
+2026	Groente
+2027	Back-up
+2028	Back-up en herstel
+2029	Back-up maken en herstellen
+2030	Totaal veranderd: 
+2031	Wijzig het eindtotaal
+2032	Schrijf op waar het gerecht van gemaakt is: de kosten worden automatisch berekend.
+2033	Gerecht
+2034	Zoek gerecht
+2035	Gerecht of categorie
+2036	Zoek gerecht of categorie…
+2037	Borden
+2038	Maaltijden (aftrek)
+2039	Schrijf op waar het gerecht van gemaakt is: de kosten en winst worden automatisch berekend.
+2040	Nadat het nieuwe IP-adres is bevestigd, wijzigt u ook het printeradres in het POS en drukt u een testbon af.
+2041	Nieuw IP-adres
+2042	De printer rapporteerde en bevestigde het nieuwe IP-adres, masker en gateway.
+2043	Nieuwe pincode (4 cijfers, ongewijzigd indien leeg)
+2044	Nieuwe pincode (4 cijfers, leeg blijft behouden)
+2045	Voer de nieuwe pincode opnieuw in
+2046	Nieuwe QR-bestelling: 
+2047	Nieuwe QR-bestelling: 
+2048	Nieuwe aankoopfactuur
+2049	Wanneer een nieuwe maand begint, toont iedere medewerker opnieuw het volledige salaris.
+2050	Voor een nieuwe publieke sleutel voert u ook de private sleutel in.
+2051	Nieuw totaal (geschat)
+2052	Nieuwe medewerker
+2053	Nieuw artikel aangemaakt
+2054	Nieuwe artikelnaam
+2055	Nieuwe klant
+2056	Nieuwprijs (₼) · 
+2057	Open een nieuwe bestelling en voeg producten toe
+2058	Nieuwe vervaldatum
+2059	Nieuw totaal (₼) · nu 
+2060	Nieuwe leveranciersnaam
+2061	Nieuwe kosten
+2062	Nieuwe locatie
+2063	Nieuwe bezorgopdracht
+2064	Herstartpogingen
+2065	Herdruk
+2066	Vernieuwen
+2067	Het aantal zitplaatsen moet 1–100 zijn.
+2068	Maak een lokale back-up en herstel deze
+2069	De lokale bewerking is mislukt.
+2070	Locatie
+2071	Locaties
+2073	Bewerk de locatie
+2074	Groente
+2075	Nee, probeer het volgende
+2076	Controleer en maak een back-up
+2077	De controle is niet voltooid.
+2078	Testpagina verzonden
+2079	Testpagina niet verzonden: 
+2080	Geef toestemming om controles over te slaan
+2081	Open om te testen een rekening van 1 ₼: Betaling → «Betalen met QR», scan met een telefoon en betaal.
+2082	Gecontroleerd: nog geen actieve betaling of gratis toegang.
+2083	Controleren…
+2084	Controleren…
+2085	Omhoog
+2086	De beheerder moet Restaurant POS aan uw account toevoegen. Als u voor een ander POS betaalt, wordt dit niet ontgrendeld.
+2087	Compacte lijst
+2088	Z-rapport
+2089	Het Z-rapport kon niet worden gemaakt. Controleer de status van de dag op het Dashboard.
+2090	Het Z-rapport is niet beschikbaar in deze app.
+2091	De naam van de hal is niet geldig.
+2092	De zaal bestaat niet meer.
+2093	De zaal bestaat niet meer. Bouw een nieuw plan.
+2094	Het zaalplan is gewijzigd.
+2095	Bewerk het zaalplan
+2096	Zalen en tafelindeling
+2097	Zalen en tafelindeling
+2098	Het creëren van de hal kon niet worden bevestigd. Vink Tabelbeheer aan.
+2099	Verlies
+2100	Met verlies verkocht
+2102	naam of telefoon
+2103	aankoop
+2104	aankoopprijs
+2105	voorraad bekijken
+2106	maandsalaris
+2107	open
+2108	open
+2109	Maandag
+2110	gesloten
+2111	nog een kassa
+2112	schuldbedrag
+2113	deze computer
+2114	Vrijdag
+2115	Donderdag
+2116	in de periode
+2117	Zoek de API-sleutels in uw epoint.az-dashboard: de openbare sleutel (begint met «i») en de privésleutel.
+2118	in de wacht
+2119	alle
+2120	klaar
+2121	klaar
+2122	voorbereiden
+2123	voorbereiden
+2124	nog niet gesloten
+2125	gesloten
+2126	computer 
+2127	ongeldig verklaard
+2130	menu bewerken
+2131	naar de keuken gestuurd
+2132	relevant
+2133	artikelen
+2134	productbewerking
+2135	bijv. Aysel
+2136	bijv. Bazar LLC
+2137	bijv. Coca Cola 1L
+2138	bijv. Tak 2, Narimanov
+2139	bijv. Tot 1, Schatkist
+2140	bijv. Kassa, keuken, grill, bar
+2141	bijv. brood uit de winkel
+2142	bijv. Tomaat
+2143	bijv. Sponsoring
+2144	bijv. winkel huur
+2145	bijv. maandelijkse telling
+2146	bijv. kassier Elvin nam het aan
+2147	bijv. factuurnr. 123
+2148	bijv. aanbellen bij de deur
+2149	bijv. bestuurder, autonummer
+2150	bijv. per ongeluk ingevoerd, testverkoop
+2151	bijv. verwend aangekomen
+2152	bijv. Drankjes
+2153	bijv. Vlees koelkast
+2154	naar de keuken gestuurd
+2155	locatie prijs
+2156	voorraad correctie
+2157	voorraad × aankoop
+2158	voorraad × verkoop
+2159	per voorraad: verkoop − aankoop
+2160	prijs
+2161	verkocht − kosten
+2162	verkoop
+2163	verkoopbedrag (retouren afgetrokken)
+2164	omzet − retouren
+2165	tegen verkoopprijs 
+2166	niet geteld
+2167	bestelling / gedeeltelijke ontvangst
+2168	in de lijst
+2169	reden
+2170	succesvol
+2171	punten te besteden
+2172	of druk op.", "Typ de printer
+2174	Werkschema
+2175	De afdrukbreedte moet overeenkomen met de fysieke specificaties van de printer.
+2176	Printbare kaarten downloaden
+2177	Afdruktaken
+2178	Afdrukmethode
+2179	Levertijd (dagen)
+2180	Leveringsfactuur #
+2181	Leveringsbestellingen en koeriersrapporten
+2182	Maak leveringen aan en beheer koeriers
+2183	Leveringen en koeriers
+2184	Beheer de levering
+2185	Bekijk bezorging
+2186	Levering bewerken
+2187	Afgeleverd
+2188	Ontbreekt
+2189	Boninstellingen opgeslagen
+2190	Sla de ontvangstinstellingen op
+2191	Indeling van de ontvangst
+2192	Ontvangstlogo
+2193	Ontvangstbewijs niet gevonden
+2194	Kwitanties afdrukken
+2195	Ontvangst afdrukken en opnieuw afdrukken
+2196	Retourneren tegen ontvangstbewijs en terugbetaling
+2197	Bekijk een voorbeeld van de bon
+2198	Te veel uploads. Probeer het over een uur opnieuw.
+2199	Meld u af
+2200	Afsluitcode
+2201	Voorvoegsel streepjescode gewicht
+2202	Op gewicht (schaal)
+2203	Gewogen gemiddelde
+2204	Er worden geen artikelen verkocht op gewicht met een PLU
+2205	Bewerk het betalingsdocument
+2206	Betalingscontrole
+2207	Betalingen
+2208	Vergelijk betalingen
+2209	Gecombineerde lijst met betalingen
+2210	Controleer de betaling
+2211	Betalen
+2212	Betaald: 
+2213	Betaald
+2214	Betaalde periode: 
+2215	Onbetaald (
+2216	Kies voor een onbetaalde factuur
+2217	Het onbetaalde deel wordt toegevoegd aan de schuld van de persoon die u kiest.
+2218	Het betaalde bedrag mag het totaal niet overschrijden
+2219	Neem de betaling
+2220	Betaling ontvangen — 
+2221	Kies de knop om de betaling te openen.
+2222	De betaling mag de schuld niet overschrijden
+2223	Betalingsdocument bewerken
+2224	Betaling geregistreerd
+2225	Accepteer betalingen
+2226	De betalingspagina kon niet worden geopend.
+2227	Betaling en tot
+2228	Betaalmethode
+2229	Neem de betaling
+2230	Neem de betaling af bij de kassa; het wetsvoorstel sluit.
+2231	De betaling terugbetalen aan de klant
+2232	Kies de betaling
+2233	Betaling controleren
+2234	Betalingen
+2235	Betalingen konden niet worden geladen
+2236	Vergelijk betalingen
+2237	Eén lijst met betalingen
+2238	Betalingscontroles
+2239	Betalingen bekijken
+2240	Maat (
+2241	Maateenheid
+2242	Grootte opties
+2243	De maten zijn niet gecombineerd
+2244	Combineer maten
+2245	Voer geldige maten en prijzen in. Maten mogen niet herhalen.
+2246	Voeg eerst producten toe aan het POS-menu.
+2247	Typ eerst de printernaam
+2248	Het voorbeeld is mislukt
+2249	Het voorbeeld toont de gekozen instellingen. Druk afzonderlijk een testbon af op de fysieke printer.
+2250	Voorbeeld mislukt
+2251	Het voorbeeld toont de gekozen instellingen. Druk afzonderlijk een testbon af op de fysieke printer.
+2252	Sluit ook bestellingen af ​​die niet van henzelf zijn
+2253	Algemeen CSV
+2254	Totaal saldo
+2255	Totale voorraad
+2256	Voer het adres in
+2257	Product
+2258	Product-/streepjescode
+2259	Productnaam
+2260	Zoek producten
+2261	Product niet gevonden
+2262	Producten afzonderlijk: 
+2263	Producten: 
+2264	Voeg erbovenop toe
+2266	Methode
+2267	Omslagfoto
+2268	Omslag-URL (optioneel)
+2269	Woensdag
+2270	Dinsdag
+2271	betalingsbedrag
+2272	bijv. Kassa, keuken, kebab, bar
+2273	product
+2274	OPENING
+2275	Huur
+2276	Toestaan ​​(beheerder)
+2277	Importeren voltooid: 
+2278	Importeren…
+2279	Importeren
+2280	Beginsaldo (₼)
+2281	Afgewezen
+2282	Reden van afwijzing
+2283	Maak nu een back-up
+2284	Nu betaald (₼) — alles gaat naar de schuld als het leeg is
+2285	Geen internet. De assistent werkt alleen online. Het bericht is niet verzonden.
+2286	Geen internet. De klacht is niet verzonden.
+2287	Afval
+2288	Afval/bedorven
+2289	Productie
+2290	Heet gedeelte
+2291	Gebruik is actief
+2292	Gebruiksrechten
+2293	Toegang bevestigd.
+2294	Gebruikers
+2295	Verlies
+2296	Verlies (telling, correctie)
+2297	Verliezen
+2298	Verlieswaarde: 
+2299	Exporteren
+2300	Toestaan ​​(beheerder)
+2301	Ga naar binnen
+2302	Ga naar
+2303	Drankje
+2304	Drankjes / Water
+2305	Open en sluit de werkdag
+2306	Werkschema
+2307	Werkruimte
+2308	Operatie geschiedenis
+2309	Bedrijf
+2310	Geen bedrijf toegewezen
+2311	Bedrijfsbeheer
+2312	Werken
+2313	Werknemersrekeningen, locatietoewijzing en salarisbetalingen.
+2314	Medewerkerslijst
+2315	Medewerkers aanmaken en deactiveren
+2316	Geen werknemers: maak er een aan op het tabblad Werknemerslijst.
+2317	Medewerker: 
+2318	Medewerkerssecties
+2319	Medewerkers, machtigingen en salarissen
+2320	Beheer medewerkers
+2321	Maandelijkse salarissen, voorschotten en maaltijdaftrek.
+2322	In- en uitklokken
+2323	De klacht is niet verzonden: 
+2324	Gebakje
+2325	Lettertype breedte
+2326	Letterhoogte
+2327	Takken
+2328	Wissel tussen vestigingen
+2329	Geen filiaal
+2330	Beheer het filiaal op afstand
+2331	Geen netwerkprinter gevonden.
+2332	Zoek Xprinter op het netwerk
+2333	Update Restaurant POS om naar printers op het netwerk te zoeken.
+2334	De afbeelding moet kleiner zijn dan 8 MB.
+2335	Afbeeldingencatalogus
+2336	Afbeelding kon niet worden gelezen
+2337	De afbeelding kon niet worden gelezen.
+2338	Afbeelding — HTTPS-URL
+2339	Foto kaarten
+2340	Afbeelding verwijderen
+2341	Het beeld is grotendeels zwart. Kies een witte of transparante achtergrond.
+2342	De afmetingen van de afbeelding zijn te groot.
+2343	Voorwaarden
+2344	Privé sleutel
+2345	Zaterdag
+2346	Handmatig
+2347	Typ het
+2348	Contactpersoon
+2349	Extra inkomsten
+2350	Extra kosten — 
+2351	Het commando is verzonden, maar de nieuwe instellingen zijn niet bevestigd. Controleer de printer en het netwerk en zoek opnieuw.
+2352	Operatie
+2353	Operatie geschiedenis
+2354	De operatie duurde te lang. Er is geen nieuwe bewerking verzonden.
+2355	Voer minimaal één artikel en aantal in
+2356	Er is minimaal één rij nodig
+2357	Selecteer minimaal één printdoel
+2358	Bestseller
+2359	Beste verkopers
+2360	Voornaamst
+2361	Voor
+2362	Voer eerst de betaling uit op de bankterminal. Voer de 12-cijferige RRN uit het strookje in.
+2363	Activeer eerst de kassa op deze computer.
+2364	Voeg eerst de producten toe
+2365	Typ eerst de naam van de printer
+2366	Voeg eerst een leverancier toe
+2367	Vorige factuur
+2368	Vorig saldo
+2369	Vorige prijzen
+2370	Het vorige verzoek is niet voltooid. Uw berichten worden bewaard. Als u een wijziging heeft aangebracht, controleer dan het resultaat in de betreffende sectie; de bewerking wordt niet automatisch opnieuw geprobeerd.
+2371	Vervangen
+2372	stuks
+2374	— Geen categorie —
+2375	← Lijst
+2376	★ Suggestie
+2378	🛵Geef aan koerier
+2379	32.00 ₼
+2380	32.00
+2381	informatie
+2382	succes
+2383	{ps0}: {ps1}
+2384	Gevaar
+2385	waarschuwing
+2386	Reden is verplicht
+2387	Magazijn
+2388	Goederen
+2389	Partners
+2390	Bezorging
+2391	Gekopieerd naar usb-stick: 
+2392	Laden uit bestand (usb-stick)
+2393	Het bestand dat naar de flashdrive is gekopieerd, is niet gecodeerd. Bewaar de schijf op een veilige plaats. De huidige database wordt apart gehouden voordat deze wordt geladen.
+2394	Kopiëren naar usb-stick
+2395	Verplaatst
+2396	Typ de naam
+2397	 : nieuwe subcategorie
+2398	Annuleren
+2399	+ Subcategorie
+2400	+ Toevoegen uit voorraad
+2401	+ Menu maken
+2402	Alles selecteren
+2403	 geselecteerd
+2404	Selectie verwijderen
+2405	Selectie verplaatsen →
+2406	Selectie verplaatsen
+2407	Selecteren
+2408	Menu
+2409	Inhoud van het menu
+2410	Rol verwijderd
+2411	{ps0}{ps1}
+2412	Beheer uw team, rollen en toegangsrechten.
+2413	Correctie
+2414	Tabel {ps0}
+2415	{ps0} · {ps1}
+2416	Licentie is actief
+2417	PIN-code
+2418	Geen bestelling open
+2419	Hoeveel te annuleren? 1–
+2420	Tussen 1 en 
+2421	reden
+2422	Nieuwprijs (₼) · 
+2423	Voer een geldige prijs in
+2424	Reden van de prijswijziging
+2425	Actieve bestelling
+2426	Actieve bestelling
+2427	verstuurd
+2428	verstuurd
+2429	nieuw
+2430	nieuw
+2431	nieuw — nog niet verzonden
+2432	nieuw — nog niet verzonden
+2433	Kosten 
+2434	Eén minder
+2435	Nog één
+2436	Wijzig de prijs op deze factuur
+2437	Prijs
+2438	Nieuw verwijderen
+2439	Nieuw verwijderen
+2440	bijv. geen kruiden, extra mayonaise
+2441	De rekening wordt voorbereid...
+2442	 · Laat de klant deze code telefonisch uitlezen.
+2443	U kunt alle maaltijden betalen, delen of selecteren. Accountwijzigingen zijn vergrendeld zolang QR geopend is. Het sluiten van dit venster stopt de QR-betaling niet.
+2444	Kopieer link
+2445	Probeer het opnieuw
+2446	Epoint-account opgeslagen
+2447	De gast leest aan tafel met de telefoon de QR-code en betaalt ter plaatse met een bankpas de rekening. U hoeft geen software te downloaden. Het geld gaat rechtstreeks naar de Epoint-rekening van het restaurant.
+2448	QR-betaling is nog niet geopend op de Possystem-server. U kunt de sleutels nu opslaan; het zal werken zodra het wordt geopend.
+2449	Vasthouden
+2450	Verplaatsen
+2451	De privésleutel wordt alleen gecodeerd op de server opgeslagen en wordt nooit meer weergegeven bij het afrekenen of op het scherm. QR-betaling is nog steeds gesloten in een restaurant met een actieve fiscale SUNMI-kassa.
+2452	Kassier heeft het totaal gewijzigd
+2453	Nieuw totaal (₼) · nu 
+2454	Nieuw totaal (₼) · nu 
+2455	Vul een geldig bedrag in
+2456	Totaal veranderd: 
+2457	De printer is niet aangesloten. De bon wordt in de wachtrij geplaatst en afgedrukt wanneer de printer terug is.
+2458	Partner
+2459	Wijzig het eindtotaal
+2460	Ruil
+2461	JSON
+2462	klembord
+2463	QR-service niet beschikbaar
+2464	Kant-en-klare omslagfoto's
+2465	Of kies een kant-en-klare foto (optioneel)
+2466	Kies een PNG-, JPEG- of WebP-afbeelding.
+2467	De afbeelding moet kleiner zijn dan 8 MB.
+2468	De afbeelding kon niet worden gelezen.
+2469	De afmetingen van de afbeelding zijn te groot.
+2470	Kies een kleinere afbeelding.
+2471	QR-menu gepubliceerd
+2472	QR-menu gepubliceerd
+2473	QR-menu bijgewerkt
+2474	Afbeelding uploaden
+2475	Afbeelding uploaden
+2476	Afbeelding verwijderen
+2477	QR-bestellingen en 3D
+2478	Gasten scannen hun tafelcode; de kassier bevestigt elke bestelling.
+2479	Gasten scannen hun tafelcode; de kassier bevestigt elke bestelling.
+2480	Gepubliceerd
+2481	Offline
+2482	Beheer 3D-modellen op de website
+2483	Beheer 3D-modellen op de website
+2484	Vernieuw het POS-menu
+2485	Even geduld a.u.b....
+2486	Publiceer menu
+2487	Schakel bestellen uit
+2488	Naam restaurant
+2489	Korte beschrijving
+2490	Logo-URL (optioneel)
+2491	Omslag-URL (optioneel)
+2492	Restaurantlogo
+2493	Restaurantlogo
+2494	Omslagfoto
+2495	Kies een logo en omslag vanaf uw computer. Zonder omslag opent de gastenpagina met de naam, het logo en de kleur van het restaurant; je kunt ook een van de kant-en-klare foto's kiezen. Publiceer het menu om de wijzigingen op te slaan.
+2496	Kies een logo en omslag vanaf uw computer. Zonder omslag opent de gastenpagina met de naam, het logo en de kleur van het restaurant; je kunt ook een van de kant-en-klare foto's kiezen. Publiceer het menu om de wijzigingen op te slaan.
+2497	Kleur
+2498	blauw
+2499	Blauw
+2500	Blauw
+2501	groente
+2502	Groente
+2503	bordeaux
+2504	Bourgondië
+2505	Bourgondië
+2506	amber
+2507	Amber
+2508	Amber
+2509	Indeling
+2510	Foto kaarten
+2511	Compacte lijst
+2512	Prijzen, categorieën en opties komen uit het POS-menu. Opnieuw publiceren na wijzigingen. De hoofdkassa en internet moeten beschikbaar blijven voor nieuwe bestellingen.
+2513	Prijzen, categorieën en opties komen uit het POS-menu. Opnieuw publiceren na wijzigingen. De hoofdkassa en internet moeten beschikbaar blijven voor nieuwe bestellingen.
+2514	Voeg eerst producten toe aan het POS-menu.
+2515	Voeg eerst producten toe aan het POS-menu.
+2516	Maak eerst gebieden en tabellen.
+2517	Maak eerst gebieden en tabellen.
+2518	Zoek product
+2519	Beschrijving
+2520	Afbeelding — HTTPS-URL
+2521	Tabel QR-codes
+2522	Bevestig: oude codes werken niet meer
+2523	Vervang QR-codes
+2524	Printbare kaarten downloaden
+2525	Open het HTML-bestand in een browser en kies Afdrukken / PDF. Plaats elke kaart op de bijpassende tafel.
+2526	Open het HTML-bestand in een browser en kies Afdrukken / PDF. Plaats elke kaart op de bijpassende tafel.
+2527	Menu openen
+2528	Menu openen
+2529	Nieuwe QR-bestelling: 
+2530	Bestelling toegevoegd aan de rekening. Vergeet niet om het naar de keuken te sturen.
+2531	QR-bestellingen
+2532	Sluiten
+2533	Vernieuwen
+2534	Nog geen QR-bestellingen.
+2535	Nog geen QR-bestellingen.
+2536	Artikelen: 
+2537	Artikelen: 
+2538	Accepteer en open de rekening
+2539	Accepteer en open de rekening
+2540	Reden van afwijzing
+2541	Afwijzen
+2542	Afwijzen
+2543	Afgewezen
+2544	Menu, tafelcodes en 3D-modellen
+2545	Integraties
+2546	E-kassa en bonus
+2547	Restaurant
+2548	Account en gegevens
+2549	Taal & scherm
+2550	App-taal, scherm en touch
+2551	Apparaten verbinden
+2552	Afgedrukt
+2553	Logo, QR en papier
+2554	Updates
+2555	Zoek en installeer een nieuwe versie
+2556	Systeem
+2557	Logboeken en POS-dienst
+2558	Back-up
+2559	Gevarenzone
+2560	Actie mislukt
+2561	Opgeslagen, maar de lijst kon niet vernieuwen
+2562	Verbindingsfout
+2563	Voorraadgegevens konden niet worden geladen
+2564	Uitverkocht
+2565	Controleer de hoeveelheid. Verspilling mag de voorraad niet overschrijden.
+2566	Vul een reden in
+2567	Concept
+2568	Negatief saldo: 
+2569	Geen resultaat gevonden.
+2570	deel
+2571	Geen recept
+2572	Geen recht om recepten te bewerken
+2573	Nieuwe regels hebben naam, hoeveelheid en prijs nodig
+2574	Geen recht om voorraadartikelen te maken
+2575	Artikel gemaakt maar id ontbreekt
+2576	Recept maken
+2577	Nieuwe inkoop
+2578	Vul op elke regel een product, geldige hoeveelheid en prijs in
+2579	Nieuwe leverancier
+2580	Naam is verplicht
+2581	Vul een geldig positief bedrag in
+2582	— Kassier niet geselecteerd —
+2583	: overig 
+2584	niet meer dan
+2585	 · overig 
+2586	Laden…
+2587	Kies een leverancier…
+2588	Alle goederen
+2589	★ Aanbieding: de gunstigste prijs en levertijd samen (elke dag wachten telt als 2% meer). De ‘voorkeursleverancier’ is altijd superieur.
+2590	Deze maand
+2591	 batch is verlopen - verouderd, moet worden weggegooid (
+2592	Bekijk batches →
+2593	Op voorraad
+2594	Wordt beoordeeld
+2595	Koelkast, vriezer, plank en zones – er worden partijen in geplaatst.
+2596	rp-
+2597	Wanneer het saldo + op koers tot een minimum wordt beperkt, creëert het systeem een ​​conceptaankoop voor de voorgestelde leverancier (tot aan het doel, in ieder geval tot aan de optimale bestelling). Als het concept niet wordt goedgekeurd in Aankopen → Concepten, gaat de bestelling niet door.
+2598	De waarde is gebaseerd op de eigen kosten van de partij, bij afwezigheid van een partij, volgens de gekozen methode (
+2599	) wordt berekend.
+2600	kg
+2601	liter
+2602	houder
+2603	Selecteer een voorraadproduct...
+2604	Hoeveelheid
+2605	— Nieuwe leverancier —
+2606	Kiezen…
+2607	 · schuld 
+2608	Hoofdmagazijn
+2609	 kan worden geretourneerd
+2610	Concepten
+2611	Retouren
+2612	Prijzen van leveranciers
+2613	Rapport
+2614	Alle leveranciers
+2615	Alle objecten
+2616	Factuur 
+2617	Bijkomende kosten: 
+2618	 — rekening · schulden 
+2619	Deze locatie verwijderen? De geschiedenis blijft bewaard. Verplaats eerst gekoppelde kassa’s en voorraad.
+2620	Verwijderd
+2621	 object · bind de kluizen aan het object in de sectie Kluizen
+2622	 tot
+2623	Vandaag: contant 
+2624	 · kaart 
+2625	De kassa is nog niet gesloten
+2626	Corrigeer het
+2627	Verwijderen
+2628	Kassa’s openen
+2629	Nog geen voorwerp. Maak een tak aan met "+ Nieuw object" (bijvoorbeeld Tak 1, Narimanov).
+2630	Schrijf het oorspronkelijke saldo correct
+2631	Controleer de rekeningen en het bedrag.
+2632	Kassa verwijderen? Sluit eerst de dienst en zet het saldo over. De geschiedenis blijft bewaard.
+2633	Verkooppunt niet gekoppeld aan de kassa: 
+2634	Geen locatie
+2635	Locatie bewerken
+2636	Locatie verwijderen? Verplaats eerst gekoppelde kassa’s en voorraad. De geschiedenis blijft bewaard.
+2637	Locatie verwijderen
+2638	 — bewegingen (anders dan verkopen)
+2639	Schrijf de korting correct
+2640	: hoeveelheid en prijs moeten correct zijn
+2641	Kaart
+2642	Contant
+2643	Onze schuld 
+2644	Voorschot 
+2645	 — hesab · 
+2646	onze schuld 
+2647	schuld 
+2648	Maand: 
+2649	Betaald
+2650	Totale kosten
+2651	 kosten
+2652	Categorie
+2653	Alle kassa’s
+2654	Alle soorten
+2655	Schuld 
+2656	Nieuwe reservering
+2657	Nieuwe bezorging
+2658	+ Nieuwe bestelling
+2659	 onderweg · 
+2660	 schuld
+2661	Alle koeriers
+2662	Alle filialen
+2663	 overhead)
+2664	Betaald (
+2665	Open (
+2666	{ps0}: {ps1}-rij opgeslagen
+2667	 nieuw, 
+2668	Lijn 
+2669	Alle magazijnen
+2670	PLU 
+2671	 verkocht
+2672	Aan menu gekoppeld
+2673	Aan menu koppelen
+2674	 goederen · aankoop 
+2675	 · verkoop 
+2676	 · verwachte inkomsten 
+2677	 · winst uit verkoop 
+2678	De eerste 1500 rijen worden weergegeven – beperkt door zoekopdracht.
+2679	Locatie
+2680	Locatie
+2681	Locatie niet toegewezen
+2682	Kassa is niet gekoppeld aan een vestiging
+2683	Kassa is niet gekoppeld aan een vestiging
+2684	Kies een datum
+2685	Betalingsdocument bewerken
+2686	Bedrag (₼)
+2687	Datum en tijd
+2688	Reden
+2689	Notitie
+2690	Kassa / schatkist
+2691	De correctie werkt schulden en contanten samen bij en bewaart de vorige transactie in het auditlogboek.
+2692	De correctie werkt schulden en contanten samen bij en bewaart de vorige transactie in het auditlogboek.
+2693	Correctie opslaan
+2694	Correctie opslaan
+2695	Document / naam / notitie
+2696	Alle betalingen
+2697	Alle betalingen
+2698	Document
+2699	Datum
+2700	Naam / reden
+2701	Bedrag
+2702	Geen documenten in deze periode
+2703	Geen documenten in deze periode
+2704	Betalingen
+2705	Toegang tot personeel, salaris en magazijn
+2706	Personeelsrekeningen en loonkaarten zijn gekoppeld. Managers zien alle magazijnen; magazijnpersoneel ziet alleen toegewezen magazijnen.
+2707	Personeelsrekeningen en loonkaarten zijn gekoppeld. Managers zien alle magazijnen; magazijnpersoneel ziet alleen toegewezen magazijnen.
+2708	Personeel
+2709	Salaris
+2710	Magazijnen
+2711	Magazijnen
+2712	Samenvoegen met een bestaande magazijnmedewerker
+2713	Maandsalaris (₼)
+2714	Geen filiaal
+2715	Vul een geldig salaris in
+2716	Opslaan
+2717	Beheer externe vestiging
+2718	Filiaalmagazijnen en kassa's
+2719	POS-apparaten van dezelfde eigenaar delen automatisch momentopnamen terwijl ze online zijn. Elke tak toont de laatste update.
+2720	POS-apparaten van dezelfde eigenaar delen automatisch momentopnamen terwijl ze online zijn. Elke tak toont de laatste update.
+2721	Product-/streepjescode
+2722	Product-/streepjescode
+2723	Er is nog geen andere kassa geüpload. Branch POS-apparaten moeten open zijn en aan dezelfde eigenaar zijn gekoppeld.
+2724	Er is nog geen andere kassa geüpload. Branch POS-apparaten moeten open zijn en aan dezelfde eigenaar zijn gekoppeld.
+2725	Laatst bijgewerkt: 
+2726	Tot
+2727	Tot
+2728	Evenwicht
+2729	Evenwicht
+2730	Geen kassagegevens
+2731	Magazijn
+2732	Mal
+2733	Product
+2734	Voorraad
+2735	Voorraad
+2736	Geen producten gevonden
+2737	Recente verkopen
+2738	Verkoop
+2739	Tafel / tak
+2740	Tafel / tak
+2741	Geen verkoop vandaag
+2742	Geen verkoop vandaag
+2743	Details
+2744	Leveringsfactuur #
+2745	Klant
+2746	Adres / telefoon
+2747	Adres / telefoon
+2748	Koerier
+2749	Koerier
+2750	Aantal
+2751	Totaal: 
+2752	Totaal: 
+2753	Bezorgkosten: 
+2754	Bezorgkosten: 
+2755	Factuur afdrukken
+2756	Factuur afdrukken
+2757	Levering bewerken
+2758	Verkoopdetails / bewerken
+2759	Restaurantmenu
+2760	Categorieën
+2761	Receptkosten
+2762	Locaties
+2763	Kassarekeningen
+2764	Medewerkers
+2765	Betalingsdocumenten
+2766	Inkomen
+2767	Deze sectie kan niet worden geopend
+2768	Probeer opnieuw of ga terug naar beheer. Blijft het, stuur dan het diagnoselogboek naar support.
+2769	Probeer het opnieuw
+2770	Terug naar beheer
+2771	Retouren
+2772	Dagelijks beheer
+2773	Menu, team en dagelijks werk
+2774	Voorraad & inkoop
+2775	Producten, inkoop en partners
+2776	Gastenservice
+2777	Alles voor uw gasten
+2778	Financiën & rapporten
+2779	Omzet, betalingen en toezicht
+2780	Apparaat, beveiliging en voorkeuren
+2781	BEHEER
+2782	Run uw restaurant met gemak
+2783	Elke sectie die u nodig hebt, is één tik weg.
+2784	Een sectie zoeken…
+2785	Een sectie zoeken
+2786	Zoekopdracht wissen
+2787	Beheersecties
+2788	SECTIES
+2789	ZOEKRESULTATEN
+2790	GEKOZEN SECTIE
+2791	Zoekresultaten
+2792	{ps0}-secties gevonden
+2793	{ps0}-secties gevonden
+2794	Geen secties gevonden
+2795	Probeer een andere zoekterm.
+2796	Gegevens laden…
+2797	Receptkosten
+2798	Uitgaven
+2799	Inkomen
+2800	Exporteren
+2801	Controleer de afdrukinstellingen
+2802	Papier moet 40–120 mm zijn; controleer DPI en kolommen
+2803	Afdrukbreedte en kolommen passen niet op het papier
+2804	Papierformaat
+2805	Printerinstelling
+2806	 mm
+2807	Aangepast formaat
+2808	Aangepast formaat (mm)
+2809	Papierbreedte
+2810	DPI
+2811	Afdrukbreedte (punten)
+2812	0 = automatisch. Gebruik de printerspecificaties voor exacte afdrukbreedte en DPI.
+2813	Voorbeeld van de bon
+2814	Voorbeeldbestelling · leesbaar voorbeeld
+2815	Schaal van het voorbeeld
+2816	Schermschaal
+2817	Af te drukken bon
+2818	kolommen
+2819	stippen
+2820	Keuken
+2821	Testontvangst kon niet worden verzonden. Controleer de verbinding en probeer de volgende printer.
+2822	Logo is te groot
+2823	Het beeld is grotendeels zwart. Kies een witte of transparante achtergrond.
+2824	Logo kon niet worden opgeslagen
+2825	Logo opgeslagen
+2826	Afbeelding kon niet worden gelezen
+2827	Voorbeeld mislukt
+2828	QR-link kan niet worden opgeslagen
+2829	Boninstellingen opgeslagen
+2830	Updates werken in de geïnstalleerde applicatie.
+2831	Printer instellen
+2832	1. Kies waar de printer wordt gebruikt en zoek daarna
+2833	Virtuele printer — geen papieruitvoer
+2834	Geen printer gekozen
+2835	Wijzigen
+2836	Printer zoeken
+2837	Zoeken…
+2838	Opnieuw zoeken
+2839	Boninstellingen
+2840	Logo, QR, kop en papierindeling
+2841	Applicatiedienst
+2842	Open de logboeken of herstart de POS-dienst indien nodig.
+2843	Testpagina niet verzonden: 
+2844	Elk apparaat werd geprobeerd. Als de printer zich op het netwerk bevindt, typt u het adres ervan.
+2845	Typ eerst de naam van de printer
+2846	Geen USB-printer gevonden.
+2847	Geen netwerkprinter gevonden.
+2848	Geen printer gevonden. Sluit de kabel aan en zoek opnieuw naar USB of LAN, of typ het adres.
+2849	Kies een printernaam en -adres
+2850	Selecteer minimaal één printdoel
+2851	 printer- en printdoeleinden opgeslagen
+2852	'{ps0}' verwijderen?
+2853	'{ps0}' verwijderen?
+2854	Keuken — alle gerechten
+2855	Keuken — geselecteerde gerechten
+2856	Er is geen printdoel toegewezen
+2857	 printer
+2858	 printer
+2859	Printernaam
+2860	bijv. Kassa, keuken, grill, bar
+2861	Zoeken
+2862	Gebruik een opgeslagen printer
+2863	Selecteer printer
+2864	Selecteer printer
+2865	Oké – dit is de 
+2866	Oké – dit is de 
+2867	 printer
+2868	Zoek opnieuw naar USB
+2869	Zoek LAN opnieuw
+2870	Typ het
+2871	Er is een testpagina naar dit apparaat verzonden. 
+2872	Er is een testpagina naar dit apparaat verzonden. 
+2873	 printer heeft het afgedrukt?
+2874	 printer heeft het afgedrukt?
+2875	Nee, probeer het volgende
+2876	Printeradres
+2877	Printeradres
+2878	Netwerkprinter: tcp:IP:9100 · Windows-wachtrij: typ de naam ervan
+2879	Testpagina verzonden
+2880	Proefafdruk
+2881	Welke bonnen moet dit apparaat afdrukken? Selecteer er indien nodig meer dan één.
+2882	Welke bonnen moet dit apparaat afdrukken? Selecteer er indien nodig meer dan één.
+2883	Routing van keukentickets
+2884	Alle gerechten — hoofdkeuken
+2885	Geselecteerde gerechten — grill, bar, enz.
+2886	Open een gerecht in het Menu en kies deze printer. Kassabonnen kunnen hetzelfde apparaat gebruiken.
+2887	Open een gerecht in het Menu en kies deze printer. Kassabonnen kunnen hetzelfde apparaat gebruiken.
+2888	Gerechten hier afgedrukt
+2889	Selecteer Kassa en geselecteerde gerechten en vink vervolgens Döner aan. Klant- en voorbereidingstickets gebruiken afzonderlijk hetzelfde apparaat.
+2890	Zoek gerecht
+2891	Terug
+2892	Wissel van printer
+2893	Wissel van printer
+2894	Nieuwe printer
+2895	Nieuwe printer
+2896	Opgeslagen printers laden…
+2897	Printers
+2898	Typ de naam van de printer en druk op Zoeken.
+2899	Typ de naam van de printer en druk op Zoeken.
+2900	+ Printer toevoegen
+2901	{ps0}. {ps1}
+2902	De controle is niet voltooid.
+2903	Toegang bevestigd.
+2904	Restaurant POS is niet aan dit account toegewezen.
+2905	De server kon de toegang niet bevestigen. Controleer de verbinding.
+2906	Gecontroleerd: nog geen actieve betaling of gratis toegang.
+2907	De betaalpagina wordt geopend in uw browser. Controleer hier opnieuw na betaling.
+2908	De betaalpagina wordt geopend in uw browser. Controleer hier opnieuw na betaling.
+2909	Abonnement controleren…
+2910	Abonnement controleren…
+2911	Restaurant-POS
+2912	Toegang bevestigd
+2913	Toegang bevestigd
+2914	Dit POS is niet aan uw account toegewezen
+2915	Betaal om door te gaan
+2916	Meld u opnieuw aan om uw toegangslicentie op te halen.
+2917	Meld u opnieuw aan om uw toegangslicentie op te halen.
+2918	Een beheerder moet Restaurant POS toewijzen. Betalen voor een ander POS ontgrendelt dit POS niet.
+2919	Controleer uw verbinding en probeer het opnieuw.
+2920	Voor pincodetoegang is een actief abonnement of beheerderstoegang vereist.
+2921	maand
+2922	maand
+2923	Meld u opnieuw aan
+2924	Meld u opnieuw aan
+2925	Opening…
+2926	Betaal op de website
+2927	Controleren…
+2928	Betaling controleren
+2929	Meld u af bij uw account
+2930	Windows Firewall blokkeert het antwoord van de printer. Druk op “Toestaan ​​(Beheerder)” en antwoord “Ja” op Windows.
+2931	Windows Firewall blokkeert het antwoord van de printer. Druk op “Toestaan ​​(Beheerder)” en antwoord “Ja” op Windows.
+2932	Geen Xprinter gevonden. Controleer of de Ethernet-kabel is aangesloten op de router van deze computer.
+2933	Xprinter — IP en gateway
+2934	Selecteer een Ethernet Xprinter op basis van MAC-adres. De netwerkinstellingen van de computer blijven ongewijzigd.
+2935	Selecteer een Ethernet Xprinter op basis van MAC-adres. De netwerkinstellingen van de computer blijven ongewijzigd.
+2936	Zoek Xprinter op het netwerk
+2937	Toestaan ​​(beheerder)
+2938	Printer — MAC/huidige IP
+2939	Printer — MAC/huidige IP
+2940	 · gw 
+2941	 · DHCP
+2942	De printer bevindt zich niet op het netwerk van deze computer: printer 
+2943	De printer bevindt zich niet op het netwerk van deze computer: printer 
+2944	 (gew 
+2945	computer 
+2946	Match het netwerk van deze computer
+2947	Nieuw IP-adres
+2948	Subnetmasker
+2949	Standaardgateway
+2950	Nadat het nieuwe IP-adres is geverifieerd, werkt u het POS-printeradres bij en drukt u een testbon af.
+2951	Nadat het nieuwe IP-adres is geverifieerd, werkt u het POS-printeradres bij en drukt u een testbon af.
+2952	De printer wordt opnieuw opgestart. Wacht maximaal 30 seconden...
+2953	Bevestig: de printerverbinding zal veranderen
+2954	Pas een statisch IP-adres en een gateway toe
+2955	De printer rapporteerde en bevestigde het nieuwe IP-adres, masker en gateway.
+2956	Het commando is verzonden, maar de nieuwe instellingen zijn niet bevestigd. Controleer de printer en het netwerk en zoek opnieuw.
+2957	Toegang geweigerd
+2958	Wissel van vestiging
+2959	Locatiebeheer
+2960	De afrekenstatus voor de uitverkoop controleren.
+2961	artikelen
+2962	Categorie
+2963	Subcategorie
+2964	Subcategorie
+2965	Heeft subcategorieën
+2966	Heeft subcategorieën
+2967	Ga naar
+2968	— Topniveau —
+2969	— Topniveau —
+2970	Menu opgeslagen
+2971	Menu maken
+2972	Menu maken
+2973	Menunaam
+2974	Prijs (₼)
+2975	Menuprijs
+2976	Menu's instellen (automatisch)
+2977	Menu's instellen (automatisch)
+2978	Menucategorie
+2979	Voeg een product toe
+2980	Productnaam
+2981	Zoek producten
+2982	hoeveelheid
+2983	hoeveelheid
+2984	verwijderen
+2985	verwijderen
+2986	Producten afzonderlijk: 
+2987	Producten afzonderlijk: 
+2988	Opgeslagen
+2989	Bewerking: 
+2990	Naam
+2991	Nieuwe pincode (4 cijfers, leeg blijft behouden)
+2992	 · Voorlopige versie
+2993	U bent niet bevoegd voor het onderdeel Personeel.
+2994	Beheer hier uw inlogaccount, faciliteitstoewijzing en salarissen.
+2995	Er is een kopie naar deze computer gedownload. Herstellen in Beheerder → Back-up.
+2996	Laatste succesvolle exemplaar: 
+2997	Foutcode: 
+2998	Alle POS-database en productafbeeldingen. Elke 6 uur wanneer de applicatie geopend is en verbonden is met internet, aan het eind van de dag en wanneer de applicatie gesloten is. Alleen het laatste exemplaar van elke zaak wordt op de server opgeslagen. Op een nieuwe computer: activeer de kluis en vervolgens «Herstellen vanuit de cloud».
+2999	Er is geen kopie op de server voor dit account.
+3000	Herstellen vervangt alle gegevens op deze computer door de geselecteerde kopie. Er wordt eerst een reservekopie gemaakt en er wordt om de beheerderspincode gevraagd. De licentie voor deze computer verandert niet.
+3001	cm
+3002	Gratis proefgebruik
+3003	Verloopt: 
+3004	voorlopige versie
+3005	voorlopige versie
+3006	in de wacht
+3007	open
+3008	naar de keuken gestuurd
+3009	voorbereiden
+3010	klaar
+3011	geserveerd
+3012	geserveerd
+3013	betaald
+3014	gesloten
+3015	ongeldig verklaard
+3016	Menu & voorraad
+3017	Producten, recepten en voorraad
+3018	Handel
+3019	Inkoop en verkoop
+3020	Financiën
+3021	Kassa, documenten en rapporten
+3022	Mensen & service
+3023	Personeel, tafels en bezorging
+3024	Instellingen
+3025	Restaurant, printers en apparaten
+3026	Sluit een printer aan en kies het doel
+3027	Bonlogo, papier en QR
+3028	Scherm & taal
+3029	Scherm en taal wijzigen
+3030	Menu en tafelcodes
+3031	Account en restaurantgegevens
+3032	Beheer
+3033	Aan dit account zijn geen secties toegewezen.
+3034	Dagelijks werk en app-instellingen
+3035	Probeer: recepten, printers…
+3036	Toegangsrecht vereist
+3037	Geen passende sectie. Probeer een ander woord.
+3038	Tafels
+3039	Tabelstatussen
+3040	Vrije tafel
+3041	Vrij
+3042	Open rekening
+3043	Actief
+3044	Rekening afgedrukt
+3045	Instellingensectie
+3046	Besturingselementen bijwerken
+3047	Geïnstalleerde versie
+3048	v
+3049	Update downloaden
+3050	De applicatie wordt tijdens de installatie opnieuw opgestart.
+3051	‹ Beheer
+3052	Secties
+3053	Betaalscherm kon niet openen
+3054	Vandaag in/uit
+3055	Totaal ontvangsten
+3056	Kaartontvangsten vandaag
+3057	Verkoopontvangsten vandaag
+3058	Totaal kaartontvangsten
+3059	Totaal verkoopbewijzen
+3060	Nog geen rekeningen. Maak een kassa, bank of kluis aan met „Nieuwe rekening”.
+3061	Overboeking openen
+3062	Geldbewegingen
+3063	Huidig saldo
+3064	Meer acties
+3065	Dienst · X/Z
+3066	Storten - geld plaatsen
+3067	Uitgaven – geld aannemen
+3068	Bewerken
+3069	Overboeking tussen accounts
+3070	Van
+3071	Rekening kiezen
+3072	Naar
+3073	Er is geen ander actief account. Maak een account aan in Geldrekeningen. Uw saldo blijft behouden.
+3074	Beschikbaar saldo
+3075	Alles overbrengen
+3076	Het bedrag overschrijdt het huidige saldo.
+3077	Bij overboekingen wordt gebruik gemaakt van het huidige saldo. Verkoopbewijzen zijn geen resterende gelden of winst.
+3078	Overdragen…
+3079	Overdracht
+3080	Weigering
+3081	Beginsaldo
+3082	Verkoopontvangst
+3083	Terugbetaling
+3084	Betaling leverancier
+3085	Schuldbetaling
+3086	Uitgave
+3087	Geld in
+3088	Geld uit
+3089	Documentcorrectie
+3090	geldbewegingen
+3091	Verkopen, terugbetalingen, overboekingen, salarissen en ander geld in en uit.
+3092	Zoek notitie, soort of medewerker
+3093	Begin periode
+3094	Bon
+3095	Uitgang
+3096	Einde periode
+3097	Totalen omvatten alle bewegingen in de geselecteerde periode. Zoeken filtert alleen de lijst.
+3098	Deze oudere POS-versie laat de verkoop achterwege. Update het om alle bewegingen te bekijken.
+3099	Toont de eerste 5.000 bewegingen. Kies een korter datumbereik.
+3100	Type
+3101	Notitie / document
+3102	Tussenpersoon
+3103	Geen bewegingen in deze periode
+3104	Wisselgeld ’s ochtends
+3105	Contant van eigenaar
+3106	Overig
+3107	Bankstorting
+3108	Aan eigenaar gegeven
+3109	Contant geld toegevoegd buiten verkopen.
+3110	Contant opgenomen, geen uitgave.
+3111	Kiezen
+3112	Het bedrag ligt boven het huidige saldo.
+3113	Opslaan…
+3114	Update Restaurant POS om het bestand te openen.
+3115	Het bestand kon niet worden geopend.
+3116	Ondersteuning kon niet worden geopend
+3117	Bericht is niet verzonden
+3118	Kopiëren mislukt. Selecteer de tekst en druk op Ctrl+C.
+3119	Assistent
+3120	Vraag naar inventaris, verkoop en contant geld. Ik kan uw toegestane gegevens controleren.
+3121	Vraag naar inventaris, verkoop en contant geld. Ik kan uw toegestane gegevens controleren.
+3122	Gekopieerd
+3123	Gekopieerd
+3124	Kopieer het gesprek
+3125	Kopieer het gesprek
+3126	Gesprek verwijderen
+3127	Gesprek verwijderen
+3128	Ondersteuningstype
+3129	Ondersteuningstype
+3130	Tussenpersoon
+3131	Nieuw antwoord
+3132	Nieuw antwoord
+3133	Geen internet. De assistent werkt alleen online; je kunt opnieuw schrijven als het terug is.
+3134	Geen internet. De assistent werkt alleen online; je kunt opnieuw schrijven als het terug is.
+3135	Het assistent-gesprek verwijderen dat op deze computer is opgeslagen?
+3136	Het assistent-gesprek verwijderen dat op deze computer is opgeslagen?
+3137	Gesprek laden…
+3138	Gesprek laden…
+3139	Hallo! Hoe kan ik helpen?
+3140	Hallo! Hoe kan ik helpen?
+3141	Schrijf uw bericht naar het ondersteuningsteam.
+3142	Schrijf uw bericht naar het ondersteuningsteam.
+3143	Wat zit er in mijn voorraad?
+3144	De uitverkoop van vandaag
+3145	Hoeveel geld zit er in de kassa?
+3146	Jij
+3147	Ondersteuningsagent
+3148	Ondersteuningsagent
+3149	Deze vraag is gelezen door AI (Groq)
+3150	Deze vraag is gelezen door AI (Groq)
+3151	AI
+3152	Pdf
+3153	 MB
+3154	 KB
+3155	Documenten → Possistem → Köməkçi
+3156	Documenten → Possystem → Assistent
+3157	Open
+3158	Weergeven in map
+3159	Weergeven in map
+3160	Bewaar een kopie
+3161	Bewaar een kopie
+3162	Bijlage
+3163	Bijlage
+3164	Rapporteer dit antwoord als fout
+3165	Rapporteer dit antwoord als fout
+3166	Gerapporteerd ✓
+3167	Gerapporteerd ✓
+3168	👎 Verkeerd antwoord
+3169	👎 Verkeerd antwoord
+3170	Kopieer bericht
+3171	Kopieer bericht
+3172	Kopiëren
+3173	Kopiëren
+3174	Nadenken, een antwoord voorbereiden
+3175	Nadenken, een antwoord voorbereiden
+3176	Denken…
+3177	Denken…
+3178	Verzenden…
+3179	Bericht
+3180	Bericht
+3181	Schrijf een bericht…
+3182	Schrijf een bericht…
+3183	Verzenden
+3184	Kies uw applicatietaal
+3185	Zoek talen
+3186	Huidige taal
+3187	Taalwijzigingen zijn onmiddellijk van toepassing.
+3188	Productnamen en ingevoerde gegevens blijven ongewijzigd.
+3189	Geen overeenkomende talen.
+3190	Weergave
+3191	Uiterlijk, venstergrootte en aanraking
+3192	Gekozen
+3193	Kan de taal niet opslaan. Probeer het opnieuw.
+3194	Taal
+3195	Kies uw applicatietaal
+3196	Zoek talen
+3197	Huidige taal
+3198	Taalwijzigingen zijn onmiddellijk van toepassing.
+3199	Productnamen en ingevoerde gegevens blijven ongewijzigd.
+3200	Geen overeenkomende talen.
+3201	Weergave
+3202	Uiterlijk, venstergrootte en aanraking
+3203	Gekozen
+3204	Kan de taal niet opslaan. Probeer het opnieuw.
+3205	 ({ps0})
+3206	Voer de retourcode in die op de kassabon van de klant staat.
+3207	R-ABC23XYZ
+3208	Vinden
+3209	De code staat in de regel "RETOURCODE" onderaan de cheque. Het is hoofdletterongevoelig en geeft niets om koppeltekens.
+3210	Bestelling
+3211	Tafel
+3212	Pakket
+3213	Controleer bedrag
+3214	Het kan worden geretourneerd
+3215	Eerdere rendementen op deze cheque
+3216	Van welke betaling moet worden geretourneerd
+3217	Overig: 
+3218	Selecteer het verkeerde product
+3219	 kan worden geretourneerd
+3220	Opbrengst
+3221	{ps0} · Dit is niet toegestaan
+3222	Uit catalogus
+3223	Naam (AZ)
+3224	 (hoofdkeuken)
+3225	Keuken (hoofd)
+3226	Naam (TR)
+3227	Naam (NL)
+3228	Station
+3229	Bar
+3230	Cursus
+3231	Van
+3232	 · {ps0}
+3233	contant geld
+3234	kaart
+3235	Deze sectie is niet beschikbaar voor uw account. Vraag uw beheerder om toestemming voor Roles.Manage.
+3236	Selecteer een rol en schakel elke autoriteit in of uit. De wijziging wordt van kracht bij de volgende login van elke medewerker.
+3237	+ Nieuwe rol
+3238	Een beheerder heeft altijd de volledige bevoegdheid; dit is de enige manier om een ​​fout op dit scherm ongedaan te maken.
+3239	Opslaan…
+3240	Rol verwijderen
+3241	Telefoon
+3242	bediende
+3243	Kassa
+3244	keuken
+3245	winkelier
+3246	toezichthouder
+3247	manager
+3248	koerier
+3249	Ruimte bewerken
+3250	Borg (₼)
+3251	Borg ₼
+3252	 · borg 
+3253	{ps0} ({ps1})
+3254	Bovenste 5
+3255	 deel
+3256	PID
+3257	Pingen…
+3258	Ping-kern
+3259	rondreis 
+3260	 mevrouw
+3261	Elektron
+3262	Chroom
+3263	Knooppunt
+3264	Modus
+3265	Logboeken
+3266	Open de map Logboeken
+3267	{ps0}× 
+3268	 · {ps0} min
+3269	Licentie ingetrokken
+3270	XXXX-XXXX-XXXX
+3271	{ps0}/{ps1}
+3272	 · +{ps0}
+3273	laden
+3274	personeel
+3275	 —{ps0}
+3276	pin
+3277	{ps0}-voedsel
+3278	Kosten (recept)
+3279	Partner: 
+3280	Kies een partner
+3281	1 portie
+3282	portie vol
+3283	QR-code voor betaling van tafelrekening
+3284	i000000001
+3285	 ·••{ps0}
+3286	Tafelaanbetaling
+3287	Vooraf gekocht · 
+3288	Borg (minimumbedrag): 
+3289	 · het restant van de waarborgsom 
+3290	 toegevoegd aan de rekening
+3291	Nieuwe storting (₼)
+3292	Als u 0 schrijft, wordt de aanbetaling verwijderd.
+3293	partner
+3294	Selecteer rechtsonder in het bestelscherm een ​​partner.
+3295	HTML
+3296	Kopieer JSON
+3297	ontvangst-voorbeeld
+3298	Raster: 
+3299	De POS-kern is niet beschikbaar.
+3300	Fout
+3301	Opnieuw opstarten…
+3302	Probeer het nu opnieuw
+3303	Ontslag nemen
+3304	Automatische back-up
+3305	Open de back-uppagina voor volledig beheer en herstel.
+3306	Volledige back-uppagina
+3307	QR · 
+3308	exp-
+3309	Batches
+3310	Exporteren naar Excel
+3311	+ Nieuw product
+3312	Actuele voorraad
+3313	Afval
+3314	verlies/verwijdering
+3315	voorraad aanpassing
+3316	Product bewerken
+3317	Nieuw product
+3318	Streepjescode
+3319	Eenheid
+3320	Bedrag wordt ingevoerd via Aanvoer (inkoop) of Correctie. Als de streepjescode leeg blijft, geeft het programma deze zelf door.
+3321	Recept - 
+3322	Nu wordt dit product als eindproduct in het magazijn bijgehouden: voor elke verkoop komt er 1 eenheid uit het magazijn (zoals cola, water). Als u een ingrediënt selecteert, is het ingrediënt tijdens de uitverkoop niet op voorraad.
+3323	”winkelstring vervangen door een kant-en-klaar recept?
+3324	 : recept verwijderen
+3325	Kies compositie van bovenaf.
+3326	+ Nieuw ingrediënt
+3327	Recept
+3328	Geen passend voer gevonden.
+3329	 het voedsel bevat een product zonder prijskaartje.
+3330	FIFO
+3331	Kostenpercentage
+3332	Kosten
+3333	Kosten %
+3334	 het product ligt onder het minimum
+3335	Totale schulden
+3336	Met openstaande schulden
+3337	+ Nieuwe leverancier
+3338	Schuld
+3339	Rekening
+3340	Huidige schulden: 
+3341	 — rekeningbeweging
+3342	Geen bewegingen
+3343	Er zijn geen verwachte goederen meer in deze bestelling.
+3344	Hoeveelheden opnieuw instellen
+3345	Ontvangst: komt het magazijn binnen en wordt afgeschreven. In inspectie: apart opgeslagen, na inspectie het magazijn binnengegaan. Afkeuring: komt de loods niet binnen, wordt niet vastgelegd in de bruikleen.
+3346	Factuur - 
+3347	Factuurnr.
+3348	Receptie
+3349	Op factuur
+3350	Hoeveelheidsverschil: tussen wat op de factuur staat en wat daadwerkelijk wordt ontvangen. Bij bevestiging wordt de aansprakelijkheid van de leverancier opnieuw berekend met de ontvangen hoeveelheid × factuurprijs, en worden de kosten ook bijgewerkt.
+3351	Er zijn geen extra kosten
+3352	Controleer nu
+3353	Onderweg
+3354	Geen artikelen onder het minimum (of al in bestelling)
+3355	Verplaatsen naar concept
+3356	+ Leveranciersvoorwaarde
+3357	Min – max
+3358	Nog geen prijs - automatisch verzameld bij ontvangst
+3359	Onze schuld
+3360	Partij
+3361	Verander de plaats
+3362	Bepaal de datum
+3363	Het werd gegooid
+3364	Maak eerst in het gedeelte "Locaties" een koelkast, een plank, enz. aan
+3365	Hoeveelheid (
+3366	Corrigeer als de datum verkeerd is geschreven: de batch wordt weer gebruikt en toegevoegd aan de balans. Als er echt een time-out is opgetreden, selecteert u 'Afgewezen'.
+3367	 - voorraden afschrijven
+3368	Het werd op de vervaldag van het saldo verwijderd en als verlies afgeschreven. Dit markeert het feest dat wordt gegooid; de rest neemt niet meer af.
+3369	De waarde valt op het verliesrapport: 
+3370	+ Nieuwe locatie
+3371	Er is nog geen accommodatie beschikbaar
+3372	Minimum
+3373	Geen producten
+3374	+ Nieuwe aankoopbon
+3375	Cum
+3376	Resterende schulden
+3377	Weergave
+3378	Factuur ✓
+3379	Factuur
+3380	Opbrengst
+3381	Afgetrokken van de schulden
+3382	Geen concepten
+3383	Overig
+3384	WHO
+3385	Locatie
+3386	+ Nieuw product
+3387	Opbrengst 
+3388	De goederen verlaten het magazijn, het bedrag wordt afgeschreven van de leveranciersschuld.
+3389	+ Nieuwe locatie
+3390	Nieuwe locatie
+3391	+ Nieuw account
+3392	Nieuw account
+3393	— Geen locatie —
+3394	— Niet gesloten —
+3395	Zoeken: nee. / tafel / partner
+3396	Tijd
+3397	Locatie / tot
+3398	Bediende
+3399	Korting
+3400	Betalen
+3401	Gem. bon
+3402	Geen producten
+3403	— Geen partner —
+3404	Korting (₼)
+3405	Het verschil wordt geboekt op de schuld van de partner (als de verkoop op schuld was) of op de betaling; ook het magazijn wordt aangepast aan de nieuwe hoeveelheid. Als u het aantal 0 noteert, is het product uitverkocht.
+3406	 - terugbetaling
+3407	 : verwijderen?
+3408	 — de betaling verlaat de kassa, de schuld van de partner wordt verwijderd, de producten keren terug naar het magazijn. Qaima blijft in "Verwijderd".
+3409	Zoek: naam / telefoon
+3410	+ Nieuwe partner
+3411	Schulden innen
+3412	Nieuwe partner
+3413	Partnertype
+3414	— Niet geselecteerd —
+3415	De maaltijden van de werknemer (en zijn gezin) worden in de bestelling op zijn naam afgeschreven en afgetrokken van zijn salaris in de sectie Salaris.
+3416	 – schulden incasseren
+3417	Onze schuld: 
+3418	Voorschot
+3419	Salaris 
+3420	 - betaald 
+3421	 - maaltijden 
+3422	Excel
+3423	+ Kosten
+3424	Kassa / locatie
+3425	Het geld komt uit de geselecteerde kluis en X verschijnt in het rapport.
+3426	Neem een ​​partner
+3427	Geen werknemers — Maak aan in Operations → Partners.
+3428	Geen klanten — Maak aan in de sectie Partners.
+3429	Optie toevoegen
+3430	Punten
+3431	Geef honing uit
+3432	Geen tafel
+3433	Couverts
+3434	Reserveren
+3435	Geen reserveringen
+3436	Leegte
+3437	Adres
+3438	De bestelling wordt geopend: klik op de producten, selecteer vervolgens de koerier en betaal met "Verzenden naar koerier".
+3439	Bestelling openen
+3440	Er is geen actieve koerier. Toevoegen vanuit bezorging → sectie Koeriers.
+3441	+ Koerier
+3442	Nieuwe koerier
+3443	CSV naar Excel, PDF om af te drukken en te verzenden.
+3444	CAS (CL-Works)
+3445	DIGI (SM)
+3446	Rongta/Aclas
+3447	+ Categorie
+3448	Er zijn nog geen categorieën. Begin met "+ Categorie".
+3449	Nieuwe subcategorie
+3450	Nieuwe categorie
+3451	Dubbel product
+3452	Nieuw product
+3453	De gegevens van het artikel " zijn overgedragen. Corrigeren en opslaan - er wordt een nieuw artikel aangemaakt. Het is niet mogelijk om een ​​tweede artikel met dezelfde barcode aan te maken.
+3454	Genereer interne streepjescode
+3455	automatisch
+3456	Verkoopprijs per object
+3457	Indien leeg gelaten, geldt overal de algemene verkoopprijs.
+3458	Dit artikel is te koop. Bij uitverkoop veranderen ook de naam en de prijs.
+3459	Het verschijnt op het bestelscherm. Verkoopprijs is absoluut.
+3460	Het blijft alleen als grondstof op voorraad.
+3461	Kolommen: Barcode, Naam, Aankoop, Verkoop, Eenheid, Categorie ("Ouder/Sub"). De titelregel is herkenbaar; anders wordt het in deze volgorde gelezen. .xlsx, .csv, .txt.
+3462	 lijn gelezen. Eerste regels:
+3463	Nieuw: 
+3464	 · Bijgewerkt: 
+3465	 · Ingediend: 
+3466	Importeren uit Excel
+3467	Nog geen goederen — "+ Nieuwe goederen" of Excel-import
+3468	Gewogen goederen (met PLU) worden naar het weegbestand geschreven. Upload het bestand naar de weegschaal met de software van de weegschaal (CL-Works, DIGI, Aclas Link / RLS).
+3469	 gewogen goederen worden geschreven (volgens het filter in de lijst).
+3470	+ Tel
+3471	Mobiele SMARTS (CSV)
+3472	Telefonisch tellen
+3473	 lijn lezen.
+3474	Als meerdere terminals afzonderlijke locaties tellen, selecteert u "Overschrijven"; "Vervangen" als dit bestand de laatste telling is.
+3475	Voer possistem.az in op de telefoon of in de browser van de Android-terminal → Restaurantbeheer → Operaties → Tellen.
+3476	Deze telling (
+3477	) en lees de streepjescode of schrijf uw naam - uw telling komt onmiddellijk op deze computer. Meerdere mensen kunnen tegelijkertijd tellen.
+3478	De kassa moet verbonden zijn met internet.
+3479	+ Nieuwe inventaristelling
+3480	Nieuwe voorraadtelling
+3481	Het huidige saldo van het magazijn wordt opgeslagen als "vorige voorraad". Vervolgens worden de goederen geteld (handmatig, met een scanner, met een terminalbestand of telefonisch) en na vergelijking wordt de telling geüpload naar het magazijn.
+3482	+ Inkomen
+3483	Nieuwe inkomsten
+3484	Het geld gaat naar de geselecteerde kassier. De overlay kan later worden bewerkt of verwijderd; de kassa wordt ook bewerkt.
+3485	klantnaam
+3486	telefoon
+3487	adres
+3488	Adres
+3489	opmerking
+3490	Notitie
+3491	U bent niet geautoriseerd voor deze secties.
+3492	 · Rekening gekoppeld aan deze kassier
+3493	Ondersteuning nodig?
+3494	 : opslaan als
+3495	Tabel {ps0}, {ps1}{ps2}
+3496	{ps0} · {ps1} {ps2} · {ps3}
+3497	Xprinter
+3498	Nieuwe pincode
+3499	Maak een subcategorie
+3500	 wordt aangemaakt in U kunt nu kant-en-klare producten kiezen.
+3501	Producten laden...
+3502	Er zijn geen producten die overeenkomen met deze zoekopdracht.
+3503	Grootte-opties worden samen verplaatst. Prijs, voorraadsaldo en berekening worden opgeslagen.
+3504	Er zal een naam verschijnen in de verkoop. Van elke maat wordt de prijs en het recept opgeslagen.
+3505	Margherita-pizza
+3506	Samenvoegen
+3507	Kies de gewenste maat. De prijs en berekening van elke maat is anders.
+3508	Goederen zijn ontvangen...
+3509	Geen overeenkomende voorraadartikelen gevonden.
+3510	EEN
+3511	BTW 18%
+3512	BTW 18%
+3513	Handelssupplement 18%
+3514	Handelssupplement 18%
+3515	BTW vrijgesteld
+3516	BTW vrijgesteld
+3517	BTW 0%
+3518	BTW 0%
+3519	Vereenvoudigd 2%
+3520	Vereenvoudigd 2%
+3521	Vereenvoudigd 8%
+3522	Vereenvoudigd 8%
+3523	Sluit het belastingregister aan. Kaartkosten worden afzonderlijk goedgekeurd op de bankterminal.
+3524	Sluit het belastingregister aan. Kaartkosten worden afzonderlijk goedgekeurd op de bankterminal.
+3525	IP-adres van apparaat
+3526	IP-adres van apparaat
+3527	Caspos-gebruikersnaam
+3528	Caspos-gebruikersnaam
+3529	Caspos-wachtwoord
+3530	Caspos-wachtwoord
+3531	Belastingtype
+3532	Belastingtype
+3533	Belastingoverschrijvingen per product
+3534	Belastingoverschrijvingen per product
+3535	Voer de streepjescode of cataloguscode in van producten met een andere belastingklasse.
+3536	Voer de streepjescode of cataloguscode in van producten met een andere belastingklasse.
+3537	Voeg een product toe
+3538	Registreer automatisch nieuwe verkopen
+3539	Registreer automatisch nieuwe verkopen
+3540	Druk ook een kopie van de lokale kassabon af
+3541	Druk ook een kopie van de lokale kassabon af
+3542	Open de kassalade na een kassabon
+3543	Open de kassalade na een kassabon
+3544	Verkopen die vóór activering zijn gedaan, worden niet automatisch verzonden. Referenties maken gebruik van beveiligde besturingssysteemopslag.
+3545	Verkopen die vóór activering zijn gedaan, worden niet automatisch verzonden. Referenties maken gebruik van beveiligde besturingssysteemopslag.
+3546	Verbinding testen
+3547	Verbinding testen
+3548	E-kassadienst en rapporten
+3549	E-kassadienst en rapporten
+3550	Deze operaties beheersen het fiscale apparaat. De lokale POS-cashshift blijft gescheiden.
+3551	Deze operaties beheersen het fiscale apparaat. De lokale POS-cashshift blijft gescheiden.
+3552	Bedrag, ₼
+3553	Bedrag, ₼
+3554	Startdatum
+3555	Startdatum
+3556	Einddatum
+3557	Einddatum
+3558	Periodieke Z-rapportage
+3559	Periodieke Z-rapportage
+3560	Fiscale documenten
+3561	Fiscale documenten
+3562	Verzend openstaande documenten
+3563	Verzend openstaande documenten
+3564	Wachten op documenten
+3565	Wachten op documenten
+3566	Het operator-API-document is nodig.
+3567	Het operator-API-document is nodig.
+3568	Belastingregister (e-kassa)
+3569	Belastingregister (e-kassa)
+3570	Sluit hem hieronder aan.
+3571	Sluit hem hieronder aan.
+3572	Dit is een apparaat: de operator-app en dat document zijn nodig.
+3573	Dit is een apparaat: de operator-app en dat document zijn nodig.
+3574	Voor het innen en uitgeven van de bonus is het Umico-partner API-document nodig.
+3575	Voor het innen en uitgeven van de bonus is het Umico-partner API-document nodig.
+3576	E-kassa is beschikbaar in de Windows-applicatie.
+3577	E-kassa is beschikbaar in de Windows-applicatie.
+3578	Barcode/cataloguscode
+3579	Barcode/cataloguscode
+3580	Herhaal niet dezelfde productcode.
+3581	Herhaal niet dezelfde productcode.
+3582	Opgeslagen · voer in om te vervangen
+3583	Opgeslagen · voer in om te vervangen
+3584	Serienummer
+3585	Serienummer
+3586	Applicatieversie
+3587	Geregistreerd
+3588	Geregistreerd
+3589	Controleer resultaat
+3590	Controleer resultaat
+3591	Controleer op apparaat
+3592	Controleer op apparaat
+3593	Afgewezen
+3594	Wachten op verbinding
+3595	Wachten op verbinding
+3596	Voltooid
+3597	Voltooid
+3598	In behandeling
+3599	In behandeling
+3600	Probeer hetzelfde document opnieuw
+3601	Probeer hetzelfde document opnieuw
+3602	Nog geen fiscale documenten.
+3603	Nog geen fiscale documenten.
+3604	E-kassa-instellingen opgeslagen.
+3605	E-kassa-instellingen opgeslagen.
+3606	Aangesloten. U kunt hierboven automatische registratie inschakelen.
+3607	Aangesloten. U kunt hierboven automatische registratie inschakelen.
+3608	Verschuiving: 
+3609	Verschuiving: 
+3610	gesloten
+3611	Deze draait op het e-kassa toestel. Bevestigen?
+3612	Deze draait op het e-kassa toestel. Bevestigen?
+3613	E-kassa-operatie voltooid.
+3614	E-kassa-operatie voltooid.
+3615	Voer het bedrag in als 0,00.
+3616	Voer het bedrag in als 0,00.
+3617	Ploegenstatus
+3618	Ploegenstatus
+3619	Open dienst
+3620	Open dienst
+3621	X-rapport
+3622	Z rapport · dienst sluiten
+3623	Z rapport · dienst sluiten
+3624	Kopieer laatste kassabon
+3625	Kopieer laatste kassabon
+3626	Controleband
+3627	Controleband
+3628	Controleer printer
+3629	Controleer printer
+3630	Open kassalade
+3631	Open kassalade
+3632	Automatische registratie is uitgeschakeld.
+3633	Automatische registratie is uitgeschakeld.
+3634	Sommige documenten zijn in behandeling. Bekijk hieronder hun fouten.
+3635	Sommige documenten zijn in behandeling. Bekijk hieronder hun fouten.
+3636	Documenten in behandeling gecontroleerd.
+3637	Documenten in behandeling gecontroleerd.
+3638	Kies een datumbereik.
+3639	Kies een datumbereik.
+3640	Nieuwe ontvangsten worden automatisch geregistreerd.
+3641	Nieuwe ontvangsten worden automatisch geregistreerd.
+3642	Controleer eerst de verbinding en het belastingtype.
+3643	Controleer eerst de verbinding en het belastingtype.
+3644	E-kassa: fiscale bon geregistreerd.
+3645	E-kassa: fiscale bon geregistreerd.
+3646	Locaties
+3647	Beheer filialen onder hetzelfde eigenaarsaccount via internet.
+3648	Beheer filialen onder hetzelfde eigenaarsaccount via internet.
+3649	Vestiging openen
+3650	Vestiging openen
+3651	Online
+3652	Online
+3653	Offline — laatste informatie
+3654	Offline — laatste informatie
+3655	Dit tot
+3656	Dit tot
+3657	Update het filiaal-POS
+3658	Update het filiaal-POS
+3659	Terug naar takken
+3660	Terug naar takken
+3661	Beheer van de geselecteerde vestiging. Voor deze vestiging gelden wijzigingen.
+3662	Beheer van de geselecteerde vestiging. Voor deze vestiging gelden wijzigingen.
+3663	Rapport vernieuwen
+3664	Rapport vernieuwen
+3665	Verkoop na terugbetaling
+3666	Verkoop na terugbetaling
+3667	Omzet − kosten
+3668	Omzet − kosten
+3669	De kosten van goederen worden niet afgetrokken; dit is geen nettowinst.
+3670	De kosten van goederen worden niet afgetrokken; dit is geen nettowinst.
+3671	Nog geen vestigingen. Koppel het andere POS aan hetzelfde eigenaarsaccount.
+3672	Nog geen vestigingen. Koppel het andere POS aan hetzelfde eigenaarsaccount.
+3673	Operatie bezig…
+3674	Operatie bezig…
+3675	Wacht tot de huidige bewerking is voltooid.
+3676	Wacht tot de huidige bewerking is voltooid.
+3677	Laatst verbonden: 
+3678	Laatst verbonden: 
+3679	De kassa van het filiaal moet open zijn en verbonden zijn met internet.
+3680	De kassa van het filiaal moet open zijn en verbonden zijn met internet.
+3681	Nieuwe vestiging
+3682	Nieuwe vestiging
+3683	Locatie toewijzen
+3684	Locatie toewijzen
+3685	Losmaken van locatie
+3686	Losmaken van locatie
+3687	Hernoem tot
+3688	Hernoem tot
+3689	De kassa is nog niet gesloten
+3690	kassa's
+3691	kassa's
+3692	Geen locatie toegewezen
+3693	Geen locatie toegewezen
+3694	De locatie wordt verborgen. De bedrijfsgeschiedenis blijft bewaard. Verplaats eerst de kassa's naar een andere locatie.
+3695	De locatie wordt verborgen. De bedrijfsgeschiedenis blijft bewaard. Verplaats eerst de kassa's naar een andere locatie.
+3696	De kassa wordt losgemaakt. De toepassings-, licentie- en verkoopgeschiedenis blijven behouden.
+3697	De kassa wordt losgemaakt. De toepassings-, licentie- en verkoopgeschiedenis blijven behouden.
+3698	Kies dezelfde filiaalnaam voor kassa's op één locatie. Bestaande voorraad wordt niet herberekend; hoeveelheden verifiëren.
+3699	Kies dezelfde filiaalnaam voor kassa's op één locatie. Bestaande voorraad wordt niet herberekend; hoeveelheden verifiëren.
+3700	Op welke locatie werk je?
+3701	Op welke locatie werk je?
+3702	Bevestig uw locatie voor deze aanmelding. Maak alleen locaties aan in Locaties.
+3703	Bevestig uw locatie voor deze aanmelding. Maak alleen locaties aan in Locaties.
+3704	Doorgaan
+3705	Doorgaan
+3706	Vestigingen openen
+3707	Vestigingen openen
+3708	Locaties laden…
+3709	Locaties laden…
+3710	Nog geen locatie. Een manager moet in Locaties een locatie aanmaken en deze kassa toewijzen.
+3711	Nog geen locatie. Een manager moet in Locaties een locatie aanmaken en deze kassa toewijzen.
+3712	Locaties zijn niet beschikbaar. De bestaande lokale toewijzing blijft ongewijzigd.
+3713	Locaties zijn niet beschikbaar. De bestaande lokale toewijzing blijft ongewijzigd.
+3714	Ga lokaal verder
+3715	Ga lokaal verder
+3716	Door van locatie te veranderen, wordt de oude voorraad niet verplaatst. Controleer de geselecteerde naam.
+3717	Door van locatie te veranderen, wordt de oude voorraad niet verplaatst. Controleer de geselecteerde naam.
+3718	Goederenpagina's
+3719	Eerste pagina
+3720	Vorig
+3721	Volgende
+3722	Laatste pagina
+3723	Goederenpagina's
+3724	Eerste pagina
+3725	Vorig
+3726	Volgende
+3727	Laatste pagina
+3728	QR-betaling kon niet worden gecontroleerd.
+3729	De gast betaalt met de tafel-QR
+3730	Zolang de QR-betaling open is, kan de rekening niet worden gewijzigd. Stop deze als de gast niet betaalt.
+3731	betaald via QR
+3732	Het QR-menu moet gepubliceerd zijn: de gast scant de QR-code op tafel en tikt op «Hesabı ödə». Open om te testen een rekening van 1 ₼ aan een tafel en betaal die zelf.
+3733	Hoeveel stuks annuleren?
+3734	stuks worden geannuleerd
+3735	Naar de keuken gestuurd
+3736	Blijft op tafel
+3737	In de keuken wordt een annuleringsbon geprint: de keuken maakt dit product niet klaar.
+3738	Duurde te lang
+3739	Uitverkocht
+3740	Geluid aan
+3741	Geluid uit
+3742	De printer piept bij het afdrukken van een bon. De printer moet een eigen zoemer hebben.
+3743	Niets nieuws om naar de keuken te sturen
+3744	Naam wijzigen
+3745	Naam van de extra
+3746	Groepsnaam
+3747	Nieuwe bestelling van een ober
+3748	Accepteer aan de kassa en stuur naar de keuken
+3749	Tafel openen
+3750	Sjabloon ontvangen bedrag (₼)
+3751	Sjablonen ontvangen bedrag
+3752	Ingedrukt houden om te verwijderen
+3753	sjabloon verwijderd
+3754	Sjabloon toevoegen

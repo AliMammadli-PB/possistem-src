@@ -46,7 +46,8 @@ if (!s.includes(MARK)) {
 // Order and line statuses were printed as the core's ids ("sent", "draft").
 const STATUS_MARK = '/* POS_I18N_STATUS_v1 */';
 s = fs.readFileSync(BUNDLE, 'utf8');
-if (!s.includes(STATUS_MARK)) {
+// 1121's psStatusText (any language) replaced these labels; the i18n catalog later rewrote the marker away.
+if (!s.includes(STATUS_MARK) && !s.includes('function psStatusText(')) {
   const STATUS = `${STATUS_MARK}({ draft: "qaralama", held: "gözləmədə", open: "açıq", sent: "mətbəxə göndərilib", preparing: "hazırlanır", ready: "hazırdır", served: "verilib", paid: "ödənilib", closed: "bağlanıb", voided: "ləğv edilib" })`;
   s = replaceOnce(s, 'order ? ` · ${order.status}` : ""', `order ? \` · \${${STATUS}[order.status] ?? order.status}\` : ""`, 'order status');
   s = replaceOnce(s, 'className: "mt-1 text-xs text-muted", children: item.status })', `className: "mt-1 text-xs text-muted", children: ${STATUS}[item.status] ?? item.status })`, 'item status');

@@ -7,6 +7,10 @@ const main = fileURLToPath(new URL('../index.js', import.meta.url));
 let process_ = fs.readFileSync(main, 'utf8');
 
 // Papers waiting for a printer move on their own. Only the next print moved them before.
+// 1.10.43: each pass is capped at ~4 s, so tick more often to keep a backlog moving.
+process_ = process_.replace(`try{await et.invoke("print.drain",{},{timeoutMs:30000});}catch{}finally{_psPrintTickBusy=false;}\n},15000).unref();`, `try{await et.invoke("print.drain",{},{timeoutMs:30000});}catch{}finally{_psPrintTickBusy=false;}
+},5000).unref();`);
+fs.writeFileSync(main, process_);
 if (!process_.includes('/* POS_PRINT_TICK */')) {
   process_ += `
 /* POS_PRINT_TICK */
@@ -15,7 +19,7 @@ setInterval(async()=>{
   if(_psPrintTickBusy||!ft()||!et||globalThis.__psLanRoute)return;
   _psPrintTickBusy=true;
   try{await et.invoke("print.drain",{},{timeoutMs:30000});}catch{}finally{_psPrintTickBusy=false;}
-},15000).unref();
+},5000).unref();
 `;
   fs.writeFileSync(main, process_);
 }

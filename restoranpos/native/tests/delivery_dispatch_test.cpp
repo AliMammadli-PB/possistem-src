@@ -193,3 +193,27 @@ TEST_CASE("the kitchen ticket of a delivery says whose it is and what the guest 
     CHECK(plain.find("ÇATDIRILMA") == std::string::npos);
     CHECK(plain.find("Müştəri:") == std::string::npos);
 }
+
+TEST_CASE("Paket: a takeaway bill with no table or address, on its own P-n table until paid", "[delivery][takeaway]") {
+    DeliveryFixture f;
+    const auto first = f.call("takeaway.start", pos::Json{{"customerName", "Aysel"}});
+    const auto orderId = first.at("orderId").get<std::string>();
+    const auto tableId = first.at("tableId").get<std::string>();
+    REQUIRE(f.tableOnFloor(tableId));
+    const auto table = f.call("tables.get", pos::Json{{"tableId", tableId}});
+    REQUIRE(table.at("label") == "P-1 · Aysel");
+    REQUIRE(table.at("orderId") == orderId);
+    const auto second = f.call("takeaway.start", pos::Json::object());
+    REQUIRE(second.at("tableId") != tableId);
+    REQUIRE(f.call("tables.get", pos::Json{{"tableId", second.at("tableId")}}).at("label") == "P-2");
+    // No delivery is written for a takeaway bill.
+    REQUIRE(f.call("delivery.list", pos::Json::object()).at("deliveries").empty());
+
+    f.addDish(orderId);
+    f.call("payments.createCard", pos::Json{{"orderId", orderId}, {"amountMinor", 700}});
+    REQUIRE_FALSE(f.tableOnFloor(tableId));
+    // The next takeaway takes the free table back, under its new guest.
+    const auto third = f.call("takeaway.start", pos::Json{{"customerName", "Rəşad"}});
+    REQUIRE(third.at("tableId") == tableId);
+    REQUIRE(f.call("tables.get", pos::Json{{"tableId", tableId}}).at("label") == "P-1 · Rəşad");
+}

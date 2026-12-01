@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <filesystem>
 #include <fstream>
+#include <map>
 #include <vector>
 
 #include "pos/Crypto.hpp"
@@ -87,6 +88,9 @@ std::string printerRoleKey(std::string_view target) {
  */
 constexpr Timestamp kPrintWaitsMs = 2 * 60 * 60 * 1000;
 
+/** How long one queue pass may hold the core's only worker thread. */
+constexpr Timestamp kDrainBudgetMs = 4000;
+
 /** Exponential backoff between print attempts. */
 Timestamp backoffFor(int attempts) {
     static constexpr Timestamp kDelays[] = {2000, 5000, 15000, 60000, 60000};
@@ -161,6 +165,24 @@ printing::EscPosOptions escPosOptionsFor(Context& ctx, const RenderedPayload& pa
         opts.logo = printing::ReceiptBuilder(ctx).logoBitmap();
     }
     return opts;
+}
+
+/**
+ * True when the operator switched "Səs" on for this printer in Parametrlər → Printerlər
+ * (a `beep: true` row in kitchen.stations). The printer then sounds its buzzer
+ * after every slip, so a busy kitchen notices a new ticket.
+ */
+bool printerBeeps(Context& ctx, const std::string& printerName) {
+    if (printerName.empty()) return false;
+    try {
+        const auto rows = Json::parse(ctx.setting("kitchen.stations", "[]"));
+        if (!rows.is_array()) return false;
+        for (const auto& row : rows) {
+            if (row.is_object() && row.value("printer", "") == printerName && row.value("beep", false)) return true;
+        }
+    } catch (const std::exception&) {
+    }
+    return false;
 }
 
 std::string base64Of(const std::vector<std::uint8_t>& bytes) {
@@ -313,7 +335,8 @@ DeliveryReport deliver(Context& ctx, const std::string& printerName, const std::
         return report;
     }
 
-    const auto opts = escPosOptionsFor(ctx, payload);
+    auto opts = escPosOptionsFor(ctx, payload);
+    if (printerBeeps(ctx, printerName)) opts.beep = true;
     printing::EscPosResult built;
     try {
         built = payload.lines.empty() ? printing::buildEscPosText(payload.text, opts)
@@ -525,6 +548,26 @@ printing::ReceiptDocument sampleDocument(Context& ctx, const printing::ReceiptSe
 
 int drainQueue(Context& ctx) {
     const auto now = nowMs();
+    const auto started = monotonicMs();
+
+    // `processing` lives only inside this call (one worker thread). A row left in
+    // it belongs to a core that was killed mid-print: it was never retried, and
+    // it swallowed every reprint of that order as a duplicate.
+    //
+    // A paper older than kPrintWaitsMs is never printed on its own: 1.10.43 revived a bill stranded
+    // three weeks earlier and the till printed it right after the update (Pizza Home). It goes to
+    // `failed` instead, where the print screen still offers it by hand.
+    {
+        auto expired = ctx.db().prepare(
+            "UPDATE print_jobs SET status = 'failed', updated_at = :now, "
+            "       last_error = 'Vaxtında çap olunmadı (2 saatdan köhnədir), avtomatik çap edilmədi' "
+            "WHERE status IN ('queued','retrying','processing') AND kind <> 'test_page' AND created_at < :old");
+        expired.bind(":now", now).bind(":old", now - kPrintWaitsMs).exec();
+        auto stranded = ctx.db().prepare(
+            "UPDATE print_jobs SET status = 'retrying', next_attempt_at = :now, updated_at = :now "
+            "WHERE status = 'processing'");
+        stranded.bind(":now", now).exec();
+    }
 
     auto due = ctx.db().prepare(
         "SELECT id, order_id, kind, target_printer, attempts, max_attempts, receipt_id, payload, created_at "
@@ -547,10 +590,15 @@ int drainQueue(Context& ctx) {
 
     int processed = 0;
     // A printer that did not answer is not tried again in the same pass: its
-    // other jobs wait for their next turn instead of each paying the timeout.
-    std::vector<std::string> unreachable;
+    // other jobs wait for its next turn instead of each paying the timeout.
+    std::map<std::string, Timestamp> unreachable;
 
     for (const auto& job : jobs) {
+        // Ping and every other request wait behind this pass on the one worker
+        // thread; after ~15 s Electron kills the core as hung. Leave the rest
+        // to the next tick.
+        if (processed > 0 && monotonicMs() - started >= kDrainBudgetMs) break;
+
         printing::ReceiptBuilder builder(ctx);
         RenderedPayload payload;
         std::string receiptId = job.receiptId;
@@ -562,6 +610,32 @@ int drainQueue(Context& ctx) {
             overrides = Json::object();
         }
         if (!overrides.is_object()) overrides = Json::object();
+
+        // An extra kitchen printer has its own address and no role: never
+        // remember another printer for it, never hunt for a substitute.
+        const bool stationJob = !overrides.value("station", "").empty();
+        const std::string settingKey = stationJob ? std::string() : printerRoleFor(job.kind);
+        const bool exact=stationJob||overrides.value("explicitPrinter",false);
+        std::string destination=exact?job.printer:ctx.setting(printerRoleFor(job.kind),"auto");
+        if(stationJob&&overrides.value("station",std::string())!="test"){
+            // Changing the address of the SAME named station is intentional;
+            // switching to an unrelated device after a failure is not.
+            destination="auto";auto stations=Json::parse(ctx.setting("kitchen.stations","[]"),nullptr,false);
+            if(stations.is_array())for(const auto& station:stations){if(!station.is_object()||station.value("id",std::string())!=overrides.value("station",std::string()))continue;
+                const auto printer=station.value("printer",std::string());
+                if(!printer.empty())destination=printer;
+                break;
+            }
+        }
+        if(destination!=job.printer){auto reroute=ctx.db().prepare("UPDATE print_jobs SET target_printer=:target WHERE id=:id");reroute.bind(":target",destination).bind(":id",job.id).exec();}
+        if (const auto down = unreachable.find(destination); down != unreachable.end()) {
+            // Wait with that printer, out of the due window: left due, 20 jobs
+            // for one dead printer hid every later ticket from this query.
+            auto later = ctx.db().prepare(
+                "UPDATE print_jobs SET next_attempt_at = :next, updated_at = :now WHERE id = :jobId");
+            later.bind(":next", down->second).bind(":now", nowMs()).bind(":jobId", job.id).exec();
+            continue;
+        }
 
         const bool isReprint = overrides.value("reprint", false);
         payload.openCashDrawer = printing::receiptOpensCashDrawer(job.kind, isReprint);
@@ -717,24 +791,6 @@ int drainQueue(Context& ctx) {
             continue;
         }
 
-        // An extra kitchen printer has its own address and no role: never
-        // remember another printer for it, never hunt for a substitute.
-        const bool stationJob = !overrides.value("station", "").empty();
-        const std::string settingKey = stationJob ? std::string() : printerRoleFor(job.kind);
-        const bool exact=stationJob||overrides.value("explicitPrinter",false);
-        std::string destination=exact?job.printer:ctx.setting(printerRoleFor(job.kind),"auto");
-        if(stationJob&&overrides.value("station",std::string())!="test"){
-            // Changing the address of the SAME named station is intentional;
-            // switching to an unrelated device after a failure is not.
-            destination="auto";auto stations=Json::parse(ctx.setting("kitchen.stations","[]"),nullptr,false);
-            if(stations.is_array())for(const auto& station:stations){if(!station.is_object()||station.value("id",std::string())!=overrides.value("station",std::string()))continue;
-                const auto printer=station.value("printer",std::string());
-                if(!printer.empty())destination=printer;
-                break;
-            }
-        }
-        if(destination!=job.printer){auto reroute=ctx.db().prepare("UPDATE print_jobs SET target_printer=:target WHERE id=:id");reroute.bind(":target",destination).bind(":id",job.id).exec();}
-        if(std::find(unreachable.begin(),unreachable.end(),destination)!=unreachable.end())continue;
         const DeliveryReport report = deliver(ctx, destination, job.id, payload, settingKey);
         const std::string error =
             report.errorMessage.empty() ? report.note
@@ -771,6 +827,7 @@ int drainQueue(Context& ctx) {
             // A test page is for now; anything else waits for paper or a printer back on.
             const bool giveUp = job.kind == "test_page" ? attempts >= job.maxAttempts
                                                         : nowMs() - job.createdAt >= kPrintWaitsMs;
+            const Timestamp next = nowMs() + backoffFor(attempts);
             auto update = ctx.db().prepare(
                 "UPDATE print_jobs SET status = :status, attempts = :attempts, "
                 "       last_error = :error, next_attempt_at = :next, updated_at = :now "
@@ -778,13 +835,13 @@ int drainQueue(Context& ctx) {
             update.bind(":status", giveUp ? "failed" : "retrying")
                 .bind(":attempts", attempts)
                 .bind(":error", error)
-                .bind(":next", nowMs() + backoffFor(attempts))
+                .bind(":next", next)
                 .bind(":now", nowMs())
                 .bind(":jobId", job.id);
             update.exec();
 
             logger()->warn("print job {} attempt {} failed: {}", job.id, attempts, error);
-            unreachable.push_back(destination);
+            unreachable[destination] = next;
         }
 
         txn.commit();
@@ -1150,6 +1207,19 @@ void registerPrinting(const ContextPtr& ctx) {
                     return *replay;
                 }
 
+                std::string snapshotId;
+                const bool snapshotCopy = getOr<bool>(request.payload, "snapshotCopy", false);
+                if (snapshotCopy) {
+                    require(kind == "customer_receipt", "Yalnız ödəniş çekinin surəti çap oluna bilər");
+                    auto saved = ctx->db().prepare(
+                        "SELECT r.id FROM receipts r JOIN orders o ON o.id=r.order_id "
+                        "WHERE r.order_id=:order AND r.kind='customer_receipt' "
+                        "AND o.status='closed' ORDER BY r.created_at DESC LIMIT 1");
+                    saved.bind(":order", orderId);
+                    require(saved.step(), "Bu hesab üçün saxlanılmış ödəniş çeki yoxdur");
+                    snapshotId = saved.columnText(0);
+                }
+
                 // A double-tap on the print button must not produce two receipts.
                 // The idempotency key only helps when the caller sends the same
                 // one, so also collapse onto any job for this order still in
@@ -1159,9 +1229,13 @@ void registerPrinting(const ContextPtr& ctx) {
                         "SELECT id FROM print_jobs WHERE order_id = :orderId AND kind = :kind "
                         "  AND (status IN ('queued','retrying','processing') "
                         "       OR (status = 'completed' AND updated_at >= :recent)) "
+                        "  AND (:copy=0 OR (receipt_id=:receipt "
+                        "       AND json_extract(CASE WHEN json_valid(payload) THEN payload ELSE '{}' END, '$.reprint')=1)) "
                         "ORDER BY created_at DESC LIMIT 1");
                     existing.bind(":orderId", orderId)
                         .bind(":kind", kind)
+                        .bind(":copy", snapshotCopy ? 1 : 0)
+                        .bindOptional(":receipt", snapshotId)
                         .bind(":recent", nowMs() - 5000);
                     if (existing.step()) {
                         const std::string duplicate = existing.columnText(0);
@@ -1183,7 +1257,7 @@ void registerPrinting(const ContextPtr& ctx) {
 
                 // Any further print of a receipt that already reached a printer
                 // is a reprint: mark the paper and leave an audit trail.
-                bool isReprint = getOr<bool>(request.payload, "reprint", false);
+                bool isReprint = snapshotCopy || getOr<bool>(request.payload, "reprint", false);
                 if (!isReprint && !orderId.empty() && kind == "customer_receipt") {
                     auto prior = ctx->db().prepare(
                         "SELECT COUNT(*) FROM print_jobs WHERE order_id = :orderId "
@@ -1248,9 +1322,9 @@ void registerPrinting(const ContextPtr& ctx) {
                 }
 
                 auto insert = ctx->db().prepare(
-                    "INSERT INTO print_jobs (id, order_id, kind, target_printer, status, "
+                    "INSERT INTO print_jobs (id, order_id, receipt_id, kind, target_printer, status, "
                     "        payload, idempotency_key, next_attempt_at, created_at, updated_at) "
-                    "VALUES (:id, :orderId, :kind, :printer, 'queued', :options, :key, :now, "
+                    "VALUES (:id, :orderId, :receipt, :kind, :printer, 'queued', :options, :key, :now, "
                     "        :now, :now)");
                 insert.bind(":id", jobId)
                     .bindOptional(":orderId", orderId)
@@ -1258,6 +1332,7 @@ void registerPrinting(const ContextPtr& ctx) {
                     .bind(":printer", printer)
                     .bind(":options", serialize(options))
                     .bindOptional(":key", request.idempotencyKey)
+                    .bindOptional(":receipt", snapshotId)
                     .bind(":now", now);
                 insert.exec();
 
@@ -1338,8 +1413,9 @@ void registerPrinting(const ContextPtr& ctx) {
             {
                 db::Transaction txn(ctx->db());
                 auto update = ctx->db().prepare(
+                    // The operator asks for it now: the two-hour window starts again.
                     "UPDATE print_jobs SET status = 'queued', attempts = 0, last_error = '', "
-                    "       next_attempt_at = :now, updated_at = :now WHERE id = :jobId");
+                    "       next_attempt_at = :now, created_at = :now, updated_at = :now WHERE id = :jobId");
                 update.bind(":now", nowMs()).bind(":jobId", jobId);
                 update.exec();
 

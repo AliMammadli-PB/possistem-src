@@ -1,3 +1,9 @@
 /* Saved physical devices and their explicit print purposes. */
 .ps-printer-setup .ps-printer-role{border:1px solid rgba(105,145,195,.28);border-radius:12px;padding:14px;margin-bottom:10px;background:rgba(130,160,200,.06)}
 .ps-printer-role-status{overflow-wrap:anywhere;word-break:break-word}.ps-printer-setup select{max-width:100%}.ps-printer-section input[type=checkbox]{flex:0 0 auto;accent-color:#1c64c9}
+.ps-printer-routes{margin-top:8px;font-size:13px;color:var(--color-cream,#0f172a)}
+.ps-printer-routes ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.ps-printer-routes li{padding:3px 10px;border:1px solid #cbd8e7;border-radius:999px;background:var(--color-surface,#fff)}
+.ps-printer-routes li.is-cat{border-color:#253c77;font-weight:700}
+.ps-printer-routes p{margin:4px 0 0}
+.ps-printer-routes .is-warn{color:#b45309;font-weight:600}

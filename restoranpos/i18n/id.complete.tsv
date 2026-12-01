@@ -1,0 +1,3727 @@
+0	 dipilih
+1	+ Tambah dari stok
+2	+ Buat menu
+3	+ Pesanan baru
+4	+ Subkategori
+5	0 = otomatis (dari kolom)
+6	0 = otomatis. Lihat spesifikasi printer untuk lebar cetak dan DPI yang tepat.
+7	0 = otomatis; 26–32 agar mudah dibaca
+8	1. Pilih tempat printer dipakai, lalu cari
+9	32.00 AZN
+10	Kode 4 digit
+11	: subkategori baru
+12	Ada pembaruan baru — buka Pengaturan
+13	Alasan wajib diisi
+14	Lisensi yang valid diperlukan sebelum masuk. Akun email Anda membawa masa uji coba; kunci aktivasi/API mengganti akhir uji coba dengan masa berlaku kunci.
+15	Diterima
+16	Akses
+17	Izin akses diperlukan
+18	Akun dan detail
+19	Akun dan data restoran
+20	Akun dikunci sementara
+21	Tindakan
+22	Tindakan gagal
+23	Tindakan
+24	Aktifkan
+25	Aktifkan terminal ini
+26	Kunci aktivasi
+27	Kunci aktivasi wajib diisi
+28	Aktif
+29	Staf aktif
+30	Tambah
+31	Tambah area
+32	Tambahkan minimal satu metode pembayaran
+33	Tambahkan lantai dan meja, ganti nama, atau hapus.
+34	Tambahkan makanan dan minuman, ubah harga, dan pasang opsi.
+35	Tambah grup
+36	Tambah opsi
+37	Tambah atau hapus pelayan. Data tetap di database lokal komputer ini.
+38	Tambah staf
+39	Tambah meja
+40	Tambah metode pembayaran
+41	Deposit tambahan
+42	Alamat
+43	Penyesuaian
+44	Admin
+45	PIN admin
+46	Nama admin (judul pesan)
+47	Administrasi
+48	Administrator
+49	Lanjutan (target manual)
+50	Peringatan: kabari saya saat kasir offline
+51	Semua tindakan
+52	Semua area
+53	Semua cabang
+54	Semua kasir
+55	Semua jenis
+56	Nomor yang diizinkan
+57	Jumlah
+58	Jumlah (₼)
+59	Jumlah wajib diisi
+60	Kunci aktivasi mengganti masa uji coba dengan masa berlaku kunci.
+61	Akhir sebelum awal berarti melewati malam (mis. 22:00 – 02:00).
+62	Seorang operator bergabung.
+63	Bahasa aplikasi, layar, dan sentuh
+64	Layanan aplikasi
+65	Terapkan diskon
+66	Terapkan ukuran
+67	Disetujui
+68	Nama area
+69	Area / lantai
+70	Tanya angka ke bot
+71	Tanya terminal
+72	Asisten
+73	Audit
+74	Log audit
+75	Otomatis
+76	Tersedia
+77	Saldo tersedia
+78	Meja kosong
+79	Rata-rata tagihan
+80	Kembali
+81	Kembali ke manajemen
+82	Backend tidak tersedia — menunggu pemulihan otomatis
+83	Cadangan
+84	Cadangan dibuat
+85	Cadangan
+86	Setoran bank
+87	Tagihan diberikan
+88	Tagihan dicetak
+89	Tagihan dibagi
+90	Hambatan
+91	Alamat cabang
+92	Kode cabang
+93	Nama cabang
+94	Telepon cabang
+95	Selesai saji
+96	Hari usaha
+97	Hari usaha ditutup; struk Z dikirim, data disimpan
+98	Per jam
+99	File CSV disimpan
+100	Hitung
+101	Batal
+102	Kartu
+103	Penerimaan kartu hari ini
+104	Hati-hati: ini memungkinkan harga diubah lewat WhatsApp. Setiap perubahan meminta kode dan dicatat di riwayat harga.
+105	Keranjang
+106	Keranjang kosong
+107	Tunai
+108	Akun kas
+109	Uang tunai yang dimasukkan di luar penjualan.
+110	Tunai dari pemilik
+111	Kas masuk
+112	Pergerakan uang
+113	Kas keluar
+114	Pengembalian tunai
+115	Penjualan tunai
+116	Uang tunai diambil, bukan biaya.
+117	Kas, dokumen, dan laporan
+118	Kasir
+119	Diskon kasir
+120	Kategori
+121	Ubah
+122	Ubah posisi
+123	Ubah status
+124	Ganti meja
+125	Ubah layar dan bahasa
+126	Perubahan: harga dan habis
+127	Periksa dan pasang versi baru
+128	Periksa pembaruan
+129	Periksa kunci
+130	Periksa pengaturan cetak
+131	Periksa jumlah. Pemborosan tidak boleh melebihi stok.
+132	Memeriksa perangkat…
+133	Mencari pembaruan…
+134	Pilih
+135	Pilih akun
+136	Pilih profil Anda untuk memulai shift.
+137	Hapus diskon
+138	Hapus pencarian
+139	Tutup
+140	Tutup Z
+141	Tutup pesanan
+142	Menutup hari usaha dan mengosongkan laci. Snapshot X/Z lengkap tetap di database lokal.
+143	Menutup hari; riwayat tetap di database
+144	Ciutkan
+145	Kolom
+146	Ringkas
+147	Konfirmasi
+148	Sambungkan printer dan pilih tugasnya
+149	Sambungkan perangkat
+150	Kesalahan koneksi
+151	Disalin ke flashdisk: 
+152	Salin ke flashdisk
+153	Daftar printer tidak dapat dibaca
+154	Jumlah
+155	Tamu
+156	Buat cadangan
+157	Buat kampanye
+158	Mata uang
+159	Saldo saat ini
+160	Total meja terbuka saat ini
+161	Versi saat ini: {version}
+162	Ukuran khusus
+163	Ukuran khusus (mm)
+164	Tagihan tamu
+165	Tagihan tamu dicetak; pesanan tetap terbuka
+166	Email pelanggan
+167	Manajemen harian
+168	Pekerjaan harian dan pengaturan aplikasi
+169	Zona berbahaya
+170	Dasbor
+171	Database direset — mulai ulang aplikasi
+172	Tanggal
+173	Tanggal / waktu
+174	Penjualan hari ini
+175	Pembayaran utang
+176	Ditolak
+177	Hapus
+178	Hapus lokasi
+179	Hapus lokasi? Pindahkan dulu kasir dan stok yang terhubung. Riwayat tetap disimpan.
+180	Hapus yang dipilih
+181	Hapus kasir? Tutup dulu shift-nya dan pindahkan saldonya. Riwayat tetap disimpan.
+182	Hapus area ini? Mejanya juga akan diarsipkan.
+183	Hapus kategori ini?
+184	Hapus lokasi ini? Riwayat tetap disimpan. Pindahkan dulu kasir dan stok yang terhubung.
+185	Hapus produk ini?
+186	Hapus meja ini?
+187	Dihapus
+188	Pengantaran
+189	Deposit
+190	Deposit harus nol atau lebih
+191	Deposit diperbarui
+192	Jelaskan masalahnya — tim dukungan possistem akan membalas. Status kasir ini dikirim otomatis.
+193	Detail
+194	Pengaturan perangkat dan sistem kasir ini — katalog, staf, dan laporan ada di Admin.
+195	Perangkat, keamanan, dan preferensi
+196	Perangkat ditemukan
+197	Diagnostik
+198	Diskon
+199	Diskon diterapkan
+200	Diskon dihapus
+201	Layar dan bahasa
+202	Layar dan bahasa
+203	Pengaturan layar diterapkan
+204	Ukuran layar
+205	Koreksi dokumen
+206	Selesai
+207	Unduh CSV
+208	Unduh dan buka
+209	Mengunduh pembaruan
+210	Mengunduh… {percent}%
+211	Draf
+212	Laci
+213	Harus dibayar
+214	E-kasir dan bonus
+215	Setiap akun punya meja, harga, dan laporan X/Z sendiri. Keluar di sini sebelum masuk sebagai restoran lain.
+216	Edit
+217	Edit kategori
+218	Edit lokasi
+219	Edit produk
+220	Edit area
+221	Email
+222	Karyawan
+223	Isi produk, jumlah, dan harga yang valid di setiap baris
+224	Isi alasan
+225	Isi jumlah positif yang valid
+226	Isi target yang valid
+227	Isi nomor telepon dengan kode negara
+228	Masukkan PIN
+229	Masukkan PIN pribadi Anda.
+230	Entitas
+231	Kesalahan
+232	Setiap bagian yang Anda perlukan hanya sekali sentuh.
+233	Semuanya untuk tamu Anda
+234	Semua yang tercatat setelah cadangan ini akan dibuang.
+235	Contoh: 994501234567 — tanpa nol di depan, tanpa +
+236	Tunai yang diharapkan
+237	Biaya
+238	Kedaluwarsa
+239	Berlaku hingga
+240	Ekspor .cposreq
+241	Ekspor CSV
+242	Ekspor permintaan .cposreq untuk panel kontrol, lalu impor file .cposlic yang ditandatangani.
+243	Lebih sedikit kolom = huruf lebih besar (40 disarankan untuk 80 mm)
+244	Lebih sedikit kolom = huruf lebih besar. 40 disarankan untuk 80 mm.
+245	Angka: meja, penjualan, status, cari produk
+246	File disimpan
+247	File disimpan di:
+248	Keuangan
+249	Keuangan & laporan
+250	Cari bagian
+251	Cari bagian…
+252	Cari printer
+253	Cari printer otomatis
+254	Denah lantai
+255	Tinggi huruf (px)
+256	Lebar huruf (px)
+257	Kosong
+258	Dari
+259	Detail lengkap
+260	Nama lengkap
+261	Layar penuh
+262	Kampanye hadiah
+263	Hadiah
+264	Diberikan ke pemilik
+265	Ke meja
+266	Masa tenggang
+267	Penjualan kotor
+268	Tamu duduk
+269	Layanan tamu
+270	Tamu
+271	Pemeriksaan kesehatan
+272	Tinggi (px)
+273	Bantuan
+274	Foto disembunyikan pada {count} produk
+275	Sembunyikan
+276	Sembunyikan semua foto
+277	Sembunyikan foto
+278	Tahan
+279	Jam
+280	Berapa bagian?
+281	Jika bot tidak menjawab, mulai di sini.
+282	Jika printer terpilih tidak menjawab, sistem mencoba perangkat lain. Struk tetap tercetak meski printer pindah ke port USB lain.
+283	Impor .cposlic
+284	Nonaktif
+285	PIN salah
+286	Instalasi
+287	Versi terpasang
+288	Integrasi
+289	Struk sementara: tunai / kartu / total (laci tidak dikosongkan)
+290	Laporan sementara sejak Z terakhir. Mencetak tunai, kartu, dan total. Tidak mengosongkan laci.
+291	Email atau kata sandi salah
+292	Stok & pembelian
+293	Data stok tidak dapat dimuat
+294	Item dibuat tetapi id tidak ada
+295	Item dipindahkan
+296	Jenis
+297	Dapur
+298	Layar dapur
+299	Bahasa
+300	Bahasa & layar
+301	14 hari terakhir
+302	Pesan masuk terakhir
+303	Pesan keluar terakhir
+304	Mode tata letak
+305	Izinkan bot menjawab perintah
+306	Lisensi
+307	ID lisensi
+308	Lisensi diaktifkan
+309	Hubungkan ke menu
+310	Terhubung ke menu
+311	Aktif
+312	Dukungan langsung
+313	Muat dari file (flashdisk)
+314	Memuat data…
+315	Memuat…
+316	Akses POS lokal dan aman
+317	Lokasi
+318	Logo, QR, dan kertas
+319	Logo, QR, kepala, dan tata letak kertas
+320	Log dan layanan POS
+321	MANAJEMEN
+322	Kelola tim, peran, dan izin akses Anda.
+323	Manajemen
+324	Halaman manajemen dan laporan
+325	Bagian manajemen
+326	Manajer
+327	PIN manajer / admin
+328	PIN manajer
+329	Tandai disetujui
+330	Tandai ditolak
+331	Menu
+332	Menu & stok
+333	Menu dan kode meja
+334	Isi menu
+335	Menu, kode meja, dan model 3D
+336	Menu, tim, dan pekerjaan harian
+337	Gabung
+338	Gabung meja
+339	Templat pesan
+340	Pesanan min.
+341	Pembayaran campuran
+342	Nama opsi
+343	Opsi
+344	Uang masuk
+345	Pergerakan uang
+346	Uang keluar
+347	Uang yang diterima di antara jam yang dipilih, dihitung dari waktu pembayaran.
+348	Monitor: {width}×{height}
+349	Tindakan lain
+350	Uang kembalian pagi
+351	Pindahkan
+352	Turunkan
+353	Pindahkan item
+354	Pindahkan yang dipilih
+355	Pindahkan yang dipilih →
+356	Naikkan
+357	Dipindahkan
+358	Pergerakan
+359	Nama
+360	Nama wajib diisi
+361	Perlu verifikasi
+362	Penjualan bersih
+363	Kategori baru
+364	Pengantaran baru
+365	Grup opsi baru
+366	Pergerakan baru
+367	Produk baru
+368	Pembelian baru
+369	Reservasi baru
+370	Baris baru perlu nama, jumlah, dan harga
+371	Pemasok baru
+372	Total baru
+373	Total baru tidak boleh di bawah jumlah yang sudah dibayar
+374	Tidak
+375	Belum ada akun. Buat kasir, bank, atau brankas dengan “Akun baru”.
+376	Tidak ada staf aktif
+377	Tidak ada pesanan aktif
+378	Area tidak ditemukan
+379	Tidak ada cadangan
+380	Tidak ada kampanye
+381	Tidak ada perangkat — periksa kabel, driver, dan jaringan
+382	Tidak ada entri
+383	Tanpa lokasi
+384	Tidak ada bagian yang cocok. Coba kata lain.
+385	Belum ada pesan. Jelaskan masalah Anda.
+386	Tidak ada pergerakan
+387	Tidak ada pergerakan di periode ini
+388	Tidak ada hari usaha yang terbuka
+389	Tidak ada pesanan terbuka
+390	Tidak ada izin membuat item stok
+391	Tidak ada izin mengedit resep
+392	Tidak ada printer yang mengeluarkan kertas — periksa kabel USB, daya, dan apakah printer jaringan ada di jaringan ini
+393	Tidak ada printer dipilih
+394	Tidak ada produk
+395	Tidak ada respons
+396	Tidak ada hasil
+397	Belum ada penjualan. Mulai shift dari denah lantai.
+398	Bagian tidak ditemukan
+399	Belum ada bagian yang ditetapkan untuk akun ini.
+400	Tidak ada meja yang cocok untuk operasi ini
+401	Tidak ada meja di area ini
+402	Tidak ada pembayaran yang belum selesai
+403	Normal
+404	Belum siap untuk Z
+405	Belum dipakai
+406	Catatan
+407	Catatan / dokumen
+408	Tidak ada yang dipindahkan
+409	Terisi
+410	Aktivasi offline
+411	Saat pertama dijalankan, masukkan email dan kata sandi dari superadmin. Ini mengaktifkan lisensi.
+412	Di ponsel: WhatsApp → Perangkat tertaut → Tautkan perangkat
+413	Hanya nomor ini yang bisa memberi perintah ke bot. Lainnya tidak dibalas dan Anda mendapat pemberitahuan. Nomor yang diketik juga ditambahkan dengan menekan Simpan.
+414	Terbuka
+415	Tagihan terbuka
+416	Buka log
+417	Buka log atau mulai ulang layanan POS bila perlu.
+418	Buka pesanan
+419	Pesanan terbuka
+420	Buka bagian
+421	Buka kasir
+422	Buka transfer
+423	Saldo awal
+424	Jam buka
+425	Opsi
+426	Pesanan
+427	Memesan
+428	Lainnya
+429	Bahasa lain / detail
+430	PIN
+431	PIN (4 digit)
+432	Kode PIN
+433	PIN wajib
+434	Halaman
+435	Dibayar
+436	Pesanan dibayar
+437	Kertas keluar
+438	Kertas harus 40–120 mm; periksa DPI dan kolom
+439	Ukuran kertas
+440	Lebar kertas
+441	Lebar kertas (mm)
+442	Kata sandi
+443	Bayar
+444	Bayar campuran
+445	Bayar sekarang
+446	Bayar bagian ini
+447	Pembayaran
+448	Dokumen pembayaran
+449	Metode pembayaran
+450	Layar pembayaran tidak bisa dibuka
+451	Orang & layanan
+452	Penutupan periode
+453	Pembukaan periode
+454	Laporan periode dikirim ke printer
+455	Telepon
+456	Foto disembunyikan — kartu menampilkan teks
+457	Foto ditampilkan lagi
+458	Pilih ukuran jendela dan skala UI untuk monitor kecil
+459	Tunggu lalu coba lagi
+460	Sambungkan printer struk lewat USB lalu tekan ini — tidak perlu tahu modelnya. Setiap perangkat yang ditemukan mencetak halaman uji singkat, dan yang mengeluarkan kertas yang dipilih.
+461	Sedang disiapkan
+462	Skala pratinjau
+463	Harga
+464	Harga wajib diisi
+465	Cetak
+466	Cetak struk
+467	Lebar cetak (titik)
+468	Lebar cetak dan kolom tidak muat di kertas
+469	Dicetak
+470	Printer
+471	Printer dipilih: {name}
+472	Pengaturan printer
+473	Pengaturan printer disimpan
+474	Penyiapan printer
+475	Target printer disimpan
+476	Printer
+477	Mencetak tagihan tamu…
+478	Mencetak struk…
+479	Mencetak tagihan saat ini; meja dan pesanan tetap terbuka
+480	Produk
+481	Produk, pembelian, dan mitra
+482	Produk, resep, dan stok
+483	Pembelian dan penjualan
+484	Pesanan QR
+485	Pesanan QR dan 3D
+486	QR siap — pindai dengan ponsel
+487	Jml
+488	Antre
+489	RESET
+490	Raster
+491	Siap
+492	Siap untuk Z
+493	Alasan
+494	Alasan wajib diisi
+495	Struk
+496	Kepadatan struk
+497	Kepala struk dan akun
+498	Logo struk, kertas, dan QR
+499	Pratinjau struk
+500	Cetak struk gagal — periksa printer
+501	Struk dicetak
+502	Printer struk
+503	Printer struk dan kertas
+504	Pengaturan struk
+505	Struk yang akan dicetak
+506	Struk tercetak otomatis lewat ESC/POS setelah pembayaran
+507	Perintah terbaru
+508	Telepon penerima (dengan kode negara)
+509	Rekonsiliasi
+510	Rekonsiliasi
+511	Kurangi animasi
+512	Muat ulang daftar
+513	Pengembalian dana
+514	Jumlah pengembalian
+515	Dikembalikan
+516	Pengembalian dana
+517	Ingat saya
+518	Hapus
+519	Hapus nomor
+520	Hapus {name}?
+521	Ganti nama
+522	Ganti nama kategori
+523	Mode cetak
+524	Laporan
+525	Laporan: laporan X, laporan Z (Z meminta kode)
+526	Permintaan diekspor
+527	Wajib
+528	Dipesan
+529	Reset seluruh database
+530	Mereset data operasional. Tidak bisa dibatalkan.
+531	Mulai ulang & pasang
+532	Mulai ulang inti
+533	Restoran
+534	POS restoran
+535	Akun restoran
+536	Data restoran
+537	Data restoran disimpan
+538	Nama restoran
+539	Nama restoran tidak boleh kosong
+540	Masuk restoran
+541	Restoran, printer, dan perangkat
+542	Pulihkan
+543	Pemulihan selesai — mulai ulang aplikasi
+544	Pulihkan dari cadangan
+545	Coba lagi
+546	Coba lagi atau kembali ke manajemen. Jika berlanjut, kirim log Diagnostik ke dukungan.
+547	Retur
+548	Pendapatan, pembayaran, dan pengawasan
+549	Jalankan restoran Anda dengan mudah
+550	HASIL PENCARIAN
+551	BAGIAN
+552	BAGIAN TERPILIH
+553	Gaji
+554	Penerimaan penjualan
+555	Penerimaan penjualan hari ini
+556	Penjualan, pengembalian, transfer, gaji, dan uang masuk-keluar lainnya.
+557	Contoh pesanan · pratinjau jelas
+558	Simpan
+559	Simpan pengaturan WhatsApp
+560	Simpan deposit
+561	Simpan pengaturan cetak
+562	Disimpan, tetapi daftar tidak dapat dimuat ulang
+563	Menyimpan…
+564	Pindai QR dulu — tanpa tautan tidak ada yang dikirim
+565	Pindai QR dengan ponsel Anda — bot aktif dan laporan X/Z dikirim otomatis ke WhatsApp. Setiap restoran menautkan nomornya sendiri di sini.
+566	Skema: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Skala layar
+568	Cari
+569	Cari lagi
+570	Cari otomatis saat mencetak
+571	Cari catatan, jenis, atau karyawan
+572	Hasil pencarian
+573	Mencari…
+574	Kursi
+575	Bagian
+576	Pilih
+577	Pilih kategori
+578	Pilih semua
+579	Pilih area dulu
+580	Pilih area untuk menata ulang meja.
+581	Pilih minimal satu item
+582	Pilih staf
+583	Pilih meja tujuan
+584	Periode terpilih
+585	Kirim
+586	Kirim WhatsApp saat laporan X/Z
+587	Kirim pesan uji
+588	Kirim ke dapur
+589	Mengirim…
+590	Terkirim
+591	Database server
+592	Layanan
+593	Pengaturan
+594	Bagian pengaturan
+595	Shift · X/Z
+596	Tampilkan QR WhatsApp
+597	Tampilkan QR baru (nomor lain)
+598	Tampilkan semua
+599	Tampilkan foto
+600	Menampilkan 5.000 gerakan pertama. Pilih rentang tanggal yang lebih pendek.
+601	Menampilkan foto pada produk {count}
+602	Margin samping (px)
+603	Masuk
+604	Keluar
+605	Keluar dari akun
+606	Keluar dari akun ini? Proses masuk berikutnya akan membuka data akun itu sendiri.
+607	Masuk
+608	Simulasikan batas waktu
+609	Ukuran, zoom, bahasa dan gerakan
+610	Terjual habis
+611	Membelah
+612	Bagi secara merata
+613	Bagi tagihannya
+614	Staf
+615	Staf menambahkan
+616	Proses masuk staf
+617	Staf, meja, dan pengiriman
+618	Mulai pesanan baru
+619	Mulailah giliran kerja Anda dengan akses aman
+620	Status
+621	Statusnya berubah
+622	Subjudul
+623	Subtotal
+624	Pengawas
+625	Pembayaran pemasok
+626	Mendukung
+627	Menukar
+628	Tukar tabel
+629	Ganti akun
+630	Ganti staf
+631	Sinkronisasi
+632	Sistem
+633	Meja
+634	Admin meja
+635	Nama tabel
+636	Nama tabel wajib diisi
+637	Posisi meja
+638	Posisi tabel disimpan
+639	Status tabel
+640	Status tabel
+641	Pemindahan meja
+642	Tabel {label}
+643	Tabel
+644	Ketuk tabel dan pilih apa yang ingin Anda lakukan.
+645	Ketuk sel kosong, atau dorong satu sel dengan panah.
+646	Target
+647	Tali sasaran
+648	Nomor Pajak
+649	Ditender
+650	Jumlah yang ditenderkan lebih kecil dari pembayaran
+651	Terminal
+652	Terminal…
+653	Pesan pengujian terkirim → {phone}
+654	Tes cetak
+655	Uji cetak gagal: {error}
+656	Cetakan uji masuk ke perangkat yang dipilih — halaman pengujian lengkap akan keluar
+657	Tanda terima tes tidak dapat dikirim. Periksa koneksi dan coba printer berikutnya.
+658	Kwitansi tes yang dicetak: {target}
+659	Teks
+660	Ketik «X LAPORAN», «TABEL» atau «PENJUALAN» dari ponsel Anda dan bot akan menjawab. "HELP" mencantumkan setiap perintah.
+661	Inti POS sedang sibuk — menunggu pekerjaan pencetakan, harap tunggu sebentar
+662	QR disegarkan setiap 20 detik — biarkan tetap terbuka
+663	Jumlahnya melebihi saldo saat ini.
+664	Jumlah tersebut berada di atas saldo saat ini.
+665	Aplikasi akan dimulai ulang selama instalasi.
+666	File cadangannya hilang
+667	Deposit ditambahkan ke total. Misalnya 34 + 6 = 40 AZN.
+668	File yang disalin ke flash drive tidak dienkripsi — jaga keamanan drive. Basis data saat ini disisihkan sebelum dimuat.
+669	Nama dan rincian kontak tercetak di bagian atas setiap tanda terima.
+670	Printer tidak terhubung. Tanda terima diantrekan dan dicetak ketika printer kembali.
+671	Opsi teraman: menanyakan terminal itu sendiri apa yang terjadi
+672	Sesi ini ada di server, jadi peringatan laporan tetap berfungsi saat mesin kasir dimatikan.
+673	String target tidak boleh kosong
+674	Terminal masih tidak dapat menjawab — coba lagi nanti
+675	Tidak ada akun aktif lainnya. Buat akun di akun Tunai. Saldo Anda dipertahankan.
+676	Nomor WhatsApp ini terhubung ke restoran lain. Setiap restoran memerlukan nomornya sendiri — jika tidak, kedua bot akan menjawab pesan yang sama.
+677	Tindakan ini memerlukan PIN pengelola
+678	Ini menutup hari kerja dan mencetak laporan Z. Melanjutkan?
+679	Versi POS lama ini menghilangkan penjualan. Perbarui untuk melihat semua gerakan.
+680	Bagian ini tidak dapat dibuka
+681	Sampai di server
+682	Waktu
+683	Sisa waktu
+684	Tip
+685	Kiat
+686	Ke
+687	Untuk membayar
+688	Hari ini masuk/keluar
+689	Penjualan hari ini
+690	Produk teratas
+691	Total
+692	Total penerimaan kartu
+693	Jumlah penerimaan
+694	Jumlah penjualan
+695	Total penerimaan penjualan
+696	Total mencakup semua pergerakan dalam periode yang dipilih. Pencarian memfilter daftar saja.
+697	Berdagang
+698	Transfer
+699	Pindahkan semuanya
+700	Transfer antar rekening
+701	Transfer tidak tersedia
+702	Mentransfer…
+703	Transfer menggunakan saldo saat ini. Resi penjualan bukan merupakan sisa dana atau keuntungan.
+704	Uji coba berakhir — masukkan kunci aktivasi
+705	Masa percobaan: tidak terbatas / tanpa tanggal berakhir
+706	Masa uji coba: {plan} — hingga {until} ({days} hari tersisa)
+707	Coba istilah pencarian lain.
+708	Coba lagi
+709	Coba: resep, printer…
+710	Mematikan ini akan mempertahankan tautan tetapi menghentikan pesan
+711	Jenis
+712	Ketik RESET terlebih dahulu
+713	Ketik RESET untuk mengonfirmasi
+714	Ketikkan namanya
+715	Biasanya 58 atau 80; masukkan mm apa pun yang Anda perlukan
+716	skala UI
+717	Tidak dikenal
+718	Putuskan tautan WhatsApp
+719	Masih ada pembayaran yang belum terselesaikan
+720	Hingga 10 nomor tambahan
+721	Pembaruan tersedia: {version}
+722	Perbarui kontrol
+723	Pembaruan diunduh — klik untuk menginstal
+724	Kesalahan pembaruan
+725	Pembaruan siap: {version}
+726	Pembaruan
+727	Pembaruan berfungsi di aplikasi yang diinstal.
+728	Pembaruan, WhatsApp, log
+729	Penggunaan
+730	Gunakan 75–85% pada layar kecil agar kontrolnya pas
+731	TONG
+732	Sah
+733	Variabel: {admin} · {title} · {body}
+734	Verifikasi
+735	Memverifikasi akses…
+736	Printer virtual — tidak ada keluaran kertas
+737	Ruang kosong
+738	Pelayan
+739	Pelayan dihapus
+740	Menunggu
+741	Menunggu QR-nya…
+742	Selamat datang
+743	Apa yang terjadi?
+744	Ada apa
+745	Bot peringatan WhatsApp
+746	bot WhatsApp
+747	WhatsApp sudah terhubung
+748	Tertaut ke WhatsApp — botnya aktif
+749	Sesi WhatsApp
+750	Pengaturan WhatsApp disimpan
+751	Tautan WhatsApp dibatalkan
+752	Perintah mana yang diperbolehkan
+753	Ke meja mana item dari {label} harus dipindahkan?
+754	Tagihan di {label} harus masuk ke meja mana? Memilih meja yang terisi akan menukar kedua tagihan.
+755	Di tabel manakah pesanan di {label} harus digabungkan?
+756	Sepanjang hari
+757	Lebar
+758	Lebar (px)
+759	X Laporan
+760	X laporan dibuat dan dikirim ke printer
+761	X hasil laporan
+762	Ya
+763	Ya, pulihkan
+764	Anda
+765	Anda terkini
+766	Anda juga dapat menggunakan tombol angka
+767	Z Tutup
+768	staf aktif
+769	muncul offline
+770	kolom
+771	menghubungkan…
+772	koneksi terputus
+773	titik
+774	misalnya tanpa bumbu, tambahan mayo
+775	misalnya ketik 280, bukan 287 — diskon dihitung untuk Anda
+776	sehat
+777	tertaut — bot aktif
+778	nomor utama
+779	pergerakan uang
+780	tidak pernah
+781	tidak pernah mendaftar
+782	tidak dikonfigurasi — perintah bot tidak dapat dijalankan
+783	tidak terhubung
+784	Sekarang
+785	dibayar
+786	possistem
+787	server tidak melaporkan — perbarui API kontrol
+788	tabel
+789	belum disimpan
+790	menunggu pemindaian
+791	Perangkat {count} ditemukan
+792	{days}d {hours}h
+793	{from} → {to}
+794	{from} ⇄ {to}
+795	Pesanan {orders} · Pembayaran {payments} · Hari kerja {days} akan hilang
+796	‹ Manajemen
+797	\nPelanggan: 
+798	 (komputer ini)
+799	 (semua lokasi)
+800	 (semua: 
+801	 (karyawan)
+802	 (ruang kosong)
+803	 (harga lokasi)
+804	 (belum dikonfirmasi)
+805	 Tidak dihitung 
+806	 Item yang tidak dihitung dibiarkan tidak berubah.
+807	 Anda dapat mencoba lagi.
+808	 masukkan nomor dalam rentang ini
+809	 kode batang tidak ditemukan
+810	 menagih hutang mereka dan menutupnya
+811	 dibebankan pada hutang mereka
+812	 mengembalikan jawaban yang tidak valid. Perbarui POSnya.
+813	 hari
+814	 hari 
+815	 hari tersisa
+816	 kamu tidak mempunyai izin.
+817	 kamu tidak mempunyai izin. Tanyakan kepada manajer.
+818	 di dalam
+819	 karyawan
+820	 diambil kembali dari kasir.
+821	 dicatat sebagai utang kurir
+822	 dicatat sebagai utang kurir; ambil dari kurir dalam Pengiriman di malam hari.
+823	 item (berdasarkan harga pembelian)
+824	 item (nilai hilang)
+825	 item dihitung
+826	 item dimuat
+827	 detail item disalin. Edit dan simpan — item baru akan dibuat. Dua item tidak dapat berbagi kode batang.
+828	 butir menu · 
+829	 produk
+830	 produk dipindahkan
+831	 produk tidak dipindahkan
+832	 produk dihapus
+833	 produk — hapus?
+834	 produk tidak ditambahkan. 
+835	 batch kedaluwarsa dalam 3 hari (
+836	 batch sedang dalam pemeriksaan kualitas
+837	 porsi
+838	 tujuan printer dan pencetakan disimpan
+839	 pencetak disimpan
+840	 faktur
+841	 tersisa beberapa jam
+842	 penjualan
+843	 dipilih · 
+844	 memesan · 
+845	 tidak dihapus
+846	 - menghapus? Barang-barang tersebut kembali ke stok dan jumlahnya dibebankan lagi ke hutang.
+847	 - menghapus? Barang meninggalkan stok dan jumlahnya dihapuskan dari hutang pemasok.
+848	 pemasok
+849	 ditambahkan ke hutang pemasok.
+850	 pencetak
+851	 diperbarui
+852	 · Sudah di sini
+853	 · Resep siap
+854	 · Tagihan di atas deposit, tidak ada tambahan apa pun
+855	 · opsional
+856	 · kembali 
+857	 · diterima 
+858	 · memesan 
+859	 · dimuat 
+860	 · Pilih ukuran
+861	 · ukuran (cm)
+862	 · paling banyak 
+863	 pembayaran · 
+864	 produk dihapus
+865	 produk — hapus?
+866	 produk tidak dapat dipindahkan
+867	 produk dipindahkan
+868	 buah
+869	 buah (tanpa biaya)
+870	 — uang tunai hari ini 
+871	 — koreksi
+872	 — produk siap pakai
+873	 — stoknya sedikit untuk hidangan yang dijual; mencatat tanda terima.
+874	 — perbaiki tanggal kadaluwarsanya
+875	 - bergerak
+876	 - pembayaran
+877	 — pilih ukuran
+878	 ✓ dikonfirmasi
+879	) — sudah tidak digunakan lagi
+888	+ Tambahkan produk siap pakai
+889	+ Tambahkan pencetak
+890	+ Baris
+891	+ Pembelian baru
+894	Antara 1 dan 
+895	1. Pilih bahan-bahannya
+896	2. Jumlah per porsi
+897	Kedaluwarsa dalam 3 hari
+898	Kelola model 3D di situs web
+899	: kuantitas tidak valid
+900	: masukkan harga yang valid
+901	: paling banyak 
+903	PIN dikunci hingga langganan atau penggunaan gratis yang diberikan oleh administrator aktif.
+904	Tidak ada jawaban berlangganan yang diterima; Saya tidak menebak masa kadaluwarsanya.
+905	Detail langganan tidak dapat dibuka. Periksa di halaman Akun dan pembayaran.
+906	Periksa koneksi Anda dan coba lagi.
+907	Akses PIN memerlukan langganan aktif atau pemberian akses administrator.
+908	Nama (misalnya Tomat)
+909	Nama/alasan
+910	Nama atau kode batang
+911	Nama atau telepon
+912	Cari berdasarkan nama, barcode atau SKU…
+913	Administrator harus menetapkan POS Restoran. Membayar POS lain tidak membuka kunci POS ini.
+914	Izin administrator
+915	Ketikkan namanya
+916	Status aktivasi dan lisensi
+917	Subnetmask
+918	Subkategori tidak dibuat
+919	Nama subkategori
+920	Ketikkan nama subkategori.
+921	Subnetmask
+922	Pembelian
+923	Jumlah yang diterima (₼)
+924	Gagal
+925	Pembelian
+926	Pembelian (secara kredit)
+927	Beli (₼)
+928	Nilai pembelian
+929	Bayar faktur pembelian
+930	Volume pembelian
+931	Faktur pembelian
+932	Beli faktur dan pengembalian, berdasarkan lokasi. Hutang berada di bawah Mitra.
+933	Faktur pembelian, pengembalian, lokasi toko
+934	Faktur pembelian diterima
+935	Faktur pembelian belum dibuat.
+936	Hapus faktur pembelian dan retur pembelian
+937	Edit faktur pembelian dan retur pembelian
+938	Harga pembelian (biaya, ₼)
+939	Harga pembelian (₼)
+940	Menyiapkan pesanan pembelian dan menerima barang masuk.
+941	Harga beli dan jual harus berupa angka yang valid
+942	Pembelian dibuat
+943	Pembelian: 
+944	Sunting pembelian
+945	Pembelian
+946	Hapus pembelian
+948	Kategori utama dan subkategori
+949	Barang stok
+950	Saldo stok
+951	Pilih toko.
+952	Daftar stok
+953	Ubah garis stok
+954	Stok dan inventaris
+955	Kartu stok dan bahan
+956	Membuat dan mengedit stok dan bahan-bahan
+957	Bahan stok
+958	Muat ke dalam stok
+959	Dimuat ke dalam stok
+960	Harga batch terlama masih ada stok
+961	Transfer antar toko
+962	Petugas toko
+963	Nilai saham tidak dapat terbaca.
+964	Cakupan toko
+966	Untuk membuang (kedaluwarsa)
+967	Lihat log audit
+968	Saran otomatis (
+969	Pencarian: barcode / nama / harga / PLU
+970	Pencarian: item / batch / pemasok
+971	Cari: no faktur. / pemasok / catatan
+972	Pencarian: alasan / catatan / sampai
+973	Pencarian: alasan/catatan/tidak.
+974	Cari
+975	Gaji bulanan (₼)
+976	Gaji bulanan
+977	Gaji bulanan (₼)
+978	Perangkat POS dari bisnis yang sama berbagi data secara otomatis saat online. Pembaruan terakhir ditampilkan di setiap cabang.
+979	Azerbaijan
+980	Alamatnya berubah setiap kali kuncinya berubah; masukkan yang baru di dashboard Epoint.
+981	Keterangan
+982	Dibuka
+983	Pembukaan…
+984	Pembukaan…
+985	Terbuka
+986	Kunci publik
+987	Kunci publiknya adalah huruf “i” diikuti dengan angka (misalnya i000000001). Salin persis dari dashboard Epoint.
+988	Tagihan terbuka
+989	Hitungan terbuka
+990	Keterangan
+991	Tidak ada printer jaringan (LAN) yang ditemukan.
+992	Cari Xprinter di jaringan
+993	Turun
+994	Cadangkan dan pulihkan
+995	Hasilkan dan belanjakan poin
+996	Kartu melalui terminal bank
+997	Menunggu di bank: 
+998	Pindai kode batang atau ketik namanya, Enter
+999	Perbarui item yang memiliki barcode (nama, harga, kategori)
+1000	Lebar cetakan harus sesuai dengan spesifikasi fisik printer.
+1001	Unduh kartu cetak
+1002	Metode cetak
+1003	Basis data dan gambar sedang dicadangkan dengan aman…
+1004	Tawar-menawar
+1005	Tertutup
+1006	Uang tunai yang diambil dari komputer yang terhubung dengannya masuk ke dalam kasir ini. Masuk di komputer lain dan segarkan daftar. Mesin kasir harus ditetapkan sebelum dijual.
+1007	Kuantitas, harga, diskon, pelayan dan mitra dalam penjualan tertutup
+1008	Hapus penjualan yang ditutup — uang, utang, dan saham dikembalikan
+1009	Koneksi dan pemeriksaan perangkat
+1010	Tidak ada koneksi.
+1011	Tertutup
+1012	Ditutup oleh
+1013	Oleh siapa yang tutup (kasir)
+1014	Luring
+1015	Awal
+1016	Detail header dan restoran
+1017	Pilih file lain
+1018	Tutup pesanan orang lain
+1019	Cetak dokumennya
+1020	Beradaptasi dengan jaringan komputer
+1021	Beberapa item ditemukan — pilih dari daftar
+1022	Satu lagi
+1023	Kurang satu
+1024	Pilih produk dari kategori yang sama untuk digabungkan
+1025	Stok habis / negatif
+1026	Makan siang bisnis
+1027	Kami berhutang 
+1028	Berhutang pada kita
+1029	Poin bonus
+1030	Hutang diterima
+1031	Hutang dilunasi
+1032	Catat hutang dan terima pembayaran hutang
+1033	Dibebankan ke hutang: 
+1034	Akan dihapus dari hutang
+1035	Harga ukuran
+1036	Pilihan ukuran
+1037	Kosong: tidak ada setengah porsi
+1038	Tidak ada konfirmasi bahwa itu dibuka di browser.
+1039	POS ini tidak ditugaskan ke akun
+1040	POS ini tidak ditugaskan ke akun Anda
+1041	Inti POS ini tidak mendukung pengeditan yang dilindungi. Perbarui aplikasi.
+1042	Item dengan nama ini sudah ada. Tidak ada kartu baru yang dibuat.
+1043	Hidangan menu dengan nama ini sudah ada. Tidak ada kartu baru yang dibuat.
+1044	Aula dengan nama ini sudah ada.
+1045	Tidak ada item yang cocok dengan pencarian ini
+1046	Tidak ada produk yang cocok dengan pencarian ini
+1047	Pembelian bulan ini
+1048	Barcode ini sudah menjadi milik produk lain
+1049	Tanda terima mana yang harus dicetak oleh perangkat ini? Anda dapat memilih lebih dari satu pekerjaan.
+1050	Pada periode ini
+1051	Tidak ada pembelian pada periode ini
+1052	Tidak ada jumlah stok pada periode ini
+1053	Tidak ada kerugian pada periode ini
+1054	Tidak ada pengembalian dalam periode ini
+1055	Tidak ada keuntungan pada periode ini
+1056	Tidak ada penjualan pada periode ini
+1057	Tidak ada biaya pada periode ini
+1058	Tidak ada pengiriman pada periode ini
+1059	Kali ini (
+1060	Toko cabang ini
+1061	Tidak ada item dalam filter ini
+1062	Hari ini
+1063	Kedaluwarsa hari ini
+1064	Total penjualan hari ini
+1065	Kartu hari ini
+1066	Tunai hari ini
+1067	Akun ini tidak memiliki izin cadangan.
+1068	POS Restoran tidak ditetapkan ke akun ini.
+1069	POS Restoran belum ditetapkan ke akun ini.
+1070	Ubah harga pada tagihan ini
+1071	Pencadangan cloud penuh tidak aktif untuk akun ini.
+1072	Ubah harga pada tagihan ini
+1073	Minggu ini
+1074	Ini sampai tidak memiliki modul pembayaran QR.
+1075	Komputer ini
+1076	Komputer ini adalah mesin tambahan. Kasir utama mengambil cadangan cloud.
+1077	Pulihkan ke komputer ini
+1078	Ini adalah tautan dari contoh pengaturan. Masukkan tautan Anda sendiri.
+1079	Selalu pemasok ini untuk item ini
+1080	Hapus produk ini dari penjualan
+1081	Stok produk ini tidak dapat dibaca. Jangan menganggapnya sebagai nol.
+1082	Salinan ini tidak lagi ada di server. Segarkan daftarnya.
+1083	Hidangan dicetak di sini
+1084	Tidak ada yang tersisa untuk dikembalikan dari faktur ini
+1085	Ini adalah tautan dari contoh pengaturan. Masukkan tautan Anda sendiri.
+1086	Penjualan ini tidak memiliki pembayaran untuk dikembalikan — edit jika perlu
+1087	Tidak ada batch untuk seleksi ini
+1088	Tidak ada mitra untuk pemilihan ini
+1089	Tidak ada pembelian dengan status ini
+1090	Pertanyaan ini memerlukan POS Restoran versi terbaru.
+1091	Tidak ada hidangan yang cocok dengan filter ini
+1092	Hidangan dicetak oleh printer ini
+1093	Saya tidak mengganti biaya hidangan ini yang sudah ada. Periksa di Penetapan Biaya.
+1094	Meja dengan nama yang sama sudah ada di aula ini. Tidak ada salinan kedua yang dibuat.
+1095	Sebuah meja dengan nama yang sama ada di aula ini.
+1096	Untuk tindakan ini 
+1097	Buka kembali TERBARU untuk tindakan ini.
+1098	Cadangan cloud belum diperiksa.
+1099	Mesin kasir harus diaktifkan untuk cadangan cloud.
+1100	Pulihkan dari cloud
+1101	Akses ditolak
+1102	Alokasi
+1103	Setiap perangkat telah dicoba. Jika printer ada di jaringan, ketikkan alamatnya.
+1104	Semua kategori
+1105	Semua pelayan
+1106	Semua hidangan — dapur utama
+1107	Ya — ini 
+1108	Pulihkan, konfirmasi PIN dan catatan.
+1109	Periode saat ini sudah dibayar. Tidak ada pembayaran kedua yang dibuka.
+1110	Mempersiapkan jawabannya.
+1111	Status perangkat dan koneksi
+1112	Jumlah pembelian
+1113	Jumlah pembelian (₼)
+1114	Kerugian total
+1115	Jumlah keuntungan
+1116	Jumlah penjualan
+1117	Jumlah penjualan (₼)
+1118	Total: 
+1119	Pilih gambar yang lebih kecil.
+1120	Bayar untuk melanjutkan
+1121	Kehadiran
+1122	Mengangkut
+1123	Gerbang bawaan
+1124	Setoran diterima. Meja tetap terbuka.
+1125	Setoran berubah
+1126	Ubah setoran
+1127	Catat setorannya
+1128	Periksa jumlah setoran dan nomor RRN pada slip bank.
+1129	Dukungan tidak dapat dibuka
+1130	Catat pendapatan lainnya
+1131	Gunakan pencarian untuk menemukan item lainnya.
+1132	Catatan: ini adalah printer virtual, tidak mencetak kertas — hanya menulis ke file
+1133	Catat pendapatan lainnya
+1134	File tidak dapat dibuka.
+1135	Secara langsung 
+1136	Laba periode berjalan: 
+1137	Periode:
+1138	Kemarin
+1139	Sunting: 
+1140	Masukkan jumlah yang valid
+1141	Sunting: 
+1142	Ekspor
+1143	Dukungan tidak dapat dibuka
+1144	Menulis untuk mendukung
+1145	Jenis perubahan tidak valid.
+1146	Periksa hasil perubahan dalam manajemen Tabel.
+1147	Perubahan tersebut tidak sesuai dengan rencana yang ditunjukkan sebelumnya. Bangun rencananya lagi.
+1148	Nilai
+1149	Nilai (₼)
+1150	Berdasarkan nilai
+1151	Cadangkan dan pulihkan
+1152	Aturan diskon
+1153	Tetapkan aturan diskon
+1154	Diskon
+1155	Dari dasbor Epoint
+1156	Pilih Xprinter di jaringan Ethernet berdasarkan alamat MAC-nya. Pengaturan jaringan komputer tidak berubah.
+1157	Tidak ada sheet yang ditemukan di file Excel
+1158	Ekspor ke Excel atau PDF
+1159	Impor item dari Excel
+1160	Periksa stok sebenarnya
+1161	Jumlah faktur
+1162	Masukkan nomor faktur
+1163	Harga faktur
+1164	Faktur disimpan
+1165	Faktur dikonfirmasi — utang dihitung berdasarkan harga faktur
+1166	File tidak dapat dibuka.
+1167	File tidak dapat dibaca
+1168	Berkas disimpan: 
+1169	File tidak disimpan
+1170	Pilih file
+1171	Berkas dimuat: 
+1172	Tidak ada kode batang dan kuantitas yang ditemukan dalam file
+1173	File tidak memiliki baris
+1174	Hitung dari file
+1175	Perbarui POS Restoran untuk membuka file.
+1176	Simpan berkasnya
+1177	Cabang — masing-masing dengan jumlah, saldo, dan penjualan hari ini.
+1178	Beralih cabang
+1179	Gudang cabang dan kasir
+1180	Stok cabang
+1181	Kelola cabang jarak jauh
+1182	Alasan perubahan harga
+1183	Masukkan harga yang valid
+1184	Pengaturan tanda terima disimpan
+1185	Tata letak tanda terima
+1186	Logo tanda terima
+1187	Pratinjau tanda terima
+1188	Perbedaan
+1189	Selisih (+/-)
+1190	Selisih (dengan harga beli)
+1191	Selisih (₼)
+1192	Selisih harga beli (₼)
+1193	Selisih harga jual (₼)
+1194	Berbeda
+1195	Menunda
+1196	Akun dan peran masuk
+1197	Bea cukai
+1198	Mengirim sampai
+1199	Tidak ada pekerjaan yang dipilih
+1200	Gambar tidak dapat dibaca
+1201	Sebagian besar gambar berwarna hitam. Pilih logo dengan latar belakang putih atau transparan.
+1202	Penampilan
+1203	Tata Letak
+1204	Pilih terlihat
+1205	Daftarkan alamat hasil (panggilan balik) yang ditampilkan di dashboard Epoint. Bank mengirimkan hasil pembayaran ke alamat ini.
+1206	Barang yang diharapkan
+1207	Keuntungan yang diharapkan
+1208	Keuntungan yang diharapkan (₼)
+1209	Mengharapkan: 
+1210	Harap tunggu…
+1211	Hari pembukaan, penutupan dan laporan Z
+1212	Hari belum siap untuk ditutup. Periksa lagi.
+1213	Ambil laporan akhir hari
+1214	Rekonsiliasi kasir di penghujung hari
+1215	Ambil laporan sementara pada siang hari
+1216	Tokoh-tokoh penting hari ini
+1217	Tokoh-tokoh penting hari ini
+1218	Angka pendapatan dan penjualan
+1219	Catatan kehadiran
+1220	Tidak datang
+1221	Menerima barang masuk ke dalam stok
+1222	Buka file HTML di browser dan pilih Cetak / PDF. Tempatkan kartu di meja mereka.
+1223	Semua
+1224	Semua tiba
+1225	Semua tersedia
+1226	Dari mana sampai / perbendaharaan
+1227	Dibayar dari mana sampai / perbendaharaan
+1228	Dibayar dari mana sampai
+1229	Ke mana sampai / perbendaharaan
+1230	Di dalam kategori mana
+1231	Bekerja di lokasi mana
+1232	Printer mana yang harus mencetaknya
+1233	Dari pembayaran mana
+1234	Tidak — coba yang berikutnya
+1235	Pilih gambar yang sudah jadi (opsional)
+1236	Gambar sampul siap
+1237	Cari produk siap pakai
+1238	Resep siap
+1239	Masukkan jumlah porsi yang valid untuk resep siap pakai
+1240	Gambar sampul yang sudah jadi
+1241	Atau pilih gambar yang sudah jadi (opsional)
+1242	Berjalan sekarang
+1243	Siap
+1244	Lihat pesanan sedang disiapkan
+1245	Belum ada pesanan QR.
+1246	RUU telah berubah.
+1247	RUU telah berubah. Kwitansi tes tidak dikirim.
+1248	Diskon tagihan berdasarkan persentase atau jumlah
+1249	Ekspor data laporan sebagai file.
+1250	Ekspor laporan
+1251	Lihat pembayaran yang diambil pada tagihan
+1252	Menetap
+1253	Pindahkan tagihan ke meja lain
+1254	Bagi tagihan menjadi beberapa pembayaran
+1255	Bagi tagihannya
+1256	Staf dan hak akses
+1257	Pergeseran staf dan kehadiran.
+1258	Tidak ada pencetak yang ditemukan. Periksa kabel atau ketik alamatnya.
+1259	Konfirmasikan hadiahnya
+1260	Stok sasaran
+1261	Belum ada faktur pembelian
+1262	Belum ada pembelian
+1265	Belum ada produk yang ditambahkan
+1266	Belum ada pengembalian
+1267	Masukkan keduanya di bawah dan tekan «Simpan».
+1268	Berikan setiap produk ukuran yang berbeda.
+1269	Biaya rata-rata, diperbarui dengan setiap tanda terima
+1270	Pergerakan tidak dapat dimuat
+1271	Penetapan biaya telah berubah. Saya tidak menimpa perubahan orang lain. Buka kembali.
+1272	Tampilan biaya
+1273	Dengan penetapan biaya
+1274	Tanpa biaya
+1275	Tanpa mengeluarkan biaya
+1276	Kampanye dan hadiah
+1277	Kampanye dan hadiah
+1278	Siapkan dan ubah kampanye
+1279	Alamat sampul (opsional)
+1280	Gambar sampul
+1281	Tertutup
+1282	Pembayaran kartu masuk ke bank (jika lokasi dipilih, hanya dari kasir lokasi tersebut).
+1283	Versi kartu tidak dapat dibaca. Pilih produk lagi.
+1284	Biaya dibayar dari kasir.
+1285	Kasir mengubah totalnya
+1286	Sampai / perbendaharaan
+1287	Mesin kasirnya tidak terbuka
+1288	Sampai transfer
+1289	Sampai uang masuk dan uang keluar
+1290	Hingga detail ditambahkan secara otomatis.
+1291	Tidak sampai data
+1292	Mesin kasir tidak dikenali oleh server. Aktifkan terlebih dahulu.
+1293	Tidak sampai ditugaskan
+1294	Sampai rekonsiliasi
+1295	Buat kasir dan lokasi, transfer antar kasir
+1296	Hingga statusnya tidak terbaca. Perbarui POSnya.
+1297	Hingga statusnya tidak dicentang
+1298	Sampai tercipta
+1299	Memeriksa kasir
+1300	Sampai operasi
+1301	Dibayar di kasir
+1302	Dari sampai / secara terpisah
+1303	Biaya yang dibayarkan dari kasir — bahan makanan, utilitas, dll.
+1304	Pengolahan dan pergerakan uang
+1305	Tills, treasury dan bank — saldo, penjualan harian dan transfer.
+1306	Ke dalam kasir
+1307	Pergi ke kasir
+1308	Periksa akun dan jumlahnya.
+1309	Buka kasir
+1310	Edit kasir
+1311	Ketik nama kasir
+1312	Minta manajer untuk membuka kasir.
+1313	Tidak terkait dengan kasir
+1314	Sampai uang masuk/keluar dan laci
+1315	Kasir mengubah totalnya
+1316	Impor/ekspor katalog
+1317	Kategori tersebut sudah tidak ada lagi.
+1318	Ubah kategori, produk dan harga
+1319	Ubah kategori
+1320	Tidak ada kategori
+1321	Barang tanpa kategori
+1322	Berapa banyak yang harus dibatalkan? 1–
+1323	Tata letak kertas dan cetak
+1324	Kebab, panggangan
+1325	Margin samping
+1326	Kualitas
+1327	Masalah kualitas
+1328	Ditutup oleh
+1329	Dikembalikan oleh
+1330	Siapa yang membayar
+1331	Sejarah siapa melakukan apa
+1332	Dari komputer
+1333	Cocokkan jaringan komputer ini
+1334	Pemeriksaan tidak dapat diselesaikan.
+1335	Penyalinan gagal. Pilih teks dan tekan Ctrl+C.
+1336	Hak penggunaan
+1337	Izin penggunaan dikonfirmasi
+1338	Izin penggunaan dikonfirmasi.
+1339	Pembayaran kurir
+1340	Laporan kurir tidak tersedia di aplikasi ini.
+1341	Kurir tidak masuk ke kasir: tidak diperlukan PIN, mereka dipilih pada pesanan pengiriman. Daftar: Manajemen → Pengiriman.
+1342	Tetapkan kurir
+1343	Slip kurir tidak dicetak: 
+1344	Pembayaran kurir
+1345	Kurir menambahkan
+1346	Kurir menambahkan. Anda dapat memilihnya di Pengiriman.
+1347	Dengan kurir
+1348	Diterima dari kurir
+1349	Pembayaran dari kurir — 
+1350	Pilih kurir
+1351	Kurir
+1352	Dengan kurir (tidak dibayar)
+1353	Tidak ada faktur yang belum dibayar dengan kurir
+1354	Berikan kepada kurir dan tutup
+1355	Berikan kepada kurir dan lanjutkan ke pembayaran
+1356	Berikan kepada kurir — #
+1358	Diberikan kepada kurir — 
+1359	Diberikan kepada kurir — sekarang ambil pembayarannya
+1360	Dengan kurir
+1361	Biaya tambahan deposit lama
+1362	Asisten: 
+1363	Mentransfer faktur
+1364	Sembunyikan faktur transfer
+1365	Jalan, gedung, flat
+1366	Deskripsi singkat
+1367	Amber
+1368	Margin samping
+1369	Kekurangan/kelebihan
+1370	Uang kembali/bonus
+1371	Cari LAN lagi
+1372	Tautan tidak dapat disalin.
+1373	Lisensi belum diperpanjang — hubungi mitra Anda atau POSSISTEM
+1374	Detail lisensi
+1375	Alamat logo (opsional)
+1376	Logonya terlalu besar
+1377	Pengaturan logo, QR dan kertas di satu tempat. Pratinjau menunjukkan contoh pesanan; itu tidak mencetak.
+1378	Obrolan lokal tidak disimpan.
+1379	Logo tidak dapat disimpan
+1380	Logo disimpan
+1381	Logo terlalu besar
+1382	URL Logo (opsional)
+1383	Pengaturan logo, QR dan kertas di satu tempat. Pratinjau menunjukkan contoh pesanan; itu tidak dikirim untuk dicetak.
+1384	Tidak berlaku
+1385	Tidak berlaku
+1386	Batal · 
+1387	Membatalkan…
+1388	Batal alasan
+1389	Batalkan waktu
+1390	Konfirmasikan kekosongan tersebut
+1391	Dana penggajian
+1392	Tetapkan gaji, bayar uang muka dan gaji
+1393	Pembayaran gaji
+1394	Gaji
+1395	Masukkan gaji yang valid
+1396	Masukkan gaji yang valid
+1397	Item tersebut tidak ditambahkan ke menu
+1398	Barang diterima
+1399	Penerimaan barang
+1400	Rencana penerimaan barang tidak valid.
+1401	Baris tanda terima barang tidak valid.
+1402	Kwitansi barang tidak dicetak — kwitansi itu sendiri yang dicatat
+1403	Jumlah item
+1404	Tidak ada produk yang ditemukan
+1405	Item tersebut tidak dibuat
+1406	Item tidak dapat dimuat
+1407	Tautkan dari bagian Item
+1408	Kartu item dan bahan
+1409	Pindahkan item dari satu toko ke toko lainnya
+1410	Ganti barangnya
+1411	Nama barang
+1412	Ketikkan nama barangnya
+1413	Meja/cabang
+1414	Kode QR tabel
+1415	Nama tabel tidak valid.
+1416	Tabelnya sudah tidak ada lagi.
+1417	Tabel telah berubah atau memiliki tagihan terbuka. Buat rencana baru.
+1418	Bayar tagihan meja dengan QR
+1419	Item tabel
+1420	Detail tabel tidak dapat dimuat.
+1421	Detail tabel tidak dapat dibuka.
+1422	Denah lantai tidak valid.
+1423	Denah lantai telah berubah. Buat rencana baru.
+1424	Denah lantai telah berubah. Periksa lagi.
+1425	Anda tidak memiliki izin untuk mengubah denah lantai.
+1426	Lihat reservasi meja
+1427	Menyimpan tabel tidak dapat dikonfirmasi. Periksa tabel; itu tidak akan dicoba ulang secara otomatis.
+1428	Daftar tabel tidak dapat dimuat.
+1429	Operasi tabel tidak valid.
+1430	Nama tabel
+1431	Mengubah status tabel
+1432	Biaya (dengan pengeluaran)
+1433	Tidak ada biaya yang dimasukkan
+1434	Sembunyikan harga biaya
+1435	Tampilkan harga biaya
+1436	Biaya dan keuntungan
+1437	Biaya tinggi
+1438	Metode penetapan biaya:
+1439	Menu tidak dapat dimuat
+1440	Tautan menu tidak tersedia di aplikasi ini. Perbarui aplikasi dan periksa lagi.
+1441	Kategori menu
+1442	Biaya menunya
+1443	Menu dan katalog
+1444	Menunya disimpan
+1445	Hidangan menunya sudah tidak ada lagi.
+1446	Publikasikan di menu
+1447	Impor dan ekspor menu sebagai CSV
+1448	Kelola menunya
+1449	Perbaiki menu dan harga
+1450	Menu publikasikan
+1451	Nama menu
+1452	Ketik nama menunya
+1453	Kategori menu
+1454	Harga menunya
+1455	Ketik harga menu
+1456	Tambahkan item ke menu
+1457	Tambahkan ke menu
+1458	Tambahkan setidaknya satu produk ke menu
+1459	Nama menu
+1460	Harga menunya
+1461	Kategori menu
+1462	Menunya disimpan
+1463	Buat menunya
+1464	Buka produk di menu dan pilih perangkat ini sebagai Printernya. Kwitansi kasir bisa berasal dari perangkat yang sama.
+1465	Menu
+1466	Menu (otomatis)
+1467	Buka menunya
+1468	Publikasikan menunya
+1469	Pesan tidak dapat dikirim
+1470	Pesan tidak terkirim
+1471	Gabungkan dengan pemilik toko yang ada
+1472	Gunakan printer yang ada
+1473	Minimal / sasaran
+1474	Minimal pemesanan/bungkus
+1475	Perbedaan tabel minimum
+1476	Jumlah minimum: jika tagihan lebih rendah, selisihnya ditambahkan sebagai “Sisa setoran”
+1477	Stok minimal
+1478	Minimal pesanan
+1479	Mendekati minimum
+1480	Di bawah minimum
+1481	Kuantitasnya tidak valid.
+1482	Perbedaan kuantitas
+1483	Berdasarkan kuantitas (berat)
+1484	Berdasarkan kuantitas
+1485	Masukkan jumlah yang valid
+1486	Masukkan jumlahnya
+1487	Masukkan jumlahnya: 
+1488	Jenis cetakan dapur
+1489	Dapur — hidangan pilihan
+1490	Dapur — semua hidangan
+1491	Gabungkan dengan karyawan gudang yang ada
+1492	Gunakan printer yang disimpan
+1493	Durasi (menit)
+1494	Kedaluwarsa
+1495	Manajer
+1496	PIN manajer
+1497	Lingkungan
+1498	Perbandingan (Excel)
+1499	Pelanggan
+1500	Tamu memindai kode tabel; pesanan menunggu persetujuan kasir.
+1501	Pembayaran pelanggan
+1502	Pelanggan
+1503	Pelanggan
+1504	Hutang pelanggan
+1505	Pelanggan menolak
+1506	Kelola kartu pelanggan
+1507	Pelanggan akan membayar kurir
+1508	Detail pelanggan, hutang, dan saldo loyalitas.
+1509	Buat dan edit pelanggan
+1510	Tidak ada pelanggan
+1511	Pembayaran pelanggan
+1512	Pelanggan telah membayar
+1513	Pelanggan menambahkan
+1514	Detail pelanggan, utang, dan poin
+1515	Pelanggan: 
+1516	Pelanggan
+1517	Lihat pelanggan
+1518	Dikembalikan ke pelanggan
+1519	Masukkan jumlah yang valid
+1520	Saya menerima jumlah tersebut dari pelanggan
+1521	Masukkan jumlahnya
+1522	Uang masuk dicatat
+1523	Produk
+1524	Produknya sudah tidak ada lagi. Pilih lagi dari daftar.
+1525	Cari produk
+1526	Produk tidak dipindahkan
+1527	Produk telah dihapus atau diarsipkan.
+1528	Daftar produk
+1529	Cari produk atau SKU…
+1530	Penjualan berdasarkan produk
+1531	Tambahkan produk
+1532	Produk ditambahkan
+1533	Produk tidak dapat dimuat
+1534	Produk, harga dan kategori
+1535	Nama Produk
+1536	Tentukan dari apa produk itu dibuat
+1537	Jumlah produk harus lebih besar dari 0
+1538	Data tidak dapat dimuat.
+1539	Ekspor data ke file
+1540	Sumber
+1541	Kategori sumber
+1542	Negatif
+1543	Panggung
+1544	Misalnya: Minuman ringan
+1545	Layar dapur
+1546	Lihat tampilan dapur
+1547	Kelola tampilan dapur
+1548	Perutean tiket dapur
+1549	Dapur — semua hidangan
+1550	Dapur — hidangan pilihan
+1551	Pembayaran tunai dicatat
+1552	Buka kembali TERBARU.
+1553	Tunai 
+1554	Uang tunai + kartu
+1555	Uang tunai, kartu, dan jenis pembayaran lainnya
+1556	Berapa banyak yang harus dibatalkan? 1–
+1557	Secara kredit (hutang mitra)
+1558	Nomor
+1559	Buka dan tutup shift
+1560	Rencanakan dan ubah shift
+1561	Pergeseran memimpin
+1562	Pergeseran dan kehadiran
+1563	Kelola shiftnya
+1564	Contoh berkas
+1565	Barang sampel
+1566	Versi inti
+1567	Jalur inti
+1568	Untuk apa
+1569	Mengapa dikembalikan
+1570	Rakyat
+1571	Mengangkut
+1572	Alamat hasil (panggilan balik).
+1573	Periksa hasilnya
+1574	Pengawas
+1575	Lokasi (toko mana)
+1576	Lokasi tidak ditetapkan
+1577	Lokasi dan penugasan gaji
+1578	Lokasi dibuat
+1579	Staf, gaji dan akses gudang
+1580	Nama lokasi
+1581	Ganti nama lokasinya
+1582	Ketikkan nama lokasi
+1583	Lokasi dan kasir yang terhubung
+1584	Berdasarkan lokasi dan lahan
+1585	Lokasi, toko, kasir dan manajemen jarak jauh
+1586	Manajemen lokasi
+1587	Pelayan (melayani)
+1588	Oleh pelayan
+1589	Konfirmasi: koneksi printer akan diperbarui
+1590	Mereka terlihat lebih murah daripada biayanya. Masukkan harga di stok atau di baris resep.
+1591	Pembayaran online tidak dibuka saat ini. Izin penggunaan Anda saat ini tidak berubah dengan permintaan ini.
+1592	Urutan optimal
+1593	Penundaan rata-rata
+1594	Pengiriman rata-rata
+1595	Membuat PDF memerlukan versi POS Restoran yang lebih baru.
+1596	Papan tombol PIN
+1597	Hapus PIN
+1598	PIN tidak cocok. Masukkan PIN baru lagi
+1599	PLU (kode skala)
+1600	Pilih gambar PNG, JPEG atau WebP.
+1601	Pilih gambar PNG, JPEG atau WebP.
+1602	Tidak ada jawaban dari POS: 
+1603	Tidak dapat mencapai POS. Periksa lagi.
+1604	Diteruskan dari asisten POS\n
+1605	Segarkan menu POS
+1606	Segarkan menu POS
+1607	Data POS tidak dapat dimuat.
+1608	Data POS tidak dapat dimuat. Periksa lagi.
+1609	inti POS
+1611	Ukuran paket (0 = tidak ada)
+1612	Tampilan mata uang
+1613	Pilih pasangan
+1614	Mitra menambahkan
+1615	Edit mitranya
+1616	Pengaturan pencetak
+1617	Pengaturan printer tidak dapat diubah di aplikasi ini.
+1618	Tutup sepenuhnya dan buka kembali TERBARU untuk menghubungkan printer.
+1619	Tidak ada jawaban dari printer. Periksa antrian di Pengaturan → Printer; Saya tidak akan mencoba lagi secara otomatis.
+1620	Detail printer tidak dapat dimuat.
+1621	Daftar printer tidak dapat dimuat.
+1622	Daftar printer tidak valid
+1623	Daftar printer tidak dapat dibaca
+1624	Tes printer tidak tersedia di aplikasi ini.
+1625	Pengujian printer memerlukan manajemen printer dan izin mencetak.
+1626	Tidak ada pencetak yang ditemukan. Colokkan kabel dan cari lagi USB atau LAN, atau ketik alamatnya.
+1627	Tugas printer tidak dapat dimuat
+1628	Printer restart, tunggu hingga 30 detik…
+1629	Pengoperasian printer gagal
+1630	Siapkan printer, cetak ulang, dan batalkan pekerjaan
+1631	Nama pencetak
+1632	Pilih nama dan alamat printer
+1633	Printer tidak dapat dimuat
+1634	Memuat printer yang disimpan…
+1635	Versi aplikasi
+1636	Yang mana sampai uangnya masuk
+1637	Pilih kasir/perbendaharaan tempat uang masuk
+1638	Tautan QR tidak dapat disimpan
+1639	Layanan QR tidak dapat dibuka
+1640	Bayar dengan QR
+1641	Pembayaran QR aktif
+1642	Hentikan kunci QR
+1643	Ubah kode QR
+1644	Ganti kode QR
+1645	Tautan QR tidak dapat disimpan
+1646	Menu QR diperbarui
+1647	Menu QR diperbarui
+1648	Menu QR diterbitkan
+1649	Layanan QR tidak tersedia
+1650	Pembayaran QR
+1651	Pembayaran QR (Epoint)
+1652	Pembayaran QR tidak terbuka.
+1653	Hentikan pembayaran QR
+1654	Matikan tombol di atas untuk menyembunyikan QR. Jika linknya kosong tidak ada QR; tautannya tidak dicetak sebagai teks.
+1655	Matikan tombol di atas untuk menyembunyikan QR. Jika linknya kosong tidak ada QR; tautannya tidak dicetak sebagai teks.
+1656	Dokumen
+1657	Faktur 
+1658	Dokumen / nama / catatan
+1659	Faktur diperbaiki
+1660	Faktur dihapus
+1661	Faktur
+1662	Faktur tidak tersedia di aplikasi ini.
+1663	Batalkan faktur
+1664	Pilih faktur
+1665	Jumlah faktur
+1666	Lebih dari jumlah yang tersisa untuk dikembalikan
+1667	Sisanya 
+1668	Masukkan alasan koreksi stok.
+1669	Stok telah berubah. Buat rencana baru.
+1670	Stok × harga beli
+1671	Stok × harga jual
+1672	Saldo untuk membayar
+1673	Keseimbangan: 
+1674	Saham
+1675	Pergerakan stok dan barang
+1676	Lacak pergerakan stok dan item
+1677	Masukkan jumlah stok yang valid: mis. 12 atau 1.250.
+1678	Perbaiki stok, catat kehilangan dan pemborosan
+1679	Pilih toko untuk melihat stok.
+1680	Gambar dengan latar belakang hitam dicetak sebagai balok hitam. Pilih logo dengan latar belakang transparan atau putih.
+1681	Draf pembelian
+1682	Ditambahkan ke draf
+1683	Campur aduk
+1684	Pengembalian / penghapusan
+1685	Pengembaliannya gagal
+1686	Slip pengembalian tidak dicetak
+1687	Pengembalian — faktur 
+1688	Pilih jumlah yang akan dikembalikan
+1689	Untuk mengembalikan dana: 
+1690	Masukkan item yang dikembalikan dan jumlahnya
+1691	Pilih produk atau jumlah yang dikembalikan
+1692	Kembali
+1693	Dikembalikan — jumlah tersebut telah dihapus dari hutang
+1694	Kembali: 
+1695	Kembali
+1696	Perbaiki dokumen perolehan
+1697	Keuntungan dicatat
+1698	Tulis catatannya
+1699	Penerimaan sebagian
+1700	Harga (₼)
+1701	Harga (₼, kosong = pembelian terakhir)
+1702	Harga berubah (hanya tagihan ini)
+1703	Alasan perubahan harga
+1704	Perubahan harga
+1705	Perbedaan harga
+1706	Harga: total
+1707	Masukkan harga yang valid
+1708	Ubah harga secara manual
+1709	Bahan tanpa harga
+1710	Tamu membayar tagihan melalui telepon (Epoint)
+1711	Rencanakan kedatangan tamu dan lacak reservasi.
+1712	Tidak terhubung
+1713	Kelola jadwalnya
+1714	Lihat jadwalnya
+1715	Masukkan nama grup dan ukuran masing-masing produk.
+1716	Deskripsi singkat
+1717	Diterima
+1718	Diterima — ditambahkan ke stok
+1719	Diterima
+1720	Masukkan jumlah yang akan diterima
+1721	Menerima sampai
+1722	Menerima
+1723	Kode resi
+1724	Masukkan kode resi
+1725	Cetak tanda terima
+1726	Pipa
+1727	Ekspor data laporan ke file.
+1728	Edit
+1729	Pengeditan tidak dikonfirmasi. Periksa kartu sebelum mencoba lagi.
+1730	Resep disimpan
+1731	Ketik nama resepnya
+1732	Resep
+1733	Lihat resepnya
+1734	Gambar harus lebih kecil dari 8 MB.
+1735	Dimensi gambar terlalu besar.
+1736	Gambar tidak dapat dibaca.
+1737	Hapus gambarnya
+1738	Nama restoran, alamat, telepon dan jam buka muncul di bagian atas kuitansi.
+1739	Restoran, display dan printer
+1740	Restoran, printer, kwitansi dan sistem
+1741	Membuat, memindahkan, dan membatalkan reservasi
+1742	Reservasi dibuat
+1743	Kelola reservasi
+1744	Biaya resep
+1745	Nama peran diperlukan
+1746	Tidak ada tujuan pencetakan yang ditetapkan
+1747	Peran dan izin
+1748	Buat peran dan berikan izin
+1749	Peran dan izin
+1750	Memuat peran…
+1751	Nama peran
+1752	Ditolak
+1753	Ditolak (
+1754	Ditolak
+1755	Menolak
+1756	Rak
+1757	Warna
+1758	Terjual, pendapatan dan keuntungan adalah untuk periode yang dipilih
+1759	Terjual
+1760	Terjual (₼)
+1761	Terjual: 
+1762	Karakter per baris
+1763	Penjualan
+1764	Penjualan #
+1765	Penjualan (₼)
+1766	Detail penjualan / edit
+1767	Penjualan diperbaiki
+1768	Nilai jual
+1769	Laporan penjualan tidak dapat dimuat dengan benar.
+1770	Kategori penjualan
+1771	Berdasarkan tempat penjualan
+1772	Tempat penjualan (komputer)
+1773	Faktur penjualan
+1774	Faktur penjualan — lokasi, kasir, pelayan, diskon, utang; pengembalian dan laporan.
+1775	Faktur penjualan, pengembalian, laporan
+1776	Faktur penjualan, retur dan laporan penjualan
+1777	Harga jual (₼)
+1778	Masukkan harga promo di atas 0 ₼.
+1779	Setel ulang jumlah penjualan? Resep dan stok tidak berubah.
+1780	Penjualan dihapus
+1781	Laporan penjualan dan hari kerja
+1782	Laporan penjualan dan operasi
+1783	Tidak ada penjualan
+1784	Penjualan - pembelian
+1785	Edit penjualan
+1786	Nama ditampilkan saat dijual
+1787	Tunjukkan saat dijual
+1788	Masukkan harga promo untuk menampilkannya saat promo
+1789	Dijual «1 porsi / Setengah porsi» ditawarkan. Separuh resep diambil dari stok.
+1790	Keuntungan dari penjualan
+1791	Keuntungan dari penjualan (₼)
+1792	Penjualan
+1793	Lihat penjualan
+1794	Hapus penjualan
+1795	Temukan penjualan dan kembalikan dana tersebut
+1796	Detail penjualan / edit
+1797	Tidak disimpan
+1798	Tersimpan · ketik yang baru untuk mengubahnya
+1799	Disimpan
+1800	Lanjutkan menghitung
+1801	Bayar di situs web
+1802	Terhitung
+1803	Reset item yang tidak dihitung (saldo lama dihapus)
+1804	Reset item tidak dihitung
+1805	Tidak dihitung
+1806	Terhitung
+1807	Perhitungan
+1808	Jumlah stok
+1809	Hitungannya dimasukkan ke dalam stok
+1810	Jalankan dan selesaikan penghitungan stok
+1811	Batalkan penghitungan? Stok tidak tersentuh.
+1812	Hitung dokumen
+1813	Pilih Till dan hidangan yang dipilih, lalu centang Döner. Pelanggan dan tiket persiapan menggunakan perangkat yang sama, secara terpisah.
+1814	Server meminta operasi yang tidak cocok.
+1815	Salinan di server rusak. Menulis untuk mendukung.
+1816	Salinan di server
+1817	Server tidak dapat mengonfirmasi akses. Periksa koneksinya.
+1818	Periksa di server
+1819	Tidak ada koneksi ke server. Periksa lagi.
+1820	Tidak dapat terhubung ke server.
+1821	Hidangan pilihan — döner, bar, dll.
+1822	Terpilih
+1823	Produk terpilih akan dipindahkan ke kategori ini.
+1824	Printer yang dipilih sudah tidak ada lagi. Pilih lagi.
+1825	Hidangan pilihan — panggangan, bar, dll.
+1826	Aula yang dipilih sudah tidak ada lagi.
+1828	Tambahkan yang dipilih (
+1829	Ambil pembayaran untuk yang dipilih
+1830	Pesanan tidak terbuka
+1831	Pesanannya terlambat
+1832	Pesanan ditambahkan ke tagihan. Ingatlah untuk mengirimkannya ke dapur.
+1833	Aturan pemesanan
+1834	Harga pesanan
+1835	Ubah status pesanan
+1836	Siapkan saran pemesanan
+1838	Buat pesanan
+1839	Pesanan tidak dimuat
+1840	Ubah harga produk dalam pesanan
+1841	Nonaktifkan pemesanan
+1842	Berikan pesanan kepada kurir dan pindahkan statusnya
+1843	Pindahkan pesanan
+1844	Batalkan pesanan
+1845	Membatalkan pesanan atau produk di dalamnya
+1846	Pesanan
+1847	Pesanan dan kurir
+1848	Pesanan dan sejarahnya
+1849	Lacak pengiriman pesanan dan kurir.
+1850	Lihat pesanan
+1851	Terapkan diskon pada pesanan
+1852	Periksa hasil penghapusan di manajemen Tabel. Operasi tidak akan dicoba lagi secara otomatis.
+1853	Rencana penghapusan tidak valid.
+1854	Masukkan alasan penghapusan
+1855	Kuantitas dihapus
+1856	Yang dihapus juga
+1858	Pesanan itu ditambahkan ke tagihan. Jangan lupa kirimkan ke dapur.
+1859	Hentikan pesanannya
+1860	Diagnostik sistem
+1861	Pengaturan sistem dan restoran
+1862	Bayar di situs web
+1863	Latar belakang hitam tercetak sebagai blok hitam pada tanda terima. Pilih logo dengan latar belakang transparan atau putih.
+1864	Daftar
+1865	Cari di daftar: nama/barcode
+1866	Pindai dengan pemindai · otomatis jika dibiarkan kosong
+1867	Harga pembelian terakhir
+1868	Biaya pembelian terakhir (dengan biaya tambahan)
+1869	Pencadangan cloud terakhir gagal. Salinan sukses sebelumnya disimpan.
+1870	Pembaruan terakhir: 
+1871	Kedaluwarsa
+1872	Salinan terakhir diperiksa dan disimpan di server.
+1873	Harga terakhir
+1874	Hapus digit terakhir
+1875	Penjualan terkini
+1876	Kesalahan terakhir
+1877	Terakhir diperbarui: 
+1878	Kode keluar terakhir
+1879	PIN default tidak aman. Masukkan PIN 4 digit baru
+1880	Terapkan IP statis dan gateway
+1881	Koreksi dan penghapusan stok
+1882	Saldo stok dan pergerakan produk
+1883	Lihat saldo stok
+1884	Lacak stok, tambahkan produk, dan kelola pergerakan.
+1885	Obrolan tidak disimpan.
+1886	Mati
+1887	Mati
+1888	Mengatur ulang
+1889	Setel ulang dan keluar
+1890	Sejak direset
+1891	Penyetelan ulang selesai
+1892	Menyortir:
+1893	Alasan *
+1894	Masukkan alasannya
+1895	Jawaban yang salah
+1896	Urutan yang salah
+1897	Dimasukkan secara tidak sengaja
+1898	Izin
+1899	Izin disimpan — staf mendapatkannya saat masuk berikutnya
+1900	Dokumen
+1901	Tidak ada baris
+1902	Karakter per baris
+1903	Cadangan cloud penuh
+1904	Kembali sepenuhnya
+1905	Pembayaran penuh
+1906	Kelengkapan
+1907	Tidak ditemukan
+1908	Pilih tanggal
+1909	Tanggal diperbaiki — batch kembali digunakan
+1910	Pilih tanggal
+1911	Tanggal dan waktu
+1912	Pilih tanggal
+1913	Hidangan penutup
+1914	Pemasok, karyawan, pelanggan
+1915	Masuk lagi
+1916	Ekspor untuk terminal (TXT)
+1917	Muat dari terminal / file
+1918	Biaya pengiriman: 
+1919	Edit pengirimannya
+1920	Halaman pengujian terkirim
+1921	Halaman pengujian tidak dapat dikirim: 
+1922	Jumlah yang berubah: 
+1923	Ubah jumlah totalnya
+1924	Transfernya gagal
+1925	Masukkan jumlah yang valid
+1926	Masukkan jumlah yang valid
+1927	Semua perangkat telah dicoba. Jika printer ada di jaringan, ketikkan alamatnya.
+1928	Semua hidangan — dapur utama
+1929	Semua pembayaran
+1930	Turki
+1931	Memasok
+1932	Pemasok
+1933	Ke rekening pemasok
+1934	Pemasok dan pesanan pembelian
+1935	Pilih pemasok dan item
+1936	Buat pemasok, edit pesanan pembelian
+1937	Tidak ada pemasok
+1938	Persyaratan pemasok
+1939	Pemasok, karyawan, pelanggan — utang dan pembayaran
+1940	Pemasok dan pembelian
+1941	Pemasok dan pembelian
+1942	Pemasok dan pelanggan
+1943	Pemasok dan pelanggan — utang di satu tempat.
+1944	Lihat pemasok
+1945	Hutang kepada pemasok
+1946	Hutang kita kepada pemasok
+1947	Pilih pemasok
+1948	Pilih pemasok atau ketik namanya
+1949	Kode pemasok
+1950	Pembayaran ke pemasok
+1951	Pemasok
+1952	Mode aman
+1953	Saran
+1954	Jika diperlukan
+1955	Memperbaiki
+1956	Jernih
+1957	Pengaturan
+1958	Cari bahan
+1959	Bahan, porsi dan biaya
+1960	Ekspor ke skala
+1961	Pada konfirmasi barang masuk stok, 
+1962	Konfirmasi
+1963	Konfirmasikan dan terima
+1964	Konfirmasi: koneksi printer akan berubah
+1965	Konfirmasikan: kode lama akan berhenti berfungsi
+1966	Dikonfirmasi — itu menjadi perintah
+1967	Keterangan
+1968	Tidak ada printer yang ditemukan di USB.
+1969	Tidak ditemukan pencetak USB.
+1970	Cari USB lagi
+1971	Harga satuan (₼)
+1972	Tampilan mata uang
+1973	Harga varian
+1974	Gerbang bawaan
+1975	Waktunya salah
+1976	Kedaluwarsa
+1977	Kedaluwarsa 
+1978	Kedaluwarsa (
+1979	Kedaluwarsa (untuk dibuang)
+1980	Kedaluwarsa, dihapuskan
+1981	Tepat waktu
+1982	Ekspor data ke file
+1983	Basis data
+1984	Atau jumlahnya (jika tidak ada produk yang dipilih)
+1985	Atau berdasarkan jumlah (₼)
+1986	Peran
+1987	Izin suatu peran diatur pada tab «Izin».
+1988	Status
+1989	Firewall Windows memblokir respons printer. Tekan “Izinkan (Administrator)” dan jawab “Ya” untuk Windows.
+1990	X laporan
+1991	Laporan X tidak dapat diambil.
+1992	Laporan X tidak tersedia di aplikasi ini.
+1993	Bahan atau unit telah berubah. Periksa kembali biayanya.
+1994	Ketik nama bahannya
+1995	Xprinter tidak ditemukan. Periksa apakah kabel Ethernet printer terhubung ke router komputer ini.
+1996	Tidak ada Xprinter yang ditemukan. Periksa apakah kabel Ethernet-nya terhubung ke router komputer ini.
+1997	Xprinter — IP dan gerbang
+1998	Xprinter — IP dan gerbang
+1999	Biaya / sampai
+2000	Biaya dihapus
+2001	Tambahkan biayanya
+2002	Pengeluaran
+2003	Catat pengeluaran
+2004	Kas
+2005	Uang masuk dan keluar kas melalui transfer.
+2006	Simpan (belum dikonfirmasi)
+2007	Disimpan
+2008	Jika disimpan, stok dan utang pemasok dikoreksi ke kuantitas dan harga baru.
+2009	Hanya kueri baca-saja yang dijalankan.
+2010	Hanya tanpa resep
+2011	Pesan saja
+2012	Dibuat
+2013	Buat dan tambahkan yang dipilih
+2014	Harga setengah porsi
+2015	Harga setengah porsi (₼)
+2016	Masukkan harga setengah porsi yang valid (biarkan kosong jika tidak ada setengah porsi).
+2017	Diterbitkan
+2018	Lebar huruf
+2019	Tinggi huruf
+2020	Pilih pencetak
+2021	Printer restart, tunggu hingga 30 detik…
+2022	Printer — MAC / IP saat ini
+2023	Memuat printer…
+2024	Nama pencetak
+2025	Tidak masuk
+2026	Hijau
+2027	Cadangan
+2028	Cadangkan dan pulihkan
+2029	Cadangkan dan pulihkan
+2030	Jumlah yang berubah: 
+2031	Ubah total akhir
+2032	Tulis hidangannya terbuat dari apa — biayanya dihitung secara otomatis.
+2033	Piring
+2034	Temukan hidangan
+2035	Hidangan atau kategori
+2036	Cari hidangan atau kategori…
+2037	Cucian piring
+2038	Makan (pengurangan)
+2039	Tulis hidangan tersebut terbuat dari apa — biaya dan keuntungan dihitung secara otomatis.
+2040	Setelah IP baru dikonfirmasi, ubah juga alamat printer di POS dan cetak resi tes.
+2041	Alamat IP baru
+2042	Printer melaporkan dan mengonfirmasi IP, mask, dan gateway baru.
+2043	PIN baru (4 digit, tidak berubah jika kosong)
+2044	PIN baru (4 digit, kosongkan saja)
+2045	Masukkan PIN baru lagi
+2046	Pesanan QR baru: 
+2047	Pesanan QR baru: 
+2048	Faktur pembelian baru
+2049	Saat bulan baru dimulai, setiap karyawan kembali menunjukkan gaji penuhnya.
+2050	Untuk kunci publik baru, masukkan juga kunci privatnya.
+2051	Total baru (perkiraan)
+2052	Karyawan baru
+2053	Barang baru dibuat
+2054	Nama barang baru
+2055	Pelanggan baru
+2056	Harga baru (₼) · 
+2057	Buka pesanan baru dan tambahkan produk
+2058	Tanggal kadaluarsa baru
+2059	Total baru (₼) · sekarang 
+2060	Nama pemasok baru
+2061	Biaya baru
+2062	Lokasi baru
+2063	Pesanan pengiriman baru
+2064	Mulai ulang upaya
+2065	Mencetak kembali
+2066	Menyegarkan
+2067	Jumlah kursi harus 1–100.
+2068	Buat cadangan lokal dan pulihkan
+2069	Operasi lokal gagal.
+2070	Lokasi
+2071	Lokasi
+2073	Sunting lokasinya
+2074	Hijau
+2075	Tidak — coba yang berikutnya
+2076	Periksa dan buat cadangan
+2077	Pengecekan tidak selesai.
+2078	Halaman pengujian terkirim
+2079	Halaman pengujian tidak terkirim: 
+2080	Berikan izin untuk melewati pemeriksaan
+2081	Untuk mengujinya, buka tagihan 1 ₼: Pembayaran → «Bayar dengan QR», pindai dengan telepon dan bayar.
+2082	Dicentang: belum ada pembayaran aktif atau pemberian akses gratis.
+2083	Memeriksa…
+2084	Memeriksa…
+2085	Ke atas
+2086	Administrator harus menambahkan POS Restoran ke akun Anda. Membayar POS lain tidak membuka kuncinya.
+2087	Daftar ringkas
+2088	Z laporan
+2089	Laporan Z tidak dapat diambil. Periksa status hari itu di Dasbor.
+2090	Laporan Z tidak tersedia di aplikasi ini.
+2091	Nama aula tidak valid.
+2092	Aula itu sudah tidak ada lagi.
+2093	Aula itu sudah tidak ada lagi. Buat rencana baru.
+2094	Denah aula telah berubah.
+2095	Edit denah aula
+2096	Tata letak aula dan meja
+2097	Tata letak aula dan meja
+2098	Pembuatan aula tidak dapat dikonfirmasi. Periksa manajemen Tabel.
+2099	Kehilangan
+2100	Dijual dengan kerugian
+2102	nama atau telepon
+2103	pembelian
+2104	harga pembelian
+2105	tampilan stok
+2106	gaji bulanan
+2107	membuka
+2108	membuka
+2109	Senin
+2110	tertutup
+2111	sampai yang lain
+2112	jumlah utang
+2113	komputer ini
+2114	Jumat
+2115	Kamis
+2116	dalam periode tersebut
+2117	Temukan kunci API di dasbor epoint.az Anda: kunci publik (dimulai dengan «i») dan kunci pribadi.
+2118	ditahan
+2119	semua
+2120	siap
+2121	siap
+2122	mempersiapkan
+2123	mempersiapkan
+2124	belum ditutup
+2125	tertutup
+2126	komputer 
+2127	dibatalkan
+2130	pengeditan menu
+2131	dikirim ke dapur
+2132	relevan
+2133	item
+2134	pengeditan produk
+2135	misalnya Aysel
+2136	misalnya Bazar LLC
+2137	misalnya Coca-Cola 1L
+2138	misalnya Cabang 2, Narimanov
+2139	misalnya Sampai 1, Perbendaharaan
+2140	misalnya Sampai, Dapur, Panggangan, Bar
+2141	misalnya roti dari toko
+2142	misalnya Tomat
+2143	misalnya Sponsor
+2144	misalnya sewa toko
+2145	misalnya hitungan bulanan
+2146	misalnya kasir Elvin mengambilnya
+2147	misalnya nomor faktur. 123
+2148	misalnya berdering di pintu
+2149	misalnya pengemudi, nomor mobil
+2150	misalnya dimasukkan secara tidak sengaja, uji penjualan
+2151	misalnya tiba manja
+2152	misalnya Minuman
+2153	misalnya Kulkas daging
+2154	dikirim ke dapur
+2155	harga lokasi
+2156	koreksi stok
+2157	stok × pembelian
+2158	stok × penjualan
+2159	berdasarkan stok: penjualan - pembelian
+2160	harga
+2161	terjual - biaya
+2162	penjualan
+2163	jumlah penjualan (dikurangi pengembalian)
+2164	penjualan - pengembalian
+2165	dengan harga jual 
+2166	tidak dihitung
+2167	pesanan/tanda terima sebagian
+2168	dalam daftar
+2169	alasan
+2170	berhasil
+2171	poin untuk dibelanjakan
+2172	atau tekan.", "Ketikkan printer
+2174	Jadwal kerja
+2175	Lebar cetakan harus sesuai dengan spesifikasi fisik printer.
+2176	Unduh kartu yang dapat dicetak
+2177	Pekerjaan cetak
+2178	Metode cetak
+2179	Waktu pengiriman (hari)
+2180	Faktur pengiriman #
+2181	Pesanan pengiriman dan laporan kurir
+2182	Buat pengiriman dan kelola kurir
+2183	Pengiriman dan kurir
+2184	Kelola pengiriman
+2185	Lihat pengiriman
+2186	Sunting pengiriman
+2187	Terkirim
+2188	Hilang
+2189	Pengaturan tanda terima disimpan
+2190	Simpan pengaturan tanda terima
+2191	Tata letak tanda terima
+2192	Logo tanda terima
+2193	Tanda terima tidak ditemukan
+2194	Cetak tanda terima
+2195	Pencetakan tanda terima dan pencetakan ulang
+2196	Pengembalian dengan tanda terima dan pengembalian uang
+2197	Pratinjau tanda terima
+2198	Terlalu banyak upload. Coba lagi dalam satu jam.
+2199	Keluar
+2200	Kode keluar
+2201	Awalan kode batang berat
+2202	Berdasarkan berat (skala)
+2203	Rata-rata tertimbang
+2204	Tidak ada barang yang dijual berdasarkan beratnya dengan PLU
+2205	Edit dokumen pembayaran
+2206	Cek pembayaran
+2207	Pembayaran
+2208	Bandingkan pembayaran
+2209	Daftar pembayaran gabungan
+2210	Periksa pembayarannya
+2211	Bayar
+2212	Dibayar: 
+2213	Dibayar
+2214	Periode berbayar: 
+2215	Belum dibayar (
+2216	Pilih faktur yang belum dibayar
+2217	Bagian yang belum dibayar ditambahkan ke hutang orang yang Anda pilih.
+2218	Jumlah yang dibayarkan tidak boleh melebihi total
+2219	Ambil pembayaran
+2220	Pembayaran diterima — 
+2221	Pilih tombol untuk membuka pembayaran.
+2222	Pembayarannya tidak boleh melebihi hutangnya
+2223	Edit dokumen pembayaran
+2224	Pembayaran dicatat
+2225	Terima pembayaran
+2226	Halaman pembayaran tidak dapat dibuka.
+2227	Pembayaran dan sampai
+2228	Metode pembayaran
+2229	Ambil pembayarannya
+2230	Ambil pembayaran di kasir sampai sekarang; tagihannya ditutup.
+2231	Mengembalikan pembayaran kepada pelanggan
+2232	Pilih pembayaran
+2233	Periksa pembayaran
+2234	Pembayaran
+2235	Pembayaran tidak dapat dimuat
+2236	Bandingkan pembayaran
+2237	Daftar pembayaran tunggal
+2238	Cek pembayaran
+2239	Lihat pembayaran
+2240	Ukuran (
+2241	Satuan ukuran
+2242	Pilihan ukuran
+2243	Ukurannya tidak digabungkan
+2244	Gabungkan ukuran
+2245	Masukkan ukuran dan harga yang valid. Ukuran tidak boleh diulang.
+2246	Pertama tambahkan produk ke menu POS.
+2247	Pertama ketik nama printer
+2248	Pratinjau gagal
+2249	Pratinjau menunjukkan pengaturan yang dipilih. Cetak struk tes pada printer fisik secara terpisah.
+2250	Pratinjau gagal
+2251	Pratinjau menunjukkan pengaturan yang dipilih. Cetak struk tes pada printer fisik secara terpisah.
+2252	Juga menutup order yang bukan miliknya
+2253	CSV Umum
+2254	Saldo keseluruhan
+2255	Jumlah stok
+2256	Masukkan alamatnya
+2257	Produk
+2258	Produk / kode batang
+2259	Nama Produk
+2260	Cari produk
+2261	Produk tidak ditemukan
+2262	Produk secara terpisah: 
+2263	Produk: 
+2264	Tambahkan di atas
+2266	Metode
+2267	Foto sampul
+2268	URL sampul (opsional)
+2269	Rabu
+2270	Selasa
+2271	jumlah pembayaran
+2272	misalnya Sampai, Dapur, Kebab, Bar
+2273	produk
+2274	PEMBUKAAN
+2275	Menyewa
+2276	Izinkan (Administrator)
+2277	Impor selesai: 
+2278	Pengimporan…
+2279	Impor
+2280	Saldo awal (₼)
+2281	Ditolak
+2282	Alasan penolakan
+2283	Cadangkan sekarang
+2284	Dibayar sekarang (₼) — semua akan terhutang jika kosong
+2285	Tidak ada internet. Asisten hanya bekerja online. Pesannya tidak terkirim.
+2286	Tidak ada internet. Keluhan tidak terkirim.
+2287	Limbah
+2288	Limbah/rusak
+2289	Produksi
+2290	Bagian panas
+2291	Penggunaan aktif
+2292	Hak penggunaan
+2293	Akses dikonfirmasi.
+2294	Pengguna
+2295	Kehilangan
+2296	Kerugian (penghitungan, koreksi)
+2297	Kerugian
+2298	Nilai kerugian: 
+2299	Ekspor
+2300	Izinkan (Administrator)
+2301	Pindah ke dalam
+2302	Pindah ke
+2303	Minum
+2304	Minuman / Air
+2305	Buka dan tutup hari kerja
+2306	Jadwal kerja
+2307	Ruang kerja
+2308	Sejarah operasi
+2309	Bisnis
+2310	Tidak ada bisnis yang ditugaskan
+2311	Manajemen bisnis
+2312	Bekerja
+2313	Rekening karyawan, penugasan lokasi dan pembayaran gaji.
+2314	Daftar karyawan
+2315	Membuat dan menonaktifkan karyawan
+2316	Tidak ada karyawan — buat karyawan di tab Daftar karyawan.
+2317	Karyawan: 
+2318	Bagian karyawan
+2319	Karyawan, izin dan gaji
+2320	Kelola karyawan
+2321	Gaji bulanan, uang muka dan potongan makan.
+2322	Jam masuk dan keluar
+2323	Keluhan tidak terkirim: 
+2324	kue kering
+2325	Lebar huruf
+2326	Tinggi huruf
+2327	Cabang
+2328	Beralih antar cabang
+2329	Tidak ada cabang
+2330	Kelola cabang dari jarak jauh
+2331	Tidak ada printer jaringan yang ditemukan.
+2332	Temukan Xprinter di jaringan
+2333	Perbarui POS Restoran untuk mencari printer di jaringan.
+2334	Gambar harus lebih kecil dari 8 MB.
+2335	Katalog gambar
+2336	Gambar tidak dapat dibaca
+2337	Gambar tidak dapat dibaca.
+2338	Gambar — URL HTTPS
+2339	Kartu foto
+2340	Hapus gambar
+2341	Gambarnya sebagian besar berwarna hitam. Pilih latar belakang putih atau transparan.
+2342	Dimensi gambar terlalu besar.
+2343	Ketentuan
+2344	Kunci pribadi
+2345	Sabtu
+2346	Secara manual
+2347	Ketik itu
+2348	Kontak person
+2349	Penghasilan tambahan
+2350	Biaya tambahan — 
+2351	Perintah telah dikirim, tetapi pengaturan baru tidak dikonfirmasi. Periksa printer dan jaringan, lalu cari lagi.
+2352	Operasi
+2353	Sejarah operasi
+2354	Operasinya memakan waktu terlalu lama. Tidak ada operasi baru yang dikirim.
+2355	Masukkan setidaknya satu item dan kuantitas
+2356	Setidaknya diperlukan satu baris
+2357	Pilih setidaknya satu tujuan pencetakan
+2358	Penjual terbaik
+2359	Penjual terbaik
+2360	Utama
+2361	Sebelum
+2362	Pertama ambil pembayaran di terminal bank. Masukkan 12 digit RRN dari slip.
+2363	Aktifkan dulu kasir di komputer ini.
+2364	Pertama tambahkan produknya
+2365	Ketikkan nama printer terlebih dahulu
+2366	Pertama tambahkan pemasok
+2367	Faktur sebelumnya
+2368	Saldo sebelumnya
+2369	Harga sebelumnya
+2370	Permintaan sebelumnya tidak selesai. Pesan Anda disimpan. Jika Anda melakukan perubahan, periksa hasilnya di bagian yang relevan; operasi tidak akan dicoba lagi secara otomatis.
+2371	Mengganti
+2372	buah
+2374	— Tidak ada kategori —
+2375	← Daftar
+2376	★ Saran
+2378	🛵 Berikan kepada kurir
+2379	32.00 ₼
+2380	32.00
+2381	info
+2382	kesuksesan
+2383	{ps0}: {ps1}
+2384	bahaya
+2385	peringatan
+2386	Alasan wajib diisi
+2387	Gudang
+2388	Barang-barang
+2389	Mitra
+2390	Pengantaran
+2391	Disalin ke flashdisk: 
+2392	Muat dari file (flashdisk)
+2393	File yang disalin ke flash drive tidak dienkripsi — jaga keamanan drive. Basis data saat ini disisihkan sebelum dimuat.
+2394	Salin ke flashdisk
+2395	Dipindahkan
+2396	Ketikkan namanya
+2397	 : subkategori baru
+2398	Batal
+2399	+ Subkategori
+2400	+ Tambah dari stok
+2401	+ Buat menu
+2402	Pilih semua
+2403	 dipilih
+2404	Hapus yang dipilih
+2405	Pindahkan yang dipilih →
+2406	Pindahkan yang dipilih
+2407	Pilih
+2408	Menu
+2409	Isi menu
+2410	Peran dihapus
+2411	{ps0}{ps1}
+2412	Kelola tim, peran, dan izin akses Anda.
+2413	Penyesuaian
+2414	Tabel {ps0}
+2415	{ps0} · {ps1}
+2416	Lisensi aktif
+2417	Kode PIN
+2418	Tidak ada pesanan terbuka
+2419	Berapa banyak yang harus dibatalkan? 1–
+2420	Antara 1 dan 
+2421	alasan
+2422	Harga baru (₼) · 
+2423	Masukkan harga yang valid
+2424	Alasan perubahan harga
+2425	Pesanan aktif
+2426	Pesanan aktif
+2427	terkirim
+2428	terkirim
+2429	baru
+2430	baru
+2431	baru — belum dikirim
+2432	baru — belum dikirim
+2433	Biaya 
+2434	Kurang satu
+2435	Satu lagi
+2436	Ubah harga pada tagihan ini
+2437	Harga
+2438	Hapus yang baru
+2439	Hapus yang baru
+2440	misalnya tanpa bumbu, tambahan mayo
+2441	Akun sedang disiapkan...
+2442	 · Mintalah pelanggan membaca kode ini melalui telepon.
+2443	Anda dapat membayar semuanya, berbagi, atau memilih makanan. Perubahan akun dikunci saat QR terbuka. Menutup jendela ini tidak menghentikan pembayaran QR.
+2444	Salin tautan
+2445	Coba lagi
+2446	Akun Epoint disimpan
+2447	Tamu membaca kode QR di meja dengan telepon dan membayar tagihan di situs dengan kartu bank. Tidak perlu mengunduh perangkat lunak. Uangnya langsung masuk ke rekening Epoint restoran.
+2448	Pembayaran QR belum dibuka di server Possystem. Anda dapat menyimpan kuncinya sekarang; itu akan berfungsi segera setelah dibuka.
+2449	Tahan
+2450	Pindahkan
+2451	Kunci pribadi disimpan terenkripsi hanya di server dan tidak pernah ditampilkan lagi di kasir atau di layar. Pembayaran QR masih ditutup di restoran dengan mesin kasir fiskal SUNMI yang aktif.
+2452	Kasir mengubah totalnya
+2453	Total baru (₼) · sekarang 
+2454	Total baru (₼) · sekarang 
+2455	Masukkan jumlah yang valid
+2456	Jumlah yang berubah: 
+2457	Printer tidak terhubung. Tanda terima diantrekan dan dicetak ketika printer kembali.
+2458	Mitra
+2459	Ubah total akhir
+2460	Menukar
+2461	JSON
+2462	papan klip
+2463	Layanan QR tidak tersedia
+2464	Gambar sampul yang sudah jadi
+2465	Atau pilih gambar yang sudah jadi (opsional)
+2466	Pilih gambar PNG, JPEG atau WebP.
+2467	Gambar harus lebih kecil dari 8 MB.
+2468	Gambar tidak dapat dibaca.
+2469	Dimensi gambar terlalu besar.
+2470	Pilih gambar yang lebih kecil.
+2471	Menu QR diterbitkan
+2472	Menu QR diterbitkan
+2473	Menu QR diperbarui
+2474	Unggah gambar
+2475	Unggah gambar
+2476	Hapus gambar
+2477	Pesanan QR dan 3D
+2478	Para tamu memindai kode meja mereka; kasir mengkonfirmasi setiap pesanan.
+2479	Para tamu memindai kode meja mereka; kasir mengkonfirmasi setiap pesanan.
+2480	Diterbitkan
+2481	Luring
+2482	Kelola model 3D di situs web
+2483	Kelola model 3D di situs web
+2484	Segarkan menu POS
+2485	Harap tunggu…
+2486	Menu publikasikan
+2487	Nonaktifkan pemesanan
+2488	Nama restoran
+2489	Deskripsi singkat
+2490	URL Logo (opsional)
+2491	URL sampul (opsional)
+2492	Logo restoran
+2493	Logo restoran
+2494	Foto sampul
+2495	Pilih logo dan sampul dari komputer Anda. Tanpa penutup halaman tamu terbuka dengan nama restoran, logo dan warna; Anda juga dapat memilih salah satu gambar yang sudah jadi. Publikasikan menu untuk menyimpan perubahan.
+2496	Pilih logo dan sampul dari komputer Anda. Tanpa penutup halaman tamu terbuka dengan nama restoran, logo dan warna; Anda juga dapat memilih salah satu gambar yang sudah jadi. Publikasikan menu untuk menyimpan perubahan.
+2497	Warna
+2498	biru
+2499	Biru
+2500	Biru
+2501	hijau
+2502	Hijau
+2503	merah anggur
+2504	merah anggur
+2505	merah anggur
+2506	amber
+2507	Amber
+2508	Amber
+2509	Tata Letak
+2510	Kartu foto
+2511	Daftar ringkas
+2512	Harga, kategori dan pilihan berasal dari menu POS. Publikasikan ulang setelah perubahan. Kasir utama dan internet harus tetap tersedia untuk pesanan baru.
+2513	Harga, kategori dan pilihan berasal dari menu POS. Publikasikan ulang setelah perubahan. Kasir utama dan internet harus tetap tersedia untuk pesanan baru.
+2514	Pertama tambahkan produk ke menu POS.
+2515	Pertama tambahkan produk ke menu POS.
+2516	Pertama buat area dan tabel.
+2517	Pertama buat area dan tabel.
+2518	Temukan produk
+2519	Keterangan
+2520	Gambar — URL HTTPS
+2521	Kode QR tabel
+2522	Konfirmasikan: kode lama akan berhenti berfungsi
+2523	Ganti kode QR
+2524	Unduh kartu yang dapat dicetak
+2525	Buka file HTML di browser dan pilih Cetak / PDF. Tempatkan setiap kartu pada meja yang cocok.
+2526	Buka file HTML di browser dan pilih Cetak / PDF. Tempatkan setiap kartu pada meja yang cocok.
+2527	Buka menunya
+2528	Buka menunya
+2529	Pesanan QR baru: 
+2530	Pesanan ditambahkan ke tagihan. Ingatlah untuk mengirimkannya ke dapur.
+2531	Pesanan QR
+2532	Tutup
+2533	Menyegarkan
+2534	Belum ada pesanan QR.
+2535	Belum ada pesanan QR.
+2536	Item: 
+2537	Item: 
+2538	Terima dan buka tagihan
+2539	Terima dan buka tagihan
+2540	Alasan penolakan
+2541	Menolak
+2542	Menolak
+2543	Ditolak
+2544	Menu, kode meja, dan model 3D
+2545	Integrasi
+2546	E-kasir dan bonus
+2547	Restoran
+2548	Akun dan detail
+2549	Bahasa & layar
+2550	Bahasa aplikasi, layar, dan sentuh
+2551	Sambungkan perangkat
+2552	Dicetak
+2553	Logo, QR, dan kertas
+2554	Pembaruan
+2555	Periksa dan pasang versi baru
+2556	Sistem
+2557	Log dan layanan POS
+2558	Cadangan
+2559	Zona berbahaya
+2560	Tindakan gagal
+2561	Disimpan, tetapi daftar tidak dapat dimuat ulang
+2562	Kesalahan koneksi
+2563	Data stok tidak dapat dimuat
+2564	Terjual habis
+2565	Periksa jumlah. Pemborosan tidak boleh melebihi stok.
+2566	Isi alasan
+2567	Draf
+2568	Saldo negatif: 
+2569	Tidak ada hasil yang ditemukan.
+2570	bagian
+2571	Tidak ada resep
+2572	Tidak ada izin mengedit resep
+2573	Baris baru perlu nama, jumlah, dan harga
+2574	Tidak ada izin membuat item stok
+2575	Item dibuat tetapi id tidak ada
+2576	Buat resep
+2577	Pembelian baru
+2578	Isi produk, jumlah, dan harga yang valid di setiap baris
+2579	Pemasok baru
+2580	Nama wajib diisi
+2581	Isi jumlah positif yang valid
+2582	— Kasir tidak dipilih —
+2583	: tersisa 
+2584	tidak lebih dari
+2585	 · tersisa 
+2586	Memuat…
+2587	Pilih pemasok…
+2588	Semua barang
+2589	★ Penawaran: harga dan waktu pengiriman yang paling menguntungkan (setiap hari menunggu dihitung 2% lebih banyak). Pemasok yang "dipilih" selalu lebih unggul.
+2590	Bulan ini
+2591	 batch telah kedaluwarsa — tidak digunakan lagi, harus dibuang (
+2592	Lihat kumpulan →
+2593	Tersedia
+2594	Sedang ditinjau
+2595	Kulkas, freezer, rak, dan zona — pesta ditempatkan di dalamnya.
+2596	Rp-
+2597	Ketika saldo + on-track dikurangi menjadi minimum, sistem membuat draft pembelian ke pemasok yang diusulkan (sampai target, setidaknya sampai pesanan optimal). Jika draf tidak disetujui di Pembelian → Draf, pesanan tidak akan diproses.
+2598	Nilainya berdasarkan biaya yang dikeluarkan pihak sendiri, dalam hal tidak ada pihak, dengan cara yang dipilih (
+2599	) dihitung.
+2600	kg
+2601	liter
+2602	wadah
+2603	Pilih stok produk…
+2604	Kuantitas
+2605	— Pemasok baru —
+2606	Memilih…
+2607	 · utang 
+2608	Gudang utama
+2609	 dapat dikembalikan
+2610	Draf
+2611	Retur
+2612	Harga pemasok
+2613	Laporan
+2614	Semua pemasok
+2615	Semua objek
+2616	Faktur 
+2617	Biaya tambahan: 
+2618	 — akun · hutang 
+2619	Hapus lokasi ini? Riwayat tetap disimpan. Pindahkan dulu kasir dan stok yang terhubung.
+2620	Dihapus
+2621	 objek · ikat brankas ke objek di bagian Vaults
+2622	 sampai
+2623	Hari ini: uang tunai 
+2624	 · kartu 
+2625	Box office belum ditutup
+2626	Perbaiki itu
+2627	Hapus
+2628	Buka kasir
+2629	Belum ada objek. Buat cabang dengan "+ Objek baru" (misalnya Cabang 1, Narimanov).
+2630	Tulis saldo awal dengan benar
+2631	Periksa akun dan jumlahnya.
+2632	Hapus kasir? Tutup dulu shift-nya dan pindahkan saldonya. Riwayat tetap disimpan.
+2633	Tempat penjualan tidak terhubung ke kasir: 
+2634	Tanpa lokasi
+2635	Edit lokasi
+2636	Hapus lokasi? Pindahkan dulu kasir dan stok yang terhubung. Riwayat tetap disimpan.
+2637	Hapus lokasi
+2638	 — pergerakan (selain penjualan)
+2639	Tulis diskon dengan benar
+2640	: kuantitas dan harga harus benar
+2641	Kartu
+2642	Tunai
+2643	Hutang kita 
+2644	Maju 
+2645	 — hesab · 
+2646	hutang kita 
+2647	utang 
+2648	Bulan: 
+2649	Dibayar
+2650	Jumlah biaya
+2651	 biaya
+2652	Kategori
+2653	Semua kasir
+2654	Semua jenis
+2655	Utang 
+2656	Reservasi baru
+2657	Pengantaran baru
+2658	+ Pesanan baru
+2659	 dalam perjalanan · 
+2660	 utang
+2661	Semua kurir
+2662	Semua cabang
+2663	 atas)
+2664	Dibayar (
+2665	Membuka (
+2666	{ps0}: Baris {ps1} disimpan
+2667	 baru, 
+2668	Garis 
+2669	Semua gudang
+2670	TAMBAH 
+2671	 terjual
+2672	Terhubung ke menu
+2673	Hubungkan ke menu
+2674	 barang · pembelian 
+2675	 · penjualan 
+2676	 · Pendapatan yang diharapkan 
+2677	 · keuntungan dari penjualan 
+2678	Menampilkan 1500 baris pertama — dipersempit berdasarkan pencarian.
+2679	Lokasi
+2680	Lokasi
+2681	Lokasi tidak ditetapkan
+2682	Till tidak ditautkan ke cabang
+2683	Till tidak ditautkan ke cabang
+2684	Pilih tanggal
+2685	Edit dokumen pembayaran
+2686	Jumlah (₼)
+2687	Tanggal dan waktu
+2688	Alasan
+2689	Catatan
+2690	Sampai / perbendaharaan
+2691	Koreksi ini memperbarui hutang dan uang tunai bersama-sama dan menyimpan transaksi sebelumnya dalam log audit.
+2692	Koreksi ini memperbarui hutang dan uang tunai bersama-sama dan menyimpan transaksi sebelumnya dalam log audit.
+2693	Simpan koreksi
+2694	Simpan koreksi
+2695	Dokumen / nama / catatan
+2696	Semua pembayaran
+2697	Semua pembayaran
+2698	Dokumen
+2699	Tanggal
+2700	Nama/alasan
+2701	Jumlah
+2702	Tidak ada dokumen pada periode ini
+2703	Tidak ada dokumen pada periode ini
+2704	Pembayaran
+2705	Staf, gaji dan akses gudang
+2706	Rekening staf dan kartu penggajian saling terhubung. Manajer melihat semua gudang; staf gudang hanya melihat gudang yang ditugaskan.
+2707	Rekening staf dan kartu penggajian saling terhubung. Manajer melihat semua gudang; staf gudang hanya melihat gudang yang ditugaskan.
+2708	Staf
+2709	Gaji
+2710	Gudang
+2711	Gudang
+2712	Gabungkan dengan karyawan gudang yang ada
+2713	Gaji bulanan (₼)
+2714	Tidak ada cabang
+2715	Masukkan gaji yang valid
+2716	Simpan
+2717	Kelola cabang jarak jauh
+2718	Gudang cabang dan kasir
+2719	Perangkat POS di bawah pemilik yang sama berbagi snapshot secara otomatis saat online. Setiap cabang menunjukkan pembaruan terakhirnya.
+2720	Perangkat POS di bawah pemilik yang sama berbagi snapshot secara otomatis saat online. Setiap cabang menunjukkan pembaruan terakhirnya.
+2721	Produk / kode batang
+2722	Produk / kode batang
+2723	Belum ada yang lain yang diunggah. Perangkat POS cabang harus terbuka dan terhubung dengan pemilik yang sama.
+2724	Belum ada yang lain yang diunggah. Perangkat POS cabang harus terbuka dan terhubung dengan pemilik yang sama.
+2725	Terakhir diperbarui: 
+2726	Sampai
+2727	Sampai
+2728	Keseimbangan
+2729	Keseimbangan
+2730	Tidak sampai data
+2731	Gudang
+2732	Mal
+2733	Produk
+2734	Saham
+2735	Saham
+2736	Tidak ada produk yang ditemukan
+2737	Penjualan terkini
+2738	Penjualan
+2739	Meja/cabang
+2740	Meja/cabang
+2741	Tidak ada penjualan hari ini
+2742	Tidak ada penjualan hari ini
+2743	Detail
+2744	Faktur pengiriman #
+2745	Pelanggan
+2746	Alamat / telepon
+2747	Alamat / telepon
+2748	Kurir
+2749	Kurir
+2750	Jumlah
+2751	Total: 
+2752	Total: 
+2753	Biaya pengiriman: 
+2754	Biaya pengiriman: 
+2755	Cetak faktur
+2756	Cetak faktur
+2757	Sunting pengiriman
+2758	Detail penjualan / edit
+2759	Menu restoran
+2760	Kategori
+2761	Penetapan biaya resep
+2762	Lokasi
+2763	Akun kas
+2764	Karyawan
+2765	Dokumen pembayaran
+2766	Penghasilan
+2767	Bagian ini tidak dapat dibuka
+2768	Coba lagi atau kembali ke manajemen. Jika berlanjut, kirim log Diagnostik ke dukungan.
+2769	Coba lagi
+2770	Kembali ke manajemen
+2771	Retur
+2772	Manajemen harian
+2773	Menu, tim, dan pekerjaan harian
+2774	Stok & pembelian
+2775	Produk, pembelian, dan mitra
+2776	Layanan tamu
+2777	Semuanya untuk tamu Anda
+2778	Keuangan & laporan
+2779	Pendapatan, pembayaran, dan pengawasan
+2780	Perangkat, keamanan, dan preferensi
+2781	MANAJEMEN
+2782	Jalankan restoran Anda dengan mudah
+2783	Setiap bagian yang Anda perlukan hanya sekali sentuh.
+2784	Cari bagian…
+2785	Cari bagian
+2786	Hapus pencarian
+2787	Bagian manajemen
+2788	BAGIAN
+2789	HASIL PENCARIAN
+2790	BAGIAN TERPILIH
+2791	Hasil pencarian
+2792	Bagian {ps0} ditemukan
+2793	Bagian {ps0} ditemukan
+2794	Bagian tidak ditemukan
+2795	Coba istilah pencarian lain.
+2796	Memuat data…
+2797	Penetapan biaya resep
+2798	Pengeluaran
+2799	Penghasilan
+2800	Ekspor
+2801	Periksa pengaturan cetak
+2802	Kertas harus 40–120 mm; periksa DPI dan kolom
+2803	Lebar cetak dan kolom tidak muat di kertas
+2804	Ukuran kertas
+2805	Pengaturan printer
+2806	 mm
+2807	Ukuran khusus
+2808	Ukuran khusus (mm)
+2809	Lebar kertas
+2810	DPI
+2811	Lebar cetak (titik)
+2812	0 = otomatis. Lihat spesifikasi printer untuk lebar cetak dan DPI yang tepat.
+2813	Pratinjau struk
+2814	Contoh pesanan · pratinjau jelas
+2815	Skala pratinjau
+2816	Skala layar
+2817	Struk yang akan dicetak
+2818	kolom
+2819	titik
+2820	Dapur
+2821	Tanda terima tes tidak dapat dikirim. Periksa koneksi dan coba printer berikutnya.
+2822	Logo terlalu besar
+2823	Gambarnya sebagian besar berwarna hitam. Pilih latar belakang putih atau transparan.
+2824	Logo tidak dapat disimpan
+2825	Logo disimpan
+2826	Gambar tidak dapat dibaca
+2827	Pratinjau gagal
+2828	Tautan QR tidak dapat disimpan
+2829	Pengaturan tanda terima disimpan
+2830	Pembaruan berfungsi di aplikasi yang diinstal.
+2831	Penyiapan printer
+2832	1. Pilih tempat printer dipakai, lalu cari
+2833	Printer virtual — tidak ada keluaran kertas
+2834	Tidak ada printer dipilih
+2835	Ubah
+2836	Cari printer
+2837	Mencari…
+2838	Cari lagi
+2839	Pengaturan struk
+2840	Logo, QR, kepala, dan tata letak kertas
+2841	Layanan aplikasi
+2842	Buka log atau mulai ulang layanan POS bila perlu.
+2843	Halaman pengujian tidak terkirim: 
+2844	Setiap perangkat telah dicoba. Jika printer ada di jaringan, ketikkan alamatnya.
+2845	Ketikkan nama printer terlebih dahulu
+2846	Tidak ditemukan pencetak USB.
+2847	Tidak ada printer jaringan yang ditemukan.
+2848	Tidak ada pencetak yang ditemukan. Colokkan kabel dan cari lagi USB atau LAN, atau ketik alamatnya.
+2849	Pilih nama dan alamat printer
+2850	Pilih setidaknya satu tujuan pencetakan
+2851	 tujuan printer dan pencetakan disimpan
+2852	Hapus "{ps0}"?
+2853	Hapus "{ps0}"?
+2854	Dapur — semua hidangan
+2855	Dapur — hidangan pilihan
+2856	Tidak ada tujuan pencetakan yang ditetapkan
+2857	 pencetak
+2858	 pencetak
+2859	Nama pencetak
+2860	misalnya Sampai, Dapur, Panggangan, Bar
+2861	Cari
+2862	Gunakan printer yang disimpan
+2863	Pilih pencetak
+2864	Pilih pencetak
+2865	Oke - ini dia 
+2866	Oke - ini dia 
+2867	 pencetak
+2868	Cari USB lagi
+2869	Cari LAN lagi
+2870	Ketik itu
+2871	Halaman pengujian telah dikirim ke perangkat ini. 
+2872	Halaman pengujian telah dikirim ke perangkat ini. 
+2873	 printer mencetaknya?
+2874	 printer mencetaknya?
+2875	Tidak — coba yang berikutnya
+2876	Alamat pencetak
+2877	Alamat pencetak
+2878	Printer jaringan: tcp:IP:9100 · Antrian Windows: ketik namanya
+2879	Halaman pengujian terkirim
+2880	Tes cetak
+2881	Tanda terima mana yang harus dicetak oleh perangkat ini? Pilih lebih dari satu jika diperlukan.
+2882	Tanda terima mana yang harus dicetak oleh perangkat ini? Pilih lebih dari satu jika diperlukan.
+2883	Perutean tiket dapur
+2884	Semua hidangan — dapur utama
+2885	Hidangan pilihan — panggangan, bar, dll.
+2886	Buka hidangan di Menu dan pilih printer ini. Hingga resi dapat menggunakan perangkat yang sama ini.
+2887	Buka hidangan di Menu dan pilih printer ini. Hingga resi dapat menggunakan perangkat yang sama ini.
+2888	Hidangan dicetak di sini
+2889	Pilih Till dan hidangan yang dipilih, lalu centang Döner. Pelanggan dan tiket persiapan menggunakan perangkat yang sama, secara terpisah.
+2890	Temukan hidangan
+2891	Kembali
+2892	Ganti pencetak
+2893	Ganti pencetak
+2894	pencetak baru
+2895	pencetak baru
+2896	Memuat printer yang disimpan…
+2897	Printer
+2898	Ketikkan nama pencetak dan tekan Cari.
+2899	Ketikkan nama pencetak dan tekan Cari.
+2900	+ Tambahkan pencetak
+2901	{ps0}. {ps1}
+2902	Pengecekan tidak selesai.
+2903	Akses dikonfirmasi.
+2904	POS Restoran belum ditetapkan ke akun ini.
+2905	Server tidak dapat mengonfirmasi akses. Periksa koneksinya.
+2906	Dicentang: belum ada pembayaran aktif atau pemberian akses gratis.
+2907	Halaman pembayaran terbuka di browser Anda. Periksa lagi di sini setelah membayar.
+2908	Halaman pembayaran terbuka di browser Anda. Periksa lagi di sini setelah membayar.
+2909	Memeriksa langganan…
+2910	Memeriksa langganan…
+2911	POS restoran
+2912	Akses dikonfirmasi
+2913	Akses dikonfirmasi
+2914	POS ini tidak ditugaskan ke akun Anda
+2915	Bayar untuk melanjutkan
+2916	Masuk lagi untuk mengambil lisensi akses Anda.
+2917	Masuk lagi untuk mengambil lisensi akses Anda.
+2918	Administrator harus menetapkan POS Restoran. Membayar POS lain tidak membuka kunci POS ini.
+2919	Periksa koneksi Anda dan coba lagi.
+2920	Akses PIN memerlukan langganan aktif atau pemberian akses administrator.
+2921	bulan
+2922	bulan
+2923	Masuk lagi
+2924	Masuk lagi
+2925	Pembukaan…
+2926	Bayar di situs web
+2927	Memeriksa…
+2928	Periksa pembayaran
+2929	Keluar dari akun
+2930	Windows Firewall memblokir balasan printer. Tekan “Izinkan (Administrator)” dan jawab “Ya” untuk Windows.
+2931	Windows Firewall memblokir balasan printer. Tekan “Izinkan (Administrator)” dan jawab “Ya” untuk Windows.
+2932	Tidak ada Xprinter yang ditemukan. Periksa apakah kabel Ethernet-nya terhubung ke router komputer ini.
+2933	Xprinter — IP dan gerbang
+2934	Pilih Ethernet Xprinter berdasarkan alamat MAC. Pengaturan jaringan komputer tetap tidak berubah.
+2935	Pilih Ethernet Xprinter berdasarkan alamat MAC. Pengaturan jaringan komputer tetap tidak berubah.
+2936	Temukan Xprinter di jaringan
+2937	Izinkan (Administrator)
+2938	Printer — MAC / IP saat ini
+2939	Printer — MAC / IP saat ini
+2940	 · aku 
+2941	 · DHCP
+2942	Printer tidak ada di jaringan komputer ini: printer 
+2943	Printer tidak ada di jaringan komputer ini: printer 
+2944	 (gw 
+2945	komputer 
+2946	Cocokkan jaringan komputer ini
+2947	Alamat IP baru
+2948	Subnetmask
+2949	Gerbang bawaan
+2950	Setelah IP baru terverifikasi, update alamat printer POS dan cetak resi tes.
+2951	Setelah IP baru terverifikasi, update alamat printer POS dan cetak resi tes.
+2952	Printer restart, tunggu hingga 30 detik…
+2953	Konfirmasi: koneksi printer akan berubah
+2954	Terapkan IP statis dan gateway
+2955	Printer melaporkan dan mengonfirmasi IP, mask, dan gateway baru.
+2956	Perintah telah dikirim, tetapi pengaturan baru tidak dikonfirmasi. Periksa printer dan jaringan, lalu cari lagi.
+2957	Akses ditolak
+2958	Beralih cabang
+2959	Manajemen lokasi
+2960	Memeriksa status checkout untuk penjualan.
+2961	item
+2962	Kategori
+2963	Subkategori
+2964	Subkategori
+2965	Memiliki subkategori
+2966	Memiliki subkategori
+2967	Pindah ke
+2968	— Tingkat atas —
+2969	— Tingkat atas —
+2970	Menunya disimpan
+2971	Buat menu
+2972	Buat menu
+2973	Nama menu
+2974	Harga (₼)
+2975	Harga menunya
+2976	Atur menu (otomatis)
+2977	Atur menu (otomatis)
+2978	Kategori menu
+2979	Tambahkan produk
+2980	Nama Produk
+2981	Cari produk
+2982	kuantitas
+2983	kuantitas
+2984	menghapus
+2985	menghapus
+2986	Produk secara terpisah: 
+2987	Produk secara terpisah: 
+2988	Disimpan
+2989	Sunting: 
+2990	Nama
+2991	PIN baru (4 digit, kosongkan saja)
+2992	 · Draf
+2993	Anda tidak berwenang untuk bagian Staf.
+2994	Kelola akun login, penugasan fasilitas, dan gaji dari sini.
+2995	Salinannya telah diunduh ke komputer ini. Pulihkan di Admin → Cadangan.
+2996	Salinan terakhir yang berhasil: 
+2997	Kode kesalahan: 
+2998	Semua database POS dan gambar produk. Setiap 6 jam saat aplikasi dibuka dan terhubung ke Internet, di penghujung hari, dan saat aplikasi ditutup. Hanya salinan terakhir dari setiap kasus yang disimpan di server. Di komputer baru: aktifkan brankas, lalu «Pulihkan dari cloud».
+2999	Tidak ada salinan di server untuk akun ini.
+3000	Pemulihan akan menggantikan semua data di komputer ini dengan salinan yang dipilih. Pertama salinan cadangan diambil, PIN admin diminta. Lisensi untuk komputer ini tidak berubah.
+3001	cm
+3002	Penggunaan uji coba gratis
+3003	Kedaluwarsa: 
+3004	draf
+3005	draf
+3006	ditahan
+3007	membuka
+3008	dikirim ke dapur
+3009	mempersiapkan
+3010	siap
+3011	dilayani
+3012	dilayani
+3013	dibayar
+3014	tertutup
+3015	dibatalkan
+3016	Menu & stok
+3017	Produk, resep, dan stok
+3018	Berdagang
+3019	Pembelian dan penjualan
+3020	Keuangan
+3021	Kas, dokumen, dan laporan
+3022	Orang & layanan
+3023	Staf, meja, dan pengiriman
+3024	Pengaturan
+3025	Restoran, printer, dan perangkat
+3026	Sambungkan printer dan pilih tugasnya
+3027	Logo struk, kertas, dan QR
+3028	Layar dan bahasa
+3029	Ubah layar dan bahasa
+3030	Menu dan kode meja
+3031	Akun dan data restoran
+3032	Manajemen
+3033	Belum ada bagian yang ditetapkan untuk akun ini.
+3034	Pekerjaan harian dan pengaturan aplikasi
+3035	Coba: resep, printer…
+3036	Izin akses diperlukan
+3037	Tidak ada bagian yang cocok. Coba kata lain.
+3038	Tabel
+3039	Status tabel
+3040	Meja kosong
+3041	Kosong
+3042	Tagihan terbuka
+3043	Aktif
+3044	Tagihan dicetak
+3045	Bagian pengaturan
+3046	Perbarui kontrol
+3047	Versi terpasang
+3048	ay
+3049	Mengunduh pembaruan
+3050	Aplikasi akan dimulai ulang selama instalasi.
+3051	‹ Manajemen
+3052	Bagian
+3053	Layar pembayaran tidak bisa dibuka
+3054	Hari ini masuk/keluar
+3055	Jumlah penerimaan
+3056	Penerimaan kartu hari ini
+3057	Penerimaan penjualan hari ini
+3058	Total penerimaan kartu
+3059	Total penerimaan penjualan
+3060	Belum ada akun. Buat kasir, bank, atau brankas dengan “Akun baru”.
+3061	Buka transfer
+3062	Pergerakan uang
+3063	Saldo saat ini
+3064	Tindakan lain
+3065	Shift · X/Z
+3066	Setoran - masukkan uang
+3067	Pengeluaran - ambil uang
+3068	Edit
+3069	Transfer antar rekening
+3070	Dari
+3071	Pilih akun
+3072	Ke
+3073	Tidak ada akun aktif lainnya. Buat akun di akun Tunai. Saldo Anda dipertahankan.
+3074	Saldo tersedia
+3075	Pindahkan semuanya
+3076	Jumlahnya melebihi saldo saat ini.
+3077	Transfer menggunakan saldo saat ini. Resi penjualan bukan merupakan sisa dana atau keuntungan.
+3078	Mentransfer…
+3079	Transfer
+3080	Penolakan
+3081	Saldo awal
+3082	Penerimaan penjualan
+3083	Pengembalian dana
+3084	Pembayaran pemasok
+3085	Pembayaran utang
+3086	Biaya
+3087	Uang masuk
+3088	Uang keluar
+3089	Koreksi dokumen
+3090	pergerakan uang
+3091	Penjualan, pengembalian, transfer, gaji, dan uang masuk-keluar lainnya.
+3092	Cari catatan, jenis, atau karyawan
+3093	Pembukaan periode
+3094	Struk
+3095	KELUAR
+3096	Penutupan periode
+3097	Total mencakup semua pergerakan dalam periode yang dipilih. Pencarian memfilter daftar saja.
+3098	Versi POS lama ini menghilangkan penjualan. Perbarui untuk melihat semua gerakan.
+3099	Menampilkan 5.000 gerakan pertama. Pilih rentang tanggal yang lebih pendek.
+3100	Jenis
+3101	Catatan / dokumen
+3102	Agen
+3103	Tidak ada pergerakan di periode ini
+3104	Uang kembalian pagi
+3105	Tunai dari pemilik
+3106	Lainnya
+3107	Setoran bank
+3108	Diberikan ke pemilik
+3109	Uang tunai yang dimasukkan di luar penjualan.
+3110	Uang tunai diambil, bukan biaya.
+3111	Pilih
+3112	Jumlah tersebut berada di atas saldo saat ini.
+3113	Menyimpan…
+3114	Perbarui POS Restoran untuk membuka file.
+3115	File tidak dapat dibuka.
+3116	Dukungan tidak dapat dibuka
+3117	Pesan tidak terkirim
+3118	Penyalinan gagal. Pilih teks dan tekan Ctrl+C.
+3119	Asisten
+3120	Tanyakan tentang inventaris, penjualan, dan uang tunai. Saya dapat memeriksa data yang Anda izinkan.
+3121	Tanyakan tentang inventaris, penjualan, dan uang tunai. Saya dapat memeriksa data yang Anda izinkan.
+3122	Disalin
+3123	Disalin
+3124	Salin percakapan
+3125	Salin percakapan
+3126	Hapus percakapan
+3127	Hapus percakapan
+3128	Jenis dukungan
+3129	Jenis dukungan
+3130	Agen
+3131	Balasan baru
+3132	Balasan baru
+3133	Tidak ada internet. Asisten hanya bekerja secara online; Anda dapat menulis lagi ketika sudah kembali.
+3134	Tidak ada internet. Asisten hanya bekerja secara online; Anda dapat menulis lagi ketika sudah kembali.
+3135	Hapus percakapan asisten yang disimpan di komputer ini?
+3136	Hapus percakapan asisten yang disimpan di komputer ini?
+3137	Memuat percakapan…
+3138	Memuat percakapan…
+3139	Halo! Apa yang bisa saya bantu?
+3140	Halo! Apa yang bisa saya bantu?
+3141	Tulis pesan Anda ke tim dukungan.
+3142	Tulis pesan Anda ke tim dukungan.
+3143	Apa yang ada di simpanan saya?
+3144	Penjualan hari ini
+3145	Berapa banyak uang yang ada di mesin kasir?
+3146	Anda
+3147	Agen pendukung
+3148	Agen pendukung
+3149	Pertanyaan ini dibacakan oleh AI (Groq)
+3150	Pertanyaan ini dibacakan oleh AI (Groq)
+3151	AI
+3152	PDF
+3153	 MB
+3154	 KB
+3155	Dokumen → Possistem → Köməkçi
+3156	Dokumen → Sistem Pos → Asisten
+3157	Terbuka
+3158	Tampilkan di folder
+3159	Tampilkan di folder
+3160	Simpan salinannya
+3161	Simpan salinannya
+3162	Lampiran
+3163	Lampiran
+3164	Laporkan jawaban ini sebagai salah
+3165	Laporkan jawaban ini sebagai salah
+3166	Dilaporkan ✓
+3167	Dilaporkan ✓
+3168	👎 Jawaban salah
+3169	👎 Jawaban salah
+3170	Salin pesan
+3171	Salin pesan
+3172	Menyalin
+3173	Menyalin
+3174	Berpikir, menyiapkan tanggapan
+3175	Berpikir, menyiapkan tanggapan
+3176	Pemikiran…
+3177	Pemikiran…
+3178	Mengirim…
+3179	Pesan
+3180	Pesan
+3181	Tulis pesan…
+3182	Tulis pesan…
+3183	Kirim
+3184	Pilih bahasa aplikasi Anda
+3185	Cari bahasa
+3186	Bahasa saat ini
+3187	Perubahan bahasa berlaku segera.
+3188	Nama produk dan data yang dimasukkan tidak berubah.
+3189	Tidak ada bahasa yang cocok.
+3190	Menampilkan
+3191	Penampilan, ukuran jendela dan sentuhan
+3192	Terpilih
+3193	Tidak dapat menyimpan bahasa. Silakan coba lagi.
+3194	Bahasa
+3195	Pilih bahasa aplikasi Anda
+3196	Cari bahasa
+3197	Bahasa saat ini
+3198	Perubahan bahasa berlaku segera.
+3199	Nama produk dan data yang dimasukkan tidak berubah.
+3200	Tidak ada bahasa yang cocok.
+3201	Menampilkan
+3202	Penampilan, ukuran jendela dan sentuhan
+3203	Terpilih
+3204	Tidak dapat menyimpan bahasa. Silakan coba lagi.
+3205	 ({ps0})
+3206	Masukkan kode pengembalian pada resi pelanggan.
+3207	R-ABC23XYZ
+3208	Menemukan
+3209	Kodenya ada pada baris "RETURN CODE" di bagian bawah cek. Ini tidak peka huruf besar-kecil dan tidak peduli dengan tanda hubung.
+3210	Pesanan
+3211	Meja
+3212	Kemasan
+3213	Periksa jumlah
+3214	Itu bisa dikembalikan
+3215	Pengembalian sebelumnya pada cek ini
+3216	Dari pembayaran mana untuk dikembalikan
+3217	Tersisa: 
+3218	Pilih produk yang salah
+3219	 dapat dikembalikan
+3220	Kembali
+3221	{ps0} · Anda tidak diperbolehkan melakukan ini
+3222	Dari katalog
+3223	Nama (AZ)
+3224	 (dapur utama)
+3225	Dapur (utama)
+3226	Nama (TR)
+3227	Nama (EN)
+3228	Stasiun
+3229	Batang
+3230	Kursus
+3231	Dari
+3232	 · {ps0}
+3233	uang tunai
+3234	kartu
+3235	Bagian ini tidak tersedia untuk akun Anda — mintalah izin peran.kelola kepada administrator Anda.
+3236	Pilih peran dan aktifkan atau nonaktifkan setiap otoritas. Perubahan ini berlaku pada login berikutnya setiap karyawan.
+3237	+ Peran baru
+3238	Administrator selalu memiliki otoritas penuh — ini adalah satu-satunya cara untuk membatalkan kesalahan yang terjadi pada layar ini.
+3239	Menyimpan…
+3240	Hapus peran
+3241	Telepon
+3242	pelayan
+3243	kasir
+3244	dapur
+3245	petugas toko
+3246	pengawas
+3247	manajer
+3248	kurir
+3249	Edit area
+3250	Setoran (₼)
+3251	Setoran ₼
+3252	 · setoran 
+3253	{ps0} ({ps1})
+3254	5 teratas
+3255	 bagian
+3256	PID
+3257	Ping…
+3258	Inti ping
+3259	perjalanan pulang pergi 
+3260	 MS
+3261	Elektron
+3262	Kromium
+3263	simpul
+3264	Mode
+3265	Log
+3266	Buka folder log
+3267	{ps0}× 
+3268	 · {ps0} mnt
+3269	Lisensi dicabut
+3270	XXXX-XXXX-XXXX
+3271	{ps0}/{ps1}
+3272	 · +{ps0}
+3273	memuat
+3274	staf
+3275	 —{ps0}
+3276	pin
+3277	makanan {ps0}
+3278	Biaya (resep)
+3279	Mitra: 
+3280	Pilih pasangan
+3281	1 porsi
+3282	porsi penuh
+3283	Kode QR pembayaran rekening meja
+3284	i000000001
+3285	 ·••{ps0}
+3286	Setoran meja
+3287	Pra-pembelian · 
+3288	Setoran (jumlah minimum): 
+3289	 · sisa deposit 
+3290	 ditambahkan ke akun
+3291	Setoran baru (₼)
+3292	Jika Anda menulis 0, deposit dihapus.
+3293	mitra
+3294	Pilih mitra di kanan bawah layar pemesanan.
+3295	HTML
+3296	Salin JSON
+3297	pratinjau tanda terima
+3298	Raster: 
+3299	Inti POS tidak tersedia.
+3300	Kesalahan
+3301	Memulai ulang…
+3302	Coba lagi sekarang
+3303	Berhenti
+3304	Pencadangan otomatis
+3305	Buka halaman cadangan untuk pengelolaan dan pemulihan penuh.
+3306	Halaman cadangan penuh
+3307	QR · 
+3308	pengalaman-
+3309	kumpulan
+3310	Ekspor ke Excel
+3311	+ Produk baru
+3312	Stok saat ini
+3313	Limbah
+3314	kehilangan/penghapusan
+3315	penyesuaian stok
+3316	Edit produk
+3317	Produk baru
+3318	kode batang
+3319	Satuan
+3320	Jumlah dimasukkan berdasarkan Pasokan (pembelian) atau Penyesuaian. Jika barcode dibiarkan kosong, program akan memberikannya dengan sendirinya.
+3321	Resep — 
+3322	Sekarang produk ini dilacak sebagai produk jadi di gudang: 1 unit keluar dari gudang untuk setiap penjualan (seperti cola, air). Jika Anda memilih suatu bahan, stok bahan tersebut akan habis dijual.
+3323	” string simpanan untuk diganti dengan resep yang sudah jadi?
+3324	 : menghapus resep
+3325	Pilih komposisi dari atas.
+3326	+ Bahan baru
+3327	Resep
+3328	Tidak ditemukan makanan yang cocok.
+3329	 makanan tersebut mengandung produk tanpa label harga.
+3330	FIFO
+3331	Persentase biaya
+3332	Biaya
+3333	Biaya %
+3334	 produknya berada di bawah minimum
+3335	Jumlah hutang
+3336	Dengan hutang yang belum dibayar
+3337	+ Pemasok baru
+3338	Utang
+3339	Akun
+3340	Hutang saat ini: 
+3341	 — perpindahan akun
+3342	Tidak ada pergerakan
+3343	Tidak ada barang yang diharapkan tersisa dalam pesanan ini.
+3344	Atur ulang jumlah
+3345	Resi : masuk ke gudang dan didebet. Dalam pemeriksaan: disimpan terpisah, setelah pemeriksaan masuk ke gudang. Penolakan: tidak masuk gudang, tidak dicatat dalam pinjaman.
+3346	Faktur - 
+3347	Nomor faktur.
+3348	Penerimaan
+3349	Dalam faktur
+3350	Perbedaan kuantitas: antara apa yang tertulis di invoice dan apa yang sebenarnya diterima. Saat dikonfirmasi, tanggung jawab pemasok dihitung ulang dengan jumlah yang diterima × harga faktur, dan biayanya juga diperbarui.
+3351	Tidak ada biaya tambahan
+3352	Periksa sekarang
+3353	Dalam perjalanan
+3354	Tidak ada item di bawah minimum (atau sudah dipesan)
+3355	Pindah ke draf
+3356	+ Kondisi pemasok
+3357	Minimal – maks
+3358	Belum ada harga — dikumpulkan secara otomatis setelah diterima
+3359	Hutang kita
+3360	Kelompok
+3361	Ganti tempat
+3362	Perbaiki tanggalnya
+3363	Itu terlempar
+3364	Pertama, di bagian "Lokasi", buat lemari es, rak, dll
+3365	Kuantitas (
+3366	Benar jika tanggal yang ditulis salah: bets dikembalikan untuk digunakan dan ditambahkan ke saldo. Jika benar-benar habis waktunya, pilih "Dismissed".
+3367	 — hapus stok
+3368	Itu telah dihapus dari saldo pada hari habis masa berlakunya dan dihapuskan sebagai kerugian. Ini menandai pesta yang diadakan; sisanya tidak berkurang lagi.
+3369	Nilai yang jatuh pada laporan Kerugian: 
+3370	+ Lokasi baru
+3371	Belum ada akomodasi yang tersedia
+3372	Minimum
+3373	Tidak ada produk
+3374	+ Kwitansi pembelian baru
+3375	Air mani
+3376	Sisa hutang
+3377	Melihat
+3378	Faktur ✓
+3379	Faktur
+3380	Kembali
+3381	Dikurangi dari hutang
+3382	Tidak ada konsep
+3383	Tersisa
+3384	Siapa
+3385	Lokasi
+3386	+ Produk baru
+3387	Kembali 
+3388	Barang keluar gudang, jumlahnya dihapuskan dari hutang pemasok.
+3389	+ Lokasi baru
+3390	Lokasi baru
+3391	+ Akun baru
+3392	Akun baru
+3393	— Tidak ada lokasi —
+3394	— Tidak ditutup —
+3395	Pencarian: tidak. /meja/mitra
+3396	Waktu
+3397	Lokasi / sampai
+3398	Pelayan
+3399	Diskon
+3400	Bayar
+3401	Rata-rata tagihan
+3402	Tidak ada produk
+3403	– Tidak ada pasangan –
+3404	Diskon (₼)
+3405	Selisihnya dicatat pada utang sekutu (jika penjualannya karena utang) atau pada pembayarannya; gudang juga disesuaikan dengan kuantitas baru. Jika Anda menulis jumlah 0, produk terjual habis.
+3406	 - pengembalian dana
+3407	 : menghapus?
+3408	 — pembayaran meninggalkan kasir, hutang mitra dihapuskan, produk dikembalikan ke gudang. Qaima tetap dalam "Dihapus".
+3409	Pencarian: nama / telepon
+3410	+ Mitra baru
+3411	Kumpulkan hutang
+3412	Mitra baru
+3413	Tipe mitra
+3414	— Tidak dipilih —
+3415	Makanan karyawan (dan keluarganya) didebit atas namanya sesuai pesanan dan dipotong dari gajinya di bagian Gaji.
+3416	 — menagih hutang
+3417	Hutang kita: 
+3418	Maju
+3419	Gaji 
+3420	 - dibayar 
+3421	 - makanan 
+3422	Unggul
+3423	+ Biaya
+3424	Sampai / lokasi
+3425	Uang keluar dari brankas yang dipilih dan X muncul di laporan.
+3426	Ambil pasangan
+3427	Tidak ada karyawan — Buat di Operasi → Mitra.
+3428	Tidak ada pelanggan — Buat di bagian Mitra.
+3429	Tambah opsi
+3430	Poin
+3431	Habiskan sayang
+3432	Tidak ada meja
+3433	Tamu
+3434	Menyimpan
+3435	Tidak ada reservasi
+3436	Ruang kosong
+3437	Alamat
+3438	Pesanan dibuka: klik produk, lalu pilih kurir dan pembayaran dengan "Kirim ke Kurir".
+3439	Buka pesanan
+3440	Tidak ada kurir yang aktif. Tambahkan dari bagian Pengiriman → Kurir.
+3441	+ Kurir
+3442	Kurir baru
+3443	CSV ke Excel, PDF untuk dicetak dan dikirim.
+3444	CAS (CL-Bekerja)
+3445	DIGI (SM)
+3446	Rongta / Aclas
+3447	+ Kategori
+3448	Belum ada kategori. Mulailah dengan "+ Kategori".
+3449	Subkategori baru
+3450	Kategori baru
+3451	Produk duplikat
+3452	Produk baru
+3453	Data item " telah ditransfer. Perbaiki dan simpan — item baru akan dibuat. Tidak mungkin membuat item kedua dengan kode batang yang sama.
+3454	Hasilkan kode batang internal
+3455	otomatis
+3456	Harga jual per objek
+3457	Jika dibiarkan kosong, harga jual umum berlaku di semua tempat.
+3458	Barang ini untuk dijual. Nama dan harga juga akan berubah saat dijual.
+3459	Ini akan muncul di layar pesanan. Harga jual adalah hal yang mutlak.
+3460	Itu hanya akan tersisa sebagai bahan mentah.
+3461	Kolom : Barcode, Nama, Pembelian, Penjualan, Satuan, Kategori (“Induk/Sub”). Baris judul dapat dikenali; jika tidak maka akan dibaca dalam urutan ini. .xlsx, .csv, .txt.
+3462	 baris dibaca. Baris pertama:
+3463	Baru: 
+3464	 · Diperbarui: 
+3465	 · Dikirim: 
+3466	Impor dari Excel
+3467	Belum ada barang — "+ Barang baru" atau impor Excel
+3468	Barang yang ditimbang (dengan PLU) ditulis ke file timbangan. Unggah file ke timbangan dengan perangkat lunak timbangan (CL-Works, DIGI, Aclas Link / RLS).
+3469	 barang tertimbang akan ditulis (sesuai filter di daftar).
+3470	+ Hitung
+3471	SMART Seluler (CSV)
+3472	Hitung melalui telepon
+3473	 baris dibaca.
+3474	Jika beberapa terminal menghitung lokasi terpisah, pilih "Override"; "Ganti" jika file ini adalah hitungan terakhir.
+3475	Masukkan possistem.az di ponsel atau di browser terminal Android → Manajemen restoran → Operasi → Penghitungan.
+3476	Jumlah ini (
+3477	) dan membaca kode batang atau menulis nama Anda — hitungan Anda langsung masuk ke komputer ini. Beberapa orang dapat menghitung secara bersamaan.
+3478	Mesin kasir harus terhubung ke Internet.
+3479	+ Jumlah inventaris baru
+3480	Jumlah inventaris baru
+3481	Saldo gudang saat ini disimpan sebagai "persediaan sebelumnya". Kemudian barang dihitung (secara manual, dengan pemindai, dengan file terminal atau melalui telepon) dan setelah dibandingkan, hitungannya diunggah ke gudang.
+3482	+ Pendapatan
+3483	Pendapatan baru
+3484	Uang masuk ke kasir yang dipilih. Hamparan dapat diedit atau dihapus nanti — pembayaran juga dapat diedit.
+3485	Nama Pelanggan
+3486	telepon
+3487	alamat
+3488	Alamat
+3489	catatan
+3490	Catatan
+3491	Anda tidak berwenang untuk bagian ini.
+3492	 · Akun tertaut ke kasir ini
+3493	Butuh dukungan?
+3494	 : simpan sebagai
+3495	Tabel {ps0}, {ps1}{ps2}
+3496	{ps0} · {ps1} {ps2} · {ps3}
+3497	pencetak x
+3498	PIN baru
+3499	Buat subkategori
+3500	 akan dibuat pada Anda dapat memilih produk yang sudah jadi sekarang.
+3501	Memuat produk...
+3502	Tidak ada produk yang cocok dengan pencarian ini.
+3503	Pilihan ukuran dipindahkan bersamaan. Harga, saldo stok dan perhitungan disimpan.
+3504	Sebuah nama akan muncul dalam penjualan. Harga dan resep tiap ukuran disimpan.
+3505	Pizza Margherita
+3506	Gabung
+3507	Pilih ukuran yang Anda inginkan. Harga dan perhitungan tiap ukuran berbeda-beda.
+3508	Barang sudah diterima...
+3509	Tidak ditemukan stok item yang cocok.
+3510	SEBUAH
+3511	PPN 18%
+3512	PPN 18%
+3513	Suplemen perdagangan 18%
+3514	Suplemen perdagangan 18%
+3515	Bebas PPN
+3516	Bebas PPN
+3517	PPN 0%
+3518	PPN 0%
+3519	Sederhana 2%
+3520	Sederhana 2%
+3521	Sederhana 8%
+3522	Sederhana 8%
+3523	Hubungkan register fiskal. Biaya kartu disetujui secara terpisah di terminal bank.
+3524	Hubungkan register fiskal. Biaya kartu disetujui secara terpisah di terminal bank.
+3525	Alamat IP perangkat
+3526	Alamat IP perangkat
+3527	Nama pengguna Caspos
+3528	Nama pengguna Caspos
+3529	Kata sandi Caspos
+3530	Kata sandi Caspos
+3531	Jenis pajak
+3532	Jenis pajak
+3533	Pembatalan pajak per produk
+3534	Pembatalan pajak per produk
+3535	Masukkan barcode atau kode katalog produk dengan kelas pajak yang berbeda.
+3536	Masukkan barcode atau kode katalog produk dengan kelas pajak yang berbeda.
+3537	Tambahkan produk
+3538	Daftarkan penjualan baru secara otomatis
+3539	Daftarkan penjualan baru secara otomatis
+3540	Cetak juga salinan tanda terima lokal
+3541	Cetak juga salinan tanda terima lokal
+3542	Buka laci kas setelah penerimaan kas
+3543	Buka laci kas setelah penerimaan kas
+3544	Penjualan yang dilakukan sebelum aktivasi tidak dikirim secara otomatis. Kredensial menggunakan penyimpanan OS yang dilindungi.
+3545	Penjualan yang dilakukan sebelum aktivasi tidak dikirim secara otomatis. Kredensial menggunakan penyimpanan OS yang dilindungi.
+3546	Uji koneksi
+3547	Uji koneksi
+3548	Pergeseran dan laporan E-kassa
+3549	Pergeseran dan laporan E-kassa
+3550	Operasi ini mengontrol perangkat fiskal. Pergeseran tunai POS lokal tetap terpisah.
+3551	Operasi ini mengontrol perangkat fiskal. Pergeseran tunai POS lokal tetap terpisah.
+3552	Jumlah, ₼
+3553	Jumlah, ₼
+3554	Tanggal mulai
+3555	Tanggal mulai
+3556	Tanggal akhir
+3557	Tanggal akhir
+3558	Laporan Z berkala
+3559	Laporan Z berkala
+3560	Dokumen fiskal
+3561	Dokumen fiskal
+3562	Kirim dokumen yang tertunda
+3563	Kirim dokumen yang tertunda
+3564	Menunggu dokumen
+3565	Menunggu dokumen
+3566	Dokumen API operator diperlukan.
+3567	Dokumen API operator diperlukan.
+3568	Daftar pajak (e-kassa)
+3569	Daftar pajak (e-kassa)
+3570	Hubungkan di bawah.
+3571	Hubungkan di bawah.
+3572	Ini adalah perangkat: aplikasi operator dan dokumen itu diperlukan.
+3573	Ini adalah perangkat: aplikasi operator dan dokumen itu diperlukan.
+3574	Mengumpulkan dan membelanjakan bonus memerlukan dokumen API mitra Umico.
+3575	Mengumpulkan dan membelanjakan bonus memerlukan dokumen API mitra Umico.
+3576	E-kassa tersedia di aplikasi Windows.
+3577	E-kassa tersedia di aplikasi Windows.
+3578	Barcode/kode katalog
+3579	Barcode/kode katalog
+3580	Jangan ulangi kode produk yang sama.
+3581	Jangan ulangi kode produk yang sama.
+3582	Disimpan · masuk untuk menggantikan
+3583	Disimpan · masuk untuk menggantikan
+3584	Nomor seri
+3585	Nomor seri
+3586	Versi aplikasi
+3587	Terdaftar
+3588	Terdaftar
+3589	Periksa hasilnya
+3590	Periksa hasilnya
+3591	Periksa pada perangkat
+3592	Periksa pada perangkat
+3593	Ditolak
+3594	Menunggu koneksi
+3595	Menunggu koneksi
+3596	Selesai
+3597	Selesai
+3598	Tertunda
+3599	Tertunda
+3600	Coba lagi dokumen yang sama
+3601	Coba lagi dokumen yang sama
+3602	Belum ada dokumen fiskal.
+3603	Belum ada dokumen fiskal.
+3604	Pengaturan e-kassa disimpan.
+3605	Pengaturan e-kassa disimpan.
+3606	Terhubung. Anda dapat mengaktifkan pendaftaran otomatis di atas.
+3607	Terhubung. Anda dapat mengaktifkan pendaftaran otomatis di atas.
+3608	Menggeser: 
+3609	Menggeser: 
+3610	tertutup
+3611	Ini akan berjalan di perangkat e-kassa. Mengonfirmasi?
+3612	Ini akan berjalan di perangkat e-kassa. Mengonfirmasi?
+3613	Pengoperasian E-kassa selesai.
+3614	Pengoperasian E-kassa selesai.
+3615	Masukkan jumlahnya sebagai 0,00.
+3616	Masukkan jumlahnya sebagai 0,00.
+3617	Pergeseran status
+3618	Pergeseran status
+3619	Pergeseran terbuka
+3620	Pergeseran terbuka
+3621	X laporan
+3622	Laporan Z · shift tutup
+3623	Laporan Z · shift tutup
+3624	Salin tanda terima terakhir
+3625	Salin tanda terima terakhir
+3626	Pita kendali
+3627	Pita kendali
+3628	Periksa pencetak
+3629	Periksa pencetak
+3630	Buka laci uang tunai
+3631	Buka laci uang tunai
+3632	Pendaftaran otomatis dinonaktifkan.
+3633	Pendaftaran otomatis dinonaktifkan.
+3634	Beberapa dokumen masih menunggu keputusan. Tinjau kesalahan mereka di bawah.
+3635	Beberapa dokumen masih menunggu keputusan. Tinjau kesalahan mereka di bawah.
+3636	Dokumen yang tertunda diperiksa.
+3637	Dokumen yang tertunda diperiksa.
+3638	Pilih rentang tanggal.
+3639	Pilih rentang tanggal.
+3640	Kwitansi baru didaftarkan secara otomatis.
+3641	Kwitansi baru didaftarkan secara otomatis.
+3642	Pertama verifikasi koneksi dan jenis pajak.
+3643	Pertama verifikasi koneksi dan jenis pajak.
+3644	E-kassa : penerimaan fiskal yang didaftarkan.
+3645	E-kassa : penerimaan fiskal yang didaftarkan.
+3646	Lokasi
+3647	Kelola cabang di bawah akun pemilik yang sama melalui internet.
+3648	Kelola cabang di bawah akun pemilik yang sama melalui internet.
+3649	Buka cabang
+3650	Buka cabang
+3651	On line
+3652	On line
+3653	Offline — informasi terakhir
+3654	Offline — informasi terakhir
+3655	Ini sampai
+3656	Ini sampai
+3657	Perbarui POS cabang
+3658	Perbarui POS cabang
+3659	Kembali ke cabang
+3660	Kembali ke cabang
+3661	Mengelola cabang yang dipilih. Perubahan berlaku untuk cabang ini.
+3662	Mengelola cabang yang dipilih. Perubahan berlaku untuk cabang ini.
+3663	Segarkan laporan
+3664	Segarkan laporan
+3665	Penjualan setelah pengembalian uang
+3666	Penjualan setelah pengembalian uang
+3667	Penjualan - biaya
+3668	Penjualan - biaya
+3669	Harga pokok barang tidak dipotong; ini bukan laba bersih.
+3670	Harga pokok barang tidak dipotong; ini bukan laba bersih.
+3671	Belum ada cabang. Tautkan POS lainnya ke akun pemilik yang sama.
+3672	Belum ada cabang. Tautkan POS lainnya ke akun pemilik yang sama.
+3673	Operasi sedang berlangsung…
+3674	Operasi sedang berlangsung…
+3675	Tunggu hingga operasi saat ini selesai.
+3676	Tunggu hingga operasi saat ini selesai.
+3677	Terakhir terhubung: 
+3678	Terakhir terhubung: 
+3679	POS cabang harus terbuka dan terhubung dengan internet.
+3680	POS cabang harus terbuka dan terhubung dengan internet.
+3681	Cabang baru
+3682	Cabang baru
+3683	Tetapkan lokasi
+3684	Tetapkan lokasi
+3685	Lepaskan dari lokasi
+3686	Lepaskan dari lokasi
+3687	Ganti nama sampai
+3688	Ganti nama sampai
+3689	Box office belum ditutup
+3690	sampai
+3691	sampai
+3692	Tidak ada lokasi yang ditetapkan
+3693	Tidak ada lokasi yang ditetapkan
+3694	Lokasinya akan disembunyikan. Sejarah bisnis dilestarikan. Pindahkan mesin kasirnya ke lokasi lain terlebih dahulu.
+3695	Lokasinya akan disembunyikan. Sejarah bisnis dilestarikan. Pindahkan mesin kasirnya ke lokasi lain terlebih dahulu.
+3696	Mesin kasir akan dilepas. Penerapannya, lisensi dan riwayat penjualannya dipertahankan.
+3697	Mesin kasir akan dilepas. Penerapannya, lisensi dan riwayat penjualannya dipertahankan.
+3698	Pilih nama cabang yang sama untuk mesin kasir di satu lokasi. Stok yang ada tidak dihitung ulang; memverifikasi kuantitas.
+3699	Pilih nama cabang yang sama untuk mesin kasir di satu lokasi. Stok yang ada tidak dihitung ulang; memverifikasi kuantitas.
+3700	Di lokasi mana Anda bekerja?
+3701	Di lokasi mana Anda bekerja?
+3702	Konfirmasikan lokasi Anda untuk proses masuk ini. Buat lokasi hanya di Lokasi.
+3703	Konfirmasikan lokasi Anda untuk proses masuk ini. Buat lokasi hanya di Lokasi.
+3704	Melanjutkan
+3705	Melanjutkan
+3706	Buka cabang
+3707	Buka cabang
+3708	Memuat lokasi…
+3709	Memuat lokasi…
+3710	Belum ada lokasi. Manajer harus membuat lokasi di Lokasi dan menetapkannya hingga.
+3711	Belum ada lokasi. Manajer harus membuat lokasi di Lokasi dan menetapkannya hingga.
+3712	Lokasi tidak tersedia. Penugasan lokal yang ada tetap tidak berubah.
+3713	Lokasi tidak tersedia. Penugasan lokal yang ada tetap tidak berubah.
+3714	Lanjutkan secara lokal
+3715	Lanjutkan secara lokal
+3716	Pergantian lokasi tidak memindahkan stok lama. Periksa nama yang dipilih.
+3717	Pergantian lokasi tidak memindahkan stok lama. Periksa nama yang dipilih.
+3718	Halaman barang
+3719	Halaman pertama
+3720	Sebelumnya
+3721	Berikutnya
+3722	Halaman terakhir
+3723	Halaman barang
+3724	Halaman pertama
+3725	Sebelumnya
+3726	Berikutnya
+3727	Halaman terakhir
+3728	Pembayaran QR tidak dapat diperiksa.
+3729	Tamu sedang membayar dengan QR meja
+3730	Selama pembayaran QR terbuka, tagihan tidak dapat diubah. Hentikan jika tamu tidak akan membayar.
+3731	dibayar dengan QR
+3732	Menu QR harus sudah diterbitkan: tamu memindai kode QR di meja lalu mengetuk «Hesabı ödə». Untuk mencoba, buka tagihan 1 ₼ di sebuah meja dan bayar sendiri.
+3733	Berapa porsi yang dibatalkan?
+3734	porsi akan dibatalkan
+3735	Sudah dikirim ke dapur
+3736	Tetap di meja
+3737	Tiket pembatalan akan dicetak di dapur: dapur tidak akan menyiapkan menu ini.
+3738	Terlalu lama
+3739	Habis
+3740	Suara aktif
+3741	Suara mati
+3742	Printer berbunyi saat struk dicetak. Printer harus memiliki buzzer sendiri.
+3743	Tidak ada yang baru untuk dikirim ke dapur
+3744	Ganti nama
+3745	Nama tambahan
+3746	Nama grup
+3747	Pesanan baru dari pelayan
+3748	Terima di kasir lalu kirim ke dapur
+3749	Buka meja
+3750	Templat jumlah diterima (₼)
+3751	Templat jumlah diterima
+3752	Tekan lama untuk menghapus
+3753	templat dihapus
+3754	Tambah templat

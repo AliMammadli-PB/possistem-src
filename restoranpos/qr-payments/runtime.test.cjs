@@ -162,3 +162,40 @@ test("a refused manager check sends nothing to the server", async () => {
     global.fetch = old;
   }
 });
+test("printed table QR: open finds the table's bill and begins as the admin; no bill gives a guest message", async () => {
+  const calls = [],
+    tables = { "tbl-1": { orderId: "ord-1" }, "tbl-2": { orderId: null } };
+  const api = create({
+    identity: async () => ({ deviceId: "till", baseUrl: "https://possistem.az/pos/api" }),
+    owner: () => ({ customerId: "owner", token: "t" }),
+    isTerminal: () => false,
+    admin: async () => ({ id: "admin" }),
+    invoke: async (method, payload, opts) => {
+      calls.push({ method, payload, opts });
+      if (method === "tables.get") return { success: true, data: tables[payload.tableId] };
+      if (method === "qrPay.begin")
+        return payload.orderId === "ord-1"
+          ? { success: true, data: { sessionId: "s", secret: "x", snapshot: { tableId: "tbl-1" } } }
+          : { success: false, error: { code: "E_RULE", message: "An open table bill is required" } };
+      return { success: true, data: { applied: true, paymentId: "pay-1" } };
+    },
+  });
+  const base = { customerId: "owner", deviceId: "till", cloudExpiresAt: Date.now() + 10000 };
+  const ok = await api.run({ id: "c1" }, { ...base, action: "open", payload: { tableId: "tbl-1" } });
+  assert.equal(ok.ok, true);
+  assert.equal(ok.result.sessionId, "s");
+  assert.deepEqual(calls.map((c) => [c.method, c.opts?.actor?.userId]), [["tables.get", "admin"], ["qrPay.begin", "admin"]]);
+  const none = await api.run({ id: "c2" }, { ...base, action: "open", payload: { tableId: "tbl-2" } });
+  assert.equal(none.ok, false);
+  assert.match(none.error, /açıq hesab yoxdur/);
+  assert.equal(none.errorCode, "E_NO_BILL");
+  tables["tbl-3"] = { orderId: "ord-paid" };
+  const paid = await api.run({ id: "c3" }, { ...base, action: "open", payload: { tableId: "tbl-3" } });
+  assert.match(paid.error, /artıq ödənilib/);
+  const stop = await api.run({ id: "c4" }, { ...base, action: "stop", payload: { sessionId: "s" } });
+  assert.equal(stop.ok, true);
+  assert.equal(calls.at(-1).method, "qrPay.stop");
+  const applied = await api.run({ id: "c5" }, { ...base, action: "apply", payload: { sessionId: "s" }, notice: { tableLabel: "Masa 1", amountMinor: 2500 } });
+  assert.equal(applied.ok, true, "the paid notice never breaks the apply result");
+  assert.equal((await api.run({ id: "c6" }, { ...base, action: "eval", payload: {} })).ok, false);
+});

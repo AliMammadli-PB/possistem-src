@@ -1,0 +1,3727 @@
+0	 tanlandi
+1	+ Ombordan qo‘shish
+2	+ Menyu yaratish
+3	+ Yangi buyurtma
+4	+ Ichki toifa
+5	0 = avtomatik (ustunlar bo‘yicha)
+6	0 = avtomatik. Aniq chop etish kengligi va DPI printer xususiyatlarida.
+7	0 = avtomatik; o‘qish uchun 26–32
+8	1. Printer qayerda ishlatilishini tanlang, so‘ng qidiring
+9	32.00 AZN
+10	4 xonali kod
+11	: yangi ichki toifa
+12	Yangi yangilanish bor — Sozlamalarni oching
+13	Sabab kerak
+14	Kirishdan oldin amaldagi litsenziya kerak. Email hisobingizda sinov muddati bor; faollashtirish/API kaliti sinov oxirini kalit muddati bilan almashtiradi.
+15	Qabul qilindi
+16	Kirish
+17	Kirish ruxsati kerak
+18	Hisob va ma’lumotlar
+19	Hisob va restoran ma’lumotlari
+20	Hisob vaqtincha bloklandi
+21	Amal
+22	Amal bajarilmadi
+23	Amallar
+24	Faollashtirish
+25	Ushbu terminalni faollashtirish
+26	Faollashtirish kaliti
+27	Faollashtirish kaliti kerak
+28	Faol
+29	Faol xodimlar
+30	Qo‘shish
+31	Zal qo‘shish
+32	Kamida bitta to‘lov usulini qo‘shing
+33	Qavatlar va stollarni qo‘shing, nomini o‘zgartiring yoki o‘chiring.
+34	Taom va ichimliklar qo‘shing, narxlarni o‘zgartiring va variantlarni bog‘lang.
+35	Guruh qo‘shish
+36	Variant qo‘shish
+37	Ofitsiantlarni qo‘shing yoki olib tashlang. Ma’lumotlar shu kompyuterning mahalliy bazasida qoladi.
+38	Xodim qo‘shish
+39	Stol qo‘shish
+40	To‘lov usulini qo‘shish
+41	Qo‘shimcha depozit
+42	Manzil
+43	Tuzatish
+44	Admin
+45	Admin PIN
+46	Admin ismi (xabar sarlavhasi)
+47	Boshqaruv
+48	Administrator
+49	Qo‘shimcha (qo‘lda manzil)
+50	Ogohlantirishlar: kassa oflayn bo‘lganda xabar bering
+51	Barcha amallar
+52	Barcha zallar
+53	Barcha filiallar
+54	Barcha kassalar
+55	Barcha turlar
+56	Ruxsat etilgan raqamlar
+57	Summa
+58	Summa (₼)
+59	Summa kerak
+60	Faollashtirish kaliti sinov muddatini kalit muddati bilan almashtiradi.
+61	Boshlanishdan oldingi tugash tunni qamraydi (masalan, 22:00 – 02:00).
+62	Operator qo‘shildi.
+63	Dastur tili, ekran va sensor
+64	Dastur xizmati
+65	Chegirmani qo‘llash
+66	O‘lchamni qo‘llash
+67	Tasdiqlandi
+68	Zal nomi
+69	Zallar / qavatlar
+70	Botdan raqamlarni so‘rang
+71	Terminaldan so‘rash
+72	Yordamchi
+73	Audit
+74	Audit jurnali
+75	Avto
+76	Bo‘sh
+77	Mavjud qoldiq
+78	Bo‘sh stol
+79	O‘rtacha chek
+80	Orqaga
+81	Boshqaruvga qaytish
+82	Server mavjud emas — avtomatik tiklanish kutilmoqda
+83	Zaxira nusxa
+84	Nusxa yaratildi
+85	Zaxira nusxalar
+86	Bankka topshirish
+87	Hisob berildi
+88	Hisob chop etildi
+89	Hisob bo‘lindi
+90	To‘siqlar
+91	Filial manzili
+92	Filial kodi
+93	Filial nomi
+94	Filial telefoni
+95	Berish
+96	Ish kuni
+97	Ish kuni yopildi; Z chek yuborildi, ma’lumotlar saqlandi
+98	Soatlar bo‘yicha
+99	CSV fayl saqlandi
+100	Hisoblash
+101	Bekor qilish
+102	Karta
+103	Bugun karta orqali tushum
+104	Ehtiyot bo‘ling: shu bilan narxlarni WhatsApp orqali o‘zgartirish mumkin. Har o‘zgarish kod so‘raydi va narxlar tarixiga yoziladi.
+105	Savat
+106	Savat bo‘sh
+107	Naqd
+108	Kassa hisoblari
+109	Sotuvdan tashqari kiritilgan naqd.
+110	Egasidan naqd
+111	Kirim
+112	Pul harakati
+113	Chiqim
+114	Naqd qaytarishlar
+115	Naqd sotuvlar
+116	Olingan naqd, xarajat emas.
+117	Kassa, hujjatlar va hisobotlar
+118	Kassir
+119	Kassir chegirmasi
+120	Toifalar
+121	O‘zgartirish
+122	Joyini o‘zgartirish
+123	Holatini o‘zgartirish
+124	Stolni almashtirish
+125	Ekran va tilni o‘zgartirish
+126	O‘zgarishlar: narx va tugaganlik
+127	Yangi versiyani tekshirib o‘rnatish
+128	Yangilanishlarni tekshirish
+129	Kalitni tekshirish
+130	Chop etish sozlamalarini tekshiring
+131	Miqdorni tekshiring. Isrof qoldiqdan oshmasligi kerak.
+132	Qurilmalar tekshirilmoqda…
+133	Yangilanishlar qidirilmoqda…
+134	Tanlash
+135	Hisobni tanlang
+136	Smenani boshlash uchun profilingizni tanlang.
+137	Chegirmani olib tashlash
+138	Qidiruvni tozalash
+139	Yopish
+140	Z ni yopish
+141	Buyurtmani yopish
+142	Ish kunini yopadi va tortmani nolga tushiradi. To‘liq X/Z nusxalari mahalliy bazada qoladi.
+143	Kunni yopadi; tarix bazada qoladi
+144	Yig‘ish
+145	Ustunlar
+146	Ixcham
+147	Tasdiqlash
+148	Printerni ulang va vazifasini tanlang
+149	Qurilmalarni ulang
+150	Ulanish xatosi
+151	Fleshkaga nusxalandi: 
+152	Fleshkaga nusxalash
+153	Printerlar ro‘yxatini o‘qib bo‘lmadi
+154	Soni
+155	Mehmonlar
+156	Nusxa yaratish
+157	Aksiya yaratish
+158	Valyuta
+159	Joriy qoldiq
+160	Ochiq stollarning joriy jami
+161	Joriy versiya: {version}
+162	O‘z o‘lchami
+163	O‘z o‘lchami (mm)
+164	Mehmon hisobi
+165	Hisob chop etildi; buyurtma ochiq qoladi
+166	Mijoz emaili
+167	Kundalik boshqaruv
+168	Kundalik ish va dastur sozlamalari
+169	Xavfli hudud
+170	Panel
+171	Baza nolga tushirildi — dasturni qayta ishga tushiring
+172	Sana
+173	Sana / vaqt
+174	Kunlik sotuv
+175	Qarz to‘lovi
+176	Rad etildi
+177	O‘chirish
+178	Obyektni o‘chirish
+179	Obyekt o‘chirilsinmi? Avval bog‘liq kassalar va qoldiqni ko‘chiring. Tarix saqlanadi.
+180	Tanlanganlarni o‘chirish
+181	Kassa o‘chirilsinmi? Avval smenani yoping va qoldiqni o‘tkazing. Tarix saqlanadi.
+182	Bu zal o‘chirilsinmi? Uning stollari ham arxivlanadi.
+183	Bu toifa o‘chirilsinmi?
+184	Bu obyekt o‘chirilsinmi? Tarix saqlanadi. Avval bog‘liq kassalar va qoldiqni ko‘chiring.
+185	Bu mahsulot o‘chirilsinmi?
+186	Bu stol o‘chirilsinmi?
+187	O‘chirildi
+188	Yetkazib berish
+189	Depozit
+190	Depozit nol yoki undan ko‘p bo‘lishi kerak
+191	Depozit yangilandi
+192	Muammoni tasvirlang — possistem qo‘llab-quvvatlash xizmati javob beradi. Kassa holati avtomatik yuboriladi.
+193	Batafsil
+194	Ushbu kassaning qurilma va tizim sozlamalari — katalog, xodimlar va hisobotlar Admin bo‘limida.
+195	Qurilma, xavfsizlik va sozlamalar
+196	Topilgan qurilmalar
+197	Diagnostika
+198	Chegirma
+199	Chegirma qo‘llandi
+200	Chegirma olib tashlandi
+201	Ekran va til
+202	Ekran va til
+203	Ekran sozlamalari qo‘llandi
+204	Ekran o‘lchami
+205	Hujjatni tuzatish
+206	Tayyor
+207	CSV yuklab olish
+208	Yuklab olib ochish
+209	Yangilanish yuklanmoqda
+210	Yuklanmoqda… {percent}%
+211	Qoralama
+212	Tortma
+213	To‘lanadigan
+214	E-kassa va bonus
+215	Har bir hisobning o‘z stollari, narxlari va X/Z hisobotlari bor. Boshqa restoran sifatida kirishdan oldin shu yerdan chiqing.
+216	Tahrirlash
+217	Toifalarni tahrirlash
+218	Obyektni tahrirlash
+219	Mahsulotni tahrirlash
+220	Zalni tahrirlash
+221	Email
+222	Xodim
+223	Har bir qatorga mahsulot, to‘g‘ri miqdor va narx kiriting
+224	Sababni kiriting
+225	To‘g‘ri musbat summa kiriting
+226	To‘g‘ri manzil kiriting
+227	Telefonni mamlakat kodi bilan kiriting
+228	PIN kiriting
+229	Shaxsiy PIN kiriting.
+230	Obyekt
+231	Xato
+232	Kerakli har bir bo‘lim bir teginishda.
+233	Mehmonlaringiz uchun hammasi
+234	Bu nusxadan keyin yozilgan hamma narsa o‘chiriladi.
+235	Misol: 994501234567 — boshida nol va + belgisiz
+236	Kutilgan naqd
+237	Xarajat
+238	Muddati o‘tgan
+239	Muddati
+240	.cposreq eksport
+241	CSV eksport
+242	Boshqaruv paneli uchun .cposreq so‘rovini eksport qiling, so‘ng imzolangan .cposlic faylini import qiling.
+243	Kamroq ustun = kattaroq harf (80 mm uchun 40 tavsiya etiladi)
+244	Kamroq ustun = kattaroq harf. 80 mm uchun 40 tavsiya etiladi.
+245	Raqamlar: stollar, sotuv, holat, mahsulot qidirish
+246	Fayl saqlandi
+247	Fayl saqlandi:
+248	Moliya
+249	Moliya va hisobotlar
+250	Bo‘limni topish
+251	Bo‘limni topish…
+252	Printerni topish
+253	Printerni avtomatik topish
+254	Zal rejasi
+255	Shrift balandligi (px)
+256	Shrift kengligi (px)
+257	Bo‘sh
+258	Dan
+259	To‘liq tafsilot
+260	To‘liq ism
+261	To‘liq ekran
+262	Sovg‘a aksiyalari
+263	Sovg‘alar
+264	Egasiga berildi
+265	Stollarga o‘tish
+266	Imtiyozli davr
+267	Yalpi sotuv
+268	Mehmon stolda
+269	Mehmonlarga xizmat
+270	Mehmonlar
+271	Holatni tekshirish
+272	Balandlik (px)
+273	Yordam
+274	Foto {count} ta mahsulotda yashirildi
+275	Yashirish
+276	Barcha fotolarni yashirish
+277	Fotoni yashirish
+278	To‘xtatib turish
+279	Soat
+280	Necha qismga?
+281	Bot javob bermasa, shu yerdan boshlang.
+282	Tanlangan printer javob bermasa, tizim boshqa qurilmalarni sinaydi. Printer boshqa USB portga o‘tsa ham cheklar chop etiladi.
+283	.cposlic import
+284	Nofaol
+285	PIN noto‘g‘ri
+286	O‘rnatish
+287	O‘rnatilgan versiya
+288	Integratsiyalar
+289	Oraliq chek: naqd / karta / jami (tortma nolga tushmaydi)
+290	Oxirgi Z dan beri oraliq hisobot. Naqd, karta va jamini chop etadi. Tortmani nolga tushirmaydi.
+291	Email yoki parol noto‘g‘ri
+292	Ombor va xaridlar
+293	Ombor ma’lumotlarini yuklab bo‘lmadi
+294	Mahsulot yaratildi, lekin id yo‘q
+295	Mahsulotlar ko‘chirildi
+296	Turi
+297	Oshxona
+298	Oshxona ekrani
+299	Til
+300	Til va ekran
+301	Oxirgi 14 kun
+302	Oxirgi kiruvchi xabar
+303	Oxirgi chiquvchi xabar
+304	Joylashtirish rejimi
+305	Botga buyruqlarga javob berishga ruxsat berish
+306	Litsenziya
+307	Litsenziya ID
+308	Litsenziya faollashtirildi
+309	Menyuga bog‘lash
+310	Menyuga bog‘landi
+311	Faol
+312	Jonli yordam
+313	Fayldan yuklash (fleshka)
+314	Ma’lumotlar yuklanmoqda…
+315	Yuklanmoqda…
+316	Mahalliy va xavfsiz POS kirishi
+317	Obyektlar
+318	Logotip, QR va qog‘oz
+319	Logotip, QR, sarlavha va qog‘oz ko‘rinishi
+320	Jurnallar va POS xizmati
+321	BOSHQARUV
+322	Jamoa, lavozimlar va kirish huquqlarini boshqaring.
+323	Boshqaruv
+324	Boshqaruv va hisobot sahifalari
+325	Boshqaruv bo‘limlari
+326	Menejer
+327	Menejer / admin PIN
+328	Menejer PIN
+329	Tasdiqlangan deb belgilash
+330	Rad etilgan deb belgilash
+331	Menyu
+332	Menyu va ombor
+333	Menyu va stol kodlari
+334	Menyu tarkibi
+335	Menyu, stol kodlari va 3D modellar
+336	Menyu, jamoa va kundalik ish
+337	Birlashtirish
+338	Stollarni birlashtirish
+339	Xabar shabloni
+340	Min. buyurtma
+341	Aralash to‘lov
+342	Variant nomi
+343	Variantlar
+344	Kirim
+345	Pul harakati
+346	Chiqim
+347	Tanlangan soatlar orasida olingan pul, to‘lov vaqti bo‘yicha.
+348	Monitor: {width}×{height}
+349	Boshqa amallar
+350	Ertalabki mayda pul
+351	Ko‘chirish
+352	Pastga
+353	Mahsulotlarni ko‘chirish
+354	Tanlanganlarni ko‘chirish
+355	Tanlanganlarni ko‘chirish →
+356	Yuqoriga
+357	Ko‘chirildi
+358	Harakatlar
+359	Nomi
+360	Nomi kerak
+361	Tekshiruv kerak
+362	Sof sotuv
+363	Yangi toifa
+364	Yangi yetkazib berish
+365	Yangi variantlar guruhi
+366	Yangi harakat
+367	Yangi mahsulot
+368	Yangi xarid
+369	Yangi bron
+370	Yangi qatorlarga nom, miqdor va narx kerak
+371	Yangi yetkazib beruvchi
+372	Yangi jami
+373	Yangi jami allaqachon to‘langandan kam bo‘lmasligi kerak
+374	Yo‘q
+375	Hali hisoblar yo‘q. «Yangi hisob» orqali kassa, bank yoki xazina yarating.
+376	Faol xodim yo‘q
+377	Faol buyurtma yo‘q
+378	Zallar topilmadi
+379	Nusxalar yo‘q
+380	Aksiyalar yo‘q
+381	Qurilma topilmadi — kabel, drayver va tarmoqni tekshiring
+382	Yozuvlar yo‘q
+383	Obyektsiz
+384	Mos bo‘lim yo‘q. Boshqa so‘zni sinab ko‘ring.
+385	Hali xabarlar yo‘q. Muammoni tasvirlang.
+386	Harakat yo‘q
+387	Bu davrda harakat yo‘q
+388	Ochiq ish kuni yo‘q
+389	Ochiq buyurtma yo‘q
+390	Ombor mahsulotlarini yaratishga ruxsat yo‘q
+391	Retseptlarni tahrirlashga ruxsat yo‘q
+392	Hech bir printer qog‘oz chiqarmadi — USB kabelini, quvvatni va tarmoq printeri shu tarmoqdami tekshiring
+393	Printer tanlanmagan
+394	Mahsulotlar yo‘q
+395	Javob yo‘q
+396	Natija yo‘q
+397	Hali sotuv yo‘q. Smenani zal rejasidan boshlang.
+398	Bo‘limlar topilmadi
+399	Bu hisobga bo‘limlar biriktirilmagan.
+400	Bu amal uchun mos stol yo‘q
+401	Bu zalda stol yo‘q
+402	Hal qilinmagan to‘lovlar yo‘q
+403	Oddiy
+404	Z ga tayyor emas
+405	Hali ishlatilmagan
+406	Izoh
+407	Izoh / hujjat
+408	Ko‘chiradigan narsa yo‘q
+409	Band
+410	Oflayn faollashtirish
+411	Birinchi ishga tushirishda superadmin bergan email va parolni kiriting. Bu litsenziyani faollashtiradi.
+412	Telefonda: WhatsApp → Bog‘langan qurilmalar → Qurilmani bog‘lash
+413	Botga faqat shu raqamlar buyruq bera oladi. Boshqalarga javob berilmaydi, sizga esa xabar keladi. Kiritilgan raqam Saqlash orqali ham qo‘shiladi.
+414	Ochiq
+415	Ochiq hisob
+416	Jurnallarni ochish
+417	Jurnallarni oching yoki kerak bo‘lsa POS xizmatini qayta ishga tushiring.
+418	Buyurtmani ochish
+419	Ochiq buyurtmalar
+420	Qismni ochish
+421	Kassalarni ochish
+422	O‘tkazmani ochish
+423	Boshlang‘ich qoldiq
+424	Ish vaqti
+425	Variantlar
+426	Buyurtma
+427	Buyurtma berilmoqda
+428	Boshqa
+429	Boshqa tillar / tafsilotlar
+430	PIN
+431	PIN (4 raqam)
+432	PIN kod
+433	PIN kerak
+434	Sahifa
+435	To‘landi
+436	To‘langan buyurtmalar
+437	Qog‘oz chiqdi
+438	Qog‘oz 40–120 mm bo‘lishi kerak; DPI va ustunlarni tekshiring
+439	Qog‘oz o‘lchami
+440	Qog‘oz kengligi
+441	Qog‘oz kengligi (mm)
+442	Parol
+443	To‘lash
+444	Aralash to‘lash
+445	Hozir to‘lash
+446	Shu qismni to‘lash
+447	To‘lov
+448	To‘lov hujjatlari
+449	To‘lov usullari
+450	To‘lov ekranini ochib bo‘lmadi
+451	Odamlar va xizmat
+452	Davr oxiri
+453	Davr boshi
+454	Davr hisoboti printerga yuborildi
+455	Telefon
+456	Foto yashirildi — kartada matn
+457	Foto yana ko‘rsatildi
+458	Kichik monitorlar uchun oyna o‘lchami va masshtabni tanlang
+459	Kuting va qayta urinib ko‘ring
+460	Chek printerini USB orqali ulang va shu yerni bosing — modelni bilish shart emas. Har topilgan qurilma qisqa sinov chop etadi va qog‘oz chiqargani tanlanadi.
+461	Tayyorlanmoqda
+462	Oldindan ko‘rish masshtabi
+463	Narx
+464	Narx kerak
+465	Chop etish
+466	Chekni chop etish
+467	Chop etish kengligi (nuqtalar)
+468	Chop etish kengligi va ustunlar qog‘ozga sig‘maydi
+469	Chop etildi
+470	Printer
+471	Tanlangan printer: {name}
+472	Printer sozlamasi
+473	Printer sozlamalari saqlandi
+474	Printerni ulash
+475	Printer manzili saqlandi
+476	Printerlar
+477	Hisob chop etilmoqda…
+478	Chek chop etilmoqda…
+479	Joriy hisobni chop etadi; stol va buyurtma ochiq qoladi
+480	Mahsulotlar
+481	Mahsulotlar, xaridlar va hamkorlar
+482	Mahsulotlar, retseptlar va qoldiq
+483	Xarid va sotuv
+484	QR buyurtmalar
+485	QR buyurtmalar va 3D
+486	QR tayyor — telefon bilan skanerlang
+487	Soni
+488	Navbatda
+489	RESET
+490	Rastr
+491	Tayyor
+492	Z ga tayyor
+493	Sabab
+494	Sabab kerak
+495	Chek
+496	Chek zichligi
+497	Chek sarlavhasi va hisob
+498	Chek logotipi, qog‘oz va QR
+499	Chekni oldindan ko‘rish
+500	Chek chop etilmadi — printerni tekshiring
+501	Chek chop etildi
+502	Chek printeri
+503	Chek printeri va qog‘oz
+504	Chek sozlamalari
+505	Chop etiladigan chek
+506	To‘lovdan keyin cheklar ESC/POS orqali avtomatik chop etiladi
+507	Oxirgi buyruqlar
+508	Qabul qiluvchi telefoni (mamlakat kodi bilan)
+509	Solishtirish
+510	Solishtirish
+511	Animatsiyani kamaytirish
+512	Ro‘yxatni yangilash
+513	Qaytarish
+514	Qaytariladigan summa
+515	Qaytarildi
+516	Qaytarishlar
+517	Meni eslab qol
+518	Olib tashlash
+519	Raqamni olib tashlash
+520	{name} olib tashlansinmi?
+521	Nomini o‘zgartirish
+522	Toifa nomini o‘zgartirish
+523	Chop etish rejimi
+524	Hisobotlar
+525	Hisobotlar: X hisobot, Z hisobot (Z kod so‘raydi)
+526	So‘rov eksport qilindi
+527	Majburiy
+528	Bron qilingan
+529	Butun bazani nolga tushirish
+530	Ish ma’lumotlarini nolga tushiradi. Qaytarib bo‘lmaydi.
+531	Qayta ishga tushirish va o‘rnatish
+532	Yadroni qayta ishga tushirish
+533	Restoran
+534	Restoran POS
+535	Restoran hisobi
+536	Restoran ma’lumotlari
+537	Restoran ma’lumotlari saqlandi
+538	Restoran nomi
+539	Restoran nomi bo‘sh bo‘lmasligi kerak
+540	Restoran kirishi
+541	Restoran, printerlar va qurilmalar
+542	Tiklash
+543	Tiklash tugadi — dasturni qayta ishga tushiring
+544	Nusxadan tiklash
+545	Qayta urinish
+546	Qayta urinib ko‘ring yoki boshqaruvga qayting. Takrorlansa, Diagnostika jurnalini yordam xizmatiga yuboring.
+547	Qaytarishlar
+548	Daromad, to‘lovlar va nazorat
+549	Restoranni oson boshqaring
+550	QIDIRUV NATIJALARI
+551	BO‘LIMLAR
+552	TANLANGAN BO‘LIM
+553	Maosh
+554	Sotuvdan tushum
+555	Bugungi sotuvdan tushum
+556	Sotuvlar, qaytarishlar, o‘tkazmalar, maoshlar va boshqa kirim-chiqimlar.
+557	Namuna buyurtma · qulay ko‘rinish
+558	Saqlash
+559	WhatsApp sozlamalarini saqlash
+560	Depozitni saqlash
+561	Chop etish sozlamalarini saqlash
+562	Saqlandi, lekin ro‘yxat yangilanmadi
+563	Saqlanmoqda…
+564	Avval QR ni skanerlang — bog‘lanmasdan hech narsa yuborilmaydi
+565	QR ni telefoningiz bilan skanerlang — bot ishga tushadi va X/Z hisobotlari WhatsApp-ga avtomatik yuboriladi. Har bir restoran bu yerda o‘z raqamini bog‘laydi.
+566	Sxemalar: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Ekran masshtabi
+568	Qidirish
+569	Qayta qidirish
+570	Chop etishda avtomatik qidirish
+571	Qidiruv: izoh, tur yoki xodim
+572	Qidiruv natijalari
+573	Qidirilmoqda…
+574	O‘rinlar
+575	Bo‘limlar
+576	Tanlash
+577	Toifani tanlang
+578	Hammasini tanlash
+579	Avval zalni tanlang
+580	Stollarni qayta joylash uchun zalni tanlang.
+581	Kamida bitta mahsulotni tanlang
+582	Xodimni tanlang
+583	Maqsadli stolni tanlang
+584	Tanlangan davr
+585	Yuborish
+586	X/Z hisobotlarida WhatsApp yuborish
+587	Sinov xabarini yuborish
+588	Oshxonaga yuborish
+589	Yuborilmoqda…
+590	Yuborildi
+591	Server bazasi
+592	Xizmat
+593	Sozlamalar
+594	Sozlamalar bo‘limi
+595	Smena · X/Z
+596	WhatsApp QR ni ko‘rsatish
+597	Yangi QR ko‘rsatish (boshqa raqam)
+598	Hammasini ko‘rsatish
+599	Fotoni ko‘rsatish
+600	Dastlabki 5000 ta harakatni ko'rsatish. Qisqaroq sana oralig'ini tanlang.
+601	{count} mahsulotlarida rasm ko'rsatilmoqda
+602	Yon chet (px)
+603	tizimga kirish
+604	tizimdan chiqish
+605	Hisobdan chiqish
+606	Bu hisobdan chiqasizmi? Keyingi kirish ushbu hisobning shaxsiy ma'lumotlarini ochadi.
+607	Tizimga kirgan
+608	Vaqt tugashini simulyatsiya qilish
+609	Hajmi, masshtablash, til va harakat
+610	Sotildi
+611	Split
+612	Teng taqsimlang
+613	Hisobni taqsimlang
+614	Xodimlar
+615	Xodimlar qo'shildi
+616	Xodimlarning kirishi
+617	Xodimlar, stollar va yetkazib berish
+618	Yangi buyurtma boshlang
+619	Xavfsiz kirish bilan smenangizni boshlang
+620	Status
+621	Holati oʻzgardi
+622	Subtitr
+623	Oraliq jami
+624	Nazoratchi
+625	Yetkazib beruvchi to'lovi
+626	Qo'llab-quvvatlash
+627	Almashtirish
+628	Jadvallarni almashtirish
+629	Hisobni almashtirish
+630	Xodimlarni almashtirish
+631	Sinxronlash
+632	Tizim
+633	Jadval
+634	Jadval administratori
+635	Jadval nomi
+636	Jadval nomi talab qilinadi
+637	Stol holati
+638	Jadval holati saqlangan
+639	Jadval holati
+640	Jadval holatlari
+641	Jadvalni uzatish
+642	{label} jadvali
+643	Jadvallar
+644	Jadvalga teging va nima qilishni xohlayotganingizni tanlang.
+645	Bo'sh katakka teging yoki strelkalar bilan bitta katakchani siljiting.
+646	Maqsad
+647	Maqsadli qator
+648	Soliq identifikatori
+649	Tenderda
+650	Tender miqdori to'lovdan kam
+651	Terminal
+652	Terminal…
+653	Sinov xabari yuborildi → {phone}
+654	Sinov chop etish
+655	Sinov chop etish amalga oshmadi: {error}
+656	Sinov chop etish tanlangan qurilmaga o'tadi - to'liq sinov sahifasi chiqishi kerak
+657	Sinov kvitansiyasini yuborib bo‘lmadi. Ulanishni tekshiring va keyingi printerni sinab ko'ring.
+658	Sinov kvitansiyasi chop etildi: {target}
+659	Matn
+660	Telefoningizdan “X Report”, “TABLES” yoki “SALES” matnini yuboring va bot javob beradi. "HELP" har bir buyruqni ro'yxatga oladi.
+661	POS yadrosi band — chop etish ishini kutmoqda, iltimos, ushlab turing
+662	QR har 20 soniyada yangilanadi — buni ochiq holda saqlang
+663	Miqdor joriy balansdan oshib ketdi.
+664	Miqdor joriy balansdan yuqori.
+665	O'rnatish vaqtida dastur qayta ishga tushadi.
+666	Zaxira fayli yoʻq
+667	Depozit jami summaga qo'shiladi. Masalan, 34 + 6 = 40 AZN.
+668	Fleshli diskka ko'chirilgan fayl shifrlanmagan - drayverni xavfsiz saqlang. Joriy ma'lumotlar bazasi yuklashdan oldin chetga suriladi.
+669	Ism va aloqa ma'lumotlari har bir chekning tepasida bosilgan.
+670	Printer ulanmagan. Kvitansiya navbatga qo'yiladi va printer qaytib kelganida chop etiladi.
+671	Eng xavfsiz variant: terminalning o'zidan nima bo'lganini so'raydi
+672	Seans serverda ishlaydi, shuning uchun to'lov o'chirilgan paytda hisobot ogohlantirishlari ishlashda davom etadi.
+673	Maqsadli qator bo'sh bo'lishi mumkin emas
+674	Terminal hali ham javob bera olmaydi - keyinroq qayta urinib ko'ring
+675	Boshqa faol hisob yo'q. Naqd pul hisoblarida hisob yarating. Balansingiz saqlanib qoldi.
+676	Bu WhatsApp raqami boshqa restoranga ulangan. Har bir restoranga o'z raqami kerak - aks holda ikkala bot ham bir xil xabarga javob beradi.
+677	Bu amal uchun menejer PIN-kodi kerak
+678	Bu ish kunini yopadi va Z hisobotini chop etadi. Davom ettirilsinmi?
+679	Ushbu eski POS versiyasi sotuvni o'tkazib yuboradi. Barcha harakatlarni ko'rish uchun uni yangilang.
+680	Ushbu bo'lim ochilmadi
+681	Serverga qadar
+682	Vaqt
+683	Qolgan vaqt
+684	Maslahat
+685	Maslahatlar
+686	Kimga
+687	To'lash uchun
+688	Bugun kirish / chiqish
+689	Bugungi sotuvlar
+690	Eng yaxshi mahsulotlar
+691	Jami
+692	Jami karta tushumlari
+693	Jami tushumlar
+694	Umumiy savdo
+695	Jami savdo tushumlari
+696	Jami tanlangan davrdagi barcha harakatlarni qamrab oladi. Qidiruv faqat ro'yxatni filtrlaydi.
+697	Savdo
+698	Transfer
+699	Hammasini o'tkazing
+700	Hisoblar o'rtasida o'tkazish
+701	Transfer mavjud emas
+702	Oʻtkazilmoqda…
+703	Transferlar joriy balansdan foydalanadi. Sotish tushumlari qolgan mablag' yoki foyda emas.
+704	Sinov muddati tugadi — faollashtirish kalitini kiriting
+705	Sinov muddati: cheksiz / tugash sanasi yo'q
+706	Sinov muddati: {plan} — {until}gacha ({days} kun qoldi)
+707	Boshqa qidiruv soʻzini sinab koʻring.
+708	Qayta urinib ko'ring
+709	Sinab ko'ring: retseptlar, printerlar…
+710	Buni o'chirib qo'yish havolani saqlab qoladi, lekin xabarlarni to'xtatadi
+711	Turi
+712	Avval RESET yozing
+713	Tasdiqlash uchun RESET ni kiriting
+714	Uning nomini yozing
+715	Odatda 58 yoki 80; kerakli mmni kiriting
+716	UI shkalasi
+717	Noma'lum
+718	WhatsApp-ni uzing
+719	Yechilmagan to'lovlar qolmoqda
+720	10 tagacha qo'shimcha raqam
+721	Yangilanish mavjud: {version}
+722	Boshqaruvni yangilash
+723	Yangilanish yuklab olindi - o'rnatish uchun bosing
+724	Yangilash xatosi
+725	Yangilanish tayyor: {version}
+726	Yangilanishlar
+727	Yangilanishlar o'rnatilgan ilovada ishlaydi.
+728	Yangilanishlar, WhatsApp, jurnallar
+729	Foydalanish
+730	Kichkina ekranlarda boshqaruv moslashishi uchun 75–85% dan foydalaning
+731	QQS
+732	Yaroqli
+733	O'zgaruvchilar: {admin} · {title} · {body}
+734	Tekshirish
+735	Kirish tasdiqlanmoqda…
+736	Virtual printer - qog'oz chiqmaydi
+737	Bekor
+738	Ofisiant
+739	Ofitsiant olib tashlandi
+740	Kutilmoqda
+741	QR kutilmoqda…
+742	Xush kelibsiz
+743	Nimalar bo'lyapti?
+744	WhatsApp
+745	WhatsApp ogohlantirish boti
+746	WhatsApp boti
+747	WhatsApp allaqachon bog'langan
+748	WhatsApp ulandi — bot jonli
+749	WhatsApp sessiyasi
+750	WhatsApp sozlamalari saqlandi
+751	WhatsApp uzildi
+752	Qaysi buyruqlarga ruxsat beriladi
+753	{label} ob'ektlari qaysi jadvalga o'tishi kerak?
+754	{label} bo'yicha hisob qaysi jadvalga o'tishi kerak? Ishg'ol qilingan stolni tanlash ikkita hisob-kitobni almashtiradi.
+755	{label}-dagi buyurtma qaysi jadvalga birlashishi kerak?
+756	Butun kun
+757	Keng
+758	Kengligi (px)
+759	X hisoboti
+760	X hisoboti yaratildi va printerga yuborildi
+761	X hisobot natijasi
+762	Ha
+763	Ha, tiklang
+764	Siz
+765	Siz yangilangansiz
+766	Raqamli tugmalardan ham foydalanishingiz mumkin
+767	Z Yopish
+768	faol xodimlar
+769	oflayn ko'rinadi
+770	ustunlar
+771	ulanmoqda…
+772	aloqa uzildi
+773	nuqta
+774	masalan. o'tlar yo'q, qo'shimcha mayonez
+775	masalan. 287 o'rniga 280 yozing - chegirma siz uchun hisoblanadi
+776	sog'lom
+777	bog'langan - bot jonli
+778	asosiy raqam
+779	pul harakati
+780	hech qachon
+781	hech qachon ro'yxatdan o'tmagan
+782	sozlanmagan - bot buyruqlari ishlay olmaydi
+783	bog'lanmagan
+784	hozir
+785	to'langan
+786	postsistem
+787	server xabar bermadi - boshqaruv API-ni yangilang
+788	jadvallar
+789	saqlanmagan
+790	skanerlashni kutmoqda
+791	{count} qurilma(lar)i topildi
+792	{days}d {hours}h
+793	{from} → {to}
+794	{from} ⇄ {to}
+795	{orders} buyurtmalari · {payments} toʻlovlari · {days} ish kunlari yoʻqoladi
+796	‹ Boshqaruv
+797	\nXaridor: 
+798	 (ushbu kompyuter)
+799	 (barcha joylar)
+800	 (barchasi: 
+801	 (xodim)
+802	 (bo'sh)
+803	 (joylashuv narxi)
+804	 (tasdiqlanmagan)
+805	 Hisoblanmaydi 
+806	 Hisobga kiritilmagan narsalar o'zgarishsiz qoldiriladi.
+807	 Qayta urinib ko'rishingiz mumkin.
+808	 ushbu diapazonga raqam kiriting
+809	 shtrix-kod topilmadi
+810	 o'z qarzlarini to'lash va yopish
+811	 ularning qarziga undiriladi
+812	 noto'g'ri javob qaytardi. POS-ni yangilang.
+813	 kunlar
+814	 kunlar 
+815	 kunlar qoldi
+816	 sizda ruxsat yo'q.
+817	 sizda ruxsat yo'q. Menejerdan so'rang.
+818	 ichida
+819	 xodim
+820	 kassadan qaytarib olinadi.
+821	 kuryerning qarzi sifatida qayd etilgan
+822	 kuryerning qarzi sifatida qayd etiladi; Kechqurun yetkazib berishda kurerdan oling.
+823	 buyumlar (sotib olish narxi bo'yicha)
+824	 elementlar (qiymat etishmayotgan)
+825	 ob'ektlar hisoblangan
+826	 elementlar yuklangan
+827	 element tafsilotlari ko'chirildi. Tahrirlash va saqlash — yangi element yaratiladi. Ikki element shtrix kodini baham ko'ra olmaydi.
+828	 menyu elementi · 
+829	 mahsulot
+830	 mahsulotlar ko'chirildi
+831	 mahsulotlar ko'chirilmaydi
+832	 mahsulotlar o'chirildi
+833	 mahsulotlar - o'chirilsinmi?
+834	 mahsulotlar qo'shilmagan. 
+835	 partiya 3 kun ichida tugaydi (
+836	 partiya sifat nazorati ostida
+837	 qismlar
+838	 printer va chop etish maqsadlari saqlangan
+839	 printer saqlangan
+840	 faktura
+841	 soat qoldi
+842	 sotish
+843	 tanlangan · 
+844	 buyurtma · 
+845	 o'chirilmagan
+846	 - o'chirishmi? Elementlar zaxiraga qaytadi va summa yana qarzga undiriladi.
+847	 - o'chirishmi? Elementlar zaxirada qoladi va summa etkazib beruvchining qarzidan chiqariladi.
+848	 yetkazib beruvchi
+849	 yetkazib beruvchining qarziga qo'shiladi.
+850	 printer
+851	 yangilangan
+852	 · Allaqachon shu yerda
+853	 · Tayyor retsept
+854	 · hisob omonatdan yuqori, hech narsa qo'shilmagan
+855	 · ixtiyoriy
+856	 · qaytdi 
+857	 · olingan 
+858	 · buyurtma 
+859	 · yuklangan 
+860	 · Hajmi tanlang
+861	 · hajmi (sm)
+862	 · ko'pi bilan 
+863	 to'lov · 
+864	 mahsulot o'chirildi
+865	 mahsulotlar - o'chirilsinmi?
+866	 mahsulotlarni ko'chirish mumkin emas edi
+867	 mahsulotlar ko'chirildi
+868	 dona
+869	 dona (xarajatsiz)
+870	 - bugun naqd pul 
+871	 - tuzatish
+872	 - tayyor mahsulotlar
+873	 — sotilgan idish-tovoqlar uchun stok qisqa; kvitansiyani yozib oling.
+874	 - amal qilish muddatini belgilang
+875	 - harakat
+876	 - to'lov
+877	 - o'lchamni tanlang
+878	 ✓ tasdiqlangan
+879	) - foydalanishdan chiqarilgan
+888	+ Tayyor mahsulotni qo'shing
+889	+ Printer qo'shing
+890	+ Qator
+891	+ Yangi xarid
+894	1 va orasida 
+895	1. Ingredientlarni tanlang
+896	2. Har bir qism uchun miqdor
+897	Muddati 3 kun ichida tugaydi
+898	Veb-saytda 3D modellarni boshqaring
+899	: miqdor haqiqiy emas
+900	: haqiqiy narxni kiriting
+901	: ko'pi bilan 
+903	Administrator tomonidan berilgan obuna yoki bepul foydalanish faollashguncha PIN-kod bloklanadi.
+904	Obuna bo'yicha javob olinmadi; Men muddatini taxmin qilmayapman.
+905	Obuna tafsilotlari ochilmadi. Ularni Hisob va to'lov sahifasida tekshiring.
+906	Ulanishingizni tekshiring va qaytadan urining.
+907	PIN-kodga kirish faol obuna yoki administrator ruxsatnomasini talab qiladi.
+908	Nomi (masalan, pomidor)
+909	Ism / sabab
+910	Ism yoki shtrix kodi
+911	Ism yoki telefon
+912	Ism, shtrix-kod yoki SKU bo'yicha qidirish…
+913	Administrator Restoran POS-ni belgilashi kerak. Boshqa POS uchun to'lov bu blokni ochmaydi.
+914	Administrator ruxsati
+915	Ismni yozing
+916	Faollashtirish va litsenziya holati
+917	Pastki tarmoq niqobi
+918	Pastki toifa yaratilmagan
+919	Pastki toifa nomi
+920	Pastki toifa nomini kiriting.
+921	Pastki tarmoq niqobi
+922	Xaridlar
+923	Qabul qilingan miqdor (₼)
+924	Muvaffaqiyatsiz
+925	Sotib olish
+926	Sotib olish (kreditga)
+927	Sotib olish (₼)
+928	Sotib olish qiymati
+929	Xarid fakturasini to'lash
+930	Sotib olish hajmi
+931	Hisob-fakturalarni sotib olish
+932	Joylashuv bo'yicha hisob-fakturalar va deklaratsiyalarni sotib oling. Qarzlar Hamkorlar ostida.
+933	Hisob-fakturalarni, qaytarishlarni, joylashuv do'konlarini xarid qiling
+934	Xarid fakturasi qabul qilindi
+935	Xarid fakturasi yaratilmagan.
+936	Xarid fakturalarini va xaridlarni qaytarishni o'chiring
+937	Xarid fakturalarini va xarid deklaratsiyasini tahrirlang
+938	Sotib olish narxi (narxi, ₼)
+939	Sotib olish narxi (₼)
+940	Xarid qilish buyurtmalarini tayyorlang va kiruvchi tovarlarni qabul qiling.
+941	Sotib olish va sotish narxlari haqiqiy raqamlar bo'lishi kerak
+942	Xarid yaratildi
+943	Sotib olish: 
+944	Xaridni tahrirlash
+945	Xaridlar
+946	Xaridni o'chirish
+948	Asosiy va pastki toifalar
+949	Stok elementi
+950	Aksiya balansi
+951	Do'kon tanlang.
+952	Birjalar ro'yxati
+953	Birja chizig'ini o'zgartiring
+954	Zaxira va inventar
+955	Stok va ingredientlar kartalari
+956	Stok va ingredientlarni yarating va tahrirlang
+957	Stok moddasi
+958	Stokga yuklang
+959	Stokga yuklangan
+960	Eng eski partiyaning narxi hali ham mavjud
+961	Do'konlar o'rtasida uzatish
+962	Do'kondor
+963	Birja qiymatini o‘qib bo‘lmadi.
+964	Do'kon qamrovi
+966	Bekor qilish (muddati tugagan)
+967	Audit jurnalini ko'ring
+968	Avtomatik takliflar (
+969	Qidiruv: shtrix kod / nom / narx / PLU
+970	Qidiruv: mahsulot / partiya / yetkazib beruvchi
+971	Qidiruv: faktura raqami. / yetkazib beruvchi / eslatma
+972	Qidiruv: sabab / eslatma / gacha
+973	Qidiruv: sabab / eslatma / yo'q.
+974	Qidirish
+975	Oylik ish haqi (₼)
+976	Oylik ish haqi
+977	Oylik ish haqi (₼)
+978	Xuddi shu biznesning POS qurilmalari onlayn bo'lganda ma'lumotlarni avtomatik almashadi. Oxirgi yangilanish har bir filialda ko'rsatiladi.
+979	Ozarbayjon
+980	Tugmalar har doim o'zgarganda manzil o'zgaradi; Epoint asboblar panelida yangisini kiriting.
+981	Tavsif
+982	Ochilgan
+983	Ochilyapti…
+984	Ochilyapti…
+985	Ochiq
+986	Ochiq kalit
+987	Ochiq kalit "i" harfi va undan keyin raqamlar (masalan, i000000001). Uni aynan Epoint asboblar panelidan nusxa oling.
+988	Ochiq hisob
+989	Ochiq hisob
+990	Tavsif
+991	Tarmoq (LAN) printeri topilmadi.
+992	Tarmoqdagi Xprinter-ni qidiring
+993	Pastga
+994	Zaxiralash va tiklash
+995	Ballarni to'plang va sarflang
+996	Bank terminali orqali karta
+997	Bankda kutish: 
+998	Shtrix-kodni skanerlang yoki ismni kiriting, Enter
+999	Shtrixli elementlarni yangilang (nom, narx, toifa)
+1000	Chop etish kengligi printerning jismoniy xususiyatlariga mos kelishi kerak.
+1001	Bosma kartalar yuklab olish
+1002	Chop etish usuli
+1003	Ma'lumotlar bazasi va tasvirlar xavfsiz tarzda zaxiralanmoqda…
+1004	Savdolashish
+1005	Yopiq
+1006	U bog'langan kompyuterda olingan naqd pul shu vaqtgacha tushadi. Boshqa kompyuterda tizimga kiring va ro'yxatni yangilang. Sotishdan oldin till belgilanishi kerak.
+1007	Yopiq savdoda miqdori, narxi, chegirmasi, ofitsiant va hamkori
+1008	Yopiq savdoni o'chirish - pul, qarz va aktsiya qaytariladi
+1009	Ulanish va qurilmani tekshirish
+1010	Ulanish yo‘q.
+1011	Yopiq
+1012	Yopiq
+1013	Kim tomonidan yopilgan (kassir)
+1014	Oflayn
+1015	Boshlash
+1016	Sarlavha va restoran tafsilotlari
+1017	Boshqa faylni tanlang
+1018	Boshqa birovning buyrug'ini yoping
+1019	Hujjatni chop eting
+1020	Kompyuter tarmog'iga moslash
+1021	Bir nechta elementlar topildi — roʻyxatdan tanlang
+1022	Yana bitta
+1023	Bir kam
+1024	Birlashtirish uchun bir xil toifadagi mahsulotlarni tanlang
+1025	Stokda yo'q / salbiy
+1026	Biznes tushlik
+1027	Biz qarzdormiz 
+1028	Bizdan qarzdor
+1029	Bonus ballari
+1030	Qarz olingan
+1031	Qarz to'langan
+1032	Qarzlarni yozib oling va to'lovlarni qabul qiling
+1033	Qarz hisobiga: 
+1034	Qarzdan olib tashlanadi
+1035	Hajmi narxi
+1036	Hajmi variantlari
+1037	Bo'sh: yarim qism yo'q
+1038	Brauzerda ochilganligi tasdiqlanmagan.
+1039	Ushbu POS hisob qaydnomasiga tayinlanmagan
+1040	Bu POS hisobingizga tayinlanmagan
+1041	Ushbu POS yadrosi himoyalangan tahrirlashni qo'llab-quvvatlamaydi. Ilovani yangilang.
+1042	Bunday nomli element allaqachon mavjud. Yangi karta yaratilmadi.
+1043	Bunday nomli menyu taomi allaqachon mavjud. Yangi karta yaratilmadi.
+1044	Bunday nomli zal allaqachon mavjud.
+1045	Hech narsa bu qidiruvga mos kelmaydi
+1046	Ushbu qidiruvga hech qanday mahsulot mos kelmaydi
+1047	Bu oyda xaridlar
+1048	Bu shtrix-kod allaqachon boshqa mahsulotga tegishli
+1049	Ushbu qurilma qaysi cheklarni chop etishi kerak? Siz bir nechta ishni tanlashingiz mumkin.
+1050	Bu davrda
+1051	Bu davrda xaridlar yo'q
+1052	Bu davrda aksiyalar hisoblanmaydi
+1053	Bu davrda yo'qotishlar yo'q
+1054	Bu davrda qaytarilmaydi
+1055	Bu davrda foyda yo'q
+1056	Ushbu davrda sotuvlar yo'q
+1057	Bu davrda hech qanday xarajatlar yo'q
+1058	Bu davrda yetkazib berish yo'q
+1059	Bu safar (
+1060	Ushbu filialning do'koni
+1061	Ushbu filtrda hech qanday element mavjud emas
+1062	Bugun
+1063	Bugun tugaydi
+1064	Bugungi kunda jami sotuvlar
+1065	Bugun karta
+1066	Bugun naqd pul
+1067	Bu hisobda zaxiraga ruxsat yo‘q.
+1068	Restoran POS bu hisobga tayinlanmagan.
+1069	Restoran POS bu hisobga tayinlanmagan.
+1070	Ushbu hisobdagi narxni o'zgartiring
+1071	Bu hisob uchun bulutli toʻliq zaxira oʻchirilgan.
+1072	Ushbu hisobdagi narxni o'zgartiring
+1073	Ushbu hafta
+1074	Unda QR toʻlov moduli yoʻq.
+1075	Bu kompyuter
+1076	Ushbu kompyuter qo'shimcha to'lovdir. Asosiysi bulutli zaxira nusxasini oladi.
+1077	Ushbu kompyuterga qayta tiklang
+1078	Bu o'rnatish misolining havolasi. O'zingizning havolangizni kiriting.
+1079	Har doim ushbu mahsulot uchun ushbu yetkazib beruvchi
+1080	Ushbu mahsulotni sotuvdan chiqarib tashlang
+1081	Ushbu mahsulot zaxirasini o'qib bo'lmadi. Uni nol deb hisoblamang.
+1082	Ushbu nusxa serverda yo'q. Roʻyxatni yangilang.
+1083	Bu yerda chop etilgan idishlar
+1084	Bu fakturadan qaytariladigan hech narsa qolmadi
+1085	Bu o'rnatish misolining havolasi. O'zingizning havolangizni kiriting.
+1086	Ushbu sotuvda to'lovni qaytarish uchun to'lov yo'q - agar kerak bo'lsa, uni tahrirlang
+1087	Bu tanlov uchun to‘plamlar yo‘q
+1088	Bu tanlov uchun hamkorlar yoʻq
+1089	Bu holat bilan xaridlar yo‘q
+1090	Bu savolga Restaurant POS-ning yangiroq versiyasi kerak.
+1091	Hech qanday idish bu filtrga mos kelmaydi
+1092	Ushbu printer tomonidan chop etilgan idishlar
+1093	Men bu taomning mavjud narxini almashtirmadim. Buni Xarajatlar bo'limida tekshiring.
+1094	Xuddi shu nomdagi stol bu zalda allaqachon mavjud. Ikkinchi nusxa yaratilmadi.
+1095	Ushbu zalda xuddi shunday nomdagi stol mavjud.
+1096	Ushbu harakat uchun 
+1097	Bu amal uchun NEWEST ni qayta oching.
+1098	Bulutli zaxira hali tekshirilmagan.
+1099	Bulutli zaxira uchun till faollashtirilgan bo'lishi kerak.
+1100	Bulutdan tiklash
+1101	Ruxsat berilmadi
+1102	Ajratish
+1103	Har bir qurilma sinab ko'rildi. Agar printer tarmoqda bo'lsa, uning manzilini kiriting.
+1104	Barcha toifalar
+1105	Barcha ofitsiantlar
+1106	Barcha taomlar - asosiy oshxona
+1107	Ha - bu 
+1108	Qayta tiklash, PIN-kodni tasdiqlash va eslatma.
+1109	Joriy davr allaqachon to'langan. Ikkinchi to'lov ochilmadi.
+1110	Javobni tayyorlash.
+1111	Qurilma va ulanish holati
+1112	Jami xaridlar
+1113	Jami xaridlar (₼)
+1114	Umumiy yo'qotishlar
+1115	Umumiy foyda
+1116	Umumiy savdo
+1117	Umumiy savdo (₼)
+1118	Jami: 
+1119	Kichikroq rasmni tanlang.
+1120	Davom etish uchun toʻlang
+1121	Davomat
+1122	Transport
+1123	Standart shlyuz
+1124	Depozit olingan. Jadval ochiq qoladi.
+1125	Depozit o'zgartirildi
+1126	Depozitni o'zgartirish
+1127	Depozitni yozib oling
+1128	Bank slipidagi depozit miqdori va RRN raqamini tekshiring.
+1129	Yordam ochilmadi
+1130	Boshqa daromadlarni yozib oling
+1131	Boshqa narsalarni topish uchun qidiruvdan foydalaning.
+1132	Eslatma: bu virtual printer, u qog'ozni chop etmaydi - u faqat faylga yozadi
+1133	Boshqa daromadlarni yozib oling
+1134	Fayl ochilmadi.
+1135	To'g'ridan-to'g'ri 
+1136	Davr uchun foyda: 
+1137	Davr:
+1138	Kecha
+1139	Tahrirlash: 
+1140	Yaroqli miqdorni kiriting
+1141	Tahrirlash: 
+1142	Eksport
+1143	Yordam ochilmadi
+1144	Qo'llab-quvvatlashga yozing
+1145	O'zgartirish turi noto'g'ri.
+1146	Jadval boshqaruvidagi o'zgarish natijasini tekshiring.
+1147	O'zgartirish ilgari ko'rsatilgan rejaga mos kelmaydi. Rejani yana tuzing.
+1148	Qiymat
+1149	Qiymat (₼)
+1150	Qiymat bo'yicha
+1151	Zaxiralash va tiklash
+1152	Chegirma qoidalari
+1153	Chegirma qoidalarini belgilang
+1154	Chegirmalar
+1155	Epoint asboblar panelidan
+1156	Ethernet tarmog'idagi Xprinterni MAC manzili bo'yicha tanlang. Kompyuterning tarmoq sozlamalari o'zgarmaydi.
+1157	Excel faylida hech qanday varaq topilmadi
+1158	Excel yoki PDF formatiga eksport qiling
+1159	Exceldan elementlarni import qilish
+1160	Haqiqiy zaxirani tekshiring
+1161	Hisob-faktura jami
+1162	Hisob-faktura raqamini kiriting
+1163	Hisob-faktura narxi
+1164	Hisob-faktura saqlandi
+1165	Hisob-faktura tasdiqlandi - qarz hisob-faktura narxida hisoblanadi
+1166	Faylni ochib boʻlmadi.
+1167	Faylni oʻqib boʻlmadi
+1168	Fayl saqlandi: 
+1169	Fayl saqlanmadi
+1170	Faylni tanlang
+1171	Fayl yuklangan: 
+1172	Faylda shtrix-kod va miqdor topilmadi
+1173	Faylda qatorlar yo'q
+1174	Fayldan hisoblash
+1175	Faylni ochish uchun Restaurant POS-ni yangilang.
+1176	Faylni saqlang
+1177	Filiallar - har biri o'z kassalari, balansi va bugungi savdosi bilan.
+1178	Filiallarni almashtiring
+1179	Filial omborlari va kassalar
+1180	Filial zaxirasi
+1181	Masofaviy filialni boshqaring
+1182	Narx o'zgarishining sababi
+1183	Yaroqli narxni kiriting
+1184	Kvitansiya sozlamalari saqlandi
+1185	Kvitansiya tartibi
+1186	Kvitansiya logotipi
+1187	Kvitansiyani oldindan ko'ring
+1188	Farq
+1189	Farqi (+/-)
+1190	Farqi (sotib olish narxida)
+1191	Farqi (₼)
+1192	Xarid narxidagi farq (₼)
+1193	Sotish narxidagi farq (₼)
+1194	Turli
+1195	Kechikish
+1196	Kirish hisobi va roli
+1197	Bojxona
+1198	gacha yuborish
+1199	Hech qanday ish tanlanmagan
+1200	Rasmni oʻqib boʻlmadi
+1201	Rasmning aksariyati qora rangda. Oq yoki shaffof fonga ega logotipni tanlang.
+1202	Tashqi ko'rinish
+1203	Tartib
+1204	Ko'rinadiganni tanlang
+1205	Ko'rsatilgan natija (qayta qo'ng'iroq) manzilini Epoint asboblar panelida ro'yxatdan o'tkazing. Bank ushbu manzilga to'lov natijasini yuboradi.
+1206	Kutilgan narsalar
+1207	Kutilayotgan foyda
+1208	Kutilayotgan foyda (₼)
+1209	Kutilayotgan: 
+1210	Iltimos kuting…
+1211	Kunning ochilishi, yopilishi va Z hisoboti
+1212	Kun hali yopilishga tayyor emas. Yana tekshiring.
+1213	Kun oxiridagi hisobotni oling
+1214	Kun oxirigacha bo'lgan vaqtni yarashtiring
+1215	Kun davomida oraliq hisobotni oling
+1216	Kunning asosiy raqamlari
+1217	Kunning asosiy raqamlari
+1218	Daromad va sotish ko'rsatkichlari
+1219	Davomat jurnali
+1220	Kelmadi
+1221	Stokga kiruvchi tovarlarni qabul qiling
+1222	HTML faylni brauzerda oching va Chop etish / PDF-ni tanlang. Kartalarni stollariga qo'ying.
+1223	Hammasi
+1224	Hamma yetib keldi
+1225	Hammasi zaxirada
+1226	Qaysidan / g'aznaga
+1227	Qaysidan / g'aznaga to'lanadi
+1228	Qayerdan boshlab toʻlanadi
+1229	Qaysigacha / g'aznaga
+1230	Qaysi turkumda
+1231	Qaysi joyda ishlaydi
+1232	Qaysi printer uni chop etishi kerak
+1233	Qaysi to'lovdan
+1234	Yo'q - keyingisini sinab ko'ring
+1235	Tayyor rasmni tanlang (ixtiyoriy)
+1236	Tayyor qopqoq rasmlari
+1237	Tayyor mahsulotlarni qidiring
+1238	Tayyor retsept
+1239	Tayyor retsept uchun yaroqli qismlar sonini kiriting
+1240	Muqovaning tayyor rasmlari
+1241	Yoki tayyor rasmni tanlang (ixtiyoriy)
+1242	Hozir yugurish
+1243	Tayyor
+1244	Tayyorlangan buyurtmalarni ko'ring
+1245	QR buyurtmalari hali yo'q.
+1246	Qonun loyihasi o‘zgardi.
+1247	Qonun loyihasi o‘zgardi. Sinov kvitansiyasi yuborilmadi.
+1248	Hisobga foiz yoki miqdor bo'yicha chegirma
+1249	Hisobot ma'lumotlarini fayl sifatida eksport qiling.
+1250	Hisobotni eksport qiling
+1251	Hisobga olingan to'lovlarni ko'ring
+1252	To'xtang
+1253	Hisobni boshqa jadvalga o'tkazing
+1254	Hisobni bir nechta to'lovlarga bo'ling
+1255	Hisobni taqsimlang
+1256	Xodimlar va kirish huquqlari
+1257	Xodimlarning o'zgarishi va davomati.
+1258	Hech qanday printer topilmadi. Kabelni tekshiring yoki manzilni kiriting.
+1259	Sovg'ani tasdiqlang
+1260	Maqsadli zaxira
+1261	Hozircha xarid hisob-fakturalari yoʻq
+1262	Hozircha xaridlar yo‘q
+1265	Hech qanday mahsulot qo'shilmagan
+1266	Hali qaytarilmaydi
+1267	Quyida ikkalasini kiriting va "Saqlash" tugmasini bosing.
+1268	Har bir mahsulotga turli o'lchamlarni bering.
+1269	O'rtacha narx, har bir kvitansiya bilan yangilanadi
+1270	Harakatlarni yuklab bo‘lmadi
+1271	Xarajatlar o'zgardi. Men boshqa birovning o'zgarishlarini yozmadim. Uni qayta oching.
+1272	Xarajat ko'rinishi
+1273	Xarajatlarni hisoblash bilan
+1274	Xarajatsiz
+1275	Xarajatsiz
+1276	Kampaniyalar va sovg'alar
+1277	Kampaniyalar va sovg'alar
+1278	Kampaniyalarni o'rnating va o'zgartiring
+1279	Muqova manzili (ixtiyoriy)
+1280	Muqova rasmi
+1281	Yopiq
+1282	Karta to'lovlari bankka o'tkaziladi (agar joy tanlangan bo'lsa, faqat shu joyning kassasidan).
+1283	Karta versiyasini o‘qib bo‘lmadi. Mahsulotni yana tanlang.
+1284	Kassadan boshlab to'lanadigan xarajatlar.
+1285	Kassir umumiy miqdorni o'zgartirdi
+1286	To / xazina
+1287	Kassa ochiq emas
+1288	Transferga qadar
+1289	Naqd pulga va naqd pulga qadar
+1290	Tafsilotlar avtomatik ravishda qo'shilmaguncha.
+1291	Maʼlumotlargacha yoʻq
+1292	Til server tomonidan tan olinmaydi. Avval uni faollashtiring.
+1293	Tayinlanmaguncha yo'q
+1294	Murosaga qadar
+1295	Kassalar va joylarni yarating, kassalar o'rtasida o'tkazing
+1296	Holatni o'qib bo'lmaguncha. POS-ni yangilang.
+1297	Holat tekshirilmaguncha
+1298	Yaratilgunga qadar
+1299	Kassa tekshirilmoqda
+1300	Operatsiyalargacha
+1301	Kassada to'lanadi
+1302	Kassadan / alohida
+1303	Kassadan to'lanadigan xarajatlar - oziq-ovqat, kommunal xizmatlar va boshqalar.
+1304	To'lovlar va pul harakati
+1305	To'lovlar, g'aznachilik va bank - balanslar, kunlik savdo va o'tkazmalar.
+1306	Tozalarga
+1307	Qishloqlarga boring
+1308	Hisob va miqdorni tekshiring.
+1309	Kassani oching
+1310	To'lovni tahrirlang
+1311	To'lov nomini kiriting
+1312	Menejerdan kassani ochishini so'rang.
+1313	Till bilan bog'lanmagan
+1314	Naqd pul kiritish/chiqish va tortmagacha
+1315	Kassir umumiy miqdorni o'zgartirdi
+1316	Katalogni import/eksport qilish
+1317	Turkum endi mavjud emas.
+1318	Kategoriyalar, mahsulotlar va narxlarni o'zgartiring
+1319	Kategoriyani o'zgartiring
+1320	Kategoriyasiz
+1321	Kategoriyasiz element
+1322	Qanchasini bekor qilish kerak? 1–
+1323	Qog'oz va chop etish tartibi
+1324	Kabob, panjara
+1325	Yon chegara
+1326	Sifat
+1327	Sifat muammosi
+1328	Yopiq
+1329	Qaytgan
+1330	Kim to'laydi
+1331	Kim nima qilgani tarixi
+1332	Kompyuterdan
+1333	Ushbu kompyuter tarmog'iga moslang
+1334	Tekshirish tugallanmadi.
+1335	Nusxalash amalga oshmadi. Matnni tanlang va Ctrl+C tugmalarini bosing.
+1336	Foydalanish huquqlari
+1337	Foydalanish ruxsati tasdiqlandi
+1338	Foydalanish ruxsati tasdiqlandi.
+1339	Kuryer to'lovi
+1340	Bu ilovada kurerlik hisoboti mavjud emas.
+1341	Kuryerlar kassaga kirmaydi: PIN-kod kerak emas, ular yetkazib berish buyurtmasida tanlanadi. Ro‘yxat: Boshqaruv → Yetkazib berish.
+1342	Kuryerni tayinlang
+1343	Kuryer varaqasi chop etilmagan: 
+1344	Kuryer to'lovi
+1345	Kuryer qo'shildi
+1346	Kuryer qo'shildi. Siz ularni yetkazib berishda tanlashingiz mumkin.
+1347	Kuryer bilan
+1348	Kuryerdan olingan
+1349	Kuryerdan to'lov - 
+1350	Kuryerni tanlang
+1351	Kuryerlar
+1352	Kurerlar bilan (to'lovsiz)
+1353	Kurerlar bilan to'lanmagan hisob-fakturalar yo'q
+1354	Kuryerga bering va yoping
+1355	Kuryerga bering va to'lovga o'ting
+1356	Kuryerga bering - #
+1358	Kuryerga berilgan - 
+1359	Kuryerga berilgan - endi to'lovni oling
+1360	Kuryer bilan
+1361	Eski depozit uchun qo'shimcha to'lov
+1362	Assistent: 
+1363	Hisob-fakturalarni o'tkazish
+1364	O'tkazma fakturalarini yashirish
+1365	Ko'cha, bino, kvartira
+1366	Qisqacha tavsif
+1367	Amber
+1368	Yon chegara
+1369	Kamchilik / ortiqcha
+1370	Keshbek / bonus
+1371	LANni qaytadan qidiring
+1372	Havolani nusxalab bo'lmadi.
+1373	Litsenziya hali uzaytirilmagan — hamkoringiz yoki POSSISTEM bilan bog'laning
+1374	Litsenziya tafsilotlari
+1375	Logotip manzili (ixtiyoriy)
+1376	Logotip juda katta
+1377	Logotip, QR va qog'oz sozlamalari bir joyda. Ko'rib chiqish namunaviy tartibni ko'rsatadi; chop etmaydi.
+1378	Mahalliy chat saqlanmadi.
+1379	Logotip saqlanmadi
+1380	Logotip saqlandi
+1381	Logotip juda katta
+1382	Logo URL (ixtiyoriy)
+1383	Logotip, QR va qog'oz sozlamalari bir joyda. Ko'rib chiqish namunaviy tartibni ko'rsatadi; chop etish uchun yuborilmaydi.
+1384	Bekor qilingan
+1385	Bekor qilingan
+1386	Bekor qilingan · 
+1387	Bekor qilinmoqda…
+1388	Bekor sabab
+1389	Bo'sh vaqt
+1390	Bo'shliqni tasdiqlang
+1391	Ish haqi fondi
+1392	Ish haqini belgilang, avanslar va maoshlarni to'lang
+1393	Ish haqi to'lovlari
+1394	Maoshlar
+1395	Yaroqli ish haqini kiriting
+1396	Yaroqli ish haqini kiriting
+1397	Ushbu element menyuga qo'shilmagan
+1398	Qabul qilingan tovarlar
+1399	Tovarlarni qabul qilish
+1400	Tovarlarni qabul qilish rejasi haqiqiy emas.
+1401	Tovarlarni qabul qilish liniyasi haqiqiy emas.
+1402	Tovar kvitansiyasi chop etilmagan - kvitansiyaning o'zi qayd etilgan
+1403	Elementlar soni
+1404	Hech qanday mahsulot topilmadi
+1405	Element yaratilmagan
+1406	Elementlarni yuklab bo‘lmadi
+1407	Uni Elementlar bo'limidan bog'lang
+1408	Buyum va ingredientlar kartalari
+1409	Elementni bir do'kondan boshqasiga ko'chiring
+1410	Elementni o'zgartiring
+1411	Element nomi
+1412	Element nomini kiriting
+1413	Jadval / filial
+1414	Jadval QR kodlari
+1415	Jadval nomi noto'g'ri.
+1416	Jadval endi mavjud emas.
+1417	Jadval o'zgargan yoki ochiq hisob-kitobga ega. Yangi reja tuzing.
+1418	Stol hisobini QR orqali to'lang
+1419	Jadval elementlari
+1420	Jadval tafsilotlarini yuklab bo‘lmadi.
+1421	Jadval tafsilotlari ochilmadi.
+1422	Qavat rejasi haqiqiy emas.
+1423	Qavat rejasi o'zgartirildi. Yangi reja tuzing.
+1424	Qavat rejasi o'zgartirildi. Yana tekshiring.
+1425	Qavat rejasini o'zgartirishga ruxsatingiz yo'q.
+1426	Jadval bandlarini ko'ring
+1427	Jadvalni saqlashni tasdiqlab bo‘lmadi. Jadvallarni tekshiring; u avtomatik ravishda qayta urinilmaydi.
+1428	Jadval roʻyxatini yuklab boʻlmadi.
+1429	Jadval operatsiyasi noto'g'ri.
+1430	Jadval nomi
+1431	Jadval holatini o'zgartirish
+1432	Xarajat (xarajatlar bilan)
+1433	Hech qanday xarajat kiritilmagan
+1434	Narxlarni yashirish
+1435	Narxlarni ko'rsatish
+1436	Xarajat va foyda
+1437	Yuqori narx
+1438	Xarajatlarni hisoblash usuli:
+1439	Menyuni yuklab bo‘lmadi
+1440	Bu ilovada menyuni ulash imkonsiz. Ilovani yangilang va yana tekshiring.
+1441	Menyu toifasi
+1442	Menyu narxi
+1443	Menyu va katalog
+1444	Menyu saqlandi
+1445	Menyu taomi endi mavjud emas.
+1446	Menyuda nashr qilish
+1447	Menyuni CSV sifatida import va eksport qilish
+1448	Menyuni boshqaring
+1449	Menyu va narxlarni tuzating
+1450	Menyuni nashr qilish
+1451	Menyu nomi
+1452	Menyu nomini kiriting
+1453	Menyu toifasi
+1454	Menyu narxi
+1455	Menyu narxini kiriting
+1456	Menyuga element qo'shing
+1457	Menyuga qo'shing
+1458	Menyuga kamida bitta mahsulotni qo'shing
+1459	Menyu nomi
+1460	Menyu narxi
+1461	Menyu toifasi
+1462	Menyu saqlandi
+1463	Menyu yarating
+1464	Menyuda mahsulotni oching va ushbu qurilmani Printer sifatida tanlang. To'lov kvitansiyasi xuddi shu qurilmadan olinishi mumkin.
+1465	Menyular
+1466	Menyular (avtomatik)
+1467	Menyuni oching
+1468	Menyuni nashr eting
+1469	Xabarni jo‘natib bo‘lmadi
+1470	Xabar yuborilmadi
+1471	Mavjud do'kondor bilan birlashing
+1472	Mavjud printerdan foydalaning
+1473	Min / maqsad
+1474	Minimal buyurtma / paket
+1475	Jadvaldagi minimal farq
+1476	Minimal miqdor: agar hisob pastroq bo'lsa, farq "Depozitdan qolgan" sifatida qo'shiladi.
+1477	Minimal zaxira
+1478	Minimal buyurtma
+1479	Minimalga yaqin
+1480	Minimaldan past
+1481	Miqdor haqiqiy emas.
+1482	Miqdor farqi
+1483	Miqdori (og'irligi) bo'yicha
+1484	Miqdori bo'yicha
+1485	Yaroqli miqdorni kiriting
+1486	Miqdorni kiriting
+1487	Miqdorni kiriting: 
+1488	Oshxona chop etish turi
+1489	Oshxona - tanlangan taomlar
+1490	Oshxona - barcha idishlar
+1491	Mavjud ombor xodimi bilan birlashing
+1492	Saqlangan printerdan foydalaning
+1493	Davomiyligi (daq)
+1494	Muddati o‘tgan
+1495	Menejer
+1496	Menejer PIN
+1497	Atrof-muhit
+1498	Taqqoslash (Excel)
+1499	Mijoz
+1500	Mehmon jadval kodini skanerlaydi; buyurtma kassirning roziligini kutadi.
+1501	Mijoz to'lovi
+1502	Mijozlar
+1503	Mijoz
+1504	Mijoz qarzi
+1505	Mijoz rad etdi
+1506	Mijoz kartalarini boshqaring
+1507	Xaridor kurerga to'laydi
+1508	Mijoz tafsilotlari, qarzlar va sodiqlik balanslari.
+1509	Mijozlarni yaratish va tahrirlash
+1510	Mijozlar yo'q
+1511	Mijoz to'lovi
+1512	Mijoz to'lagan
+1513	Xaridor qo'shildi
+1514	Mijoz, qarz va ballar tafsilotlari
+1515	Xaridor: 
+1516	Mijozlar
+1517	Mijozlarni ko'rish
+1518	Xaridorga qaytarilgan
+1519	Yaroqli miqdorni kiriting
+1520	Men mijozdan summani oldim
+1521	Miqdorni kiriting
+1522	Naqd pul ro'yxatga olingan
+1523	Mahsulot
+1524	Mahsulot endi mavjud emas. Uni ro'yxatdan yana tanlang.
+1525	Mahsulotlarni qidirish
+1526	Mahsulot ko'chirilmadi
+1527	Mahsulot o'chirildi yoki arxivlandi.
+1528	Mahsulotlar ro'yxati
+1529	Mahsulot yoki SKU qidirish…
+1530	Mahsulot bo'yicha sotish
+1531	Mahsulot qo'shing
+1532	Mahsulot qo'shildi
+1533	Mahsulotlarni yuklab boʻlmadi
+1534	Mahsulotlar, narxlar va toifalar
+1535	Mahsulot nomi
+1536	Mahsulot nimadan tayyorlanganligini aniqlang
+1537	Mahsulotlar soni 0 dan katta bo'lishi kerak
+1538	Maʼlumotlarni yuklab boʻlmadi.
+1539	Ma'lumotlarni faylga eksport qiling
+1540	Manba
+1541	Manba toifasi
+1542	Salbiy
+1543	Bosqich
+1544	Masalan: Alkogolsiz ichimliklar
+1545	Oshxona ekrani
+1546	Oshxona ekranini ko'ring
+1547	Oshxona ekranini boshqaring
+1548	Oshxona chiptalarini yo'naltirish
+1549	Oshxona - barcha idishlar
+1550	Oshxona - tanlangan taomlar
+1551	Naqd pul chiqarish qayd etilgan
+1552	ENG YANGIsini qayta oching.
+1553	Naqd 
+1554	Naqd pul + karta
+1555	Naqd pul, karta va boshqa to'lov turlari
+1556	Qanchasini bekor qilish kerak? 1–
+1557	Kredit bo'yicha (sherik qarzi)
+1558	Raqam
+1559	Shiftlarni ochish va yopish
+1560	O'zgarishlarni rejalashtirish va o'zgartirish
+1561	Shift o'tkazgich
+1562	Smenalar va davomat
+1563	Shiftni boshqaring
+1564	Namuna fayl
+1565	Namuna elementi
+1566	Asosiy versiya
+1567	Asosiy yo'l
+1568	Nima uchun
+1569	Nima uchun qaytariladi
+1570	Odamlar
+1571	Transport
+1572	Natija (qayta qo'ng'iroq) manzili
+1573	Natijani tekshiring
+1574	Nazoratchi
+1575	Joylashuv (qaysi do'kon)
+1576	Joy belgilanmagan
+1577	Joylashuv va ish haqini belgilash
+1578	Joy yaratilgan
+1579	Xodimlar, ish haqi va omborga kirish
+1580	Joy nomi
+1581	Joyni nomini o'zgartiring
+1582	Joy nomini kiriting
+1583	Joylar va bog'langan pullar
+1584	Joylar va tillar bo'yicha
+1585	Joylar, do'konlar, kassalar va masofadan boshqarish
+1586	Joylashuvni boshqarish
+1587	Ofitsiant (xizmat ko'rsatuvchi)
+1588	Ofitsiantlar tomonidan
+1589	Tasdiqlang: printer ulanishi yangilanadi
+1590	Ular narxidan arzonroq ko'rinadi. Stokda yoki retsept satrida narxni kiriting.
+1591	Onlayn to'lov hozir ochiq emas. Sizning joriy foydalanish ruxsatingiz bu so‘rov bilan o‘zgarmadi.
+1592	Optimal tartib
+1593	O'rtacha kechikish
+1594	O'rtacha etkazib berish
+1595	PDF yaratish uchun Restaurant POS-ning yangiroq versiyasi kerak.
+1596	PIN-kod klaviaturasi
+1597	PIN-kodni tozalang
+1598	PIN-kodlar mos kelmaydi. Yangi PIN-kodni yana kiriting
+1599	PLU (shkala kodi)
+1600	PNG, JPEG yoki WebP tasvirini tanlang.
+1601	PNG, JPEG yoki WebP tasvirini tanlang.
+1602	POSdan javob yo'q: 
+1603	POS-ga ulanib bo'lmadi. Yana tekshiring.
+1604	POS yordamchisidan uzatilgan\n
+1605	POS menyusini yangilang
+1606	POS menyusini yangilang
+1607	POS maʼlumotlarini yuklab boʻlmadi.
+1608	POS maʼlumotlarini yuklab boʻlmadi. Yana tekshiring.
+1609	POS yadrosi
+1611	Paket hajmi (0 = yo'q)
+1612	Valyutani ko'rsatish
+1613	Hamkorni tanlang
+1614	Hamkor qo'shildi
+1615	Hamkorni tahrirlang
+1616	Printer sozlamalari
+1617	Ushbu ilovada printer sozlamalarini o‘zgartirib bo‘lmaydi.
+1618	Printerni ulash uchun NEWEST ni to‘liq yoping va qayta oching.
+1619	Printerdan javob yo‘q. Navbatni Sozlamalar → Printerda tekshiring; Men avtomatik ravishda qayta urinmayman.
+1620	Printer tafsilotlarini yuklab bo‘lmadi.
+1621	Printerlar roʻyxatini yuklab boʻlmadi.
+1622	Printer ro‘yxati noto‘g‘ri
+1623	Printer ro‘yxatini o‘qib bo‘lmadi
+1624	Printer sinovi bu ilovada mavjud emas.
+1625	Printer sinovi printerni boshqarish va chop etish ruxsatini talab qiladi.
+1626	Hech qanday printer topilmadi. Kabelni ulang va USB yoki LANni qaytadan qidiring yoki manzilni kiriting.
+1627	Printer topshiriqlarini yuklab bo‘lmadi
+1628	Printer qayta ishga tushmoqda, 30 soniyagacha kuting…
+1629	Printer bilan ishlash muvaffaqiyatsiz tugadi
+1630	Printerlarni sozlang, ishlarni qayta chop etish va bekor qilish
+1631	Printer nomi
+1632	Printer nomi va manzilini tanlang
+1633	Printerlarni yuklab bo‘lmadi
+1634	Saqlangan printerlar yuklanmoqda…
+1635	Ilova versiyasi
+1636	Bu pul tushmaguncha
+1637	Pul tushadigan kassa / g'aznani tanlang
+1638	QR havolasini saqlab bo‘lmadi
+1639	QR xizmati ochilmadi
+1640	QR orqali toʻlash
+1641	QR toʻlovi yoqilgan
+1642	QR qulfini to'xtating
+1643	QR kodlarini o'zgartiring
+1644	QR kodlarini almashtiring
+1645	QR havolasini saqlab bo‘lmadi
+1646	QR menyusi yangilandi
+1647	QR menyusi yangilandi
+1648	QR menyusi chop etildi
+1649	QR xizmati mavjud emas
+1650	QR to'lovi
+1651	QR to'lovi (Epoint)
+1652	QR toʻlovi ochilmadi.
+1653	QR to'lovini to'xtating
+1654	QRni yashirish uchun yuqoridagi kalitni o'chiring. Agar havola bo'sh bo'lsa, QR yo'q; havola matn sifatida chop etilmaydi.
+1655	QRni yashirish uchun yuqoridagi kalitni o'chiring. Agar havola bo'sh bo'lsa, QR yo'q; havola matn sifatida chop etilmaydi.
+1656	Hujjat
+1657	Hisob-faktura 
+1658	Hujjat / ism / eslatma
+1659	Hisob-faktura tuzatildi
+1660	Hisob-faktura oʻchirildi
+1661	Hisob-fakturalar
+1662	Bu ilovada hisob-fakturalar mavjud emas.
+1663	Hisob-fakturani bekor qiling
+1664	Hisob-fakturani tanlang
+1665	Hisob-faktura jami
+1666	Qaytarilishi kerak bo'lgan summadan ko'proq
+1667	Xordiq; qolganlar 
+1668	Birjani tuzatish sababini kiriting.
+1669	Aksiya o'zgardi. Yangi reja tuzing.
+1670	Aksiya × sotib olish narxi
+1671	Aksiya × sotish narxi
+1672	To'lov balansi
+1673	Balans: 
+1674	Birja
+1675	Stok va buyumlar harakati
+1676	Stok va buyumning harakatini kuzatib boring
+1677	Yaroqli zaxira miqdorini kiriting: masalan. 12 yoki 1250.
+1678	To'g'ri zaxira, rekord yo'qotish va chiqindilar
+1679	Qimmatli qog'ozlarni ko'rish uchun do'konni tanlang.
+1680	Qora fonli rasm qora blok sifatida chop etiladi. Shaffof yoki oq fonga ega logotipni tanlang.
+1681	Qoralama xaridlar
+1682	Loyihaga qo'shilgan
+1683	Aralash
+1684	Qaytish / hisobdan chiqarish
+1685	Qaytish muvaffaqiyatsiz tugadi
+1686	Qaytish varaqasi chop etilmagan
+1687	Qaytish - faktura 
+1688	Qaytariladigan miqdorni tanlang
+1689	To'lovni qaytarish uchun: 
+1690	Qaytarilgan mahsulot va miqdorni kiriting
+1691	Qaytarilgan mahsulot yoki miqdorni tanlang
+1692	Qaytgan
+1693	Qaytarildi - summa qarzdan olib tashlandi
+1694	Qaytgan: 
+1695	Qaytgan
+1696	Daromad hujjatini to'g'rilang
+1697	Daromad qayd etildi
+1698	Eslatmani yozing
+1699	Qisman kvitansiya
+1700	Narxi (₼)
+1701	Narxi (₼, bo'sh = oxirgi xarid)
+1702	Narx o'zgardi (faqat shu hisobda)
+1703	Narx o'zgarishining sababi
+1704	Narx o'zgarishi
+1705	Narx farqi
+1706	Narxi: jami
+1707	Yaroqli narxni kiriting
+1708	Narxni qo'lda o'zgartiring
+1709	Narxsiz ingredient
+1710	Mehmon hisobni telefon orqali to'laydi (Epoint)
+1711	Mehmonlarning kelishini rejalashtiring va rezervasyonlarni kuzatib boring.
+1712	Ulanmagan
+1713	Jadvalni boshqaring
+1714	Jadvalni ko'ring
+1715	Guruh nomini va har bir mahsulot hajmini kiriting.
+1716	Qisqacha tavsif
+1717	Qabul qilingan
+1718	Qabul qilindi - zaxiraga qo'shildi
+1719	Qabul qilindi
+1720	Qabul qilinadigan miqdorni kiriting
+1721	Qabul qilish
+1722	Qabul qilish
+1723	Kvitansiya kodi
+1724	Kvitansiya kodini kiriting
+1725	Kvitansiyani chop eting
+1726	Kalyan
+1727	Hisobot ma'lumotlarini faylga eksport qiling.
+1728	Tahrirlash
+1729	Tahrir tasdiqlanmadi. Qayta urinishdan oldin kartani tekshiring.
+1730	Retsept saqlandi
+1731	Retsept nomini kiriting
+1732	Retseptlar
+1733	Retseptni ko'ring
+1734	Rasm 8 MB dan kichik bo'lishi kerak.
+1735	Rasm oʻlchamlari juda katta.
+1736	Rasmni oʻqib boʻlmadi.
+1737	Rasmni olib tashlang
+1738	Restoran nomi, manzili, telefoni va ish vaqti kvitansiyaning yuqori qismida ko'rsatiladi.
+1739	Restoran, displey va printer
+1740	Restoran, printer, kvitansiya va tizim
+1741	Bandlovlarni yaratish, ko'chirish va bekor qilish
+1742	Rezervasyon yaratildi
+1743	Rezervasyonlarni boshqarish
+1744	Retsept narxi
+1745	Rol nomi talab qilinadi
+1746	Chop etish maqsadi belgilanmagan
+1747	Rollar va ruxsatlar
+1748	Rollarni yarating va ruxsat bering
+1749	Rollar va ruxsatlar
+1750	Rollar yuklanmoqda…
+1751	Rol nomi
+1752	Rad etilgan
+1753	Rad etilgan (
+1754	Rad etilgan
+1755	Rad etish
+1756	Raf
+1757	Rang
+1758	Sotilgan, daromad va foyda tanlangan davr uchun
+1759	Sotilgan
+1760	Sotilgan (₼)
+1761	Sotilgan: 
+1762	Har bir satrdagi belgilar
+1763	Sotish
+1764	Sotish #
+1765	Sotish (₼)
+1766	Sotish tafsilotlari / tahrirlash
+1767	Sotish tuzatildi
+1768	Sotish qiymati
+1769	Savdo hisoboti toʻgʻri yuklanmadi.
+1770	Sotish toifasi
+1771	Savdo nuqtalari bo'yicha
+1772	Savdo nuqtasi (kompyuter)
+1773	Sotish hisob-fakturalari
+1774	Savdo schyot-fakturalari — joylashuv, till, ofitsiant, chegirma, qarz; qaytaradi va hisobot beradi.
+1775	Sotish hisob-fakturalari, deklaratsiyalar, hisobotlar
+1776	Savdo schyot-fakturalari, deklaratsiyalar va savdo hisoboti
+1777	Sotish narxi (₼)
+1778	0 ₼ dan yuqori sotish narxini kiriting.
+1779	Savdolar soni qayta tiklansinmi? Retseptlar va zaxiralar o'zgarmaydi.
+1780	Sotish o'chirildi
+1781	Savdo va ish kuni hisobotlari
+1782	Savdo va operatsion hisobotlar
+1783	Sotish yo'q
+1784	Sotish - xaridlar
+1785	Savdoni tahrirlash
+1786	Sotuvda ko'rsatilgan ism
+1787	Sotuvda ko'rsatish
+1788	Savdoda ko'rsatish uchun sotish narxini kiriting
+1789	Sotuvda "1 porsiya / Yarim porsiya" taklif etiladi. Retseptning yarmi stokdan olinadi.
+1790	Sotishdan olingan foyda
+1791	Sotishdan olingan foyda (₼)
+1792	Sotish
+1793	Savdolarni ko'rish
+1794	Savdoni o'chirish
+1795	Sotishni toping va uni qaytarib bering
+1796	Sotish tafsilotlari / tahrirlash
+1797	Saqlanmagan
+1798	Saqlangan · uni o'zgartirish uchun yangisini kiriting
+1799	Saqlangan
+1800	Hisoblashni davom eting
+1801	Veb-saytda to'lash
+1802	Hisoblangan
+1803	Hisoblanmagan elementlarni qayta o'rnatish (eski qoldiqlar o'chiriladi)
+1804	Elementlarni qayta tiklash hisobga olinmaydi
+1805	Hisoblanmaydi
+1806	Hisoblangan
+1807	Hisoblash
+1808	Aktsiyalar soni
+1809	Hisob zaxiraga yuklandi
+1810	Qimmatli qog'ozlar hisobini bajaring va tugating
+1811	Hisob bekor qilinsinmi? Stokga tegilmaydi.
+1812	Hujjatni hisoblash
+1813	Till va tanlangan taomlarni tanlang, so'ng Döner-ni belgilang. Mijoz va tayyor chiptalar bir xil qurilmadan alohida foydalanadi.
+1814	Server mos kelmaydigan operatsiyani so'radi.
+1815	Serverdagi nusxa shikastlangan. Qo'llab-quvvatlashga yozing.
+1816	Serverdagi nusxalar
+1817	Server kirishni tasdiqlay olmadi. Ulanishni tekshiring.
+1818	Serverda tekshiring
+1819	Serverga ulanish yo'q. Yana tekshiring.
+1820	Serverga ulanib bo‘lmadi.
+1821	Tanlangan taomlar - döner, bar va boshqalar.
+1822	Tanlangan
+1823	Tanlangan mahsulotlar ushbu turkumga o'tadi.
+1824	Tanlangan printer endi mavjud emas. Yana tanlang.
+1825	Tanlangan idishlar - panjara, bar va boshqalar.
+1826	Tanlangan zal endi mavjud emas.
+1828	Tanlanganni qo'shing (
+1829	Tanlangan uchun to'lovni oling
+1830	Buyurtma ochilmadi
+1831	Buyurtma kechikkan
+1832	Buyurtma hisob-kitobga qo'shildi. Uni oshxonaga yuborishni unutmang.
+1833	Buyurtma qoidalari
+1834	Buyurtma narxi
+1835	Buyurtma holatini o'zgartirish
+1836	Buyurtma taklifini tayyorlang
+1838	Buyurtma yarating
+1839	Buyurtma yuklanmadi
+1840	Buyurtmada mahsulot narxini o'zgartiring
+1841	Buyurtmani o'chirib qo'ying
+1842	Kuryerga buyurtma bering va uning holatini o'zgartiring
+1843	Buyurtmani siljiting
+1844	Buyurtmani bekor qiling
+1845	Buyurtmani yoki undagi mahsulotni bekor qiling
+1846	Buyurtmalar
+1847	Buyurtmalar va kurerlar
+1848	Buyurtmalar va ularning tarixi
+1849	Buyurtmani yetkazib berish va kurerlarni kuzatib boring.
+1850	Buyurtmalarni ko'rish
+1851	Buyurtmaga chegirma qo'llang
+1852	Jadval boshqaruvida o'chirish natijasini tekshiring. Operatsiya avtomatik ravishda takrorlanmaydi.
+1853	Oʻchirish rejasi haqiqiy emas.
+1854	O'chirish sababini kiriting
+1855	Miqdor olib tashlandi
+1856	O'chirilganlar ham
+1858	Buyurtma qonun loyihasiga qo'shildi. Uni oshxonaga yuborishni unutmang.
+1859	Buyurtmani to'xtating
+1860	Tizim diagnostikasi
+1861	Tizim va restoran sozlamalari
+1862	Veb-saytda to'lash
+1863	Qora fon chekda qora blok sifatida chop etiladi. Shaffof yoki oq fonga ega logotipni tanlang.
+1864	Roʻyxat
+1865	Ro'yxatni qidiring: ism / shtrix-kod
+1866	Skaner bilan skanerlash · agar bo'sh qolsa, avtomatik
+1867	So'nggi xarid narxi
+1868	Oxirgi xarid narxi (qo'shimcha xarajatlar bilan)
+1869	Oxirgi bulutli zaxira nusxasi amalga oshmadi. Oldingi muvaffaqiyatli nusxa saqlanadi.
+1870	Oxirgi yangilanish: 
+1871	Muddati
+1872	Oxirgi nusxa tekshirildi va serverda saqlangan.
+1873	Oxirgi narx
+1874	Oxirgi raqamni o'chiring
+1875	So'nggi sotuvlar
+1876	Oxirgi xato
+1877	Oxirgi yangilangan: 
+1878	Oxirgi chiqish kodi
+1879	Standart PIN-kod xavfsiz emas. Yangi 4 xonali PIN-kodni kiriting
+1880	Statik IP va shlyuzni qo'llang
+1881	Aktsiyalarni tuzatish va hisobdan chiqarish
+1882	Stok balansi va mahsulot harakati
+1883	Birja balansini ko'rish
+1884	Stoklarni kuzatib boring, mahsulotlar qo'shing va harakatni boshqaring.
+1885	Chat saqlanmadi.
+1886	Oʻchirilgan
+1887	Oʻchirilgan
+1888	Qayta tiklash
+1889	Qayta tiklash va chiqish
+1890	Qayta tiklashdan beri
+1891	Qayta tiklash amalga oshirildi
+1892	Saralash:
+1893	Sabab *
+1894	Sababini kiriting
+1895	Noto'g'ri javob
+1896	Buyurtma noto'g'ri
+1897	Xatolik bilan kiritilgan
+1898	Ruxsatlar
+1899	Ruxsatlar saqlandi — xodimlar ularni keyingi tizimga kirishda olishadi
+1900	Hujjat
+1901	Qator yo'q
+1902	Har bir satrdagi belgilar
+1903	To'liq bulutli zaxira
+1904	To'liq qaytarildi
+1905	To'liq to'lov
+1906	To'liqlik
+1907	Topilmadi
+1908	Sana tanlang
+1909	Tuzatilgan sana — partiya yana ishlatilmoqda
+1910	Sana tanlang
+1911	Sana va vaqt
+1912	Sana tanlang
+1913	Shirinlik
+1914	Yetkazib beruvchi, xodim, mijoz
+1915	Qaytadan kiring
+1916	Terminal uchun eksport qilish (TXT)
+1917	Terminaldan / fayldan yuklang
+1918	Yetkazib berish narxi: 
+1919	Yetkazib berishni tahrirlash
+1920	Sinov sahifasi yuborildi
+1921	Sinov sahifasini yuborib bo‘lmadi: 
+1922	Jami oʻzgardi: 
+1923	Umumiy miqdorni o'zgartiring
+1924	Transfer amalga oshmadi
+1925	Yaroqli miqdorni kiriting
+1926	Yaroqli miqdorni kiriting
+1927	Barcha qurilmalar sinab ko'rildi. Agar printer tarmoqda bo'lsa, uning manzilini kiriting.
+1928	Barcha taomlar - asosiy oshxona
+1929	Barcha to'lovlar
+1930	turkcha
+1931	Ta'minot
+1932	Yetkazib beruvchi
+1933	Yetkazib beruvchining hisobiga
+1934	Yetkazib beruvchi va xarid buyurtmasi
+1935	Yetkazib beruvchi va mahsulotlarni tanlang
+1936	Yetkazib beruvchilarni yarating, xarid buyurtmalarini tahrirlang
+1937	Yetkazib beruvchilar yo'q
+1938	Yetkazib beruvchi shartlari
+1939	Yetkazib beruvchi, xodim, mijoz - qarz va to'lov
+1940	Yetkazib beruvchilar va sotib olish
+1941	Yetkazib beruvchilar va xaridlar
+1942	Yetkazib beruvchilar va mijozlar
+1943	Yetkazib beruvchilar va mijozlar - bir joyda qarzlar.
+1944	Yetkazib beruvchilarni ko'rish
+1945	Yetkazib beruvchilarga qarz
+1946	Yetkazib beruvchilarga nima qarzimiz bor
+1947	Yetkazib beruvchini tanlang
+1948	Yetkazib beruvchini tanlang yoki uning nomini kiriting
+1949	Yetkazib beruvchi kodi
+1950	Yetkazib beruvchiga to'lov
+1951	Yetkazib beruvchilar
+1952	Xavfsiz rejim
+1953	Taklif
+1954	Agar kerak bo'lsa
+1955	Ta'mirlash
+1956	Toza
+1957	Sozlamalar
+1958	Ingredientlarni qidirish
+1959	Ingredientlar, qismlar va narx
+1960	O'lchovga eksport qiling
+1961	Tasdiqlangandan so'ng, tovarlar zaxiraga kiradi, 
+1962	Tasdiqlash
+1963	Tasdiqlang va qabul qiling
+1964	Tasdiqlang: printer ulanishi o'zgaradi
+1965	Tasdiqlang: eski kodlar ishlashni to'xtatadi
+1966	Tasdiqlandi - bu buyurtma bo'ldi
+1967	Tavsif
+1968	USB orqali printer topilmadi.
+1969	Hech qanday USB printer topilmadi.
+1970	USB-ni qaytadan qidiring
+1971	Birlik narxi (₼)
+1972	Valyutani ko'rsatish
+1973	Variant narxi
+1974	Standart shlyuz
+1975	Vaqt noto'g'ri
+1976	Muddati o‘tgan
+1977	Muddati o‘tgan 
+1978	Muddati tugagan (
+1979	Muddati tugagan (o'chirish uchun)
+1980	Muddati tugagan, hisobdan chiqarilgan
+1981	O'z vaqtida
+1982	Ma'lumotlarni faylga eksport qiling
+1983	Ma'lumotlar bazasi
+1984	Yoki miqdor (agar mahsulot tanlanmagan bo'lsa)
+1985	Yoki miqdori bo'yicha (₼)
+1986	Rol
+1987	Rol uchun ruxsatlar "Ruxsatlar" yorlig'ida o'rnatiladi.
+1988	Status
+1989	Windows xavfsizlik devori printerning javobini bloklaydi. "Ruxsat berish (Administrator)" tugmasini bosing va Windows-ga "Ha" deb javob bering.
+1990	X hisobot
+1991	X hisobotini olib bo'lmadi.
+1992	X hisoboti bu ilovada mavjud emas.
+1993	Ingredient yoki birlik o'zgargan. Xarajatlarni qayta tekshiring.
+1994	Ingredient nomini kiriting
+1995	Xprinter topilmadi. Printerning Ethernet kabeli ushbu kompyuter routeriga ulanganligini tekshiring.
+1996	Xprinter topilmadi. Ethernet kabeli ushbu kompyuterning routerga ulanganligini tekshiring.
+1997	Xprinter - IP va shlyuz
+1998	Xprinter - IP va shlyuz
+1999	Xarajat / qadar
+2000	Xarajat o'chirildi
+2001	Xarajatlarni qo'shing
+2002	Xarajatlar
+2003	Xarajatlarni qayd etish
+2004	G'aznachilik
+2005	Pul o'tkazish yo'li bilan xazinaga kiradi va chiqadi.
+2006	Saqlash (tasdiqlanmagan)
+2007	Saqlangan
+2008	Saqlashda aktsiya va yetkazib beruvchining qarzi yangi miqdor va narxga tuzatiladi.
+2009	Faqat faqat o'qish uchun so'rov bajariladi.
+2010	Faqat retseptsiz
+2011	Faqat buyurtma bering
+2012	Yaratilgan
+2013	Tanlanganlarni yarating va qo'shing
+2014	Yarim porsiya narxi
+2015	Yarim porsiya narxi (₼)
+2016	Yaroqli yarim porsiya narxini kiriting (yarim qism uchun bo‘sh qoldiring).
+2017	Chop etilgan
+2018	Shrift kengligi
+2019	Shrift balandligi
+2020	Printerni tanlang
+2021	Printer qayta ishga tushmoqda, 30 soniyagacha kuting…
+2022	Printer - MAC / joriy IP
+2023	Printerlar yuklanmoqda…
+2024	Printer nomi
+2025	Kirilmagan
+2026	Yashil
+2027	Zaxira nusxa
+2028	Zaxiralash va tiklash
+2029	Zaxiralash va tiklash
+2030	Jami oʻzgardi: 
+2031	Yakuniy miqdorni o'zgartiring
+2032	Idish nimadan tayyorlanganini yozing - xarajat avtomatik ravishda hisoblanadi.
+2033	Idish
+2034	Idishni toping
+2035	Taom yoki toifa
+2036	Taom yoki turkumni qidiring…
+2037	Idishlar
+2038	Ovqatlanish (chegirma)
+2039	Idish nimadan tayyorlanganini yozing - xarajat va foyda avtomatik ravishda hisoblanadi.
+2040	Yangi IP tasdiqlangandan so'ng, POS-dagi printer manzilini ham o'zgartiring va sinov kvitansiyasini chop eting.
+2041	Yangi IP manzil
+2042	Printer yangi IP, niqob va shlyuz haqida xabar berdi va tasdiqladi.
+2043	Yangi PIN kod (4 ta raqam, agar bo'sh bo'lsa, o'zgarmaydi)
+2044	Yangi PIN kod (4 ta raqam, bo'sh qoladi)
+2045	Yangi PIN-kodni yana kiriting
+2046	Yangi QR buyurtmasi: 
+2047	Yangi QR buyurtmasi: 
+2048	Yangi xarid fakturasi
+2049	Yangi oy boshlanganda, har bir xodim yana to'liq ish haqini ko'rsatadi.
+2050	Yangi umumiy kalit uchun shaxsiy kalitni ham kiriting.
+2051	Yangi jami (taxminiy)
+2052	Yangi xodim
+2053	Yangi element yaratildi
+2054	Yangi element nomi
+2055	Yangi mijoz
+2056	Yangi narx (₼) · 
+2057	Yangi buyurtma oching va mahsulotlarni qo'shing
+2058	Yangi amal qilish muddati
+2059	Yangi jami (₼) · hozir 
+2060	Yangi yetkazib beruvchi nomi
+2061	Yangi xarajat
+2062	Yangi joylashuv
+2063	Yangi yetkazib berish buyurtmasi
+2064	Qayta boshlash urinishlari
+2065	Qayta chop etish
+2066	Yangilash
+2067	O'rindiqlar 1-100 bo'lishi kerak.
+2068	Mahalliy zaxira nusxasini yarating va uni qayta tiklang
+2069	Mahalliy operatsiya muvaffaqiyatsiz tugadi.
+2070	Joylashuv
+2071	Obyektlar
+2073	Joylashuvni tahrirlash
+2074	Yashil
+2075	Yo'q - keyingisini sinab ko'ring
+2076	Tekshiring va zaxiralang
+2077	Tekshirish tugallanmadi.
+2078	Sinov sahifasi yuborildi
+2079	Sinov sahifasi yuborilmadi: 
+2080	Tekshiruvlarni o'tkazib yuborishga ruxsat bering
+2081	Sinov uchun 1₼ hisobni oching: Toʻlov → “QR orqali toʻlash”, telefon orqali skanerlash va toʻlovni amalga oshirish.
+2082	Tekshirildi: hali faol to'lov yoki bepul kirish huquqi yo'q.
+2083	Tekshirilmoqda…
+2084	Tekshirilmoqda…
+2085	Yuqoriga
+2086	Administrator hisobingizga Restoran POS-ni qo'shishi kerak. Boshqa POS uchun to'lov uni qulfdan chiqarmaydi.
+2087	Kompakt ro'yxat
+2088	Z hisoboti
+2089	Z hisobotini olib bo'lmadi. Boshqaruv panelida kun holatini tekshiring.
+2090	Z hisoboti bu ilovada mavjud emas.
+2091	Zal nomi haqiqiy emas.
+2092	Zal endi mavjud emas.
+2093	Zal endi mavjud emas. Yangi reja tuzing.
+2094	Zal rejasi o'zgardi.
+2095	Zal rejasini tahrirlash
+2096	Zallar va stol tartibi
+2097	Zallar va stol tartibi
+2098	Zalni yaratish tasdiqlanmadi. Jadval boshqaruvini tekshiring.
+2099	Yo'qotish
+2100	Zararga sotilgan
+2102	ism yoki telefon
+2103	sotib olish
+2104	sotib olish narxi
+2105	aktsiya ko'rinishi
+2106	oylik ish haqi
+2107	ochiq
+2108	ochiq
+2109	dushanba
+2110	yopiq
+2111	boshqasigacha
+2112	qarz miqdori
+2113	bu kompyuter
+2114	Juma
+2115	Payshanba
+2116	davrida
+2117	API kalitlarini epoint.az asboblar panelidan toping: ochiq kalit ("i" bilan boshlanadi) va shaxsiy kalit.
+2118	ushlab qolingan
+2119	hammasi
+2120	tayyor
+2121	tayyor
+2122	tayyorlanmoqda
+2123	tayyorlanmoqda
+2124	hali yopilmagan
+2125	yopiq
+2126	kompyuter 
+2127	bekor qilingan
+2130	menyuni tahrirlash
+2131	oshxonaga yuborildi
+2132	tegishli
+2133	buyumlar
+2134	mahsulotni tahrirlash
+2135	masalan. Aysel
+2136	masalan. "Bazar" MChJ
+2137	masalan. Coca-Cola 1 l
+2138	masalan. 2-filial, Narimanov
+2139	masalan. 1 gacha, G'aznachilik
+2140	masalan. Till, Oshxona, Gril, Bar
+2141	masalan. do'kondan non
+2142	masalan. Pomidor
+2143	masalan. Homiylik
+2144	masalan. do'kon ijarasi
+2145	masalan. oylik hisob
+2146	masalan. kassir Elvin oldi
+2147	masalan. faktura raqami. 123
+2148	masalan. eshikda jiringla
+2149	masalan. haydovchi, mashina raqami
+2150	masalan. xato bilan kiritilgan, sinov savdosi
+2151	masalan. buzilgan holda keldi
+2152	masalan. Ichimliklar
+2153	masalan. Go'sht muzlatgichi
+2154	oshxonaga yuborildi
+2155	joylashuv narxi
+2156	aktsiyalarni tuzatish
+2157	aktsiya × sotib olish
+2158	aktsiya × sotish
+2159	aktsiya bo'yicha: sotish - sotib olish
+2160	narx
+2161	sotilgan - tannarx
+2162	sotish
+2163	sotish summasi (qaytib olinadi)
+2164	sotish - daromad
+2165	sotish narxida 
+2166	hisoblanmaydi
+2167	buyurtma / qisman qabul qilish
+2168	ro'yxatda
+2169	sabab
+2170	muvaffaqiyatli
+2171	sarflash uchun ball
+2172	yoki bosing.", "Printerni kiriting
+2174	Ish tartibi
+2175	Chop etish kengligi printerning jismoniy xususiyatlariga mos kelishi kerak.
+2176	Chop etish kartalarini yuklab oling
+2177	Chop etish vazifalari
+2178	Chop etish usuli
+2179	Yetkazib berish muddati (kun)
+2180	Yetkazib berish fakturasi #
+2181	Yetkazib berish buyurtmalari va kurerlik hisobotlari
+2182	Yetkazib berishni yarating va kurerlarni boshqaring
+2183	Yetkazib berish va kurerlar
+2184	Yetkazib berishni boshqaring
+2185	Yetkazib berishni ko'rish
+2186	Yetkazib berishni tahrirlash
+2187	Yetkazib berildi
+2188	Yo'qolgan
+2189	Kvitansiya sozlamalari saqlandi
+2190	Kvitansiya sozlamalarini saqlang
+2191	Kvitansiya tartibi
+2192	Kvitansiya logotipi
+2193	Kvitansiya topilmadi
+2194	Kvitansiyalarni chop etish
+2195	Kvitansiyani chop etish va qayta chop etish
+2196	Kvitansiya va to'lovlarni qaytarish bilan qaytariladi
+2197	Kvitansiyani oldindan ko'ring
+2198	Juda koʻp yuklangan. Bir soatdan keyin qayta urinib ko'ring.
+2199	tizimdan chiqish
+2200	Chiqish kodi
+2201	Og'irlik shtrix-kod prefiksi
+2202	Og'irligi bo'yicha (shkala)
+2203	O'rtacha tortish
+2204	PLU bilan og'irlik bo'yicha sotilmaydi
+2205	To'lov hujjatini tahrirlash
+2206	To'lovni tekshirish
+2207	To'lovlar
+2208	To'lovlarni solishtiring
+2209	Birlashtirilgan to'lovlar ro'yxati
+2210	To'lovni tekshiring
+2211	To‘lash
+2212	Toʻlangan: 
+2213	To‘landi
+2214	To'lov muddati: 
+2215	To'lanmagan (
+2216	To'lanmagan hisob-fakturani tanlang
+2217	To'lanmagan qism siz tanlagan shaxsning qarziga qo'shiladi.
+2218	To'langan summa umumiy summadan oshmasligi kerak
+2219	To'lovni qabul qiling
+2220	Qabul qilingan to'lov - 
+2221	To'lovni ochish uchun tugmani tanlang.
+2222	To'lov qarzdan oshmasligi kerak
+2223	To'lov hujjatini tahrirlash
+2224	To'lov qayd etilgan
+2225	To'lovlarni qabul qiling
+2226	Toʻlov sahifasi ochilmadi.
+2227	To'lov va oxirigacha
+2228	To'lov usuli
+2229	To'lovni oling
+2230	To'lovni hozirgacha oling; hisob yopiladi.
+2231	To'lovni mijozga qaytaring
+2232	To'lovni tanlang
+2233	To'lovni tekshirish
+2234	To'lovlar
+2235	Toʻlovlarni yuklab boʻlmadi
+2236	To'lovlarni solishtiring
+2237	To'lovlarning yagona ro'yxati
+2238	To'lov cheklari
+2239	To'lovlarni ko'rish
+2240	Hajmi (
+2241	O'lchov birligi
+2242	Hajmi variantlari
+2243	O'lchamlar birlashtirilmagan
+2244	O'lchamlarni birlashtiring
+2245	To'g'ri o'lchamlar va narxlarni kiriting. O'lchamlar takrorlanmasligi kerak.
+2246	Avval POS menyusiga mahsulotlar qo'shing.
+2247	Avval printer nomini kiriting
+2248	Ko‘rib chiqish amalga oshmadi
+2249	Oldindan ko'rish tanlangan sozlamalarni ko'rsatadi. Sinov kvitansiyasini jismoniy printerda alohida chop eting.
+2250	Ko‘rib chiqish amalga oshmadi
+2251	Oldindan ko'rish tanlangan sozlamalarni ko'rsatadi. Sinov kvitansiyasini jismoniy printerda alohida chop eting.
+2252	Shuningdek, o'zlariga tegishli bo'lmagan buyurtmalarni yoping
+2253	Umumiy CSV
+2254	Umumiy balans
+2255	Jami zaxira
+2256	Manzilni kiriting
+2257	Mahsulot
+2258	Mahsulot / shtrix kodi
+2259	Mahsulot nomi
+2260	Mahsulotlarni qidirish
+2261	Mahsulot topilmadi
+2262	Mahsulotlar alohida: 
+2263	Mahsulotlar: 
+2264	Yuqoriga qo'shing
+2266	Usul
+2267	Muqova fotosurati
+2268	Muqova URL manzili (ixtiyoriy)
+2269	chorshanba
+2270	seshanba
+2271	to'lov miqdori
+2272	masalan. Till, Oshxona, Kabob, Bar
+2273	mahsulot
+2274	OCHILISh
+2275	Ijara
+2276	Ruxsat berish (Administrator)
+2277	Import tugallandi: 
+2278	Import qilinmoqda…
+2279	Import
+2280	Ochilish balansi (₼)
+2281	Rad etilgan
+2282	Rad etish sababi
+2283	Hozir zaxiralang
+2284	Hozir to'langan (₼) - agar bo'sh bo'lsa, hammasi qarzga o'tadi
+2285	Internet yo'q. Yordamchi faqat onlayn ishlaydi. Xabar yuborilmadi.
+2286	Internet yo'q. Shikoyat yuborilmadi.
+2287	Chiqindi
+2288	Chiqindi / buzilgan
+2289	Ishlab chiqarish
+2290	Issiq bo'lim
+2291	Foydalanish faol
+2292	Foydalanish huquqlari
+2293	Kirish tasdiqlandi.
+2294	Foydalanuvchilar
+2295	Yo'qotish
+2296	Yo'qotish (hisoblash, tuzatish)
+2297	Yo'qotishlar
+2298	Yo'qotish qiymati: 
+2299	Eksport
+2300	Ruxsat berish (Administrator)
+2301	Ichkariga o'ting
+2302	O'tish
+2303	Ichish
+2304	Ichimliklar / suv
+2305	Ish kunini oching va yoping
+2306	Ish tartibi
+2307	Ish maydoni
+2308	Operatsiya tarixi
+2309	Biznes
+2310	Hech qanday biznes tayinlanmagan
+2311	Biznes boshqaruvi
+2312	Ishlash
+2313	Xodimlarning hisoblari, joylashuvi va ish haqi to'lovlari.
+2314	Xodimlar ro'yxati
+2315	Xodimlarni yaratish va o'chirish
+2316	Xodimlar yo'q - Xodimlar ro'yxati yorlig'ida bittasini yarating.
+2317	Xodim: 
+2318	Xodimlar bo'limlari
+2319	Xodimlar, ruxsatnomalar va ish haqi
+2320	Xodimlarni boshqaring
+2321	Oylik ish haqi, avanslar va ovqatdan ajratmalar.
+2322	Kirish va chiqish soati
+2323	Shikoyat yuborilmadi: 
+2324	Qandolat
+2325	Shrift kengligi
+2326	Shrift balandligi
+2327	Filiallar
+2328	Filiallar o'rtasida almashinish
+2329	Filial yo'q
+2330	Filialni masofadan turib boshqaring
+2331	Hech qanday tarmoq printeri topilmadi.
+2332	Xprinterni tarmoqdan toping
+2333	Tarmoqdagi printerlarni qidirish uchun Restaurant POS-ni yangilang.
+2334	Rasm 8 MB dan kichik bo'lishi kerak.
+2335	Rasmlar katalogi
+2336	Rasmni oʻqib boʻlmadi
+2337	Rasmni oʻqib boʻlmadi.
+2338	Rasm - HTTPS URL
+2339	Foto kartalar
+2340	Rasmni o'chirish
+2341	Rasm asosan qora rangda. Oq yoki shaffof fonni tanlang.
+2342	Rasm oʻlchamlari juda katta.
+2343	Shartlar
+2344	Shaxsiy kalit
+2345	shanba
+2346	Qo'lda
+2347	Uni yozing
+2348	Bog'lanish uchun shaxs
+2349	Qo'shimcha daromad
+2350	Qo'shimcha xarajatlar - 
+2351	Buyruq yuborildi, ammo yangi sozlamalar tasdiqlanmadi. Printer va tarmoqni tekshiring, so‘ng yana qidiring.
+2352	Operatsiya
+2353	Operatsiya tarixi
+2354	Operatsiya juda uzoq davom etdi. Hech qanday yangi operatsiya yuborilmadi.
+2355	Kamida bitta element va miqdorni kiriting
+2356	Kamida bitta qator kerak
+2357	Kamida bitta chop etish maqsadini tanlang
+2358	Bozori chaqqon
+2359	Eng yaxshi sotuvchilar
+2360	Asosiy
+2361	Oldin
+2362	Avval to'lovni bank terminalida oling. Slipdan 12 raqamli RRNni kiriting.
+2363	Avval ushbu kompyuterda kassani faollashtiring.
+2364	Avval mahsulotlarni qo'shing
+2365	Avval printer nomini kiriting
+2366	Avval etkazib beruvchini qo'shing
+2367	Oldingi hisob-faktura
+2368	Oldingi balans
+2369	Oldingi narxlar
+2370	Oldingi so'rov yakunlanmadi. Sizning xabarlaringiz saqlanadi. Agar siz o'zgartirish kiritgan bo'lsangiz, natijani tegishli bo'limda tekshiring; operatsiya avtomatik ravishda takrorlanmaydi.
+2371	O'zgartiring
+2372	dona
+2374	- Turkum yo'q -
+2375	← Roʻyxat
+2376	★ Taklif
+2378	🛵 Kuryerga bering
+2379	32.00 ₼
+2380	32.00
+2381	ma'lumot
+2382	muvaffaqiyat
+2383	{ps0}: {ps1}
+2384	Xavfli
+2385	ogohlantirish
+2386	Sabab kerak
+2387	Ombor
+2388	Tovarlar
+2389	Hamkorlar
+2390	Yetkazib berish
+2391	Fleshkaga nusxalandi: 
+2392	Fayldan yuklash (fleshka)
+2393	Fleshli diskka ko'chirilgan fayl shifrlanmagan - drayverni xavfsiz saqlang. Joriy ma'lumotlar bazasi yuklashdan oldin chetga suriladi.
+2394	Fleshkaga nusxalash
+2395	Ko‘chirildi
+2396	Uning nomini yozing
+2397	 : yangi ichki toifa
+2398	Bekor qilish
+2399	+ Ichki toifa
+2400	+ Ombordan qo‘shish
+2401	+ Menyu yaratish
+2402	Hammasini tanlash
+2403	 tanlandi
+2404	Tanlanganlarni o‘chirish
+2405	Tanlanganlarni ko‘chirish →
+2406	Tanlanganlarni ko‘chirish
+2407	Tanlash
+2408	Menyu
+2409	Menyu tarkibi
+2410	Rol oʻchirildi
+2411	{ps0}{ps1}
+2412	Jamoa, lavozimlar va kirish huquqlarini boshqaring.
+2413	Tuzatish
+2414	{ps0} jadvali
+2415	{ps0} · {ps1}
+2416	Litsenziya faol
+2417	PIN kod
+2418	Ochiq buyurtma yo‘q
+2419	Qanchasini bekor qilish kerak? 1–
+2420	1 va orasida 
+2421	sabab
+2422	Yangi narx (₼) · 
+2423	Yaroqli narxni kiriting
+2424	Narx o'zgarishining sababi
+2425	Faol buyurtma
+2426	Faol buyurtma
+2427	yuborilgan
+2428	yuborilgan
+2429	yangi
+2430	yangi
+2431	yangi - hali yuborilmagan
+2432	yangi - hali yuborilmagan
+2433	Narxi 
+2434	Bir kam
+2435	Yana bitta
+2436	Ushbu hisobdagi narxni o'zgartiring
+2437	Narx
+2438	Yangisini olib tashlang
+2439	Yangisini olib tashlang
+2440	masalan. o'tlar yo'q, qo'shimcha mayonez
+2441	Hisob tayyorlanmoqda...
+2442	 · Xaridorga ushbu kodni telefon orqali o‘qib berishni so‘rang.
+2443	Siz hamma uchun to'lashingiz, ovqatlanishni baham ko'rishingiz yoki tanlashingiz mumkin. QR ochiq bo'lsa, hisob o'zgarishlari bloklanadi. Ushbu oynani yopish QR to'lovini to'xtatmaydi.
+2444	Havolani nusxalash
+2445	Qayta urinib ko'ring
+2446	Epoint hisobi saqlandi
+2447	Mehmon stol ustidagi QR kodni telefon orqali o‘qiydi va saytdagi hisobni bank kartasi orqali to‘laydi. Dasturiy ta'minotni yuklab olishning hojati yo'q. Pul bevosita restoranning Epoint hisobiga tushadi.
+2448	Possystem serverida QR to'lovi hali ochilmagan. Siz hozir kalitlarni saqlashingiz mumkin; u ochilishi bilanoq ishlaydi.
+2449	To‘xtatib turish
+2450	Ko‘chirish
+2451	Shaxsiy kalit faqat serverda shifrlangan holda saqlanadi va hech qachon kassada yoki ekranda ko'rsatilmaydi. SUNMI fiskal kassasi faol bo'lgan restoranda QR to'lovi hali ham yopiq.
+2452	Kassir umumiy miqdorni o'zgartirdi
+2453	Yangi jami (₼) · hozir 
+2454	Yangi jami (₼) · hozir 
+2455	Yaroqli miqdorni kiriting
+2456	Jami oʻzgardi: 
+2457	Printer ulanmagan. Kvitansiya navbatga qo'yiladi va printer qaytib kelganida chop etiladi.
+2458	Hamkor
+2459	Yakuniy miqdorni o'zgartiring
+2460	Almashtirish
+2461	JSON
+2462	almashish buferi
+2463	QR xizmati mavjud emas
+2464	Muqovaning tayyor rasmlari
+2465	Yoki tayyor rasmni tanlang (ixtiyoriy)
+2466	PNG, JPEG yoki WebP tasvirini tanlang.
+2467	Rasm 8 MB dan kichik bo'lishi kerak.
+2468	Rasmni oʻqib boʻlmadi.
+2469	Rasm oʻlchamlari juda katta.
+2470	Kichikroq rasmni tanlang.
+2471	QR menyusi chop etildi
+2472	QR menyusi chop etildi
+2473	QR menyusi yangilandi
+2474	Rasm yuklash
+2475	Rasm yuklash
+2476	Rasmni o'chirish
+2477	QR buyurtmalar va 3D
+2478	Mehmonlar jadval kodini skanerlashadi; kassir har bir buyurtmani tasdiqlaydi.
+2479	Mehmonlar jadval kodini skanerlashadi; kassir har bir buyurtmani tasdiqlaydi.
+2480	Chop etilgan
+2481	Oflayn
+2482	Veb-saytda 3D modellarni boshqaring
+2483	Veb-saytda 3D modellarni boshqaring
+2484	POS menyusini yangilang
+2485	Iltimos kuting…
+2486	Menyuni nashr qilish
+2487	Buyurtmani o'chirib qo'ying
+2488	Restoran nomi
+2489	Qisqacha tavsif
+2490	Logo URL (ixtiyoriy)
+2491	Muqova URL manzili (ixtiyoriy)
+2492	Restoran logotipi
+2493	Restoran logotipi
+2494	Muqova fotosurati
+2495	Kompyuteringizdan logotip va qopqoqni tanlang. Muqovasiz mehmon sahifasi restoran nomi, logotipi va rangi bilan ochiladi; tayyor rasmlardan birini ham tanlashingiz mumkin. O'zgarishlarni saqlash uchun menyuni nashr eting.
+2496	Kompyuteringizdan logotip va qopqoqni tanlang. Muqovasiz mehmon sahifasi restoran nomi, logotipi va rangi bilan ochiladi; tayyor rasmlardan birini ham tanlashingiz mumkin. O'zgarishlarni saqlash uchun menyuni nashr eting.
+2497	Rang
+2498	ko'k
+2499	Moviy
+2500	Moviy
+2501	yashil
+2502	Yashil
+2503	bordo
+2504	Bordo
+2505	Bordo
+2506	amber
+2507	Amber
+2508	Amber
+2509	Tartib
+2510	Foto kartalar
+2511	Kompakt ro'yxat
+2512	Narxlar, toifalar va variantlar POS menyusidan keladi. O'zgarishlardan keyin qayta nashr qiling. Yangi buyurtmalar uchun asosiy kassa va internet mavjud bo'lishi kerak.
+2513	Narxlar, toifalar va variantlar POS menyusidan keladi. O'zgarishlardan keyin qayta nashr qiling. Yangi buyurtmalar uchun asosiy kassa va internet mavjud bo'lishi kerak.
+2514	Avval POS menyusiga mahsulotlar qo'shing.
+2515	Avval POS menyusiga mahsulotlar qo'shing.
+2516	Avval maydonlar va jadvallarni yarating.
+2517	Avval maydonlar va jadvallarni yarating.
+2518	Mahsulot toping
+2519	Tavsif
+2520	Rasm - HTTPS URL
+2521	Jadval QR kodlari
+2522	Tasdiqlang: eski kodlar ishlashni to'xtatadi
+2523	QR kodlarini almashtiring
+2524	Chop etish kartalarini yuklab oling
+2525	HTML faylni brauzerda oching va Chop etish / PDF-ni tanlang. Har bir kartani mos keladigan stolga qo'ying.
+2526	HTML faylni brauzerda oching va Chop etish / PDF-ni tanlang. Har bir kartani mos keladigan stolga qo'ying.
+2527	Menyuni oching
+2528	Menyuni oching
+2529	Yangi QR buyurtmasi: 
+2530	Buyurtma hisob-kitobga qo'shildi. Uni oshxonaga yuborishni unutmang.
+2531	QR buyurtmalar
+2532	Yopish
+2533	Yangilash
+2534	QR buyurtmalari hali yo'q.
+2535	QR buyurtmalari hali yo'q.
+2536	Elementlar: 
+2537	Elementlar: 
+2538	Hisobni qabul qiling va oching
+2539	Hisobni qabul qiling va oching
+2540	Rad etish sababi
+2541	Rad etish
+2542	Rad etish
+2543	Rad etilgan
+2544	Menyu, stol kodlari va 3D modellar
+2545	Integratsiyalar
+2546	E-kassa va bonus
+2547	Restoran
+2548	Hisob va ma’lumotlar
+2549	Til va ekran
+2550	Dastur tili, ekran va sensor
+2551	Qurilmalarni ulang
+2552	Chop etildi
+2553	Logotip, QR va qog‘oz
+2554	Yangilanishlar
+2555	Yangi versiyani tekshirib o‘rnatish
+2556	Tizim
+2557	Jurnallar va POS xizmati
+2558	Zaxira nusxa
+2559	Xavfli hudud
+2560	Amal bajarilmadi
+2561	Saqlandi, lekin ro‘yxat yangilanmadi
+2562	Ulanish xatosi
+2563	Ombor ma’lumotlarini yuklab bo‘lmadi
+2564	Sotildi
+2565	Miqdorni tekshiring. Isrof qoldiqdan oshmasligi kerak.
+2566	Sababni kiriting
+2567	Qoralama
+2568	Salbiy balans: 
+2569	Hech qanday natija topilmadi.
+2570	qismi
+2571	Retsept yo'q
+2572	Retseptlarni tahrirlashga ruxsat yo‘q
+2573	Yangi qatorlarga nom, miqdor va narx kerak
+2574	Ombor mahsulotlarini yaratishga ruxsat yo‘q
+2575	Mahsulot yaratildi, lekin id yo‘q
+2576	Retsept yarating
+2577	Yangi xarid
+2578	Har bir qatorga mahsulot, to‘g‘ri miqdor va narx kiriting
+2579	Yangi yetkazib beruvchi
+2580	Nomi kerak
+2581	To‘g‘ri musbat summa kiriting
+2582	— Kassir tanlanmagan —
+2583	: qolgan 
+2584	dan ortiq emas
+2585	 · qolgan 
+2586	Yuklanmoqda…
+2587	Yetkazib beruvchini tanlang…
+2588	Barcha tovarlar
+2589	★ Taklif: eng maqbul narx va yetkazib berish muddati birgalikda (har kuni kutish 2% ko'proq hisoblanadi). "Afzal" yetkazib beruvchi har doim ustundir.
+2590	Bu oy
+2591	 to'plam muddati tugagan - eskirgan, tashlab yuborilishi kerak (
+2592	To'plamlarni ko'rish →
+2593	Omborda mavjud; sotuvda mavjud
+2594	Ko'rib chiqilmoqda
+2595	Sovutgich, muzlatgich, javon va zonalar - ularda partiyalar joylashtiriladi.
+2596	rp-
+2597	Balans + yo'lda minimal darajaga tushganda, tizim taklif qilingan etkazib beruvchiga (maqsadga qadar, hech bo'lmaganda optimal buyurtmagacha) xarid loyihasini yaratadi. Agar qoralama Xaridlar → qoralamalarda tasdiqlanmasa, buyurtma bajarilmaydi.
+2598	Qiymat partiyaning o'z narxiga asoslanadi, agar tomon yo'q bo'lsa, tanlangan usul bo'yicha (
+2599	) hisoblanadi.
+2600	kg
+2601	litr
+2602	konteyner
+2603	Birja mahsulotini tanlang…
+2604	Miqdori
+2605	- Yangi yetkazib beruvchi -
+2606	Tanlang…
+2607	 · qarz 
+2608	Asosiy ombor
+2609	 qaytarilishi mumkin
+2610	Qoralamalar
+2611	Qaytarishlar
+2612	Yetkazib beruvchi narxlari
+2613	Hisobot
+2614	Barcha etkazib beruvchilar
+2615	Barcha ob'ektlar
+2616	Hisob-faktura 
+2617	Qo'shimcha xarajatlar: 
+2618	 — hisob · qarz 
+2619	Bu obyekt o‘chirilsinmi? Tarix saqlanadi. Avval bog‘liq kassalar va qoldiqni ko‘chiring.
+2620	O‘chirildi
+2621	 ob'ekt · Vaults bo'limida omborlarni ob'ektga bog'lang
+2622	 gacha
+2623	Bugun: naqd 
+2624	 · karta 
+2625	Kassa hali yopilmagan
+2626	To'g'rilang
+2627	Olib tashlash
+2628	Kassalarni ochish
+2629	Hali ob'ekt yo'q. "+ Yangi ob'ekt" bilan filial yarating (masalan, 1-filial, Narimanov).
+2630	Asl balansni to'g'ri yozing
+2631	Hisob va miqdorni tekshiring.
+2632	Kassa o‘chirilsinmi? Avval smenani yoping va qoldiqni o‘tkazing. Tarix saqlanadi.
+2633	Savdo nuqtasi kassaga ulanmagan: 
+2634	Obyektsiz
+2635	Obyektni tahrirlash
+2636	Obyekt o‘chirilsinmi? Avval bog‘liq kassalar va qoldiqni ko‘chiring. Tarix saqlanadi.
+2637	Obyektni o‘chirish
+2638	 - harakatlar (sotishdan tashqari)
+2639	Chegirmani to'g'ri yozing
+2640	: miqdor va narx to'g'ri bo'lishi kerak
+2641	Karta
+2642	Naqd
+2643	Bizning qarzimiz 
+2644	Oldindan 
+2645	 — hisob · 
+2646	bizning qarzimiz 
+2647	qarz 
+2648	Oy: 
+2649	To‘landi
+2650	Umumiy xarajat
+2651	 xarajat
+2652	Turkum
+2653	Barcha kassalar
+2654	Barcha turlar
+2655	Qarz 
+2656	Yangi bron
+2657	Yangi yetkazib berish
+2658	+ Yangi buyurtma
+2659	 yo'li orqali · 
+2660	 qarz
+2661	Barcha kurerlar
+2662	Barcha filiallar
+2663	 tepalik)
+2664	To'langan (
+2665	Ochish (
+2666	{ps0}: {ps1} qatori saqlandi
+2667	 yangi, 
+2668	Chiziq 
+2669	Barcha omborlar
+2670	PLU 
+2671	 sotilgan
+2672	Menyuga bog‘landi
+2673	Menyuga bog‘lash
+2674	 tovarlar · sotib olish 
+2675	 · sotish 
+2676	 · kutilayotgan daromadlar 
+2677	 · sotishdan olingan foyda 
+2678	Birinchi 1500 qator ko'rsatilmoqda - qidiruv bo'yicha tor.
+2679	Joylashuv
+2680	Joylashuv
+2681	Joy belgilanmagan
+2682	Till filialga bog'lanmagan
+2683	Till filialga bog'lanmagan
+2684	Sana tanlang
+2685	To'lov hujjatini tahrirlash
+2686	Summa (₼)
+2687	Sana va vaqt
+2688	Sabab
+2689	Izoh
+2690	To / xazina
+2691	Tuzatish qarz va naqd pulni birgalikda yangilaydi va audit jurnalida oldingi operatsiyani saqlaydi.
+2692	Tuzatish qarz va naqd pulni birgalikda yangilaydi va audit jurnalida oldingi operatsiyani saqlaydi.
+2693	Tuzatishni saqlang
+2694	Tuzatishni saqlang
+2695	Hujjat / ism / eslatma
+2696	Barcha to'lovlar
+2697	Barcha to'lovlar
+2698	Hujjat
+2699	Sana
+2700	Ism / sabab
+2701	Summa
+2702	Ushbu davrda hech qanday hujjat yo'q
+2703	Ushbu davrda hech qanday hujjat yo'q
+2704	To'lovlar
+2705	Xodimlar, ish haqi va omborga kirish
+2706	Xodimlar hisoblari va ish haqi kartalari bog'langan. Menejerlar barcha omborlarni ko'rishadi; ombor xodimlari faqat tayinlangan omborlarni ko'rishadi.
+2707	Xodimlar hisoblari va ish haqi kartalari bog'langan. Menejerlar barcha omborlarni ko'rishadi; ombor xodimlari faqat tayinlangan omborlarni ko'rishadi.
+2708	Xodimlar
+2709	Maosh
+2710	Omborlar
+2711	Omborlar
+2712	Mavjud ombor xodimi bilan birlashing
+2713	Oylik ish haqi (₼)
+2714	Filial yo'q
+2715	Yaroqli ish haqini kiriting
+2716	Saqlash
+2717	Masofaviy filialni boshqaring
+2718	Filial omborlari va kassalar
+2719	Bitta egasining POS-qurilmalari onlayn rejimida avtomatik suratlarni almashadilar. Har bir filial o'zining so'nggi yangilanishini ko'rsatadi.
+2720	Bitta egasining POS-qurilmalari onlayn rejimida avtomatik suratlarni almashadilar. Har bir filial o'zining so'nggi yangilanishini ko'rsatadi.
+2721	Mahsulot / shtrix kodi
+2722	Mahsulot / shtrix kodi
+2723	Hozircha boshqa hech narsa yuklanmagan. Filial POS qurilmalari ochiq va bir xil egasiga ulangan bo‘lishi kerak.
+2724	Hozircha boshqa hech narsa yuklanmagan. Filial POS qurilmalari ochiq va bir xil egasiga ulangan bo‘lishi kerak.
+2725	Oxirgi yangilangan: 
+2726	gacha
+2727	gacha
+2728	Balans
+2729	Balans
+2730	Maʼlumotlargacha yoʻq
+2731	Ombor
+2732	Mal
+2733	Mahsulot
+2734	Birja
+2735	Birja
+2736	Hech qanday mahsulot topilmadi
+2737	So'nggi sotuvlar
+2738	Sotish
+2739	Jadval / filial
+2740	Jadval / filial
+2741	Bugun sotuv yo'q
+2742	Bugun sotuv yo'q
+2743	Batafsil
+2744	Yetkazib berish fakturasi #
+2745	Mijoz
+2746	Manzil / telefon
+2747	Manzil / telefon
+2748	Kuryer
+2749	Kuryer
+2750	Soni
+2751	Jami: 
+2752	Jami: 
+2753	Yetkazib berish narxi: 
+2754	Yetkazib berish narxi: 
+2755	Hisob-fakturani chop etish
+2756	Hisob-fakturani chop etish
+2757	Yetkazib berishni tahrirlash
+2758	Sotish tafsilotlari / tahrirlash
+2759	Restoran menyusi
+2760	Toifalar
+2761	Retsept xarajatlarini hisoblash
+2762	Obyektlar
+2763	Kassa hisoblari
+2764	Xodimlar
+2765	To‘lov hujjatlari
+2766	Daromad
+2767	Ushbu bo'lim ochilmadi
+2768	Qayta urinib ko‘ring yoki boshqaruvga qayting. Takrorlansa, Diagnostika jurnalini yordam xizmatiga yuboring.
+2769	Qayta urinib ko'ring
+2770	Boshqaruvga qaytish
+2771	Qaytarishlar
+2772	Kundalik boshqaruv
+2773	Menyu, jamoa va kundalik ish
+2774	Ombor va xaridlar
+2775	Mahsulotlar, xaridlar va hamkorlar
+2776	Mehmonlarga xizmat
+2777	Mehmonlaringiz uchun hammasi
+2778	Moliya va hisobotlar
+2779	Daromad, to‘lovlar va nazorat
+2780	Qurilma, xavfsizlik va sozlamalar
+2781	BOSHQARUV
+2782	Restoranni oson boshqaring
+2783	Kerakli har bir bo‘lim bir teginishda.
+2784	Bo‘limni topish…
+2785	Bo‘limni topish
+2786	Qidiruvni tozalash
+2787	Boshqaruv bo‘limlari
+2788	BO‘LIMLAR
+2789	QIDIRUV NATIJALARI
+2790	TANLANGAN BO‘LIM
+2791	Qidiruv natijalari
+2792	{ps0} bo'limlari topildi
+2793	{ps0} bo'limlari topildi
+2794	Bo‘limlar topilmadi
+2795	Boshqa qidiruv soʻzini sinab koʻring.
+2796	Ma’lumotlar yuklanmoqda…
+2797	Retsept xarajatlarini hisoblash
+2798	Xarajatlar
+2799	Daromad
+2800	Eksport
+2801	Chop etish sozlamalarini tekshiring
+2802	Qog‘oz 40–120 mm bo‘lishi kerak; DPI va ustunlarni tekshiring
+2803	Chop etish kengligi va ustunlar qog‘ozga sig‘maydi
+2804	Qog‘oz o‘lchami
+2805	Printer sozlamasi
+2806	 mm
+2807	O‘z o‘lchami
+2808	O‘z o‘lchami (mm)
+2809	Qog‘oz kengligi
+2810	DPI
+2811	Chop etish kengligi (nuqtalar)
+2812	0 = avtomatik. Aniq chop etish kengligi va DPI printer xususiyatlarida.
+2813	Chekni oldindan ko‘rish
+2814	Namuna buyurtma · qulay ko‘rinish
+2815	Oldindan ko‘rish masshtabi
+2816	Ekran masshtabi
+2817	Chop etiladigan chek
+2818	ustunlar
+2819	nuqta
+2820	Oshxona
+2821	Sinov kvitansiyasini yuborib bo‘lmadi. Ulanishni tekshiring va keyingi printerni sinab ko'ring.
+2822	Logotip juda katta
+2823	Rasm asosan qora rangda. Oq yoki shaffof fonni tanlang.
+2824	Logotip saqlanmadi
+2825	Logotip saqlandi
+2826	Rasmni oʻqib boʻlmadi
+2827	Ko‘rib chiqish amalga oshmadi
+2828	QR havolasini saqlab bo‘lmadi
+2829	Kvitansiya sozlamalari saqlandi
+2830	Yangilanishlar o'rnatilgan ilovada ishlaydi.
+2831	Printerni ulash
+2832	1. Printer qayerda ishlatilishini tanlang, so‘ng qidiring
+2833	Virtual printer - qog'oz chiqmaydi
+2834	Printer tanlanmagan
+2835	O‘zgartirish
+2836	Printerni topish
+2837	Qidirilmoqda…
+2838	Qayta qidirish
+2839	Chek sozlamalari
+2840	Logotip, QR, sarlavha va qog‘oz ko‘rinishi
+2841	Dastur xizmati
+2842	Jurnallarni oching yoki kerak bo‘lsa POS xizmatini qayta ishga tushiring.
+2843	Sinov sahifasi yuborilmadi: 
+2844	Har bir qurilma sinab ko'rildi. Agar printer tarmoqda bo'lsa, uning manzilini kiriting.
+2845	Avval printer nomini kiriting
+2846	Hech qanday USB printer topilmadi.
+2847	Hech qanday tarmoq printeri topilmadi.
+2848	Hech qanday printer topilmadi. Kabelni ulang va USB yoki LANni qaytadan qidiring yoki manzilni kiriting.
+2849	Printer nomi va manzilini tanlang
+2850	Kamida bitta chop etish maqsadini tanlang
+2851	 printer va chop etish maqsadlari saqlangan
+2852	"{ps0}" o'chirilsinmi?
+2853	"{ps0}" o'chirilsinmi?
+2854	Oshxona - barcha idishlar
+2855	Oshxona - tanlangan taomlar
+2856	Chop etish maqsadi belgilanmagan
+2857	 printer
+2858	 printer
+2859	Printer nomi
+2860	masalan. Till, Oshxona, Gril, Bar
+2861	Qidirish
+2862	Saqlangan printerdan foydalaning
+2863	Printerni tanlang
+2864	Printerni tanlang
+2865	OK - bu 
+2866	OK - bu 
+2867	 printer
+2868	USB-ni qaytadan qidiring
+2869	LANni qaytadan qidiring
+2870	Uni yozing
+2871	Ushbu qurilmaga sinov sahifasi yuborildi. 
+2872	Ushbu qurilmaga sinov sahifasi yuborildi. 
+2873	 printer chop etdimi?
+2874	 printer chop etdimi?
+2875	Yo'q - keyingisini sinab ko'ring
+2876	Printer manzili
+2877	Printer manzili
+2878	Tarmoq printeri: tcp:IP:9100 · Windows navbati: uning nomini kiriting
+2879	Sinov sahifasi yuborildi
+2880	Sinov chop etish
+2881	Ushbu qurilma qaysi cheklarni chop etishi kerak? Agar kerak bo'lsa, bir nechtasini tanlang.
+2882	Ushbu qurilma qaysi cheklarni chop etishi kerak? Agar kerak bo'lsa, bir nechtasini tanlang.
+2883	Oshxona chiptalarini yo'naltirish
+2884	Barcha taomlar - asosiy oshxona
+2885	Tanlangan idishlar - panjara, bar va boshqalar.
+2886	Menyuda idishni oching va ushbu printerni tanlang. To kvitantsiyalar shu qurilmadan foydalanishi mumkin.
+2887	Menyuda idishni oching va ushbu printerni tanlang. To kvitantsiyalar shu qurilmadan foydalanishi mumkin.
+2888	Bu yerda chop etilgan idishlar
+2889	Till va tanlangan taomlarni tanlang, so'ng Döner-ni belgilang. Mijoz va tayyor chiptalar bir xil qurilmadan alohida foydalanadi.
+2890	Idishni toping
+2891	Orqaga
+2892	Printerni o'zgartirish
+2893	Printerni o'zgartirish
+2894	Yangi printer
+2895	Yangi printer
+2896	Saqlangan printerlar yuklanmoqda…
+2897	Printerlar
+2898	Printer nomini kiriting va Qidiruv tugmasini bosing.
+2899	Printer nomini kiriting va Qidiruv tugmasini bosing.
+2900	+ Printer qo'shing
+2901	{ps0}. {ps1}
+2902	Tekshirish tugallanmadi.
+2903	Kirish tasdiqlandi.
+2904	Restoran POS bu hisobga tayinlanmagan.
+2905	Server kirishni tasdiqlay olmadi. Ulanishni tekshiring.
+2906	Tekshirildi: hali faol to'lov yoki bepul kirish huquqi yo'q.
+2907	Brauzeringizda to'lov sahifasi ochildi. Toʻlovdan keyin bu yerda yana tekshiring.
+2908	Brauzeringizda to'lov sahifasi ochildi. Toʻlovdan keyin bu yerda yana tekshiring.
+2909	Obuna tekshirilmoqda…
+2910	Obuna tekshirilmoqda…
+2911	Restoran POS
+2912	Kirish tasdiqlandi
+2913	Kirish tasdiqlandi
+2914	Bu POS hisobingizga tayinlanmagan
+2915	Davom etish uchun toʻlang
+2916	Kirish litsenziyangizni olish uchun qayta kiring.
+2917	Kirish litsenziyangizni olish uchun qayta kiring.
+2918	Administrator Restoran POS-ni belgilashi kerak. Boshqa POS uchun to'lov bu blokni ochmaydi.
+2919	Ulanishingizni tekshiring va qaytadan urining.
+2920	PIN-kodga kirish faol obuna yoki administrator ruxsatnomasini talab qiladi.
+2921	oy
+2922	oy
+2923	Qaytadan kiring
+2924	Qaytadan kiring
+2925	Ochilyapti…
+2926	Veb-saytda to'lash
+2927	Tekshirilmoqda…
+2928	To'lovni tekshirish
+2929	Hisobdan chiqish
+2930	Windows xavfsizlik devori printerning javobini bloklaydi. "Ruxsat berish (Administrator)" tugmasini bosing va Windows-ga "Ha" deb javob bering.
+2931	Windows xavfsizlik devori printerning javobini bloklaydi. "Ruxsat berish (Administrator)" tugmasini bosing va Windows-ga "Ha" deb javob bering.
+2932	Xprinter topilmadi. Ethernet kabeli ushbu kompyuterning routerga ulanganligini tekshiring.
+2933	Xprinter - IP va shlyuz
+2934	MAC manzili bo'yicha Ethernet Xprinterni tanlang. Kompyuterning tarmoq sozlamalari o'zgarishsiz qoladi.
+2935	MAC manzili bo'yicha Ethernet Xprinterni tanlang. Kompyuterning tarmoq sozlamalari o'zgarishsiz qoladi.
+2936	Xprinterni tarmoqdan toping
+2937	Ruxsat berish (Administrator)
+2938	Printer - MAC / joriy IP
+2939	Printer - MAC / joriy IP
+2940	 · gw 
+2941	 · DHCP
+2942	Printer ushbu kompyuter tarmog‘ida emas: printer 
+2943	Printer ushbu kompyuter tarmog‘ida emas: printer 
+2944	 (gw 
+2945	kompyuter 
+2946	Ushbu kompyuter tarmog'iga moslang
+2947	Yangi IP manzil
+2948	Pastki tarmoq niqobi
+2949	Standart shlyuz
+2950	Yangi IP tekshirilgandan so'ng, POS printer manzilini yangilang va sinov kvitansiyasini chop eting.
+2951	Yangi IP tekshirilgandan so'ng, POS printer manzilini yangilang va sinov kvitansiyasini chop eting.
+2952	Printer qayta ishga tushmoqda, 30 soniyagacha kuting…
+2953	Tasdiqlang: printer ulanishi o'zgaradi
+2954	Statik IP va shlyuzni qo'llang
+2955	Printer yangi IP, niqob va shlyuz haqida xabar berdi va tasdiqladi.
+2956	Buyruq yuborildi, ammo yangi sozlamalar tasdiqlanmadi. Printer va tarmoqni tekshiring, so‘ng yana qidiring.
+2957	Ruxsat berilmadi
+2958	Filiallarni almashtiring
+2959	Joylashuvni boshqarish
+2960	Sotish uchun to'lov holatini tekshirish.
+2961	buyumlar
+2962	Turkum
+2963	Pastki toifa
+2964	Pastki toifa
+2965	Pastki toifalarga ega
+2966	Pastki toifalarga ega
+2967	O'tish
+2968	- Yuqori daraja -
+2969	- Yuqori daraja -
+2970	Menyu saqlandi
+2971	Menyu yaratish
+2972	Menyu yaratish
+2973	Menyu nomi
+2974	Narxi (₼)
+2975	Menyu narxi
+2976	Menyularni sozlash (avtomatik)
+2977	Menyularni sozlash (avtomatik)
+2978	Menyu toifasi
+2979	Mahsulot qo'shing
+2980	Mahsulot nomi
+2981	Mahsulotlarni qidirish
+2982	miqdori
+2983	miqdori
+2984	olib tashlash
+2985	olib tashlash
+2986	Mahsulotlar alohida: 
+2987	Mahsulotlar alohida: 
+2988	Saqlangan
+2989	Tahrirlash: 
+2990	Nomi
+2991	Yangi PIN kod (4 ta raqam, bo'sh qoladi)
+2992	 · Qoralama
+2993	Xodimlar bo'limiga ruxsatingiz yo'q.
+2994	Kirish hisobini, ob'ektni tayinlash va maoshlarni shu yerdan boshqaring.
+2995	Ushbu kompyuterga nusxasi yuklab olindi. Qayta tiklash Administrator → Zaxiralash.
+2996	Oxirgi muvaffaqiyatli nusxa: 
+2997	Xato kodi: 
+2998	Barcha POS ma'lumotlar bazasi va mahsulot tasvirlari. Har 6 soatda ilova ochiq va Internetga ulanganda, kun oxirida va dastur yopilganda. Har bir ishning faqat oxirgi nusxasi serverda saqlanadi. Yangi kompyuterda: kassani faollashtiring, so'ng "Bulutdan tiklash" ni tanlang.
+2999	Ushbu hisob uchun serverda nusxa yo'q.
+3000	Qayta tiklash ushbu kompyuterdagi barcha ma'lumotlarni tanlangan nusxa bilan almashtiradi. Avval zaxira nusxasi olinadi, administrator PIN-kodi so'raladi. Ushbu kompyuter uchun litsenziya o'zgarmaydi.
+3001	sm
+3002	Bepul sinovdan foydalanish
+3003	Muddati tugaydi: 
+3004	qoralama
+3005	qoralama
+3006	ushlab qolingan
+3007	ochiq
+3008	oshxonaga yuborildi
+3009	tayyorlanmoqda
+3010	tayyor
+3011	xizmat qilgan
+3012	xizmat qilgan
+3013	to'langan
+3014	yopiq
+3015	bekor qilingan
+3016	Menyu va ombor
+3017	Mahsulotlar, retseptlar va qoldiq
+3018	Savdo
+3019	Xarid va sotuv
+3020	Moliya
+3021	Kassa, hujjatlar va hisobotlar
+3022	Odamlar va xizmat
+3023	Xodimlar, stollar va yetkazib berish
+3024	Sozlamalar
+3025	Restoran, printerlar va qurilmalar
+3026	Printerni ulang va vazifasini tanlang
+3027	Chek logotipi, qog‘oz va QR
+3028	Ekran va til
+3029	Ekran va tilni o‘zgartirish
+3030	Menyu va stol kodlari
+3031	Hisob va restoran ma’lumotlari
+3032	Boshqaruv
+3033	Bu hisobga bo‘limlar biriktirilmagan.
+3034	Kundalik ish va dastur sozlamalari
+3035	Sinab ko'ring: retseptlar, printerlar…
+3036	Kirish ruxsati kerak
+3037	Mos bo‘lim yo‘q. Boshqa so‘zni sinab ko‘ring.
+3038	Jadvallar
+3039	Jadval holatlari
+3040	Bo‘sh stol
+3041	Bo‘sh
+3042	Ochiq hisob
+3043	Faol
+3044	Hisob chop etildi
+3045	Sozlamalar bo‘limi
+3046	Boshqaruvni yangilash
+3047	O‘rnatilgan versiya
+3048	v
+3049	Yangilanish yuklanmoqda
+3050	O'rnatish vaqtida dastur qayta ishga tushadi.
+3051	‹ Boshqaruv
+3052	Bo‘limlar
+3053	To‘lov ekranini ochib bo‘lmadi
+3054	Bugun kirish / chiqish
+3055	Jami tushumlar
+3056	Bugun karta orqali tushum
+3057	Bugungi sotuvdan tushum
+3058	Jami karta tushumlari
+3059	Jami savdo tushumlari
+3060	Hali hisoblar yo‘q. «Yangi hisob» orqali kassa, bank yoki xazina yarating.
+3061	O‘tkazmani ochish
+3062	Pul harakati
+3063	Joriy qoldiq
+3064	Boshqa amallar
+3065	Smena · X/Z
+3066	Depozit - pul qo'yish
+3067	Xarajat - pul oling
+3068	Tahrirlash
+3069	Hisoblar o'rtasida o'tkazish
+3070	Dan
+3071	Hisobni tanlang
+3072	Kimga
+3073	Boshqa faol hisob yo'q. Naqd pul hisoblarida hisob yarating. Balansingiz saqlanib qoldi.
+3074	Mavjud qoldiq
+3075	Hammasini o'tkazing
+3076	Miqdor joriy balansdan oshib ketdi.
+3077	Transferlar joriy balansdan foydalanadi. Sotish tushumlari qolgan mablag' yoki foyda emas.
+3078	Oʻtkazilmoqda…
+3079	Transfer
+3080	Rad etish
+3081	Boshlang‘ich qoldiq
+3082	Sotuvdan tushum
+3083	Qaytarish
+3084	Yetkazib beruvchi to'lovi
+3085	Qarz to‘lovi
+3086	Xarajat
+3087	Kirim
+3088	Chiqim
+3089	Hujjatni tuzatish
+3090	pul harakati
+3091	Sotuvlar, qaytarishlar, o‘tkazmalar, maoshlar va boshqa kirim-chiqimlar.
+3092	Qidiruv: izoh, tur yoki xodim
+3093	Davr boshi
+3094	Chek
+3095	Chiqish
+3096	Davr oxiri
+3097	Jami tanlangan davrdagi barcha harakatlarni qamrab oladi. Qidiruv faqat ro'yxatni filtrlaydi.
+3098	Ushbu eski POS versiyasi sotuvni o'tkazib yuboradi. Barcha harakatlarni ko'rish uchun uni yangilang.
+3099	Dastlabki 5000 ta harakatni ko'rsatish. Qisqaroq sana oralig'ini tanlang.
+3100	Turi
+3101	Izoh / hujjat
+3102	Agent
+3103	Bu davrda harakat yo‘q
+3104	Ertalabki mayda pul
+3105	Egasidan naqd
+3106	Boshqa
+3107	Bankka topshirish
+3108	Egasiga berildi
+3109	Sotuvdan tashqari kiritilgan naqd.
+3110	Olingan naqd, xarajat emas.
+3111	Tanlash
+3112	Miqdor joriy balansdan yuqori.
+3113	Saqlanmoqda…
+3114	Faylni ochish uchun Restaurant POS-ni yangilang.
+3115	Faylni ochib boʻlmadi.
+3116	Yordam ochilmadi
+3117	Xabar yuborilmadi
+3118	Nusxalash amalga oshmadi. Matnni tanlang va Ctrl+C tugmalarini bosing.
+3119	Yordamchi
+3120	Inventarizatsiya, savdo va naqd pul haqida so'rang. Men sizning ruxsat etilgan ma'lumotlarni tekshirishim mumkin.
+3121	Inventarizatsiya, savdo va naqd pul haqida so'rang. Men sizning ruxsat etilgan ma'lumotlarni tekshirishim mumkin.
+3122	Ko‘chirildi
+3123	Ko‘chirildi
+3124	Suhbatni nusxalash
+3125	Suhbatni nusxalash
+3126	Suhbatni o'chirish
+3127	Suhbatni o'chirish
+3128	Qo'llab-quvvatlash turi
+3129	Qo'llab-quvvatlash turi
+3130	Agent
+3131	Yangi javob
+3132	Yangi javob
+3133	Internet yo'q. Yordamchi faqat onlayn ishlaydi; qaytib kelganda yana yozishingiz mumkin.
+3134	Internet yo'q. Yordamchi faqat onlayn ishlaydi; qaytib kelganda yana yozishingiz mumkin.
+3135	Bu kompyuterda saqlangan yordamchi suhbati oʻchirilsinmi?
+3136	Bu kompyuterda saqlangan yordamchi suhbati oʻchirilsinmi?
+3137	Suhbat yuklanmoqda…
+3138	Suhbat yuklanmoqda…
+3139	Salom! Qanday yordam bera olaman?
+3140	Salom! Qanday yordam bera olaman?
+3141	Xabaringizni qo'llab-quvvatlash jamoasiga yozing.
+3142	Xabaringizni qo'llab-quvvatlash jamoasiga yozing.
+3143	Mening omborimda nima bor?
+3144	Bugungi sotuv
+3145	Kassada qancha pul bor?
+3146	Siz
+3147	Qo'llab-quvvatlash agenti
+3148	Qo'llab-quvvatlash agenti
+3149	Bu savol AI (Groq) tomonidan o'qilgan
+3150	Bu savol AI (Groq) tomonidan o'qilgan
+3151	AI
+3152	PDF
+3153	 MB
+3154	 KB
+3155	Hujjatlar → Possistem → Helpchi
+3156	Hujjatlar → Possystem → Assistant
+3157	Ochiq
+3158	Jildda ko'rsatish
+3159	Jildda ko'rsatish
+3160	Nusxasini saqlang
+3161	Nusxasini saqlang
+3162	Qo'shimcha
+3163	Qo'shimcha
+3164	Bu javobni noto'g'ri deb xabar qiling
+3165	Bu javobni noto'g'ri deb xabar qiling
+3166	Xabar qilingan ✓
+3167	Xabar qilingan ✓
+3168	👎 Noto'g'ri javob
+3169	👎 Noto'g'ri javob
+3170	Xabarni nusxalash
+3171	Xabarni nusxalash
+3172	Nusxalash
+3173	Nusxalash
+3174	O'ylash, javob tayyorlash
+3175	O'ylash, javob tayyorlash
+3176	O‘ylash…
+3177	O‘ylash…
+3178	Yuborilmoqda…
+3179	Xabar
+3180	Xabar
+3181	Xabar yozish…
+3182	Xabar yozish…
+3183	Yuborish
+3184	Ilova tilini tanlang
+3185	Tillarni qidirish
+3186	Joriy til
+3187	Til o'zgarishlari darhol amal qiladi.
+3188	Mahsulot nomlari va kiritilgan ma'lumotlar o'zgarishsiz qoladi.
+3189	Mos tillar topilmadi.
+3190	Displey
+3191	Tashqi ko'rinishi, oyna o'lchami va teginish
+3192	Tanlangan
+3193	Tilni saqlab boʻlmadi. Iltimos, qayta urinib koʻring.
+3194	Til
+3195	Ilova tilini tanlang
+3196	Tillarni qidirish
+3197	Joriy til
+3198	Til o'zgarishlari darhol amal qiladi.
+3199	Mahsulot nomlari va kiritilgan ma'lumotlar o'zgarishsiz qoladi.
+3200	Mos tillar topilmadi.
+3201	Displey
+3202	Tashqi ko'rinishi, oyna o'lchami va teginish
+3203	Tanlangan
+3204	Tilni saqlab boʻlmadi. Iltimos, qayta urinib koʻring.
+3205	 ({ps0})
+3206	Xaridorning chekidagi qaytarish kodini kiriting.
+3207	R-ABC23XYZ
+3208	Toping
+3209	Kod chekning pastki qismidagi "RETURN CODE" qatorida joylashgan. U katta-kichik harflarni sezmaydi va defislarga ahamiyat bermaydi.
+3210	Buyurtma
+3211	Jadval
+3212	Paket
+3213	Miqdorni tekshirish
+3214	Uni qaytarish mumkin
+3215	Ushbu chek bo'yicha oldingi daromadlar
+3216	Qaysi to'lovdan qaytarish kerak
+3217	Qolgan: 
+3218	Noto'g'ri mahsulotni tanlang
+3219	 qaytarilishi mumkin
+3220	Qaytish
+3221	{ps0} · Sizga buni qilishga ruxsat yo'q
+3222	Katalogdan
+3223	Ism (AZ)
+3224	 (asosiy oshxona)
+3225	Oshxona (asosiy)
+3226	Ism (TR)
+3227	Ism (EN)
+3228	Stansiya
+3229	Bar
+3230	Kurs
+3231	Dan
+3232	 · {ps0}
+3233	naqd pul
+3234	karta
+3235	Bu boʻlim hisobingiz uchun mavjud emas — administratoringizdan roles.manage ruxsatini soʻrang.
+3236	Rolni tanlang va har bir vakolatni yoqing yoki o'chiring. O'zgartirish har bir xodimning keyingi loginidan kuchga kiradi.
+3237	+ Yangi rol
+3238	Administrator har doim to'liq vakolatga ega - bu ekranda qilingan xatoni bekor qilishning yagona yo'li.
+3239	Saqlanmoqda…
+3240	Rolni o'chirish
+3241	Telefon
+3242	Ofisiant
+3243	kassir
+3244	oshxona
+3245	omborchi
+3246	nazoratchi
+3247	menejer
+3248	kurer
+3249	Zalni tahrirlash
+3250	Depozit (₼)
+3251	Depozit ₼
+3252	 · depozit 
+3253	{ps0} ({ps1})
+3254	Top 5
+3255	 qismi
+3256	PID
+3257	Ping qilinmoqda…
+3258	Ping yadrosi
+3259	borish va qaytish sayohati 
+3260	 Xonim
+3261	Elektron
+3262	Chromium
+3263	Tugun
+3264	Rejim
+3265	Jurnallar
+3266	Jurnallar papkasini oching
+3267	{ps0}× 
+3268	 · {ps0} min
+3269	Litsenziya bekor qilindi
+3270	XXXX-XXXX-XXXX
+3271	{ps0}/{ps1}
+3272	 · +{ps0}
+3273	yuklash
+3274	xodimlar
+3275	 - {ps0}
+3276	pin
+3277	{ps0} oziq-ovqat
+3278	Narxi (retsept)
+3279	Hamkor: 
+3280	Hamkorni tanlang
+3281	1 porsiya
+3282	qism to'la
+3283	Jadval hisobi to'lovi QR kodi
+3284	i000000001
+3285	 ·••{ps0}
+3286	Stol depoziti
+3287	Oldindan sotib olingan · 
+3288	Depozit (eng kam miqdor): 
+3289	 · omonatning qolgan qismi 
+3290	 hisobiga qo'shildi
+3291	Yangi depozit (₼)
+3292	Agar siz 0 yozsangiz, depozit o'chiriladi.
+3293	hamkor
+3294	Buyurtma ekranining pastki o'ng tomonida hamkorni tanlang.
+3295	HTML
+3296	JSON-dan nusxa oling
+3297	kvitansiyani oldindan ko'rish
+3298	Raster: 
+3299	POS yadrosi mavjud emas.
+3300	Xato
+3301	Qayta ishga tushirilmoqda…
+3302	Hozir qayta urinib ko‘ring
+3303	Chiqish
+3304	Avtomatik zaxiralash
+3305	To'liq boshqarish va tiklash uchun zaxira sahifasini oching.
+3306	To'liq zaxira sahifa
+3307	QR · 
+3308	tajriba-
+3309	Partiyalar
+3310	Excelga eksport qilish
+3311	+ Yangi mahsulot
+3312	Joriy zaxira
+3313	Chiqindi
+3314	yo'qotish / yo'q qilish
+3315	aktsiyalarni sozlash
+3316	Mahsulotni tahrirlash
+3317	Yangi mahsulot
+3318	Shtrix-kod
+3319	Birlik
+3320	Miqdor yetkazib berish (sotib olish) yoki tuzatish orqali kiritiladi. Agar shtrix-kod bo'sh qolsa, dastur uni o'zi beradi.
+3321	Retsept - 
+3322	Endi bu mahsulot omborda tayyor mahsulot sifatida kuzatib boriladi: har bir sotish uchun ombordan 1 dona chiqadi (kola, suv kabi). Agar siz ingredientni tanlasangiz, ingredient sotuvda yo'qoladi.
+3323	” do'kon satri tayyor retsept bilan almashtirilishi kerakmi?
+3324	 : retseptni o'chirish
+3325	Yuqoridan kompozitsiyani tanlang.
+3326	+ Yangi ingredient
+3327	Retsept
+3328	Mos ovqat topilmadi.
+3329	 oziq-ovqat tarkibida narx belgisi bo'lmagan mahsulot mavjud.
+3330	FIFO
+3331	Xarajat foizi
+3332	Narxi
+3333	Narxi %
+3334	 mahsulot minimal qiymatdan past
+3335	Umumiy qarz
+3336	To'lanmagan qarz bilan
+3337	+ Yangi yetkazib beruvchi
+3338	Qarz
+3339	Hisob
+3340	Joriy qarz: 
+3341	 - hisob harakati
+3342	Harakat yo‘q
+3343	Bu tartibda kutilayotgan tovarlar qolmadi.
+3344	Miqdorlarni tiklash
+3345	Kvitansiya: omborga kiradi va hisobdan chiqariladi. Tekshiruvda: alohida saqlanadi, tekshirishdan keyin omborga kiradi. Rad etish: omborga kirmaydi, kreditda qayd etilmaydi.
+3346	Hisob-faktura - 
+3347	Hisob-faktura raqami.
+3348	Qabul
+3349	Hisob-fakturada
+3350	Miqdor farqi: fakturada yozilgan va haqiqatda olingan narsa o'rtasidagi farq. Tasdiqlangandan so'ng, etkazib beruvchining javobgarligi olingan miqdor × schyot-faktura narxi bilan qayta hisoblab chiqiladi va xarajatlar ham yangilanadi.
+3351	Hech qanday qo'shimcha xarajat yo'q
+3352	Hozir tekshiring
+3353	Yo'li orqali
+3354	Minimaldan past mahsulotlar yo'q (yoki allaqachon buyurtma qilingan)
+3355	Qoralamaga oʻting
+3356	+ Yetkazib beruvchining holati
+3357	Min – maks
+3358	Narx hali yo'q — qabul qilingandan so'ng avtomatik tarzda yig'iladi
+3359	Bizning qarzimiz
+3360	To'plam
+3361	Joyni o'zgartiring
+3362	Sanani aniqlang
+3363	U tashlandi
+3364	Birinchidan, "Joylar" bo'limida muzlatgich, javon va boshqalarni yarating
+3365	Miqdori (
+3366	Agar sana noto'g'ri yozilgan bo'lsa, to'g'rilang: partiya foydalanishga qaytariladi va balansga qo'shiladi. Agar u haqiqatan ham vaqti tugasa, "O'chirilgan" ni tanlang.
+3367	 - aktsiyalarni hisobdan chiqarish
+3368	Muddati tugagan kuni balansdan chiqarib tashlandi va zarar sifatida hisobdan chiqarildi. Bu partiya tashlanganligini bildiradi; qolgani yana kamaymaydi.
+3369	Qiymat yo'qotish hisobotiga to'g'ri keladi: 
+3370	+ Yangi joylashuv
+3371	Hozircha turar joy mavjud emas
+3372	Minimal
+3373	Mahsulotlar yo‘q
+3374	+ Yangi xarid kvitansiyasi
+3375	Jum
+3376	Qolgan qarz
+3377	Ko‘rish
+3378	Hisob-faktura ✓
+3379	Hisob-faktura
+3380	Qaytish
+3381	Qarzdan ushlab qolingan
+3382	Hech qanday qoralama yoʻq
+3383	Qolgan
+3384	JSSV
+3385	Joylashuv
+3386	+ Yangi mahsulot
+3387	Qaytish 
+3388	Tovarlar ombordan chiqib ketadi, summa yetkazib beruvchining qarzidan hisobdan chiqariladi.
+3389	+ Yangi joylashuv
+3390	Yangi joylashuv
+3391	+ Yangi hisob
+3392	Yangi hisob
+3393	- Joylashuv yo'q -
+3394	- Yopiq emas -
+3395	Qidiruv: yo'q. / stol / sherik
+3396	Vaqt
+3397	Manzil / gacha
+3398	Ofisiant
+3399	Chegirma
+3400	To‘lash
+3401	O‘rtacha chek
+3402	Mahsulotlar yo‘q
+3403	- Hamkor yo'q -
+3404	Chegirma (₼)
+3405	Farq sherikning qarziga (agar sotish qarz bo'lsa) yoki to'lovga yoziladi; ombor ham yangi miqdorga moslashtiriladi. Agar siz 0 miqdorini yozsangiz, mahsulot sotilgan.
+3406	 - to'lovni qaytarish
+3407	 : o'chirilsinmi?
+3408	 — to‘lov kassadan chiqib ketadi, sherikning qarzi o‘chiriladi, mahsulotlar omborga qaytadi. Qaima "O'chirilgan" da qoladi.
+3409	Qidiruv: ism / telefon
+3410	+ Yangi hamkor
+3411	Qarzni yig'ish
+3412	Yangi hamkor
+3413	Hamkor turi
+3414	— Tanlanmagan —
+3415	Xodimning (va uning oilasining) ovqatlari buyurtma bo'yicha uning nomiga debet qilinadi va "Ish haqi" bo'limida uning ish haqidan ushlab qolinadi.
+3416	 - qarzni undirish
+3417	Bizning qarzimiz: 
+3418	Oldindan
+3419	Maosh 
+3420	 - to'langan 
+3421	 - ovqatlar 
+3422	Excel
+3423	+ Narx
+3424	Qachon / joylashuvi
+3425	Pul tanlangan kassadan chiqadi va X hisobotda paydo bo'ladi.
+3426	Hamkorni oling
+3427	Xodimlar yoʻq — Operatsiyalarda yarating → Hamkorlar.
+3428	Mijozlar yo'q — Hamkorlar bo'limida yarating.
+3429	Variant qo‘shish
+3430	Ballar
+3431	Asalni sarflang
+3432	Jadval yo'q
+3433	Mehmonlar
+3434	Zaxira
+3435	Hech qanday bandlov yo'q
+3436	Bekor
+3437	Manzil
+3438	Buyurtma ochildi: mahsulotlarni bosing, so'ngra kurerni tanlang va "Kuryerga jo'natish" bilan to'lang.
+3439	Buyurtmani ochish
+3440	Faol kurer yo'q. Yetkazib berish → Kuryerlar bo‘limidan qo‘shing.
+3441	+ Kuryer
+3442	Yangi kurer
+3443	CSV-dan Excelga, chop etish va yuborish uchun PDF.
+3444	CAS (CL-Works)
+3445	DIGI (SM)
+3446	Rongta / Aclas
+3447	+ Turkum
+3448	Hali hech qanday toifalar mavjud emas. "+ Turkum" bilan boshlang.
+3449	Yangi pastki kategoriya
+3450	Yangi toifa
+3451	Ikki nusxadagi mahsulot
+3452	Yangi mahsulot
+3453	" Elementning ma'lumotlari uzatildi. To'g'rilang va saqlang - yangi element yaratiladi. Xuddi shu shtrix kodli ikkinchi elementni yaratish mumkin emas.
+3454	Ichki shtrix kodini yarating
+3455	avtomatik
+3456	Bir ob'ekt uchun sotish narxi
+3457	Bo'sh qoldirilgan bo'lsa, umumiy sotuv narxi hamma joyda amal qiladi.
+3458	Ushbu element sotiladi. Sotuvda nomi va narxi ham o'zgaradi.
+3459	Bu buyurtma ekranida paydo bo'ladi. Sotish narxi mutlaq.
+3460	U faqat xom ashyo sifatida zaxirada qoladi.
+3461	Ustunlar: shtrix-kod, ism, sotib olish, sotish, birlik, toifa ("Ota / pastki"). Sarlavha chizig'i taniqli; aks holda bu tartibda o'qiladi. .xlsx, .csv, .txt.
+3462	 qatorni o'qish. Birinchi qatorlar:
+3463	Yangi: 
+3464	 · Yangilangan: 
+3465	 · Yuborilgan: 
+3466	Exceldan import qilish
+3467	Hozircha tovar yo'q — "+ Yangi tovarlar" yoki Excel importi
+3468	O'lchangan tovarlar (PLU bilan) tarozi fayliga yoziladi. Tarozi dasturiy ta'minoti (CL-Works, DIGI, Aclas Link / RLS) yordamida faylni o'lchovga yuklang.
+3469	 vaznli tovarlar yoziladi (ro'yxatdagi filtr bo'yicha).
+3470	+ Hisoblash
+3471	Mobil SMARTS (CSV)
+3472	Telefon orqali hisoblang
+3473	 qatorni o'qish.
+3474	Agar bir nechta terminallar alohida joylarni hisoblasa, "O'zgartirish" ni tanlang; Agar bu fayl oxirgi hisob bo'lsa, "almashtirish".
+3475	Telefonda yoki Android terminal brauzerida possistem.az saytiga kiring → Restoran boshqaruvi → Operatsiyalar → Hisoblash.
+3476	Bu hisob (
+3477	) va shtrix-kodni o'qing yoki ismingizni yozing - sizning hisobingiz darhol ushbu kompyuterga keladi. Bir vaqtning o'zida bir nechta odam hisoblashi mumkin.
+3478	Kassa apparati Internetga ulangan bo'lishi kerak.
+3479	+ Yangi inventarizatsiya soni
+3480	Yangi inventarizatsiya soni
+3481	Omborning joriy qoldig'i "oldingi inventar" sifatida saqlanadi. Keyin tovarlar sanaladi (qo'lda, skaner bilan, terminal fayli yoki telefon orqali) va taqqoslashdan so'ng hisob omborga yuklanadi.
+3482	+ Daromad
+3483	Yangi daromad
+3484	Pul tanlangan kassirga tushadi. Qatlamni keyinroq tahrirlash yoki o'chirish mumkin — hisob-kitob ham tahrirlanadi.
+3485	mijoz nomi
+3486	telefon
+3487	manzil
+3488	Manzil
+3489	Eslatma
+3490	Izoh
+3491	Ushbu bo'limlar uchun ruxsatingiz yo'q.
+3492	 · Ushbu kassirga bog'langan hisob
+3493	Yordam kerakmi?
+3494	 : sifatida saqlash
+3495	{ps0}, {ps1}{ps2} jadvali
+3496	{ps0} · {ps1} {ps2} · {ps3}
+3497	Xprinter
+3498	Yangi PIN
+3499	Kichik kategoriya yarating
+3500	 da yaratiladi Siz hozir tayyor mahsulotlarni tanlashingiz mumkin.
+3501	Mahsulotlar yuklanmoqda...
+3502	Bu qidiruvga mos mahsulotlar topilmadi.
+3503	Hajmi variantlari birgalikda ko'chiriladi. Narx, aktsiya balansi va hisob-kitoblar saqlanadi.
+3504	Sotuvda ism paydo bo'ladi. Har bir o'lchamning narxi va retsepti saqlanadi.
+3505	Margherita pizza
+3506	Birlashtirish
+3507	O'zingiz xohlagan o'lchamni tanlang. Har bir o'lchamning narxi va hisob-kitobi boshqacha.
+3508	Tovarlar qabul qilinadi...
+3509	Hech qanday mos aksiya topilmadi.
+3510	Aあ
+3511	QQS 18%
+3512	QQS 18%
+3513	Savdo qo'shimchasi 18%
+3514	Savdo qo'shimchasi 18%
+3515	QQSdan ozod qilingan
+3516	QQSdan ozod qilingan
+3517	QQS 0%
+3518	QQS 0%
+3519	Soddalashtirilgan 2%
+3520	Soddalashtirilgan 2%
+3521	Soddalashtirilgan 8%
+3522	Soddalashtirilgan 8%
+3523	Fiskal registrni ulang. Karta to'lovlari bank terminalida alohida tasdiqlanadi.
+3524	Fiskal registrni ulang. Karta to'lovlari bank terminalida alohida tasdiqlanadi.
+3525	Qurilmaning IP manzili
+3526	Qurilmaning IP manzili
+3527	Caspos foydalanuvchi nomi
+3528	Caspos foydalanuvchi nomi
+3529	Caspos parol
+3530	Caspos parol
+3531	Soliq turi
+3532	Soliq turi
+3533	Har bir mahsulot uchun soliqni bekor qilish
+3534	Har bir mahsulot uchun soliqni bekor qilish
+3535	Boshqa soliq toifasiga ega mahsulotlarning shtrix-kodi yoki katalog kodini kiriting.
+3536	Boshqa soliq toifasiga ega mahsulotlarning shtrix-kodi yoki katalog kodini kiriting.
+3537	Mahsulot qo'shing
+3538	Yangi savdolarni avtomatik ro'yxatdan o'tkazish
+3539	Yangi savdolarni avtomatik ro'yxatdan o'tkazish
+3540	Shuningdek, mahalliy kvitansiya nusxasini chop eting
+3541	Shuningdek, mahalliy kvitansiya nusxasini chop eting
+3542	Naqd pul tushumidan keyin kassa tortmasini oching
+3543	Naqd pul tushumidan keyin kassa tortmasini oching
+3544	Faollashtirishdan oldin qilingan sotuvlar avtomatik ravishda yuborilmaydi. Hisob ma'lumotlari himoyalangan OS xotirasidan foydalanadi.
+3545	Faollashtirishdan oldin qilingan sotuvlar avtomatik ravishda yuborilmaydi. Hisob ma'lumotlari himoyalangan OS xotirasidan foydalanadi.
+3546	Sinov ulanishi
+3547	Sinov ulanishi
+3548	Elektron kassa almashinuvi va hisobotlari
+3549	Elektron kassa almashinuvi va hisobotlari
+3550	Bu operatsiyalar fiskal qurilmani boshqaradi. Mahalliy POS naqd pul almashinuvi alohida qoladi.
+3551	Bu operatsiyalar fiskal qurilmani boshqaradi. Mahalliy POS naqd pul almashinuvi alohida qoladi.
+3552	Miqdori, ₼
+3553	Miqdori, ₼
+3554	Boshlanish sanasi
+3555	Boshlanish sanasi
+3556	Tugash sanasi
+3557	Tugash sanasi
+3558	Davriy Z hisoboti
+3559	Davriy Z hisoboti
+3560	Moliyaviy hujjatlar
+3561	Moliyaviy hujjatlar
+3562	Kutilayotgan hujjatlarni yuboring
+3563	Kutilayotgan hujjatlarni yuboring
+3564	Hujjatlarni kutish
+3565	Hujjatlarni kutish
+3566	Operator API hujjati kerak.
+3567	Operator API hujjati kerak.
+3568	Soliq reestri (e-kassa)
+3569	Soliq reestri (e-kassa)
+3570	Uni quyida ulang.
+3571	Uni quyida ulang.
+3572	Bu qurilma: uning operator ilovasi va bu hujjat kerak.
+3573	Bu qurilma: uning operator ilovasi va bu hujjat kerak.
+3574	Bonusni yig'ish va sarflash uchun Umico hamkori API hujjati kerak.
+3575	Bonusni yig'ish va sarflash uchun Umico hamkori API hujjati kerak.
+3576	E-kassa Windows ilovasida mavjud.
+3577	E-kassa Windows ilovasida mavjud.
+3578	Shtrix-kod/katalog kodi
+3579	Shtrix-kod/katalog kodi
+3580	Xuddi shu mahsulot kodini takrorlamang.
+3581	Xuddi shu mahsulot kodini takrorlamang.
+3582	Saqlangan · almashtirish uchun kiriting
+3583	Saqlangan · almashtirish uchun kiriting
+3584	Ishlab chiqarish raqami
+3585	Ishlab chiqarish raqami
+3586	Ilova versiyasi
+3587	Roʻyxatdan oʻtgan
+3588	Roʻyxatdan oʻtgan
+3589	Natijani tekshiring
+3590	Natijani tekshiring
+3591	Qurilmada tekshiring
+3592	Qurilmada tekshiring
+3593	Rad etilgan
+3594	Ulanish kutilmoqda
+3595	Ulanish kutilmoqda
+3596	Bajarildi
+3597	Bajarildi
+3598	Kutilmoqda
+3599	Kutilmoqda
+3600	Xuddi shu hujjatni qaytadan sinab ko'ring
+3601	Xuddi shu hujjatni qaytadan sinab ko'ring
+3602	Hozircha moliyaviy hujjatlar yo'q.
+3603	Hozircha moliyaviy hujjatlar yo'q.
+3604	E-kassa sozlamalari saqlandi.
+3605	E-kassa sozlamalari saqlandi.
+3606	Ulangan. Yuqorida avtomatik ro'yxatdan o'tishni yoqishingiz mumkin.
+3607	Ulangan. Yuqorida avtomatik ro'yxatdan o'tishni yoqishingiz mumkin.
+3608	Shift: 
+3609	Shift: 
+3610	yopiq
+3611	Bu e-kassa qurilmasida ishlaydi. Tasdiqlansinmi?
+3612	Bu e-kassa qurilmasida ishlaydi. Tasdiqlansinmi?
+3613	E-kassa operatsiyasi yakunlandi.
+3614	E-kassa operatsiyasi yakunlandi.
+3615	Miqdorni 0,00 sifatida kiriting.
+3616	Miqdorni 0,00 sifatida kiriting.
+3617	Shift holati
+3618	Shift holati
+3619	Ochiq smena
+3620	Ochiq smena
+3621	X hisobot
+3622	Z hisoboti · yaqin siljish
+3623	Z hisoboti · yaqin siljish
+3624	Oxirgi kvitansiyani nusxalash
+3625	Oxirgi kvitansiyani nusxalash
+3626	Nazorat lentasi
+3627	Nazorat lentasi
+3628	Printerni tekshiring
+3629	Printerni tekshiring
+3630	Kassa tortmasini oching
+3631	Kassa tortmasini oching
+3632	Avtomatik ro'yxatdan o'tish o'chirilgan.
+3633	Avtomatik ro'yxatdan o'tish o'chirilgan.
+3634	Ayrim hujjatlar kutilmoqda. Quyida ularning xatolarini ko'rib chiqing.
+3635	Ayrim hujjatlar kutilmoqda. Quyida ularning xatolarini ko'rib chiqing.
+3636	Kutilayotgan hujjatlar tekshirildi.
+3637	Kutilayotgan hujjatlar tekshirildi.
+3638	Sana oralig'ini tanlang.
+3639	Sana oralig'ini tanlang.
+3640	Yangi kvitansiyalar avtomatik ravishda ro'yxatga olinadi.
+3641	Yangi kvitansiyalar avtomatik ravishda ro'yxatga olinadi.
+3642	Avval ulanish va soliq turini tekshiring.
+3643	Avval ulanish va soliq turini tekshiring.
+3644	E-kassa: fiskal kvitansiya ro'yxatga olingan.
+3645	E-kassa: fiskal kvitansiya ro'yxatga olingan.
+3646	Obyektlar
+3647	Internet orqali bitta egasi hisobi ostidagi filiallarni boshqaring.
+3648	Internet orqali bitta egasi hisobi ostidagi filiallarni boshqaring.
+3649	Ochiq filial
+3650	Ochiq filial
+3651	Onlayn
+3652	Onlayn
+3653	Oflayn - oxirgi ma'lumot
+3654	Oflayn - oxirgi ma'lumot
+3655	Bu qadar
+3656	Bu qadar
+3657	Filial POS-ni yangilang
+3658	Filial POS-ni yangilang
+3659	Filiallarga qaytish
+3660	Filiallarga qaytish
+3661	Tanlangan filialni boshqarish. O'zgarishlar ushbu filialga tegishli.
+3662	Tanlangan filialni boshqarish. O'zgarishlar ushbu filialga tegishli.
+3663	Hisobotni yangilash
+3664	Hisobotni yangilash
+3665	Qaytarilgandan keyin sotish
+3666	Qaytarilgandan keyin sotish
+3667	Sotish - xarajatlar
+3668	Sotish - xarajatlar
+3669	Tovarlarning tannarxi chegirilmaydi; bu sof foyda emas.
+3670	Tovarlarning tannarxi chegirilmaydi; bu sof foyda emas.
+3671	Hozircha filiallar yo'q. Boshqa POS-ni bir xil egasi hisobiga ulang.
+3672	Hozircha filiallar yo'q. Boshqa POS-ni bir xil egasi hisobiga ulang.
+3673	Amaliyot davom etmoqda…
+3674	Amaliyot davom etmoqda…
+3675	Joriy operatsiya tugashini kuting.
+3676	Joriy operatsiya tugashini kuting.
+3677	Oxirgi ulangan: 
+3678	Oxirgi ulangan: 
+3679	Filial POS ochiq va internetga ulangan bo'lishi kerak.
+3680	Filial POS ochiq va internetga ulangan bo'lishi kerak.
+3681	Yangi filial
+3682	Yangi filial
+3683	Joyni belgilang
+3684	Joyni belgilang
+3685	Joydan ajrating
+3686	Joydan ajrating
+3687	Nomini o'zgartiring
+3688	Nomini o'zgartiring
+3689	Kassa hali yopilmagan
+3690	tillar
+3691	tillar
+3692	Hech qanday joy belgilanmagan
+3693	Hech qanday joy belgilanmagan
+3694	Joylashuv yashirin bo'ladi. Biznes tarixi saqlanib qolgan. Avval uning to'shaklarini boshqa joyga ko'chiring.
+3695	Joylashuv yashirin bo'ladi. Biznes tarixi saqlanib qolgan. Avval uning to'shaklarini boshqa joyga ko'chiring.
+3696	Kassa ajratiladi. Uning qo'llanilishi, litsenziyasi va sotish tarixi saqlanadi.
+3697	Kassa ajratiladi. Uning qo'llanilishi, litsenziyasi va sotish tarixi saqlanadi.
+3698	Bitta saytdagi tills uchun bir xil filial nomini tanlang. Mavjud zaxiralar qayta hisoblanmaydi; miqdorlarni tekshirish.
+3699	Bitta saytdagi tills uchun bir xil filial nomini tanlang. Mavjud zaxiralar qayta hisoblanmaydi; miqdorlarni tekshirish.
+3700	Qaysi joyda ishlaysiz?
+3701	Qaysi joyda ishlaysiz?
+3702	Ushbu tizimga kirish uchun joylashuvingizni tasdiqlang. Joylarni faqat Joylashuvlarda yarating.
+3703	Ushbu tizimga kirish uchun joylashuvingizni tasdiqlang. Joylarni faqat Joylashuvlarda yarating.
+3704	Davom eting
+3705	Davom eting
+3706	Ochiq filiallar
+3707	Ochiq filiallar
+3708	Joylar yuklanmoqda…
+3709	Joylar yuklanmoqda…
+3710	Hozircha joylashuv yoʻq. Menejer Joylashuvlar bo'limida joy yaratishi va bu vaqtni belgilashi kerak.
+3711	Hozircha joylashuv yoʻq. Menejer Joylashuvlar bo'limida joy yaratishi va bu vaqtni belgilashi kerak.
+3712	Joylar mavjud emas. Mavjud mahalliy topshiriq o'zgarishsiz qoladi.
+3713	Joylar mavjud emas. Mavjud mahalliy topshiriq o'zgarishsiz qoladi.
+3714	Mahalliy ravishda davom eting
+3715	Mahalliy ravishda davom eting
+3716	Joyni o'zgartirish eski aktsiyalarni ko'chirmaydi. Tanlangan nomni tekshiring.
+3717	Joyni o'zgartirish eski aktsiyalarni ko'chirmaydi. Tanlangan nomni tekshiring.
+3718	Tovarlar sahifalari
+3719	Birinchi sahifa
+3720	Oldingi
+3721	Keyingisi
+3722	Oxirgi sahifa
+3723	Tovarlar sahifalari
+3724	Birinchi sahifa
+3725	Oldingi
+3726	Keyingisi
+3727	Oxirgi sahifa
+3728	QR to‘lovni tekshirib bo‘lmadi.
+3729	Mehmon stoldagi QR orqali to‘lamoqda
+3730	QR to‘lov ochiq turganda hisobni o‘zgartirib bo‘lmaydi. Mehmon to‘lamasa, to‘xtating.
+3731	QR orqali to‘landi
+3732	QR menyu e’lon qilingan bo‘lishi kerak: mehmon stoldagi QR kodni skanerlaydi va «Hesabı ödə» tugmasini bosadi. Sinash uchun stolda 1 ₼ lik hisob oching va o‘zingiz to‘lang.
+3733	Nechta bekor qilinsin?
+3734	ta bekor qilinadi
+3735	Oshxonaga yuborilgan
+3736	Stolda qoladi
+3737	Oshxonada bekor qilish cheki chop etiladi: oshxona bu mahsulotni tayyorlamaydi.
+3738	Kechikdi
+3739	Tugagan
+3740	Ovoz yoqilgan
+3741	Ovoz o‘chirilgan
+3742	Chek chiqqanda printer ovozli signal beradi. Printerning o‘z zummeri bo‘lishi kerak.
+3743	Oshxonaga yuboriladigan yangi taom yoʻq
+3744	Nomini oʻzgartirish
+3745	Qoʻshimcha nomi
+3746	Guruh nomi
+3747	Ofitsiantdan yangi buyurtma
+3748	Kassada qabul qilib, oshxonaga yuboring
+3749	Stolga oʻtish
+3750	Olingan summa shabloni (₼)
+3751	Olingan summa shablonlari
+3752	Oʻchirish uchun bosib turing
+3753	shablon oʻchirildi
+3754	Shablon qoʻshish

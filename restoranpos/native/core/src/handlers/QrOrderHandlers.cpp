@@ -35,7 +35,7 @@ void registerQrOrders(const ContextPtr& ctx){
   ctx->requirePermission("settings.manage");
   Json doc={{"name",ctx->setting("restaurant.name","Restoran")},{"description",""},{"logo",""},{"accent","blue"},{"layout","cards"}};
   auto categories=ctx->db().prepare("SELECT id,name_az AS name,name_tr AS nameTr,name_en AS nameEn FROM menu_categories WHERE active=1 ORDER BY sort_order");doc["categories"]=categories.rows();
-  auto tables=ctx->db().prepare("SELECT t.id,a.name_az||' · '||t.label AS label FROM restaurant_tables t JOIN restaurant_areas a ON a.id=t.area_id WHERE t.active=1 AND a.active=1 AND t.area_id!='area-delivery' ORDER BY a.sort_order,t.sort_order");doc["tables"]=tables.rows();
+  auto tables=ctx->db().prepare("SELECT t.id,a.name_az||' · '||t.label AS label FROM restaurant_tables t JOIN restaurant_areas a ON a.id=t.area_id WHERE t.active=1 AND a.active=1 AND t.area_id NOT IN ('area-delivery','area-takeaway') ORDER BY a.sort_order,t.sort_order");doc["tables"]=tables.rows();
   auto products=ctx->db().prepare("SELECT id,category_id AS categoryId,name_az AS name,name_tr AS nameTr,name_en AS nameEn,description_az AS description,image,price_minor AS priceMinor,available,sold_out AS soldOut,image_hidden AS imageHidden FROM menu_items WHERE active=1 AND archived=0 ORDER BY sort_order,name_az LIMIT 500");
   Json items=products.rows();
   for(auto& p:items){const auto id=p["id"].get<std::string>();p["priceMinor"]=qrPrice(*ctx,id,p["priceMinor"].get<Money>());p["available"]=p.value("available",0)!=0&&p.value("soldOut",0)==0;p["hidden"]=false;
@@ -46,14 +46,14 @@ void registerQrOrders(const ContextPtr& ctx){
  });
  auto accept=[ctx](const ipc::Request& req){
   const bool waiter=req.method=="waiter.accept";
-  if(waiter){ctx->requirePermission("order.view");require(ctx->session().role=="waiter","Yalnız ofisiant girişindən sifariş qəbul edilir");}
+  if(waiter)ctx->requirePermission("order.view"); // any staff on the phone; order.create below still decides
   ctx->requirePermission("order.create");const auto external=getOr<std::string>(req.payload,"externalId",""),tableId=getOr<std::string>(req.payload,"tableId",""),note=getOr<std::string>(req.payload,"note","");
   require(external.size()==36,"QR sifariş nömrəsi düzgün deyil");require(!tableId.empty()&&tableId.size()<=120,"Masa düzgün deyil");require(note.size()<=1500,"Qeyd çox uzundur");
   const auto hash=crypto::sha256Hex(serialize(req.payload));db::Transaction txn(ctx->db());
   {auto previous=ctx->db().prepare("SELECT request_hash,response_json FROM qr_order_imports WHERE external_id=:id");previous.bind(":id",external);if(previous.step()){require(previous.columnText(0)==hash,"QR sifariş nömrəsi başqa məlumatla təkrar istifadə edilib");auto response=Json::parse(previous.columnText(1));if(waiter)require(response.value("waiterUserId",std::string{})==ctx->session().userId,"Sifariş başqa işçiyə aiddir");response["idempotentReplay"]=true;txn.commit();return response;}}
   services::LicenseService(*ctx).requirePaidForSale();
   require(req.payload.contains("lines")&&req.payload["lines"].is_array()&&!req.payload["lines"].empty()&&req.payload["lines"].size()<=40,"Sifariş sətirləri düzgün deyil");
-  auto table=ctx->db().prepare("SELECT id FROM restaurant_tables WHERE id=:id AND active=1 AND area_id!='area-delivery'");table.bind(":id",tableId);require(table.step(),"Masa aktiv deyil");
+  auto table=ctx->db().prepare("SELECT id FROM restaurant_tables WHERE id=:id AND active=1 AND area_id!='area-delivery' AND (:waiter=1 OR area_id!='area-takeaway')");table.bind(":id",tableId).bind(":waiter",waiter?1:0);require(table.step(),"Masa aktiv deyil");
   services::OrderService orders(*ctx);std::vector<QrLine> lines;
   for(const auto& l:req.payload["lines"]){QrLine line;line.product=getOr<std::string>(l,"productId","");line.qty=getOr<std::int64_t>(l,"qty",0);line.note=getOr<std::string>(l,"note","");require(line.qty>=1&&line.qty<=20,"Miqdar düzgün deyil");require(line.note.size()<=1000,"Məhsul qeydi çox uzundur");
    line.product=qrLiveProduct(*ctx,line.product);
@@ -70,21 +70,38 @@ void registerQrOrders(const ContextPtr& ctx){
   auto seq=ctx->db().prepare("SELECT COALESCE(MAX(line_seq),0) FROM order_items WHERE order_id=:id");seq.bind(":id",orderId);std::int64_t sequence=seq.step()?seq.columnInt(0):0;
   Json added=Json::array();
   for(const auto& l:lines){const auto itemId=crypto::uuid4();added.push_back(itemId);auto insert=ctx->db().prepare("INSERT INTO order_items(id,order_id,product_id,line_seq,name_snapshot,unit_price_minor,quantity,modifier_total_minor,line_total_minor,status,course,note,created_at,updated_at) VALUES(:id,:order,:product,:seq,:name,:price,:qty,:mods,:total,'draft',:course,:note,:now,:now)");
-   insert.bind(":id",itemId).bind(":order",orderId).bind(":product",l.product).bind(":seq",++sequence).bind(":name",l.name).bind(":price",l.price).bind(":qty",l.qty).bind(":mods",l.delta*l.qty).bind(":total",services::lineTotal(l.price,l.delta,l.qty)).bind(":course",l.course).bind(":note",std::string(waiter?"Ofisiant: ":"QR: ")+note+(note.empty()?"":" · ")+l.note).bind(":now",now);insert.exec();
+   insert.bind(":id",itemId).bind(":order",orderId).bind(":product",l.product).bind(":seq",++sequence).bind(":name",l.name).bind(":price",l.price).bind(":qty",l.qty).bind(":mods",l.delta*l.qty).bind(":total",services::lineTotal(l.price,l.delta,l.qty)).bind(":course",l.course).bind(":note",waiter?(note.empty()?l.note:l.note.empty()?note:note+" · "+l.note):std::string("QR: ")+note+(note.empty()?"":" · ")+l.note) /* 2026-11-26: a phone line keeps just its own note (göyərtisiz); the ticket already names the waiter */.bind(":now",now);insert.exec();
    for(const auto& m:l.modifiers){auto link=ctx->db().prepare("INSERT INTO order_item_modifiers(id,order_item_id,modifier_id,group_name_snapshot,name_snapshot,price_delta_minor) VALUES(:id,:item,:mod,:group,:name,:price)");link.bind(":id",crypto::uuid4()).bind(":item",itemId).bind(":mod",m.id).bind(":group",m.groupName).bind(":name",m.name).bind(":price",m.priceDelta);link.exec();}
   }
   orders.recalculate(orderId);orders.refreshTableStatus(tableId);orders.logEvent(orderId,waiter?"waiter.accepted":"qr.accepted",Json{{"externalId",external},{"lines",lines.size()}});ctx->audit(waiter?"waiter.accept":"qr.accept","order",orderId,Json{{"externalId",external},{"tableId",tableId}});
-  Json result={{"orderId",orderId},{"tableId",tableId}};if(waiter){result["waiterUserId"]=ctx->session().userId;result["itemIds"]=added;}auto save=ctx->db().prepare("INSERT INTO qr_order_imports(external_id,request_hash,order_id,table_id,response_json,created_at) VALUES(:id,:hash,:order,:table,:response,:now)");save.bind(":id",external).bind(":hash",hash).bind(":order",orderId).bind(":table",tableId).bind(":response",serialize(result)).bind(":now",now);save.exec();txn.commit();ctx->server().emitEvent(protocol::event::kTablesUpdated,Json{{"tableIds",{tableId}}});return result;
+  Json result={{"orderId",orderId},{"tableId",tableId}};if(waiter){result["waiterUserId"]=ctx->session().userId;result["itemIds"]=added;
+   auto number=ctx->db().prepare("SELECT order_number FROM orders WHERE id=:id");
+   number.bind(":id",orderId);
+   if(number.step()) result["orderNumber"]=number.columnText(0);
+  }auto save=ctx->db().prepare("INSERT INTO qr_order_imports(external_id,request_hash,order_id,table_id,response_json,created_at) VALUES(:id,:hash,:order,:table,:response,:now)");save.bind(":id",external).bind(":hash",hash).bind(":order",orderId).bind(":table",tableId).bind(":response",serialize(result)).bind(":now",now);save.exec();txn.commit();ctx->server().emitEvent(protocol::event::kTablesUpdated,Json{{"tableIds",{tableId}}});
+  if (waiter) ctx->server().emitEvent(protocol::event::kOrdersUpdated, Json{{"orderIds", {orderId}}});
+  return result;
  };
  ctx->server().registerHandler("qr.accept",accept);
  ctx->server().registerHandler("waiter.accept",accept);
  ctx->server().registerHandler("waiter.status",[ctx](const ipc::Request& req){
-  ctx->requirePermission("order.view");require(ctx->session().role=="waiter","Yalnız ofisiant girişi");
+  ctx->requirePermission("order.view");
   auto q=ctx->db().prepare("SELECT response_json FROM qr_order_imports WHERE external_id=:id");q.bind(":id",getOr<std::string>(req.payload,"externalId",""));
   if(!q.step())return Json{{"accepted",false}};
   auto result=Json::parse(q.columnText(0));require(result.value("waiterUserId",std::string{})==ctx->session().userId,"Bu sifariş başqa işçiyə aiddir");
-  bool sent=true;for(const auto& id:result.at("itemIds")){auto line=ctx->db().prepare("SELECT status FROM order_items WHERE id=:id");line.bind(":id",id.get<std::string>());if(!line.step()||line.columnText(0)=="draft")sent=false;}
-  result["accepted"]=true;result["kitchenSent"]=sent;return result;
+  bool sent = true;
+  Json items = Json::array();
+  for (const auto& id : result.at("itemIds")) {
+   auto line = ctx->db().prepare("SELECT id, status, held FROM order_items WHERE id=:id");
+   line.bind(":id", id.get<std::string>());
+   if (!line.step()) { sent = false; continue; }
+   if (line.columnText(1) == "draft") sent = false;
+   items.push_back(line.row());
+  }
+  auto order = ctx->db().prepare("SELECT order_number FROM orders WHERE id=:id");
+  order.bind(":id", result.value("orderId", std::string{}));
+  if (order.step()) result["orderNumber"] = order.columnText(0);
+  result["accepted"]=true;result["kitchenSent"]=sent;result["items"]=items;return result;
  });
 }
 }

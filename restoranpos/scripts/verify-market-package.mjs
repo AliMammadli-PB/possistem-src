@@ -21,7 +21,13 @@ function sources(dir) {
 
 export function verifyMarketModules({archive = false} = {}) {
   const expected = new Set();
+  const packages = new Set();
   for (const file of sources(ELECTRON)) {
+    // 1.5.78 shipped without bwip-js (label-printer.cjs) and every till crashed at start.
+    for (const m of fs.readFileSync(file, 'utf8').matchAll(/\brequire\(\s*(['"])([^.'"][^'"]*)\1\s*\)/g)) {
+      const name = m[2].startsWith('@') ? m[2].split('/').slice(0, 2).join('/') : m[2].split('/')[0];
+      if (!name.startsWith('node:') && name !== 'electron') packages.add(name);
+    }
     expected.add(path.relative(MARKET, file).replaceAll(path.sep, '/'));
     const requireFromFile = createRequire(file);
     const code = fs.readFileSync(file, 'utf8');
@@ -52,10 +58,12 @@ export function verifyMarketModules({archive = false} = {}) {
     // must be in the archive. electron-updater once shipped without its own
     // dependencies (node_modules is a symlink the builder cannot walk), and the
     // till could never update itself.
-    for (const name of ['electron-updater']) {
+    for (const name of packages) {
       const seen = new Set();
       const walk = (pkgName, fromDir) => {
-        const manifest = createRequire(path.join(fromDir, 'noop.js')).resolve(`${pkgName}/package.json`);
+        // Not require.resolve('<pkg>/package.json'): a package whose "exports" hides it (bwip-js) would throw.
+        const manifest = createRequire(path.join(fromDir, 'noop.js')).resolve.paths(pkgName).map(p => path.join(p, pkgName, 'package.json')).find(f => fs.existsSync(f));
+        if (!manifest) throw new Error(`${pkgName} is not installed (needed by ${name})`);
         const dir = path.dirname(manifest);
         if (seen.has(dir)) return;
         seen.add(dir);

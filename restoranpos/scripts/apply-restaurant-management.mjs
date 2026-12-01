@@ -222,7 +222,8 @@ edit('PsOriginalOrderPage',text=>{
   return exact(text,'/* DELIVERY_NO_GENERIC_PAYMENT */ (table?.areaId !== PS_DELIVERY_AREA) &&','/* DELIVERY_NO_GENERIC_PAYMENT */ canTakePayment && (table?.areaId !== PS_DELIVERY_AREA) &&');
 });
 edit('PaymentPage',text=>{
-  if(text.includes('/* PAYMENT_LOAD_FAILURE */'))return text;
+  // apply-restaurant-payment-design.mjs turns PaymentPage into a wrapper; the load-failure state lives in PsPaymentController.
+  if(text.includes('/* PAYMENT_LOAD_FAILURE */')||text.includes('PsPaymentController'))return text;
   text=exact(text,'  const [loading, setLoading] = reactExports.useState(true);','  const [loading, setLoading] = reactExports.useState(true);\n  /* PAYMENT_LOAD_FAILURE */ const [loadError,setLoadError]=reactExports.useState("");');
   text=exact(text,'    if (!orderId) return;\n    const [orderRes, payRes]', '    if (!orderId) return;\n    setLoadError("");\n    try {\n    const [orderRes, payRes]');
   text=text.replace('toast(orderRes.error.message, "danger");','setLoadError(orderRes.error?.message||"Sifariş yüklənmədi");').replace('toast(payRes.error.message, "danger");','setLoadError(payRes.error?.message||"Ödənişlər yüklənmədi");');

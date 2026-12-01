@@ -1,0 +1,3727 @@
+0	 kiválasztva
+1	+ Hozzáadás raktárból
+2	+ Menü létrehozása
+3	+ Új rendelés
+4	+ Alkategória
+5	0 = automatikus (oszlopok alapján)
+6	0 = automatikus. A pontos nyomtatási szélességet és DPI-t a nyomtató adatlapja adja meg.
+7	0 = automatikus; 26–32 az olvashatóságért
+8	1. Válassza ki, hol használják a nyomtatót, majd keressen
+9	32.00 AZN
+10	4 jegyű kód
+11	: új alkategória
+12	Új frissítés érhető el — nyissa meg a Beállításokat
+13	Indoklás szükséges
+14	Bejelentkezés előtt érvényes licenc kell. Az e-mail-fiókhoz tartozik a próbaidő; egy aktiváló/API-kulcs a próbaidő végét a kulcs érvényességére cseréli.
+15	Elfogadva
+16	Hozzáférés
+17	Hozzáférési jogosultság szükséges
+18	Fiók és adatok
+19	Fiók és étterem adatai
+20	A fiók átmenetileg zárolva
+21	Művelet
+22	A művelet sikertelen
+23	Műveletek
+24	Aktiválás
+25	Terminál aktiválása
+26	Aktiváló kulcs
+27	Az aktiváló kulcs kötelező
+28	Aktív
+29	Aktív személyzet
+30	Hozzáadás
+31	Terület hozzáadása
+32	Adjon meg legalább egy fizetési módot
+33	Adjon hozzá szinteket és asztalokat, nevezze át vagy törölje őket.
+34	Adjon hozzá ételeket és italokat, módosítsa az árakat és rendeljen hozzá opciókat.
+35	Csoport hozzáadása
+36	Opció hozzáadása
+37	Pincérek hozzáadása vagy eltávolítása. Az adatok a számítógép helyi adatbázisában maradnak.
+38	Munkatárs hozzáadása
+39	Asztal hozzáadása
+40	Fizetési mód hozzáadása
+41	További kaució
+42	Cím
+43	Korrekció
+44	Admin
+45	Admin PIN
+46	Admin neve (üzenet fejléce)
+47	Adminisztráció
+48	Adminisztrátor
+49	Haladó (kézi cél)
+50	Riasztások: értesítsen, ha a kassza offline lesz
+51	Minden művelet
+52	Minden terület
+53	Minden fiók
+54	Minden kassza
+55	Minden típus
+56	Engedélyezett számok
+57	Összeg
+58	Összeg (₼)
+59	Az összeg kötelező
+60	Az aktiváló kulcs a próbaidőt a kulcs lejáratára cseréli.
+61	A kezdésnél korábbi vég az éjszakát fedi (pl. 22:00 – 02:00).
+62	Egy ügyintéző csatlakozott.
+63	Nyelv, kijelző és érintés
+64	Alkalmazásszolgáltatás
+65	Kedvezmény alkalmazása
+66	Méret alkalmazása
+67	Jóváhagyva
+68	Terület neve
+69	Területek / szintek
+70	Kérdezze a botot számokról
+71	Terminál lekérdezése
+72	Asszisztens
+73	Napló
+74	Ellenőrzési napló
+75	Auto
+76	Szabad
+77	Elérhető egyenleg
+78	Szabad asztal
+79	Átlagos blokk
+80	Vissza
+81	Vissza a kezeléshez
+82	A szerver nem elérhető — automatikus helyreállításra vár
+83	Biztonsági mentés
+84	Mentés létrehozva
+85	Mentések
+86	Banki befizetés
+87	Számla átadva
+88	Számla kinyomtatva
+89	Számla felosztva
+90	Akadályok
+91	Fiók címe
+92	Fiók kódja
+93	Fiók neve
+94	Fiók telefonszáma
+95	Kiadás
+96	Munkanap
+97	Munkanap lezárva; Z-blokk elküldve, adatok megőrizve
+98	Óránként
+99	CSV-fájl mentve
+100	Kiszámítás
+101	Mégse
+102	Kártya
+103	Kártyás bevétel ma
+104	Vigyázat: így az árak WhatsAppon módosíthatók. Minden módosítás kódot kér, és bekerül az árelőzménybe.
+105	Kosár
+106	A kosár üres
+107	Készpénz
+108	Pénztárszámlák
+109	Eladáson kívül betett készpénz.
+110	Készpénz a tulajdonostól
+111	Befizetés
+112	Pénzmozgások
+113	Kivét
+114	Készpénzes visszatérítések
+115	Készpénzes eladások
+116	Kivett készpénz, nem kiadás.
+117	Kassza, bizonylatok és jelentések
+118	Pénztáros
+119	Pénztárosi kedvezmény
+120	Kategóriák
+121	Módosítás
+122	Hely módosítása
+123	Állapot módosítása
+124	Asztal cseréje
+125	Kijelző és nyelv módosítása
+126	Módosítások: ár és elfogyott állapot
+127	Új verzió keresése és telepítése
+128	Frissítések keresése
+129	Kulcs ellenőrzése
+130	Ellenőrizze a nyomtatási beállításokat
+131	Ellenőrizze a mennyiséget. A selejt nem haladhatja meg a készletet.
+132	Eszközök ellenőrzése…
+133	Frissítések keresése…
+134	Kiválasztás
+135	Számla kiválasztása
+136	Válassza ki a profilját a műszak kezdéséhez.
+137	Kedvezmény törlése
+138	Keresés törlése
+139	Bezárás
+140	Z lezárása
+141	Rendelés lezárása
+142	Lezárja a munkanapot és nullázza a kasszafiókot. A teljes X/Z pillanatképek a helyi adatbázisban maradnak.
+143	Lezárja a napot; az előzmények az adatbázisban maradnak
+144	Összecsukás
+145	Oszlopok
+146	Tömör
+147	Megerősítés
+148	Csatlakoztasson nyomtatót és válassza ki a feladatát
+149	Eszközök csatlakoztatása
+150	Kapcsolódási hiba
+151	Pendrive-ra másolva: 
+152	Másolás pendrive-ra
+153	A nyomtatólista nem olvasható
+154	Darab
+155	Vendégek
+156	Mentés létrehozása
+157	Kampány létrehozása
+158	Pénznem
+159	Aktuális egyenleg
+160	Nyitott asztalok aktuális összege
+161	Jelenlegi verzió: {version}
+162	Egyéni méret
+163	Egyéni méret (mm)
+164	Vendégszámla
+165	Vendégszámla kinyomtatva; a rendelés nyitva marad
+166	Ügyfél e-mail-címe
+167	Napi kezelés
+168	Napi munka és alkalmazásbeállítások
+169	Veszélyzóna
+170	Irányítópult
+171	Adatbázis nullázva — indítsa újra az alkalmazást
+172	Dátum
+173	Dátum / idő
+174	Napi forgalom
+175	Tartozás fizetése
+176	Elutasítva
+177	Törlés
+178	Helyszín törlése
+179	Törli a helyszínt? Előbb helyezze át a kapcsolt kasszákat és készletet. Az előzmények megmaradnak.
+180	Kijelöltek törlése
+181	Törli a kasszát? Előbb zárja le a műszakot és utalja át az egyenleget. Az előzmények megmaradnak.
+182	Törli ezt a területet? Az asztalai is archiválódnak.
+183	Törli ezt a kategóriát?
+184	Törli ezt a helyszínt? Az előzmények megmaradnak. Előbb helyezze át a kapcsolt kasszákat és készletet.
+185	Törli ezt a terméket?
+186	Törli ezt az asztalt?
+187	Törölve
+188	Kiszállítás
+189	Kaució
+190	A kaució nulla vagy több kell legyen
+191	Kaució frissítve
+192	Írja le a problémát — a possistem ügyfélszolgálata válaszol. A kassza állapota automatikusan elküldésre kerül.
+193	Részletek
+194	A kassza eszköz- és rendszerbeállításai — katalógus, személyzet és jelentések az Admin alatt.
+195	Eszköz, biztonság és beállítások
+196	Talált eszközök
+197	Diagnosztika
+198	Kedvezmény
+199	Kedvezmény alkalmazva
+200	Kedvezmény törölve
+201	Kijelző és nyelv
+202	Kijelző és nyelv
+203	Kijelzőbeállítások alkalmazva
+204	Kijelző mérete
+205	Bizonylat javítása
+206	Kész
+207	CSV letöltése
+208	Letöltés és megnyitás
+209	Frissítés letöltése
+210	Letöltés… {percent}%
+211	Piszkozat
+212	Kasszafiók
+213	Fizetendő
+214	E-kassza és bónusz
+215	Minden fióknak saját asztalai, árai és X/Z jelentései vannak. Jelentkezzen ki itt, mielőtt másik étteremként belép.
+216	Szerkesztés
+217	Kategóriák szerkesztése
+218	Helyszín szerkesztése
+219	Termék szerkesztése
+220	Terület szerkesztése
+221	E-mail
+222	Munkatárs
+223	Minden sorban adjon meg terméket, érvényes mennyiséget és árat
+224	Adjon meg indoklást
+225	Adjon meg érvényes pozitív összeget
+226	Adjon meg érvényes célt
+227	Adja meg a telefonszámot országkóddal
+228	Adja meg a PIN-kódját
+229	Adja meg a személyes PIN-kódját.
+230	Objektum
+231	Hiba
+232	Minden szükséges rész egy érintésre van.
+233	Minden a vendégeiért
+234	A mentés után rögzített minden adat elvész.
+235	Példa: 994501234567 — kezdő nulla és + nélkül
+236	Várt készpénz
+237	Kiadás
+238	Lejárt
+239	Lejár
+240	.cposreq exportálása
+241	CSV exportálása
+242	Exportáljon .cposreq kérelmet a vezérlőpulthoz, majd importálja az aláírt .cposlic fájlt.
+243	Kevesebb oszlop = nagyobb betű (80 mm-hez 40 ajánlott)
+244	Kevesebb oszlop = nagyobb betű. 80 mm-hez 40 ajánlott.
+245	Számok: asztalok, eladások, állapot, termékkeresés
+246	Fájl mentve
+247	Fájl mentve ide:
+248	Pénzügyek
+249	Pénzügyek és jelentések
+250	Rész keresése
+251	Rész keresése…
+252	Nyomtató keresése
+253	Nyomtató automatikus keresése
+254	Alaprajz
+255	Betűmagasság (px)
+256	Betűszélesség (px)
+257	Szabad
+258	Ettől
+259	Teljes részletek
+260	Teljes név
+261	Teljes képernyő
+262	Ajándékkampányok
+263	Ajándékok
+264	Tulajdonosnak átadva
+265	Az asztalokhoz
+266	Türelmi idő
+267	Bruttó forgalom
+268	Vendég az asztalnál
+269	Vendégszolgáltatások
+270	Vendégek
+271	Állapotellenőrzés
+272	Magasság (px)
+273	Súgó
+274	Fotó elrejtve {count} terméknél
+275	Elrejtés
+276	Minden fotó elrejtése
+277	Fotó elrejtése
+278	Visszatartás
+279	Óra
+280	Hány részre?
+281	Ha a bot nem válaszol, itt kezdje.
+282	Ha a kiválasztott nyomtató nem válaszol, a rendszer a többi eszközt próbálja. A blokkok akkor is kijönnek, ha a nyomtató másik USB-portra kerül.
+283	.cposlic importálása
+284	Inaktív
+285	Hibás PIN
+286	Telepítés
+287	Telepített verzió
+288	Integrációk
+289	Közbenső blokk: készpénz / kártya / összesen (a fiók nem nullázódik)
+290	Közbenső jelentés az utolsó Z óta. Nyomtatja a készpénzt, kártyát és összesent. Nem nullázza a fiókot.
+291	Érvénytelen e-mail vagy jelszó
+292	Raktár és beszerzés
+293	A raktáradatok nem tölthetők be
+294	Tétel létrehozva, de hiányzik az azonosító
+295	Tételek áthelyezve
+296	Fajta
+297	Konyha
+298	Konyhai kijelző
+299	Nyelv
+300	Nyelv és kijelző
+301	Utolsó 14 nap
+302	Utolsó bejövő üzenet
+303	Utolsó kimenő üzenet
+304	Elrendezési mód
+305	Engedje, hogy a bot parancsokra válaszoljon
+306	Licenc
+307	Licencazonosító
+308	Licenc aktiválva
+309	Összekapcsolás a menüvel
+310	Összekapcsolva a menüvel
+311	Aktív
+312	Élő támogatás
+313	Betöltés fájlból (pendrive)
+314	Adatok betöltése…
+315	Betöltés…
+316	Helyi, biztonságos POS-hozzáférés
+317	Helyszínek
+318	Logó, QR és papír
+319	Logó, QR, fejléc és papírelrendezés
+320	Naplók és POS-szolgáltatás
+321	KEZELÉS
+322	Kezelje a csapatot, a szerepköröket és a hozzáférési jogokat.
+323	Kezelés
+324	Kezelési és jelentésoldalak
+325	Kezelési részek
+326	Vezető
+327	Vezetői / admin PIN
+328	Vezetői PIN
+329	Jóváhagyottnak jelöl
+330	Elutasítottnak jelöl
+331	Menü
+332	Menü és raktár
+333	Menü és asztalkódok
+334	A menü tartalma
+335	Menü, asztalkódok és 3D modellek
+336	Menü, csapat és napi munka
+337	Összevonás
+338	Asztalok összevonása
+339	Üzenetsablon
+340	Min. rendelés
+341	Vegyes fizetés
+342	Opció neve
+343	Opciók
+344	Bevételek
+345	Pénzmozgások
+346	Kiadások
+347	A választott időpontok között befolyt pénz, a fizetés ideje szerint.
+348	Monitor: {width}×{height}
+349	További műveletek
+350	Reggeli váltópénz
+351	Áthelyezés
+352	Le
+353	Tételek áthelyezése
+354	Kijelöltek áthelyezése
+355	Kijelöltek áthelyezése →
+356	Fel
+357	Áthelyezve
+358	Mozgások
+359	Név
+360	A név kötelező
+361	Ellenőrzés szükséges
+362	Nettó forgalom
+363	Új kategória
+364	Új kiszállítás
+365	Új opciócsoport
+366	Új mozgás
+367	Új termék
+368	Új beszerzés
+369	Új foglalás
+370	Az új soroknak név, mennyiség és ár kell
+371	Új beszállító
+372	Új végösszeg
+373	Az új végösszeg nem lehet kisebb a már kifizetettnél
+374	Nem
+375	Még nincs számla. Hozzon létre kasszát, bankot vagy széfet az „Új számla” gombbal.
+376	Nincs aktív személyzet
+377	Nincs aktív rendelés
+378	Nem található terület
+379	Nincs mentés
+380	Nincs kampány
+381	Nem található eszköz — ellenőrizze a kábelt, az illesztőprogramot és a hálózatot
+382	Nincs bejegyzés
+383	Nincs helyszín
+384	Nincs megfelelő rész. Próbáljon másik szót.
+385	Még nincs üzenet. Írja le a problémát.
+386	Nincs mozgás
+387	Ebben az időszakban nincs mozgás
+388	Nincs nyitott munkanap
+389	Nincs nyitott rendelés
+390	Nincs jogosultság raktári tétel létrehozására
+391	Nincs jogosultság receptek szerkesztésére
+392	Egyik nyomtató sem adott ki papírt — ellenőrizze az USB-kábelt, a tápellátást és hogy a hálózati nyomtató ezen a hálózaton van-e
+393	Nincs kiválasztott nyomtató
+394	Nincs termék
+395	Nincs válasz
+396	Nincs találat
+397	Még nincs eladás. Kezdje a műszakot az alaprajzról.
+398	Nem található rész
+399	Ehhez a fiókhoz nincs rész hozzárendelve.
+400	Egyik asztal sem alkalmas erre a műveletre
+401	Ezen a területen nincs asztal
+402	Nincs rendezetlen fizetés
+403	Normál
+404	Nem kész a Z-re
+405	Még nem használt
+406	Megjegyzés
+407	Megjegyzés / bizonylat
+408	Nincs mit áthelyezni
+409	Foglalt
+410	Offline aktiválás
+411	Első indításkor adja meg a superadmin által adott e-mail-címet és jelszót. Ez aktiválja a licencet.
+412	A telefonon: WhatsApp → Társított eszközök → Eszköz társítása
+413	Csak ezek a számok adhatnak parancsot a botnak. Mások nem kapnak választ, Ön pedig értesítést kap. A beírt szám a Mentés gombbal is hozzáadódik.
+414	Nyitva
+415	Nyitott számla
+416	Naplók megnyitása
+417	Nyissa meg a naplókat, vagy szükség esetén indítsa újra a POS-szolgáltatást.
+418	Rendelés megnyitása
+419	Nyitott rendelések
+420	Rész megnyitása
+421	Kasszák megnyitása
+422	Átutalás megnyitása
+423	Nyitóegyenleg
+424	Nyitvatartás
+425	Opciók
+426	Rendelés
+427	Rendel
+428	Egyéb
+429	További nyelvek / részletek
+430	PIN
+431	PIN (4 számjegy)
+432	PIN-kód
+433	PIN szükséges
+434	Oldal
+435	Fizetve
+436	Kifizetett rendelések
+437	Kijött a papír
+438	A papír 40–120 mm legyen; ellenőrizze a DPI-t és az oszlopokat
+439	Papírméret
+440	Papírszélesség
+441	Papírszélesség (mm)
+442	Jelszó
+443	Fizetés
+444	Vegyes fizetés
+445	Fizetés most
+446	Ennek a résznek a fizetése
+447	Fizetés
+448	Fizetési bizonylatok
+449	Fizetési módok
+450	A fizetési képernyő nem nyitható meg
+451	Emberek és kiszolgálás
+452	Időszak zárása
+453	Időszak nyitása
+454	Időszakjelentés elküldve a nyomtatóra
+455	Telefon
+456	Fotó elrejtve — a kártya szöveget mutat
+457	Fotó ismét látható
+458	Válasszon ablakméretet és nagyítást kisebb monitorokhoz
+459	Várjon, majd próbálja újra
+460	Csatlakoztassa a blokknyomtatót USB-n, és nyomja meg ezt — a típust nem kell tudni. Minden talált eszköz rövid próbát nyomtat, és az kerül kiválasztásra, amelyik papírt ad.
+461	Készül
+462	Előnézet nagyítása
+463	Ár
+464	Az ár kötelező
+465	Nyomtatás
+466	Blokk nyomtatása
+467	Nyomtatható szélesség (pont)
+468	A nyomtatható szélesség és az oszlopok nem férnek a papírra
+469	Kinyomtatva
+470	Nyomtató
+471	Kiválasztott nyomtató: {name}
+472	Nyomtatóbeállítás
+473	Nyomtatóbeállítások mentve
+474	Nyomtató beállítása
+475	Nyomtató célja mentve
+476	Nyomtatók
+477	Vendégszámla nyomtatása…
+478	Blokk nyomtatása…
+479	Kinyomtatja az aktuális számlát; az asztal és a rendelés nyitva marad
+480	Termékek
+481	Termékek, beszerzés és partnerek
+482	Termékek, receptek és készlet
+483	Beszerzés és eladás
+484	QR-rendelések
+485	QR-rendelések és 3D
+486	A QR kész — olvassa be a telefonnal
+487	Menny.
+488	Sorban áll
+489	RESET
+490	Raszter
+491	Kész
+492	Kész a Z-re
+493	Indoklás
+494	Az indoklás kötelező
+495	Blokk
+496	Blokk sűrűsége
+497	Blokk fejléce és fiók
+498	Blokk logója, papír és QR
+499	Blokk előnézete
+500	A blokk nyomtatása sikertelen — ellenőrizze a nyomtatót
+501	Blokk kinyomtatva
+502	Blokknyomtató
+503	Blokknyomtató és papír
+504	Blokkbeállítások
+505	Nyomtatandó blokk
+506	Fizetés után a blokkok automatikusan ESC/POS-on nyomtatódnak
+507	Legutóbbi parancsok
+508	Címzett telefonszáma (országkóddal)
+509	Egyeztetés
+510	Egyeztetés
+511	Kevesebb animáció
+512	Lista frissítése
+513	Visszatérítés
+514	Visszatérítendő összeg
+515	Visszatérítve
+516	Visszatérítések
+517	Emlékezzen rám
+518	Eltávolítás
+519	Szám eltávolítása
+520	Eltávolítja: {name}?
+521	Átnevezés
+522	Kategória átnevezése
+523	Nyomtatási mód
+524	Jelentések
+525	Jelentések: X jelentés, Z jelentés (a Z kódot kér)
+526	Kérelem exportálva
+527	Kötelező
+528	Foglalt
+529	A teljes adatbázis nullázása
+530	Nullázza a működési adatokat. Nem vonható vissza.
+531	Újraindítás és telepítés
+532	Mag újraindítása
+533	Étterem
+534	Éttermi POS
+535	Éttermi fiók
+536	Étterem adatai
+537	Étterem adatai mentve
+538	Étterem neve
+539	Az étterem neve nem lehet üres
+540	Éttermi bejelentkezés
+541	Étterem, nyomtatók és eszközök
+542	Visszaállítás
+543	Visszaállítás kész — indítsa újra az alkalmazást
+544	Visszaállítás mentésből
+545	Újra
+546	Próbálja újra, vagy térjen vissza a kezeléshez. Ha ismétlődik, küldje el a Diagnosztika naplóját az ügyfélszolgálatnak.
+547	Visszavételek
+548	Bevétel, fizetések és felügyelet
+549	Vezesse éttermét könnyedén
+550	KERESÉSI TALÁLATOK
+551	RÉSZEK
+552	KIVÁLASZTOTT RÉSZ
+553	Fizetés
+554	Eladási bevétel
+555	Eladási bevételek ma
+556	Eladások, visszatérítések, átutalások, fizetések és egyéb be- és kifizetések.
+557	Mintarendelés · olvasható előnézet
+558	Mentés
+559	WhatsApp-beállítások mentése
+560	Kaució mentése
+561	Nyomtatási beállítások mentése
+562	Mentve, de a lista nem frissült
+563	Mentés…
+564	Előbb olvassa be a QR-t — társítás nélkül semmi sem megy el
+565	Olvassa be a QR-t a saját telefonjával — a bot elindul, és az X/Z jelentések automatikusan WhatsAppra mennek. Minden étterem itt társítja a saját számát.
+566	Sémák: tcp:192.168.1.200:9100 · win:KASSA · usbraw:\\?\usb#… · serial:COM3@19200 · virtual
+567	Képernyő nagyítása
+568	Keresés
+569	Keresés újra
+570	Automatikus keresés nyomtatáskor
+571	Keresés: megjegyzés, fajta vagy munkatárs
+572	Keresési találatok
+573	Keresés…
+574	Helyek
+575	Részek
+576	Kijelölés
+577	Válasszon kategóriát
+578	Összes kijelölése
+579	Előbb válasszon területet
+580	Válasszon területet az asztalok átrendezéséhez.
+581	Jelöljön ki legalább egy tételt
+582	Munkatárs kiválasztása
+583	Célasztal kiválasztása
+584	Választott időszak
+585	Küldés
+586	WhatsApp küldése X/Z jelentéskor
+587	Tesztüzenet küldése
+588	Küldés a konyhára
+589	Küldés…
+590	Elküldve
+591	Szerver adatbázisa
+592	Szervizdíj
+593	Beállítások
+594	Beállítási rész
+595	Műszak · X/Z
+596	WhatsApp QR megjelenítése
+597	Új QR megjelenítése (másik szám)
+598	Összes megjelenítése
+599	Fotó megjelenítése
+600	Az első 5000 mozdulat megjelenítése. Válasszon rövidebb dátumtartományt.
+601	A fotó a {count} termékeken látható
+602	Oldalsó margó (px)
+603	Jelentkezzen be
+604	Jelentkezzen ki
+605	Jelentkezzen ki a fiókból
+606	Kijelentkezik ebből a fiókból? A következő bejelentkezés megnyitja a fiók saját adatait.
+607	Bejelentkezve
+608	Időtúllépés szimulálása
+609	Méret, zoom, nyelv és mozgás
+610	Elfogyott
+611	Hasított
+612	Oszd fel egyenlően
+613	Ossza meg a számlát
+614	Személyzet
+615	A személyzet hozzátette
+616	Személyzeti bejelentkezés
+617	Személyzet, asztalok és szállítás
+618	Új rendelés indítása
+619	Kezdje a műszakot biztonságos hozzáféréssel
+620	Állapot
+621	Az állapot megváltozott
+622	Felirat
+623	Részösszeg
+624	Felügyelő
+625	Szállítói fizetés
+626	Támogatás
+627	Csere
+628	Cserélj asztalt
+629	Fiók váltása
+630	Válts személyzetet
+631	Szinkronizál
+632	Rendszer
+633	Táblázat
+634	Táblázat adminisztrátor
+635	A táblázat neve
+636	A táblázat nevét kötelező megadni
+637	Az asztal pozíciója
+638	A táblázat pozíciója mentve
+639	A táblázat állapota
+640	Táblázatok állapotai
+641	Asztalátadás
+642	{label} táblázat
+643	Táblázatok
+644	Koppintson egy asztalra, és válassza ki, mit szeretne csinálni.
+645	Koppintson egy üres cellára, vagy tolja el az egyik cellát a nyilakkal.
+646	Cél
+647	Cél karakterlánc
+648	Adóazonosító
+649	Pályázatban
+650	A megpályázott összeg kisebb, mint a kifizetés
+651	Terminál
+652	Terminál…
+653	Tesztüzenet elküldve → {phone}
+654	Próbanyomat
+655	A tesztnyomtatás sikertelen: {error}
+656	A tesztnyomtatás a kiválasztott eszközre megy – egy teljes tesztoldalnak kell megjelennie
+657	A teszt nyugtát nem sikerült elküldeni. Ellenőrizze a csatlakozást, és próbálkozzon a következő nyomtatóval.
+658	Tesztnyugta nyomtatva: {target}
+659	Szöveg
+660	Küldje el az «X REPORT», «TABLES» vagy «SALES» üzenetet a telefonjáról, és a bot válaszol. A „HELP” minden parancsot felsorol.
+661	A POS mag foglalt – nyomtatási feladatra vár, kérem, várjon
+662	A QR 20 másodpercenként frissül – tartsa nyitva
+663	Az összeg meghaladja az aktuális egyenleget.
+664	Az összeg meghaladja a jelenlegi egyenleget.
+665	Az alkalmazás a telepítés során újraindul.
+666	A biztonsági másolat fájl hiányzik
+667	A letét hozzáadódik a végösszeghez. Például 34 + 6 = 40 AZN.
+668	A flash meghajtóra másolt fájl nincs titkosítva – őrizze meg a meghajtót. Az aktuális adatbázist félre kell tartani a betöltés előtt.
+669	Minden nyugta tetejére nyomtatott név és elérhetőségek.
+670	A nyomtató nincs csatlakoztatva. A nyugta a sorba kerül, és a nyomtató visszatérésekor kinyomtatja.
+671	A legbiztonságosabb lehetőség: megkérdezi magát a terminált, hogy mi történt
+672	A munkamenet a szerveren él, így a jelentésriasztások továbbra is működnek, amíg a kassza ki van kapcsolva.
+673	A célkarakterlánc nem lehet üres
+674	A terminál továbbra sem tud válaszolni – próbálja újra később
+675	Nincs másik aktív fiók. Hozzon létre egy fiókot a Cash accounts oldalon. Egyenlege megmarad.
+676	Ez a WhatsApp-szám egy másik étteremhez kapcsolódik. Minden étteremnek saját számra van szüksége – különben mindkét bot ugyanarra az üzenetre válaszol.
+677	Ehhez a művelethez kezelői PIN-kód szükséges
+678	Ezzel lezárja a munkanapot, és kinyomtatja a Z jelentést. Folytatja?
+679	Ez a régebbi POS-verzió kihagyja az értékesítést. Frissítse az összes mozgás megtekintéséhez.
+680	Ez a szakasz nem nyitható meg
+681	Addig a szerveren
+682	Idő
+683	Hátralévő idő
+684	Tipp
+685	Tippek
+686	To
+687	Fizetni
+688	Ma be/ki
+689	Ma értékesítés
+690	Top termékek
+691	Teljes
+692	Összes kártyabevétel
+693	Összes bevétel
+694	Összes értékesítés
+695	Összes értékesítési bevétel
+696	Az összegek a kiválasztott időszak összes mozgását lefedik. A keresés csak a listát szűri.
+697	Kereskedelmi
+698	Átruházás
+699	Az összes átvitele
+700	Átutalás a számlák között
+701	Transzfer nem elérhető
+702	Átadó…
+703	Az átutalások az aktuális egyenleget használják fel. Az értékesítési bevételek nem fennmaradó pénzeszközök vagy nyereség.
+704	A próbaidőszak lejárt – írjon be egy aktiváló kulcsot
+705	Próbaidő: korlátlan / nincs befejezési dátum
+706	Próbaidőszak: {plan} – {until}-ig ({days} nap van hátra)
+707	Próbálkozzon másik keresési kifejezéssel.
+708	Próbáld újra
+709	Próbáld ki: receptek, nyomtatók…
+710	Ennek kikapcsolása megtartja a linket, de leállítja az üzeneteket
+711	Írja be
+712	Először írja be a RESET parancsot
+713	A megerősítéshez írja be a RESET parancsot
+714	Írja be a nevét
+715	Jellemzően 58 vagy 80; írja be a kívánt mm-t
+716	UI skála
+717	Ismeretlen
+718	A WhatsApp leválasztása
+719	Maradnak a megoldatlan kifizetések
+720	Akár 10 extra szám
+721	Elérhető frissítés: {version}
+722	Frissítse a vezérlőket
+723	Frissítés letöltve – kattintson a telepítéshez
+724	Frissítési hiba
+725	Frissítés kész: {version}
+726	Frissítések
+727	A frissítések a telepített alkalmazásban működnek.
+728	Frissítések, WhatsApp, naplók
+729	Használat
+730	75–85%-ot használjon kis képernyőkön, hogy a kezelőszervek illeszkedjenek
+731	KÁD
+732	Érvényes
+733	Változók: {admin} · {title} · {body}
+734	Ellenőrzés
+735	Hozzáférés ellenőrzése…
+736	Virtuális nyomtató – nincs papírkimenet
+737	Üres
+738	Pincér
+739	Pincér eltávolítva
+740	Várakozás
+741	Várakozás a QR-ra…
+742	Üdvözöljük
+743	Mi történik?
+744	WhatsApp
+745	WhatsApp figyelmeztető bot
+746	WhatsApp bot
+747	A WhatsApp már össze van kapcsolva
+748	WhatsApp linkelve – a bot él
+749	WhatsApp munkamenet
+750	A WhatsApp beállításai mentve
+751	WhatsApp leválasztva
+752	Milyen parancsok engedélyezettek
+753	A {label} melyik táblába kell áthelyezni a tételeket?
+754	A {label} számlájának melyik táblához kell mennie? Egy foglalt asztal kiválasztása felcseréli a két számlát.
+755	Melyik táblázatba kell egyesíteni a {label} rendelést?
+756	Egész nap
+757	Széles
+758	Szélesség (px)
+759	X Jelentés
+760	X jelentés létrehozva és elküldve a nyomtatóra
+761	X jelentés eredménye
+762	Igen
+763	Igen, visszaállítás
+764	Te
+765	Ön naprakész
+766	Használhatja a számbillentyűket is
+767	Z Zárja be
+768	aktív személyzet
+769	offline módban jelenik meg
+770	oszlopok
+771	csatlakozás…
+772	kapcsolat megszakadt
+773	pontok
+774	például nincs fűszernövény, extra majonéz
+775	például 287 helyett 280 - kedvezményt számítanak ki Önnek
+776	egészséges
+777	linked — a bot élő
+778	főszám
+779	pénzmozgások
+780	soha
+781	soha nem regisztrált
+782	nincs konfigurálva – a bot parancsok nem futhatnak
+783	nincs linkelve
+784	jelenleg
+785	fizetett
+786	possistem
+787	a szerver nem jelentett – frissítse a vezérlő API-t
+788	táblázatok
+789	nem mentve
+790	szkennelésre vár
+791	{count} eszköz(ek) találhatók
+792	{days}d {hours}h
+793	{from} → {to}
+794	{from} ⇄ {to}
+795	{orders} megrendelések · {payments} fizetések · {days} munkanapok elvesznek
+796	‹ Menedzsment
+797	\nVevő: 
+798	 (ez a számítógép)
+799	 (minden helyszín)
+800	 (minden: 
+801	 (munkavállaló)
+802	 (üres)
+803	 (helyszín ár)
+804	 (meg nem erősített)
+805	 Nem számítva 
+806	 A nem számolt tételek változatlanok maradnak.
+807	 Megpróbálhatja újra.
+808	 írjon be egy számot ebben a tartományban
+809	 vonalkód nem található
+810	 adósságukat terhelik, és bezárják
+811	 tartozásuk terhére
+812	 érvénytelen választ adott vissza. Frissítse a POS-t.
+813	 napokon
+814	 napokon 
+815	 napok vannak hátra
+816	 nincs engedélye.
+817	 nincs engedélye. Kérdezd meg a vezetőt.
+818	 belül
+819	 munkavállaló
+820	 visszaveszik a kasszából.
+821	 a futár tartozásaként nyilvántartják
+822	 a futár tartozásaként van nyilvántartva; vegye át a futártól az esti kiszállításban.
+823	 tételek (vételár szerint)
+824	 tételek (hiányzó érték)
+825	 számba vett tételek
+826	 tételek betöltve
+827	 a tétel részleteit másolták. Szerkesztés és mentés – új elem jön létre. Két elem nem oszthat meg egy vonalkódot.
+828	 menüpont · 
+829	 termék
+830	 termékek elköltöztek
+831	 a termékeket nem mozgatják
+832	 termékek törölve
+833	 termékek – törölni?
+834	 termékek nem kerültek hozzáadásra. 
+835	 A tétel 3 napon belül lejár (
+836	 a tétel minőségellenőrzés alatt áll
+837	 adagokat
+838	 nyomtató és nyomtatási célok mentve
+839	 nyomtató mentve
+840	 számla
+841	 órák vannak hátra
+842	 eladás
+843	 kiválasztott · 
+844	 rendelés · 
+845	 nem törölték
+846	 - törölni? A tételek visszakerülnek a készletbe, és az összeg ismét az adósság terhére kerül.
+847	 - törölni? A tételek raktáron maradnak, és az összeg lekerül a szállító tartozásából.
+848	 szállító
+849	 hozzáadódik a szállító tartozásához.
+850	 nyomtató
+851	 frissítve
+852	 · Már itt
+853	 · Kész recept
+854	 · a számla a letét felett van, nincs hozzáadva
+855	 · opcionális
+856	 · visszatért 
+857	 · kapott 
+858	 · rendelni 
+859	 · betöltve 
+860	 · Válasszon méretet
+861	 · méret (cm)
+862	 · legfeljebb 
+863	 fizetés · 
+864	 termék törölve
+865	 termékek – törölni?
+866	 a termékeket nem lehetett mozgatni
+867	 termékek elköltöztek
+868	 db
+869	 db (költség nélkül)
+870	 - ma készpénz 
+871	 — korrekció
+872	 - kész termékek
+873	 — a stock az eladott ételek rövidítése; nyugtát rögzíteni.
+874	 — rögzítse a lejárati dátumot
+875	 — mozogni
+876	 — fizetés
+877	 - válasszon méretet
+878	 ✓ megerősítve
+879	) — használaton kívül
+888	+ Adjon hozzá egy kész terméket
+889	+ Nyomtató hozzáadása
+890	+ Sor
+891	+ Új vásárlás
+894	1 és között 
+895	1. Válassza ki az összetevőket
+896	2. Mennyiség adagonként
+897	3 napon belül lejár
+898	3D modellek kezelése a webhelyen
+899	: a mennyiség nem érvényes
+900	: érvényes árat adjon meg
+901	: legfeljebb 
+903	A PIN-kód zárolva van, amíg az adminisztrátor által biztosított előfizetés vagy ingyenes használat aktívvá nem válik.
+904	Nem érkezett válasz az előfizetésre; Nem tippelek a lejáratra.
+905	Az előfizetés részleteit nem sikerült megnyitni. Ellenőrizze őket a Számla és fizetés oldalon.
+906	Ellenőrizze a kapcsolatot, és próbálja újra.
+907	A PIN-kódhoz való hozzáféréshez aktív előfizetés vagy rendszergazdai hozzáférési engedély szükséges.
+908	Név (pl. paradicsom)
+909	Név / ok
+910	Név vagy vonalkód
+911	Név vagy telefon
+912	Keresés név, vonalkód vagy cikkszám alapján…
+913	Az adminisztrátornak hozzá kell rendelnie az Étterem POS-t. Egy másik POS fizetése nem oldja fel ezt.
+914	Rendszergazdai engedély
+915	Írja be a nevet
+916	Aktiválás és licenc állapota
+917	Alhálózati maszk
+918	Az alkategória nem jött létre
+919	Alkategória neve
+920	Írja be az alkategória nevét.
+921	Alhálózati maszk
+922	Vásárlások
+923	Kapott összeg (₼)
+924	Sikertelen
+925	Vásárlás
+926	Vásárlás (hitelre)
+927	Vásárlás (₼)
+928	Vásárlási érték
+929	Fizessen vásárlási számlát
+930	Vásárlási mennyiség
+931	Vásárlási számlák
+932	Vásárlási számlák és visszaküldések hely szerint. Az adósságok a Partnerek alatt vannak.
+933	Vásárlási számlák, visszaküldések, helyüzletek
+934	Vásárlási számla érkezett
+935	A vásárlási számla nem készült.
+936	Törölje a vásárlási számlákat és a visszaküldéseket
+937	Szerkessze a vásárlási számlákat és a visszaküldéseket
+938	Vételár (költség, ₼)
+939	Vételár (₼)
+940	Megrendelések elkészítése és a beérkező áruk fogadása.
+941	A vételi és eladási áraknak érvényes számoknak kell lenniük
+942	Vásárlás létrejött
+943	Vásárlás: 
+944	Vásárlás szerkesztése
+945	Vásárlások
+946	Vásárlás törlése
+948	Fő- és alkategóriák
+949	Raktári cikk
+950	Készlet egyenleg
+951	Válasszon egy boltot.
+952	Részvénylista
+953	Változtassa meg a készletsort
+954	Készlet és készlet
+955	Készlet- és összetevőkártyák
+956	Készítsen és szerkesszen készletet és összetevőket
+957	Készlet összetevő
+958	Raktárba rakás
+959	Raktárra töltve
+960	A raktáron lévő legrégebbi tétel ára
+961	Transzfer az üzletek között
+962	Raktáros
+963	A készletérték nem olvasható.
+964	Bolti lefedettség
+966	Eldobni (lejárt)
+967	Tekintse meg az auditnaplót
+968	Automatikus javaslatok (
+969	Keresés: vonalkód / név / ár / PLU
+970	Keresés: cikk / tétel / szállító
+971	Keresés: számla sz. / szállító / megjegyzés
+972	Keresés: ok / megjegyzés / ig
+973	Keresés: ok / megjegyzés / nem.
+974	Keresés
+975	Havi fizetés (₼)
+976	Havi fizetés
+977	Havi fizetés (₼)
+978	Ugyanazon vállalkozás POS-eszközei automatikusan megosztják az adatokat online közben. Az utolsó frissítés minden fiókban látható.
+979	Azerbajdzsán
+980	A cím változik, amikor a kulcsok változnak; írja be az újat az Epoint irányítópultján.
+981	Leírás
+982	Megnyílt
+983	Nyílás…
+984	Nyílás…
+985	Nyitva
+986	Nyilvános kulcs
+987	A nyilvános kulcs az „i” betű, amelyet számjegyek követnek (pl. i000000001). Pontosan másolja ki az Epoint irányítópultjáról.
+988	Nyitott számla
+989	Nyitott szám
+990	Leírás
+991	Nem található hálózati (LAN) nyomtató.
+992	Keresse meg az Xprintert a hálózaton
+993	Le
+994	Biztonsági mentés és visszaállítás
+995	Szerezz és költs pontokat
+996	Kártya bankterminálon keresztül
+997	Várakozás a bankban: 
+998	Olvasson be egy vonalkódot, vagy írja be a nevet, nyomja meg az Enter billentyűt
+999	Vonalkóddal rendelkező tételek frissítése (név, ár, kategória)
+1000	A nyomtatási szélességnek meg kell egyeznie a nyomtató fizikai specifikációival.
+1001	Nyomtatott kártyák letöltése
+1002	Nyomtatási mód
+1003	Az adatbázis és a képek biztonsági mentése folyamatban van…
+1004	Alkudozás
+1005	Zárt
+1006	A hozzá kapcsolódó számítógépen felvett készpénz ebbe a kasszába kerül. Jelentkezzen be a másik számítógépen, és frissítse a listát. Eladás előtt kasszát kell kijelölni.
+1007	Mennyiség, ár, kedvezmény, pincér és partner zárt akción
+1008	A lezárt eladás törlése – a pénz, az adósság és a részvény visszakerül
+1009	Csatlakozás és eszköz ellenőrzése
+1010	Nincs kapcsolat.
+1011	Zárt
+1012	Lezárva
+1013	Ki zárta be (pénztáros)
+1014	Offline
+1015	Indul
+1016	A fejléc és az étterem részletei
+1017	Válasszon másik fájlt
+1018	Zárja le valaki más megrendelését
+1019	Nyomtassa ki a dokumentumot
+1020	Alkalmazkodjon a számítógép hálózatához
+1021	Több elem található – válasszon a listából
+1022	Még egyet
+1023	Eggyel kevesebb
+1024	Válasszon ugyanabból a kategóriába tartozó termékeket a kombináláshoz
+1025	Elfogyott / negatív
+1026	Üzleti ebéd
+1027	tartozunk 
+1028	Tartozik nekünk
+1029	Bónusz pontok
+1030	Adósság kapott
+1031	Adósság visszafizetve
+1032	Rögzítse az adósságokat és fogadja el az adósságfizetést
+1033	Tartozás terhére: 
+1034	Lekerül az adósságból
+1035	Méret ár
+1036	Méret opciók
+1037	Üres: nincs fél adag
+1038	Nincs megerősítés, hogy megnyílt a böngészőben.
+1039	Ez a POS nincs hozzárendelve a fiókhoz
+1040	Ez a POS nincs hozzárendelve az Ön fiókjához
+1041	Ez a POS mag nem támogatja a védett szerkesztést. Frissítse az alkalmazást.
+1042	Már létezik ilyen nevű elem. Nem jött létre új kártya.
+1043	Már létezik ilyen nevű menü. Nem jött létre új kártya.
+1044	Már létezik ilyen nevű terem.
+1045	Egyetlen elem sem felel meg ennek a keresésnek
+1046	Egyetlen termék sem felel meg a keresésnek
+1047	Vásárlások ebben a hónapban
+1048	Ez a vonalkód már egy másik termékhez tartozik
+1049	Milyen nyugtákat kell kinyomtatnia ennek a készüléknek? Több munkát is választhat.
+1050	Ebben az időszakban
+1051	Ebben az időszakban nincs vásárlás
+1052	Ebben az időszakban nincs készletszámítás
+1053	Ebben az időszakban nincs veszteség
+1054	Ebben az időszakban nincs visszaküldés
+1055	Nincs nyereség ebben az időszakban
+1056	Ebben az időszakban nincs értékesítés
+1057	Ebben az időszakban nincs kiadás
+1058	Ebben az időszakban nincs szállítás
+1059	Ezúttal (
+1060	Ennek a fióknak az üzlete
+1061	Nincsenek elemek ebben a szűrőben
+1062	Ma
+1063	Ma lejár
+1064	Teljes értékesítés ma
+1065	Kártya ma
+1066	Készpénz ma
+1067	Ennek a fióknak nincs biztonsági mentési engedélye.
+1068	Az étterem POS nincs hozzárendelve ehhez a fiókhoz.
+1069	A POS étterem nincs hozzárendelve ehhez a fiókhoz.
+1070	Módosítsa az árat ezen a számlán
+1071	A teljes felhőalapú biztonsági mentés ki van kapcsolva ennél a fióknál.
+1072	Módosítsa az árat ezen a számlán
+1073	Ezen a héten
+1074	Ez a kassza nem rendelkezik QR fizetési modullal.
+1075	Ezt a számítógépet
+1076	Ez a számítógép egy extra kassza. A fő kassza a felhőből készült biztonsági másolatot készíti.
+1077	Visszaállítás erre a számítógépre
+1078	Ez a beállítási példa linkje. Írja be a saját linkjét.
+1079	Mindig ez a szállító ehhez a cikkhez
+1080	Vegye ki ezt a terméket az értékesítésből
+1081	Ennek a terméknek a raktárkészlete nem olvasható. Ne kezelje nullaként.
+1082	Ez a példány már nincs a szerveren. Frissítse a listát.
+1083	Itt nyomtatott ételek
+1084	Ebből a számlából nem maradt semmi visszaküldhető
+1085	Ez a beállítási példa linkje. Írja be a saját linkjét.
+1086	Ennek az eladásnak nincs visszatérítendő összege – szükség esetén szerkessze
+1087	Nincsenek kötegek ehhez a kiválasztáshoz
+1088	Nincsenek partnerek ehhez a kiválasztáshoz
+1089	Nincsenek vásárlások ezzel az állapottal
+1090	Ehhez a kérdéshez a Restaurant POS újabb verziójára van szükség.
+1091	Egy edény sem felel meg ennek a szűrőnek
+1092	Ezzel a nyomtatóval nyomtatott edények
+1093	Nem cseréltem le ennek az ételnek a meglévő költségszámítását. Ellenőrizze a Költségszámításban.
+1094	Ebben a teremben már létezik egy ilyen nevű asztal. Nem készült második példány.
+1095	Ebben a teremben van egy azonos nevű asztal.
+1096	Ehhez az akcióhoz 
+1097	Nyissa meg újra ehhez a művelethez a NEWEST.
+1098	A felhőalapú biztonsági mentést még nem ellenőrizték.
+1099	A felhőalapú biztonsági mentéshez a kasszát aktiválni kell.
+1100	Visszaállítás a felhőből
+1101	Hozzáférés megtagadva
+1102	Kiosztás
+1103	Minden eszközt kipróbáltak. Ha a nyomtató a hálózaton van, írja be a címét.
+1104	Minden kategória
+1105	Minden pincér
+1106	Minden étel - fő konyha
+1107	Igen – ezt 
+1108	Visszaállítás, PIN megerősítés és megjegyzés.
+1109	A jelenlegi időszak már ki van fizetve. Második fizetést nem nyitottak meg.
+1110	A válasz előkészítése.
+1111	Eszköz és kapcsolat állapota
+1112	Összes vásárlás
+1113	Összes vásárlás (₼)
+1114	Összes veszteség
+1115	Teljes nyereség
+1116	Összes értékesítés
+1117	Összes értékesítés (₼)
+1118	Teljes: 
+1119	Válasszon egy kisebb képet.
+1120	Fizessen a folytatásért
+1121	Részvétel
+1122	Szállítás
+1123	Alapértelmezett átjáró
+1124	Letét érkezett. Az asztal nyitva marad.
+1125	A letét megváltozott
+1126	Változás letét
+1127	Jegyezze fel a betétet
+1128	Ellenőrizze a befizetés összegét és az RRN-számot a bankszelvényen.
+1129	A támogatás nem nyitható meg
+1130	Egyéb bevételek rögzítése
+1131	Más elemek kereséséhez használja a keresést.
+1132	Megjegyzés: ez egy virtuális nyomtató, nem nyomtat papírt – csak fájlba ír
+1133	Egyéb bevételek rögzítése
+1134	A fájl nem nyitható meg.
+1135	Közvetlenül 
+1136	Az időszak nyeresége: 
+1137	Időszak:
+1138	Tegnap
+1139	Szerkesztés: 
+1140	Adjon meg egy érvényes összeget
+1141	Szerkesztés: 
+1142	Export
+1143	A támogatás nem nyitható meg
+1144	Írj a supportnak
+1145	A módosítás típusa nem érvényes.
+1146	Ellenőrizze a táblázatkezelés változásának eredményét.
+1147	A változás nem egyezik a korábban bemutatott tervvel. Építsd fel újra a tervet.
+1148	Érték
+1149	Érték (₼)
+1150	Érték szerint
+1151	Biztonsági mentések és visszaállítás
+1152	Kedvezményszabályok
+1153	Állítsa be a kedvezményszabályokat
+1154	Kedvezmények
+1155	Az Epoint irányítópultjáról
+1156	Válassza ki az Xprintert az Ethernet hálózaton a MAC-címe alapján. A számítógép hálózati beállításai nem változnak.
+1157	Nem található munkalap az Excel fájlban
+1158	Exportálás Excel vagy PDF formátumba
+1159	Importáljon elemeket Excelből
+1160	Ellenőrizze a tényleges készletet
+1161	Számla összesen
+1162	Adja meg a számla számát
+1163	Számla ár
+1164	A számla mentve
+1165	Számla visszaigazolva – a tartozás a számlaáron kerül kiszámításra
+1166	A fájlt nem lehetett megnyitni.
+1167	A fájl nem olvasható
+1168	Fájl mentve: 
+1169	A fájl nem lett elmentve
+1170	Válasszon egy fájlt
+1171	Fájl betöltve: 
+1172	Nem található vonalkód és mennyiség a fájlban
+1173	A fájlban nincsenek sorok
+1174	Számoljon fájlból
+1175	A fájl megnyitásához frissítse a Restaurant POS-t.
+1176	Mentse el a fájlt
+1177	Ágak – mindegyik a kasszával, az egyenleggel és a mai eladásokkal.
+1178	Válts ágakat
+1179	Fiókraktárak és kasszák
+1180	Fiókállomány
+1181	Távoli ág kezelése
+1182	Az árváltozás oka
+1183	Adjon meg egy érvényes árat
+1184	A nyugtabeállítások elmentve
+1185	Nyugta elrendezése
+1186	Nyugta logó
+1187	Tekintse meg a nyugtát
+1188	Különbség
+1189	Különbség (+/-)
+1190	Különbség (vételáron)
+1191	Különbség (₼)
+1192	Különbség vételáron (₼)
+1193	Eladási árkülönbség (₼)
+1194	Különböző
+1195	Késleltetés
+1196	Bejelentkezési fiók és szerepkör
+1197	Vám
+1198	Addig küldés
+1199	Nincs kiválasztva munka
+1200	A kép nem olvasható
+1201	A kép nagy része fekete. Válasszon fehér vagy átlátszó hátterű logót.
+1202	Megjelenés
+1203	Elrendezés
+1204	Válassza a látható lehetőséget
+1205	Regisztrálja a megjelenített eredmény (visszahívás) címet az Epoint irányítópultján. A bank erre a címre küldi el a fizetés eredményét.
+1206	Várható tételek
+1207	Várható profit
+1208	Várható nyereség (₼)
+1209	Várható: 
+1210	Kérjük, várjon…
+1211	Napi nyitás, zárás és Z beszámoló
+1212	A nap még nem áll készen a lezárásra. Ellenőrizze újra.
+1213	Fogadja el a nap végi jelentést
+1214	A nap végén egyeztesse a kasszát
+1215	Készítsen időközi jelentést a nap folyamán
+1216	A nap kulcsfigurái
+1217	A nap kulcsfigurái
+1218	Bevételi és értékesítési adatok
+1219	Jelenléti napló
+1220	Nem jött
+1221	Beérkező áruk fogadása raktáron
+1222	Nyissa meg a HTML-fájlt egy böngészőben, és válassza a Nyomtatás / PDF lehetőséget. Tedd le a kártyákat az asztalukra.
+1223	Minden
+1224	Mind megérkezett
+1225	Mind raktáron
+1226	Ahonnan kassza / kincstár
+1227	Fizetve, ahonnan kassza / pénztár
+1228	Kifizetve, honnan
+1229	Amelyik kassza / kincstár
+1230	Melyik kategóriában belül
+1231	Melyik helyen működik
+1232	Melyik nyomtatónak kell kinyomtatnia
+1233	Melyik fizetésből
+1234	Nem – próbálja meg a következőt
+1235	Válasszon kész képet (nem kötelező)
+1236	Kész borítóképek
+1237	Keressen kész termékeket
+1238	Kész recept
+1239	Adjon meg egy érvényes adagszámot a kész recepthez
+1240	Kész borítóképek
+1241	Vagy válasszon egy kész képet (opcionális)
+1242	Most fut
+1243	Kész
+1244	Lásd a készülő rendeléseket
+1245	Még nincs QR-megrendelés.
+1246	A törvényjavaslat megváltozott.
+1247	A törvényjavaslat megváltozott. A teszt nyugtát nem küldték el.
+1248	Kedvezmény a számlára százalékban vagy összegben
+1249	A jelentés adatait fájlként exportálhatja.
+1250	Exportálja a jelentést
+1251	Lásd a számlán felvett befizetéseket
+1252	Letelepedni
+1253	Helyezze át a számlát egy másik asztalra
+1254	Ossza fel a számlát több fizetésre
+1255	Ossza meg a számlát
+1256	Személyzet és belépési jogok
+1257	Munkaváltások és jelenlét.
+1258	Nem található nyomtató. Ellenőrizze a kábelt, vagy írja be a címet.
+1259	Erősítse meg az ajándékot
+1260	Célkészlet
+1261	Még nincs vásárlási számla
+1262	Még nincs vásárlás
+1265	Még nincsenek hozzáadott termékek
+1266	Még nincs visszaküldés
+1267	Írja be mindkettőt alább, és nyomja meg a "Mentés" gombot.
+1268	Adjon meg minden terméknek más méretet.
+1269	Átlagos költség, minden nyugtával frissítve
+1270	A mozgásokat nem sikerült betölteni
+1271	A költségszámítás megváltozott. Nem írtam felül valaki más módosításait. Nyissa meg újra.
+1272	Költségszámítási nézet
+1273	Költségszámítással
+1274	Nincs költség
+1275	Költségvetés nélkül
+1276	Kampányok és ajándékok
+1277	Kampányok és ajándékok
+1278	Kampányok beállítása és módosítása
+1279	Borítócím (nem kötelező)
+1280	Borítókép
+1281	Zárt
+1282	A kártyás fizetés a bankhoz megy (helyválasztás esetén csak az adott hely pénztárából).
+1283	A kártya verziója nem olvasható. Válassza ki újra a terméket.
+1284	Pénztártól fizetett költségek.
+1285	A pénztáros megváltoztatta a végösszeget
+1286	Pénztár / kincstár
+1287	A kassza nincs nyitva
+1288	Átadásig
+1289	Be- és készpénzfelvételig
+1290	Amíg a részletek automatikusan hozzáadódnak.
+1291	Nincs kassza adat
+1292	A kasszát nem ismeri fel a szerver. Először aktiválja.
+1293	Nincs határidő kijelölve
+1294	A megbékélésig
+1295	Hozzon létre pénztárakat és helyeket, váltson át a kassza között
+1296	Az eddigi állapot nem olvasható. Frissítse a POS-t.
+1297	Az eddigi állapotot nem ellenőrizték
+1298	Amíg létrejött
+1299	A kassza ellenőrzése
+1300	Műveletekig
+1301	Pénztárban fizetve
+1302	Pénztártól / külön
+1303	Pénztártól fizetett költségek – élelmiszerek, rezsi stb.
+1304	Kassza és pénzmozgások
+1305	Kassza, pénztár és bank — egyenlegek, napi eladások és átutalások.
+1306	Kasszába
+1307	Menj a kasszához
+1308	Ellenőrizze a számlákat és az összeget.
+1309	Nyissa ki a kasszát
+1310	Szerkessze a kasszát
+1311	Írja be a kassza nevét
+1312	Kérje meg az igazgatót, hogy nyissa ki a kasszát.
+1313	Nincs kasszához kötve
+1314	Pénz be/kivételig és fiókig
+1315	A pénztáros megváltoztatta a végösszeget
+1316	A katalógus importálása/exportálása
+1317	A kategória már nem létezik.
+1318	Kategóriák, termékek és árak módosítása
+1319	Változtasd meg a kategóriát
+1320	Nincs kategória
+1321	Kategória nélküli tétel
+1322	Hányat kell érvényteleníteni? 1–
+1323	Papír és nyomtatási elrendezés
+1324	Kebab, grill
+1325	Oldalsó margó
+1326	Minőség
+1327	Minőségi probléma
+1328	Lezárva
+1329	Visszaküldte
+1330	Ki fizet
+1331	Története, hogy ki mit csinált
+1332	A számítógépről
+1333	Egyezzen meg a számítógép hálózatával
+1334	Az ellenőrzést nem sikerült befejezni.
+1335	A másolás nem sikerült. Jelölje ki a szöveget, és nyomja meg a Ctrl+C billentyűkombinációt.
+1336	Használati jogok
+1337	A használati engedély megerősítve
+1338	A használati engedély megerősítve.
+1339	Futár fizetés
+1340	A futárjelentés nem érhető el ebben az alkalmazásban.
+1341	A futárok nem jelentkeznek be a kasszába: nincs szükség PIN-kódra, a szállítási rendelésen választják ki. Lista: Menedzsment → Szállítás.
+1342	Rendeljen ki egy futárt
+1343	A futárszelvényt nem nyomtatták ki: 
+1344	Futár fizetés
+1345	– tette hozzá a futár
+1346	– tette hozzá a futár. A Kiszállítás menüpontban választhatja ki őket.
+1347	A futárral
+1348	A futártól érkezett
+1349	Fizetés a futártól - 
+1350	Válassza ki a futárt
+1351	Futárok
+1352	Futárral (nem fizetett)
+1353	Nincsenek kifizetetlen számlák futárral
+1354	Add át a futárnak és zárd le
+1355	Add át a futárnak és menj a fizetéshez
+1356	Adja át a futárnak — #
+1358	Adva a futárnak - 
+1359	Adva a futárnak – most vegye át a fizetést
+1360	A futárral
+1361	Régi letéti felár
+1362	Helyettes: 
+1363	Számlák átutalása
+1364	Átutalási számlák elrejtése
+1365	Utca, épület, lakás
+1366	Rövid leírás
+1367	Borostyán
+1368	Oldalsó margó
+1369	Hiány/többlet
+1370	Cashback / bónusz
+1371	Keresse újra a LAN-t
+1372	A linket nem sikerült másolni.
+1373	Az engedélyt még nem hosszabbították meg – vegye fel a kapcsolatot partnerével vagy a POSSISTEM-mel
+1374	Az engedély részletei
+1375	Logó címe (nem kötelező)
+1376	A logó túl nagy
+1377	Logó, QR és papírbeállítások egy helyen. Az előnézet egy mintarendelést mutat; nem nyomtat.
+1378	A helyi csevegés nem lett elmentve.
+1379	A logót nem sikerült elmenteni
+1380	Logó mentve
+1381	Az embléma túl nagy
+1382	Logo URL (nem kötelező)
+1383	Logó, QR és papírbeállítások egy helyen. Az előnézet egy mintarendelést mutat; nem küldik el nyomtatásra.
+1384	Érvénytelen
+1385	Érvénytelen
+1386	Érvénytelen · 
+1387	Érvénytelenítés…
+1388	Érvénytelen ok
+1389	Érvénytelen idő
+1390	Erősítse meg az ürességet
+1391	Bérpénztár
+1392	Állítsa be a fizetéseket, fizessen előlegeket és fizetéseket
+1393	Bérek kifizetése
+1394	Fizetések
+1395	Adjon meg egy érvényes fizetést
+1396	Adjon meg egy érvényes fizetést
+1397	Az elem nem került fel a menübe
+1398	Átvett áru
+1399	Áruátvétel
+1400	Az áruátvételi terv nem érvényes.
+1401	Az áruátvételi sor nem érvényes.
+1402	Az árubizonylatot nem nyomtatták ki – magát a nyugtát rögzíti
+1403	Darabszám
+1404	Nem található termék
+1405	Az elem nem jött létre
+1406	Az elemeket nem lehetett betölteni
+1407	Hivatkozás az Elemek szakaszból
+1408	Tétel- és összetevőkártyák
+1409	Tétel áthelyezése egyik üzletből a másikba
+1410	Változtassa meg az elemet
+1411	Elem neve
+1412	Írja be az elem nevét
+1413	Táblázat / ág
+1414	Táblázat QR-kódok
+1415	A táblázat neve érvénytelen.
+1416	A táblázat már nem létezik.
+1417	A táblázat megváltozott, vagy nyitott számlája van. Készítsen új tervet.
+1418	Fizesse ki az asztali számlát QR-kóddal
+1419	Táblázat tételei
+1420	A táblázat részleteit nem sikerült betölteni.
+1421	A táblázat részleteit nem sikerült megnyitni.
+1422	Az alaprajz nem érvényes.
+1423	Az alaprajz megváltozott. Készítsen új tervet.
+1424	Az alaprajz megváltozott. Ellenőrizze újra.
+1425	Nincs engedélye az alaprajz megváltoztatására.
+1426	Lásd az asztalfoglalásokat
+1427	A táblázat mentését nem sikerült megerősíteni. Ellenőrizze a táblázatokat; nem próbálkozik újra automatikusan.
+1428	A táblázatlista nem tölthető be.
+1429	A táblaművelet nem érvényes.
+1430	A táblázat neve
+1431	A táblázat állapotának módosítása
+1432	Költség (kiadásokkal együtt)
+1433	Nincs beírva költség
+1434	Az önköltségi árak elrejtése
+1435	Költségi árak megjelenítése
+1436	Költség és haszon
+1437	Magas költség
+1438	Költségszámítási módszer:
+1439	A menüt nem sikerült betölteni
+1440	A menük összekapcsolása nem érhető el ebben az alkalmazásban. Frissítse az alkalmazást, és ellenőrizze újra.
+1441	Menü kategória
+1442	A menü költsége
+1443	Menü és katalógus
+1444	Menü mentve
+1445	Az étlap már nem létezik.
+1446	Közzététel a menüben
+1447	Importálja és exportálja a menüt CSV formátumban
+1448	A menü kezelése
+1449	Javítsa ki az étlapot és az árakat
+1450	Menü közzététele
+1451	Menü neve
+1452	Írja be a menü nevét
+1453	Menü kategória
+1454	Menü ára
+1455	Írja be a menü árát
+1456	Adjon hozzá egy elemet a menühöz
+1457	Hozzáadás a menühöz
+1458	Adjon hozzá legalább egy terméket a menühöz
+1459	Menü neve
+1460	Menü ára
+1461	Menü kategória
+1462	Menü mentve
+1463	Hozzon létre egy menüt
+1464	Nyissa meg a terméket a menüben, és válassza ki ezt az eszközt nyomtatóként. A pénztárbizonylat ugyanarról az eszközről származhat.
+1465	Menük
+1466	Menük (automatikus)
+1467	Nyissa meg a menüt
+1468	Tegye közzé a menüt
+1469	Az üzenetet nem sikerült elküldeni
+1470	Az üzenet nem lett elküldve
+1471	Egyesítsen egy meglévő raktárossal
+1472	Használjon meglévő nyomtatót
+1473	Min / cél
+1474	Minimális rendelés/csomag
+1475	Minimális asztalkülönbség
+1476	Minimális összeg: ha a számla alacsonyabb, a különbözet ​​a „Befizetésből maradt” értékkel egészül ki
+1477	Minimális készlet
+1478	Minimális rendelés
+1479	Közel a minimumhoz
+1480	Minimum alatt
+1481	A mennyiség nem érvényes.
+1482	Mennyiségi különbség
+1483	Mennyiség (súly) szerint
+1484	Mennyiség szerint
+1485	Adjon meg egy érvényes mennyiséget
+1486	Adja meg a mennyiséget
+1487	Adja meg a mennyiséget: 
+1488	Konyhai nyomtatási típus
+1489	Konyha – válogatott ételek
+1490	Konyha - minden étel
+1491	Egyesítsen egy meglévő raktári alkalmazottal
+1492	Használjon mentett nyomtatót
+1493	Időtartam (perc)
+1494	Lejárt
+1495	Vezető
+1496	Vezetői PIN
+1497	Környezet
+1498	Összehasonlítás (Excel)
+1499	Vevő
+1500	A vendég beolvassa az asztal kódját; a rendelés a pénztáros jóváhagyására vár.
+1501	Ügyfél fizetés
+1502	Ügyfelek
+1503	Vevő
+1504	Ügyféltartozás
+1505	Az ügyfél visszautasította
+1506	Ügyfélkártyák kezelése
+1507	Az ügyfél fizet a futárnak
+1508	Ügyféladatok, tartozások és hűségegyenlegek.
+1509	Ügyfelek létrehozása és szerkesztése
+1510	Nincsenek vásárlók
+1511	Ügyfél fizetés
+1512	Az ügyfél fizetett
+1513	Ügyfél hozzáadva
+1514	Ügyfél, adósság és pontok adatai
+1515	Vevő: 
+1516	Ügyfelek
+1517	Ügyfelek megtekintése
+1518	Visszatérítve az ügyfélnek
+1519	Adjon meg egy érvényes összeget
+1520	Megkaptam az összeget a vevőtől
+1521	Adja meg az összeget
+1522	Készpénzfelvétel rögzítve
+1523	Termék
+1524	A termék már nem létezik. Válassza ki újra a listából.
+1525	Termékek keresése
+1526	A terméket nem mozgatták
+1527	A terméket törölték vagy archiválták.
+1528	Terméklista
+1529	Termék vagy cikkszám keresése…
+1530	Termékenkénti értékesítés
+1531	Adjon hozzá egy terméket
+1532	Termék hozzáadva
+1533	A termékeket nem lehetett betölteni
+1534	Termékek, árak és kategóriák
+1535	Termék neve
+1536	Határozza meg, miből készül a termék
+1537	A termékszámnak 0-nál nagyobbnak kell lennie
+1538	Az adatokat nem lehetett betölteni.
+1539	Exportálja az adatokat egy fájlba
+1540	Forrás
+1541	Forrás kategória
+1542	Negatív
+1543	Színpad
+1544	Például: üdítőitalok
+1545	Konyhai kijelző
+1546	Tekintse meg a konyhai kijelzőt
+1547	Kezelje a konyhai kijelzőt
+1548	Konyhai jegyek átirányítása
+1549	Konyha - minden étel
+1550	Konyha – válogatott ételek
+1551	Készpénzfelvétel rögzítve
+1552	Nyissa meg újra a NEWEST.
+1553	Készpénz 
+1554	Készpénz + kártya
+1555	Készpénz, kártya és egyéb fizetési módok
+1556	Hányat kell érvényteleníteni? 1–
+1557	Hitelre (partneri tartozás)
+1558	Szám
+1559	Nyitott és zárt műszak
+1560	Tervezze meg és változtassa meg a műszakokat
+1561	Váltóvezetés
+1562	Műszakok és jelenlét
+1563	Irányítsd a műszakot
+1564	Mintafájl
+1565	Mintaelem
+1566	Core verzió
+1567	Alapút
+1568	Minek
+1569	Miért adják vissza
+1570	Emberek
+1571	Szállítás
+1572	Eredmény (visszahívás) cím
+1573	Ellenőrizze az eredményt
+1574	Felügyelő
+1575	Helyszín (melyik üzlet)
+1576	A hely nincs hozzárendelve
+1577	Helyszín és fizetési megbízás
+1578	Hely létrehozva
+1579	Személyzet, fizetés és raktár hozzáférés
+1580	Hely neve
+1581	Nevezze át a helyet
+1582	Írja be a hely nevét
+1583	Helyszínek és kapcsolódó kasszák
+1584	Helyszínek és kassza szerint
+1585	Helyek, üzletek, kasszák és távkezelés
+1586	Helykezelés
+1587	Pincér (tálaló)
+1588	Pincérek által
+1589	Megerősítés: a nyomtató kapcsolat frissítésre kerül
+1590	Olcsóbbnak tűnnek, mint az áruk. Írja be a raktáron lévő árat vagy a receptsorba.
+1591	Az online fizetés jelenleg nincs nyitva. A jelenlegi használati engedélye nem változott ezzel a kéréssel.
+1592	Optimális sorrend
+1593	Átlagos késés
+1594	Átlagos szállítás
+1595	A PDF létrehozásához a Restaurant POS újabb verziójára van szükség.
+1596	PIN-kód billentyűzet
+1597	Törölje a PIN kódot
+1598	A PIN kódok nem egyeznek. Írja be újra az új PIN-kódot
+1599	PLU (skálás kód)
+1600	Válasszon egy PNG, JPEG vagy WebP képet.
+1601	Válasszon egy PNG, JPEG vagy WebP képet.
+1602	Nincs válasz a POS-tól: 
+1603	Nem sikerült elérni a POS-t. Ellenőrizze újra.
+1604	A POS-asszisztenstől továbbítva\n
+1605	POS menü frissítése
+1606	Frissítse a POS menüt
+1607	A POS-adatokat nem sikerült betölteni.
+1608	A POS-adatokat nem sikerült betölteni. Ellenőrizze újra.
+1609	POS mag
+1611	Csomagméret (0 = nincs)
+1612	Pénznem kijelzése
+1613	Válassz partnert
+1614	Partner hozzáadva
+1615	Szerkessze a partnert
+1616	Nyomtatóbeállítások
+1617	A nyomtató beállításai nem módosíthatók ebben az alkalmazásban.
+1618	A nyomtató csatlakoztatásához teljesen zárja be, majd nyissa meg újra a NEWEST elemet.
+1619	Nem válaszol a nyomtató. Ellenőrizze a sort a Beállítások → Nyomtató menüpontban; Nem fogom automatikusan újrapróbálni.
+1620	A nyomtató adatait nem sikerült betölteni.
+1621	A nyomtatólistát nem sikerült betölteni.
+1622	A nyomtatólista érvénytelen
+1623	A nyomtatólista nem olvasható
+1624	A nyomtatóteszt nem érhető el ebben az alkalmazásban.
+1625	A nyomtatóteszthez nyomtatókezelési és nyomtatási engedély szükséges.
+1626	Nem található nyomtató. Csatlakoztassa a kábelt, és keressen újra az USB vagy LAN hálózaton, vagy írja be a címet.
+1627	A nyomtató-hozzárendeléseket nem sikerült betölteni
+1628	A nyomtató újraindul, várjon legfeljebb 30 másodpercet…
+1629	A nyomtató művelete meghiúsult
+1630	Nyomtatók beállítása, újranyomtatás és feladatok törlése
+1631	A nyomtató neve
+1632	Válassza ki a nyomtató nevét és címét
+1633	A nyomtatókat nem lehetett betölteni
+1634	Mentett nyomtatók betöltése…
+1635	Alkalmazás verzió
+1636	Amíg a pénz be nem megy
+1637	Válassza ki a kassza/kincstárat, amelybe a pénz kerül
+1638	A QR-linket nem sikerült elmenteni
+1639	A QR-szolgáltatás nem nyitható meg
+1640	Fizetés QR-val
+1641	A QR-fizetés be van kapcsolva
+1642	Állítsa le a QR-zárat
+1643	Módosítsa a QR-kódokat
+1644	Cserélje ki a QR-kódokat
+1645	A QR-linket nem sikerült menteni
+1646	A QR menü frissítve
+1647	A QR menü frissítve
+1648	Megjelent a QR menü
+1649	A QR-szolgáltatás nem érhető el
+1650	QR fizetés
+1651	QR fizetés (Epoint)
+1652	A QR-fizetés nem nyílt meg.
+1653	QR-fizetés leállítása
+1654	A QR elrejtéséhez kapcsolja ki a fenti kapcsolót. Ha a link üres, nincs QR; a link nem szövegként kerül kinyomtatásra.
+1655	A QR elrejtéséhez kapcsolja ki a fenti kapcsolót. Ha a link üres, nincs QR; a link nem szövegként kerül kinyomtatásra.
+1656	Dokumentum
+1657	Számla 
+1658	Dokumentum / név / megjegyzés
+1659	Számla javítva
+1660	Számla törölve
+1661	Számlák
+1662	Ebben az alkalmazásban nem állnak rendelkezésre számlák.
+1663	Törölje a számlát
+1664	Válassza ki a számlát
+1665	Számla összesen
+1666	Több, mint a visszafizetendő összeg
+1667	A többi 
+1668	Adja meg a készletkorrekció okát.
+1669	Az állomány megváltozott. Készítsen új tervet.
+1670	Készlet × vételár
+1671	Raktárkészlet × eladási ár
+1672	Fizetendő egyenleg
+1673	Egyensúly: 
+1674	Készlet
+1675	Készlet- és cikkmozgások
+1676	Kövesse nyomon a raktárkészletet és a tételek mozgását
+1677	Adjon meg egy érvényes készletmennyiséget: pl. 12 vagy 1250.
+1678	Korrekt készlet, rekordvesztés és hulladék
+1679	A készlet megtekintéséhez válasszon egy üzletet.
+1680	A fekete hátterű kép fekete blokkként kerül nyomtatásra. Válasszon átlátszó vagy fehér hátterű logót.
+1681	Vásárlási tervezet
+1682	Hozzáadva a tervezethez
+1683	Vegyes
+1684	Visszaküldés/leírás
+1685	A visszaküldés nem sikerült
+1686	A visszatérési szelvényt nem nyomtatták ki
+1687	Visszaküldés – számla 
+1688	Válassza ki a visszatérítendő összeget
+1689	Visszatérítéshez: 
+1690	Adja meg a visszaküldött tételt és mennyiséget
+1691	Válassza ki a visszaküldött terméket vagy mennyiséget
+1692	Visszatért
+1693	Visszaküldve – az összeget eltávolították az adósságból
+1694	Visszaküldve: 
+1695	Visszatért
+1696	Javítsa ki az erősítés dokumentumot
+1697	Nyereség rögzítve
+1698	Írja meg a jegyzetet
+1699	Részleges átvétel
+1700	Ár (₼)
+1701	Ár (₼, üres = utolsó vásárlás)
+1702	Az ár megváltozott (csak ez a számla)
+1703	Az árváltozás oka
+1704	Ár változás
+1705	Árkülönbség
+1706	Ár: összesen
+1707	Adjon meg egy érvényes árat
+1708	Módosítsa az árat manuálisan
+1709	Hozzávaló ár nélkül
+1710	A vendég a számlát telefonon fizeti (Epoint)
+1711	Tervezze meg a vendégek érkezését és kövesse a foglalásokat.
+1712	Nincs csatlakoztatva
+1713	Kezelje az ütemtervet
+1714	Tekintse meg az ütemtervet
+1715	Adja meg a csoport nevét és az egyes termékek méretét.
+1716	Rövid leírás
+1717	Megkapta
+1718	Megérkezett — raktáron van
+1719	Elfogadva
+1720	Adja meg a fogadni kívánt mennyiséget
+1721	Fogadási határidő
+1722	Kap
+1723	Nyugta kód
+1724	Írja be a nyugta kódját
+1725	Nyomtassa ki a nyugtát
+1726	Vízipipa
+1727	Exportálja a jelentés adatait egy fájlba.
+1728	Szerkesztés
+1729	A szerkesztést nem erősítették meg. Mielőtt újra próbálkozna, ellenőrizze a kártyát.
+1730	Recept mentve
+1731	Írja be a recept nevét
+1732	Receptek
+1733	Nézze meg a receptet
+1734	A képnek 8 MB-nál kisebbnek kell lennie.
+1735	A kép mérete túl nagy.
+1736	A kép nem olvasható.
+1737	Távolítsa el a képet
+1738	Az étterem neve, címe, telefonszáma és nyitvatartási ideje a nyugta tetején jelenik meg.
+1739	Étterem, kijelző és nyomtató
+1740	Étterem, nyomtató, nyugta és rendszer
+1741	Foglalások létrehozása, áthelyezése és törlése
+1742	Foglalás létrehozva
+1743	Foglalások kezelése
+1744	Recept költsége
+1745	A szerepkör neve kötelező
+1746	Nincs kijelölve nyomtatási cél
+1747	Szerepek és engedélyek
+1748	Szerepkörök létrehozása és engedélyek megadása
+1749	Szerepek és engedélyek
+1750	Szerepek betöltése…
+1751	Szerepnév
+1752	Elutasítva
+1753	Elutasítva (
+1754	Elutasítva
+1755	Elutasít
+1756	Polc
+1757	Szín
+1758	Eladott, bevétel és nyereség a kiválasztott időszakra vonatkozik
+1759	Eladott
+1760	Eladva (₼)
+1761	Eladott: 
+1762	Karakterek soronként
+1763	Eladás
+1764	Kiárusítás #
+1765	Kiárusítás (₼)
+1766	Eladás részletei / szerkesztés
+1767	Eladás javítva
+1768	Eladási érték
+1769	Az értékesítési jelentést nem sikerült megfelelően betölteni.
+1770	Értékesítési kategória
+1771	Értékesítési pontok szerint
+1772	Értékesítési hely (számítógép)
+1773	Értékesítési számlák
+1774	Értékesítési számlák — hely, kassza, pincér, engedmény, tartozás; visszaküldések és jelentések.
+1775	Értékesítési számlák, visszaküldések, jelentések
+1776	Értékesítési számlák, visszaküldések és értékesítési jelentés
+1777	Eladási ár (₼)
+1778	Adjon meg egy 0 ₼ feletti eladási árat.
+1779	Visszaállítja az értékesítési számokat? A receptek és a készlet nem változik.
+1780	Kiárusítás törölve
+1781	Értékesítési és munkanapi jelentések
+1782	Értékesítési és működési jelentések
+1783	Nincs értékesítés
+1784	Értékesítés − vásárlás
+1785	Szerkessze az eladást
+1786	Eladáskor látható név
+1787	Megjelenítés eladó
+1788	Adjon meg egy eladási árat, hogy megjelenjen az akcióban
+1789	Kiárusításkor "1 adag / fél adag" kínálják. A recept felét raktárról vesszük.
+1790	Profit az értékesítésből
+1791	Értékesítésből származó nyereség (₼)
+1792	Értékesítés
+1793	Eladások megtekintése
+1794	Eladás törlése
+1795	Keresse meg az eladást és térítse vissza
+1796	Eladás részletei / szerkesztés
+1797	Nincs mentve
+1798	Mentve · a módosításhoz írjon be egy újat
+1799	Mentve
+1800	Folytassa a számolást
+1801	Fizetés a weboldalon
+1802	Megszámolták
+1803	A nem számolt tételek visszaállítása (a régi egyenlegek törlődnek)
+1804	Az elemek visszaállítása nem számolt
+1805	Nem számítva
+1806	Megszámolták
+1807	Számolás
+1808	Készletszám
+1809	A gróf raktárra került
+1810	Futtasson és fejezze be a készletszámlálást
+1811	Törli a számlálást? A készletet nem érintik.
+1812	Számoljon dokumentumot
+1813	Válassza ki a Tilt és a kiválasztott ételeket, majd jelölje be a Dönert. A vásárlói és a felkészülési jegyek ugyanazt az eszközt használják, külön-külön.
+1814	A szerver olyan műveletet kért, amely nem egyezik.
+1815	A szerveren lévő másolat sérült. Írj a supportnak.
+1816	Másolatok a szerveren
+1817	A szerver nem tudta megerősíteni a hozzáférést. Ellenőrizze a kapcsolatot.
+1818	Ellenőrizze a szerveren
+1819	Nincs kapcsolat a szerverrel. Ellenőrizze újra.
+1820	Nem sikerült csatlakozni a szerverhez.
+1821	Válogatott ételek – döner, bár stb.
+1822	Kiválasztott
+1823	A kiválasztott termékek ebbe a kategóriába kerülnek.
+1824	A kiválasztott nyomtató már nem létezik. Válasszon újra.
+1825	Válogatott ételek – grill, bár stb.
+1826	A kiválasztott terem már nem létezik.
+1828	Adja hozzá a kiválasztott (
+1829	Fizessen a kiválasztottért
+1830	A rendelés nem nyílt meg
+1831	A rendelés késik
+1832	Megrendelés hozzáadva a számlához. Ne felejtse el a konyhába küldeni.
+1833	Rendelési szabályok
+1834	Rendelési ár
+1835	Rendelési állapotok módosítása
+1836	Készítsen rendelési javaslatot
+1838	Hozzon létre egy rendelést
+1839	A rendelés nem töltődött be
+1840	Módosítsa a termék árát a megrendelésben
+1841	Rendelés letiltása
+1842	Adja át a rendelést a futárnak, és állítsa tovább az állapotát
+1843	Mozgassa a rendelést
+1844	Törölje a rendelést
+1845	Törölje a rendelést vagy a benne lévő terméket
+1846	Megrendelések
+1847	Megrendelések és futárok
+1848	Rendek és történetük
+1849	Kövesse nyomon a megrendelés kézbesítését és a futárokat.
+1850	Megrendelések megtekintése
+1851	Alkalmazzon kedvezményt a rendelésre
+1852	Ellenőrizze a törlés eredményét a Táblázatkezelésben. A művelet nem próbálkozik újra automatikusan.
+1853	A törlési terv nem érvényes.
+1854	Adja meg a törlés okát
+1855	Eltávolított mennyiség
+1856	A töröltek is
+1858	A megrendelést hozzáadták a számlához. Ne felejtse el a konyhába küldeni.
+1859	Állítsa le a rendelést
+1860	Rendszerdiagnosztika
+1861	Rendszer- és étterembeállítások
+1862	Fizetés a weboldalon
+1863	Fekete háttér fekete blokkként jelenik meg a nyugtán. Válasszon átlátszó vagy fehér hátterű logót.
+1864	Lista
+1865	Keresés a listában: név / vonalkód
+1866	Beolvasás szkennerrel · automatikus, ha üresen marad
+1867	Utolsó vételár
+1868	Az utolsó vásárlás költsége (többletköltséggel együtt)
+1869	Az utolsó felhőalapú biztonsági mentés nem sikerült. Az előző sikeres másolat megmarad.
+1870	Utolsó frissítés: 
+1871	Lejárat
+1872	Az utolsó példányt ellenőriztük és a szerveren tároltuk.
+1873	Utolsó ár
+1874	Törölje az utolsó számjegyet
+1875	Legutóbbi eladások
+1876	Utolsó hiba
+1877	Utolsó frissítés: 
+1878	Utolsó kilépési kód
+1879	Az alapértelmezett PIN-kód nem biztonságos. Adjon meg egy új 4 számjegyű PIN-kódot
+1880	Statikus IP-cím és átjáró alkalmazása
+1881	Készletkorrekció és leírás
+1882	Készletegyenleg és termékmozgások
+1883	Készletegyenleg megtekintése
+1884	Kövesse nyomon a készletet, adjon hozzá termékeket és kezelje a mozgásokat.
+1885	A csevegés nem lett elmentve.
+1886	Kikapcsolva
+1887	Le
+1888	Reset
+1889	Reset és kilépés
+1890	A visszaállítás óta
+1891	Reset kész
+1892	Fajta:
+1893	ok *
+1894	Írja be az okot
+1895	Rossz válasz
+1896	Rossz sorrend
+1897	Véletlenül került be
+1898	Engedélyek
+1899	Az engedélyek mentve – a személyzet a következő bejelentkezéskor megkapja azokat
+1900	Dokumentum
+1901	Nincsenek sorok
+1902	Karakterek soronként
+1903	Teljes felhőalapú biztonsági mentés
+1904	Teljesen vissza
+1905	Teljes fizetés
+1906	Teljesség
+1907	Nem található
+1908	Válasszon egy dátumot
+1909	A dátum javítva – a tétel újra használatban van
+1910	Válasszon egy dátumot
+1911	Dátum és idő
+1912	Válasszon egy dátumot
+1913	Desszert
+1914	Szállító, alkalmazott, vásárló
+1915	Jelentkezzen be újra
+1916	Exportálás a terminálhoz (TXT)
+1917	Betöltés a terminálról / fájlból
+1918	Szállítási díj: 
+1919	Szerkessze a kézbesítést
+1920	Tesztoldal elküldve
+1921	A tesztoldalt nem sikerült elküldeni: 
+1922	Összesen változott: 
+1923	Módosítsa a teljes összeget
+1924	Az átvitel nem sikerült
+1925	Adjon meg egy érvényes összeget
+1926	Adjon meg egy érvényes összeget
+1927	Minden eszközt kipróbáltak. Ha a nyomtató a hálózaton van, írja be a címét.
+1928	Minden étel - fő konyha
+1929	Minden fizetés
+1930	török
+1931	Kínálat
+1932	Szállító
+1933	A szállító számlájára
+1934	Szállító és beszerzési megrendelés
+1935	Válasszon szállítót és tételeket
+1936	Szállítók létrehozása, beszerzési rendelések szerkesztése
+1937	Nincs beszállító
+1938	Szállítói feltételek
+1939	Szállító, alkalmazott, vevő – tartozás és fizetés
+1940	Szállítók és beszerzés
+1941	Szállítók és vásárlások
+1942	Szállítók és vásárlók
+1943	Szállítók és vevők – tartozások egy helyen.
+1944	Beszállítók megtekintése
+1945	Tartozás a szállítók felé
+1946	Amivel tartozunk a beszállítóknak
+1947	Válassza ki a szállítót
+1948	Válassza ki a szállítót, vagy írja be a nevét
+1949	Szállító kódja
+1950	Fizetés a szállítónak
+1951	Szállítók
+1952	Biztonságos mód
+1953	Javaslat
+1954	Ha szükséges
+1955	Javítás
+1956	Világos
+1957	Beállítások
+1958	Hozzávalók keresése
+1959	Hozzávalók, adagok és költség
+1960	Exportálás a mérlegre
+1961	Megerősítéskor a termékek raktárra kerülnek, 
+1962	Megerősítés
+1963	Megerősítés és fogadás
+1964	Megerősítés: a nyomtató kapcsolat megváltozik
+1965	Erősítse meg: a régi kódok nem fognak működni
+1966	Megerősítve – parancs lett belőle
+1967	Leírás
+1968	Nem található nyomtató az USB-n.
+1969	Nem található USB-nyomtató.
+1970	Keresse meg újra az USB-t
+1971	Egységár (₼)
+1972	Pénznem kijelzése
+1973	Változat ár
+1974	Alapértelmezett átjáró
+1975	Rossz az idő
+1976	Lejárt
+1977	Lejárt 
+1978	lejárt (
+1979	Lejárt (eldobni)
+1980	Lejárt, leírva
+1981	Időben
+1982	Exportálja az adatokat egy fájlba
+1983	Adatbázis
+1984	Vagy egy mennyiséget (ha nem választanak terméket)
+1985	Vagy mennyiségben (₼)
+1986	Szerep
+1987	A szerepkörök engedélyei az «Engedélyek» lapon vannak beállítva.
+1988	Állapot
+1989	A Windows tűzfal blokkolja a nyomtató válaszát. Nyomja meg az „Engedélyezés (Rendszergazda)” gombot, és válaszoljon „Igen” a Windowsra.
+1990	X jelentés
+1991	Az X-jelentést nem lehetett elfogadni.
+1992	Az X jelentés nem érhető el ebben az alkalmazásban.
+1993	Egy összetevő vagy egység megváltozott. Ellenőrizze újra a költségszámítást.
+1994	Írja be az összetevő nevét
+1995	Xprinter nem található. Ellenőrizze, hogy a nyomtató Ethernet kábele csatlakozik-e a számítógép útválasztójához.
+1996	Nem található Xprinter. Ellenőrizze, hogy az Ethernet-kábel csatlakoztatva van-e a számítógép útválasztójához.
+1997	Xprinter – IP és átjáró
+1998	Xprinter – IP és átjáró
+1999	Költség / pénztár
+2000	Költség törölve
+2001	Adja hozzá a költséget
+2002	Költségek
+2003	Rögzítse a kiadásokat
+2004	Kincstár
+2005	A pénz átutalással kerül be és távozik a kincstárból.
+2006	Mentés (nem megerősítve)
+2007	Mentve
+2008	Mentéskor a készlet és a szállító tartozása az új mennyiségre és árra korrigálásra kerül.
+2009	Csak olvasható lekérdezés fut.
+2010	Csak recept nélkül
+2011	Csak rendelés
+2012	Létrehozva
+2013	Hozza létre és adja hozzá a kiválasztottat
+2014	Fél adag ár
+2015	Fél adag ár (₼)
+2016	Adjon meg egy érvényes fél adag árat (féladag hiányában hagyja üresen).
+2017	Közzétett
+2018	Betűszélesség
+2019	Betűmagasság
+2020	Válasszon nyomtatót
+2021	A nyomtató újraindul, várjon legfeljebb 30 másodpercet…
+2022	Nyomtató — MAC / jelenlegi IP
+2023	Nyomtatók betöltése…
+2024	A nyomtató neve
+2025	Nincs beírva
+2026	Zöld
+2027	Biztonsági mentés
+2028	Biztonsági mentés és visszaállítás
+2029	Biztonsági mentés és visszaállítás
+2030	Összesen változott: 
+2031	Módosítsa a végső összeget
+2032	Írja meg, miből készült az étel – a költséget a rendszer automatikusan kiszámítja.
+2033	Tál
+2034	Találja meg az ételt
+2035	Étel vagy kategória
+2036	Étel vagy kategória keresése…
+2037	Edények
+2038	Étkezés (levonás)
+2039	Írja meg, miből készült az étel – a költségek és a nyereség kiszámítása automatikusan történik.
+2040	Az új IP megerősítése után változtassa meg a nyomtató címét a POS-ban is, és nyomtasson tesztnyugtát.
+2041	Új IP-cím
+2042	A nyomtató jelentette és megerősítette az új IP-címet, maszkot és átjárót.
+2043	Új PIN kód (4 számjegy, változatlan, ha üres)
+2044	Új PIN kód (4 számjegy, üres marad)
+2045	Írja be újra az új PIN-kódot
+2046	Új QR-rendelés: 
+2047	Új QR-rendelés: 
+2048	Új vásárlási számla
+2049	Amikor egy új hónap kezdődik, minden alkalmazott újra megmutatja a teljes fizetést.
+2050	Új nyilvános kulcshoz adja meg a privát kulcsot is.
+2051	Új összesen (becsült)
+2052	Új alkalmazott
+2053	Új elem létrehozva
+2054	Új elem neve
+2055	Új ügyfél
+2056	Új ár (₼) · 
+2057	Nyisson meg egy új rendelést és adjon hozzá termékeket
+2058	Új lejárati dátum
+2059	Új összesen (₼) · most 
+2060	Új beszállító neve
+2061	Új kiadás
+2062	Új helyszín
+2063	Új szállítási rendelés
+2064	Indítsa újra a kísérleteket
+2065	Reprint
+2066	Frissítés
+2067	Az ülőhelyek száma 1-100 lehet.
+2068	Hozzon létre egy helyi biztonsági másolatot, és állítsa vissza
+2069	A helyi művelet meghiúsult.
+2070	Elhelyezkedés
+2071	Helyszínek
+2073	Szerkessze a helyet
+2074	Zöld
+2075	Nem – próbálja meg a következőt
+2076	Ellenőrizze és készítsen biztonsági másolatot
+2077	Az ellenőrzés nem fejeződött be.
+2078	Tesztoldal elküldve
+2079	Nem küldték el a tesztoldalt: 
+2080	Adjon engedélyt az ellenőrzések átugrására
+2081	A teszteléshez nyisson meg egy 1 ₼ számlát: Fizetés → «Fizetés QR-kóddal», szkennelje be telefonnal, és fizessen.
+2082	Ellenőrizve: még nincs aktív fizetés vagy ingyenes hozzáférési engedély.
+2083	Ellenőrzés…
+2084	Ellenőrzés…
+2085	Fel
+2086	A rendszergazdának hozzá kell adnia a POS éttermet a fiókjához. Egy másik POS fizetése nem oldja fel a zárolást.
+2087	Kompakt lista
+2088	Z jelentés
+2089	A Z-jelentést nem lehetett elfogadni. Ellenőrizze a napi állapotot az irányítópulton.
+2090	A Z-jelentés nem érhető el ebben az alkalmazásban.
+2091	A terem neve nem érvényes.
+2092	A terem már nem létezik.
+2093	A terem már nem létezik. Készítsen új tervet.
+2094	A csarnok terve megváltozott.
+2095	Szerkessze meg a csarnoktervét
+2096	A terek és az asztalok elrendezése
+2097	A terek és az asztalok elrendezése
+2098	A csarnok létrehozását nem sikerült megerősíteni. Ellenőrizze a táblázatkezelést.
+2099	Veszteség
+2100	Veszteséggel eladó
+2102	név vagy telefon
+2103	vásárlás
+2104	vételár
+2105	készletnézet
+2106	havi fizetés
+2107	nyitott
+2108	nyitott
+2109	hétfő
+2110	zárt
+2111	másik kasszát
+2112	tartozás összege
+2113	ezt a számítógépet
+2114	péntek
+2115	csütörtök
+2116	időszakban
+2117	Keresse meg az API-kulcsokat az epoint.az irányítópultján: a nyilvános kulcsot ("i"-vel kezdődik) és a privát kulcsot.
+2118	tartásban
+2119	minden
+2120	kész
+2121	kész
+2122	felkészülés
+2123	felkészülés
+2124	még nincs lezárva
+2125	zárt
+2126	számítógép 
+2127	érvénytelenítve
+2130	menü szerkesztése
+2131	konyhába küldték
+2132	lényeges
+2133	tételeket
+2134	termékszerkesztés
+2135	például Aysel
+2136	például Bazar LLC
+2137	például Coca-Cola 1L
+2138	például 2. ág, Narimanov
+2139	például 1-ig, Kincstár
+2140	például Till, Konyha, Grill, Bár
+2141	például kenyér a boltból
+2142	például Paradicsom
+2143	például Szponzorálás
+2144	például üzlet bérleti díja
+2145	például havi szám
+2146	például Elvin pénztáros elvitte
+2147	például számla sz. 123
+2148	például csengetni az ajtón
+2149	például sofőr, autó száma
+2150	például tévedésből lépett be, próba eladás
+2151	például elkényeztetetten érkezett
+2152	például Italok
+2153	például Húshűtő
+2154	konyhába küldték
+2155	hely ár
+2156	készletkorrekció
+2157	készlet × vásárlás
+2158	készlet × eladás
+2159	raktáron: eladás − vétel
+2160	ár
+2161	értékesített − költség
+2162	eladás
+2163	eladási összeg (levonva a hozamokat)
+2164	értékesítés − visszáru
+2165	eladási áron 
+2166	nem számítva
+2167	megrendelés / részleges átvétel
+2168	a listában
+2169	ok
+2170	sikeres
+2171	elköltendő pontokat
+2172	vagy nyomja meg.", "Írja be a nyomtatót
+2174	Munkarend
+2175	A nyomtatási szélességnek meg kell egyeznie a nyomtató fizikai specifikációival.
+2176	Nyomtatható kártyák letöltése
+2177	Nyomtatási munkák
+2178	Nyomtatási mód
+2179	Szállítási idő (nap)
+2180	Szállítási számla sz.
+2181	Szállítási rendelések és futárjelentések
+2182	Hozzon létre szállításokat és kezelje a futárokat
+2183	Szállítások és futárok
+2184	Kézbesítés kezelése
+2185	Szállítás megtekintése
+2186	Kézbesítés szerkesztése
+2187	Szállítva
+2188	Hiányzó
+2189	A nyugtabeállítások elmentve
+2190	Nyugtabeállítások mentése
+2191	Nyugta elrendezése
+2192	Nyugta logó
+2193	A nyugta nem található
+2194	Nyomtassa ki a nyugtákat
+2195	Nyugtanyomtatás és utánnyomás
+2196	Visszaküldés nyugta ellenében és visszatérítés
+2197	Tekintse meg a nyugtát
+2198	Túl sok feltöltés. Próbálja újra egy óra múlva.
+2199	Jelentkezzen ki
+2200	Kilépési kód
+2201	Súly vonalkód előtag
+2202	Súly szerint (mérleg)
+2203	Súlyozott átlag
+2204	Nincsenek tömeg szerint értékesített termékek PLU-val
+2205	Szerkessze a fizetési bizonylatot
+2206	Fizetési csekk
+2207	Kifizetések
+2208	Hasonlítsa össze a kifizetéseket
+2209	Kifizetések kombinált listája
+2210	Ellenőrizze a fizetést
+2211	Fizetés
+2212	Fizetett: 
+2213	Fizetve
+2214	Fizetett időszak: 
+2215	Ki nem fizetett (
+2216	Válasszon kifizetetlen számlát
+2217	A ki nem fizetett rész hozzáadódik a választott személy tartozásához.
+2218	A fizetett összeg nem haladhatja meg a teljes összeget
+2219	Fogadja el a fizetést
+2220	Befizetés megérkezett - 
+2221	Válassza a gombot a fizetés megnyitásához.
+2222	A fizetés nem haladhatja meg a tartozást
+2223	Fizetési bizonylat szerkesztése
+2224	Fizetés rögzítve
+2225	Fizetések elfogadása
+2226	A fizetési oldal nem nyitható meg.
+2227	Fizetés és pénztár
+2228	Fizetési mód
+2229	Vegye át a fizetést
+2230	Vegye ki a fizetést az eddigi időpontban; a számla zárul.
+2231	A fizetés visszafizetése az ügyfélnek
+2232	Válassza ki a fizetést
+2233	Fizetés ellenőrzése
+2234	Kifizetések
+2235	A kifizetéseket nem sikerült betölteni
+2236	Hasonlítsa össze a kifizetéseket
+2237	Egységes fizetési lista
+2238	Fizetési csekk
+2239	Kifizetések megtekintése
+2240	Méret (
+2241	Mértékegység
+2242	Méret opciók
+2243	A méretek nem voltak kombinálva
+2244	Kombinálja a méreteket
+2245	Adja meg az érvényes méreteket és árakat. A méretek nem ismétlődhetnek.
+2246	Először vegye fel a termékeket a POS menübe.
+2247	Először írja be a nyomtató nevét
+2248	Az előnézet nem sikerült
+2249	Az előnézet mutatja a kiválasztott beállításokat. Nyomtasson ki egy tesztbizonylatot a fizikai nyomtatón külön.
+2250	Az előnézet nem sikerült
+2251	Az előnézet mutatja a kiválasztott beállításokat. Nyomtasson ki egy tesztbizonylatot a fizikai nyomtatón külön.
+2252	Szintén zárja be a nem saját rendeléseket
+2253	Általános CSV
+2254	Teljes egyenleg
+2255	Teljes készlet
+2256	Írja be a címet
+2257	Termék
+2258	Termék / vonalkód
+2259	Termék neve
+2260	Termékek keresése
+2261	A termék nem található
+2262	Termékek külön: 
+2263	Termékek: 
+2264	Adja hozzá a tetejére
+2266	Módszer
+2267	Borítókép
+2268	Borító URL (nem kötelező)
+2269	szerda
+2270	kedd
+2271	fizetési összeg
+2272	például Till, Konyha, Kebab, Bár
+2273	termék
+2274	NYÍLÁS
+2275	Bérlés
+2276	Engedélyezés (rendszergazda)
+2277	Az importálás befejeződött: 
+2278	Importálás…
+2279	Importálás
+2280	Nyitóegyenleg (₼)
+2281	Elutasítva
+2282	Elutasítás oka
+2283	Vissza most
+2284	Most fizetve (₼) – minden adósságba kerül, ha üres
+2285	Nincs internet. Az asszisztens csak online működik. Az üzenetet nem küldték el.
+2286	Nincs internet. A panaszt nem küldték el.
+2287	Hulladék
+2288	Hulladék / romlott
+2289	Termelés
+2290	Forró rész
+2291	A használat aktív
+2292	Használati jogok
+2293	A hozzáférés megerősítve.
+2294	Felhasználók
+2295	Veszteség
+2296	Veszteség (számlálás, javítás)
+2297	Veszteség
+2298	Veszteség értéke: 
+2299	Export
+2300	Engedélyezés (rendszergazda)
+2301	Lépj befelé
+2302	Költözz be
+2303	Ital
+2304	Italok / Víz
+2305	Nyissa meg és zárja be a munkanapot
+2306	Munkarend
+2307	Munkaterület
+2308	Működési előzmények
+2309	Üzleti
+2310	Nincs üzlet hozzárendelve
+2311	Üzleti menedzsment
+2312	Dolgozó
+2313	Munkavállalói számlák, helymeghatározás és fizetések.
+2314	Alkalmazottak listája
+2315	Alkalmazottak létrehozása és deaktiválása
+2316	Nincsenek alkalmazottak – hozzon létre egyet az Alkalmazottlista lapon.
+2317	Munkavállaló: 
+2318	Munkavállalói szekciók
+2319	Alkalmazottak, engedélyek és fizetések
+2320	Alkalmazottak kezelése
+2321	Havi fizetések, előlegek és étkezési levonások.
+2322	Óra be és ki
+2323	A panaszt nem küldték el: 
+2324	Cukrászsütemény
+2325	Betűszélesség
+2326	Betűmagasság
+2327	Ágak
+2328	Váltás az ágak között
+2329	Nincs ág
+2330	Kezelje az ágat távolról
+2331	Nem található hálózati nyomtató.
+2332	Keresse meg az Xprintert a hálózaton
+2333	Frissítse a Restaurant POS-t, hogy nyomtatókat kereshessen a hálózaton.
+2334	A képnek 8 MB-nál kisebbnek kell lennie.
+2335	Képes katalógus
+2336	A kép nem olvasható
+2337	A kép nem olvasható.
+2338	Kép – HTTPS URL
+2339	Fotókártyák
+2340	Kép eltávolítása
+2341	A kép többnyire fekete. Válasszon fehér vagy átlátszó hátteret.
+2342	A kép mérete túl nagy.
+2343	Feltételek
+2344	Privát kulcs
+2345	szombat
+2346	Manuálisan
+2347	Írja be
+2348	Kapcsolattartó személy
+2349	Extra bevétel
+2350	Többletköltség - 
+2351	A parancsot elküldték, de az új beállításokat nem erősítették meg. Ellenőrizze a nyomtatót és a hálózatot, majd keressen újra.
+2352	Művelet
+2353	Működési előzmények
+2354	A művelet túl sokáig tartott. Nem küldtek új műveletet.
+2355	Adjon meg legalább egy terméket és mennyiséget
+2356	Legalább egy sor szükséges
+2357	Válasszon ki legalább egy nyomtatási célt
+2358	Bestseller
+2359	A legjobb eladók
+2360	Fő
+2361	Előtt
+2362	Először vegye ki a fizetést a banki terminálon. Írja be a 12 számjegyű RRN-t a céduláról.
+2363	Először aktiválja a kasszát ezen a számítógépen.
+2364	Először adja hozzá a termékeket
+2365	Először írja be a nyomtató nevét
+2366	Először adjon hozzá egy szállítót
+2367	Előző számla
+2368	Előző mérleg
+2369	Korábbi árak
+2370	Az előző kérés nem fejeződött be. Üzeneteit megőrizzük. Ha változtatást hajtott végre, ellenőrizze az eredményt a megfelelő részben; a művelet nem történik meg automatikusan.
+2371	Cserélje ki
+2372	db
+2374	— Nincs kategória —
+2375	← Lista
+2376	★ Javaslat
+2378	🛵 Add át a futárnak
+2379	32.00 ₼
+2380	32.00
+2381	info
+2382	siker
+2383	{ps0}: {ps1}
+2384	veszély
+2385	figyelmeztetés
+2386	Az indoklás kötelező
+2387	Raktár
+2388	Áruk
+2389	Partnerek
+2390	Kiszállítás
+2391	Pendrive-ra másolva: 
+2392	Betöltés fájlból (pendrive)
+2393	A flash meghajtóra másolt fájl nincs titkosítva – őrizze meg a meghajtót. Az aktuális adatbázist félre kell tartani a betöltés előtt.
+2394	Másolás pendrive-ra
+2395	Áthelyezve
+2396	Írja be a nevét
+2397	 : új alkategória
+2398	Mégse
+2399	+ Alkategória
+2400	+ Hozzáadás raktárból
+2401	+ Menü létrehozása
+2402	Összes kijelölése
+2403	 kiválasztva
+2404	Kijelöltek törlése
+2405	Kijelöltek áthelyezése →
+2406	Kijelöltek áthelyezése
+2407	Kijelölés
+2408	Menü
+2409	A menü tartalma
+2410	A szerepkör törölve
+2411	{ps0}{ps1}
+2412	Kezelje a csapatot, a szerepköröket és a hozzáférési jogokat.
+2413	Korrekció
+2414	{ps0} táblázat
+2415	{ps0} · {ps1}
+2416	A licenc aktív
+2417	PIN-kód
+2418	Nincs nyitott rendelés
+2419	Hányat kell érvényteleníteni? 1–
+2420	1 és között 
+2421	ok
+2422	Új ár (₼) · 
+2423	Adjon meg egy érvényes árat
+2424	Az árváltozás oka
+2425	Aktív rendelés
+2426	Aktív rendelés
+2427	küldött
+2428	küldött
+2429	új
+2430	új
+2431	új – még nem küldték el
+2432	új – még nem küldték el
+2433	Költség 
+2434	Eggyel kevesebb
+2435	Még egyet
+2436	Módosítsa az árat ezen a számlán
+2437	Ár
+2438	Távolítsa el az újat
+2439	Távolítsa el az újat
+2440	például nincs fűszernövény, extra majonéz
+2441	A számla előkészítése folyamatban van...
+2442	 · Olvassa el az ügyfél ezt a kódot telefonon keresztül.
+2443	Fizethet az összesért, megoszthatja vagy kiválaszthatja az ételeket. A fiók módosításai zárolva vannak, amíg a QR nyitva van. Az ablak bezárása nem állítja le a QR-fizetést.
+2444	Link másolása
+2445	Próbáld újra
+2446	Epoint fiók mentve
+2447	A vendég az asztalnál a telefonnal leolvassa a QR kódot és bankkártyával fizeti a számlát a helyszínen. Nincs szükség szoftver letöltésére. A pénz közvetlenül az étterem Epoint számlájára kerül.
+2448	A QR-fizetés még nincs megnyitva a Possystem szerveren. Most elmentheti a kulcsokat; amint kinyílik, működni fog.
+2449	Visszatartás
+2450	Áthelyezés
+2451	A titkos kulcsot csak a szerver tárolja titkosítva, és soha többé nem jelenik meg a pénztárnál vagy a képernyőn. A QR-fizetés továbbra is zárva van egy aktív SUNMI adópénztárral rendelkező étteremben.
+2452	A pénztáros megváltoztatta a végösszeget
+2453	Új összesen (₼) · most 
+2454	Új összesen (₼) · most 
+2455	Adjon meg egy érvényes összeget
+2456	Összesen változott: 
+2457	A nyomtató nincs csatlakoztatva. A nyugta a sorba kerül, és a nyomtató visszatérésekor kinyomtatja.
+2458	Partner
+2459	Módosítsa a végső összeget
+2460	Csere
+2461	JSON
+2462	vágólapra
+2463	A QR-szolgáltatás nem érhető el
+2464	Kész borítóképek
+2465	Vagy válasszon egy kész képet (opcionális)
+2466	Válasszon egy PNG, JPEG vagy WebP képet.
+2467	A képnek 8 MB-nál kisebbnek kell lennie.
+2468	A kép nem olvasható.
+2469	A kép mérete túl nagy.
+2470	Válasszon egy kisebb képet.
+2471	Megjelent a QR menü
+2472	Megjelent a QR menü
+2473	A QR menü frissítve
+2474	Kép feltöltése
+2475	Kép feltöltése
+2476	Kép eltávolítása
+2477	QR-rendelések és 3D
+2478	A vendégek beolvassák az asztal kódját; a pénztáros minden megrendelést visszaigazol.
+2479	A vendégek beolvassák az asztal kódját; a pénztáros minden megrendelést visszaigazol.
+2480	Közzétett
+2481	Offline
+2482	3D modellek kezelése a webhelyen
+2483	3D modellek kezelése a webhelyen
+2484	POS menü frissítése
+2485	Kérjük, várjon…
+2486	Menü közzététele
+2487	Rendelés letiltása
+2488	Étterem neve
+2489	Rövid leírás
+2490	Logo URL (nem kötelező)
+2491	Borító URL (nem kötelező)
+2492	Az étterem logója
+2493	Az étterem logója
+2494	Borítókép
+2495	Válasszon logót és borítót a számítógépéről. Borító nélkül megnyílik a vendégoldal az étterem nevével, logójával és színével; választhat egyet a kész képek közül is. A módosítások mentéséhez tegye közzé a menüt.
+2496	Válasszon logót és borítót a számítógépéről. Borító nélkül megnyílik a vendégoldal az étterem nevével, logójával és színével; választhat egyet a kész képek közül is. A módosítások mentéséhez tegye közzé a menüt.
+2497	Szín
+2498	kék
+2499	Kék
+2500	Kék
+2501	zöld
+2502	Zöld
+2503	Burgundia
+2504	Burgundia
+2505	Burgundia
+2506	borostyán
+2507	Borostyán
+2508	Borostyán
+2509	Elrendezés
+2510	Fotókártyák
+2511	Kompakt lista
+2512	Az árak, kategóriák és opciók a POS menüből származnak. Újra közzététel a változtatások után. A fő kasszának és az internetnek elérhetőnek kell maradnia az új rendelésekhez.
+2513	Az árak, kategóriák és opciók a POS menüből származnak. Újra közzététel a változtatások után. A fő kasszának és az internetnek elérhetőnek kell maradnia az új rendelésekhez.
+2514	Először vegye fel a termékeket a POS menübe.
+2515	Először vegye fel a termékeket a POS menübe.
+2516	Először hozzon létre területeket és táblázatokat.
+2517	Először hozzon létre területeket és táblázatokat.
+2518	Termék keresése
+2519	Leírás
+2520	Kép – HTTPS URL
+2521	Táblázat QR-kódok
+2522	Erősítse meg: a régi kódok nem fognak működni
+2523	Cserélje ki a QR-kódokat
+2524	Nyomtatható kártyák letöltése
+2525	Nyissa meg a HTML-fájlt egy böngészőben, és válassza a Nyomtatás / PDF lehetőséget. Helyezzen minden kártyát a megfelelő asztalra.
+2526	Nyissa meg a HTML-fájlt egy böngészőben, és válassza a Nyomtatás / PDF lehetőséget. Helyezzen minden kártyát a megfelelő asztalra.
+2527	Menü megnyitása
+2528	Menü megnyitása
+2529	Új QR-rendelés: 
+2530	Megrendelés hozzáadva a számlához. Ne felejtse el a konyhába küldeni.
+2531	QR-rendelések
+2532	Bezárás
+2533	Frissítés
+2534	Még nincs QR-megrendelés.
+2535	Még nincs QR-megrendelés.
+2536	Elemek: 
+2537	Elemek: 
+2538	Fogadja el és nyissa meg a számlát
+2539	Fogadja el és nyissa meg a számlát
+2540	Elutasítás oka
+2541	Elutasít
+2542	Elutasít
+2543	Elutasítva
+2544	Menü, asztalkódok és 3D modellek
+2545	Integrációk
+2546	E-kassza és bónusz
+2547	Étterem
+2548	Fiók és adatok
+2549	Nyelv és kijelző
+2550	Nyelv, kijelző és érintés
+2551	Eszközök csatlakoztatása
+2552	Kinyomtatva
+2553	Logó, QR és papír
+2554	Frissítések
+2555	Új verzió keresése és telepítése
+2556	Rendszer
+2557	Naplók és POS-szolgáltatás
+2558	Biztonsági mentés
+2559	Veszélyzóna
+2560	A művelet sikertelen
+2561	Mentve, de a lista nem frissült
+2562	Kapcsolódási hiba
+2563	A raktáradatok nem tölthetők be
+2564	Elfogyott
+2565	Ellenőrizze a mennyiséget. A selejt nem haladhatja meg a készletet.
+2566	Adjon meg indoklást
+2567	Piszkozat
+2568	Negatív egyenleg: 
+2569	Nem található eredmény.
+2570	adag
+2571	Nincs recept
+2572	Nincs jogosultság receptek szerkesztésére
+2573	Az új soroknak név, mennyiség és ár kell
+2574	Nincs jogosultság raktári tétel létrehozására
+2575	Tétel létrehozva, de hiányzik az azonosító
+2576	Hozzon létre receptet
+2577	Új beszerzés
+2578	Minden sorban adjon meg terméket, érvényes mennyiséget és árat
+2579	Új beszállító
+2580	A név kötelező
+2581	Adjon meg érvényes pozitív összeget
+2582	— Nincs pénztáros kiválasztva —
+2583	: maradt 
+2584	nem több mint
+2585	 · fennmaradó 
+2586	Betöltés…
+2587	Válasszon beszállítót…
+2588	Minden áru
+2589	★ Ajánlat: a legkedvezőbb ár és szállítási idő együtt (minden napi várakozás 2%-kal többnek számít). Az "előnyben részesített" beszállító mindig jobb.
+2590	Ebben a hónapban
+2591	 A tétel lejárt – elavult, el kell dobni (
+2592	Tételek megtekintése →
+2593	Raktáron
+2594	Felülvizsgálat alatt
+2595	Hűtőszekrény, fagyasztó, polc és zónák – bennük a partik kerülnek.
+2596	rp-
+2597	Amikor az egyenleg + on-track minimálisra csökken, a rendszer beszerzési tervezetet készít a javasolt szállítónak (a célig, legalább az optimális megrendelésig). Ha a tervezetet nem hagyják jóvá a Vásárlások → Tervezetek menüpontban, a megrendelés nem megy át.
+2598	Az érték alapja a fél saját költsége, fél hiányában a választott módszer szerint (
+2599	) kerül kiszámításra.
+2600	kg
+2601	liter
+2602	tartály
+2603	Válasszon raktári terméket…
+2604	Mennyiség
+2605	– új beszállító –
+2606	Válassz…
+2607	 · adósság 
+2608	Fő raktár
+2609	 vissza lehet adni
+2610	Dámajáték
+2611	Visszavételek
+2612	Szállítói árak
+2613	Jelentés
+2614	Minden beszállító
+2615	Minden objektum
+2616	Számla 
+2617	További költségek: 
+2618	 — számla · adósság 
+2619	Törli ezt a helyszínt? Az előzmények megmaradnak. Előbb helyezze át a kapcsolt kasszákat és készletet.
+2620	Törölve
+2621	 objektum · a trezorok hozzárendelése az objektumhoz a Vaults részben
+2622	 amíg
+2623	Ma: készpénz 
+2624	 · kártya 
+2625	A pénztár még nincs bezárva
+2626	Javítsd ki
+2627	Eltávolítás
+2628	Kasszák megnyitása
+2629	Még nincs tárgy. Hozzon létre egy ágat a „+ Új objektum” elemmel (pl. 1. ág, Narimanov).
+2630	Írja be helyesen az eredeti egyenleget
+2631	Ellenőrizze a számlákat és az összeget.
+2632	Törli a kasszát? Előbb zárja le a műszakot és utalja át az egyenleget. Az előzmények megmaradnak.
+2633	A pénztárhoz nem kapcsolódó értékesítési hely: 
+2634	Nincs helyszín
+2635	Helyszín szerkesztése
+2636	Törli a helyszínt? Előbb helyezze át a kapcsolt kasszákat és készletet. Az előzmények megmaradnak.
+2637	Helyszín törlése
+2638	 – mozgások (kivéve az értékesítést)
+2639	Írja le helyesen a kedvezményt
+2640	: a mennyiségnek és az árnak megfelelőnek kell lennie
+2641	Kártya
+2642	Készpénz
+2643	Az adósságunk 
+2644	Előleg 
+2645	 - hesab · 
+2646	adósságunkat 
+2647	adósság 
+2648	Hónap: 
+2649	Fizetve
+2650	Teljes költség
+2651	 költség
+2652	Kategória
+2653	Minden kassza
+2654	Minden típus
+2655	Adósság 
+2656	Új foglalás
+2657	Új kiszállítás
+2658	+ Új rendelés
+2659	 úton · 
+2660	 adósság
+2661	Minden futár
+2662	Minden fiók
+2663	 felső)
+2664	Fizetett (
+2665	Nyissa meg (
+2666	{ps0}: {ps1} sor mentve
+2667	 új, 
+2668	Vonal 
+2669	Minden raktár
+2670	PLU 
+2671	 eladott
+2672	Összekapcsolva a menüvel
+2673	Összekapcsolás a menüvel
+2674	 áruk · vásárlás 
+2675	 · értékesítés 
+2676	 · várható bevétel 
+2677	 · értékesítésből származó nyereség 
+2678	Az első 1500 sor megjelenítése – szűkítés a kereséssel.
+2679	Elhelyezkedés
+2680	Elhelyezkedés
+2681	A hely nincs hozzárendelve
+2682	Till nincs fiókhoz kötve
+2683	Till nincs fiókhoz kötve
+2684	Válasszon egy dátumot
+2685	Fizetési bizonylat szerkesztése
+2686	Összeg (₼)
+2687	Dátum és idő
+2688	Indoklás
+2689	Megjegyzés
+2690	Pénztár / kincstár
+2691	A korrekció együtt frissíti az adósságot és a készpénzt, és megőrzi az előző tranzakciót az auditnaplóban.
+2692	A korrekció együtt frissíti az adósságot és a készpénzt, és megőrzi az előző tranzakciót az auditnaplóban.
+2693	Javítás mentése
+2694	Javítás mentése
+2695	Dokumentum / név / megjegyzés
+2696	Minden fizetés
+2697	Minden fizetés
+2698	Dokumentum
+2699	Dátum
+2700	Név / ok
+2701	Összeg
+2702	Ebben az időszakban nincsenek dokumentumok
+2703	Ebben az időszakban nincsenek dokumentumok
+2704	Kifizetések
+2705	Személyzet, fizetés és raktár hozzáférés
+2706	A személyzeti számlák és a bérkártyák össze vannak kapcsolva. A vezetők látják az összes raktárt; a raktári személyzet csak a hozzárendelt raktárakat látja.
+2707	A személyzeti számlák és a bérkártyák össze vannak kapcsolva. A vezetők látják az összes raktárt; a raktári személyzet csak a hozzárendelt raktárakat látja.
+2708	Személyzet
+2709	Fizetés
+2710	Raktárak
+2711	Raktárak
+2712	Egyesítsen egy meglévő raktári alkalmazottal
+2713	Havi fizetés (₼)
+2714	Nincs ág
+2715	Adjon meg egy érvényes fizetést
+2716	Mentés
+2717	Távoli ág kezelése
+2718	Fiókraktárak és kasszák
+2719	Az ugyanazon tulajdonos alatt lévő POS-eszközök automatikusan megosztják a pillanatfelvételeket online állapotban. Minden ág az utolsó frissítést mutatja.
+2720	Az ugyanazon tulajdonos alatt lévő POS-eszközök automatikusan megosztják a pillanatfelvételeket online állapotban. Minden ág az utolsó frissítést mutatja.
+2721	Termék / vonalkód
+2722	Termék / vonalkód
+2723	Más kassza még nincs feltöltve. A fióki POS eszközöknek nyitottnak kell lenniük, és ugyanahhoz a tulajdonoshoz kell kapcsolniuk.
+2724	Más kassza még nincs feltöltve. A fióki POS eszközöknek nyitottnak kell lenniük, és ugyanahhoz a tulajdonoshoz kell kapcsolniuk.
+2725	Utolsó frissítés: 
+2726	Amíg
+2727	Amíg
+2728	Egyensúly
+2729	Egyensúly
+2730	Nincs kassza adat
+2731	Raktár
+2732	Mal
+2733	Termék
+2734	Készlet
+2735	Készlet
+2736	Nem található termék
+2737	Legutóbbi eladások
+2738	Eladás
+2739	Táblázat / ág
+2740	Táblázat / ág
+2741	Ma nincs értékesítés
+2742	Ma nincs értékesítés
+2743	Részletek
+2744	Szállítási számla sz.
+2745	Vevő
+2746	Cím/telefon
+2747	Cím/telefon
+2748	Futár
+2749	Futár
+2750	Darab
+2751	Teljes: 
+2752	Teljes: 
+2753	Szállítási díj: 
+2754	Szállítási díj: 
+2755	Számla nyomtatása
+2756	Számla nyomtatása
+2757	Kézbesítés szerkesztése
+2758	Eladás részletei / szerkesztés
+2759	Étterem menü
+2760	Kategóriák
+2761	Recept költségszámítás
+2762	Helyszínek
+2763	Pénztárszámlák
+2764	Alkalmazottak
+2765	Fizetési bizonylatok
+2766	Jövedelem
+2767	Ez a szakasz nem nyitható meg
+2768	Próbálja újra, vagy térjen vissza a kezeléshez. Ha ismétlődik, küldje el a Diagnosztika naplóját az ügyfélszolgálatnak.
+2769	Próbáld újra
+2770	Vissza a kezeléshez
+2771	Visszavételek
+2772	Napi kezelés
+2773	Menü, csapat és napi munka
+2774	Raktár és beszerzés
+2775	Termékek, beszerzés és partnerek
+2776	Vendégszolgáltatások
+2777	Minden a vendégeiért
+2778	Pénzügyek és jelentések
+2779	Bevétel, fizetések és felügyelet
+2780	Eszköz, biztonság és beállítások
+2781	KEZELÉS
+2782	Vezesse éttermét könnyedén
+2783	Minden szükséges rész egy érintésre van.
+2784	Rész keresése…
+2785	Rész keresése
+2786	Keresés törlése
+2787	Kezelési részek
+2788	RÉSZEK
+2789	KERESÉSI TALÁLATOK
+2790	KIVÁLASZTOTT RÉSZ
+2791	Keresési találatok
+2792	{ps0} szakaszok találhatók
+2793	{ps0} szakaszok találhatók
+2794	Nem található rész
+2795	Próbálkozzon másik keresési kifejezéssel.
+2796	Adatok betöltése…
+2797	Recept költségszámítás
+2798	Költségek
+2799	Jövedelem
+2800	Export
+2801	Ellenőrizze a nyomtatási beállításokat
+2802	A papír 40–120 mm legyen; ellenőrizze a DPI-t és az oszlopokat
+2803	A nyomtatható szélesség és az oszlopok nem férnek a papírra
+2804	Papírméret
+2805	Nyomtatóbeállítás
+2806	 mm
+2807	Egyéni méret
+2808	Egyéni méret (mm)
+2809	Papírszélesség
+2810	DPI
+2811	Nyomtatható szélesség (pont)
+2812	0 = automatikus. A pontos nyomtatási szélességet és DPI-t a nyomtató adatlapja adja meg.
+2813	Blokk előnézete
+2814	Mintarendelés · olvasható előnézet
+2815	Előnézet nagyítása
+2816	Képernyő nagyítása
+2817	Nyomtatandó blokk
+2818	oszlopok
+2819	pontok
+2820	Konyha
+2821	A teszt nyugtát nem sikerült elküldeni. Ellenőrizze a csatlakozást, és próbálkozzon a következő nyomtatóval.
+2822	Az embléma túl nagy
+2823	A kép többnyire fekete. Válasszon fehér vagy átlátszó hátteret.
+2824	A logót nem sikerült elmenteni
+2825	Logó mentve
+2826	A kép nem olvasható
+2827	Az előnézet nem sikerült
+2828	A QR-linket nem sikerült menteni
+2829	A nyugtabeállítások elmentve
+2830	A frissítések a telepített alkalmazásban működnek.
+2831	Nyomtató beállítása
+2832	1. Válassza ki, hol használják a nyomtatót, majd keressen
+2833	Virtuális nyomtató – nincs papírkimenet
+2834	Nincs kiválasztott nyomtató
+2835	Módosítás
+2836	Nyomtató keresése
+2837	Keresés…
+2838	Keresés újra
+2839	Blokkbeállítások
+2840	Logó, QR, fejléc és papírelrendezés
+2841	Alkalmazásszolgáltatás
+2842	Nyissa meg a naplókat, vagy szükség esetén indítsa újra a POS-szolgáltatást.
+2843	Nem küldték el a tesztoldalt: 
+2844	Minden eszközt kipróbáltak. Ha a nyomtató a hálózaton van, írja be a címét.
+2845	Először írja be a nyomtató nevét
+2846	Nem található USB-nyomtató.
+2847	Nem található hálózati nyomtató.
+2848	Nem található nyomtató. Csatlakoztassa a kábelt, és keressen újra az USB vagy LAN hálózaton, vagy írja be a címet.
+2849	Válassza ki a nyomtató nevét és címét
+2850	Válasszon ki legalább egy nyomtatási célt
+2851	 nyomtató és nyomtatási célok mentve
+2852	Eltávolítja a „{ps0}” fájlt?
+2853	Eltávolítja a „{ps0}” fájlt?
+2854	Konyha - minden étel
+2855	Konyha – válogatott ételek
+2856	Nincs kijelölve nyomtatási cél
+2857	 nyomtató
+2858	 nyomtató
+2859	A nyomtató neve
+2860	például Till, Konyha, Grill, Bár
+2861	Keresés
+2862	Használjon mentett nyomtatót
+2863	Válassza ki a nyomtatót
+2864	Válassza ki a nyomtatót
+2865	OK – ez a 
+2866	OK – ez a 
+2867	 nyomtató
+2868	Keresse meg újra az USB-t
+2869	Keresse újra a LAN-t
+2870	Írja be
+2871	Egy tesztoldalt küldtek erre az eszközre. 
+2872	Egy tesztoldalt küldtek erre az eszközre. 
+2873	 nyomtató nyomtatta ki?
+2874	 nyomtató nyomtatta ki?
+2875	Nem – próbálja meg a következőt
+2876	Nyomtató címe
+2877	Nyomtató címe
+2878	Hálózati nyomtató: tcp:IP:9100 · Windows queue: írja be a nevét
+2879	Tesztoldal elküldve
+2880	Próbanyomat
+2881	Milyen nyugtákat kell kinyomtatnia ennek a készüléknek? Ha szükséges, válasszon egynél többet.
+2882	Milyen nyugtákat kell kinyomtatnia ennek a készüléknek? Ha szükséges, válasszon egynél többet.
+2883	Konyhai jegyek átirányítása
+2884	Minden étel - fő konyha
+2885	Válogatott ételek – grill, bár stb.
+2886	Nyisson meg egy edényt a menüben, és válassza ki ezt a nyomtatót. A pénztárbizonylatok ugyanazt az eszközt használhatják.
+2887	Nyisson meg egy edényt a menüben, és válassza ki ezt a nyomtatót. A pénztárbizonylatok ugyanazt az eszközt használhatják.
+2888	Itt nyomtatott ételek
+2889	Válassza ki a Tilt és a kiválasztott ételeket, majd jelölje be a Dönert. A vásárlói és a felkészülési jegyek ugyanazt az eszközt használják, külön-külön.
+2890	Találja meg az ételt
+2891	Vissza
+2892	Nyomtató cseréje
+2893	Nyomtató cseréje
+2894	Új nyomtató
+2895	Új nyomtató
+2896	Mentett nyomtatók betöltése…
+2897	Nyomtatók
+2898	Írja be a nyomtató nevét, és nyomja meg a Keresés gombot.
+2899	Írja be a nyomtató nevét, és nyomja meg a Keresés gombot.
+2900	+ Nyomtató hozzáadása
+2901	{ps0}. {ps1}
+2902	Az ellenőrzés nem fejeződött be.
+2903	A hozzáférés megerősítve.
+2904	A POS étterem nincs hozzárendelve ehhez a fiókhoz.
+2905	A szerver nem tudta megerősíteni a hozzáférést. Ellenőrizze a kapcsolatot.
+2906	Ellenőrizve: még nincs aktív fizetés vagy ingyenes hozzáférési engedély.
+2907	A fizetési oldal megnyílt a böngészőjében. Fizetés után ellenőrizze újra itt.
+2908	A fizetési oldal megnyílt a böngészőjében. Fizetés után ellenőrizze újra itt.
+2909	Előfizetés ellenőrzése…
+2910	Előfizetés ellenőrzése…
+2911	Éttermi POS
+2912	A hozzáférés megerősítve
+2913	A hozzáférés megerősítve
+2914	Ez a POS nincs hozzárendelve az Ön fiókjához
+2915	Fizessen a folytatásért
+2916	Jelentkezzen be újra a hozzáférési engedélyének lekéréséhez.
+2917	Jelentkezzen be újra a hozzáférési engedélyének lekéréséhez.
+2918	Az adminisztrátornak hozzá kell rendelnie az Étterem POS-t. Egy másik POS fizetése nem oldja fel ezt.
+2919	Ellenőrizze a kapcsolatot, és próbálja újra.
+2920	A PIN-kódhoz való hozzáféréshez aktív előfizetés vagy rendszergazdai hozzáférési engedély szükséges.
+2921	hónap
+2922	hónap
+2923	Jelentkezzen be újra
+2924	Jelentkezzen be újra
+2925	Nyílás…
+2926	Fizetés a weboldalon
+2927	Ellenőrzés…
+2928	Fizetés ellenőrzése
+2929	Jelentkezzen ki a fiókból
+2930	A Windows tűzfal blokkolja a nyomtató válaszát. Nyomja meg az „Engedélyezés (Rendszergazda)” gombot, és válaszoljon „Igen” a Windowsra.
+2931	A Windows tűzfal blokkolja a nyomtató válaszát. Nyomja meg az „Engedélyezés (Rendszergazda)” gombot, és válaszoljon „Igen” a Windowsra.
+2932	Nem található Xprinter. Ellenőrizze, hogy az Ethernet-kábel csatlakoztatva van-e a számítógép útválasztójához.
+2933	Xprinter – IP és átjáró
+2934	Válasszon egy Ethernet Xprintert MAC-cím alapján. A számítógép hálózati beállításai változatlanok maradnak.
+2935	Válasszon egy Ethernet Xprintert MAC-cím alapján. A számítógép hálózati beállításai változatlanok maradnak.
+2936	Keresse meg az Xprintert a hálózaton
+2937	Engedélyezés (rendszergazda)
+2938	Nyomtató — MAC / jelenlegi IP
+2939	Nyomtató — MAC / jelenlegi IP
+2940	 · gw 
+2941	 · DHCP
+2942	A nyomtató nincs a számítógép hálózatában: nyomtató 
+2943	A nyomtató nincs a számítógép hálózatában: nyomtató 
+2944	 (gw 
+2945	számítógép 
+2946	Egyezzen meg a számítógép hálózatával
+2947	Új IP-cím
+2948	Alhálózati maszk
+2949	Alapértelmezett átjáró
+2950	Az új IP-cím ellenőrzése után frissítse a POS nyomtató címét, és nyomtasson tesztnyugtát.
+2951	Az új IP-cím ellenőrzése után frissítse a POS nyomtató címét, és nyomtasson tesztnyugtát.
+2952	A nyomtató újraindul, várjon legfeljebb 30 másodpercet…
+2953	Megerősítés: a nyomtató kapcsolat megváltozik
+2954	Statikus IP-cím és átjáró alkalmazása
+2955	A nyomtató jelentette és megerősítette az új IP-címet, maszkot és átjárót.
+2956	A parancsot elküldték, de az új beállításokat nem erősítették meg. Ellenőrizze a nyomtatót és a hálózatot, majd keressen újra.
+2957	Hozzáférés megtagadva
+2958	Válts ágakat
+2959	Helykezelés
+2960	Az értékesítés pénztári állapotának ellenőrzése.
+2961	tételeket
+2962	Kategória
+2963	Alkategória
+2964	Alkategória
+2965	Alkategóriái vannak
+2966	Alkategóriái vannak
+2967	Költözz be
+2968	— Legfelső szint —
+2969	— Legfelső szint —
+2970	Menü mentve
+2971	Menü létrehozása
+2972	Menü létrehozása
+2973	Menü neve
+2974	Ár (₼)
+2975	Menü ára
+2976	Menük beállítása (automatikus)
+2977	Menük beállítása (automatikus)
+2978	Menü kategória
+2979	Adjon hozzá egy terméket
+2980	Termék neve
+2981	Termékek keresése
+2982	mennyiség
+2983	mennyiség
+2984	távolítsa el
+2985	távolítsa el
+2986	Termékek külön: 
+2987	Termékek külön: 
+2988	Mentve
+2989	Szerkesztés: 
+2990	Név
+2991	Új PIN kód (4 számjegy, üres marad)
+2992	 · Vázlat
+2993	Nincs jogosultsága a Személyzet részhez.
+2994	Itt kezelheti a bejelentkezési fiókot, a létesítmény hozzárendelését és a fizetéseket.
+2995	Egy példányt letöltöttek erre a számítógépre. Visszaállítás az Adminisztrálás → Biztonsági mentés menüpontban.
+2996	Utolsó sikeres másolat: 
+2997	Hibakód: 
+2998	Minden POS adatbázis és termékkép. 6 óránként, amikor az alkalmazás nyitva van és csatlakozik az internethez, a nap végén és az alkalmazás bezárásakor. Minden esetnek csak az utolsó példánya kerül tárolásra a szerveren. Új számítógépen: aktiválja a trezort, majd a «Visszaállítás a felhőből» lehetőséget.
+2999	Ehhez a fiókhoz nincs másolat a szerveren.
+3000	A Visszaállítás funkció a számítógépen lévő összes adatot lecseréli a kiválasztott másolatra. Először biztonsági másolatot készítenek, és rendszergazdai PIN-kódot kérnek. A számítógép licence nem változik.
+3001	cm
+3002	Ingyenes próbahasználat
+3003	Lejár: 
+3004	tervezet
+3005	tervezet
+3006	tartásban
+3007	nyitott
+3008	konyhába küldték
+3009	felkészülés
+3010	kész
+3011	szolgált
+3012	szolgált
+3013	fizetett
+3014	zárt
+3015	érvénytelenítve
+3016	Menü és raktár
+3017	Termékek, receptek és készlet
+3018	Kereskedelmi
+3019	Beszerzés és eladás
+3020	Pénzügyek
+3021	Kassza, bizonylatok és jelentések
+3022	Emberek és kiszolgálás
+3023	Személyzet, asztalok és szállítás
+3024	Beállítások
+3025	Étterem, nyomtatók és eszközök
+3026	Csatlakoztasson nyomtatót és válassza ki a feladatát
+3027	Blokk logója, papír és QR
+3028	Kijelző és nyelv
+3029	Kijelző és nyelv módosítása
+3030	Menü és asztalkódok
+3031	Fiók és étterem adatai
+3032	Kezelés
+3033	Ehhez a fiókhoz nincs rész hozzárendelve.
+3034	Napi munka és alkalmazásbeállítások
+3035	Próbáld ki: receptek, nyomtatók…
+3036	Hozzáférési jogosultság szükséges
+3037	Nincs megfelelő rész. Próbáljon másik szót.
+3038	Táblázatok
+3039	Táblázatok állapotai
+3040	Szabad asztal
+3041	Szabad
+3042	Nyitott számla
+3043	Aktív
+3044	Számla kinyomtatva
+3045	Beállítási rész
+3046	Frissítse a vezérlőket
+3047	Telepített verzió
+3048	v
+3049	Frissítés letöltése
+3050	Az alkalmazás a telepítés során újraindul.
+3051	‹ Menedzsment
+3052	Részek
+3053	A fizetési képernyő nem nyitható meg
+3054	Ma be/ki
+3055	Összes bevétel
+3056	Kártyás bevétel ma
+3057	Eladási bevételek ma
+3058	Összes kártyabevétel
+3059	Összes értékesítési bevétel
+3060	Még nincs számla. Hozzon létre kasszát, bankot vagy széfet az „Új számla” gombbal.
+3061	Átutalás megnyitása
+3062	Pénzmozgások
+3063	Aktuális egyenleg
+3064	További műveletek
+3065	Műszak · X/Z
+3066	Befizetés - tegyen pénzt
+3067	Kiadás – vegyen el pénzt
+3068	Szerkesztés
+3069	Átutalás a számlák között
+3070	Ettől
+3071	Számla kiválasztása
+3072	To
+3073	Nincs másik aktív fiók. Hozzon létre egy fiókot a Cash accounts oldalon. Egyenlege megmarad.
+3074	Elérhető egyenleg
+3075	Az összes átvitele
+3076	Az összeg meghaladja az aktuális egyenleget.
+3077	Az átutalások az aktuális egyenleget használják fel. Az értékesítési bevételek nem fennmaradó pénzeszközök vagy nyereség.
+3078	Átadó…
+3079	Átruházás
+3080	Elutasítás
+3081	Nyitóegyenleg
+3082	Eladási bevétel
+3083	Visszatérítés
+3084	Szállítói fizetés
+3085	Tartozás fizetése
+3086	Kiadás
+3087	Bevételek
+3088	Kiadások
+3089	Bizonylat javítása
+3090	pénzmozgások
+3091	Eladások, visszatérítések, átutalások, fizetések és egyéb be- és kifizetések.
+3092	Keresés: megjegyzés, fajta vagy munkatárs
+3093	Időszak nyitása
+3094	Blokk
+3095	Kijárat
+3096	Időszak zárása
+3097	Az összegek a kiválasztott időszak összes mozgását lefedik. A keresés csak a listát szűri.
+3098	Ez a régebbi POS-verzió kihagyja az értékesítést. Frissítse az összes mozgás megtekintéséhez.
+3099	Az első 5000 mozdulat megjelenítése. Válasszon rövidebb dátumtartományt.
+3100	Írja be
+3101	Megjegyzés / bizonylat
+3102	Ügynök
+3103	Ebben az időszakban nincs mozgás
+3104	Reggeli váltópénz
+3105	Készpénz a tulajdonostól
+3106	Egyéb
+3107	Banki befizetés
+3108	Tulajdonosnak átadva
+3109	Eladáson kívül betett készpénz.
+3110	Kivett készpénz, nem kiadás.
+3111	Kiválasztás
+3112	Az összeg meghaladja a jelenlegi egyenleget.
+3113	Mentés…
+3114	A fájl megnyitásához frissítse a Restaurant POS-t.
+3115	A fájlt nem lehetett megnyitni.
+3116	A támogatás nem nyitható meg
+3117	Az üzenet nem lett elküldve
+3118	A másolás nem sikerült. Jelölje ki a szöveget, és nyomja meg a Ctrl+C billentyűkombinációt.
+3119	Asszisztens
+3120	Kérdezzen a készletről, az értékesítésről és a készpénzről. Ellenőrizhetem az engedélyezett adataidat.
+3121	Kérdezzen a készletről, az értékesítésről és a készpénzről. Ellenőrizhetem az engedélyezett adataidat.
+3122	Másolva
+3123	Másolva
+3124	Beszélgetés másolása
+3125	Beszélgetés másolása
+3126	Beszélgetés törlése
+3127	Beszélgetés törlése
+3128	Támogatás típusa
+3129	Támogatás típusa
+3130	Ügynök
+3131	Új válasz
+3132	Új válasz
+3133	Nincs internet. Az asszisztens csak online működik; írhatsz újra, ha visszajött.
+3134	Nincs internet. Az asszisztens csak online működik; írhatsz újra, ha visszajött.
+3135	Törli az erre a számítógépre mentett asszisztensi beszélgetést?
+3136	Törli az erre a számítógépre mentett asszisztensi beszélgetést?
+3137	Beszélgetés betöltése…
+3138	Beszélgetés betöltése…
+3139	Helló! Hogyan segíthetek?
+3140	Helló! Hogyan segíthetek?
+3141	Írja meg üzenetét a támogatási csapatnak.
+3142	Írja meg üzenetét a támogatási csapatnak.
+3143	Mi van a raktárban?
+3144	Mai akció
+3145	Mennyi pénz van a pénztárgépben?
+3146	Te
+3147	Támogató ügynök
+3148	Támogató ügynök
+3149	Ezt a kérdést AI (Groq) olvasta
+3150	Ezt a kérdést AI (Groq) olvasta
+3151	AI
+3152	PDF
+3153	 MB
+3154	 KB
+3155	Dokumentumok → Possistem → Köməkçi
+3156	Dokumentumok → Possystem → Assistant
+3157	Nyitva
+3158	Megjelenítés mappában
+3159	Megjelenítés mappában
+3160	Mentse el a másolatot
+3161	Mentse el a másolatot
+3162	Melléklet
+3163	Melléklet
+3164	Jelentse ezt a választ hibásnak
+3165	Jelentse ezt a választ hibásnak
+3166	Bejelentve ✓
+3167	Bejelentve ✓
+3168	👎 Rossz válasz
+3169	👎 Rossz válasz
+3170	Üzenet másolása
+3171	Üzenet másolása
+3172	Másolat
+3173	Másolat
+3174	Gondolkodás, válasz előkészítése
+3175	Gondolkodás, válasz előkészítése
+3176	Gondolkodás…
+3177	Gondolkodás…
+3178	Küldés…
+3179	Üzenet
+3180	Üzenet
+3181	Írj üzenetet…
+3182	Írj üzenetet…
+3183	Küldés
+3184	Válassza ki az alkalmazás nyelvét
+3185	Nyelvek keresése
+3186	Jelenlegi nyelv
+3187	A nyelvi változtatások azonnal érvénybe lépnek.
+3188	A terméknevek és a megadott adatok változatlanok maradnak.
+3189	Nincsenek megfelelő nyelvek.
+3190	Kijelző
+3191	Megjelenés, ablakméret és érintés
+3192	Kiválasztott
+3193	Nem sikerült menteni a nyelvet. Kérjük, próbálja újra.
+3194	Nyelv
+3195	Válassza ki az alkalmazás nyelvét
+3196	Nyelvek keresése
+3197	Jelenlegi nyelv
+3198	A nyelvi változtatások azonnal érvénybe lépnek.
+3199	A terméknevek és a megadott adatok változatlanok maradnak.
+3200	Nincsenek megfelelő nyelvek.
+3201	Kijelző
+3202	Megjelenés, ablakméret és érintés
+3203	Kiválasztott
+3204	Nem sikerült menteni a nyelvet. Kérjük, próbálja újra.
+3205	 ({ps0})
+3206	Írja be a visszaküldési kódot az ügyfél nyugtán.
+3207	R-ABC23XYZ
+3208	Lelet
+3209	A kód a csekk alján található "VISSZATÉRÉSI KÓD" sorban. Nem érzékeny a kis- és nagybetűkre, és nem törődik a kötőjelekkel.
+3210	Rendelés
+3211	Táblázat
+3212	Csomag
+3213	Ellenőrizze az összeget
+3214	Vissza lehet adni
+3215	A csekk korábbi visszaküldései
+3216	Melyik fizetésből kell visszaküldeni
+3217	Többi: 
+3218	Válassza ki a rossz terméket
+3219	 vissza lehet adni
+3220	Visszatérés
+3221	{ps0} · Ezt nem teheti meg
+3222	Katalógusból
+3223	Név (AZ)
+3224	 (fő konyha)
+3225	Konyha (fő)
+3226	Név (TR)
+3227	Név (EN)
+3228	Állomás
+3229	Bár
+3230	Pálya
+3231	Ettől
+3232	 · {ps0}
+3233	készpénz
+3234	kártya
+3235	Ez a szakasz nem érhető el az Ön fiókja számára – kérje a rendszergazdától a roles.manage engedélyt.
+3236	Válasszon ki egy szerepet, és kapcsolja be vagy ki az egyes jogosultságokat. A változás minden alkalmazott következő bejelentkezéskor lép életbe.
+3237	+ Új szerepkör
+3238	Az adminisztrátor mindig teljes jogkörrel rendelkezik – ez az egyetlen módja a képernyőn elkövetett hiba visszavonásának.
+3239	Mentés…
+3240	Szerep törlése
+3241	Telefon
+3242	pincér
+3243	pénztáros
+3244	konyha
+3245	raktáros
+3246	felügyelő
+3247	menedzser
+3248	futár
+3249	Terület szerkesztése
+3250	letét (₼)
+3251	Befizetés ₼
+3252	 · letét 
+3253	{ps0} ({ps1})
+3254	Top 5
+3255	 adag
+3256	PID
+3257	Pingelés…
+3258	Ping mag
+3259	körutazás 
+3260	 ms
+3261	Elektron
+3262	Króm
+3263	Csomópont
+3264	Mód
+3265	Naplók
+3266	Nyissa meg a naplók mappát
+3267	{ps0}× 
+3268	 · {ps0} min
+3269	Az engedély visszavonva
+3270	XXXX-XXXX-XXXX
+3271	{ps0}/{ps1}
+3272	 · +{ps0}
+3273	terhelés
+3274	személyzet
+3275	 — {ps0}
+3276	pin
+3277	{ps0} élelmiszer
+3278	Költség (recept)
+3279	Partner: 
+3280	Válassz partnert
+3281	1 adag
+3282	adag-teli
+3283	Táblázatszámla fizetési QR-kód
+3284	i000000001
+3285	 ·••{ps0}
+3286	Asztali betét
+3287	Előre vásárolt · 
+3288	Befizetés (minimális összeg): 
+3289	 · a letét fennmaradó része 
+3290	 hozzáadva a fiókhoz
+3291	Új letét (₼)
+3292	Ha 0-t ír, akkor a befizetés törlődik.
+3293	partner
+3294	Válasszon partnert a rendelési képernyő jobb alsó sarkában.
+3295	HTML
+3296	JSON másolása
+3297	nyugta-előzetes
+3298	Raszter: 
+3299	A POS mag nem érhető el.
+3300	Hiba
+3301	Újraindítás…
+3302	Próbálja újra most
+3303	Kilép
+3304	Automatikus biztonsági mentés
+3305	Nyissa meg a biztonsági mentés oldalát a teljes kezeléshez és helyreállításhoz.
+3306	Teljes biztonsági oldal
+3307	QR · 
+3308	exp-
+3309	Tételek
+3310	Exportálás Excelbe
+3311	+ Új termék
+3312	Jelenlegi készlet
+3313	Hulladék
+3314	veszteség / törlés
+3315	készletkorrekció
+3316	Termék szerkesztése
+3317	Új termék
+3318	Vonalkód
+3319	Egység
+3320	Az összeget az Ellátás (vásárlás) vagy a Kiigazítás adja meg. Ha a vonalkód üresen marad, a program magától megadja.
+3321	Recept - 
+3322	Most ezt a terméket késztermékként követi nyomon a raktárban: 1 egység jön ki a raktárból minden egyes eladáskor (például kóla, víz). Ha kiválaszt egy összetevőt, az összetevő elfogy az akciós készletből.
+3323	” bolti zsinórt készreceptre kell cserélni?
+3324	 : recept törlése
+3325	Válassza ki a fenti kompozíciót.
+3326	+ Új összetevő
+3327	Recept
+3328	Nem található megfelelő étel.
+3329	 az élelmiszer árcédula nélküli terméket tartalmaz.
+3330	FIFO
+3331	Költség százalék
+3332	Költség
+3333	Költség %
+3334	 a termék a minimum alatt van
+3335	Teljes tartozás
+3336	Tartozással
+3337	+ Új beszállító
+3338	Adósság
+3339	fiók
+3340	Jelenlegi tartozás: 
+3341	 — számlamozgás
+3342	Nincs mozgás
+3343	Ebben a rendelésben nem maradt várt áru.
+3344	Mennyiségek visszaállítása
+3345	Nyugta: bekerül a raktárba és megterhelik. Ellenőrzés alatt: külön tárolva, ellenőrzés után raktárba kerül. Elutasítás: nem lép be a raktárba, nem szerepel a kölcsönben.
+3346	számla - 
+3347	számla sz.
+3348	Recepció
+3349	Számlán
+3350	Mennyiségi különbség: a számlán feltüntetett és a ténylegesen beérkezett között. Visszaigazoláskor a beszállító kötelezettsége újraszámításra kerül a beérkezett mennyiség × számlaárral, és a költség is aktualizálásra kerül.
+3351	Nincs többletköltség
+3352	Ellenőrizze most
+3353	Úton
+3354	Nincsenek a minimum alatti tételek (vagy már megrendelésre)
+3355	Áthelyezés piszkozatba
+3356	+ Szállítói állapot
+3357	Min – max
+3358	Még nincs ár – átvételkor automatikusan beszedjük
+3359	Az adósságunk
+3360	Batch
+3361	Változtasd meg a helyet
+3362	Rögzítse a dátumot
+3363	Meg volt dobva
+3364	Először a „Helyek” részben hozzon létre hűtőszekrényt, polcot stb
+3365	Mennyiség (
+3366	Javítsa ki, ha a dátumot hibásan írja be: a tétel visszakerül a használatba, és hozzáadódik az egyenleghez. Ha valóban lejárt, válassza az „Elutasítva” lehetőséget.
+3367	 — raktáron leírni
+3368	A lejárat napján lekerült az egyenlegről és veszteségként került leírásra. Ez jelzi a partit; a maradék nem csökken újra.
+3369	Az érték a veszteségjelentésre esik: 
+3370	+ Új hely
+3371	Még nincs szállás
+3372	Minimális
+3373	Nincs termék
+3374	+ Új vásárlási bizonylat
+3375	Cum
+3376	Fennmaradó adósság
+3377	Kilátás
+3378	Számla ✓
+3379	Számla
+3380	Visszatérés
+3381	Tartozásból levonva
+3382	Nincs huzat
+3383	Többi
+3384	WHO
+3385	Elhelyezkedés
+3386	+ Új termék
+3387	Visszatérés 
+3388	Az áru elhagyja a raktárt, az összeget leírják a szállító tartozásából.
+3389	+ Új hely
+3390	Új helyszín
+3391	+ Új fiók
+3392	Új fiók
+3393	— Nincs hely —
+3394	– Nincs zárva –
+3395	Keresés: nem. / asztal / partner
+3396	Idő
+3397	Helyszín / ig
+3398	Pincér
+3399	Kedvezmény
+3400	Fizetés
+3401	Átlagos blokk
+3402	Nincs termék
+3403	– Nincs partner –
+3404	Kedvezmény (₼)
+3405	A különbözetet a partner tartozására írják (ha az eladás adósságra történt), vagy a fizetésre; a raktár is az új mennyiséghez igazodik. Ha 0-s mennyiséget ír, akkor a termék elfogyott.
+3406	 — visszatérítés
+3407	 : törölni?
+3408	 — a fizetés elhagyja a pénztárgépet, a partner tartozása törlődik, a termékek visszakerülnek a raktárba. A Qaima a „Törölve” feliratú marad.
+3409	Keresés: név/telefon
+3410	+ Új partner
+3411	Beszedni az adósságot
+3412	Új partner
+3413	Partner típusa
+3414	— Nincs kiválasztva —
+3415	A munkavállaló (és családja) étkezése a sorrendben a nevére kerül terhelésre, és a Bérek rovatban kerül levonásra a fizetéséből.
+3416	 - beszedni az adósságot
+3417	Tartozásunk: 
+3418	Előleg
+3419	Fizetés 
+3420	 - fizetett 
+3421	 - étkezés 
+3422	Excel
+3423	+ Költség
+3424	Meddig / hely
+3425	A pénz kijön a kiválasztott trezorból, és X jelenik meg a jelentésben.
+3426	Vegyünk egy partnert
+3427	Nincsenek alkalmazottak — Hozzon létre a Műveletek → Partnerek menüpontban.
+3428	Nincsenek ügyfelek – Hozzon létre a Partnerek részben.
+3429	Opció hozzáadása
+3430	Pontok
+3431	Töltsön mézet
+3432	Nincs asztal
+3433	Vendégek
+3434	Tartalék
+3435	Nincs fenntartás
+3436	Üres
+3437	Cím
+3438	A rendelés megnyitása: kattintson a termékekre, majd válassza ki a futárt és a fizetést a "Küldés futárnak" gombbal.
+3439	Rendelés megnyitása
+3440	Nincs aktív futár. Hozzáadás a Szállítás → Futárok szakaszból.
+3441	+ Futár
+3442	Új futár
+3443	CSV-ből Excelbe, PDF-ből kinyomtatható és elküldhető.
+3444	CAS (CL-Works)
+3445	DIGI (SM)
+3446	Rongta / Aclas
+3447	+ Kategória
+3448	Még nincsenek kategóriák. Kezdje a "+ kategória" karakterrel.
+3449	Új alkategória
+3450	Új kategória
+3451	Duplikált termék
+3452	Új termék
+3453	A " tétel adatai át lettek helyezve. Javítás és mentés — új tétel jön létre. Második tétel ugyanazzal a vonalkóddal nem hozható létre.
+3454	Belső vonalkód generálása
+3455	automatikus
+3456	Eladási ár tárgyonként
+3457	Ha üresen hagyjuk, mindenhol az általános eladási ár érvényes.
+3458	Ez a tétel eladó. Az akció során a név és az ár is változik.
+3459	Megjelenik a rendelési képernyőn. Az eladási ár abszolút.
+3460	Csak alapanyagként marad készleten.
+3461	Oszlopok: Vonalkód, Név, Vásárlás, Eladás, Egység, Kategória ("Szülő / Al"). A címsor felismerhető; egyébként ebben a sorrendben olvasható. .xlsx, .csv, .txt.
+3462	 sor olvasott. Első sorok:
+3463	Új: 
+3464	 · Frissítve: 
+3465	 · Beküldve: 
+3466	Importálás Excelből
+3467	Még nincs áru — "+ Új áruk" vagy Excel import
+3468	A kimért áruk (PLU-val) a mérlegfájlba íródnak. Töltse fel a fájlt a mérlegre a mérleg szoftverével (CL-Works, DIGI, Aclas Link / RLS).
+3469	 súlyozott áruk kerülnek kiírásra (a listában lévő szűrő szerint).
+3470	+ Számoljon
+3471	Mobil SMARTS (CSV)
+3472	Számoljon telefonon
+3473	 sor olvasott.
+3474	Ha több terminál külön helyet számol, válassza a "Felülbírálás" lehetőséget; „Csere”, ha ez a fájl az utolsó szám.
+3475	Írja be a possistem.az címet a telefonon vagy az Android terminál böngészőjében → Étterem menedzsment → Műveletek → Számlálás.
+3476	Ez a szám (
+3477	), és olvassa el a vonalkódot, vagy írja be a nevét – a szám azonnal megjelenik erre a számítógépre. Egyszerre több ember is számolhat.
+3478	A pénztárgépet csatlakoztatni kell az internethez.
+3479	+ Új készletek száma
+3480	Új készletek száma
+3481	A raktár aktuális egyenlege „korábbi készletként” kerül tárolásra. Ezután megszámlálják az árukat (manuálisan, szkennerrel, terminálfájllal vagy telefonon), és összehasonlítás után a számlálás feltöltődik a raktárba.
+3482	+ Jövedelem
+3483	Új bevétel
+3484	A pénz a kiválasztott pénztárba kerül. A fedvény később szerkeszthető vagy törölhető – a pénztár is szerkeszthető.
+3485	ügyfélnév
+3486	telefon
+3487	cím
+3488	Cím
+3489	jegyzet
+3490	Megjegyzés
+3491	Ön nem jogosult ezekre a szakaszokra.
+3492	 · Ehhez a pénztárhoz kapcsolt számla
+3493	Támogatásra van szüksége?
+3494	 : mentés másként
+3495	{ps0}, {ps1}{ps2} táblázat
+3496	{ps0} · {ps1} {ps2} · {ps3}
+3497	Xprinter
+3498	Új PIN kód
+3499	Alkategória létrehozása
+3500	 ben jön létre. Már választhat kész termékeket.
+3501	Termékek betöltése...
+3502	Nincs a keresésnek megfelelő termék.
+3503	A méretbeállítások együtt vannak mozgatva. Az ár, a készletegyenleg és a számítás mentésre kerül.
+3504	Az akcióban megjelenik egy név. Az egyes méretek árát és receptjét tároljuk.
+3505	Margherita pizza
+3506	Összevonás
+3507	Válassza ki a kívánt méretet. Az egyes méretek ára és számítása eltérő.
+3508	Az áru átvétele...
+3509	Nem található megfelelő raktári tétel.
+3510	Aあ
+3511	ÁFA 18%
+3512	ÁFA 18%
+3513	Kereskedelmi pótlék 18%
+3514	Kereskedelmi pótlék 18%
+3515	ÁFA mentes
+3516	ÁFA mentes
+3517	ÁFA 0%
+3518	ÁFA 0%
+3519	Egyszerűsített 2%
+3520	Egyszerűsített 2%
+3521	Egyszerűsített 8%
+3522	Egyszerűsített 8%
+3523	Csatlakoztassa a fiskális nyilvántartást. A kártyadíjak külön jóváhagyása a bankterminálon történik.
+3524	Csatlakoztassa a fiskális nyilvántartást. A kártyadíjak külön jóváhagyása a bankterminálon történik.
+3525	Eszköz IP-címe
+3526	Eszköz IP-címe
+3527	Caspos felhasználónév
+3528	Caspos felhasználónév
+3529	Caspos jelszó
+3530	Caspos jelszó
+3531	Adótípus
+3532	Adótípus
+3533	Termékenkénti adó felülbírálása
+3534	Termékenkénti adó felülbírálása
+3535	Adja meg az eltérő adóosztályú termékek vonalkódját vagy katalóguskódját.
+3536	Adja meg az eltérő adóosztályú termékek vonalkódját vagy katalóguskódját.
+3537	Adjon hozzá egy terméket
+3538	Új értékesítések automatikus regisztrálása
+3539	Új értékesítések automatikus regisztrálása
+3540	Nyomtasson ki egy helyi nyugta másolatot is
+3541	Nyomtasson ki egy helyi nyugta másolatot is
+3542	Nyissa ki a pénztárfiókot a pénztárbizonylat után
+3543	Nyissa ki a pénztárfiókot a pénztárbizonylat után
+3544	Az aktiválás előtti értékesítések nem kerülnek elküldésre automatikusan. A hitelesítési adatok védett operációs rendszer tárhelyet használnak.
+3545	Az aktiválás előtti értékesítések nem kerülnek elküldésre automatikusan. A hitelesítési adatok védett operációs rendszer tárhelyet használnak.
+3546	Teszt kapcsolat
+3547	Teszt kapcsolat
+3548	E-kassa műszak és jelentések
+3549	E-kassa műszak és jelentések
+3550	Ezek a műveletek vezérlik a fiskális eszközt. A helyi POS készpénzváltás különálló marad.
+3551	Ezek a műveletek vezérlik a fiskális eszközt. A helyi POS készpénzváltás különálló marad.
+3552	Összeg, ₼
+3553	Összeg, ₼
+3554	Kezdés dátuma
+3555	Kezdés dátuma
+3556	Befejezés dátuma
+3557	Befejezés dátuma
+3558	Időszakos Z jelentés
+3559	Időszakos Z jelentés
+3560	Fiskális dokumentumok
+3561	Fiskális dokumentumok
+3562	Függőben lévő dokumentumok elküldése
+3563	Függőben lévő dokumentumok elküldése
+3564	Várakozás a dokumentumokra
+3565	Várakozás a dokumentumokra
+3566	Szükség van az operátor API dokumentumra.
+3567	Szükség van az operátor API dokumentumra.
+3568	Adónyilvántartás (e-kassa)
+3569	Adónyilvántartás (e-kassa)
+3570	Csatlakoztassa alább.
+3571	Csatlakoztassa alább.
+3572	Ez egy eszköz: a kezelő alkalmazására és a dokumentumra van szükség.
+3573	Ez egy eszköz: a kezelő alkalmazására és a dokumentumra van szükség.
+3574	A bónusz beszedéséhez és elköltéséhez szükség van az Umico partner API dokumentumra.
+3575	A bónusz beszedéséhez és elköltéséhez szükség van az Umico partner API dokumentumra.
+3576	Az E-kassa elérhető a Windows alkalmazásban.
+3577	Az E-kassa elérhető a Windows alkalmazásban.
+3578	Vonalkód / katalóguskód
+3579	Vonalkód / katalóguskód
+3580	Ne ismételje meg ugyanazt a termékkódot.
+3581	Ne ismételje meg ugyanazt a termékkódot.
+3582	Mentve · a cseréhez írja be
+3583	Mentve · a cseréhez írja be
+3584	Sorozatszám
+3585	Sorozatszám
+3586	Alkalmazás verzió
+3587	Bejegyzett
+3588	Bejegyzett
+3589	Ellenőrizze az eredményt
+3590	Ellenőrizze az eredményt
+3591	Ellenőrizze az eszközön
+3592	Ellenőrizze az eszközön
+3593	Elutasítva
+3594	Várakozás a csatlakozásra
+3595	Várakozás a csatlakozásra
+3596	Befejezve
+3597	Befejezve
+3598	Függőben levő
+3599	Függőben levő
+3600	Próbálja újra ugyanazt a dokumentumot
+3601	Próbálja újra ugyanazt a dokumentumot
+3602	Még nincsenek fiskális dokumentumok.
+3603	Még nincsenek fiskális dokumentumok.
+3604	Az E-kassa beállításai elmentve.
+3605	Az E-kassa beállításai elmentve.
+3606	Csatlakozva. Az automatikus regisztrációt fent tudja engedélyezni.
+3607	Csatlakozva. Az automatikus regisztrációt fent tudja engedélyezni.
+3608	Váltás: 
+3609	Váltás: 
+3610	zárt
+3611	Ez futni fog az e-kassa eszközön. Megerősíteni?
+3612	Ez futni fog az e-kassa eszközön. Megerősíteni?
+3613	Az e-kassa művelet befejeződött.
+3614	Az e-kassa művelet befejeződött.
+3615	Adja meg az összeget 0,00-ban.
+3616	Adja meg az összeget 0,00-ban.
+3617	Shift állapot
+3618	Shift állapot
+3619	Nyitott műszak
+3620	Nyitott műszak
+3621	X jelentés
+3622	Z jelentés · műszak bezárása
+3623	Z jelentés · műszak bezárása
+3624	Az utolsó nyugta másolása
+3625	Az utolsó nyugta másolása
+3626	Vezérlő szalag
+3627	Vezérlő szalag
+3628	Ellenőrizze a nyomtatót
+3629	Ellenőrizze a nyomtatót
+3630	Nyissa ki a pénztárfiókot
+3631	Nyissa ki a pénztárfiókot
+3632	Az automatikus regisztráció le van tiltva.
+3633	Az automatikus regisztráció le van tiltva.
+3634	Néhány dokumentum függőben van. Tekintse át a hibáikat alább.
+3635	Néhány dokumentum függőben van. Tekintse át a hibáikat alább.
+3636	Függőben lévő dokumentumok ellenőrizve.
+3637	Függőben lévő dokumentumok ellenőrizve.
+3638	Válasszon dátumtartományt.
+3639	Válasszon dátumtartományt.
+3640	Az új nyugták automatikusan regisztrálásra kerülnek.
+3641	Az új nyugták automatikusan regisztrálásra kerülnek.
+3642	Először ellenőrizze a kapcsolatot és az adótípust.
+3643	Először ellenőrizze a kapcsolatot és az adótípust.
+3644	E-kassa: nyilvántartott fiskális nyugta.
+3645	E-kassa: nyilvántartott fiskális nyugta.
+3646	Helyszínek
+3647	A fiókok kezelése ugyanazon tulajdonosi fiók alatt az interneten keresztül.
+3648	A fiókok kezelése ugyanazon tulajdonosi fiók alatt az interneten keresztül.
+3649	Nyitott ág
+3650	Nyitott ág
+3651	Online
+3652	Online
+3653	Offline – utolsó információ
+3654	Offline – utolsó információ
+3655	Ezt az ig
+3656	Ezt az ig
+3657	Frissítse az ág POS-t
+3658	Frissítse az ág POS-t
+3659	Vissza az ágakhoz
+3660	Vissza az ágakhoz
+3661	A kiválasztott ág kezelése. A változások erre az ágra vonatkoznak.
+3662	A kiválasztott ág kezelése. A változások erre az ágra vonatkoznak.
+3663	Jelentés frissítése
+3664	Jelentés frissítése
+3665	Eladás visszatérítés után
+3666	Eladás visszatérítés után
+3667	Értékesítés − kiadások
+3668	Értékesítés − kiadások
+3669	Az áruk költségét nem vonják le; ez nem tiszta nyereség.
+3670	Az áruk költségét nem vonják le; ez nem tiszta nyereség.
+3671	Még nincsenek ágak. Kapcsolja össze a másik POS-t ugyanahhoz a tulajdonosi fiókhoz.
+3672	Még nincsenek ágak. Kapcsolja össze a másik POS-t ugyanahhoz a tulajdonosi fiókhoz.
+3673	Művelet folyamatban…
+3674	Művelet folyamatban…
+3675	Várja meg, amíg az aktuális művelet befejeződik.
+3676	Várja meg, amíg az aktuális művelet befejeződik.
+3677	Utolsó csatlakozás: 
+3678	Utolsó csatlakozás: 
+3679	Az ág POS-nak nyitva kell lennie, és csatlakoznia kell az internethez.
+3680	Az ág POS-nak nyitva kell lennie, és csatlakoznia kell az internethez.
+3681	Új ág
+3682	Új ág
+3683	Hely hozzárendelése
+3684	Hely hozzárendelése
+3685	Leválasztás a helyről
+3686	Leválasztás a helyről
+3687	Átnevezés ig
+3688	Átnevezés ig
+3689	A pénztár még nincs bezárva
+3690	pénztárak
+3691	pénztárak
+3692	Nincs hely hozzárendelve
+3693	Nincs hely hozzárendelve
+3694	A hely el lesz rejtve. Az üzleti történet megőrződik. Először helyezze át a kasszát egy másik helyre.
+3695	A hely el lesz rejtve. Az üzleti történet megőrződik. Először helyezze át a kasszát egy másik helyre.
+3696	A kasszát leválasztják. Alkalmazását, licencét és értékesítési előzményeit megőrzik.
+3697	A kasszát leválasztják. Alkalmazását, licencét és értékesítési előzményeit megőrzik.
+3698	Válasszon ugyanazt a fióknevet az egy helyen lévő kasszákhoz. A meglévő készletet nem számítják újra; ellenőrizni a mennyiségeket.
+3699	Válasszon ugyanazt a fióknevet az egy helyen lévő kasszákhoz. A meglévő készletet nem számítják újra; ellenőrizni a mennyiségeket.
+3700	Melyik helyen dolgozol?
+3701	Melyik helyen dolgozol?
+3702	Erősítse meg tartózkodási helyét ehhez a bejelentkezéshez. Csak a Helyek alkalmazásban hozhat létre helyeket.
+3703	Erősítse meg tartózkodási helyét ehhez a bejelentkezéshez. Csak a Helyek alkalmazásban hozhat létre helyeket.
+3704	Folytatás
+3705	Folytatás
+3706	Nyitott ágak
+3707	Nyitott ágak
+3708	Helyek betöltése…
+3709	Helyek betöltése…
+3710	Még nincs hely. A menedzsernek létre kell hoznia egy helyet a Helyszínekben, és hozzá kell rendelnie ehhez a pénztárhoz.
+3711	Még nincs hely. A menedzsernek létre kell hoznia egy helyet a Helyszínekben, és hozzá kell rendelnie ehhez a pénztárhoz.
+3712	A helyek nem érhetők el. A meglévő helyi hozzárendelés változatlan marad.
+3713	A helyek nem érhetők el. A meglévő helyi hozzárendelés változatlan marad.
+3714	Folytassa helyben
+3715	Folytassa helyben
+3716	A helyváltoztatás nem mozgatja a régi készletet. Ellenőrizze a kiválasztott nevet.
+3717	A helyváltoztatás nem mozgatja a régi készletet. Ellenőrizze a kiválasztott nevet.
+3718	Áruoldalak
+3719	Első oldal
+3720	Előző
+3721	Következő
+3722	Utolsó oldal
+3723	Áruoldalak
+3724	Első oldal
+3725	Előző
+3726	Következő
+3727	Utolsó oldal
+3728	A QR-fizetést nem sikerült ellenőrizni.
+3729	A vendég az asztali QR-kóddal fizet
+3730	Amíg a QR-fizetés nyitva van, a számla nem módosítható. Állítsa le, ha a vendég nem fizet.
+3731	QR-rel fizetve
+3732	A QR-menünek közzétettnek kell lennie: a vendég beolvassa az asztalon lévő QR-kódot, és megérinti a «Hesabı ödə» gombot. Teszteléshez nyisson egy 1 ₼-os számlát egy asztalnál, és fizesse ki saját maga.
+3733	Hány darabot sztornózzunk?
+3734	db sztornózva lesz
+3735	Konyhára küldve
+3736	Az asztalon marad
+3737	A konyhában sztornóbizonylat nyomtatódik: a konyha nem készíti el ezt a tételt.
+3738	Túl sokáig tartott
+3739	Elfogyott
+3740	Hang be
+3741	Hang ki
+3742	A nyomtató sípol, amikor blokkot nyomtat. A nyomtatónak saját hangjelzővel kell rendelkeznie.
+3743	Nincs új tétel a konyhára
+3744	Átnevezés
+3745	Feltét neve
+3746	Csoport neve
+3747	Új rendelés a pincértől
+3748	Fogadja el a kasszán, és küldje a konyhára
+3749	Asztal megnyitása
+3750	Kapott összeg sablon (₼)
+3751	Kapott összeg sablonok
+3752	Tartsa lenyomva a törléshez
+3753	sablon törölve
+3754	Sablon hozzáadása

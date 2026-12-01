@@ -1,0 +1,587 @@
+600	Se muestran los primeros 5.000 movimientos. Elija un periodo más corto.
+601	La foto se muestra en {count} productos
+602	Margen lateral (px)
+603	Iniciar sesión
+604	Cerrar sesión
+605	Cerrar sesión de la cuenta
+606	¿Cerrar sesión de esta cuenta? El próximo inicio abre los datos propios de esa cuenta.
+607	Sesión iniciada
+608	Simular tiempo de espera
+609	Tamaño, zoom, idioma y animación
+610	Agotado
+611	Dividir
+612	Dividir a partes iguales
+613	Dividir la cuenta
+614	Personal
+615	Empleado añadido
+616	Acceso del personal
+617	Personal, mesas y reparto
+618	Iniciar un pedido nuevo
+619	Empiece su turno con acceso seguro
+620	Estado
+621	Estado cambiado
+622	Subtítulo
+623	Subtotal
+624	Supervisor
+625	Pago a proveedor
+626	Soporte
+627	Intercambiar
+628	Intercambiar mesas
+629	Cambiar de cuenta
+630	Cambiar de empleado
+631	Sincronizar
+632	Sistema
+633	Mesa
+634	Gestión de mesas
+635	Nombre de la mesa
+636	El nombre de la mesa es obligatorio
+637	Posición de la mesa
+638	Posición de la mesa guardada
+639	Estado de la mesa
+640	Estados de las mesas
+641	Traslado de mesa
+642	Mesa {label}
+643	Mesas
+644	Toque una mesa y elija qué hacer.
+645	Toque una celda vacía o mueva una celda con las flechas.
+646	Destino
+647	Texto de destino
+648	NIF
+649	Entregado
+650	El importe entregado es menor que el pago
+651	Terminal
+652	Terminal…
+653	Mensaje de prueba enviado → {phone}
+654	Impresión de prueba
+655	Falló la impresión de prueba: {error}
+656	La impresión de prueba va al dispositivo elegido — debe salir una página de prueba completa
+657	No se pudo enviar el ticket de prueba. Compruebe la conexión y pruebe la siguiente impresora.
+658	Ticket de prueba impreso: {target}
+659	Texto
+660	Escriba «X HESABAT», «MASALAR» o «SATIŞ» desde su teléfono y el bot responde. «KÖMƏK» lista todos los comandos.
+661	El núcleo del TPV está ocupado — esperando un trabajo de impresión, espere
+662	El QR se renueva cada 20 segundos — mantenga esto abierto
+663	El importe supera el saldo actual.
+664	El importe es superior al saldo actual.
+665	La aplicación se reiniciará durante la instalación.
+666	Falta el archivo de copia de seguridad
+667	El depósito se suma al total. Por ejemplo, 34 + 6 = 40 AZN.
+668	El archivo copiado al USB no está cifrado — guarde la memoria en lugar seguro. La base actual se aparta antes de cargar.
+669	El nombre y los datos de contacto impresos arriba en cada ticket.
+670	La impresora no está conectada. El ticket queda en cola y se imprime cuando vuelva.
+671	La opción más segura: pregunta al propio terminal qué pasó
+672	La sesión está en el servidor, así que las alertas de informes siguen con la caja apagada.
+673	El texto de destino no puede estar vacío
+674	El terminal sigue sin responder — inténtelo más tarde
+675	No hay otra cuenta activa. Cree una cuenta en Cuentas de caja. Su saldo se conserva.
+676	Este número de WhatsApp está vinculado a otro restaurante. Cada restaurante necesita su propio número — si no, ambos bots responden al mismo mensaje.
+677	Esta acción requiere el PIN de un encargado
+678	Esto cierra la jornada e imprime el informe Z. ¿Continuar?
+679	Esta versión antigua del TPV omite las ventas. Actualícela para ver todos los movimientos.
+680	Esta sección no se pudo abrir
+681	Caja en el servidor
+682	Hora
+683	Tiempo restante
+684	Propina
+685	Propinas
+686	Hasta
+687	A pagar
+688	Hoy entradas / salidas
+689	Ventas de hoy
+690	Productos más vendidos
+691	Total
+692	Total cobrado con tarjeta
+693	Total cobrado
+694	Total de ventas
+695	Total cobrado por ventas
+696	Los totales cubren todos los movimientos del periodo. La búsqueda solo filtra la lista.
+697	Comercio
+698	Transferencia
+699	Transferir todo
+700	Transferencia entre cuentas
+701	Transferencia no disponible
+702	Transfiriendo…
+703	Las transferencias usan el saldo actual. Lo cobrado por ventas no es fondo restante ni beneficio.
+704	Prueba vencida — introduzca una clave de activación
+705	Periodo de prueba: ilimitado / sin fecha de fin
+706	Periodo de prueba: {plan} — hasta {until} (quedan {days} días)
+707	Pruebe otro término de búsqueda.
+708	Reintentar
+709	Pruebe: recetas, impresoras…
+710	Desactivarlo mantiene el vínculo pero detiene los mensajes
+711	Tipo
+712	Escriba primero RESET
+713	Escriba RESET para confirmar
+714	Escriba su nombre
+715	Normalmente 58 u 80; introduzca los mm que necesite
+716	Escala de la interfaz
+717	Desconocido
+718	Desvincular WhatsApp
+719	Quedan pagos sin resolver
+720	Hasta 10 números adicionales
+721	Actualización disponible: {version}
+722	Controles de actualización
+723	Actualización descargada — pulse para instalar
+724	Error de actualización
+725	Actualización lista: {version}
+726	Actualizaciones
+727	Las actualizaciones funcionan en la aplicación instalada.
+728	Actualizaciones, WhatsApp, registros
+729	Uso
+730	Use 75–85 % en pantallas pequeñas para que todo quepa
+731	IVA
+732	Válido
+733	Variables: {admin} · {title} · {body}
+734	Verificación
+735	Verificando acceso…
+736	Impresora virtual — no imprime papel
+737	Anular
+738	Camarero
+739	Camarero eliminado
+740	En espera
+741	Esperando el QR…
+742	Bienvenido
+743	¿Qué está pasando?
+744	WhatsApp
+745	Bot de alertas de WhatsApp
+746	Bot de WhatsApp
+747	WhatsApp ya está vinculado
+748	WhatsApp vinculado — el bot está activo
+749	Sesión de WhatsApp
+750	Ajustes de WhatsApp guardados
+751	WhatsApp desvinculado
+752	Qué comandos están permitidos
+753	¿A qué mesa pasan los artículos de {label}?
+754	¿A qué mesa va la cuenta de {label}? Elegir una mesa ocupada intercambia ambas cuentas.
+755	¿Con qué mesa se une el pedido de {label}?
+756	Todo el día
+757	Ancho
+758	Ancho (px)
+759	Informe X
+760	Informe X creado y enviado a la impresora
+761	Resultado del informe X
+762	Sí
+763	Sí, restaurar
+764	Usted
+765	Está actualizado
+766	También puede usar las teclas numéricas
+767	Cierre Z
+768	personal activo
+769	parece desconectado
+770	columnas
+771	conectando…
+772	conexión perdida
+773	puntos
+774	p. ej. sin hierbas, más mayonesa
+775	p. ej. escriba 280 en lugar de 287 — el descuento se calcula solo
+776	en buen estado
+777	vinculado — bot activo
+778	número principal
+779	movimientos de dinero
+780	nunca
+781	nunca registrado
+782	sin configurar — los comandos del bot no funcionan
+783	no vinculado
+784	ahora
+785	pagado
+786	possistem
+787	el servidor no informó — actualice la API de control
+788	mesas
+789	sin guardar
+790	esperando escaneo
+791	{count} dispositivo(s) encontrado(s)
+792	{days} d {hours} h
+793	{from} → {to}
+794	{from} ⇄ {to}
+795	Se perderán {orders} pedidos · {payments} pagos · {days} jornadas
+796	‹ Gestión
+797	Cliente:
+798	(este ordenador)
+799	(todos los locales)
+800	(todo:
+801	(empleado)
+802	(anulado)
+803	(precio del local)
+804	(sin confirmar)
+805	No contado
+806	Los artículos no contados no se modifican.
+807	Puede volver a intentarlo.
+808	introduzca un número en este rango
+809	código de barras no encontrado
+810	cargar a su deuda y cerrar
+811	cargado a su deuda
+812	devolvió una respuesta no válida. Actualice el TPV.
+813	días
+814	días
+815	días restantes
+816	no tiene permiso.
+817	no tiene permiso. Pregunte al encargado.
+818	dentro de
+819	empleado
+820	se vuelve a sacar de la caja.
+821	registrado como deuda del repartidor
+822	se registra como deuda del repartidor; cóbrelo por la tarde en Reparto.
+823	artículos (a precio de compra)
+824	artículos (valor faltante)
+825	artículos contados
+826	artículos cargados
+827	se copiaron los datos del artículo. Edite y guarde — se creará un artículo nuevo. Dos artículos no pueden compartir código de barras.
+828	plato del menú ·
+829	producto
+830	productos movidos
+831	productos no movidos
+832	productos eliminados
+833	productos — ¿eliminar?
+834	productos no se añadieron.
+835	el lote caduca en 3 días (
+836	el lote está en control de calidad
+837	raciones
+838	impresora y trabajos de impresión guardados
+839	impresora guardada
+840	factura
+841	horas restantes
+842	venta
+843	seleccionado ·
+844	pedido ·
+845	no eliminado
+846	— ¿eliminar? Los artículos vuelven al stock y el importe se carga de nuevo a la deuda.
+847	— ¿eliminar? Los artículos salen del stock y el importe se quita de la deuda con el proveedor.
+848	proveedor
+849	se añade a la deuda con el proveedor.
+850	impresora
+851	actualizado
+852	· Ya está aquí
+853	· Receta lista
+854	· la cuenta supera el depósito, no se añade nada
+855	· opcional
+856	· devuelto
+857	· recibido
+858	· pedido
+859	· cargado
+860	· Elija un tamaño
+861	· tamaño (cm)
+862	· como máximo
+863	pago ·
+864	producto eliminado
+865	productos — ¿eliminar?
+866	no se pudieron mover los productos
+867	productos movidos
+868	uds.
+869	uds. (sin coste)
+870	— efectivo de hoy
+871	— corrección
+872	— productos preparados
+873	— falta stock para los platos vendidos; registre una entrada.
+874	— corregir la fecha de caducidad
+875	— mover
+876	— pago
+877	— elija un tamaño
+878	✓ confirmado
+879	) — retirado de uso
+888	+ Añadir producto preparado
+889	+ Añadir impresora
+890	+ Fila
+891	+ Nueva compra
+894	Entre 1 y
+895	1. Elija los ingredientes
+896	2. Cantidad por ración
+897	Caduca en 3 días
+898	Gestionar modelos 3D en el sitio web
+899	: cantidad no válida
+900	: introduzca un precio válido
+901	: como máximo
+903	El PIN está bloqueado hasta que haya una suscripción o un uso gratuito concedido por el administrador.
+904	No se recibió respuesta de la suscripción; no adivino la fecha de vencimiento.
+905	No se pudieron abrir los datos de la suscripción. Revíselos en la página Cuenta y pago.
+906	No se recibió la confirmación de la suscripción. Compruebe internet y reintente.
+907	El acceso con PIN está bloqueado hasta que haya una suscripción o un uso gratuito concedido por el administrador.
+908	Nombre (p. ej. Tomate)
+909	Nombre / motivo
+910	Nombre o código de barras
+911	Nombre o teléfono
+912	Buscar por nombre, código de barras o SKU…
+913	El administrador debe añadir TPV Restaurante a su cuenta. Pagar otro TPV no desbloquea TPV Restaurante.
+914	Permiso del administrador
+915	Escriba el nombre
+916	Estado de activación y licencia
+917	Máscara de subred
+918	No se creó la subcategoría
+919	Nombre de la subcategoría
+920	Escriba el nombre de la subcategoría.
+921	Máscara de subred
+922	Compras
+923	Importe recibido (₼)
+924	Fallido
+925	Compra
+926	Compra (a crédito)
+927	Compra (₼)
+928	Valor de compra
+929	Pagar una factura de compra
+930	Volumen de compras
+931	Facturas de compra
+932	Facturas de compra y devoluciones, por local. Las deudas están en Socios.
+933	Facturas de compra, devoluciones, almacenes de locales
+934	Factura de compra recibida
+935	No se creó la factura de compra.
+936	Eliminar facturas y devoluciones de compra
+937	Editar facturas y devoluciones de compra
+938	Precio de compra (coste, ₼)
+939	Precio de compra (₼)
+940	Prepare pedidos de compra y reciba la mercancía.
+941	Los precios de compra y venta deben ser números válidos
+942	Compra creada
+943	Compra:
+944	Editar compra
+945	Compras
+946	Eliminar compra
+948	Categorías y subcategorías
+949	Artículo de stock
+950	Saldo de stock
+951	Elija un almacén.
+952	Lista de stock
+953	Cambiar línea de stock
+954	Stock e inventario
+955	Fichas de stock e ingredientes
+956	Crear y editar stock e ingredientes
+957	Ingrediente de stock
+958	Cargar al stock
+959	Cargado al stock
+960	Precio del lote más antiguo aún en stock
+961	Traslado entre almacenes
+962	Almacenero
+963	No se pudo leer el valor del stock.
+964	Cobertura del almacén
+966	Para desechar (caducado)
+967	Ver el registro de auditoría
+968	Sugerencias automáticas (
+969	Buscar: código de barras / nombre / precio / PLU
+970	Buscar: artículo / lote / proveedor
+971	Buscar: n.º de factura / proveedor / nota
+972	Buscar: motivo / nota / caja
+973	Buscar: motivo / nota / n.º
+974	Buscar
+975	Salario mensual (₼)
+976	Salario mensual
+977	Salario mensual (₼)
+978	Los TPV del mismo negocio comparten datos automáticamente en línea. La última actualización se muestra en cada sucursal.
+979	Azerbaiyán
+980	La dirección cambia cada vez que cambian las claves; introduzca la nueva en el panel de Epoint.
+981	Descripción
+982	Abierto
+983	Abriendo…
+984	Abriendo…
+985	Abrir
+986	Clave pública
+987	La clave pública es la letra «i» seguida de números (p. ej. i000000001). Cópiela tal cual del panel de Epoint.
+988	Cuenta abierta
+989	Inventario abierto
+990	Descripción
+991	No se encontró ninguna impresora de red (LAN).
+992	Buscar Xprinter en la red
+993	Abajo
+994	Copia de seguridad y restauración
+995	Ganar y gastar puntos
+996	Tarjeta por terminal bancario
+997	Esperando en el banco:
+998	Escanee un código de barras o escriba el nombre, Intro
+999	Actualizar artículos con código de barras (nombre, precio, categoría)
+1000	El ancho de impresión debe coincidir con la especificación física de la impresora.
+1001	Descargar tarjetas para imprimir
+1002	Método de impresión
+1003	La base de datos y las imágenes se están copiando de forma segura…
+1004	Regateo
+1005	Cerrado
+1006	El efectivo cobrado en el ordenador vinculado entra en esta caja. Inicie sesión en el otro ordenador y actualice la lista. Hay que asignar una caja antes de vender.
+1007	Cantidad, precio, descuento, camarero y socio de una venta cerrada
+1008	Eliminar una venta cerrada — se devuelven dinero, deuda y stock
+1009	Comprobación de conexión y dispositivos
+1010	Sin conexión.
+1011	Cerrado
+1012	Cerrado por
+1013	Quién cerró (cajero)
+1014	Cerrado
+1015	Iniciar
+1016	Encabezado y datos del restaurante
+1017	Elegir otro archivo
+1018	Cerrar el pedido de otro
+1019	Imprimir el documento
+1020	Adaptar a la red del ordenador
+1021	Se encontraron varios artículos — elija de la lista
+1022	Uno más
+1023	Uno menos
+1024	Elija productos de la misma categoría para combinar
+1025	Sin stock / negativo
+1026	Menú del día
+1027	Debemos
+1028	Nos debe
+1029	Puntos de bonificación
+1030	Deuda cobrada
+1031	Deuda pagada
+1032	Registrar deudas y aceptar pagos de deudas
+1033	Cargado a la deuda:
+1034	Se quitará de la deuda
+1035	Precio del tamaño
+1036	Opciones de tamaño
+1037	Vacío: sin media ración
+1038	No hay confirmación de que se abriera en el navegador.
+1039	Este TPV no está asignado a la cuenta
+1040	Este TPV no está asignado a la cuenta
+1041	Este núcleo de TPV no admite edición protegida. Actualice la aplicación.
+1042	Ya existe un artículo con este nombre. No se creó una ficha nueva.
+1043	Ya existe un plato con este nombre en el menú. No se creó una ficha nueva.
+1044	Ya existe una sala con este nombre.
+1045	Ningún artículo coincide con esta búsqueda
+1046	Ningún producto coincide con esta búsqueda
+1047	Compras de este mes
+1048	Este código de barras ya pertenece a otro producto
+1049	¿Qué tickets debe imprimir este dispositivo? Puede elegir más de un trabajo.
+1050	En este periodo
+1051	No hay compras en este periodo
+1052	No hay inventarios en este periodo
+1053	No hay pérdidas en este periodo
+1054	No hay devoluciones en este periodo
+1055	No hay beneficio en este periodo
+1056	No hay ventas en este periodo
+1057	No hay gastos en este periodo
+1058	No hay repartos en este periodo
+1059	Esta vez (
+1060	Almacén de esta sucursal
+1061	No hay artículos con este filtro
+1062	Hoy
+1063	Caduca hoy
+1064	Total de ventas de hoy
+1065	Tarjeta hoy
+1066	Efectivo hoy
+1067	Esta cuenta no tiene permiso de copia de seguridad.
+1068	TPV Restaurante no está asignado a esta cuenta.
+1069	TPV Restaurante no está asignado a esta cuenta.
+1070	Cambiar el precio en esta cuenta
+1071	La copia completa en la nube está desactivada para esta cuenta.
+1072	Cambiar el precio en esta cuenta
+1073	Esta semana
+1074	Esta caja no tiene módulo de pago QR.
+1075	Este ordenador
+1076	Este ordenador es una caja adicional. La caja principal hace la copia en la nube.
+1077	Restaurar en este ordenador
+1078	Este es el enlace del ejemplo de configuración. Introduzca su propio enlace.
+1079	Siempre este proveedor para este artículo
+1080	Retirar este producto de la venta
+1081	No se pudo leer el stock de este producto. No lo trate como cero.
+1082	Esta copia ya no está en el servidor. Actualice la lista.
+1083	Platos que imprime esta impresora
+1084	No queda nada por devolver de esta factura
+1085	Este es el enlace del ejemplo de configuración. Introduzca su propio enlace.
+1086	Esta venta no tiene pago que reembolsar — edítela si hace falta
+1087	No hay lotes para esta selección
+1088	No hay socios para esta selección
+1089	No hay compras con este estado
+1090	Esta pregunta requiere una versión más nueva de TPV Restaurante.
+1091	Ningún plato coincide con este filtro
+1092	Platos que imprime esta impresora
+1093	No reemplacé el escandallo existente de este plato. Revíselo en Escandallo.
+1094	Ya existe una mesa con el mismo nombre en esta sala. No se creó una segunda copia.
+1095	Existe una mesa con el mismo nombre en esta sala.
+1096	Para esta acción
+1097	Vuelva a abrir NEWEST para esta acción.
+1098	La copia en la nube aún no se ha comprobado.
+1099	La caja debe estar activada para la copia en la nube.
+1100	Restaurar desde la nube
+1101	No tiene permiso para esto
+1102	Asignación
+1103	Se comprobaron todos los dispositivos. Si la impresora está en la red, escriba su dirección.
+1104	Todas las categorías
+1105	Todos los camareros
+1106	Todos los platos — cocina principal
+1107	Sí — este
+1108	Restauración, confirmación por PIN y nota.
+1109	El periodo actual ya está pagado. No se abrió un segundo pago.
+1110	Preparando la respuesta.
+1111	Estado del dispositivo y la conexión
+1112	Total de compras
+1113	Total de compras (₼)
+1114	Total de pérdidas
+1115	Beneficio total
+1116	Total de ventas
+1117	Total de ventas (₼)
+1118	Total:
+1119	Elija una imagen más simple y pequeña.
+1120	Pague para continuar
+1121	Asistencia
+1122	Transporte
+1123	Puerta de enlace predeterminada
+1124	Depósito recibido. La mesa sigue abierta.
+1125	Depósito cambiado
+1126	Cambiar depósito
+1127	Registrar el depósito
+1128	Compruebe el importe del depósito y el número RRN en el comprobante bancario.
+1129	No se pudo abrir el soporte
+1130	Registrar otros ingresos
+1131	Use la búsqueda para encontrar otros artículos.
+1132	Nota: es una impresora virtual, no imprime papel — solo escribe en un archivo
+1133	Registrar otros ingresos
+1134	No se pudo abrir el archivo.
+1135	Directamente
+1136	Beneficio del periodo:
+1137	Periodo:
+1138	Ayer
+1139	Editar:
+1140	Introduzca un importe válido
+1141	Corrección:
+1142	Exportar
+1143	No se pudo abrir el soporte
+1144	Escribir a soporte
+1145	El tipo de cambio no es válido.
+1146	Compruebe el resultado en Gestión de mesas.
+1147	El cambio no coincide con el plan mostrado. Vuelva a crear el plan.
+1148	Valor
+1149	Valor (₼)
+1150	Por valor
+1151	Copias de seguridad y restauración
+1152	Reglas de descuento
+1153	Definir reglas de descuento
+1154	Descuentos
+1155	Desde el panel de Epoint
+1156	Elija la Xprinter de la red Ethernet por su dirección MAC. La configuración de red del ordenador no cambia.
+1157	No se encontró ninguna hoja en el archivo Excel
+1158	Exportar a Excel o PDF
+1159	Importar artículos desde Excel
+1160	Compruebe el stock real
+1161	Total de la factura
+1162	Introduzca el número de factura
+1163	Precio de factura
+1164	Factura guardada
+1165	Factura confirmada — la deuda se calcula al precio de factura
+1166	El archivo no se abrió.
+1167	No se pudo leer el archivo
+1168	Archivo guardado:
+1169	El archivo no se guardó
+1170	Elegir un archivo
+1171	Archivo cargado:
+1172	No hay código de barras ni cantidad en el archivo
+1173	El archivo no tiene filas
+1174	Inventario desde archivo
+1175	Actualice TPV Restaurante para abrir el archivo.
+1176	Guardar el archivo
+1177	Sucursales — cada una con sus cajas, saldo y ventas de hoy.
+1178	Cambiar entre sucursales
+1179	Almacenes y cajas de sucursales
+1180	Stock de sucursales
+1181	Gestionar la sucursal a distancia
+1182	Motivo del cambio de precio
+1183	Introduzca un precio válido
+1184	Ajustes del ticket guardados
+1185	Diseño del ticket
+1186	Logotipo del ticket
+1187	Vista previa del ticket
+1188	Diferencia
+1189	Diferencia (+/-)
+1190	Diferencia (a precio de compra)
+1191	Diferencia (₼)
+1192	Diferencia a precio de compra (₼)
+1193	Diferencia a precio de venta (₼)
+1194	Diferente
+1195	Retraso
+1196	Cuenta de acceso y rol
+1197	Aduana
+1198	Caja emisora
+1199	No se eligió ninguna tarea
