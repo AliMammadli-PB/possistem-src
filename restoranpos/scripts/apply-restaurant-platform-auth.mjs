@@ -15,7 +15,12 @@ if(!main.includes('/* POS_PLATFORM_AUTH_199 */')){
 main=fs.readFileSync(path.join(root,'index.js'),'utf8');
 const begin=main.indexOf('/* POS_PLATFORM_AUTH_199 */');
 if(begin<0)throw Error('Platform runtime missing');
-main=main.slice(0,begin)+fs.readFileSync(path.join(root,'auth/platform-runtime.txt'),'utf8').trimStart();fs.writeFileSync(path.join(root,'index.js'),main);
+// Replace only this block: cutting the file at `begin` also dropped the blocks later patches append after it,
+// so they were appended again on every build and their inline edits piled up.
+const END='/* END_POS_PLATFORM_AUTH_199 */';
+const block=fs.readFileSync(path.join(root,'auth/platform-runtime.txt'),'utf8').trimStart().trimEnd()+'\n'+END+'\n';
+const stop=main.indexOf(END,begin);
+main=main.slice(0,begin)+block+(stop<0?'':main.slice(stop+END.length).replace(/^\n/,''));fs.writeFileSync(path.join(root,'index.js'),main);
 const preload=path.join(root,'out/preload/index.js');let p=fs.readFileSync(preload,'utf8');
 if(!p.includes('adminPrefix:')){p=once(p,'auth: {','auth: {adminPrefix:(digits)=>call("auth.adminPrefix",{digits}),');fs.writeFileSync(preload,p);}
 // Helpers are copied on every assembly, including an already-patched bundle.

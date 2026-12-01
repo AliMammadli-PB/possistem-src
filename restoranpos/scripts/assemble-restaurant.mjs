@@ -276,7 +276,24 @@ function buildOut() {
   log('out/ ready (main, preload, renderer)');
 }
 
+// Patches that remove and re-add their marked block leave a newline behind each time, and older builds repeated
+// a few inline dispatcher/policy entries. Fold both so assembling the committed output changes nothing (CI checks).
+function normalizePatched() {
+  const fold = {
+    'index.js': (s) => s
+      .replace(/((?:case"[\w.]+":return [\w$]+\(t\);)+?)\1+/g, '$1')
+      .replace(/((?:"[\w.]+":\{auth:![01],perm:(?:null|"[^"]*"),timeout:[\w.]+,idempotent:![01]\},)+?)\1+/g, '$1'),
+    'index-DAmHwBc4.js': (s) => s.replace(/\n{3,}(?=\/\*|function )/g, '\n\n'),
+    'possistem-system.css': (s) => s.replace(/\n{3,}(?=\/\*)/g, '\n\n'),
+  };
+  for (const [file, f] of Object.entries(fold)) {
+    const p = path.join(ROOT, file), s = fs.readFileSync(p, 'utf8'), t = f(s);
+    if (t !== s) fs.writeFileSync(p, t);
+  }
+}
+
 applyPatches();
+normalizePatched();
 stageRenderer();
 buildOut();
 {const cloud=spawnSync(process.execPath,[path.join(ROOT,"cloud-branches/build.mjs"),path.join(OUT,"renderer/cloud-branches")],{cwd:ROOT,stdio:"inherit"});if(cloud.status!==0)process.exit(1);}
