@@ -5,9 +5,12 @@ import {patchWaste1547} from '../market-ops/waste1547.mjs';
 import {patchMarketWorkflows} from '../market-ops/workflows.mjs';
 import {patchMarket1535} from '../market-ops/workflows1535.mjs';
 import {patchMarket1536} from '../market-ops/workflows1536.mjs';
+import {patchMarketGoodsWorkspace} from '../market-ops/goods-workspace.mjs';
+import {patchReceivingEntry} from '../market-ops/receiving-entry.mjs';
 import {patchDocumentRights} from '../market-ops/document-rights.mjs';
 import {patchRegisterLinking} from '../market-ops/register-linking.mjs';
 import {patchWarehousePerformanceI18n as patchWarehousePerformance} from './i18n-patch-compat.mjs';
+import {patchMarketStockWorkspace} from '../market-ops/warehouse-performance.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');const out=path.resolve(process.argv[2]);
 fs.mkdirSync(out,{recursive:true});for(const file of ['hub.html','hub.css','hub.js','selection.html','selection.js','presence.js'])fs.copyFileSync(path.join(root,'cloud-branches',file),path.join(out,file));
@@ -47,5 +50,9 @@ for(const file of fs.readdirSync(path.join(marketRemote,'assets')).filter(f=>/^i
  if(salesStart<0||salesEnd<0)throw Error('Remote Market sales component missing');
  const sales=patched.slice(salesStart,salesEnd).replaceAll('"Bütün ofisiantlar"','psMarketWords("Bütün istifadəçilər","Все пользователи","All users")').replaceAll('"Axtar: № / masa / partnyor"','psMarketWords("Qaimə, müştəri və ya istifadəçi axtar…","Документ, клиент или пользователь…","Search document, customer or user…")');
  patched=patched.slice(0,salesStart)+sales+patched.slice(salesEnd)+'\n// POS_MARKET_BRANCH_LAYOUT_1537\n';
- fs.writeFileSync(path.join(marketRemote,'assets',file),patchRetainedBranchPages(patched));
+ fs.writeFileSync(path.join(marketRemote,'assets',file),patchRetainedBranchPages(patchMarketGoodsWorkspace(patchMarketStockWorkspace(patchReceivingEntry(patched)))));
 }
+
+fs.copyFileSync(path.join(root,'market-ops','market-workspace.css'),path.join(marketRemote,'market-workspace.css'));
+const marketIndex = path.join(marketRemote,'index.html');
+fs.writeFileSync(marketIndex,fs.readFileSync(marketIndex,'utf8').replace('</head>','<link rel="stylesheet" href="./market-workspace.css"></head>'));

@@ -35,5 +35,13 @@ function observeServerTime(header){
 const lastSeen=()=>seen;
 function paid(activation,at=now()){return activation?.mode==='active'&&Number(activation.validUntil)>at;}
 function canInvoke(activation,method,payload){return paid(activation)||readOnly(method,payload);}
+// The embedded workspace shares the remote catalogue of read operations.
+const opsMethods = require('./cloud-branches-methods.json');
+const opsRead = new Set(['__session', 'settings.getAll', 'permissions.list', 'print.printers', 'print.detect', 'print.previewTest', 'print.enqueue']);
+function canInvokeOps(activation, method, payload) {
+ if (paid(activation)) return true;
+ if (method === 'business.call') return payload?.action === 'market.customer.history' || readOnly(method, payload);
+ return opsRead.has(method) || opsMethods[method] === 'r';
+}
 function paymentUrl(value){const url=new URL(value);if(url.protocol!=='https:'||url.hostname!=='possistem.az'||url.port||!url.pathname.startsWith('/odenis/'))throw Error('Ödəniş ünvanı etibarlı deyil');return url.toString();}
-module.exports={readOnly,paid,canInvoke,paymentUrl,now,bindClock,observeServerTime,lastSeen};
+module.exports={readOnly,paid,canInvoke,canInvokeOps,paymentUrl,now,bindClock,observeServerTime,lastSeen};

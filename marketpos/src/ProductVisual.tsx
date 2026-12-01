@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react';
 
+import { retailCategoryVisual } from './retailCategoryVisual';
 import type { Product } from './types';
 
 export function normalizeProductImageUrl(url: string): string {
@@ -15,7 +16,7 @@ type ProductVisualProps = {
   image: Product['image'];
   compact?: boolean;
   alt?: string;
-  accent?: string;
+  category?: string;
   /** Wait until near viewport before setting img src (catalog grids). */
   defer?: boolean;
 };
@@ -24,7 +25,7 @@ export const ProductVisual = memo(function ProductVisual({
   image,
   compact = false,
   alt = 'Məhsul',
-  accent = '#0a4f9c',
+  category = '',
   defer = false,
 }: ProductVisualProps) {
   const hostRef = useRef<HTMLSpanElement>(null);
@@ -37,7 +38,7 @@ export const ProductVisual = memo(function ProductVisual({
   }, [url]);
 
   useEffect(() => {
-    if (!defer || compact || visible || !url) return;
+    if (!defer || compact || visible) return;
     const node = hostRef.current;
     if (!node) return;
     if (typeof IntersectionObserver === 'undefined') {
@@ -74,16 +75,7 @@ export const ProductVisual = memo(function ProductVisual({
     );
   }
 
-  const letter = alt.trim().slice(0, 1).toLocaleUpperCase('az') || 'M';
-  return (
-    <span
-      ref={hostRef}
-      className={compact ? 'product-visual placeholder compact' : 'product-visual placeholder'}
-      style={{ background: `linear-gradient(145deg, ${accent}, color-mix(in srgb, ${accent} 55%, #041428))` }}
-      role="img"
-      aria-label={alt}
-    >
-      <em>{letter}</em>
-    </span>
-  );
+  return <span ref={hostRef} className={className}>
+    {visible && <img src={'./assets/retail-categories/' + retailCategoryVisual(category + ' ' + alt)} alt="" loading="lazy" decoding="async"/>}
+  </span>;
 });

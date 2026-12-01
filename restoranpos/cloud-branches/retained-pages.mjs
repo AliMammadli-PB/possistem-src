@@ -1,4 +1,4 @@
-import ts from 'typescript';
+import { patchEmbeddedAccess } from './embedded-access.mjs';
 // Applied to both remote products only; local operation pages keep their existing lifecycle.
 export function patchRetainedBranchPages(source){
  const start=source.indexOf('function OperationsPage()'),end=source.indexOf('/* POS_ADMIN_COMPONENTS_START */',start);
@@ -53,10 +53,5 @@ function PsBranchPages({tabs,active}){
  }
  // Never remove a populated stock page (and its editor) during a background refresh.
  source=source.replace('if (loading || loadError) return jsxRuntimeExports.jsx(PsOpsLoadState','if ((loading && !levels.length) || loadError) return jsxRuntimeExports.jsx(PsOpsLoadState');
- // Remote workspaces authenticate through their parent/API. The desktop
- // payment screen must not request its local billing IPC from a browser frame.
- // No native access policy or server authorization is changed here.
- const ast=ts.createSourceFile('remote.js',source,99,true),boundary=ast.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text==='PsSubscriptionBoundary');
- if(boundary)source=source.slice(0,boundary.getStart(ast))+'function PsSubscriptionBoundary({children}){return children;}'+source.slice(boundary.end);
- return source+'\n// POS_BRANCH_RETAINED_PAGES_1538\n';
+ return patchEmbeddedAccess(source)+'\n// POS_BRANCH_RETAINED_PAGES_1538\n';
 }

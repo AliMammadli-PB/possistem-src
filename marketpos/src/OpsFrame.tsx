@@ -14,7 +14,7 @@ type OpsStatus = { host: boolean; state: string; available: boolean; startError?
  * frame and reach the warehouse core through window.marketOps (main checks
  * this user's session on every call).
  */
-export function OpsFrame({ session, notify, catalogOnly = false, initialTab = "goods", lang = "az" }: { session: SessionUser; notify: (text: string) => void; catalogOnly?: boolean; initialTab?: string; lang?: Lang }) {
+export function OpsFrame({ session, notify, catalogOnly = false, initialTab = "goods", startReceipt = false, lang = "az" }: { session: SessionUser; notify: (text: string) => void; catalogOnly?: boolean; initialTab?: string; startReceipt?: boolean; lang?: Lang }) {
   const [status, setStatus] = useState<OpsStatus | null>(null);
   const [busy, setBusy] = useState(false);
   // The frame reads the token from here; main still verifies it on every call.
@@ -72,7 +72,7 @@ export function OpsFrame({ session, notify, catalogOnly = false, initialTab = "g
       <TriangleAlert /><div><b>Anbara çatmayanlar</b>{problems.slice(0, 4).map((line, i) => <small key={i}>{line}</small>)}{problems.length > 4 && <small>… və daha {problems.length - 4}</small>}</div>
       <button type="button" disabled={busy} onClick={() => void resync()}><RefreshCw />Yenidən göndər</button>
     </div>}
-    <iframe className="ops-frame" title="Əməliyyatlar" src={`./ops/index.html?lang=${lang}${catalogOnly ? "&panel=catalog" : `&embed=1${initialTab === "kassa" ? "&panel=ledger" : ""}`}#/operations?tab=${initialTab}`} />
+    <iframe className="ops-frame" title="Əməliyyatlar" src={`./ops/index.html?lang=${lang}${catalogOnly ? "&panel=catalog" : `&embed=1${initialTab === "kassa" ? "&panel=ledger" : ""}${startReceipt ? "&receive=1" : ""}`}#/operations?tab=${initialTab}`} />
   </>;
 }
 
@@ -94,10 +94,16 @@ export function ReceiptDesignCard({ session, lang, panel = 'receipt' }: { sessio
     return () => { alive = false; window.clearInterval(timer); };
   }, []);
   const text = (az: string, ru: string, en: string) => settingsText(lang, az, ru, en);
+  useEffect(() => {
+    const warning = () => setNotice(text('Printer seçimi saxlanıldı. Bu kassada qoşulmanı yoxlayın.',
+      'Принтер сохранён. Проверьте подключение на этой кассе.', 'Printer saved. Check the connection on this till.'));
+    window.addEventListener('market:printer-warning', warning);
+    return () => window.removeEventListener('market:printer-warning', warning);
+  }, [lang]);
   const ready = status?.state === 'ready';
   return <section className="receipt-design-card">
     {notice && <p role="status">{notice}</p>}
-    {window.marketOps && ready ? <iframe key={panel} className="ops-frame receipt-frame" title={panel === 'printer' ? text('Printer seçimi', 'Выбор принтера', 'Printer selection') : text('Çek dizaynı və önizləmə', 'Дизайн и просмотр чека', 'Receipt design and preview')} src={`./ops/index.html?panel=${panel}#/settings`}/> :
+    {window.marketOps && ready ? <iframe key={panel} className="ops-frame receipt-frame" title={panel === 'printer' ? text('Printer seçimi', 'Выбор принтера', 'Printer selection') : text('Çek dizaynı və önizləmə', 'Дизайн и просмотр чека', 'Receipt design and preview')} src={`./ops/index.html?lang=${lang}&embed=1&panel=${panel}#/settings?section=${panel}`}/> :
       <div className="settings-loading" role="status"><TriangleAlert/><h3>{failed ? text('Çek sisteminə qoşulmaq alınmadı', 'Нет связи с системой чеков', 'Receipt system unavailable') : status?.host === false ? text('Çek sistemi əsas anbar kassasındadır', 'Чеки на основной складской кассе', 'Receipt design is on the main stock till') : text('Çek sistemi hazırlanır…', 'Система чеков запускается…', 'Preparing receipt system…')}</h3>
       <p>{text('Əsas kassanı açıq saxlayın. Aşağıdakı cihaz ayarları bu kompüterin printerini idarə edir.', 'Основная касса должна быть включена. Ниже настройки принтера этого компьютера.', 'Keep the main till running. The settings below control this computer’s printer.')}</p>
       {panel === 'printer' && <HardwareSettingsCard session={session} lang={lang} notify={setNotice}/>}</div>}

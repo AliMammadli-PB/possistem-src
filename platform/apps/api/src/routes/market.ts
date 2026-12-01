@@ -1772,6 +1772,20 @@ export async function marketRoutes(app: FastifyInstance) {
     return { ok: true, status: row.status };
   });
 
+  const resolveMarketDeviceAccess = async (deviceId: string, license: {
+    customerId: string; status: string; validUntil: Date | null;
+  }) => {
+    const [owner] = await app.db.select({ id: customers.id }).from(customers)
+      .where(and(eq(customers.id, license.customerId), eq(customers.active, true))).limit(1);
+    if (!owner || ['revoked', 'suspended'].includes(license.status)) {
+      return { code: 'LICENSE_REVOKED', licenseRefresh: null };
+    }
+    const licenseRefresh = await billingLicenseRefresh(app.db, deviceId);
+    const allowed = licenseRefresh ? licenseRefresh.license.status === 'active'
+      : license.status === 'active' && (!license.validUntil || license.validUntil > new Date());
+    return { code: allowed ? null : 'PAYMENT_REQUIRED', licenseRefresh };
+  };
+
   app.post('/market-pos/sync/exchange', {
     bodyLimit: 8 * 1024 * 1024,
     config: { rateLimit: { max: 180, timeWindow: '1 minute' } },
@@ -1786,8 +1800,10 @@ export async function marketRoutes(app: FastifyInstance) {
       return reply.code(401).send({ error: 'Device proof failed' });
     }
     const [license] = await app.db.select().from(licenses).where(eq(licenses.id, device.licenseId)).limit(1);
-    if (!license || license.status !== 'active' || (license.validUntil && license.validUntil < new Date())) {
-      return reply.code(403).send({ error: 'License inactive or expired' });
+    if (!license) return reply.code(403).send({ code: 'LICENSE_REVOKED', error: 'License inactive' });
+    const access = await resolveMarketDeviceAccess(device.id, license);
+    if (access.code) {
+      return reply.code(403).send({ code: access.code, error: 'License inactive or expired' });
     }
     const licensedDevices = await app.db.select({ id: devices.id }).from(devices).where(eq(devices.licenseId, license.id));
     const allowedOrigins = new Set(licensedDevices.map((row) => row.id));
@@ -1931,12 +1947,17 @@ export async function marketRoutes(app: FastifyInstance) {
       return null;
     }
     const [license] = await app.db
-      .select({ customerId: licenses.customerId, status: licenses.status })
+      .select({ customerId: licenses.customerId, status: licenses.status, validUntil: licenses.validUntil })
       .from(licenses)
       .where(eq(licenses.id, device.licenseId))
       .limit(1);
-    if (!license || license.status !== 'active') {
-      reply.code(403).send({ error: 'License inactive or expired' });
+    if (!license) {
+      reply.code(403).send({ code: 'LICENSE_REVOKED', error: 'License inactive' });
+      return null;
+    }
+    const access = await resolveMarketDeviceAccess(device.id, license);
+    if (access.code) {
+      reply.code(403).send({ code: access.code, error: 'License inactive or expired' });
       return null;
     }
     return { customerId: license.customerId, deviceId: device.id };
@@ -2503,14 +2524,11 @@ export async function marketRoutes(app: FastifyInstance) {
         .from(licenses)
         .where(eq(licenses.id, device.licenseId))
         .limit(1);
-      if (
-        !license ||
-        license.status !== 'active' ||
-        (license.validUntil && license.validUntil < new Date())
-      ) {
-        return reply.code(403).send({ error: 'License inactive or expired' });
-      }
-
+      // The signed billing grant is authoritative for managed licenses. An expired
+      // legacy date must not prevent a device from receiving a new free grant.
+      if (!license) return reply.code(403).send({ code: 'LICENSE_REVOKED', error: 'License inactive' });
+      const { code, licenseRefresh } = await resolveMarketDeviceAccess(device.id, license);
+      if (code) return reply.code(403).send({ code, error: 'License inactive or expired', licenseRefresh });
       const now = new Date();
       const [deviceRegister] = await app.db
         .select({
@@ -2611,7 +2629,7 @@ export async function marketRoutes(app: FastifyInstance) {
       return {
         ok: true,
         connected: true,
-        licenseRefresh: await billingLicenseRefresh(app.db,device.id),
+        licenseRefresh,
         updatedAt: now.toISOString(),
         config: {
           loyaltyRateBps: config?.loyaltyRateBps ?? 0,

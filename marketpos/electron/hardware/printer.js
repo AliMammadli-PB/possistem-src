@@ -233,9 +233,13 @@ class CorePrinterProvider {
     return this.call('printer.detect', { ...this.session(), probe: options.probe !== false }, 60000);
   }
 
-  async setTarget(target) {
+  async setTarget(target, actor = this.session()) {
     this.forgetTarget();
-    return this.call('printer.setTarget', { ...this.session(), target });
+    try {
+      return await this.call('printer.setTarget', { ...actor, target });
+    } finally {
+      this.forgetTarget();
+    }
   }
 
   forgetTarget() { this.knownTarget = ''; }

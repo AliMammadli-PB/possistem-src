@@ -63,4 +63,15 @@ async function allowsOperation(method, payload, can) {
   }
   return true;
 }
-module.exports = { SECTION_KEYS, catalogueKeys, isDestructive, operationRights, allowsOperation };
+function branchSessionRights(result, calls, rights) {
+  if (!Array.isArray(result?.results)) return result;
+  return { ...result, results: result.results.map((response, i) => {
+    if (calls[i]?.method !== '__session' || !response?.success || !response.data) return response;
+    const has = (right) => rights.includes('SUPER_ADMIN') || rights.includes(right);
+    return { ...response, data: { ...response.data, canBranchCatalog: false,
+      canDocsCreate: has('DOCS_CREATE'), canDocsEdit: has('DOCS_EDIT'),
+      canDocsDelete: has('DOCS_DELETE'), canDocsView: has('DOCS_VIEW'),
+    }};
+  }) };
+}
+module.exports = { SECTION_KEYS, catalogueKeys, isDestructive, operationRights, allowsOperation, branchSessionRights };

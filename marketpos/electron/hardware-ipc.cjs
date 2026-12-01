@@ -130,7 +130,7 @@ function registerHardwareIpc({ ipcMain, app, coreSupervisor, assertTrusted, requ
     const target = String(input?.target || '').trim();
     // The core owns the printer now; 1.4 wrote a file here that nothing read.
     printerProvider.forgetTarget();
-    await coreSupervisor.invoke('printer.setTarget', { role: user.role, actorId: user.id, target });
+    await printerProvider.setTarget(target, { role: user.role, actorId: user.id });
     const health = await printerProvider.health();
     return { ...health, target };
   });

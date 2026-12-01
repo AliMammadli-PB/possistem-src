@@ -33,3 +33,23 @@ export function patchWarehousePerformance(source) {
   goods = goods.replace(before, setup);
   return source.slice(0, start) + 'const PS_MARKET_EMPTY_GOODS = [];\n' + goods + source.slice(end);
 }
+
+/** Keep the stock controls mounted when the embedded window gains focus. */
+export function patchMarketStockWorkspace(source) {
+  const start = source.indexOf('function OpsStock() {');
+  const end = source.indexOf('\nfunction ', start + 1);
+  const stock = source.slice(start, end);
+  const loading = '  const [loading, setLoading] = reactExports.useState(true);';
+  const loaded = '    setLevels(rows);';
+  const guard = 'if (loading || loadError) return jsxRuntimeExports.jsx(PsOpsLoadState';
+  const branchSwitch = 'jsxRuntimeExports.jsx(PsStockBranches, {})';
+  if (start < 0 || end < 0 || !stock.includes(loading) || !stock.includes(loaded) ||
+      !stock.includes(guard) || !source.includes(branchSwitch)) {
+    throw new Error('Market stock loading or branch controls are missing');
+  }
+  const patched = stock.replace(loading, loading + '\n  const [hasLoaded, setHasLoaded] = reactExports.useState(false);')
+    .replace(loaded, loaded + '\n    setHasLoaded(true);')
+    .replace(guard, 'if ((!hasLoaded && loading) || loadError) return jsxRuntimeExports.jsx(PsOpsLoadState');
+  return (source.slice(0, start) + patched + source.slice(end))
+    .replace(branchSwitch, 'jsxRuntimeExports.jsx(OpsStock, {})');
+}

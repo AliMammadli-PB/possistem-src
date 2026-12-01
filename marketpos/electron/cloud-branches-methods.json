@@ -125,5 +125,7 @@
   "catalog.setAvailability": "w",
   "catalog.upsertModifierGroup": "w",
   "catalog.upsertModifier": "w",
-  "catalog.archiveModifier": "w"
+  "catalog.archiveModifier": "w",
+  "warehouses.save": "w",
+  "inventory.transfer": "w"
 }

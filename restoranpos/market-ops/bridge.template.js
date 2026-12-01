@@ -18,6 +18,7 @@ if (window.__psMarketCatalog) document.documentElement.classList.add('ps-market-
 // Market's Əməliyyatlar row picks the tab (#/operations?tab=); the frame shows only the page.
 if (params.get('embed') === '1') document.documentElement.classList.add('ps-market-embed');
 window.__psMarketSettingsPanel = ['printer', 'receipt'].includes(params.get('panel')) ? params.get('panel') : null;
+if (window.__psMarketSettingsPanel) document.documentElement.classList.add('ps-market-preferences');
 
 const listeners = new Map();
 const emit = (channel, payload) => {
@@ -37,6 +38,7 @@ async function call(method, payload, options) {
       idempotencyKey: options?.idempotencyKey, timeoutMs: options?.timeoutMs,
     });
     if (res?.syncWarning) host.dispatchEvent(new CustomEvent('market:ops:warning'));
+    if (res?.printerSyncWarning) host.dispatchEvent(new CustomEvent('market:printer-warning'));
     return res && typeof res === 'object' ? res : fail('E_MARKET', 'Cavab gəlmədi');
   } catch (err) {
     return fail('E_MARKET', String(err?.message ?? err).replace(/^Error invoking remote method '[^']*': (?:Error: )?/, ''));
@@ -105,14 +107,16 @@ document.addEventListener('DOMContentLoaded', () => {
     /* Avoid full-screen GPU blur on touch terminals when opening an editor. */
     html.ps-market-ops .ps-admin-dialog::backdrop { backdrop-filter:none!important; }
     .ps-market-ops .ps-shell > .flex > aside { display: none !important; }
-    html.ps-market-ops .ps-admin-workspace[data-page="/settings"] { display:block; background:#fff; }
-    html.ps-market-ops .ps-admin-workspace[data-page="/settings"] > .ps-admin-breadcrumb,
-    html.ps-market-ops .ps-admin-workspace[data-page="/settings"] .settings-hero,
-    html.ps-market-ops .ps-admin-workspace[data-page="/settings"] nav.category-bar,
-    html.ps-market-ops .ps-admin-workspace[data-page="/settings"] .ps-settings-stack > div > div:first-child { display:none!important; }
-    html.ps-market-ops .ps-admin-workspace[data-page="/settings"] .settings-shell { display:block!important; padding:0!important; max-width:none!important; }
-    html.ps-market-ops .ps-admin-workspace[data-page="/settings"] .ps-settings-stack { padding:0; border:0; border-radius:0; box-shadow:none; }
-    html.ps-market-ops .ps-admin-workspace[data-page="/settings"] .ps-admin-content { padding:0; }
+    html.ps-market-preferences .ps-admin-workspace[data-page="/settings"] { display:block; background:#fff; }
+    html.ps-market-preferences .ps-admin-workspace[data-page="/settings"] > .ps-admin-breadcrumb,
+    html.ps-market-preferences .ps-admin-workspace[data-page="/settings"] .settings-hero,
+    html.ps-market-preferences .ps-admin-workspace[data-page="/settings"] nav.category-bar,
+    html.ps-market-preferences .ps-admin-workspace[data-page="/settings"] .pm-settings-picker,
+    html.ps-market-preferences .ps-admin-workspace[data-page="/settings"] .pm-settings-heading,
+    html.ps-market-preferences .ps-admin-workspace[data-page="/settings"] .ps-settings-stack > div > div:first-child { display:none!important; }
+    html.ps-market-preferences body .ps-admin-workspace[data-page="/settings"] .settings-shell { display:block!important; padding:0!important; max-width:none!important; }
+    html.ps-market-preferences body .ps-admin-workspace[data-page="/settings"] .ps-settings-stack { padding:0!important; border:0; border-radius:0; box-shadow:none; }
+    html.ps-market-preferences .ps-admin-workspace[data-page="/settings"] :is(.ps-admin-content,.pm-layout-settings,.pm-main) { padding:0!important; }
     html.ps-market-ops .ps-admin-workspace[data-page="/settings"] input:not([type=checkbox]):not([type=radio]),
     html.ps-market-ops .ps-admin-workspace[data-page="/settings"] select { min-height:52px!important; font-size:16px!important; }
     html.ps-market-ops .ps-admin-workspace[data-page="/settings"] button { min-height:48px; touch-action:manipulation; }
@@ -120,7 +124,11 @@ document.addEventListener('DOMContentLoaded', () => {
     html.ps-market-ops [aria-disabled="true"] { display:none!important; }
     html.ps-market-embed .ps-ops-tabs,
     html.ps-market-embed .ps-admin-breadcrumb,
+    html.ps-market-embed .pm-operation-rail,
+    html.ps-market-embed .pm-sections-toggle,
+    html.ps-market-embed .pm-back,
     html.ps-market-embed .ps-operations-page > header { display:none!important; }
+    html.ps-market-embed .pm-operation-shell { grid-template-columns:minmax(0,1fr); }
     html.ps-market-embed .ps-operations-page { padding:16px!important; }
     html.ps-market-catalog .ps-admin-breadcrumb,
     html.ps-market-catalog .ps-operations-page > header { display:none!important; }
