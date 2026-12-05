@@ -141,7 +141,10 @@ try {
   let closed = (await rpc('orders.get', { orderId: t4.orderId }, cs)).data; closed = closed.order || closed;
   assert.equal(closed.status, 'closed', 'paid in full closes the bill');
   assert.ok(!(await rpc('tables.list', {}, cs)).data.tables.find(t => t.id === tables[3]).orderId, 'table is free again');
-  const card = await rpc('payments.createCard', { orderId: byCashier.orderId, amountMinor: 250 }, cs, { idempotencyKey: randomUUID() });
+  const needsReceipt = await rpc('payments.createCard', { orderId: byCashier.orderId, amountMinor: 250 }, cs, { idempotencyKey: randomUUID() });
+  assert.equal(needsReceipt.error?.code, 'E_VALIDATION');
+  assert.match(needsReceipt.error?.message || '', /Restoran POS kassasında/);
+  const card = await rpc('payments.createCard', { orderId: byCashier.orderId, amountMinor: 250, rrn: '900000001045' }, cs, { idempotencyKey: randomUUID() });
   assert.equal(card.success, true, 'card: ' + JSON.stringify(card.error));
   // The owner switches phone payment on for Elvin (waiter role has payment.take at the till).
   assert.ok(!(await rpc('phone.me', {}, s)).data.permissions.includes('payment.take'), 'waiter: no phone payment by default');

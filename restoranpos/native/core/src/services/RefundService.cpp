@@ -86,6 +86,16 @@ Json RefundService::createRefund(const std::string& paymentId, Money amountMinor
         throw PosError(std::string(protocol::err::kValidation),
                        "Qarışıq ödənişin qaytarılması üçün nağd və kart hissələri ayrıca uzlaşdırılmalıdır. Bu əməliyyat hələ dəstəklənmir.");
     }
+    if (method == "card" && !bankRrn.empty()) {
+        auto used = ctx_.db().prepare(
+            "SELECT 1 FROM audit_logs WHERE action='payment.refund' "
+            "AND json_extract(data, '$.bankRrn')=:rrn LIMIT 1");
+        used.bind(":rrn", bankRrn);
+        if (used.step()) {
+            throw PosError(std::string(protocol::err::kValidation),
+                           "Bu bank qaytarma çekinin RRN nömrəsi artıq istifadə edilib");
+        }
+    }
     const Money original = payment.columnInt(3);
     const std::string paidOnDay = payment.columnIsNull(5) ? "" : payment.columnText(5);
     const auto remaining = remainingRefundable(paymentId);
@@ -237,12 +247,10 @@ Json RefundService::createRefund(const std::string& paymentId, Money amountMinor
 
     if (!openDeposit) queueSunmiRefund(ctx_, orderId, refundId, refundAmount, method, bankRrn);
 
-    ctx_.auditRequired("payment.refund", "refund", refundId,
-                       Json{{"paymentId", paymentId},
-                            {"orderId", orderId},
-                            {"amountMinor", refundAmount},
-                            {"reason", std::string(reason)},
-                            {"remainingMinor", remainingRefundable(paymentId)}});
+    Json audit{{"paymentId", paymentId}, {"orderId", orderId}, {"amountMinor", refundAmount},
+               {"reason", std::string(reason)}, {"remainingMinor", remainingRefundable(paymentId)}};
+    if (method == "card" && !bankRrn.empty()) audit["bankRrn"] = bankRrn;
+    ctx_.auditRequired("payment.refund", "refund", refundId, std::move(audit));
 
     return Json{{"refundId", refundId},
                 {"refund", listForPayment(paymentId)["refunds"].back()},

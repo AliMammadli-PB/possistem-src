@@ -34,12 +34,13 @@ struct Session {
 /** Shared state handed to every request handler. */
 class Context {
 public:
-    Context(ipc::StdioServer& server, db::Database& database)
-        : server_(server), database_(database) {}
+    Context(ipc::StdioServer& server, db::Database& database, bool paymentSimulation = false)
+        : server_(server), database_(database), paymentSimulation_(paymentSimulation) {}
 
     db::Database& db() { return database_; }
     ipc::StdioServer& server() { return server_; }
     Session& session() { return session_; }
+    bool paymentSimulation() const { return paymentSimulation_; }
 
     /** Throws E_UNAUTHORIZED unless someone is logged in. */
     const Session& requireAuth() const;
@@ -89,6 +90,7 @@ public:
 private:
     ipc::StdioServer& server_;
     db::Database& database_;
+    const bool paymentSimulation_;
     Session session_;
     int approvalFailures_ = 0;
     Timestamp approvalLockedUntil_ = 0;

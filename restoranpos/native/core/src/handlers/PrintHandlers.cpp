@@ -90,6 +90,7 @@ constexpr Timestamp kPrintWaitsMs = 2 * 60 * 60 * 1000;
 
 /** How long one queue pass may hold the core's only worker thread. */
 constexpr Timestamp kDrainBudgetMs = 4000;
+constexpr std::string_view kPrinterNotConfigured = "E_PRINTER_NOT_CONFIGURED";
 
 /** Exponential backoff between print attempts. */
 Timestamp backoffFor(int attempts) {
@@ -389,7 +390,7 @@ DeliveryReport deliver(Context& ctx, const std::string& printerName, const std::
         // device intentionally serves several of them. Discovery belongs to
         // the explicit settings/test flow, never to a payment or queue retry.
         if (isAutoTarget(printerName)) {
-            report.errorCode="E_PRINTER_NOT_CONFIGURED";
+            report.errorCode=kPrinterNotConfigured;
             report.errorMessage=settingKey+": Bu çek üçün printer seçilməyib. Parametrlər → Printerlər bölməsində təyin edin.";
             report.durationMs=monotonicMs()-started;
             writeSpoolCopy(ctx,jobId,payload.text);
@@ -546,6 +547,31 @@ printing::ReceiptDocument sampleDocument(Context& ctx, const printing::ReceiptSe
     return doc;
 }
 
+std::string jobDestination(Context& ctx, const std::string& kind, const std::string& printer,
+                           const Json& options) {
+    const auto stationId = getOr<std::string>(options, "station", "");
+    if (stationId.empty()) {
+        if (getOr<bool>(options, "explicitPrinter", false)) return printer;
+        return ctx.setting(printerRoleFor(kind), "auto");
+    }
+    if (stationId == "test") return printer;
+    const auto stations = Json::parse(ctx.setting("kitchen.stations", "[]"), nullptr, false);
+    if (stations.is_array()) {
+        for (const auto& station : stations) {
+            if (!station.is_object() || getOr<std::string>(station, "id", "") != stationId) continue;
+            const auto target = getOr<std::string>(station, "printer", "");
+            if (!target.empty()) return target;
+            break;
+        }
+    }
+    return "auto";
+}
+
+Json jobOptions(const std::string& raw) {
+    const auto options = Json::parse(raw, nullptr, false);
+    return options.is_object() ? options : Json::object();
+}
+
 int drainQueue(Context& ctx) {
     const auto now = nowMs();
     const auto started = monotonicMs();
@@ -561,12 +587,32 @@ int drainQueue(Context& ctx) {
         auto expired = ctx.db().prepare(
             "UPDATE print_jobs SET status = 'failed', updated_at = :now, "
             "       last_error = 'Vaxtında çap olunmadı (2 saatdan köhnədir), avtomatik çap edilmədi' "
-            "WHERE status IN ('queued','retrying','processing') AND kind <> 'test_page' AND created_at < :old");
+            "WHERE status IN ('queued','retrying','processing') AND kind <> 'test_page' AND created_at <= :old");
         expired.bind(":now", now).bind(":old", now - kPrintWaitsMs).exec();
         auto stranded = ctx.db().prepare(
             "UPDATE print_jobs SET status = 'retrying', next_attempt_at = :now, updated_at = :now "
             "WHERE status = 'processing'");
         stranded.bind(":now", now).exec();
+    }
+
+    // Refresh parked jobs from current assignments, including assignments changed
+    // through settings or the cloud. The ordinary due query only sees jobs that
+    // are ready to run, so unconfigured printers cannot starve healthy ones.
+    auto parked = ctx.db().prepare(
+        "SELECT id, kind, target_printer, payload, created_at FROM print_jobs "
+        "WHERE status='retrying' AND kind<>'test_page' AND last_error LIKE 'E_PRINTER_NOT_CONFIGURED:%'");
+    const auto waiting = parked.rows();
+    for (const auto& job : waiting) {
+        const auto destination = jobDestination(ctx, job.at("kind").get<std::string>(), job.at("target_printer").get<std::string>(),
+                                                jobOptions(job.at("payload").is_string() ? job.at("payload").get<std::string>() : ""));
+        const bool ready = !destination.empty() && !isAutoTarget(destination);
+        auto wake = ctx.db().prepare(
+            "UPDATE print_jobs SET next_attempt_at=:next, "
+            "last_error=CASE WHEN :ready=1 THEN '' ELSE last_error END WHERE id=:id "
+            "AND (next_attempt_at IS NULL OR next_attempt_at<>:next OR :ready=1)");
+        const auto next = ready ? now : job.at("created_at").get<Timestamp>() + kPrintWaitsMs;
+        wake.bind(":next", next).bind(":ready", ready ? 1 : 0)
+            .bind(":id", job.at("id").get<std::string>()).exec();
     }
 
     auto due = ctx.db().prepare(
@@ -603,30 +649,13 @@ int drainQueue(Context& ctx) {
         RenderedPayload payload;
         std::string receiptId = job.receiptId;
 
-        Json overrides = Json::object();
-        try {
-            if (!job.options.empty()) overrides = Json::parse(job.options);
-        } catch (...) {
-            overrides = Json::object();
-        }
-        if (!overrides.is_object()) overrides = Json::object();
+        const Json overrides = jobOptions(job.options);
 
         // An extra kitchen printer has its own address and no role: never
         // remember another printer for it, never hunt for a substitute.
-        const bool stationJob = !overrides.value("station", "").empty();
+        const bool stationJob = !getOr<std::string>(overrides, "station", "").empty();
         const std::string settingKey = stationJob ? std::string() : printerRoleFor(job.kind);
-        const bool exact=stationJob||overrides.value("explicitPrinter",false);
-        std::string destination=exact?job.printer:ctx.setting(printerRoleFor(job.kind),"auto");
-        if(stationJob&&overrides.value("station",std::string())!="test"){
-            // Changing the address of the SAME named station is intentional;
-            // switching to an unrelated device after a failure is not.
-            destination="auto";auto stations=Json::parse(ctx.setting("kitchen.stations","[]"),nullptr,false);
-            if(stations.is_array())for(const auto& station:stations){if(!station.is_object()||station.value("id",std::string())!=overrides.value("station",std::string()))continue;
-                const auto printer=station.value("printer",std::string());
-                if(!printer.empty())destination=printer;
-                break;
-            }
-        }
+        const auto destination = jobDestination(ctx, job.kind, job.printer, overrides);
         if(destination!=job.printer){auto reroute=ctx.db().prepare("UPDATE print_jobs SET target_printer=:target WHERE id=:id");reroute.bind(":target",destination).bind(":id",job.id).exec();}
         if (const auto down = unreachable.find(destination); down != unreachable.end()) {
             // Wait with that printer, out of the due window: left due, 20 jobs
@@ -827,7 +856,8 @@ int drainQueue(Context& ctx) {
             // A test page is for now; anything else waits for paper or a printer back on.
             const bool giveUp = job.kind == "test_page" ? attempts >= job.maxAttempts
                                                         : nowMs() - job.createdAt >= kPrintWaitsMs;
-            const Timestamp next = nowMs() + backoffFor(attempts);
+            const bool needsPrinter = report.errorCode == kPrinterNotConfigured && job.kind != "test_page";
+            const Timestamp next = needsPrinter ? job.createdAt + kPrintWaitsMs : nowMs() + backoffFor(attempts);
             auto update = ctx.db().prepare(
                 "UPDATE print_jobs SET status = :status, attempts = :attempts, "
                 "       last_error = :error, next_attempt_at = :next, updated_at = :now "
@@ -841,7 +871,8 @@ int drainQueue(Context& ctx) {
             update.exec();
 
             logger()->warn("print job {} attempt {} failed: {}", job.id, attempts, error);
-            unreachable[destination] = next;
+            // Each unassigned role has its own operator message and spool copy.
+            if (!needsPrinter) unreachable[destination] = next;
         }
 
         txn.commit();

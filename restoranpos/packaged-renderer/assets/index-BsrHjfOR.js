@@ -16588,7 +16588,7 @@ function _psNavTabMatches(to, location) {
   const wanted = new URLSearchParams(to.slice(q)).get("tab");
   return wanted === new URLSearchParams(location.search || "").get("tab");
 }
-const _PS_BUILD = "1.10.44 · 582c24f";
+const _PS_BUILD = "1.10.45 · 039e9f2";
 function RefundByCodePage() {
   const [code, setCode] = reactExports.useState("");
   const [found, setFound] = reactExports.useState(null);
@@ -22779,9 +22779,16 @@ function PsOriginalOrderPage() {
     /* POS_TOUCH_FIXES_1126 */ if (!(order.items ?? []).some((i) => i.status === "draft")) { toast(psText("Mətbəxə göndəriləcək yeni məhsul yoxdur"), "info"); return; }
     setSubmitting(true);
     if (psNotePending.current) await psNotePending.current;
+    /* POS_DESKTOP_1045 */
     const res = await window.pos.orders.submit(order.id, {
       idempotencyKey: ensureSubmitKey(order.id)
     });
+    if (!res.success && res.error?.code === 'E_ORDER_EMPTY') {
+      try { await loadOrder(order.id); }
+      finally { setSubmitting(false); }
+      toast(psText('Mətbəxə göndəriləcək yeni məhsul yoxdur'), 'info');
+      return;
+    }
     if (!res.success) {
       toast(res.error.message, "danger");
       setSubmitting(false);
@@ -24259,10 +24266,10 @@ function ReconcilePage() {
             {
               type: "button",
               disabled: busy,
-              title: t.reconcile.queryHint,
-              onClick: () => void reconcile(payment.id, "query"),
+              title: psAdminText('Bank terminalında əməliyyatın statusunu yoxlayın.', 'Banka terminalinden işlem durumunu kontrol edin.', 'Check the transaction on the bank terminal.'),
+              onClick: () => toast(psAdminText('Bank terminalında əməliyyatı yoxlayın, sonra nəticəni burada seçin.', 'İşlemi banka terminalinde kontrol edin, ardından sonucu burada seçin.', 'Check the bank terminal, then record the result here.'), 'info'),
               className: "touch-target rounded-xl bg-gold/20 px-3 py-2 text-xs text-gold hover:bg-gold/30 disabled:opacity-40",
-              children: t.reconcile.query
+              children: psAdminText('Bankda yoxlayın', 'Bankadan doğrulayın', 'Check at the bank')
             }
           ),
           /* @__PURE__ */ jsxRuntimeExports.jsx(

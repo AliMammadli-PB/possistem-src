@@ -56,7 +56,11 @@ void installRequestScope(const std::shared_ptr<Context>& ctx) {
 void registerAll(ipc::StdioServer& server, db::Database& database) {
     // The context is owned by the handler closures, so it outlives this call
     // and lives exactly as long as the server does.
+#ifdef __EMSCRIPTEN__
+    auto ctx = std::make_shared<Context>(server, database, true);
+#else
     auto ctx = std::make_shared<Context>(server, database);
+#endif
 
     installRequestScope(ctx);
 

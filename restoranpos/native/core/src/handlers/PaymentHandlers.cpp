@@ -26,6 +26,31 @@ std::shared_ptr<spdlog::logger> logger() {
 
 using services::PaymentStatus;
 
+std::string bankReceipt(const Json& payload) {
+    const auto rrn = getOr<std::string>(payload, "rrn", "");
+    require(rrn.size() == 12 && std::all_of(rrn.begin(), rrn.end(), [](unsigned char c) {
+        return c >= '0' && c <= '9';
+    }), "Bank terminalında təsdiqlənmiş əməliyyatın 12 rəqəmli RRN nömrəsini Restoran POS kassasında yazın");
+    return rrn;
+}
+
+void linkBankReceipt(Context& ctx, const std::string& paymentId, const std::string& rrn) {
+    auto duplicate = ctx.db().prepare("SELECT 1 FROM payments WHERE bank_rrn=:rrn AND id<>:id");
+    duplicate.bind(":rrn", rrn).bind(":id", paymentId);
+    require(!duplicate.step(), "Bu bank RRN nömrəsi artıq istifadə edilib");
+    auto update = ctx.db().prepare("UPDATE payments SET bank_rrn=:rrn WHERE id=:id AND (bank_rrn IS NULL OR bank_rrn=:rrn)");
+    update.bind(":rrn", rrn).bind(":id", paymentId).exec();
+    require(ctx.db().changes() == 1, "Ödənişə artıq başqa bank RRN nömrəsi bağlanıb");
+}
+
+payments::TerminalResult cardVerified(Context& ctx, Money amount, Money tip, const std::string& reference) {
+    if (ctx.paymentSimulation()) {
+        return payments::MockTerminal::instance().authorize(amount, tip, reference,
+            static_cast<int>(protocol::limits::kTerminalAckTimeoutMs));
+    }
+    return {payments::TerminalOutcome::Approved, reference, "", "Bank terminalında kassir təsdiqləyib", ""};
+}
+
 void captureSunmiRrn(Context& ctx,const std::string& orderId,const Json& payload){
  const auto rrn=getOr<std::string>(payload,"rrn","");if(rrn.empty())return;
  require(rrn.size()==12&&std::all_of(rrn.begin(),rrn.end(),[](unsigned char c){return c>='0'&&c<='9';}),"Bank RRN must have 12 digits");
@@ -287,7 +312,6 @@ void registerPayments(const ContextPtr& ctx) {
                 services::SplitBillService(*ctx).markPartPaid(
                     getOr<std::string>(request.payload, "splitPartId", ""), paymentId, amountMinor);
                 payments.refreshOrderPaymentStatus(orderId);
-                captureSunmiRrn(*ctx, orderId, request.payload);
                 queueReceiptIfSettled(*ctx, orderId);
 
                 ctx->auditRequired("payment.cash", "payment", paymentId,
@@ -344,6 +368,7 @@ void registerPayments(const ContextPtr& ctx) {
 
                 validateAmount(*ctx, orderId, amountMinor);
                 requireSingleFiscalCardReference(*ctx,orderId);
+                const auto rrn = ctx->paymentSimulation() ? std::string() : bankReceipt(request.payload);
 
                 // Stamped in phase A only. Phase C runs after the terminal round
                 // trip and could land the other side of a Z close; re-resolving
@@ -352,7 +377,8 @@ void registerPayments(const ContextPtr& ctx) {
 
                 paymentId = insertPayment(*ctx, orderId, "card", amountMinor, tipMinor, 0, 0,
                                           request.idempotencyKey, request.payload, businessDayId);
-                reference = "TX-" + crypto::shortCode(10);
+                reference = ctx->paymentSimulation() ? "TX-" + crypto::shortCode(10) : rrn;
+                if (!ctx->paymentSimulation()) linkBankReceipt(*ctx, paymentId, rrn);
 
                 payments.applyTransition(paymentId, PaymentStatus::WaitingForTerminal,
                                          "Sent to card terminal", reference);
@@ -360,9 +386,7 @@ void registerPayments(const ContextPtr& ctx) {
             }
 
             // ---- Phase B: the terminal, with no lock held -------------------
-            const int terminalTimeout = static_cast<int>(protocol::limits::kTerminalAckTimeoutMs);
-            const auto outcome = payments::MockTerminal::instance().authorize(
-                amountMinor, tipMinor, reference, terminalTimeout);
+            const auto outcome = cardVerified(*ctx, amountMinor, tipMinor, reference);
 
             // ---- Phase C: record what happened ------------------------------
             Json result;
@@ -382,8 +406,8 @@ void registerPayments(const ContextPtr& ctx) {
                             getOr<std::string>(request.payload, "splitPartId", ""), paymentId,
                             amountMinor);
                         payments.refreshOrderPaymentStatus(orderId);
-                        captureSunmiRrn(*ctx, orderId, request.payload);
-                queueReceiptIfSettled(*ctx, orderId);
+                        if (ctx->paymentSimulation()) captureSunmiRrn(*ctx, orderId, request.payload);
+                        queueReceiptIfSettled(*ctx, orderId);
                         ctx->auditRequired("payment.card_approved", "payment", paymentId,
                                    Json{{"orderId", orderId}, {"amountMinor", amountMinor}});
                         break;
@@ -471,7 +495,7 @@ void registerPayments(const ContextPtr& ctx) {
                 db::Transaction txn(ctx->db());
 
                 auto lookup = ctx->db().prepare(
-                    "SELECT order_id, terminal_ref FROM payments WHERE id = :paymentId");
+                    "SELECT order_id, terminal_ref, method FROM payments WHERE id = :paymentId");
                 lookup.bind(":paymentId", paymentId);
                 if (!lookup.step()) throw PosError::of(protocol::err::kPaymentNotFound);
                 orderId = lookup.columnText(0);
@@ -481,6 +505,7 @@ void registerPayments(const ContextPtr& ctx) {
                 std::string reason;
 
                 if (resolution == "query") {
+                    require(ctx->paymentSimulation(), "Bank terminalının statusunu yoxlayın və nəticəni qeyd edin");
                     // Ask the terminal again rather than making a human guess.
                     const auto queried = payments::MockTerminal::instance().queryStatus(reference);
                     switch (queried.outcome) {
@@ -517,6 +542,10 @@ void registerPayments(const ContextPtr& ctx) {
                                    "resolution must be query, approved, declined or canceled");
                 }
 
+                if (!ctx->paymentSimulation() && target == PaymentStatus::Approved &&
+                    (lookup.columnText(2) == "card" || lookup.columnText(2) == "mixed")) {
+                    linkBankReceipt(*ctx, paymentId, bankReceipt(request.payload));
+                }
                 payments.applyTransition(paymentId, target, reason);
 
                 auto record = ctx->db().prepare(
@@ -530,8 +559,8 @@ void registerPayments(const ContextPtr& ctx) {
 
                 payments.refreshOrderPaymentStatus(orderId);
                 if (target == PaymentStatus::Approved) {
-                    captureSunmiRrn(*ctx, orderId, request.payload);
-                queueReceiptIfSettled(*ctx, orderId);
+                    if (ctx->paymentSimulation()) captureSunmiRrn(*ctx, orderId, request.payload);
+                    queueReceiptIfSettled(*ctx, orderId);
                     shouldPrint = true;
                 }
 
@@ -583,6 +612,9 @@ void registerPayments(const ContextPtr& ctx) {
                 tender.tenderedMinor = row.value("tenderedMinor", tender.amountMinor);
                 tenders.push_back(tender);
             }
+            const bool hasCard = std::any_of(tenders.begin(), tenders.end(), [](const auto& tender) {
+                return tender.method == "card";
+            });
 
             services::Idempotency idempotency(*ctx);
             services::PaymentService payments(*ctx);
@@ -601,11 +633,12 @@ void registerPayments(const ContextPtr& ctx) {
                     txn.commit();
                     return *replay;
                 }
-                if(std::any_of(tenders.begin(),tenders.end(),[](const auto& tender){return tender.method=="card";}))
-                    requireSingleFiscalCardReference(*ctx,orderId);
+                if (hasCard) requireSingleFiscalCardReference(*ctx, orderId);
+                const auto rrn = hasCard && !ctx->paymentSimulation() ? bankReceipt(request.payload) : std::string();
                 prepared = splits.prepareMixedPayment(orderId, tenders, request.idempotencyKey);
                 if (prepared.cardAmountMinor > 0) {
-                    reference = "TX-" + crypto::shortCode(10);
+                    reference = ctx->paymentSimulation() ? "TX-" + crypto::shortCode(10) : rrn;
+                    if (!ctx->paymentSimulation()) linkBankReceipt(*ctx, prepared.paymentId, rrn);
                     payments.applyTransition(prepared.paymentId, PaymentStatus::WaitingForTerminal,
                                              "Mixed card leg sent to terminal", reference);
                 }
@@ -614,9 +647,7 @@ void registerPayments(const ContextPtr& ctx) {
 
             payments::TerminalResult outcome;
             if (prepared.cardAmountMinor > 0) {
-                outcome = payments::MockTerminal::instance().authorize(
-                    prepared.cardAmountMinor, prepared.cardTipMinor, reference,
-                    static_cast<int>(protocol::limits::kTerminalAckTimeoutMs));
+                outcome = cardVerified(*ctx, prepared.cardAmountMinor, prepared.cardTipMinor, reference);
             }
 
             Json result;
@@ -673,7 +704,7 @@ void registerPayments(const ContextPtr& ctx) {
                                         {"cardAmountMinor", prepared.cardAmountMinor}});
                 idempotency.complete(request.idempotencyKey, result, "payment",
                                      prepared.paymentId);
-                if (approved) captureSunmiRrn(*ctx, orderId, request.payload);
+                if (approved && ctx->paymentSimulation()) captureSunmiRrn(*ctx, orderId, request.payload);
                 queueReceiptIfSettled(*ctx, orderId);
                 txn.commit();
             }
@@ -770,13 +801,9 @@ void registerPayments(const ContextPtr& ctx) {
 
                 require(original.columnIsNull(5), "QR kart ödənişini restoranın Epoint kabinetində geri qaytarın və Possistem admini ilə uzlaşdırın.");
                 auto qrOpen=ctx->db().prepare("SELECT 1 FROM qr_payment_sessions WHERE order_id=:id AND state='open'");qrOpen.bind(":id",orderId);require(!qrOpen.step(),"Gözləyən QR ödənişlərini yoxlayıb QR-ni dayandırın; sonra qaytarma edin.");
-                if (method=="card" && deposit) {
-                    const auto bankRrn=getOr<std::string>(request.payload,"rrn","");
-                    require(bankRrn.size()==12 && std::all_of(bankRrn.begin(),bankRrn.end(),[](unsigned char c){return c>='0'&&c<='9';}),
-                            "Bank qaytarma çekinin RRN nömrəsini yazın");
-                }
+                if (method == "card" && (deposit || !ctx->paymentSimulation())) (void)bankReceipt(request.payload);
 
-                if (method == "card" && amountMinor > 0 && !deposit) {
+                if (method == "card" && amountMinor > 0 && !deposit && ctx->paymentSimulation()) {
                     payments::MockTerminal::instance().refund(amountMinor, reference);
                 }
 
@@ -815,6 +842,7 @@ void registerPayments(const ContextPtr& ctx) {
     server.registerHandler(
         std::string(protocol::method::kPaymentsSimulate), [ctx](const ipc::Request& request) {
             ctx->requirePermission("settings.manage");
+            require(ctx->paymentSimulation(), "Sınaq terminalı yalnız demo mühitində işləyir");
             const auto mode = getOr<std::string>(request.payload, "mode", "auto");
 
             static const std::array<std::string, 6> kModes{"auto",    "approve",     "decline",

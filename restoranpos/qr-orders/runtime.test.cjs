@@ -34,3 +34,23 @@ test('a published menu follows the till by itself and keeps the owner\'s words, 
   assert.equal(posts.filter(p=>p==='publish').length,1);
  }finally{global.fetch=old;}
 });
+
+test('background QR sync pauses on expired owner credentials and resumes on fresh login', async (t) => {
+    let token = 'expired';
+    let calls = 0;
+    t.mock.method(globalThis, 'fetch', async () => {
+        ++calls;
+        return token === 'expired'
+            ? new Response(JSON.stringify({ error: 'Hesaba yenidən daxil olun.' }), { status: 401 })
+            : new Response(JSON.stringify({ menu: null }));
+    });
+    const qr = create({ owner: () => ({ token }), identity: async () => ({
+        baseUrl: 'https://example.invalid', deviceId: 'test-till',
+    }), isTerminal: () => false });
+    await assert.rejects(qr.sync(), /yenidən daxil/);
+    assert.equal((await qr.sync()).status, 'waiting_for_login');
+    assert.equal(calls, 1);
+    token = 'renewed';
+    assert.equal((await qr.sync()).status, 'off');
+    assert.equal(calls, 2);
+});

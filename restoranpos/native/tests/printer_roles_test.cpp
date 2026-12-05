@@ -348,6 +348,27 @@ TEST_CASE("a paper waits for its printer and does not give up after five tries",
     REQUIRE(t.columnText(0)=="failed");
 }
 
+TEST_CASE("an unassigned kitchen ticket waits for configuration without repeated attempts", "[printer][queue1045]") {
+    PrinterRoleFixture f;
+    const auto order = f.call("orders.create", {{"tableId", "tbl-01"}, {"guestCount", 1}});
+    const auto id = f.call("print.enqueue", {{"kind", "kitchen_ticket"}, {"orderId", order.at("id")}}).at("id").get<std::string>();
+    const auto row = [&] {
+        auto q = f.fixture().db().prepare("SELECT status, attempts FROM print_jobs WHERE id=:id");
+        q.bind(":id", id);
+        REQUIRE(q.step());
+        return q.row();
+    };
+    const auto attempts = row().at("attempts");
+    f.fixture().db().exec("UPDATE print_jobs SET next_attempt_at=0");
+    CHECK(f.call("print.drain", pos::Json::object()).at("processed") == 0);
+    CHECK(row().at("attempts") == attempts);
+    CHECK(row().at("status") == "retrying");
+    f.call("print.setPrinter", {{"target", "kitchen"}, {"printerName", "virtual"}});
+    f.call("print.drain", pos::Json::object());
+    CHECK(row().at("status") == "completed");
+    CHECK(f.call("print.drain", pos::Json::object()).at("processed") == 0);
+}
+
 TEST_CASE("a failed printer neither strands nor hides the other papers", "[printer][queue1043]") {
     PrinterRoleFixture f;  // receipt printer left on `auto`: every attempt fails at once
     std::vector<std::string> ids;
@@ -384,7 +405,7 @@ TEST_CASE("a paper stranded weeks ago is not printed after an update", "[printer
     const std::string newId = f.call("print.enqueue", {{"kind", "customer_bill"}, {"orderId", fresh.at("id")}}).at("id");
     auto stuck = f.fixture().db().prepare(
         "UPDATE print_jobs SET status = 'processing', attempts = 0, created_at = :at WHERE id = :id");
-    stuck.bind(":at", pos::nowMs() - 25LL * 24 * 60 * 60 * 1000).bind(":id", oldId).exec();
+    stuck.bind(":at", pos::nowMs() - pos::Timestamp{25} * 24 * 60 * 60 * 1000).bind(":id", oldId).exec();
     auto recent = f.fixture().db().prepare("UPDATE print_jobs SET status = 'processing' WHERE id = :id");
     recent.bind(":id", newId).exec();
     f.call("print.drain", pos::Json::object());

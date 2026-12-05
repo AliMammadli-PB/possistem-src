@@ -24,10 +24,10 @@ export async function qrOrderRoutes(app:FastifyInstance){
   const auth=resolveTenantToken(req.headers.authorization?.replace(/^Bearer\s+/i,''));if(!auth)throw new QrError('Hesaba yenidən daxil olun.',401);
   const [row]=await query(app.db,sql`SELECT d.id FROM devices d JOIN licenses l ON l.id=d.license_id JOIN customers c ON c.id=l.customer_id
    WHERE d.id=${body.deviceId}::uuid AND l.customer_id=${auth.customerId}::uuid AND c.active=true AND d.status='active'
-   AND l.status='active' AND l.valid_until>now() AND COALESCE(l.features->>'product',CASE WHEN l.plan='market' THEN 'market' ELSE 'restaurant' END)='restaurant'`);
+   AND l.status='active' AND (l.valid_until IS NULL OR l.valid_until>now()) AND COALESCE(l.features->>'product',CASE WHEN l.plan='market' THEN 'market' ELSE 'restaurant' END)='restaurant'`);
   if(!row)throw new QrError('Aktiv Restoran POS kassası tapılmadı.',403);return auth.customerId;
  }
- async function licenseActive(m:Menu,db:Parameters<typeof query>[0]=app.db){const [row]=await query(db,sql`SELECT d.id FROM devices d JOIN licenses l ON l.id=d.license_id JOIN customers c ON c.id=l.customer_id WHERE d.id=${m.device_id}::uuid AND c.id=${m.customer_id}::uuid AND c.active=true AND d.status='active' AND l.status='active' AND l.valid_until>now() AND COALESCE(l.features->>'product',CASE WHEN l.plan='market' THEN 'market' ELSE 'restaurant' END)='restaurant'`);return !!row;}
+ async function licenseActive(m:Menu,db:Parameters<typeof query>[0]=app.db){const [row]=await query(db,sql`SELECT d.id FROM devices d JOIN licenses l ON l.id=d.license_id JOIN customers c ON c.id=l.customer_id WHERE d.id=${m.device_id}::uuid AND c.id=${m.customer_id}::uuid AND c.active=true AND d.status='active' AND l.status='active' AND (l.valid_until IS NULL OR l.valid_until>now()) AND COALESCE(l.features->>'product',CASE WHEN l.plan='market' THEN 'market' ELSE 'restaurant' END)='restaurant'`);return !!row;}
  const deviceMenu=async(customerId:string,deviceId:string)=>{
   const [menu]=await query<Menu>(app.db,sql`SELECT * FROM restaurant_qr_menus WHERE customer_id=${customerId}::uuid AND device_id=${deviceId}::uuid`);return menu;
  };

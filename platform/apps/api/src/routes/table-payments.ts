@@ -152,7 +152,7 @@ export async function tablePaymentRoutes(
     const deviceId = uuid.parse((req.body as any)?.deviceId);
     const [d] = await query<any>(
       app.db,
-      sql`SELECT d.id FROM devices d JOIN licenses l ON l.id=d.license_id JOIN customers c ON c.id=l.customer_id WHERE d.id=${deviceId}::uuid AND l.customer_id=${who.customerId}::uuid AND c.active AND d.status='active' AND l.status='active' AND COALESCE(l.features->>'product',CASE WHEN l.plan='market' THEN 'market' ELSE 'restaurant' END)='restaurant' AND l.valid_until>now()`,
+      sql`SELECT d.id FROM devices d JOIN licenses l ON l.id=d.license_id JOIN customers c ON c.id=l.customer_id WHERE d.id=${deviceId}::uuid AND l.customer_id=${who.customerId}::uuid AND c.active AND d.status='active' AND l.status='active' AND COALESCE(l.features->>'product',CASE WHEN l.plan='market' THEN 'market' ELSE 'restaurant' END)='restaurant' AND (l.valid_until IS NULL OR l.valid_until>now())`,
     );
     if (!d)
       throw new TablePaymentError("Bu kassa üçün ödəniş icazəsi yoxdur.", 403);

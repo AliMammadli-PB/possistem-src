@@ -186,6 +186,7 @@ export const PATCH_ORDER = [
   'apply-restaurant-takeaway-printcats-1124.mjs',
   'apply-restaurant-touch-fixes-1126.mjs',
   'apply-restaurant-floor-size-1201.mjs',
+  'apply-restaurant-1045.mjs',
 ];
 
 const STAGE = path.join(ROOT, 'packaged-renderer');
@@ -225,6 +226,7 @@ function stageRenderer() {
   fs.cpSync(path.join(ROOT, 'assets/flags'), path.join(STAGE, 'assets/flags'), {recursive:true});
   copy('index.js', path.join(STAGE, 'index.js'));
   copy('index.html', path.join(STAGE, 'index.html'));
+  copy('splash.html', path.join(STAGE, 'splash.html'));
   copy('possistem-system.css', path.join(STAGE, 'possistem-system.css'));
   copy('possistem-language.css', path.join(STAGE, 'possistem-language.css'));
   copy('possistem-staff.css', path.join(STAGE, 'possistem-staff.css'));

@@ -19,10 +19,19 @@ const IPC = {
   catalogPickImage: "pos:catalog:image:pick",
   openExternal: "pos:openExternal"
 };
+/* POS_DESKTOP_1045 */
+const staffReads = new Set(['settings.getAll', 'tables.list', 'businessDay.current',
+  'reports.dashboard', 'reports.salesSummary', 'shifts.current', 'catalog.products']);
 async function call(method, payload, options) {
   try {
     /* POS_LOCKED_VISIBLE_v1 */
-    if(['payments.createCard','payments.createMixed'].includes(method))payload=await _sunmiPreparePayment(payload||{});
+    if (staffReads.has(method) && !(await electron.ipcRenderer.invoke(IPC.sessionGet))?.userId) {
+      return { success: false, data: null, error: { code: 'E_UNAUTHORIZED', message: 'Növbəyə daxil olun.', retryable: false } };
+    }
+    const externalCard = method === 'payments.createCard' ||
+      (method === 'payments.createMixed' && payload?.tenders?.some(tender => tender.method === 'card')) ||
+      (method === 'payments.reconcile' && payload?.resolution === 'approved');
+    if (externalCard) payload = await _sunmiPreparePayment(payload || {}, false, false, true);
     if(method==='payments.refund')payload=await _sunmiPrepareRefund(payload||{});
     const result = await electron.ipcRenderer.invoke(IPC.invoke, { method, payload, options });
     if (result && result.success === false && result.error && result.error.code === "E_FORBIDDEN") {
@@ -567,7 +576,7 @@ async function _sunmiPreparePayment(payload,market=false,refund=false,required=f
 async function _sunmiPrepareRefund(payload,market=false){
  const cfg=await electron.ipcRenderer.invoke('possistem:sunmi',{action:'get'});if(market&&(!cfg?.ok||!cfg.data?.config?.enabled))return payload;
  const original=await electron.ipcRenderer.invoke(market?'market:invoke':'pos:invoke',{method:market?'sale.receipt':'payments.get',payload:market?{saleId:payload.saleId}:{paymentId:payload.paymentId}});
- if(original?.success&&(market?original.data?.cardMinor>0:original.data?.method==='card'))return _sunmiPreparePayment(payload,false,true,!market&&Number(original.data?.isDeposit)===1);
+ if(original?.success&&(market?original.data?.cardMinor>0:original.data?.method==='card'))return _sunmiPreparePayment(payload,market,true,!market);
  return payload;
 }
 

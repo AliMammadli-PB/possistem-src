@@ -21,6 +21,16 @@ test('stale menu, missing options, unavailable till and disabled menu do not que
 test('publishing preserves printed table codes; rotating invalidates old ones',async()=>{let r=await call('/qr/device/config',{deviceId:did,action:'publish',expectedRevision:revision,document:document()});assert.equal(r.statusCode,200);assert.equal((await app.inject(menuUrl)).statusCode,200);r=await call('/qr/device/config',{deviceId:did,action:'rotate',expectedRevision:r.json().menu.revision});assert.equal(r.statusCode,200);assert.equal((await app.inject(menuUrl)).statusCode,404);});
 
 test('license revocation immediately closes ordering despite a recent heartbeat',async()=>{await db.execute(sql`UPDATE licenses SET status='revoked' WHERE id=${lid}::uuid`);assert.equal((await app.inject(menuUrl)).json().ordersAvailable,false);assert.equal((await create()).statusCode,409);});
+test('a lifetime license can read and publish QR orders, while an expired license cannot', async () => {
+ await db.execute(sql`UPDATE licenses SET valid_until=NULL WHERE id=${lid}::uuid`);
+ assert.equal((await call('/qr/device/inbox', {deviceId:did})).statusCode, 200);
+ const refreshed = await call('/qr/device/config', {deviceId:did, action:'publish', document:document(), expectedRevision:revision});
+ assert.equal(refreshed.statusCode, 200, refreshed.body);
+ assert.equal((await app.inject({url:menuUrl, headers:{'x-qr-session':visit}})).json().ordersAvailable, true);
+ await db.execute(sql`UPDATE licenses SET valid_until=now()-interval '1 second' WHERE id=${lid}::uuid`);
+ assert.equal((await call('/qr/device/inbox', {deviceId:did})).statusCode, 403);
+ assert.equal((await app.inject({url:menuUrl, headers:{'x-qr-session':visit}})).json().ordersAvailable, false);
+});
 test('pending requests expire after 30 minutes',async()=>{const receipt=(await create()).json();await db.execute(sql`UPDATE restaurant_qr_orders SET created_at=now()-interval '31 minutes' WHERE id=${receipt.order.id}::uuid`);assert.equal((await app.inject('/public/qr/orders/'+receipt.order.id+'?receipt='+receipt.receiptToken)).json().order.status,'expired');});
 
 test('four guests share one QR independently; expiring one leaves three able to order',async()=>{

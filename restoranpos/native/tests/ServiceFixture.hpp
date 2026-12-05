@@ -16,7 +16,7 @@
 
 class ServiceFixture {
 public:
-    ServiceFixture() {
+    explicit ServiceFixture(bool paymentSimulation = true) {
         static std::atomic<unsigned long long> sequence{0};
         const auto tick = std::chrono::steady_clock::now().time_since_epoch().count();
         directory_ = std::filesystem::temp_directory_path() /
@@ -30,7 +30,7 @@ public:
         migrator.seedIfEmpty({});
 
         server_ = std::make_unique<pos::ipc::StdioServer>();
-        context_ = std::make_shared<pos::handlers::Context>(*server_, database_);
+        context_ = std::make_shared<pos::handlers::Context>(*server_, database_, paymentSimulation);
         context_->session().authenticated = true;
         context_->session().userId = "usr-admin";
         context_->session().fullName = "System Administrator";

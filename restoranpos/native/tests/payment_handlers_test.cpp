@@ -8,6 +8,7 @@
 #include "pos/printing/ReceiptBuilder.hpp"
 #include "pos/printing/ReceiptFormatter.hpp"
 #include "pos/services/CashService.hpp"
+#include "pos/services/Idempotency.hpp"
 #include "pos/services/OrderService.hpp"
 #include "pos/services/PaymentService.hpp"
 #include "pos/services/RefundService.hpp"
@@ -22,7 +23,7 @@ namespace {
  */
 class PaymentFixture {
 public:
-    PaymentFixture() { fixture_.openTill();
+    explicit PaymentFixture(bool paymentSimulation = true) : fixture_(paymentSimulation) { fixture_.openTill();
         pos::handlers::registerPayments(fixture_.contextPtr());
         pos::handlers::registerOrders(fixture_.contextPtr());
     }
@@ -76,6 +77,69 @@ public:
 private:
     ServiceFixture fixture_;
 };
+
+TEST_CASE("a live card payment requires a bank receipt and binds it to the payment", "[payments][1045]") {
+    PaymentFixture f(false);
+    const auto order = f.makeOrder(900, "LIVE-1");
+    const pos::Json base{{"orderId", order}, {"amountMinor", 900}};
+    REQUIRE_THROWS_AS(f.call("payments.createCard", base), pos::PosError);
+    const auto rrn = "123456780045";
+    auto confirmed = base;
+    confirmed["rrn"] = rrn;
+    const auto first = f.call("payments.createCard", confirmed, "1045-card");
+    const auto replay = f.call("payments.createCard", confirmed, "1045-card");
+    CHECK(first.at("payment").at("id") == replay.at("payment").at("id"));
+    CHECK(first.at("payment").at("status") == "approved");
+    auto proof = f.fixture().db().prepare("SELECT bank_rrn FROM payments WHERE id=:id");
+    proof.bind(":id", first.at("payment").at("id").get<std::string>());
+    REQUIRE(proof.step());
+    CHECK(proof.columnText(0) == rrn);
+    confirmed["orderId"] = f.makeOrder(900, "LIVE-2");
+    REQUIRE_THROWS_AS(f.call("payments.createCard", confirmed), pos::PosError);
+    REQUIRE_THROWS_AS(f.call("payments.simulate", {{"mode", "approve"}}), pos::PosError);
+
+    auto& ctx = f.fixture().ctx();
+    const auto paymentId = first.at("payment").at("id").get<std::string>();
+    const auto refundRrn = "123456780046";
+    {
+        pos::db::Transaction txn(ctx.db());
+        pos::services::RefundService(ctx).createRefund(paymentId, 100, "Bank refund", "usr-admin",
+                                                       "refund-1045-1", {}, refundRrn);
+        txn.commit();
+    }
+    {
+        pos::db::Transaction txn(ctx.db());
+        REQUIRE_THROWS_AS(pos::services::RefundService(ctx).createRefund(
+            paymentId, 100, "Repeated bank receipt", "usr-admin", "refund-1045-2", {}, refundRrn), pos::PosError);
+    }
+}
+
+TEST_CASE("a mixed live payment needs bank proof and can replay a previously completed request", "[payments][1045]") {
+    PaymentFixture f(false);
+    const auto order = f.makeOrder(1000, "MIX-1");
+    pos::Json body{{"orderId", order}, {"tenders", pos::Json::array({
+        {{"method", "cash"}, {"amountMinor", 400}, {"tenderedMinor", 400}},
+        {{"method", "card"}, {"amountMinor", 600}},
+    })}};
+    REQUIRE_THROWS_AS(f.call("payments.createMixed", body), pos::PosError);
+    {
+        auto& ctx = f.fixture().ctx();
+        pos::db::Transaction txn(ctx.db());
+        pos::services::Idempotency idem(ctx);
+        REQUIRE_FALSE(idem.begin("legacy-mixed-1044", "payments.createMixed", body).has_value());
+        idem.complete("legacy-mixed-1044", {{"legacy", true}}, "payment", "historic-payment");
+        txn.commit();
+    }
+    CHECK(f.call("payments.createMixed", body, "legacy-mixed-1044").at("legacy") == true);
+    body["rrn"] = "730000000045";
+    f.call("payments.createMixed", body, "live-mixed-1045");
+    auto q = f.fixture().db().prepare("SELECT status, bank_rrn FROM payments WHERE order_id=:order");
+    q.bind(":order", order);
+    REQUIRE(q.step());
+    CHECK(q.columnText(0) == "approved");
+    CHECK(q.columnText(1) == "730000000045");
+    CHECK_FALSE(q.step());
+}
 
 }  // namespace
 

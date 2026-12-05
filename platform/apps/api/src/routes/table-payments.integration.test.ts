@@ -438,6 +438,14 @@ test("device bearer, customer, active license and feature gate required before o
   await assert.rejects(() => open());
   assert.equal(requests, 0);
 });
+test("an active lifetime license can use device payments while an expired one cannot", async () => {
+  const ready = () => api("POST", "/qr/device/payments/ready", { deviceId: device },
+    { authorization: "Bearer " + token() });
+  await db.$client`UPDATE licenses SET valid_until=NULL`;
+  assert.equal((await ready()).statusCode, 200);
+  await db.$client`UPDATE licenses SET valid_until=now()-interval '1 second'`;
+  assert.equal((await ready()).statusCode, 403);
+});
 test("all three diners pay fixed shares concurrently; callback replay applies once", async () => {
   const b = await open();
   const ps = await Promise.all(

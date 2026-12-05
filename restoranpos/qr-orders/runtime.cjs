@@ -1,11 +1,21 @@
 'use strict';
 module.exports=function qrOrders({native,identity,owner,isTerminal,onStale}){
+ let pausedSync;
  async function cloud(path,payload){
   if(isTerminal())throw Error('QR menyunu əsas kassada idarə edin.');
   const login=owner(),device=await identity();if(!login?.token||!device?.deviceId)throw Error('Restoran hesabına daxil olun və kassanın lisenziyasını yoxlayın.');
   const url=new URL(device.baseUrl.replace(/\/+$/,'')+'/qr/device/'+path);
   const response=await fetch(url,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+login.token},body:JSON.stringify({...payload,deviceId:device.deviceId}),signal:AbortSignal.timeout(15000)});
-  const data=await response.json();if(!response.ok)throw Error(data?.error||'QR xidməti ilə bağlantı alınmadı.');return data;
+  if(!response.ok){
+   const data=await response.json().catch(()=>null);
+   if(response.status===401||response.status===403){
+    pausedSync={token:login.token,deviceId:device.deviceId,status:response.status,
+     until:response.status===401?Infinity:Date.now()+10*60_000};
+   }
+   throw Error(data?.error||'QR xidməti ilə bağlantı alınmadı.');
+  }
+  pausedSync=undefined;
+  return response.json();
  }
  async function access(manage){const result=await native('qr.access',{manage});if(!result.success)throw Error(result.error?.message||'İcazəniz yoxdur.');}
  async function core(method,payload){const result=await native(method,payload,15000);if(!result.success){const error=Error(result.error?.message||'Kassa əməliyyatı tamamlanmadı.');error.definitive=['E_VALIDATION','E_PERMISSION','E_FORBIDDEN','E_UNAUTHORIZED','E_AUTH','E_LICENSE_EXPIRED','E_NOT_FOUND','E_CONFLICT'].includes(result.error?.code);throw error;}return result.data;}
@@ -18,6 +28,9 @@ module.exports=function qrOrders({native,identity,owner,isTerminal,onStale}){
  // A published menu follows the till by itself: a dish made again, a new price or a sold-out flag reaches guests within minutes.
  async function sync(invoke){
   if(isTerminal())return {status:'terminal'};const login=owner(),device=await identity();if(!login?.token||!device?.deviceId)return {status:'signed_out'};
+  if(pausedSync?.token===login.token&&pausedSync.deviceId===device.deviceId&&Date.now()<pausedSync.until){
+   return {status:pausedSync.status===401?'waiting_for_login':'waiting_for_activation'};
+  }
   const saved=await cloud('config',{action:'get'});if(!saved.menu?.enabled||!saved.menu.document)return {status:'off'};
   const r=await invoke('qr.catalog',{});if(!r?.success)return {status:'no_catalog'};
   const doc=merge(r.data,saved.menu.document);if(!doc.items?.length||!doc.tables?.length)return {status:'empty'};
