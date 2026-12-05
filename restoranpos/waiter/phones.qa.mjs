@@ -43,8 +43,15 @@ try {
   const menu = (await rpc('catalog.products', {}, s)).data.products, steak = menu.find(p => p.nameAz === 'Antrikot');
   const mod = (await rpc('catalog.modifierGroups', { productId: steak.id }, s)).data.groups[0].modifiers[1];
   const req = randomUUID(), table = tables[0];
-  const placed = await rpc('waiter.accept', { externalId: req, tableId: table, note: '', lines: [{ productId: steak.id, qty: 1, modifiers: [mod.id], note: 'Sousu ayrı', unitPriceMinor: steak.priceMinor, modifierPriceMinor: 0 }] }, s, { idempotencyKey: 'waiter:' + req });
+  const groups = (await rpc('catalog.modifierGroups', { includeProductLinks: true }, s)).data;
+  assert.equal(groups.productLinks, true, 'the offline catalog includes product links');
+  assert.ok(groups.productGroups[steak.id].some(id => groups.groups.find(g => g.id === id)?.modifiers.some(m => m.id === mod.id)));
+  const payload = { externalId: req, tableId: table, expectedOrderId: '', note: '', lines: [{ productId: steak.id, qty: 1, modifiers: [mod.id], note: 'Sousu ayrı', unitPriceMinor: steak.priceMinor, modifierPriceMinor: 0 }] };
+  const placed = await rpc('waiter.accept', payload, s, { idempotencyKey: 'waiter:' + req });
   assert.equal(placed.success, true, JSON.stringify(placed.error));
+  assert.equal((await rpc('waiter.accept', payload, s, { idempotencyKey: 'waiter:' + req })).data.idempotentReplay, true, 'recheck the original request after the table becomes occupied');
+  const rejected = await rpc('waiter.accept', { ...payload, externalId: randomUUID() }, s);
+  assert.equal(rejected.error?.code, 'E_CONFLICT', 'a queued order cannot reach another guest’s bill');
   assert.equal((await host.good('kds.list', {})).jobs.length, 0, 'an accepted phone order waits at the till');
   const submission = { orderId: placed.data.orderId, itemIds: placed.data.itemIds };
   assert.equal((await rpc('orders.submit', submission, s)).error.code, 'E_UPDATE', 'old phone submission cannot bypass the grant');

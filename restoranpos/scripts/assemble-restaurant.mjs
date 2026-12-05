@@ -187,6 +187,7 @@ export const PATCH_ORDER = [
   'apply-restaurant-touch-fixes-1126.mjs',
   'apply-restaurant-floor-size-1201.mjs',
   'apply-restaurant-1045.mjs',
+  'apply-restaurant-watchdog.mjs',
 ];
 
 const STAGE = path.join(ROOT, 'packaged-renderer');

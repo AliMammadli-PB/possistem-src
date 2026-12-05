@@ -63,7 +63,14 @@ function phones({ file, invoke, log = () => {}, assistant = null, verifyPlatform
   let tillMisses = [], tillLockUntil = 0;
   let platformFailures = [], platformChecking = false;
   const platformNonces = new Map();
+  const tokenHash = token => crypto.createHash('sha256').update(token).digest('hex');
   const sessions = new Map();
+  for (const [hash, saved] of Object.entries(cfg.phoneSessions || {})) {
+    if (/^[0-9a-f]{64}$/.test(hash) && saved?.expires > Date.now() && cfg.staff[saved.userId]) {
+      sessions.set(hash, { ...saved, perms: null });
+    }
+  }
+  delete cfg.phoneSessions;
   const events = [];
   const waiters = [];
   const notified = new Set();
@@ -74,7 +81,22 @@ function phones({ file, invoke, log = () => {}, assistant = null, verifyPlatform
 
   /** Who signed in on which phone, and every wrong PIN: Parametrlər → Personal telefonları → Girişlər. */
   const journal = e => { cfg.journal.unshift({ at: Date.now(), ...e }); cfg.journal.length = Math.min(cfg.journal.length, 300); save(); };
-  const save = () => { try { fs.writeFileSync(file, JSON.stringify(cfg), { encoding: 'utf8', mode: 0o600 }); } catch (e) { log('phones_save_failed', e.message); } };
+  const save = () => {
+    const phoneSessions = Object.create(null);
+    for (const [hash, s] of sessions) {
+      if (s.expires <= Date.now()) {
+        sessions.delete(hash);
+        continue;
+      }
+      const { userId, fullName, device, model, via, expires } = s;
+      phoneSessions[hash] = { userId, fullName, device, model, via, expires };
+    }
+    const temporary = file + '.tmp';
+    try {
+      fs.writeFileSync(temporary, JSON.stringify({ ...cfg, phoneSessions }), { encoding: 'utf8', mode: 0o600 });
+      fs.renameSync(temporary, file);
+    } catch (e) { log('phones_save_failed', e.message); }
+  };
   const sign = (ts, body) => crypto.createHmac('sha256', cfg.key).update(ts + '.' + body).digest('hex');
   const json = (res, code, obj) => { const b = JSON.stringify(obj); res.writeHead(code, { 'content-type': 'application/json', 'content-length': Buffer.byteLength(b) }); res.end(b); };
   const fail = (code, message) => ({ success: false, data: null, error: { code, message, retryable: false } });
@@ -90,8 +112,9 @@ function phones({ file, invoke, log = () => {}, assistant = null, verifyPlatform
 
   function session(headers) {
     const token = String(headers['x-ps-session'] || '');
-    const s = sessions.get(token);
-    if (!s || s.expires < Date.now() || !cfg.staff[s.userId]) { sessions.delete(token); return null; }
+    if (!/^[0-9a-f]{48}$/.test(token)) return null;
+    const hash = tokenHash(token), s = sessions.get(hash);
+    if (!s || s.expires <= Date.now() || !cfg.staff[s.userId]) { sessions.delete(hash); return null; }
     return s;
   }
   const payOn = (userId, role) => cfg.staff[userId]?.pay ?? role !== 'waiter';
@@ -143,7 +166,7 @@ function phones({ file, invoke, log = () => {}, assistant = null, verifyPlatform
     if (!who?.success) { journal({ ok: false, userId, ...phone, reason: 'Hesab kassada aktiv deyil' }); return fail('E_FORBIDDEN', 'Bu hesab kassada aktiv deyil. Sahibkara müraciət edin.'); }
     const token = crypto.randomBytes(24).toString('hex');
     const perms = phonePerms(userId, who.data.role, who.data.permissions);
-    sessions.set(token, { userId, fullName: who.data.fullName, role: who.data.role, perms, ...phone, expires: Date.now() + SESSION_MS });
+    sessions.set(tokenHash(token), { userId, fullName: who.data.fullName, role: who.data.role, perms, ...phone, expires: Date.now() + SESSION_MS });
     journal({ ok: true, userId, name: who.data.fullName, role: who.data.role, ...phone });
     return ok({ token, user: { id: userId, fullName: who.data.fullName, role: who.data.role }, tables: entry[1].tables || [], permissions: perms, restaurant: cfg.name || '', cloud: cfg.cloud || null });
   }
@@ -257,12 +280,14 @@ function phones({ file, invoke, log = () => {}, assistant = null, verifyPlatform
     if (method === 'phone.ping') return ok({ restaurant: cfg.name || '', at: Date.now(), cloud: cfg.cloud || null });
     const who = session(headers);
     if (!who) return fail('E_UNAUTHORIZED', 'Yenidən daxil olun.');
-    if (method === 'auth.logout') { sessions.delete(String(headers['x-ps-session'])); journal({ ok: true, out: true, userId: who.userId, name: who.fullName, role: who.role, device: who.device, model: who.model, via: who.via }); return ok({ ok: true }); }
-    if (method === 'phone.me') { // the phone re-reads this while open: new tables and permissions show up by themselves
+    if (method === 'auth.logout') { sessions.delete(tokenHash(String(headers['x-ps-session']))); journal({ ok: true, out: true, userId: who.userId, name: who.fullName, role: who.role, device: who.device, model: who.model, via: who.via }); return ok({ ok: true }); }
+    // Restored tokens keep the original expiry. Refresh the employee's role before any RPC uses it.
+    if (method === 'phone.me' || who.perms === null) {
       const id = await invoke('staff.identity', {}, { actor: { userId: who.userId } });
       if (!id?.success) {
         if (['E_UNAUTHORIZED', 'E_NOT_FOUND'].includes(id?.error?.code)) {
           dropSessions(who.userId);
+          save();
           return fail('E_UNAUTHORIZED', 'Bu hesab kassada artıq aktiv deyil.');
         }
         return id?.error ? id : fail('E_CORE_DOWN', 'Kassa hazır deyil. Bir az sonra yenidən yoxlayın.');
@@ -332,7 +357,7 @@ function phones({ file, invoke, log = () => {}, assistant = null, verifyPlatform
       const who = session(headers);
       if (!who) return { status: 401, json: { error: 'session' } };
       const since = Number(url.searchParams.get('since'));
-      if (!(since >= 0)) return { status: 200, json: { seq, events: [] } };
+      if (!(since >= 0) || since > seq) return { status: 200, json: { seq, events: [] } };
       const pick = () => events.filter(e => e.seq > since && (e.event !== 'waiter.notify' || !e.payload.to || e.payload.to.includes(who.userId)));
       if (pick().length || !wait) return { status: 200, json: { seq, events: pick() } };
       await new Promise(resolve => {

@@ -63,15 +63,16 @@ Json loadModifierGroups(Context& ctx, const std::string& productId) {
 }
 
 /** Admin list: every modifier group with nested options (incl. unavailable). */
-Json loadAllModifierGroups(Context& ctx) {
+Json loadAllModifierGroups(Context& ctx, bool includeProductLinks) {
     auto stmt = ctx.db().prepare(
         "SELECT g.id, g.name_az AS nameAz, g.name_tr AS nameTr, g.name_en AS nameEn, "
         "       g.min_select AS minSelect, g.max_select AS maxSelect, "
         "       g.required, g.multi_select AS multiSelect, g.sort_order AS sortOrder "
         "FROM modifier_groups g "
-        // A product's half portion is set in its own editor, not in the shared list.
-        "WHERE g.id NOT LIKE 'portion:%' "
+        // Half portions are hidden in the shared editor, but needed for offline ordering.
+        "WHERE :includePrivate = 1 OR g.id NOT LIKE 'portion:%' "
         "ORDER BY g.sort_order, g.name_az");
+    stmt.bind(":includePrivate", includeProductLinks ? 1 : 0);
     return attachModifiers(ctx, stmt.rows(), true);
 }
 
@@ -175,7 +176,19 @@ void registerCatalog(const ContextPtr& ctx) {
             ctx->requireAuth();
             const auto productId = getOr<std::string>(request.payload, "productId", "");
             if (productId.empty()) {
-                return Json{{"groups", loadAllModifierGroups(*ctx)}};
+                const bool includeLinks = getOr<bool>(request.payload, "includeProductLinks", false);
+                Json result{{"groups", loadAllModifierGroups(*ctx, includeLinks)}};
+                if (includeLinks) {
+                    Json productGroups = Json::object();
+                    auto links = ctx->db().prepare(
+                        "SELECT l.item_id, l.group_id FROM menu_item_modifier_groups l "
+                        "JOIN menu_items i ON i.id=l.item_id WHERE i.active=1 AND i.archived=0 "
+                        "ORDER BY l.item_id, l.sort_order, l.group_id");
+                    while (links.step()) productGroups[links.columnText(0)].push_back(links.columnText(1));
+                    result["productLinks"] = true;
+                    result["productGroups"] = std::move(productGroups);
+                }
+                return result;
             }
             return Json{{"groups", loadModifierGroups(*ctx, productId)}};
         });

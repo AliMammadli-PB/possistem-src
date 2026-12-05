@@ -54,7 +54,19 @@ void registerQrOrders(const ContextPtr& ctx){
   services::LicenseService(*ctx).requirePaidForSale();
   require(req.payload.contains("lines")&&req.payload["lines"].is_array()&&!req.payload["lines"].empty()&&req.payload["lines"].size()<=40,"Sifariş sətirləri düzgün deyil");
   auto table=ctx->db().prepare("SELECT id FROM restaurant_tables WHERE id=:id AND active=1 AND area_id!='area-delivery' AND (:waiter=1 OR area_id!='area-takeaway')");table.bind(":id",tableId).bind(":waiter",waiter?1:0);require(table.step(),"Masa aktiv deyil");
-  services::OrderService orders(*ctx);std::vector<QrLine> lines;
+  services::OrderService orders(*ctx);
+  auto orderId=orders.openOrderIdForTable(tableId);
+  if (waiter && req.payload.contains("expectedOrderId")) {
+   const auto& expected = req.payload["expectedOrderId"];
+   require(expected.is_string(), "Gözlənilən hesab düzgün deyil.");
+   if (expected.get_ref<const std::string&>() != orderId)
+    throw PosError(std::string(protocol::err::kConflict), "Masanın açıq hesabı dəyişib. Sifarişi göndərməzdən əvvəl masanı yoxlayın.");
+   auto merged = ctx->db().prepare("SELECT 1 FROM restaurant_tables WHERE id=:id AND merged_into_id IS NOT NULL AND merged_into_id<>''");
+   merged.bind(":id", tableId);
+   if (merged.step())
+    throw PosError(std::string(protocol::err::kConflict), "Masa birləşdirilib. Sifarişi göndərməzdən əvvəl masanı yoxlayın.");
+  }
+  std::vector<QrLine> lines;
   for(const auto& l:req.payload["lines"]){QrLine line;line.product=getOr<std::string>(l,"productId","");line.qty=getOr<std::int64_t>(l,"qty",0);line.note=getOr<std::string>(l,"note","");require(line.qty>=1&&line.qty<=20,"Miqdar düzgün deyil");require(line.note.size()<=1000,"Məhsul qeydi çox uzundur");
    line.product=qrLiveProduct(*ctx,line.product);
    auto p=ctx->db().prepare("SELECT name_az,price_minor,course FROM menu_items WHERE id=:id AND active=1 AND archived=0 AND available=1 AND sold_out=0");p.bind(":id",line.product);require(p.step(),qrUnavailable(*ctx,line.product));line.name=p.columnText(0);line.price=qrPrice(*ctx,line.product,p.columnInt(1));line.course=p.columnText(2);
@@ -62,7 +74,7 @@ void registerQrOrders(const ContextPtr& ctx){
    auto unique=mods;std::sort(unique.begin(),unique.end());require(std::adjacent_find(unique.begin(),unique.end())==unique.end(),"Təkrarlanan seçim");line.modifiers=orders.resolveModifiers(line.product,mods);line.delta=0;for(const auto& m:line.modifiers)line.delta+=m.priceDelta;
    require(line.price==getOr<Money>(l,"unitPriceMinor",-1)&&line.delta==getOr<Money>(l,"modifierPriceMinor",-1),"QR menyudakı qiymət dəyişib. Menyunu yenidən yayımlayın və müştəridən sifarişi yeniləməsini istəyin");require(line.price+line.delta>=0,"Qiymət düzgün deyil");lines.push_back(line);
   }
-  services::BusinessDayService days(*ctx);const auto day=days.requireOpenTill();auto orderId=orders.openOrderIdForTable(tableId);const auto now=nowMs();
+  services::BusinessDayService days(*ctx);const auto day=days.requireOpenTill();const auto now=nowMs();
   if(orderId.empty()){
    orderId=crypto::uuid4();auto insert=ctx->db().prepare("INSERT INTO orders(id,order_number,table_id,user_id,shift_id,status,guest_count,business_day_id,opened_at,updated_at) VALUES(:id,:number,:table,:user,:shift,'draft',1,:day,:now,:now)");
    insert.bind(":id",orderId).bind(":number",orders.nextOrderNumber()).bind(":table",tableId).bind(":user",ctx->session().userId).bindOptional(":shift",ctx->session().shiftId).bind(":day",day).bind(":now",now);insert.exec();
