@@ -3,6 +3,7 @@ import { useLiveEffect } from '../lib/live';
 import {useProduct} from '../lib/product';
 import {useSearchParams} from 'react-router-dom';
 import {CustomerPosLicenses} from '../components/CustomerPosLicenses';
+import {CustomerAssistantAccess} from '../components/CustomerAssistantAccess';
 import {CustomerDataWipe} from '../components/CustomerDataWipe';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -619,6 +620,7 @@ export function CustomerLivePage() {
       </div>
 
       {selectedProduct==='restaurant' && <CustomerCloudBackups customerId={customerId} />}
+      {selectedProduct==='restaurant' && <CustomerAssistantAccess key={customerId} customerId={customerId} email={data.customer.email} />}
       {selectedProduct==='restaurant' && <CustomerDataWipe customerId={customerId} />}
 
       <p className="muted" style={{ marginTop: '1rem' }}>

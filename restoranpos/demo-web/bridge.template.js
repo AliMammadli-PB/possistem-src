@@ -10,6 +10,7 @@
 import createCore from './restaurant-pos-core.mjs';
 import { seedDemo } from './seed.js';
 import { createDemoAssistant } from './assistant.js';
+import { createDemoAccess } from './assistant-access.mjs';
 
 /** Passes a string through the heap: ccall's 'string' goes on the 2 MB stack, and a catalogue import does not fit. */
 function callWithString(module, fn, text) {
@@ -56,6 +57,7 @@ let coreStatus = { state: 'starting', seq: 1, attempt: 0, pid: 1, corePath: 'was
   lastError: null, sinceMs: 0, stage: { key: 'db.open', message: 'Connecting to local database…', progress: 20 }, busy: null };
 let session = null;
 const assistant = createDemoAssistant(() => session);
+const access = createDemoAccess(() => session);
 let core = null;
 let seq = 0;
 let requestNo = 0;
@@ -126,7 +128,22 @@ async function invoke({ method, payload, options }) {
     case 'tenant.logout':
     case 'tenant.openPaymentUrl':
     case 'support.assistant':
+      if (body.action === 'access:demoCode') return ok({ code: access.demoCode() });
+      if (body.action === 'access:lock') { access.lock(); return ok({}); }
+      if (body.action === 'access:unlock') {
+        const expiresAt = access.unlock(body.code);
+        return expiresAt ? ok({ expiresAt }) : fail('E_ACCESS_DENIED', 'Demo kodu yanlışdır və ya giriş müvəqqəti bağlıdır.');
+      }
+      if (body.action === 'access:check' || body.action === 'access:reports') {
+        if (!access.active()) return fail('E_ACCESS_DENIED', 'Bu əməliyyat üçün icazə yoxdur. Xüsusi girişi aktiv edin.');
+        if (body.action === 'access:check') return ok({ active: true });
+        const action = body.request?.action;
+        if (!['previewReports', 'previewCurrentX', 'previewDemoSales', 'delete'].includes(action)) return NOT_IN_DEMO();
+        return coreCall('database.localMaintenance', body.request);
+      }
       return assistant(body);
+    case 'database.localMaintenance':
+      return fail('E_ACCESS_DENIED', 'Hesabat silməsi üçün Köməkçidə xüsusi girişi aktiv edin.');
     case 'support.thread':
       return ok({ messages: [] });
     case 'support.request':
@@ -200,12 +217,7 @@ const ipcRenderer = {
 
 // Same renderer, isolated sample tenant: no real account/location picker.
 window.__psCloudBranchMode = true;
-window.possistemDemoReportMaintenance = {
-  run(payload) {
-    if (!session?.permissions?.includes('reports.z')) return Promise.resolve(fail('E_FORBIDDEN', 'Demo hesabatlarını silmək üçün icazə lazımdır.'));
-    return invoke({ method: 'database.localMaintenance', payload });
-  },
-};
+window.possistemDemoReportMaintenance = { mode: 'demo' };
 
 const electron = {
   ipcRenderer,

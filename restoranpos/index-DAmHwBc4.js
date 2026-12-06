@@ -21,6 +21,7 @@ var PsStockAssistant = (() => {
   // support/online.mjs
   var online_exports = {};
   __export(online_exports, {
+    assistantAccessIntent: () => assistantAccessIntent,
     chatTranscript: () => chatTranscript,
     copyChatText: () => copyChatText,
     createOnlineConversation: () => createOnlineConversation,
@@ -28,7 +29,8 @@ var PsStockAssistant = (() => {
     normalize: () => normalize2,
     openLocalConversation: () => openLocalConversation,
     parseReportDeletion: () => parseReportDeletion,
-    reportDateRange: () => reportDateRange
+    reportDateRange: () => reportDateRange,
+    revealedLength: () => revealedLength
   });
 
   // support/printer-tools.mjs
@@ -497,6 +499,21 @@ var PsStockAssistant = (() => {
     return { catalogue, read, save, overview, sales, cash, subscription, openPayment, tables, tableOrder, dataQuery, savePdfTable, zReadiness, reportZ, writeOff, suppliersList, receiveGoods, reportX, topProducts, purchases, courierReport, stockValue, ...createSetupTools(api, has, { normalize }), ...createTableTools(api, has, { normalize }), ...createPrinterTools(api, has) };
   }
 
+  // support/access.mjs
+  var lifetime = 15 * 6e4;
+  var fold = (value) => String(value).trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replaceAll("\u0259", "e").replaceAll("\u0131", "i");
+  function assistantAccessIntent(message) {
+    const text = fold(message).replace(/[.!?]+$/, "");
+    if (/^(xususi giris|icazeni aktiv et|icaze kodu|activate access|unlock access|yetkiyi etkinlestir)$/.test(text)) return "activate";
+    if (/^(bugunku |bu gunun )?demo satislarini sil$|^delete (today.s )?demo sales$/.test(text)) return "demoSales";
+    return null;
+  }
+  function revealedLength(total, elapsed) {
+    if (elapsed <= 0) return 0;
+    const duration = Math.min(3200, Math.max(400, total * 14));
+    return Math.min(total, Math.max(1, Math.floor(total * elapsed / duration)));
+  }
+
   // support/clipboard.mjs
   function chatTranscript(messages, language = "az", withAuthors = true) {
     const t = (az, tr, en) => language === "tr" ? tr : language === "en" ? en : az;
@@ -560,18 +577,18 @@ var PsStockAssistant = (() => {
     const [day, month, year] = text.split(/[./]/);
     return [year, month.padStart(2, "0"), day.padStart(2, "0")].join("-");
   }
-  function fold(input) {
+  function fold2(input) {
     return String(input).toLocaleLowerCase("az").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ə/g, "e").replace(/ı/g, "i").trim();
   }
   function isReportStatusQuestion(input, lastReply, outcome) {
-    const text = fold(input);
+    const text = fold2(input);
     if (/^(?:(?:x|z) )?(?:hesabat\w* )?(?:silindi|silinib)(?:\s*mi)?[?!.]*$/.test(text)) {
-      return Boolean(outcome || /hesabat/.test(text) || /^(?:x|z)\s+(?:hesabat|rapor|report)/.test(fold(lastReply)));
+      return Boolean(outcome || /hesabat/.test(text) || /^(?:x|z)\s+(?:hesabat|rapor|report)/.test(fold2(lastReply)));
     }
     return false;
   }
   function parseReportDeletion(input, now = /* @__PURE__ */ new Date()) {
-    const text = fold(input);
+    const text = fold2(input);
     if (!/\b(?:hesabat\w*|reports?)\b/.test(text) || !/\b(?:sil|silin|silsin|delete|erase)\b/.test(text)) return null;
     const type = text.match(/\b([xz])\s+(?:hesabat\w*|reports?)\b/)?.[1];
     const kind = type && !/\b(?:x\s*[/+]|x\s+ve\s+z)\b/.test(text) ? { kind: type } : {};
@@ -689,7 +706,8 @@ var PsStockAssistant = (() => {
           append("helper", answer.body, { reply: answer.reply, choices: answer.choices, ...answer.ai ? { ai: true } : {}, ...Array.isArray(answer.files) && answer.files.length ? { files: answer.files.slice(0, 4) } : {}, ...Array.isArray(answer.cards) && answer.cards.length ? { cards: answer.cards.slice(0, 24) } : {} });
           update({ choicesActive: !!online.snapshot().session });
         } catch (e) {
-          if (valid()) update({ error: e.message || String(e), failedInput: value });
+          if (valid() && e.code === "E_ACCESS_DENIED") append("helper", e.message);
+          else if (valid()) update({ error: e.message || String(e), failedInput: value });
         } finally {
           if (valid()) {
             try {
@@ -745,7 +763,7 @@ var PsStockAssistant = (() => {
   var stable = (x) => JSON.stringify(x, (_key, value) => value && typeof value === "object" && !Array.isArray(value) ? Object.fromEntries(Object.keys(value).sort().map((k) => [k, value[k]])) : value);
   var writes = /* @__PURE__ */ new Set(["save", "setupCreateRaw", "setupCreateMenu", "setupSaveRecipe", "setupCreateTable", "tableApply", "tableCreateArea", "tableCreateMany", "printerTest", "reportX", "writeOff", "receiveGoods", "reportZ"]);
   var normalize2 = (x) => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ə/g, "e").replace(/ı/g, "i").replace(/ş/g, "s").replace(/ç/g, "c").trim();
-  function createOnlineConversation({ api, has, billing, transport, language = "az", initialState = null }) {
+  function createOnlineConversation({ api, has, billing, transport, language = "az", initialState = null, authorizeWrite }) {
     const tools = createTools(api, has, { billing });
     let session = null, approval = null, locked = false, startedAt = 0;
     const permissions = ["inventory.view", "inventory.manage", "inventory.adjust", "catalog.manage", "reports.view", "cash.accounts", "order.view", "recipes.manage", "tables.layout", "receipt.print", "printer.manage", "reports.x", "suppliers.view", "delivery.view", "suppliers.manage", "suppliers.receive", "reports.z"].filter(has);
@@ -784,6 +802,7 @@ var PsStockAssistant = (() => {
             if (task.protocol !== 1 || !methods.includes(task.name) || !Array.isArray(task.args) || task.args.length > 5) throw Error("Server uy\u011Fun olmayan \u0259m\u0259liyyat ist\u0259di.");
             const write = writes.has(task.name);
             if (write && (!/^(confirm|tesdiq( et|le|leyirem)?|beli|he|yes|setup:save)$/.test(normalize2(input)) || !approved || approved.name !== task.name || stable(approved.args) !== stable(task.args))) throw Error("D\u0259yi\u015Fiklik \u0259vv\u0259lc\u0259d\u0259n g\xF6st\u0259ril\u0259n planla uy\u011Fun deyil. Yenid\u0259n plan qurun.");
+            if ((write || task.name === "openPayment") && authorizeWrite) await authorizeWrite();
             if (task.name === "openPayment" && input !== "subscription:pay") throw Error("\xD6d\u0259ni\u015F a\xE7maq \xFC\xE7\xFCn d\xFCym\u0259ni se\xE7in.");
             let outcome;
             try {
@@ -798,11 +817,13 @@ var PsStockAssistant = (() => {
             response = await call("result", { sessionId: session.sessionId, secret: session.secret, requestId, taskId: task.id, outcome });
           }
           if (!valid()) throw Error("Hesab d\u0259yi\u015Fib.");
+          if (response.approval && writes.has(response.approval.name) && authorizeWrite) await authorizeWrite();
           approval = response.approval || null;
           return response.reply;
         } catch (e) {
           session = null;
           approval = null;
+          if (e.code === "E_ACCESS_DENIED") throw e;
           throw Error((e.message || "Ba\u011Flant\u0131 yoxdur.") + (!sentWrite && /^(?:İnternet yoxdur|Köməkçi serverinə)/.test(e.message || "") ? " He\xE7 bir \u0259mr icra olunmad\u0131, kassada he\xE7 n\u0259 d\u0259yi\u015Fm\u0259di." : "") + (sentWrite ? " N\u0259tic\u0259ni " + (lastWrite === "printerTest" ? "Parametrl\u0259r \u2192 Printerd\u0259n" : ["tableApply", "tableCreateArea", "setupCreateTable"].includes(lastWrite) ? "Masa idar\u0259sind\u0259n" : lastWrite === "setupSaveRecipe" ? "Kalkulyasiyadan" : "Anbardan") + " yoxlay\u0131n; \u0259m\u0259liyyat avtomatik t\u0259krarlanmayacaq." : ""));
         } finally {
           locked = false;
@@ -814,6 +835,7 @@ var PsStockAssistant = (() => {
 })();
 
 /* SUPPORT_KNOWLEDGE_END */
+
 
 /* MANAGEMENT_UNIFIED_V1 */
 function PsSizeVariants({rows,onChange,price,disabled,unit='sm',onUnit}) {
@@ -19158,7 +19180,7 @@ Object.assign(_PS_PERM_AZ, {
   "sales.delete": ["Satışı ləğv etmək", "Qaiməni ləğv edir və tarixçədə saxlayır"],
   "sales.purgeLocal": ["Qaiməni həmişəlik silmək", "Yalnız əsas Restoran POS kassasında daimi silmə"]
 });
-Object.assign(_PS_PERM_AZ, { "database.maintainLocal": ["Yerli bazadan daimi silmək", "Yerli baza cədvəllərindən seçilmiş qeydləri həmişəlik silmək"] });
+Object.assign(_PS_PERM_AZ, { "database.maintainLocal": ["Hesabatları həmişəlik silmək", "Əsas kassada xüsusi girişlə hesabat sənədlərini silmək"] });
 _PS_PERM_GROUP_AZ.database = "Yerli baza";
 function _psPermGroupAz(group) {
   return _PS_PERM_GROUP_AZ[group] || group;
@@ -24716,9 +24738,7 @@ function PsQrInbox(){
 
 function PsQr3dIcon(props){return psH("img",{...props,src:"./qr3d-icon.png",alt:"",width:28,height:28,style:{width:28,height:28,objectFit:"contain"}});}
 function settingsSections(t) {
-  const canManageLocalDatabase = Boolean(window.possistemLocalDatabase) && useAuthStore.getState().hasPermission("database.maintainLocal");
   return [
-    ...(canManageLocalDatabase ? [{ id: "local-database", label: "Yerli baza", hint: "Qeydləri seç və sil", icon: HardDrive, tone: "red" }] : []),
     ...(!window.__psMarketMode?[{id:"waiter-phones",label:psAdminText("Ofisiant telefonları","Garson telefonları","Waiter phones"),hint:psAdminText("Android tətbiqi və bildirişlər","Android uygulaması","Android app and alerts"),icon:PsPhoneIcon,tone:"blue"}]:[]),
     ...(!window.__psMarketMode?[{id:"waiter-phones",label:psAdminText("Personal telefonları","Personel telefonları","Staff phones"),hint:psAdminText("Android tətbiqi və bildirişlər","Android uygulaması","Android app and alerts"),icon:PsPhoneIcon,tone:"blue"}]:[]),
     ...(!window.__psMarketMode?[{id:"qr-orders",label:psAdminText("QR sifariş və 3D","QR sipariş ve 3D","QR orders and 3D"),hint:psAdminText("Menyu, masa kodları və 3D modellər","Menü, masa kodları ve 3D modeller","Menu, table codes and 3D models"),icon:PsQr3dIcon,tone:"blue"},{id:"qr-pay",label:psText("QR ödəniş"),hint:psText("Qonaq hesabı telefonla ödəyir (Epoint)"),icon:ReceiptText,tone:"green"}]:[]),
@@ -29717,174 +29737,8 @@ const ZOOM_OPTIONS = [
   { id: 1.1, label: "110%" },
   { id: 1.25, label: "125%" }
 ];
-/* POS_LOCAL_DATABASE_MAINTENANCE */
-const PS_LOCAL_DATABASE_NAMES = {
-  orders: "Satış qaimələri", order_items: "Qaimə sətirləri", payments: "Ödənişlər",
-  receipts: "Çeklər", report_snapshots: "Saxlanmış hesabatlar", x_reports: "X hesabatları", z_reports: "Z hesabatları",
-  app_settings: "Kassa ayarları", users: "İstifadəçilər", roles: "Rollar",
-  menu_items: "Menyu məhsulları", menu_categories: "Menyu kateqoriyaları", customers: "Müştərilər və partnyorlar",
-  stock_levels: "Anbar qalıqları", stock_movements: "Anbar hərəkətləri", audit_logs: "Texniki audit"
-};
-function psLocalTableName(name) {
-  return PS_LOCAL_DATABASE_NAMES[name] || name;
-}
-function psLocalRowLabel(row) {
-  return row.order_number || row.number || row.full_name || row.name_az || row.name ||
-    row.label || row.title || row.key || row.id || "#" + row.rowId;
-}
-function PsLocalDatabasePanel() {
-  const h = psH;
-  const [tables, setTables] = reactExports.useState([]);
-  const [filters, setFilters] = reactExports.useState({ table: "orders", search: "", start: "", end: "" });
-  const [query, setQuery] = reactExports.useState(filters);
-  const [offset, setOffset] = reactExports.useState(0);
-  const [page, setPage] = reactExports.useState(null);
-  const [selected, setSelected] = reactExports.useState([]);
-  const [review, setReview] = reactExports.useState(null);
-  const [confirmation, setConfirmation] = reactExports.useState("");
-  const [version, setVersion] = reactExports.useState(0);
-  const [busy, setBusy] = reactExports.useState(false);
-  const [error, setError] = reactExports.useState("");
-  const run = (payload) => window.possistemLocalDatabase.run(payload);
-
-  reactExports.useEffect(() => {
-    let live = true;
-    void run({ action: "tables" }).then((response) => {
-      if (!live) return;
-      if (response.success) setTables(response.data.tables);
-      else setError(response.error.message);
-    });
-    return () => { live = false; };
-  }, []);
-  reactExports.useEffect(() => {
-    let live = true;
-    setPage(null);
-    setError("");
-    const from = query.start ? new Date(query.start + "T00:00:00").getTime() : 0;
-    const end = query.end ? new Date(query.end + "T00:00:00") : null;
-    if (end) end.setDate(end.getDate() + 1);
-    void run({ action: "rows", table: query.table, search: query.search, offset, from, to: end ? end.getTime() : 0 }).then((response) => {
-      if (!live) return;
-      if (response.success) setPage(response.data);
-      else setError(response.error.message);
-    });
-    return () => { live = false; };
-  }, [query, offset, version]);
-
-  const isSelected = (table, rowId) => selected.some((row) => row.table === table && row.rowId === rowId);
-  const choose = (row) => {
-    const ref = { table: query.table, rowId: row.rowId, label: psLocalRowLabel(row) };
-    if (isSelected(ref.table, ref.rowId)) {
-      setSelected(selected.filter((item) => item.table !== ref.table || item.rowId !== ref.rowId));
-    } else if (selected.length < 200) {
-      setSelected([...selected, ref]);
-    }
-  };
-  const perform = async (action) => {
-    if (busy) return;
-    setBusy(true);
-    setError("");
-    try {
-      const payload = action === "preview"
-        ? { action, selected: selected.map(({ table, rowId }) => ({ table, rowId })) }
-        : { action, token: review.token, confirmation };
-      const result = await run(payload);
-      if (!result.success) {
-        setError(result.error.message);
-        return;
-      }
-      if (action === "preview") {
-        setReview(result.data);
-        setConfirmation("");
-      } else {
-        toast(result.data.removed + " sətir yerli bazadan silindi", "success");
-        setReview(null);
-        setSelected([]);
-        setVersion(version + 1);
-      }
-    } finally { setBusy(false); }
-  };
-
-  const control = "w-full rounded-lg border border-hairline bg-elevated px-3 py-2 text-sm text-cream";
-  const field = (label, child) => h("label", { className: "grid gap-1 text-sm" }, label, child);
-  const button = (label, props) => jsxRuntimeExports.jsx(OpsButton, { ...props, children: label });
-  const change = (key) => (event) => setFilters({ ...filters, [key]: event.target.value });
-  const affected = review && Object.entries(review.deleted).map(([table, count]) =>
-    h("li", { key: table }, psLocalTableName(table) + " — " + count));
-  const updated = review && Object.entries(review.updated).map(([table, count]) =>
-    h("li", { key: table }, psLocalTableName(table) + " — " + count + " bağlı sətir yenilənəcək"));
-
-  return h("div", { className: "space-y-4" },
-    h("form", { className: "grid gap-3 md:grid-cols-3", onSubmit: (event) => {
-      event.preventDefault();
-      setOffset(0);
-      setQuery({ ...filters });
-    } },
-      field("Yerli cədvəl", h("select", { className: control, value: filters.table, onChange: (event) => {
-        const next = { ...filters, table: event.target.value, search: "", start: "", end: "" };
-        setFilters(next);
-        setOffset(0);
-        setQuery(next);
-      } }, tables.map(({ name }) => h("option", { key: name, value: name },
-        psLocalTableName(name) + (PS_LOCAL_DATABASE_NAMES[name] ? " (" + name + ")" : ""))))),
-      field("Axtarış", h("input", { className: control, value: filters.search, onChange: change("search"), maxLength: 120 })),
-      page?.dateFilter ? field("Başlanğıc tarix", h("input", { className: control, type: "date", value: filters.start, onChange: change("start") })) : null,
-      page?.dateFilter ? field("Son tarix", h("input", { className: control, type: "date", value: filters.end, onChange: change("end") })) : null,
-      h("div", { className: "self-end" }, h("button", { type: "submit", className: "btn primary", disabled: busy }, "Axtar"))),
-    error && !review ? h("p", { role: "alert", className: "text-sm text-danger" }, error) : null,
-    page ? jsxRuntimeExports.jsx(OpsTable, {
-      head: ["Seç", "Qeyd", "Məbləğ", "Sətir №", "Tarix"],
-      empty: "Bu axtarış üzrə qeyd yoxdur",
-      rows: page.rows.map((row) => [
-        h("input", { type: "checkbox", checked: isSelected(query.table, row.rowId),
-          disabled: busy || (selected.length >= 200 && !isSelected(query.table, row.rowId)),
-          "aria-label": "Seç " + psLocalRowLabel(row), onChange: () => choose(row) }),
-        h("span", { title: [row.id, row.order_id].filter(Boolean).join(" · ") }, psLocalRowLabel(row), row.status ? " · " + row.status : ""),
-        row.total_minor != null || row.amount_minor != null ? formatMoney(Number(row.total_minor ?? row.amount_minor)) : "—",
-        row.rowId,
-        row.closed_at || row.doc_at || row.created_at ? opsWhen(Number(row.closed_at || row.doc_at || row.created_at)) : "—"
-      ])
-    }) : null,
-    h("div", { className: "flex flex-wrap items-center gap-2" },
-      button("Əvvəlki", { disabled: busy || offset === 0, onClick: () => setOffset(offset - 50) }),
-      button("Sonrakı", { disabled: busy || !page?.hasMore, onClick: () => setOffset(offset + 50) }),
-      h("span", { className: "text-sm text-muted" }, selected.length + " sətir seçilib"),
-      button("Seçimi təmizlə", { disabled: busy || !selected.length, onClick: () => setSelected([]) }),
-      button("Silməyə bax", { tone: "danger", disabled: busy || !selected.length, onClick: () => void perform("preview") })),
-    review ? jsxRuntimeExports.jsx(PsAdminDialog, { title: "Yerli bazadan həmişəlik sil", busy,
-      onClose: () => { setReview(null); setError(""); },
-      children: h("div", { className: "space-y-3" },
-        h("p", null, selected.length + " seçilmiş qeyd"),
-        h("ul", { className: "max-h-28 overflow-auto text-sm" },
-          (review.selected || selected).map(({ table, rowId, label }) =>
-            h("li", { key: JSON.stringify([table, rowId]) }, psLocalTableName(table) + " · " + (label || "#" + rowId)))),
-        h("ul", { className: "max-h-36 overflow-auto text-sm" }, affected, updated),
-        review.blockers.length ? h("div", { className: "space-y-2", role: "alert" },
-          h("p", null, "Silmək üçün aşağıdakı bağlı qeydləri də seçin."),
-          h("ul", { className: "max-h-36 overflow-auto text-sm" }, review.blockers.map(({ table, rowId, parent }, index) =>
-            h("li", { key: index }, psLocalTableName(table) + " #" + rowId + " → " + psLocalTableName(parent)))),
-          button("Bağlı qeydləri seçimə əlavə et", { disabled: busy, onClick: () => {
-            const rows = [...selected];
-            for (const { table, rowId } of review.blockers) {
-              if (rowId && rows.length < 200 && !rows.some((row) => row.table === table && row.rowId === rowId)) {
-                rows.push({ table, rowId, label: "#" + rowId });
-              }
-            }
-            setSelected(rows);
-            setReview(null);
-          } })) : null,
-        error ? h("p", { role: "alert", className: "text-sm text-danger" }, error) : null,
-        review.token ? h("div", { className: "space-y-2" },
-          field("Daimi silməni təsdiqləmək üçün SİL yazın", h("input", {
-            className: control, value: confirmation, onChange: (event) => setConfirmation(event.target.value.trim().toLocaleUpperCase("az")),
-            autoComplete: "off"
-          })),
-          button("Həmişəlik sil", { tone: "danger", disabled: busy || confirmation !== "SİL", onClick: () => void perform("delete") })) : null)
-    }) : null);
-}
 function PsManagementSettingsContent() {
   const { t, lang, setLang } = useI18n();
-  const canManageLocalDatabase = useAuthStore((state) => Boolean(window.possistemLocalDatabase) && state.hasPermission("database.maintainLocal"));
   const [confirm, confirmDialog] = useConfirm();
   const navigate = useNavigate();
   const hasPermission = useAuthStore((s) => s.hasPermission);
@@ -30824,7 +30678,6 @@ jsxRuntimeExports.jsxs(SettingsAccordion,{id:"system",title:psAdminText("Proqram
           }
         )
       ] })]}),
-      canManageLocalDatabase ? jsxRuntimeExports.jsx(SettingsAccordion, { id: "local-database", title: "Yerli baza", hint: "Qeydləri seç və sil", danger: true, children: jsxRuntimeExports.jsx(PsLocalDatabasePanel, {}) }) : null,
       hasPermission("system.reset") || hasPermission("settings.manage") ? /* @__PURE__ */ jsxRuntimeExports.jsxs(SettingsAccordion, { id: "danger", title: t.settings.dangerZone, hint: t.settings.dangerZoneHint, danger: true, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted", children: t.settings.dangerZoneHint }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "block text-sm", children: [
@@ -33562,7 +33415,34 @@ function PsDeliveryTable({ head, rows, empty }) {
 
 /* MANAGEMENT_COMPONENTS_END */
 
+
+
+
+
 /* SUPPORT_COMPONENTS_START */
+function PsAssistantReplyBody({ body, animate, onProgress }) {
+  const text = String(body || "");
+  const characters = reactExports.useMemo(() => Array.from(text), [text]);
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const [visible, setVisible] = reactExports.useState(animate && !reduced ? 0 : characters.length);
+  reactExports.useEffect(() => {
+    if (!animate || reduced) {
+      setVisible(characters.length);
+      return;
+    }
+    let frame;
+    const start = performance.now();
+    const tick = (now) => {
+      const length = PsStockAssistant.revealedLength(characters.length, now - start);
+      setVisible(length);
+      onProgress?.();
+      if (length < characters.length) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [animate, characters.length, reduced, onProgress]);
+  return /* @__PURE__ */ psH("p", null, visible < characters.length ? /* @__PURE__ */ psH("span", { "aria-hidden": "true" }, characters.slice(0, visible).join(""), /* @__PURE__ */ psH("i", { className: "ps-support-caret" })) : text);
+}
 function SupportPage() {
   const { lang = "az" } = useI18n(), t = (az, tr, en) => lang === "tr" ? tr : lang === "en" ? en : az;
   const [mode, setMode] = reactExports.useState("assistant"), [messages, setMessages] = reactExports.useState([]), [local, setLocal] = reactExports.useState([]), [draft, setDraft] = reactExports.useState(""), [busy, setBusy] = reactExports.useState(false), [error, setError] = reactExports.useState("");
@@ -33583,8 +33463,52 @@ function SupportPage() {
   };
   const [copied, setCopied] = reactExports.useState(""), [copying, setCopying] = reactExports.useState(false), copyTimer = reactExports.useRef(null), copyLock = reactExports.useRef(false);
   const session = useAuthStore((s) => s.session), owner = session?.userId, has = useAuthStore((s) => s.hasPermission) || (() => false), rights = ["inventory.view", "inventory.manage", "inventory.adjust", "catalog.manage", "reports.view", "cash.accounts", "order.view", "recipes.manage", "tables.layout", "receipt.print", "printer.manage", "reports.x", "suppliers.view", "delivery.view", "suppliers.manage", "suppliers.receive", "reports.z"].map((key) => has(key)).join(",");
-  const reportClient = (granted) => window.possistemLocalDatabase && granted("database.maintainLocal") ? window.possistemLocalDatabase : window.possistemDemoReportMaintenance && granted("reports.z") ? window.possistemDemoReportMaintenance : null;
-  const canDeleteReports = Boolean(reportClient(has)), demoReports = Boolean(window.possistemDemoReportMaintenance);
+  const demoReports = Boolean(window.possistemDemoReportMaintenance);
+  const canDeleteReports = demoReports ? has("reports.z") : has("database.maintainLocal");
+  const [accessOpen, setAccessOpen] = reactExports.useState(false), [accessCode, setAccessCode] = reactExports.useState(""), [demoCode, setDemoCode] = reactExports.useState("");
+  const [accessError, setAccessError] = reactExports.useState(""), [accessBusy, setAccessBusy] = reactExports.useState(false), [accessUntil, setAccessUntil] = reactExports.useState(0);
+  const [reportOffer, setReportOffer] = reactExports.useState(null), [animatedId, setAnimatedId] = reactExports.useState(null);
+  const accessOn = accessUntil > Date.now();
+  const submitAccess = (payload) => window.pos.support.assistant(payload);
+  const needsAccess = t("Bu \u0259m\u0259liyyat \xFC\xE7\xFCn icaz\u0259 yoxdur. X\xFCsusi giri\u015Fi aktiv edin.", "Bu i\u015Flem i\xE7in izin yok. \xD6zel eri\u015Fimi etkinle\u015Ftirin.", "This action requires permission. Activate special access.");
+  const localReply = (input, reply) => {
+    if (chat.current?.valid()) chat.current.replyLocal(input, reply);
+    else {
+      setReportNotice(reply);
+      editDraft("");
+    }
+  };
+  const confirmAccess = async (event) => {
+    event.preventDefault();
+    if (!accessCode || accessBusy) return;
+    const current = epoch.current, code = accessCode;
+    setAccessCode("");
+    setAccessError("");
+    setAccessBusy(true);
+    try {
+      const response = await submitAccess({ action: "access:unlock", code });
+      if (current !== epoch.current) return;
+      if (!response.success) throw Error(response.error?.message || needsAccess);
+      setAccessUntil(response.data.expiresAt);
+      setAccessOpen(false);
+      setDemoCode("");
+      localReply(t("X\xFCsusi giri\u015F", "\xD6zel eri\u015Fim", "Special access"), t("\u0130caz\u0259 aktivl\u0259\u015Fdi. \u0130ndi hans\u0131 \u0259m\u0259liyyat\u0131 etm\u0259k ist\u0259diyinizi yaz\u0131n.", "Yetki etkin. \u015Eimdi yapmak istedi\u011Finiz i\u015Flemi yaz\u0131n.", "Access is active. Type the action you want to perform."));
+    } catch (e) {
+      if (current === epoch.current) setAccessError(e.message || needsAccess);
+    } finally {
+      if (current === epoch.current) setAccessBusy(false);
+    }
+  };
+  reactExports.useEffect(() => {
+    if (!accessUntil) return;
+    const timer = setTimeout(() => {
+      setAccessUntil(0);
+      setReportOffer(null);
+      setReportDates(null);
+      setReportReview(null);
+    }, Math.max(0, accessUntil - Date.now()));
+    return () => clearTimeout(timer);
+  }, [accessUntil]);
   const [reportReview, setReportReview] = reactExports.useState(null), [reportDates, setReportDates] = reactExports.useState(null), [reportBusy, setReportBusy] = reactExports.useState(false);
   const [reportOutcome, setReportOutcome] = reactExports.useState(""), [reportNotice, setReportNotice] = reactExports.useState("");
   const cancelReportReview = () => {
@@ -33598,9 +33522,10 @@ function SupportPage() {
   };
   const localReportAction = async (payload, dateRange) => {
     if (reportLock.current) return;
-    const client = reportClient(useAuthStore.getState().hasPermission);
-    if (!client) {
-      reportError(t("Hesabatlar\u0131 silm\u0259k \xFC\xE7\xFCn yerli baza icaz\u0259si laz\u0131md\u0131r.", "Rapor silmek i\xE7in yerel veritaban\u0131 yetkisi gerekir.", "Local database permission is required to delete reports."));
+    if (!canDeleteReports || !accessOn) {
+      setReportOffer(null);
+      setAccessOpen(true);
+      setReportNotice(needsAccess);
       return;
     }
     const current = epoch.current, previewing = payload.action !== "delete";
@@ -33609,8 +33534,12 @@ function SupportPage() {
     setError("");
     if (previewing) setReportDates(null);
     try {
-      const response = await client.run(payload);
+      const response = await submitAccess({ action: "access:reports", request: payload });
       if (current !== epoch.current || modeRef.current !== "assistant") return;
+      if (!response.success && response.error?.code === "E_ACCESS_DENIED") {
+        setAccessUntil(0);
+        setAccessOpen(true);
+      }
       if (!response.success) throw Error(response.error?.message || t("Yerli \u0259m\u0259liyyat al\u0131nmad\u0131.", "Yerel i\u015Flem ba\u015Far\u0131s\u0131z oldu.", "The local operation failed."));
       const result = response.data;
       if (previewing && result.token) {
@@ -33675,11 +33604,39 @@ function SupportPage() {
     setCopying(false);
     copyLock.current = false;
     locked.current = false;
+    setAccessOpen(false);
+    setAccessCode("");
+    setDemoCode("");
+    setAccessError("");
+    setAccessBusy(false);
+    setAccessUntil(0);
+    setReportOffer(null);
+    setAnimatedId(null);
+    let previousReply = null, historyLoaded = false;
     const valid = () => useAuthStore.getState?.()?.session === session && ["inventory.view", "inventory.manage", "inventory.adjust", "catalog.manage", "reports.view", "cash.accounts", "order.view", "recipes.manage", "tables.layout", "receipt.print", "printer.manage", "reports.x", "suppliers.view", "delivery.view", "suppliers.manage", "suppliers.receive", "reports.z"].map((k) => useAuthStore.getState?.()?.hasPermission?.(k) ?? has(k)).join(",") === rights;
-    void PsStockAssistant.openLocalConversation({ language: lang, api: window.pos, has: (key) => useAuthStore.getState?.()?.hasPermission?.(key) ?? has(key), billing: window.possistemBilling, transport: (payload) => window.pos.support.assistant(payload), valid }).then((controller) => {
+    void PsStockAssistant.openLocalConversation({
+      language: lang,
+      api: window.pos,
+      has: (key) => useAuthStore.getState?.()?.hasPermission?.(key) ?? has(key),
+      billing: window.possistemBilling,
+      transport: (payload) => window.pos.support.assistant(payload),
+      authorizeWrite: async () => {
+        const r = await window.pos.support.assistant({ action: "access:check" });
+        if (!r.success) {
+          setAccessUntil(0);
+          setAccessOpen(true);
+          throw Object.assign(Error(needsAccess), { code: "E_ACCESS_DENIED" });
+        }
+      },
+      valid
+    }).then((controller) => {
       if (current !== epoch.current) return;
       chat.current = controller;
       unsubscribe = controller.subscribe((state) => {
+        const newest = state.messages.at(-1);
+        if (historyLoaded && newest?.author === "helper" && newest.id !== previousReply) setAnimatedId(newest.id);
+        historyLoaded = true;
+        previousReply = newest?.id;
         setLocal(state.messages);
         setDraft(state.draft);
         setMode(state.mode);
@@ -33714,6 +33671,9 @@ function SupportPage() {
   const switchMode = (value) => {
     setReportReview(null);
     setReportDates(null);
+    setReportOffer(null);
+    setAccessOpen(false);
+    setAccessCode("");
     chat.current?.setMode(value);
     setMode(value);
     setError("");
@@ -33731,11 +33691,27 @@ function SupportPage() {
   };
   reactExports.useEffect(() => {
     list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "auto" });
-  }, [messages, local, mode, busy, error]);
+  }, [messages, local, mode, busy, error, accessOpen, reportOffer]);
   const send = (input = draft, display = input, fromComposer = false) => {
     const value = input.trim();
     if (!value || locked.current || busy || reportLock.current || reportReview || reportDates) return;
     if (mode === "assistant" && fromComposer) {
+      const intent = PsStockAssistant.assistantAccessIntent(value);
+      if (intent === "activate") {
+        editDraft("");
+        setAccessOpen(true);
+        return;
+      }
+      if (intent === "demoSales" && demoReports) {
+        if (!canDeleteReports || !accessOn) {
+          localReply(value, needsAccess);
+          setAccessOpen(true);
+        } else {
+          localReply(value, t("Demo sat\u0131\u015Flar\u0131na baxmaq v\u0259 silm\u0259ni t\u0259sdiql\u0259m\u0259k \xFC\xE7\xFCn kart\u0131 a\xE7\u0131n.", "Sat\u0131\u015Flara bakmak ve silmeyi onaylamak i\xE7in kart\u0131 a\xE7\u0131n.", "Open the card to review and confirm demo sales deletion."));
+          setReportOffer({ demoSales: true });
+        }
+        return;
+      }
       const lastReply = local.at(-1)?.author === "helper" ? local.at(-1).body : "";
       if (PsStockAssistant.isReportStatusQuestion(value, lastReply, reportOutcome)) {
         if (!reportOutcome) setReportOutcome("unconfirmed");
@@ -33749,16 +33725,20 @@ function SupportPage() {
       }
       const request = PsStockAssistant.parseReportDeletion(value);
       if (request) {
-        if (request.invalid && canDeleteReports) setReportDates({ from: "", through: "", kind: request.kind });
-        else if (request.invalid) reportError(t("Hesabatlar\u0131 silm\u0259k \xFC\xE7\xFCn yerli baza icaz\u0259si laz\u0131md\u0131r.", "Rapor silmek i\xE7in yerel veritaban\u0131 yetkisi gerekir.", "Local database permission is required to delete reports."), value);
-        else if (request.current) void localReportAction({ action: "previewCurrentX" }, request);
-        else void localReportAction({ action: "previewReports", ...request }, request);
+        if (!canDeleteReports || !accessOn) {
+          localReply(value, needsAccess);
+          setAccessOpen(true);
+        } else {
+          localReply(value, t("Tarix aral\u0131\u011F\u0131n\u0131 yoxlay\u0131b silm\u0259y\u0259 baxmaq \xFC\xE7\xFCn kart\u0131 a\xE7\u0131n.", "Tarih aral\u0131\u011F\u0131n\u0131 kontrol edip silmeyi \xF6nizlemek i\xE7in kart\u0131 a\xE7\u0131n.", "Open the card to review the dates and preview deletion."));
+          setReportOffer({ request });
+        }
         return;
       }
     }
     if (loading || !chat.current) return;
     setReportOutcome("");
     setReportNotice("");
+    setReportOffer(null);
     if (mode === "assistant" && !/^(live agent|operator|canli destek|emekdas)$/i.test(PsStockAssistant.normalize(value))) {
       void chat.current.send(value, display);
       return;
@@ -33811,18 +33791,22 @@ function SupportPage() {
       }
     }
   };
+  const followReply = reactExports.useCallback(() => {
+    const panel = list.current;
+    if (panel && panel.scrollHeight - panel.scrollTop - panel.clientHeight < 130) panel.scrollTop = panel.scrollHeight;
+  }, []);
   const offline = !online && mode === "assistant", scopeValid = chat.current?.valid() ?? false, rows = !scopeValid ? [] : mode === "agent" ? messages : local, lastAdmin = messages.filter((m) => m.authorKind === "admin").at(-1);
   reactExports.useEffect(() => {
-    if (!busy && local.length) composer.current?.focus({ preventScroll: true });
+    if (!busy && !accessOpen && local.length) composer.current?.focus({ preventScroll: true });
   }, [busy, local.length]);
-  return /* @__PURE__ */ psH("section", { className: "ps-support-page" }, /* @__PURE__ */ psH("header", null, /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("h1", null, t("K\xF6m\u0259k\xE7i", "Yard\u0131mc\u0131", "Assistant")), /* @__PURE__ */ psH("p", { className: "ps-support-caption" }, t("Anbar, sat\u0131\u015F v\u0259 kassa bar\u0259d\u0259 soru\u015Fun. \u0130caz\u0259li m\u0259lumatlar\u0131n\u0131za bax\u0131m.", "Stok, sat\u0131\u015F ve kasa hakk\u0131nda sorun. Yetkili verilerinizi kontrol edeyim.", "Ask about inventory, sales and cash. I can check your permitted data."))), /* @__PURE__ */ psH("div", { className: "ps-support-header-actions" }, /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-copy-all", disabled: copying || !rows.length, onClick: () => copy(PsStockAssistant.chatTranscript(rows, lang), "all") }, copied === "all" ? t("Kopyaland\u0131", "Kopyaland\u0131", "Copied") : t("S\xF6hb\u0259ti kopyala", "Sohbeti kopyala", "Copy conversation")), mode === "assistant" && /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-clear", disabled: busy || loading || !scopeValid || !local.length, onClick: () => setAskClear(true) }, t("S\xF6hb\u0259ti sil", "Sohbeti sil", "Delete conversation")), /* @__PURE__ */ psH("div", { role: "tablist", "aria-label": t("D\u0259st\u0259k n\xF6v\xFC", "Destek t\xFCr\xFC", "Support type") }, /* @__PURE__ */ psH("button", { role: "tab", disabled: busy, "aria-selected": mode === "assistant", onClick: () => switchMode("assistant") }, t("K\xF6m\u0259k\xE7i", "Yard\u0131mc\u0131", "Assistant")), /* @__PURE__ */ psH("button", { role: "tab", disabled: busy, "aria-selected": mode === "agent", onClick: () => switchMode("agent") }, t("\u018Fm\u0259kda\u015F", "Temsilci", "Agent"), lastAdmin && /* @__PURE__ */ psH("span", null, " \xB7 ", t("Cavab var", "Yan\u0131t var", "New reply")))))), mode === "assistant" && canDeleteReports && /* @__PURE__ */ psH("div", { className: "ps-support-chat-choices" }, /* @__PURE__ */ psH("button", { type: "button", disabled: busy || reportBusy || !!reportReview || !!reportDates, onClick: () => setReportDates({ from: "", through: "" }) }, t("Silm\u0259k \xFC\xE7\xFCn hesabat tarixl\u0259rini se\xE7", "Silmek i\xE7in rapor tarihlerini se\xE7", "Select report dates for deletion"))), mode === "assistant" && demoReports && canDeleteReports && /* @__PURE__ */ psH("div", { className: "ps-support-chat-choices" }, /* @__PURE__ */ psH("button", { type: "button", disabled: busy || reportBusy || !!reportDates || !!reportReview, onClick: () => void localReportAction({ action: "previewDemoSales" }) }, t("Bug\xFCnk\xFC demo sat\u0131\u015Flar\u0131n\u0131 sil", "Bug\xFCnk\xFC demo sat\u0131\u015Flar\u0131n\u0131 sil", "Delete today\u2019s demo sales"))), reportNotice && mode === "assistant" && /* @__PURE__ */ psH("p", { role: "status" }, reportNotice), reportDates && canDeleteReports && mode === "assistant" && /* @__PURE__ */ psH(PsAdminDialog, { title: t("Hesabat \xFC\xE7\xFCn tarix aral\u0131\u011F\u0131n\u0131 se\xE7", "Rapor tarih aral\u0131\u011F\u0131n\u0131 se\xE7", "Select the report date range"), busy: reportBusy, onClose: () => setReportDates(null) }, /* @__PURE__ */ psH("form", { onSubmit: (event) => {
+  return /* @__PURE__ */ psH("section", { className: "ps-support-page" }, /* @__PURE__ */ psH("header", null, /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("h1", null, t("K\xF6m\u0259k\xE7i", "Yard\u0131mc\u0131", "Assistant")), /* @__PURE__ */ psH("p", { className: "ps-support-caption" }, t("Anbar, sat\u0131\u015F v\u0259 kassa bar\u0259d\u0259 soru\u015Fun. \u0130caz\u0259li m\u0259lumatlar\u0131n\u0131za bax\u0131m.", "Stok, sat\u0131\u015F ve kasa hakk\u0131nda sorun. Yetkili verilerinizi kontrol edeyim.", "Ask about inventory, sales and cash. I can check your permitted data."))), /* @__PURE__ */ psH("div", { className: "ps-support-header-actions" }, mode === "assistant" && /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-access-link", onClick: () => setAccessOpen((v) => !v), "aria-expanded": accessOpen }, accessOn ? t("\u0130caz\u0259 aktivdir", "Yetki etkin", "Access active") : t("X\xFCsusi giri\u015F", "\xD6zel eri\u015Fim", "Special access")), /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-copy-all", disabled: copying || !rows.length, onClick: () => copy(PsStockAssistant.chatTranscript(rows, lang), "all") }, copied === "all" ? t("Kopyaland\u0131", "Kopyaland\u0131", "Copied") : t("S\xF6hb\u0259ti kopyala", "Sohbeti kopyala", "Copy conversation")), mode === "assistant" && /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-clear", disabled: busy || loading || !scopeValid || !local.length, onClick: () => setAskClear(true) }, t("S\xF6hb\u0259ti sil", "Sohbeti sil", "Delete conversation")), /* @__PURE__ */ psH("div", { role: "tablist", "aria-label": t("D\u0259st\u0259k n\xF6v\xFC", "Destek t\xFCr\xFC", "Support type") }, /* @__PURE__ */ psH("button", { role: "tab", disabled: busy, "aria-selected": mode === "assistant", onClick: () => switchMode("assistant") }, t("K\xF6m\u0259k\xE7i", "Yard\u0131mc\u0131", "Assistant")), /* @__PURE__ */ psH("button", { role: "tab", disabled: busy, "aria-selected": mode === "agent", onClick: () => switchMode("agent") }, t("\u018Fm\u0259kda\u015F", "Temsilci", "Agent"), lastAdmin && /* @__PURE__ */ psH("span", null, " \xB7 ", t("Cavab var", "Yan\u0131t var", "New reply")))))), reportNotice && mode === "assistant" && /* @__PURE__ */ psH("p", { role: "status" }, reportNotice), reportDates && canDeleteReports && accessOn && mode === "assistant" && /* @__PURE__ */ psH(PsAdminDialog, { title: t("Hesabat \xFC\xE7\xFCn tarix aral\u0131\u011F\u0131n\u0131 se\xE7", "Rapor tarih aral\u0131\u011F\u0131n\u0131 se\xE7", "Select the report date range"), busy: reportBusy, onClose: () => setReportDates(null) }, /* @__PURE__ */ psH("form", { onSubmit: (event) => {
     event.preventDefault();
     const range = PsStockAssistant.reportDateRange(reportDates.from, reportDates.through);
     if (range) {
       const query = reportDates.kind ? { ...range, kind: reportDates.kind } : range;
       void localReportAction({ action: "previewReports", ...query }, query);
     }
-  }, className: "grid gap-3" }, /* @__PURE__ */ psH("label", null, t("\u0130lk g\xFCn", "\u0130lk g\xFCn", "First day"), /* @__PURE__ */ psH("input", { required: true, type: "date", value: reportDates.from, onChange: (event) => setReportDates({ ...reportDates, from: event.target.value }) })), /* @__PURE__ */ psH("label", null, t("Son g\xFCn (daxil)", "Son g\xFCn (dahil)", "Last day (inclusive)"), /* @__PURE__ */ psH("input", { required: true, type: "date", min: reportDates.from || void 0, value: reportDates.through, onChange: (event) => setReportDates({ ...reportDates, through: event.target.value }) })), /* @__PURE__ */ psH("button", { type: "submit", className: "btn primary", disabled: reportBusy || !PsStockAssistant.reportDateRange(reportDates.from, reportDates.through) }, t("\xD6n bax\u0131\u015F", "\xD6nizle", "Preview")))), reportReview && canDeleteReports && mode === "assistant" && /* @__PURE__ */ psH(PsAdminDialog, { title: reportReview.demoSales ? t("Demo sat\u0131\u015Flar\u0131n\u0131n silinm\u0259sini t\u0259sdiql\u0259", "Demo sat\u0131\u015Flar\u0131n\u0131n silinmesini onayla", "Confirm demo sales deletion") : t("Hesabatlar\u0131n silinm\u0259sini t\u0259sdiql\u0259", "Raporlar\u0131n silinmesini onayla", "Confirm report deletion"), busy: reportBusy, onClose: cancelReportReview }, /* @__PURE__ */ psH("div", { className: "space-y-3" }, /* @__PURE__ */ psH("p", null, reportReview.from, " \u2013 ", reportReview.through), demoReports && /* @__PURE__ */ psH("p", null, t("Yaln\u0131z bu brauzer sessiyas\u0131n\u0131n s\u0131naq qeydl\u0259ri silin\u0259c\u0259k.", "Yaln\u0131zca bu taray\u0131c\u0131 oturumunun deneme kay\u0131tlar\u0131 silinecek.", "Only sample records in this browser session will be deleted.")), /* @__PURE__ */ psH("p", null, t("Yerli bazadan silin\u0259c\u0259k qeydl\u0259r", "Yerel veritaban\u0131ndan silinecek kay\u0131tlar", "Records to delete from the local database"), " \xB7 ", reportReview.removed), /* @__PURE__ */ psH("ul", null, Object.entries(reportReview.deleted || {}).map(([table, count]) => /* @__PURE__ */ psH("li", { key: table }, {
+  }, className: "grid gap-3" }, /* @__PURE__ */ psH("label", null, t("\u0130lk g\xFCn", "\u0130lk g\xFCn", "First day"), /* @__PURE__ */ psH("input", { required: true, type: "date", value: reportDates.from, onChange: (event) => setReportDates({ ...reportDates, from: event.target.value }) })), /* @__PURE__ */ psH("label", null, t("Son g\xFCn (daxil)", "Son g\xFCn (dahil)", "Last day (inclusive)"), /* @__PURE__ */ psH("input", { required: true, type: "date", min: reportDates.from || void 0, value: reportDates.through, onChange: (event) => setReportDates({ ...reportDates, through: event.target.value }) })), /* @__PURE__ */ psH("button", { type: "submit", className: "btn primary", disabled: reportBusy || !PsStockAssistant.reportDateRange(reportDates.from, reportDates.through) }, t("\xD6n bax\u0131\u015F", "\xD6nizle", "Preview")))), reportReview && canDeleteReports && accessOn && mode === "assistant" && /* @__PURE__ */ psH(PsAdminDialog, { title: reportReview.demoSales ? t("Demo sat\u0131\u015Flar\u0131n\u0131n silinm\u0259sini t\u0259sdiql\u0259", "Demo sat\u0131\u015Flar\u0131n\u0131n silinmesini onayla", "Confirm demo sales deletion") : t("Hesabatlar\u0131n silinm\u0259sini t\u0259sdiql\u0259", "Raporlar\u0131n silinmesini onayla", "Confirm report deletion"), busy: reportBusy, onClose: cancelReportReview }, /* @__PURE__ */ psH("div", { className: "space-y-3" }, /* @__PURE__ */ psH("p", null, reportReview.from, " \u2013 ", reportReview.through), demoReports && /* @__PURE__ */ psH("p", null, t("Yaln\u0131z bu brauzer sessiyas\u0131n\u0131n s\u0131naq qeydl\u0259ri silin\u0259c\u0259k.", "Yaln\u0131zca bu taray\u0131c\u0131 oturumunun deneme kay\u0131tlar\u0131 silinecek.", "Only sample records in this browser session will be deleted.")), /* @__PURE__ */ psH("p", null, t("Yerli bazadan silin\u0259c\u0259k qeydl\u0259r", "Yerel veritaban\u0131ndan silinecek kay\u0131tlar", "Records to delete from the local database"), " \xB7 ", reportReview.removed), /* @__PURE__ */ psH("ul", null, Object.entries(reportReview.deleted || {}).map(([table, count]) => /* @__PURE__ */ psH("li", { key: table }, {
     report_snapshots: t("Saxlanm\u0131\u015F hesabatlar", "Kay\u0131tl\u0131 raporlar", "Saved reports"),
     x_reports: t("X hesabatlar\u0131", "X raporlar\u0131", "X reports"),
     z_reports: t("Z hesabatlar\u0131", "Z raporlar\u0131", "Z reports"),
@@ -33834,7 +33818,20 @@ function SupportPage() {
   }[table] || table, " \xB7 ", count))), /* @__PURE__ */ psH("p", null, reportReview.demoSales ? t("Ba\u011Flanm\u0131\u015F demo qaim\u0259l\u0259ri, \xF6d\u0259ni\u015Fl\u0259r v\u0259 cari X hesabatlar\u0131 silin\u0259c\u0259k. A\xE7\u0131q masalarda i\u015F davam ed\u0259c\u0259k.", "Kapanm\u0131\u015F demo fi\u015Fleri, \xF6demeler ve X raporlar\u0131 silinecek. A\xE7\u0131k masalar \xE7al\u0131\u015Fmaya devam edecek.", "Closed demo sales, payments and current X reports will be deleted. Open tables stay available.") : t("Sat\u0131\u015F v\u0259 \xF6d\u0259ni\u015F qeydl\u0259ri saxlan\u0131l\u0131r.", "Sat\u0131\u015F ve \xF6deme kay\u0131tlar\u0131 korunur.", "Sales and payment records are kept.")), /* @__PURE__ */ psH(OpsButton, { tone: "danger", disabled: reportBusy, onClick: () => void localReportAction({ action: "delete", token: reportReview.token, confirmation: "S\u0130L" }) }, reportReview.demoSales ? t("Demo sat\u0131\u015Flar\u0131n\u0131 h\u0259mi\u015F\u0259lik sil", "Demo sat\u0131\u015Flar\u0131n\u0131 kal\u0131c\u0131 olarak sil", "Permanently delete demo sales") : t("Hesabatlar\u0131 h\u0259mi\u015F\u0259lik sil", "Raporlar\u0131 kal\u0131c\u0131 olarak sil", "Permanently delete reports")), " ", !reportReview.demoSales && /* @__PURE__ */ psH(OpsButton, { tone: "quiet", disabled: reportBusy, onClick: () => {
     setReportDates({ from: reportReview.from, through: reportReview.through, kind: reportReview.kind });
     setReportReview(null);
-  } }, t("Tarixl\u0259ri d\u0259yi\u015F", "Tarihleri de\u011Fi\u015Ftir", "Change dates")), " ", /* @__PURE__ */ psH(OpsButton, { tone: "quiet", disabled: reportBusy, onClick: cancelReportReview }, t("\u0130mtina", "\u0130ptal", "Cancel")))), offline && /* @__PURE__ */ psH("div", { role: "status", className: "ps-support-offline" }, canDeleteReports ? t("\u0130nternet yoxdur. Yerli hesabat silm\u0259 \u0259mri i\u015Fl\u0259yir.", "\u0130nternet yok. Yerel rapor silme komutu kullan\u0131labilir.", "No internet. Local report deletion is available.") : t("\u0130nternet yoxdur. K\xF6m\u0259k\xE7i yaln\u0131z internet olanda i\u015Fl\u0259yir; internet qay\u0131danda yaza bil\u0259rsiniz.", "\u0130nternet yok. Yard\u0131mc\u0131 yaln\u0131zca internet varken \xE7al\u0131\u015F\u0131r.", "No internet. The assistant works only online; you can write again when it is back.")), askClear && /* @__PURE__ */ psH("div", { className: "ps-support-delete-confirm", role: "alertdialog", "aria-label": t("S\xF6hb\u0259ti sil", "Sohbeti sil", "Delete conversation") }, /* @__PURE__ */ psH("p", null, t("Bu komp\xFCterd\u0259 saxlanan k\xF6m\u0259k\xE7i s\xF6hb\u0259ti silinsin?", "Bu bilgisayardaki yard\u0131mc\u0131 sohbeti silinsin mi?", "Delete the assistant conversation saved on this computer?")), /* @__PURE__ */ psH("button", { type: "button", disabled: busy, onClick: () => void clearChat() }, t("Sil", "Sil", "Delete")), /* @__PURE__ */ psH("button", { type: "button", disabled: busy, onClick: () => setAskClear(false) }, t("L\u0259\u011Fv et", "\u0130ptal", "Cancel"))), /* @__PURE__ */ psH("div", { className: "ps-support-messages", ref: list, role: "log", "aria-live": "polite", "aria-busy": busy }, loading && /* @__PURE__ */ psH("p", { role: "status" }, t("S\xF6hb\u0259t a\xE7\u0131l\u0131r\u2026", "Sohbet a\xE7\u0131l\u0131yor\u2026", "Loading conversation\u2026")), !loading && !rows.length && /* @__PURE__ */ psH("div", { className: "ps-support-welcome" }, /* @__PURE__ */ psH("p", null, mode === "assistant" ? t("Salam! Siz\u0259 nec\u0259 k\xF6m\u0259k ed\u0259 bil\u0259r\u0259m?", "Merhaba! Nas\u0131l yard\u0131mc\u0131 olabilirim?", "Hello! How can I help?") : t("D\u0259st\u0259k \u0259m\u0259kda\u015F\u0131na mesaj\u0131n\u0131z\u0131 yaz\u0131n.", "Destek temsilcisine mesaj\u0131n\u0131z\u0131 yaz\u0131n.", "Write your message to the support team.")), mode === "assistant" && /* @__PURE__ */ psH("div", { className: "ps-support-chat-choices" }, ["Anbar\u0131mda n\u0259 var?", "Bug\xFCnk\xFC sat\u0131\u015F", "Kassada n\u0259 q\u0259d\u0259r pul var?"].map((value) => /* @__PURE__ */ psH("button", { key: value, disabled: busy || offline, onClick: () => send(value) }, value)))), rows.map((m, i) => /* @__PURE__ */ psH("article", { key: m.id || i, className: m.author === "me" || m.authorKind === "customer" ? "is-me" : "is-helper" }, /* @__PURE__ */ psH("small", null, m.author === "me" || m.authorKind === "customer" ? t("Siz", "Siz", "You") : m.authorKind === "admin" ? t("D\u0259st\u0259k \u0259m\u0259kda\u015F\u0131", "Destek temsilcisi", "Support agent") : t("K\xF6m\u0259k\xE7i", "Yard\u0131mc\u0131", "Assistant"), m.ai && /* @__PURE__ */ psH("span", { className: "ps-support-ai", title: t("Bu sual\u0131 s\xFCni intellekt (Groq) oxudu", "Bu soruyu yapay zek\xE2 (Groq) okudu", "This question was read by AI (Groq)") }, "AI")), /* @__PURE__ */ psH("p", null, m.body), m.files?.length > 0 && /* @__PURE__ */ psH("div", { className: "ps-chat-files" }, m.files.map((f) => /* @__PURE__ */ psH("div", { key: f.path, className: "ps-chat-file" }, /* @__PURE__ */ psH("svg", { className: "ps-chat-file-icon", viewBox: "0 0 32 40", "aria-hidden": "true" }, /* @__PURE__ */ psH("path", { d: "M4 1.5h16l8.5 8.5v26.5a2 2 0 0 1-2 2h-22.5a2 2 0 0 1-2-2v-33a2 2 0 0 1 2-2z", fill: "#fff", stroke: "#c8362e", strokeWidth: "1.5" }), /* @__PURE__ */ psH("path", { d: "M20 1.5v8.5h8.5", fill: "none", stroke: "#c8362e", strokeWidth: "1.5" }), /* @__PURE__ */ psH("rect", { x: "2", y: "22", width: "22", height: "10", rx: "2", fill: "#c8362e" }), /* @__PURE__ */ psH("text", { x: "13", y: "29.6", textAnchor: "middle", fontSize: "7.5", fontWeight: "700", fill: "#fff", fontFamily: "Arial,sans-serif" }, "PDF")), /* @__PURE__ */ psH("span", { className: "ps-chat-file-meta" }, /* @__PURE__ */ psH("strong", { title: f.name }, f.name), /* @__PURE__ */ psH("small", null, f.bytes >= 1048576 ? (f.bytes / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round((f.bytes || 0) / 1024)) + " KB", " \xB7 ", t("S\u0259n\u0259dl\u0259r \u2192 Possistem \u2192 K\xF6m\u0259k\xE7i", "Belgeler \u2192 Possistem \u2192 K\xF6m\u0259k\xE7i", "Documents \u2192 Possistem \u2192 K\xF6m\u0259k\xE7i"))), /* @__PURE__ */ psH("span", { className: "ps-chat-file-actions" }, /* @__PURE__ */ psH("button", { type: "button", className: "is-primary", onClick: () => void openFile(f, "open") }, t("A\xE7", "A\xE7", "Open")), /* @__PURE__ */ psH("button", { type: "button", onClick: () => void openFile(f, "folder") }, t("Qovluqda g\xF6st\u0259r", "Klas\xF6rde g\xF6ster", "Show in folder")), /* @__PURE__ */ psH("button", { type: "button", onClick: () => void openFile(f, "saveAs") }, t("Ba\u015Fqa yer\u0259 saxla", "Ba\u015Fka yere kaydet", "Save a copy")))))), m.cards?.length > 0 && /* @__PURE__ */ psH("div", { className: "ps-chat-cards" }, m.cards.map((card) => /* @__PURE__ */ psH("button", { key: card.value + card.title, type: "button", className: "ps-chat-card" + (card.tone ? " is-" + card.tone : ""), disabled: !card.value.startsWith("nav:") && (busy || offline), onClick: () => card.value.startsWith("nav:") ? void (window.location.hash = "#" + card.value.slice(4)) : send(card.value, card.title) }, /* @__PURE__ */ psH("strong", null, card.title), card.meta && /* @__PURE__ */ psH("small", null, card.meta)))), m.meta?.attachment && /* @__PURE__ */ psH("p", null, t("\u018Flav\u0259 fayl", "Ek dosya", "Attachment"), ": ", m.meta.attachment.fileName), m.createdAt && /* @__PURE__ */ psH("time", { dateTime: m.createdAt }, new Date(m.createdAt).toLocaleString(lang === "en" ? "en-GB" : lang === "tr" ? "tr-TR" : "az-AZ")), mode === "assistant" && m.choices?.length > 0 && /* @__PURE__ */ psH("div", { className: "ps-support-chat-choices" }, m.choices.map((choice) => /* @__PURE__ */ psH("button", { key: choice.value, type: "button", disabled: busy || offline || !choicesActive || i !== local.length - 1, onClick: () => choice.value.startsWith("nav:") ? void (window.location.hash = "#" + choice.value.slice(4)) : send(choice.value, choice.label) }, choice.label))), mode === "assistant" && m.author === "helper" && m.id && /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-report", disabled: busy || offline || reported.includes(m.id), "aria-label": t("Bu cavab\u0131 s\u0259hv kimi bildir", "Bu yan\u0131t\u0131 hatal\u0131 olarak bildir", "Report this answer as wrong"), onClick: () => void chat.current?.report(m.id) }, reported.includes(m.id) ? t("Bildirildi \u2713", "Bildirildi \u2713", "Reported \u2713") : t("\u{1F44E} S\u0259hv cavab", "\u{1F44E} Hatal\u0131 yan\u0131t", "\u{1F44E} Wrong answer")), /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-copy-message", "aria-label": t("Mesaj\u0131 kopyala", "Mesaj\u0131 kopyala", "Copy message"), disabled: copying, onClick: () => copy(PsStockAssistant.chatTranscript([m], lang, false), "message:" + i) }, copied === "message:" + i ? t("Kopyaland\u0131", "Kopyaland\u0131", "Copied") : t("Kopyala", "Kopyala", "Copy")))), busy && /* @__PURE__ */ psH("div", { role: "status", className: "ps-support-thinking", "aria-label": t("D\xFC\u015F\xFCn\xFCr\u0259m, cavab haz\u0131rlan\u0131r", "D\xFC\u015F\xFCn\xFCyorum, yan\u0131t haz\u0131rlan\u0131yor", "Thinking, preparing a response") }, /* @__PURE__ */ psH("span", { className: "ps-support-thinking-dots", "aria-hidden": "true" }, /* @__PURE__ */ psH("i", null), /* @__PURE__ */ psH("i", null), /* @__PURE__ */ psH("i", null)), /* @__PURE__ */ psH("span", null, mode === "assistant" ? t("D\xFC\u015F\xFCn\xFCr\u0259m\u2026", "D\xFC\u015F\xFCn\xFCyorum\u2026", "Thinking\u2026") : t("G\xF6nd\u0259rilir\u2026", "G\xF6nderiliyor\u2026", "Sending\u2026")))), /* @__PURE__ */ psH("span", { role: "status", className: "ps-support-copy-status" }, copied ? t("Kopyaland\u0131", "Kopyaland\u0131", "Copied") : ""), error && /* @__PURE__ */ psH("div", { role: "alert", className: "ps-support-error" }, error, /* @__PURE__ */ psH("button", { type: "button", disabled: busy, onClick: () => {
+  } }, t("Tarixl\u0259ri d\u0259yi\u015F", "Tarihleri de\u011Fi\u015Ftir", "Change dates")), " ", /* @__PURE__ */ psH(OpsButton, { tone: "quiet", disabled: reportBusy, onClick: cancelReportReview }, t("\u0130mtina", "\u0130ptal", "Cancel")))), offline && /* @__PURE__ */ psH("div", { role: "status", className: "ps-support-offline" }, t("\u0130nternet yoxdur. K\xF6m\u0259k\xE7i yaln\u0131z internet olanda i\u015Fl\u0259yir; internet qay\u0131danda yaza bil\u0259rsiniz.", "\u0130nternet yok. Yard\u0131mc\u0131 yaln\u0131zca internet varken \xE7al\u0131\u015F\u0131r.", "No internet. The assistant works only online; you can write again when it is back.")), askClear && /* @__PURE__ */ psH("div", { className: "ps-support-delete-confirm", role: "alertdialog", "aria-label": t("S\xF6hb\u0259ti sil", "Sohbeti sil", "Delete conversation") }, /* @__PURE__ */ psH("p", null, t("Bu komp\xFCterd\u0259 saxlanan k\xF6m\u0259k\xE7i s\xF6hb\u0259ti silinsin?", "Bu bilgisayardaki yard\u0131mc\u0131 sohbeti silinsin mi?", "Delete the assistant conversation saved on this computer?")), /* @__PURE__ */ psH("button", { type: "button", disabled: busy, onClick: () => void clearChat() }, t("Sil", "Sil", "Delete")), /* @__PURE__ */ psH("button", { type: "button", disabled: busy, onClick: () => setAskClear(false) }, t("L\u0259\u011Fv et", "\u0130ptal", "Cancel"))), /* @__PURE__ */ psH("div", { className: "ps-support-messages", ref: list, role: "log", "aria-live": "polite", "aria-busy": busy }, loading && /* @__PURE__ */ psH("p", { role: "status" }, t("S\xF6hb\u0259t a\xE7\u0131l\u0131r\u2026", "Sohbet a\xE7\u0131l\u0131yor\u2026", "Loading conversation\u2026")), !loading && !rows.length && /* @__PURE__ */ psH("div", { className: "ps-support-welcome" }, /* @__PURE__ */ psH("p", null, mode === "assistant" ? t("Salam! Siz\u0259 nec\u0259 k\xF6m\u0259k ed\u0259 bil\u0259r\u0259m?", "Merhaba! Nas\u0131l yard\u0131mc\u0131 olabilirim?", "Hello! How can I help?") : t("D\u0259st\u0259k \u0259m\u0259kda\u015F\u0131na mesaj\u0131n\u0131z\u0131 yaz\u0131n.", "Destek temsilcisine mesaj\u0131n\u0131z\u0131 yaz\u0131n.", "Write your message to the support team.")), mode === "assistant" && /* @__PURE__ */ psH("div", { className: "ps-support-chat-choices" }, ["Anbar\u0131mda n\u0259 var?", "Bug\xFCnk\xFC sat\u0131\u015F", "Kassada n\u0259 q\u0259d\u0259r pul var?"].map((value) => /* @__PURE__ */ psH("button", { key: value, disabled: busy || offline, onClick: () => send(value) }, value)))), rows.map((m, i) => /* @__PURE__ */ psH("article", { key: m.id || i, className: m.author === "me" || m.authorKind === "customer" ? "is-me" : "is-helper" }, /* @__PURE__ */ psH("small", null, m.author === "me" || m.authorKind === "customer" ? t("Siz", "Siz", "You") : m.authorKind === "admin" ? t("D\u0259st\u0259k \u0259m\u0259kda\u015F\u0131", "Destek temsilcisi", "Support agent") : t("K\xF6m\u0259k\xE7i", "Yard\u0131mc\u0131", "Assistant"), m.ai && /* @__PURE__ */ psH("span", { className: "ps-support-ai", title: t("Bu sual\u0131 s\xFCni intellekt (Groq) oxudu", "Bu soruyu yapay zek\xE2 (Groq) okudu", "This question was read by AI (Groq)") }, "AI")), mode === "assistant" && m.author === "helper" ? /* @__PURE__ */ psH(PsAssistantReplyBody, { body: m.body, animate: animatedId === m.id, onProgress: followReply }) : /* @__PURE__ */ psH("p", null, m.body), m.files?.length > 0 && /* @__PURE__ */ psH("div", { className: "ps-chat-files" }, m.files.map((f) => /* @__PURE__ */ psH("div", { key: f.path, className: "ps-chat-file" }, /* @__PURE__ */ psH("svg", { className: "ps-chat-file-icon", viewBox: "0 0 32 40", "aria-hidden": "true" }, /* @__PURE__ */ psH("path", { d: "M4 1.5h16l8.5 8.5v26.5a2 2 0 0 1-2 2h-22.5a2 2 0 0 1-2-2v-33a2 2 0 0 1 2-2z", fill: "#fff", stroke: "#c8362e", strokeWidth: "1.5" }), /* @__PURE__ */ psH("path", { d: "M20 1.5v8.5h8.5", fill: "none", stroke: "#c8362e", strokeWidth: "1.5" }), /* @__PURE__ */ psH("rect", { x: "2", y: "22", width: "22", height: "10", rx: "2", fill: "#c8362e" }), /* @__PURE__ */ psH("text", { x: "13", y: "29.6", textAnchor: "middle", fontSize: "7.5", fontWeight: "700", fill: "#fff", fontFamily: "Arial,sans-serif" }, "PDF")), /* @__PURE__ */ psH("span", { className: "ps-chat-file-meta" }, /* @__PURE__ */ psH("strong", { title: f.name }, f.name), /* @__PURE__ */ psH("small", null, f.bytes >= 1048576 ? (f.bytes / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round((f.bytes || 0) / 1024)) + " KB", " \xB7 ", t("S\u0259n\u0259dl\u0259r \u2192 Possistem \u2192 K\xF6m\u0259k\xE7i", "Belgeler \u2192 Possistem \u2192 K\xF6m\u0259k\xE7i", "Documents \u2192 Possistem \u2192 K\xF6m\u0259k\xE7i"))), /* @__PURE__ */ psH("span", { className: "ps-chat-file-actions" }, /* @__PURE__ */ psH("button", { type: "button", className: "is-primary", onClick: () => void openFile(f, "open") }, t("A\xE7", "A\xE7", "Open")), /* @__PURE__ */ psH("button", { type: "button", onClick: () => void openFile(f, "folder") }, t("Qovluqda g\xF6st\u0259r", "Klas\xF6rde g\xF6ster", "Show in folder")), /* @__PURE__ */ psH("button", { type: "button", onClick: () => void openFile(f, "saveAs") }, t("Ba\u015Fqa yer\u0259 saxla", "Ba\u015Fka yere kaydet", "Save a copy")))))), m.cards?.length > 0 && /* @__PURE__ */ psH("div", { className: "ps-chat-cards" }, m.cards.map((card) => /* @__PURE__ */ psH("button", { key: card.value + card.title, type: "button", className: "ps-chat-card" + (card.tone ? " is-" + card.tone : ""), disabled: !card.value.startsWith("nav:") && (busy || offline), onClick: () => card.value.startsWith("nav:") ? void (window.location.hash = "#" + card.value.slice(4)) : send(card.value, card.title) }, /* @__PURE__ */ psH("strong", null, card.title), card.meta && /* @__PURE__ */ psH("small", null, card.meta)))), m.meta?.attachment && /* @__PURE__ */ psH("p", null, t("\u018Flav\u0259 fayl", "Ek dosya", "Attachment"), ": ", m.meta.attachment.fileName), m.createdAt && /* @__PURE__ */ psH("time", { dateTime: m.createdAt }, new Date(m.createdAt).toLocaleString(lang === "en" ? "en-GB" : lang === "tr" ? "tr-TR" : "az-AZ")), mode === "assistant" && m.choices?.length > 0 && /* @__PURE__ */ psH("div", { className: "ps-support-chat-choices" }, m.choices.map((choice) => /* @__PURE__ */ psH("button", { key: choice.value, type: "button", disabled: busy || offline || !choicesActive || i !== local.length - 1, onClick: () => choice.value.startsWith("nav:") ? void (window.location.hash = "#" + choice.value.slice(4)) : send(choice.value, choice.label) }, choice.label))), mode === "assistant" && m.author === "helper" && m.id && /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-report", disabled: busy || offline || reported.includes(m.id), "aria-label": t("Bu cavab\u0131 s\u0259hv kimi bildir", "Bu yan\u0131t\u0131 hatal\u0131 olarak bildir", "Report this answer as wrong"), onClick: () => void chat.current?.report(m.id) }, reported.includes(m.id) ? t("Bildirildi \u2713", "Bildirildi \u2713", "Reported \u2713") : t("\u{1F44E} S\u0259hv cavab", "\u{1F44E} Hatal\u0131 yan\u0131t", "\u{1F44E} Wrong answer")), /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-copy-message", "aria-label": t("Mesaj\u0131 kopyala", "Mesaj\u0131 kopyala", "Copy message"), disabled: copying, onClick: () => copy(PsStockAssistant.chatTranscript([m], lang, false), "message:" + i) }, copied === "message:" + i ? t("Kopyaland\u0131", "Kopyaland\u0131", "Copied") : t("Kopyala", "Kopyala", "Copy")))), mode === "assistant" && reportOffer && accessOn && /* @__PURE__ */ psH("aside", { className: "ps-support-access-card" }, /* @__PURE__ */ psH("p", null, reportOffer.demoSales ? t("Yaln\u0131z bu demo sessiyas\u0131n\u0131n sat\u0131\u015Flar\u0131", "Yaln\u0131z bu demo oturumunun sat\u0131\u015Flar\u0131", "Sales in this demo session") : t("Hesabat s\u0259n\u0259dl\u0259ri v\u0259 ba\u011Fl\u0131 \xE7ap qeydl\u0259ri", "Raporlar ve ba\u011Fl\u0131 bask\u0131 kay\u0131tlar\u0131", "Saved reports and linked printing records")), /* @__PURE__ */ psH("button", { type: "button", disabled: reportBusy, onClick: () => {
+    const { request, demoSales } = reportOffer;
+    setReportOffer(null);
+    if (demoSales) void localReportAction({ action: "previewDemoSales" });
+    else if (request.current) void localReportAction({ action: "previewCurrentX" }, request);
+    else setReportDates({ from: request.from || "", through: request.through || "", kind: request.kind });
+  } }, reportOffer.demoSales ? t("Demo sat\u0131\u015Flar\u0131na bax", "Demo sat\u0131\u015Flar\u0131n\u0131 incele", "Review demo sales") : t("Tarix aral\u0131\u011F\u0131n\u0131 a\xE7", "Tarih aral\u0131\u011F\u0131n\u0131 a\xE7", "Open date range"))), mode === "assistant" && accessOpen && /* @__PURE__ */ psH("aside", { className: "ps-support-access-card" }, /* @__PURE__ */ psH("h2", null, t("X\xFCsusi giri\u015F", "\xD6zel eri\u015Fim", "Special access")), accessOn ? /* @__PURE__ */ psH("p", null, t("Bu sessiyada icaz\u0259 aktivdir.", "Bu oturumda yetki etkin.", "Access is active for this session.")) : /* @__PURE__ */ psH("form", { autoComplete: "off", onSubmit: confirmAccess }, /* @__PURE__ */ psH("label", null, t("X\xFCsusi kod", "\xD6zel kod", "Access code"), /* @__PURE__ */ psH("input", { type: "password", value: accessCode, onChange: (event) => setAccessCode(event.target.value), autoComplete: "off", maxLength: 128, required: true, autoFocus: true })), /* @__PURE__ */ psH("button", { type: "submit", disabled: !accessCode || accessBusy }, t("\u0130caz\u0259ni aktiv et", "Yetkiyi etkinle\u015Ftir", "Activate access"))), demoReports && !accessOn && /* @__PURE__ */ psH("button", { type: "button", onClick: async () => {
+    const r = await submitAccess({ action: "access:demoCode" });
+    if (r.success) setDemoCode(r.data.code || "");
+  } }, t("Demo kodunu g\xF6st\u0259r", "Demo kodunu g\xF6ster", "Show demo code")), demoCode && !accessOn && /* @__PURE__ */ psH("p", null, t("Bu demo sessiyas\u0131n\u0131n kodu", "Bu demo oturumunun kodu", "Code for this demo session"), " ", /* @__PURE__ */ psH("strong", null, demoCode)), accessError && /* @__PURE__ */ psH("p", { role: "alert" }, accessError), /* @__PURE__ */ psH("button", { type: "button", onClick: () => {
+    setAccessOpen(false);
+    setAccessCode("");
+    setDemoCode("");
+  } }, t("Ba\u011Fla", "Kapat", "Close"))), busy && /* @__PURE__ */ psH("div", { role: "status", className: "ps-support-thinking", "aria-label": t("D\xFC\u015F\xFCn\xFCr\u0259m, cavab haz\u0131rlan\u0131r", "D\xFC\u015F\xFCn\xFCyorum, yan\u0131t haz\u0131rlan\u0131yor", "Thinking, preparing a response") }, /* @__PURE__ */ psH("span", { className: "ps-support-thinking-dots", "aria-hidden": "true" }, /* @__PURE__ */ psH("i", null), /* @__PURE__ */ psH("i", null), /* @__PURE__ */ psH("i", null)), /* @__PURE__ */ psH("span", null, mode === "assistant" ? t("D\xFC\u015F\xFCn\xFCr\u0259m\u2026", "D\xFC\u015F\xFCn\xFCyorum\u2026", "Thinking\u2026") : t("G\xF6nd\u0259rilir\u2026", "G\xF6nderiliyor\u2026", "Sending\u2026")))), /* @__PURE__ */ psH("span", { role: "status", className: "ps-support-copy-status" }, copied ? t("Kopyaland\u0131", "Kopyaland\u0131", "Copied") : ""), error && /* @__PURE__ */ psH("div", { role: "alert", className: "ps-support-error" }, error, /* @__PURE__ */ psH("button", { type: "button", disabled: busy, onClick: () => {
     editDraft(failedInput);
     setError("");
     composer.current?.focus();
@@ -33855,11 +33852,7 @@ function SupportPage() {
 function PsReportsWorkspace({ businessDate, revision, controls }) {
   const { lang, t } = useI18n();
   const say = (az, tr, en) => lang === "en" ? en : lang === "tr" ? tr : az;
-  const canDeleteDemo = useAuthStore((state) => state.hasPermission("reports.z"));
-  const canDeleteLocal = useAuthStore((state) => state.hasPermission("database.maintainLocal"));
   const canPrint = useAuthStore((state) => state.hasPermission("receipt.print"));
-  const demo = window.possistemDemoReportMaintenance;
-  const removal = demo && canDeleteDemo ? demo : canDeleteLocal ? window.possistemLocalDatabase : null;
   const today = toDateInput(/* @__PURE__ */ new Date());
   const [draft, setDraft] = reactExports.useState(() => ({ from: today, through: today }));
   const [range, setRange] = reactExports.useState(draft);
@@ -33868,9 +33861,7 @@ function PsReportsWorkspace({ businessDate, revision, controls }) {
   const [error, setError] = reactExports.useState("");
   const [status, setStatus] = reactExports.useState("");
   const [kind, setKind] = reactExports.useState("");
-  const [preview, setPreview] = reactExports.useState(null);
   const [busy, setBusy] = reactExports.useState(false);
-  const [confirmation, setConfirmation] = reactExports.useState("");
   const [detail, setDetail] = reactExports.useState(null);
   const modal = reactExports.useRef(null);
   const activeRange = draft.from === range.from && draft.through === range.through;
@@ -33896,9 +33887,9 @@ function PsReportsWorkspace({ businessDate, revision, controls }) {
     };
   }, [range, revision, reload]);
   reactExports.useEffect(() => {
-    if ((preview || detail) && !modal.current?.open) modal.current?.showModal();
-    else if (!preview && !detail) modal.current?.close();
-  }, [preview, detail]);
+    if (detail && !modal.current?.open) modal.current?.showModal();
+    else if (!detail) modal.current?.close();
+  }, [detail]);
   function applyRange(event) {
     event.preventDefault();
     if (!draft.from || !draft.through || draft.from > draft.through) {
@@ -33914,31 +33905,6 @@ function PsReportsWorkspace({ businessDate, revision, controls }) {
     setDraft(next);
     setRange(next);
     setStatus("");
-  }
-  async function removeReports() {
-    if (!removal || busy) return;
-    const deleting = Boolean(preview);
-    setBusy(true);
-    setStatus("");
-    try {
-      const result = await removal.run(deleting ? { action: "delete", token: preview.token, confirmation } : { action: "previewReports", ...range, kind });
-      if (!result.success) throw new Error(result.error?.message);
-      if (deleting) {
-        setPreview(null);
-        setReload((value) => value + 1);
-        setStatus(result.data.spoolCleared === false ? say("Hesabatlar silindi. \xC7ap fayl\u0131n\u0131 yoxlay\u0131n.", "Raporlar silindi. Yazd\u0131rma dosyas\u0131n\u0131 kontrol edin.", "Reports deleted. Check the print file.") : say("Se\xE7ilmi\u015F hesabatlar yerli bazadan silindi.", "Se\xE7ili raporlar yerel veritaban\u0131ndan silindi.", "Selected reports deleted from the local database."));
-      } else if (result.data.token) {
-        setConfirmation("");
-        setPreview(result.data);
-      } else {
-        setStatus(result.data.blockers?.length ? say("Ba\u011Fl\u0131 qeydl\u0259r silm\u0259y\u0259 mane olur.", "Ba\u011Fl\u0131 kay\u0131tlar silmeyi engelliyor.", "Linked records prevent deletion.") : say("Bu aral\u0131qda silin\u0259c\u0259k hesabat yoxdur.", "Bu aral\u0131kta silinecek rapor yok.", "There are no reports to delete in this range."));
-      }
-    } catch (failure) {
-      setPreview(null);
-      setStatus(failure.message);
-    } finally {
-      setBusy(false);
-    }
   }
   async function printPeriod() {
     setBusy(true);
@@ -33990,24 +33956,10 @@ function PsReportsWorkspace({ businessDate, revision, controls }) {
     [say("Qaytarma", "\u0130ade", "Refunds"), sales.refundMinor],
     [say("Orta \xE7ek", "Ortalama fi\u015F", "Average receipt"), data?.sales?.orders?.averageMinor]
   ];
-  const previewLabels = {
-    x_reports: say("X hesabatlar\u0131", "X raporlar\u0131", "X reports"),
-    z_reports: say("Z hesabatlar\u0131", "Z raporlar\u0131", "Z reports"),
-    receipts: say("Hesabat \xE7ekl\u0259ri", "Rapor fi\u015Fleri", "Report print copies"),
-    print_jobs: say("\xC7ap qeydl\u0259ri", "Yazd\u0131rma kay\u0131tlar\u0131", "Print records")
-  };
-  const cancel = () => {
-    if (!busy) {
-      setPreview(null);
-      setDetail(null);
-    }
-  };
-  return /* @__PURE__ */ psH("div", { className: "ps-reports" }, /* @__PURE__ */ psH("form", { className: "ps-reports-filter", onSubmit: applyRange }, /* @__PURE__ */ psH("label", null, say("Ba\u015Flan\u011F\u0131c tarixi", "Ba\u015Flang\u0131\xE7 tarihi", "Start date"), /* @__PURE__ */ psH("input", { type: "date", value: draft.from, max: draft.through || void 0, required: true, onChange: (event) => setDraft({ ...draft, from: event.target.value }) })), /* @__PURE__ */ psH("label", null, say("Son tarix", "Biti\u015F tarihi", "End date"), /* @__PURE__ */ psH("input", { type: "date", value: draft.through, min: draft.from || void 0, required: true, onChange: (event) => setDraft({ ...draft, through: event.target.value }) })), /* @__PURE__ */ psH("button", { className: "ps-reports-primary", type: "submit" }, say("G\xF6st\u0259r", "G\xF6ster", "Apply")), /* @__PURE__ */ psH("div", { className: "ps-reports-presets" }, /* @__PURE__ */ psH("button", { type: "button", onClick: () => preset(false) }, say("Bu g\xFCn", "Bug\xFCn", "Today")), /* @__PURE__ */ psH("button", { type: "button", onClick: () => preset(true) }, say("Bu ay", "Bu ay", "This month")))), error ? /* @__PURE__ */ psH("p", { role: "alert", className: "ps-reports-message" }, error, " ", /* @__PURE__ */ psH("button", { type: "button", onClick: () => setReload((value) => value + 1) }, say("Yenid\u0259n yoxla", "Tekrar dene", "Retry"))) : !data ? /* @__PURE__ */ psH("p", { role: "status" }, t.common.loading) : /* @__PURE__ */ psH("section", { className: "ps-reports-summary", "aria-label": say("Sat\u0131\u015F yekunu", "Sat\u0131\u015F \xF6zeti", "Sales summary") }, /* @__PURE__ */ psH("div", { className: "ps-reports-net" }, /* @__PURE__ */ psH("span", null, say("Xalis sat\u0131\u015F", "Net sat\u0131\u015F", "Net sales")), /* @__PURE__ */ psH("strong", null, money(sales.netMinor)), /* @__PURE__ */ psH("small", null, data.sales.orders?.count ?? 0, " ", say("\xF6d\u0259ni\u015Fli sifari\u015F", "\xF6denen sipari\u015F", "paid orders"))), /* @__PURE__ */ psH("dl", { className: "ps-reports-metrics" }, actions.map(([label, minor]) => /* @__PURE__ */ psH("div", { key: label }, /* @__PURE__ */ psH("dt", null, label), /* @__PURE__ */ psH("dd", null, money(minor))))), /* @__PURE__ */ psH("div", { className: "ps-reports-methods" }, /* @__PURE__ */ psH("h2", null, say("\xD6d\u0259ni\u015F n\xF6vl\u0259ri", "\xD6deme t\xFCrleri", "Payment methods")), sales.byMethod?.length ? /* @__PURE__ */ psH("dl", null, sales.byMethod.map((row) => /* @__PURE__ */ psH("div", { key: row.method }, /* @__PURE__ */ psH("dt", null, payType(row.method)), /* @__PURE__ */ psH("dd", null, money(row.totalMinor))))) : /* @__PURE__ */ psH("p", null, say("Se\xE7ilmi\u015F aral\u0131qda \xF6d\u0259ni\u015F yoxdur.", "Se\xE7ili aral\u0131kta \xF6deme yok.", "No payments in the selected range.")))), /* @__PURE__ */ psH("section", { className: "ps-reports-archive" }, /* @__PURE__ */ psH("div", { className: "ps-reports-section-heading" }, /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("h2", null, say("Hesabat tarix\xE7\u0259si", "Rapor ge\xE7mi\u015Fi", "Report history")), /* @__PURE__ */ psH("p", null, shortDate(range.from), " \u2013 ", shortDate(range.through))), /* @__PURE__ */ psH("div", { className: "ps-reports-select" }, /* @__PURE__ */ psH("select", { "aria-label": say("Hesabat n\xF6v\xFC", "Rapor t\xFCr\xFC", "Report type"), value: kind, onChange: (event) => setKind(event.target.value) }, /* @__PURE__ */ psH("option", { value: "" }, say("B\xFCt\xFCn hesabatlar", "T\xFCm raporlar", "All reports")), /* @__PURE__ */ psH("option", { value: "x" }, "X"), /* @__PURE__ */ psH("option", { value: "z" }, "Z")), canPrint && /* @__PURE__ */ psH("button", { type: "button", disabled: !activeRange || busy || !data, onClick: printPeriod }, say("Aral\u0131q hesabat\u0131n\u0131 \xE7ap et", "Aral\u0131k raporunu yazd\u0131r", "Print period report")), removal && /* @__PURE__ */ psH("button", { className: "ps-reports-danger", type: "button", disabled: !activeRange || busy || !data, onClick: removeReports }, say("Aral\u0131qdak\u0131 hesabatlar\u0131 sil", "Aral\u0131ktaki raporlar\u0131 sil", "Delete reports in range")))), status && /* @__PURE__ */ psH("p", { role: "status", className: "ps-reports-message" }, status), visible.length > 0 ? /* @__PURE__ */ psH("div", { className: "ps-reports-scroll" }, /* @__PURE__ */ psH("table", null, /* @__PURE__ */ psH("thead", null, /* @__PURE__ */ psH("tr", null, /* @__PURE__ */ psH("th", null, t.reportsAdmin.title), /* @__PURE__ */ psH("th", null, t.reportsAdmin.day), /* @__PURE__ */ psH("th", null, t.reportsAdmin.time), /* @__PURE__ */ psH("th", null, say("A\xE7", "A\xE7", "Open")))), /* @__PURE__ */ psH("tbody", null, visible.map((row) => /* @__PURE__ */ psH("tr", { key: row.id }, /* @__PURE__ */ psH("th", { scope: "row" }, reportLabel(row)), /* @__PURE__ */ psH("td", null, shortDate(row.businessDate)), /* @__PURE__ */ psH("td", null, new Date(row.createdAt).toLocaleTimeString(void 0, { hour: "2-digit", minute: "2-digit" })), /* @__PURE__ */ psH("td", null, /* @__PURE__ */ psH("button", { type: "button", onClick: () => showRecord(row) }, say("Bax", "G\xF6r\xFCnt\xFCle", "View")))))))) : data && /* @__PURE__ */ psH("p", { className: "ps-reports-empty" }, say("Bu aral\u0131qda saxlanm\u0131\u015F X/Z hesabat\u0131 yoxdur.", "Bu aral\u0131kta kay\u0131tl\u0131 X/Z raporu yok.", "No saved X/Z reports in this range.")), data?.truncated && /* @__PURE__ */ psH("p", { className: "ps-reports-empty" }, say("Son 100 hesabat g\xF6st\u0259rilir. Qalanlar\u0131 g\xF6rm\u0259k \xFC\xE7\xFCn aral\u0131\u011F\u0131 darald\u0131n.", "Son 100 rapor g\xF6steriliyor. Di\u011Ferleri i\xE7in aral\u0131\u011F\u0131 daralt\u0131n.", "Showing the latest 100 reports. Narrow the date range to see older reports."))), /* @__PURE__ */ psH("section", { className: "ps-reports-operations" }, /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("h2", null, say("Kassa g\xFCn\xFC", "Kasa g\xFCn\xFC", "Business day")), /* @__PURE__ */ psH("p", null, businessDate ? shortDate(businessDate) + " \xB7 " + say("A\xE7\u0131qd\u0131r", "A\xE7\u0131k", "Open") : t.reportsAdmin.noBusinessDay)), /* @__PURE__ */ psH("div", null, controls)), /* @__PURE__ */ psH("dialog", { className: "ps-reports-dialog", ref: modal, "aria-labelledby": "ps-report-dialog-title", onCancel: (event) => {
+  const cancel = () => setDetail(null);
+  return /* @__PURE__ */ psH("div", { className: "ps-reports" }, /* @__PURE__ */ psH("form", { className: "ps-reports-filter", onSubmit: applyRange }, /* @__PURE__ */ psH("label", null, say("Ba\u015Flan\u011F\u0131c tarixi", "Ba\u015Flang\u0131\xE7 tarihi", "Start date"), /* @__PURE__ */ psH("input", { type: "date", value: draft.from, max: draft.through || void 0, required: true, onChange: (event) => setDraft({ ...draft, from: event.target.value }) })), /* @__PURE__ */ psH("label", null, say("Son tarix", "Biti\u015F tarihi", "End date"), /* @__PURE__ */ psH("input", { type: "date", value: draft.through, min: draft.from || void 0, required: true, onChange: (event) => setDraft({ ...draft, through: event.target.value }) })), /* @__PURE__ */ psH("button", { className: "ps-reports-primary", type: "submit" }, say("G\xF6st\u0259r", "G\xF6ster", "Apply")), /* @__PURE__ */ psH("div", { className: "ps-reports-presets" }, /* @__PURE__ */ psH("button", { type: "button", onClick: () => preset(false) }, say("Bu g\xFCn", "Bug\xFCn", "Today")), /* @__PURE__ */ psH("button", { type: "button", onClick: () => preset(true) }, say("Bu ay", "Bu ay", "This month")))), error ? /* @__PURE__ */ psH("p", { role: "alert", className: "ps-reports-message" }, error, " ", /* @__PURE__ */ psH("button", { type: "button", onClick: () => setReload((value) => value + 1) }, say("Yenid\u0259n yoxla", "Tekrar dene", "Retry"))) : !data ? /* @__PURE__ */ psH("p", { role: "status" }, t.common.loading) : /* @__PURE__ */ psH("section", { className: "ps-reports-summary", "aria-label": say("Sat\u0131\u015F yekunu", "Sat\u0131\u015F \xF6zeti", "Sales summary") }, /* @__PURE__ */ psH("div", { className: "ps-reports-net" }, /* @__PURE__ */ psH("span", null, say("Xalis sat\u0131\u015F", "Net sat\u0131\u015F", "Net sales")), /* @__PURE__ */ psH("strong", null, money(sales.netMinor)), /* @__PURE__ */ psH("small", null, data.sales.orders?.count ?? 0, " ", say("\xF6d\u0259ni\u015Fli sifari\u015F", "\xF6denen sipari\u015F", "paid orders"))), /* @__PURE__ */ psH("dl", { className: "ps-reports-metrics" }, actions.map(([label, minor]) => /* @__PURE__ */ psH("div", { key: label }, /* @__PURE__ */ psH("dt", null, label), /* @__PURE__ */ psH("dd", null, money(minor))))), /* @__PURE__ */ psH("div", { className: "ps-reports-methods" }, /* @__PURE__ */ psH("h2", null, say("\xD6d\u0259ni\u015F n\xF6vl\u0259ri", "\xD6deme t\xFCrleri", "Payment methods")), sales.byMethod?.length ? /* @__PURE__ */ psH("dl", null, sales.byMethod.map((row) => /* @__PURE__ */ psH("div", { key: row.method }, /* @__PURE__ */ psH("dt", null, payType(row.method)), /* @__PURE__ */ psH("dd", null, money(row.totalMinor))))) : /* @__PURE__ */ psH("p", null, say("Se\xE7ilmi\u015F aral\u0131qda \xF6d\u0259ni\u015F yoxdur.", "Se\xE7ili aral\u0131kta \xF6deme yok.", "No payments in the selected range.")))), /* @__PURE__ */ psH("section", { className: "ps-reports-archive" }, /* @__PURE__ */ psH("div", { className: "ps-reports-section-heading" }, /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("h2", null, say("Hesabat tarix\xE7\u0259si", "Rapor ge\xE7mi\u015Fi", "Report history")), /* @__PURE__ */ psH("p", null, shortDate(range.from), " \u2013 ", shortDate(range.through))), /* @__PURE__ */ psH("div", { className: "ps-reports-select" }, /* @__PURE__ */ psH("select", { "aria-label": say("Hesabat n\xF6v\xFC", "Rapor t\xFCr\xFC", "Report type"), value: kind, onChange: (event) => setKind(event.target.value) }, /* @__PURE__ */ psH("option", { value: "" }, say("B\xFCt\xFCn hesabatlar", "T\xFCm raporlar", "All reports")), /* @__PURE__ */ psH("option", { value: "x" }, "X"), /* @__PURE__ */ psH("option", { value: "z" }, "Z")), canPrint && /* @__PURE__ */ psH("button", { type: "button", disabled: !activeRange || busy || !data, onClick: printPeriod }, say("Aral\u0131q hesabat\u0131n\u0131 \xE7ap et", "Aral\u0131k raporunu yazd\u0131r", "Print period report")))), status && /* @__PURE__ */ psH("p", { role: "status", className: "ps-reports-message" }, status), visible.length > 0 ? /* @__PURE__ */ psH("div", { className: "ps-reports-scroll" }, /* @__PURE__ */ psH("table", null, /* @__PURE__ */ psH("thead", null, /* @__PURE__ */ psH("tr", null, /* @__PURE__ */ psH("th", null, t.reportsAdmin.title), /* @__PURE__ */ psH("th", null, t.reportsAdmin.day), /* @__PURE__ */ psH("th", null, t.reportsAdmin.time), /* @__PURE__ */ psH("th", null, say("A\xE7", "A\xE7", "Open")))), /* @__PURE__ */ psH("tbody", null, visible.map((row) => /* @__PURE__ */ psH("tr", { key: row.id }, /* @__PURE__ */ psH("th", { scope: "row" }, reportLabel(row)), /* @__PURE__ */ psH("td", null, shortDate(row.businessDate)), /* @__PURE__ */ psH("td", null, new Date(row.createdAt).toLocaleTimeString(void 0, { hour: "2-digit", minute: "2-digit" })), /* @__PURE__ */ psH("td", null, /* @__PURE__ */ psH("button", { type: "button", onClick: () => showRecord(row) }, say("Bax", "G\xF6r\xFCnt\xFCle", "View")))))))) : data && /* @__PURE__ */ psH("p", { className: "ps-reports-empty" }, say("Bu aral\u0131qda saxlanm\u0131\u015F X/Z hesabat\u0131 yoxdur.", "Bu aral\u0131kta kay\u0131tl\u0131 X/Z raporu yok.", "No saved X/Z reports in this range.")), data?.truncated && /* @__PURE__ */ psH("p", { className: "ps-reports-empty" }, say("Son 100 hesabat g\xF6st\u0259rilir. Qalanlar\u0131 g\xF6rm\u0259k \xFC\xE7\xFCn aral\u0131\u011F\u0131 darald\u0131n.", "Son 100 rapor g\xF6steriliyor. Di\u011Ferleri i\xE7in aral\u0131\u011F\u0131 daralt\u0131n.", "Showing the latest 100 reports. Narrow the date range to see older reports."))), /* @__PURE__ */ psH("section", { className: "ps-reports-operations" }, /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("h2", null, say("Kassa g\xFCn\xFC", "Kasa g\xFCn\xFC", "Business day")), /* @__PURE__ */ psH("p", null, businessDate ? shortDate(businessDate) + " \xB7 " + say("A\xE7\u0131qd\u0131r", "A\xE7\u0131k", "Open") : t.reportsAdmin.noBusinessDay)), /* @__PURE__ */ psH("div", null, controls)), /* @__PURE__ */ psH("dialog", { className: "ps-reports-dialog", ref: modal, "aria-labelledby": "ps-report-dialog-title", onCancel: (event) => {
     event.preventDefault();
     cancel();
-  } }, preview && /* @__PURE__ */ psH(reactExports.Fragment, null, /* @__PURE__ */ psH("h2", { id: "ps-report-dialog-title" }, say("Hesabatlar\u0131 sil", "Raporlar\u0131 sil", "Delete reports")), /* @__PURE__ */ psH("p", null, shortDate(range.from), " \u2013 ", shortDate(range.through), kind && " \xB7 " + kind.toUpperCase()), /* @__PURE__ */ psH("dl", null, Object.entries(previewLabels).filter(([key]) => preview.deleted?.[key]).map(([key, label]) => /* @__PURE__ */ psH("div", { key }, /* @__PURE__ */ psH("dt", null, label), /* @__PURE__ */ psH("dd", null, preview.deleted[key])))), /* @__PURE__ */ psH("p", null, say("Sat\u0131\u015Flar v\u0259 \xF6d\u0259ni\u015Fl\u0259r saxlan\u0131r. Davam etm\u0259k \xFC\xE7\xFCn S\u0130L yaz\u0131n.", "Sat\u0131\u015Flar ve \xF6demeler saklan\u0131r. Devam etmek i\xE7in S\u0130L yaz\u0131n.", "Sales and payments are kept. Enter S\u0130L to continue.")), /* @__PURE__ */ psH("form", { onSubmit: (event) => {
-    event.preventDefault();
-    if (confirmation === "S\u0130L") void removeReports();
-  } }, /* @__PURE__ */ psH("label", null, say("T\u0259sdiq", "Onay", "Confirmation"), /* @__PURE__ */ psH("input", { autoFocus: true, value: confirmation, onChange: (event) => setConfirmation(event.target.value) })), /* @__PURE__ */ psH("div", { className: "ps-reports-dialog-actions" }, /* @__PURE__ */ psH("button", { type: "button", onClick: cancel, disabled: busy }, t.order.cancel), /* @__PURE__ */ psH("button", { type: "submit", className: "ps-reports-danger", disabled: confirmation !== "S\u0130L" || busy }, say("Hesabatlar\u0131 sil", "Raporlar\u0131 sil", "Delete reports"))))), detail && /* @__PURE__ */ psH(reactExports.Fragment, null, /* @__PURE__ */ psH("h2", { id: "ps-report-dialog-title" }, reportLabel(detail.row)), /* @__PURE__ */ psH("p", null, shortDate(detail.row.businessDate)), /* @__PURE__ */ psH("dl", null, /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("dt", null, t.reportsAdmin.totalSales), /* @__PURE__ */ psH("dd", null, money(detail.report.sales?.grossMinor))), /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("dt", null, say("Xalis sat\u0131\u015F", "Net sat\u0131\u015F", "Net sales")), /* @__PURE__ */ psH("dd", null, money(detail.report.sales?.netMinor))), detail.report.sales?.byMethod?.map((row) => /* @__PURE__ */ psH("div", { key: row.method }, /* @__PURE__ */ psH("dt", null, payType(row.method)), /* @__PURE__ */ psH("dd", null, money(row.totalMinor))))), /* @__PURE__ */ psH("button", { type: "button", onClick: cancel }, t.reportsAdmin.closePreview))));
+  } }, detail && /* @__PURE__ */ psH(reactExports.Fragment, null, /* @__PURE__ */ psH("h2", { id: "ps-report-dialog-title" }, reportLabel(detail.row)), /* @__PURE__ */ psH("p", null, shortDate(detail.row.businessDate)), /* @__PURE__ */ psH("dl", null, /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("dt", null, t.reportsAdmin.totalSales), /* @__PURE__ */ psH("dd", null, money(detail.report.sales?.grossMinor))), /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("dt", null, say("Xalis sat\u0131\u015F", "Net sat\u0131\u015F", "Net sales")), /* @__PURE__ */ psH("dd", null, money(detail.report.sales?.netMinor))), detail.report.sales?.byMethod?.map((row) => /* @__PURE__ */ psH("div", { key: row.method }, /* @__PURE__ */ psH("dt", null, payType(row.method)), /* @__PURE__ */ psH("dd", null, money(row.totalMinor))))), /* @__PURE__ */ psH("button", { type: "button", onClick: cancel }, t.reportsAdmin.closePreview))));
 }
 /* REPORT_WORKSPACE_END */

@@ -601,9 +601,3 @@ if (typeof process !== "undefined" && process.versions?.electron) {
     remove: (payload) => call("sales.purgeLocal", payload, { timeoutMs: 30000 })
   });
 }
-
-if (typeof process !== "undefined" && process.versions?.electron) {
-  electron.contextBridge.exposeInMainWorld("possistemLocalDatabase", {
-    run: (payload) => call("database.localMaintenance", payload, { timeoutMs: 120000 })
-  });
-}

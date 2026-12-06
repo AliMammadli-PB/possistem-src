@@ -1,11 +1,7 @@
 function PsReportsWorkspace({ businessDate, revision, controls }) {
   const { lang, t } = useI18n();
   const say = (az, tr, en) => lang === "en" ? en : lang === "tr" ? tr : az;
-  const canDeleteDemo = useAuthStore((state) => state.hasPermission("reports.z"));
-  const canDeleteLocal = useAuthStore((state) => state.hasPermission("database.maintainLocal"));
   const canPrint = useAuthStore((state) => state.hasPermission("receipt.print"));
-  const demo = window.possistemDemoReportMaintenance;
-  const removal = demo && canDeleteDemo ? demo : canDeleteLocal ? window.possistemLocalDatabase : null;
   const today = toDateInput(new Date());
   const [draft, setDraft] = reactExports.useState(() => ({ from: today, through: today }));
   const [range, setRange] = reactExports.useState(draft);
@@ -14,9 +10,7 @@ function PsReportsWorkspace({ businessDate, revision, controls }) {
   const [error, setError] = reactExports.useState("");
   const [status, setStatus] = reactExports.useState("");
   const [kind, setKind] = reactExports.useState("");
-  const [preview, setPreview] = reactExports.useState(null);
   const [busy, setBusy] = reactExports.useState(false);
-  const [confirmation, setConfirmation] = reactExports.useState("");
   const [detail, setDetail] = reactExports.useState(null);
   const modal = reactExports.useRef(null);
   const activeRange = draft.from === range.from && draft.through === range.through;
@@ -42,9 +36,9 @@ function PsReportsWorkspace({ businessDate, revision, controls }) {
   }, [range, revision, reload]);
 
   reactExports.useEffect(() => {
-    if ((preview || detail) && !modal.current?.open) modal.current?.showModal();
-    else if (!preview && !detail) modal.current?.close();
-  }, [preview, detail]);
+    if (detail && !modal.current?.open) modal.current?.showModal();
+    else if (!detail) modal.current?.close();
+  }, [detail]);
 
   function applyRange(event) {
     event.preventDefault();
@@ -64,38 +58,6 @@ function PsReportsWorkspace({ businessDate, revision, controls }) {
     setRange(next);
     setStatus("");
   }
-  async function removeReports() {
-    if (!removal || busy) return;
-    const deleting = Boolean(preview);
-    setBusy(true);
-    setStatus("");
-    try {
-      const result = await removal.run(deleting
-        ? { action: "delete", token: preview.token, confirmation }
-        : { action: "previewReports", ...range, kind });
-      if (!result.success) throw new Error(result.error?.message);
-      if (deleting) {
-        setPreview(null);
-        setReload((value) => value + 1);
-        setStatus(result.data.spoolCleared === false
-          ? say("Hesabatlar silindi. Çap faylını yoxlayın.", "Raporlar silindi. Yazdırma dosyasını kontrol edin.", "Reports deleted. Check the print file.")
-          : say("Seçilmiş hesabatlar yerli bazadan silindi.", "Seçili raporlar yerel veritabanından silindi.", "Selected reports deleted from the local database."));
-      } else if (result.data.token) {
-        setConfirmation("");
-        setPreview(result.data);
-      } else {
-        setStatus(result.data.blockers?.length
-          ? say("Bağlı qeydlər silməyə mane olur.", "Bağlı kayıtlar silmeyi engelliyor.", "Linked records prevent deletion.")
-          : say("Bu aralıqda silinəcək hesabat yoxdur.", "Bu aralıkta silinecek rapor yok.", "There are no reports to delete in this range."));
-      }
-    } catch (failure) {
-      setPreview(null);
-      setStatus(failure.message);
-    } finally {
-      setBusy(false);
-    }
-  }
-
   async function printPeriod() {
     setBusy(true);
     try {
@@ -143,13 +105,7 @@ function PsReportsWorkspace({ businessDate, revision, controls }) {
     [say("Qaytarma", "İade", "Refunds"), sales.refundMinor],
     [say("Orta çek", "Ortalama fiş", "Average receipt"), data?.sales?.orders?.averageMinor]
   ];
-  const previewLabels = {
-    x_reports: say("X hesabatları", "X raporları", "X reports"),
-    z_reports: say("Z hesabatları", "Z raporları", "Z reports"),
-    receipts: say("Hesabat çekləri", "Rapor fişleri", "Report print copies"),
-    print_jobs: say("Çap qeydləri", "Yazdırma kayıtları", "Print records")
-  };
-  const cancel = () => { if (!busy) { setPreview(null); setDetail(null); } };
+  const cancel = () => setDetail(null);
 
   return <div className="ps-reports">
     <form className="ps-reports-filter" onSubmit={applyRange}>
@@ -195,9 +151,7 @@ function PsReportsWorkspace({ businessDate, revision, controls }) {
           {canPrint && <button type="button" disabled={!activeRange || busy || !data} onClick={printPeriod}>
             {say("Aralıq hesabatını çap et", "Aralık raporunu yazdır", "Print period report")}
           </button>}
-          {removal && <button className="ps-reports-danger" type="button" disabled={!activeRange || busy || !data} onClick={removeReports}>
-            {say("Aralıqdakı hesabatları sil", "Aralıktaki raporları sil", "Delete reports in range")}
-          </button>}
+
         </div>
       </div>
       {status && <p role="status" className="ps-reports-message">{status}</p>}
@@ -217,20 +171,6 @@ function PsReportsWorkspace({ businessDate, revision, controls }) {
     </section>
 
     <dialog className="ps-reports-dialog" ref={modal} aria-labelledby="ps-report-dialog-title" onCancel={(event) => { event.preventDefault(); cancel(); }}>
-      {preview && <>
-        <h2 id="ps-report-dialog-title">{say("Hesabatları sil", "Raporları sil", "Delete reports")}</h2>
-        <p>{shortDate(range.from)} – {shortDate(range.through)}{kind && " · " + kind.toUpperCase()}</p>
-        <dl>{Object.entries(previewLabels).filter(([key]) => preview.deleted?.[key]).map(([key, label]) =>
-          <div key={key}><dt>{label}</dt><dd>{preview.deleted[key]}</dd></div>)}</dl>
-        <p>{say("Satışlar və ödənişlər saxlanır. Davam etmək üçün SİL yazın.", "Satışlar ve ödemeler saklanır. Devam etmek için SİL yazın.", "Sales and payments are kept. Enter SİL to continue.")}</p>
-        <form onSubmit={(event) => { event.preventDefault(); if (confirmation === "SİL") void removeReports(); }}>
-          <label>{say("Təsdiq", "Onay", "Confirmation")}<input autoFocus value={confirmation} onChange={(event) => setConfirmation(event.target.value)} /></label>
-          <div className="ps-reports-dialog-actions">
-            <button type="button" onClick={cancel} disabled={busy}>{t.order.cancel}</button>
-            <button type="submit" className="ps-reports-danger" disabled={confirmation !== "SİL" || busy}>{say("Hesabatları sil", "Raporları sil", "Delete reports")}</button>
-          </div>
-        </form>
-      </>}
       {detail && <>
         <h2 id="ps-report-dialog-title">{reportLabel(detail.row)}</h2><p>{shortDate(detail.row.businessDate)}</p>
         <dl><div><dt>{t.reportsAdmin.totalSales}</dt><dd>{money(detail.report.sales?.grossMinor)}</dd></div>

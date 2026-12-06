@@ -54,6 +54,7 @@ const core = publish(demo, 'restaurant-pos-core.mjs', loader.replaceAll('"restau
 const seed = publish(demo, 'seed.js', brandText(fs.readFileSync(path.join(HERE, 'seed.js'), 'utf8')));
 
 const assistant = publish(demo, 'assistant.js', fs.readFileSync(path.join(HERE, 'assistant.js')));
+const access = publish(demo, 'assistant-access.mjs', fs.readFileSync(path.join(ROOT, 'support', 'access.mjs')));
 
 const template = brandBridge(fs.readFileSync(path.join(HERE, 'bridge.template.js'), 'utf8'));
 const preload = fs.readFileSync(PRELOAD, 'utf8');
@@ -68,7 +69,8 @@ const bridge = publish(
     .replaceAll('__APP_VERSION__', JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version)
     .replace("'./restaurant-pos-core.mjs'", `'./${core}'`)
     .replace("'./seed.js'", `'./${seed}'`)
-    .replace("'./assistant.js'", `'./${assistant}'`),
+    .replace("'./assistant.js'", `'./${assistant}'`)
+    .replace("'./assistant-access.mjs'", `'./${access}'`),
 );
 
 const systemStyles = publish(OUT, 'possistem-system.css', fs.readFileSync(path.join(OUT, 'possistem-system.css')));
@@ -88,4 +90,5 @@ fs.writeFileSync(
 );
 process.stdout.write(`[demo-web] ${path.relative(process.cwd(), OUT)}\n`);
 
-publishBrowserAssets(OUT, JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8')).version);
+const release = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
+publishBrowserAssets(OUT, process.env.POS_DEMO_VERSION || release);

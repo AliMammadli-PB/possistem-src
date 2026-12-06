@@ -30,7 +30,7 @@ export async function openLocalConversation(options){
   },
   async send(input,display=input){const value=input.trim();if(!value||state.busy)return;if(!valid()){update({error:'Hesab dəyişib.'});return;}if(globalThis.navigator?.onLine===false){update({error:'İnternet yoxdur. Köməkçi yalnız internet olanda işləyir. Mesaj göndərilmədi.',failedInput:value});return;}clearTimeout(timer);update({busy:true,error:'',draft:'',failedInput:'',choicesActive:false});append('me',display);
    try{await persist(true);const [answer]=await Promise.all([online.send(value,state.messages.slice(-100),valid),new Promise(resolve=>setTimeout(resolve,650))]);if(!valid())return;append('helper',answer.body,{reply:answer.reply,choices:answer.choices,...(answer.ai?{ai:true}:{}),...(Array.isArray(answer.files)&&answer.files.length?{files:answer.files.slice(0,4)}:{}),...(Array.isArray(answer.cards)&&answer.cards.length?{cards:answer.cards.slice(0,24)}:{})});update({choicesActive:!!online.snapshot().session});}
-   catch(e){if(valid())update({error:e.message||String(e),failedInput:value});}
+   catch(e){if(valid()&&e.code==='E_ACCESS_DENIED')append('helper',e.message);else if(valid())update({error:e.message||String(e),failedInput:value});}
    finally{if(valid()){try{await persist(false);}catch(e){update({error:e.message||'Söhbət saxlanmadı.'});}update({busy:false});}}
   },
   async report(messageId){const index=state.messages.findIndex(m=>m.id===messageId);if(index<0||state.messages[index].author!=='helper'||state.reported.includes(messageId))return;
