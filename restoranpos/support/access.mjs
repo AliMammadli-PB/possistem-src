@@ -21,12 +21,6 @@ export function isDemoRulesDraft(message) {
   return input.startsWith('/') && ('/rules'.startsWith(input) || demoRules.test(input));
 }
 
-export function revealedLength(total, elapsed) {
-  if (elapsed <= 0) return 0;
-  const duration = Math.min(3200, Math.max(400, total * 14));
-  return Math.min(total, Math.max(1, Math.floor(total * elapsed / duration)));
-}
-
 export function createDemoAccess(session, {
   now = Date.now,
   code = 'azad',

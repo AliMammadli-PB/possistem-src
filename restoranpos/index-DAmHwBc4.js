@@ -28,11 +28,11 @@ var PsStockAssistant = (() => {
     demoRulesCode: () => demoRulesCode,
     isDemoRulesDraft: () => isDemoRulesDraft,
     isReportStatusQuestion: () => isReportStatusQuestion,
+    makeReplyTimeline: () => makeReplyTimeline,
     normalize: () => normalize2,
     openLocalConversation: () => openLocalConversation,
     parseReportDeletion: () => parseReportDeletion,
-    reportDateRange: () => reportDateRange,
-    revealedLength: () => revealedLength
+    reportDateRange: () => reportDateRange
   });
 
   // support/printer-tools.mjs
@@ -519,11 +519,6 @@ var PsStockAssistant = (() => {
     const input = String(message).trimStart().toLowerCase();
     return input.startsWith("/") && ("/rules".startsWith(input) || demoRules.test(input));
   }
-  function revealedLength(total, elapsed) {
-    if (elapsed <= 0) return 0;
-    const duration = Math.min(3200, Math.max(400, total * 14));
-    return Math.min(total, Math.max(1, Math.floor(total * elapsed / duration)));
-  }
 
   // support/clipboard.mjs
   function chatTranscript(messages, language = "az", withAuthors = true) {
@@ -566,6 +561,38 @@ var PsStockAssistant = (() => {
         for (const range of ranges) selection.addRange(range);
       }
     }
+  }
+
+  // support/reply-motion.mjs
+  var minimumThinkingTime = 1150;
+  var waitForThinking = () => new Promise((resolve) => setTimeout(resolve, minimumThinkingTime));
+  function makeReplyTimeline(text) {
+    const segments = typeof Intl.Segmenter === "function" ? Array.from(new Intl.Segmenter().segment(text), (entry) => entry.segment) : Array.from(text);
+    const moments = [];
+    let elapsed = 0;
+    for (const segment of segments) {
+      elapsed += /\s/.test(segment) ? 14 : 28;
+      moments.push(elapsed);
+      if (/[.!?\n]/.test(segment)) elapsed += 120;
+      else if (/[,;:]/.test(segment)) elapsed += 52;
+    }
+    const last = moments.at(-1) ?? 0;
+    const duration = Math.min(9800, Math.max(680, last));
+    return {
+      segments,
+      at(milliseconds) {
+        if (milliseconds >= duration) return segments.length;
+        if (milliseconds <= 0) return 0;
+        const moment = milliseconds * last / duration;
+        let low = 0, high = moments.length;
+        while (low < high) {
+          const middle = low + high >>> 1;
+          if (moments[middle] <= moment) low = middle + 1;
+          else high = middle;
+        }
+        return low;
+      }
+    };
   }
 
   // support/report-deletion.mjs
@@ -645,7 +672,7 @@ var PsStockAssistant = (() => {
     if (old?.valid() && old.generation() === record.generation) return old;
     let generation = record.generation, saved = new Set(record.messages.map((m) => m.id)), queue = Promise.resolve(), timer;
     let online = createOnlineConversation({ ...options, initialState: record.interrupted ? null : record.online });
-    let state = { messages: record.messages, draft: record.draft || "", mode: record.mode || "assistant", busy: false, error: "", failedInput: "", choicesActive: !!online.snapshot().session, reported: Array.isArray(record.online?.reported) ? record.online.reported : [] };
+    let state = { messages: record.messages, draft: record.draft || "", mode: record.mode || "assistant", busy: false, thinking: false, error: "", failedInput: "", choicesActive: !!online.snapshot().session, reported: Array.isArray(record.online?.reported) ? record.online.reported : [] };
     const listeners = /* @__PURE__ */ new Set(), emit = () => {
       for (const f of listeners) f(state);
     };
@@ -692,13 +719,22 @@ var PsStockAssistant = (() => {
         update({ mode });
         persist(state.busy).catch((e) => update({ error: e.message }));
       },
-      replyLocal(input, body) {
+      async replyLocal(input, body) {
         if (!valid() || state.busy) return;
         clearTimeout(timer);
-        update({ draft: "", error: "", failedInput: "", choicesActive: false });
+        update({ busy: true, thinking: true, draft: "", error: "", failedInput: "", choicesActive: false });
         if (input) append("me", input);
+        await waitForThinking();
+        if (!valid()) return;
+        update({ thinking: false });
         append("helper", body);
-        persist(false).catch((e) => update({ error: e.message }));
+        try {
+          await persist(false);
+        } catch (e) {
+          if (valid()) update({ error: e.message });
+        } finally {
+          if (valid()) update({ busy: false });
+        }
       },
       async send(input, display = input) {
         const value = input.trim();
@@ -712,19 +748,27 @@ var PsStockAssistant = (() => {
           return;
         }
         clearTimeout(timer);
-        update({ busy: true, error: "", draft: "", failedInput: "", choicesActive: false });
+        update({ busy: true, thinking: true, error: "", draft: "", failedInput: "", choicesActive: false });
         append("me", display);
+        const earliestReply = waitForThinking();
         try {
           await persist(true);
-          const [answer] = await Promise.all([online.send(value, state.messages.slice(-100), valid), new Promise((resolve) => setTimeout(resolve, 650))]);
+          const [answer] = await Promise.all([online.send(value, state.messages.slice(-100), valid), earliestReply]);
           if (!valid()) return;
+          update({ thinking: false });
           append("helper", answer.body, { reply: answer.reply, choices: answer.choices, ...answer.ai ? { ai: true } : {}, ...Array.isArray(answer.files) && answer.files.length ? { files: answer.files.slice(0, 4) } : {}, ...Array.isArray(answer.cards) && answer.cards.length ? { cards: answer.cards.slice(0, 24) } : {} });
           update({ choicesActive: !!online.snapshot().session });
         } catch (e) {
-          if (valid() && e.code === "E_ACCESS_DENIED") append("helper", e.message);
-          else if (valid()) update({ error: e.message || String(e), failedInput: value });
+          if (valid() && e.code === "E_ACCESS_DENIED") {
+            await earliestReply;
+            if (valid()) {
+              update({ thinking: false });
+              append("helper", e.message);
+            }
+          } else if (valid()) update({ error: e.message || String(e), failedInput: value });
         } finally {
           if (valid()) {
+            update({ thinking: false });
             try {
               await persist(false);
             } catch (e) {
@@ -850,6 +894,7 @@ var PsStockAssistant = (() => {
 })();
 
 /* SUPPORT_KNOWLEDGE_END */
+
 
 
 
@@ -33444,33 +33489,45 @@ function PsDeliveryTable({ head, rows, empty }) {
 
 
 
+
+
+
+
 /* SUPPORT_COMPONENTS_START */
-function PsAssistantReplyBody({ body, animate, onProgress }) {
+function PsAssistantReplyBody({ body, animate, onProgress, showFullLabel }) {
   const text = String(body || "");
-  const characters = reactExports.useMemo(() => Array.from(text), [text]);
+  const timeline = reactExports.useMemo(() => PsStockAssistant.makeReplyTimeline(text), [text]);
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  const [visible, setVisible] = reactExports.useState(animate && !reduced ? 0 : characters.length);
+  const [visible, setVisible] = reactExports.useState(0);
+  const [skipped, setSkipped] = reactExports.useState(false);
+  const replyText = reactExports.useRef(null);
+  const typing = animate && !reduced && !skipped && visible < timeline.segments.length;
   reactExports.useEffect(() => {
-    if (!animate || reduced) {
-      setVisible(characters.length);
-      return;
-    }
-    let frame;
+    if (!animate || reduced || skipped) return;
+    let frame, previous = 0;
     const start = performance.now();
     const tick = (now) => {
-      const length = PsStockAssistant.revealedLength(characters.length, now - start);
-      setVisible(length);
-      onProgress?.();
-      if (length < characters.length) frame = requestAnimationFrame(tick);
+      const length = timeline.at(now - start);
+      if (length !== previous) {
+        previous = length;
+        setVisible(length);
+      }
+      if (length < timeline.segments.length) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [animate, characters.length, reduced, onProgress]);
-  return /* @__PURE__ */ psH("p", null, visible < characters.length ? /* @__PURE__ */ psH("span", { "aria-hidden": "true" }, characters.slice(0, visible).join(""), /* @__PURE__ */ psH("i", { className: "ps-support-caret" })) : text);
+  }, [animate, timeline, reduced, skipped]);
+  reactExports.useLayoutEffect(() => {
+    if (animate) onProgress?.();
+  }, [animate, onProgress, visible, skipped]);
+  return /* @__PURE__ */ psH("div", { className: "ps-support-reply-content" }, /* @__PURE__ */ psH("p", { ref: replyText, tabIndex: -1 }, typing ? /* @__PURE__ */ psH("span", { "aria-hidden": "true" }, timeline.segments.slice(0, visible).join(""), /* @__PURE__ */ psH("i", { className: "ps-support-caret" })) : text), typing && timeline.segments.length >= 40 && /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-reveal", onClick: () => {
+    setSkipped(true);
+    replyText.current?.focus({ preventScroll: true });
+  } }, showFullLabel));
 }
 function SupportPage() {
   const { lang = "az" } = useI18n(), t = (az, tr, en) => lang === "tr" ? tr : lang === "en" ? en : az;
-  const [mode, setMode] = reactExports.useState("assistant"), [messages, setMessages] = reactExports.useState([]), [local, setLocal] = reactExports.useState([]), [draft, setDraft] = reactExports.useState(""), [busy, setBusy] = reactExports.useState(false), [error, setError] = reactExports.useState("");
+  const [mode, setMode] = reactExports.useState("assistant"), [messages, setMessages] = reactExports.useState([]), [local, setLocal] = reactExports.useState([]), [draft, setDraft] = reactExports.useState(""), [busy, setBusy] = reactExports.useState(false), [thinking, setThinking] = reactExports.useState(false), [error, setError] = reactExports.useState("");
   const [failedInput, setFailedInput] = reactExports.useState(""), [online, setOnline] = reactExports.useState(navigator.onLine !== false);
   reactExports.useEffect(() => {
     const on = () => setOnline(true), off = () => setOnline(false);
@@ -33627,6 +33684,7 @@ function SupportPage() {
     setError("");
     setMessages([]);
     setBusy(false);
+    setThinking(false);
     setAskClear(false);
     setReportReview(null);
     setReportDates(null);
@@ -33673,6 +33731,7 @@ function SupportPage() {
         setDraft(state.draft);
         setMode(state.mode);
         setBusy(state.busy);
+        setThinking(state.thinking);
         setError(state.error);
         setFailedInput(state.failedInput);
         setChoicesActive(state.choicesActive);
@@ -33881,10 +33940,10 @@ function SupportPage() {
   }[table] || table, " \xB7 ", count))), /* @__PURE__ */ psH("p", null, reportReview.demoSales ? t("Ba\u011Flanm\u0131\u015F demo qaim\u0259l\u0259ri, \xF6d\u0259ni\u015Fl\u0259r v\u0259 cari X hesabatlar\u0131 silin\u0259c\u0259k. A\xE7\u0131q masalarda i\u015F davam ed\u0259c\u0259k.", "Kapanm\u0131\u015F demo fi\u015Fleri, \xF6demeler ve X raporlar\u0131 silinecek. A\xE7\u0131k masalar \xE7al\u0131\u015Fmaya devam edecek.", "Closed demo sales, payments and current X reports will be deleted. Open tables stay available.") : t("Sat\u0131\u015F v\u0259 \xF6d\u0259ni\u015F qeydl\u0259ri saxlan\u0131l\u0131r.", "Sat\u0131\u015F ve \xF6deme kay\u0131tlar\u0131 korunur.", "Sales and payment records are kept.")), /* @__PURE__ */ psH(OpsButton, { tone: "danger", disabled: reportBusy, onClick: () => void localReportAction({ action: "delete", token: reportReview.token, confirmation: "S\u0130L" }) }, reportReview.demoSales ? t("Demo sat\u0131\u015Flar\u0131n\u0131 h\u0259mi\u015F\u0259lik sil", "Demo sat\u0131\u015Flar\u0131n\u0131 kal\u0131c\u0131 olarak sil", "Permanently delete demo sales") : t("Hesabatlar\u0131 h\u0259mi\u015F\u0259lik sil", "Raporlar\u0131 kal\u0131c\u0131 olarak sil", "Permanently delete reports")), " ", !reportReview.demoSales && /* @__PURE__ */ psH(OpsButton, { tone: "quiet", disabled: reportBusy, onClick: () => {
     setReportDates({ from: reportReview.from, through: reportReview.through, kind: reportReview.kind });
     setReportReview(null);
-  } }, t("Tarixl\u0259ri d\u0259yi\u015F", "Tarihleri de\u011Fi\u015Ftir", "Change dates")), " ", /* @__PURE__ */ psH(OpsButton, { tone: "quiet", disabled: reportBusy, onClick: cancelReportReview }, t("\u0130mtina", "\u0130ptal", "Cancel")))), offline && /* @__PURE__ */ psH("div", { role: "status", className: "ps-support-offline" }, t("\u0130nternet yoxdur. K\xF6m\u0259k\xE7i yaln\u0131z internet olanda i\u015Fl\u0259yir; internet qay\u0131danda yaza bil\u0259rsiniz.", "\u0130nternet yok. Yard\u0131mc\u0131 yaln\u0131zca internet varken \xE7al\u0131\u015F\u0131r.", "No internet. The assistant works only online; you can write again when it is back.")), askClear && /* @__PURE__ */ psH("div", { className: "ps-support-delete-confirm", role: "alertdialog", "aria-label": t("S\xF6hb\u0259ti sil", "Sohbeti sil", "Delete conversation") }, /* @__PURE__ */ psH("p", null, t("Bu komp\xFCterd\u0259 saxlanan k\xF6m\u0259k\xE7i s\xF6hb\u0259ti silinsin?", "Bu bilgisayardaki yard\u0131mc\u0131 sohbeti silinsin mi?", "Delete the assistant conversation saved on this computer?")), /* @__PURE__ */ psH("button", { type: "button", disabled: busy, onClick: () => void clearChat() }, t("Sil", "Sil", "Delete")), /* @__PURE__ */ psH("button", { type: "button", disabled: busy, onClick: () => setAskClear(false) }, t("L\u0259\u011Fv et", "\u0130ptal", "Cancel"))), /* @__PURE__ */ psH("div", { className: "ps-support-messages", ref: list, role: "log", "aria-live": "polite", "aria-busy": busy }, loading && /* @__PURE__ */ psH("p", { role: "status" }, t("S\xF6hb\u0259t a\xE7\u0131l\u0131r\u2026", "Sohbet a\xE7\u0131l\u0131yor\u2026", "Loading conversation\u2026")), !loading && !rows.length && /* @__PURE__ */ psH("div", { className: "ps-support-welcome" }, /* @__PURE__ */ psH("p", null, mode === "assistant" ? t("Salam! Siz\u0259 nec\u0259 k\xF6m\u0259k ed\u0259 bil\u0259r\u0259m?", "Merhaba! Nas\u0131l yard\u0131mc\u0131 olabilirim?", "Hello! How can I help?") : t("D\u0259st\u0259k \u0259m\u0259kda\u015F\u0131na mesaj\u0131n\u0131z\u0131 yaz\u0131n.", "Destek temsilcisine mesaj\u0131n\u0131z\u0131 yaz\u0131n.", "Write your message to the support team.")), mode === "assistant" && /* @__PURE__ */ psH("div", { className: "ps-support-chat-choices" }, ["Anbar\u0131mda n\u0259 var?", "Bug\xFCnk\xFC sat\u0131\u015F", "Kassada n\u0259 q\u0259d\u0259r pul var?"].map((value) => /* @__PURE__ */ psH("button", { key: value, disabled: busy || offline, onClick: () => send(value) }, value)))), rows.map((m, i) => /* @__PURE__ */ psH("article", { key: m.id || i, className: m.author === "me" || m.authorKind === "customer" ? "is-me" : "is-helper" }, /* @__PURE__ */ psH("small", null, m.author === "me" || m.authorKind === "customer" ? t("Siz", "Siz", "You") : m.authorKind === "admin" ? t("D\u0259st\u0259k \u0259m\u0259kda\u015F\u0131", "Destek temsilcisi", "Support agent") : t("K\xF6m\u0259k\xE7i", "Yard\u0131mc\u0131", "Assistant"), m.ai && /* @__PURE__ */ psH("span", { className: "ps-support-ai", title: t("Bu sual\u0131 s\xFCni intellekt (Groq) oxudu", "Bu soruyu yapay zek\xE2 (Groq) okudu", "This question was read by AI (Groq)") }, "AI")), mode === "assistant" && m.author === "helper" ? /* @__PURE__ */ psH(PsAssistantReplyBody, { body: m.body, animate: animatedId === m.id, onProgress: followReply }) : /* @__PURE__ */ psH("p", null, m.body), m.files?.length > 0 && /* @__PURE__ */ psH("div", { className: "ps-chat-files" }, m.files.map((f) => /* @__PURE__ */ psH("div", { key: f.path, className: "ps-chat-file" }, /* @__PURE__ */ psH("svg", { className: "ps-chat-file-icon", viewBox: "0 0 32 40", "aria-hidden": "true" }, /* @__PURE__ */ psH("path", { d: "M4 1.5h16l8.5 8.5v26.5a2 2 0 0 1-2 2h-22.5a2 2 0 0 1-2-2v-33a2 2 0 0 1 2-2z", fill: "#fff", stroke: "#c8362e", strokeWidth: "1.5" }), /* @__PURE__ */ psH("path", { d: "M20 1.5v8.5h8.5", fill: "none", stroke: "#c8362e", strokeWidth: "1.5" }), /* @__PURE__ */ psH("rect", { x: "2", y: "22", width: "22", height: "10", rx: "2", fill: "#c8362e" }), /* @__PURE__ */ psH("text", { x: "13", y: "29.6", textAnchor: "middle", fontSize: "7.5", fontWeight: "700", fill: "#fff", fontFamily: "Arial,sans-serif" }, "PDF")), /* @__PURE__ */ psH("span", { className: "ps-chat-file-meta" }, /* @__PURE__ */ psH("strong", { title: f.name }, f.name), /* @__PURE__ */ psH("small", null, f.bytes >= 1048576 ? (f.bytes / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round((f.bytes || 0) / 1024)) + " KB", " \xB7 ", t("S\u0259n\u0259dl\u0259r \u2192 Possistem \u2192 K\xF6m\u0259k\xE7i", "Belgeler \u2192 Possistem \u2192 K\xF6m\u0259k\xE7i", "Documents \u2192 Possistem \u2192 K\xF6m\u0259k\xE7i"))), /* @__PURE__ */ psH("span", { className: "ps-chat-file-actions" }, /* @__PURE__ */ psH("button", { type: "button", className: "is-primary", onClick: () => void openFile(f, "open") }, t("A\xE7", "A\xE7", "Open")), /* @__PURE__ */ psH("button", { type: "button", onClick: () => void openFile(f, "folder") }, t("Qovluqda g\xF6st\u0259r", "Klas\xF6rde g\xF6ster", "Show in folder")), /* @__PURE__ */ psH("button", { type: "button", onClick: () => void openFile(f, "saveAs") }, t("Ba\u015Fqa yer\u0259 saxla", "Ba\u015Fka yere kaydet", "Save a copy")))))), m.cards?.length > 0 && /* @__PURE__ */ psH("div", { className: "ps-chat-cards" }, m.cards.map((card) => /* @__PURE__ */ psH("button", { key: card.value + card.title, type: "button", className: "ps-chat-card" + (card.tone ? " is-" + card.tone : ""), disabled: !card.value.startsWith("nav:") && (busy || offline), onClick: () => card.value.startsWith("nav:") ? void (window.location.hash = "#" + card.value.slice(4)) : send(card.value, card.title) }, /* @__PURE__ */ psH("strong", null, card.title), card.meta && /* @__PURE__ */ psH("small", null, card.meta)))), m.meta?.attachment && /* @__PURE__ */ psH("p", null, t("\u018Flav\u0259 fayl", "Ek dosya", "Attachment"), ": ", m.meta.attachment.fileName), m.createdAt && /* @__PURE__ */ psH("time", { dateTime: m.createdAt }, new Date(m.createdAt).toLocaleString(lang === "en" ? "en-GB" : lang === "tr" ? "tr-TR" : "az-AZ")), mode === "assistant" && m.choices?.length > 0 && /* @__PURE__ */ psH("div", { className: "ps-support-chat-choices" }, m.choices.map((choice) => /* @__PURE__ */ psH("button", { key: choice.value, type: "button", disabled: busy || offline || !choicesActive || i !== local.length - 1, onClick: () => choice.value.startsWith("nav:") ? void (window.location.hash = "#" + choice.value.slice(4)) : send(choice.value, choice.label) }, choice.label))), mode === "assistant" && m.author === "helper" && m.id && /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-report", disabled: busy || offline || reported.includes(m.id), "aria-label": t("Bu cavab\u0131 s\u0259hv kimi bildir", "Bu yan\u0131t\u0131 hatal\u0131 olarak bildir", "Report this answer as wrong"), onClick: () => void chat.current?.report(m.id) }, reported.includes(m.id) ? t("Bildirildi \u2713", "Bildirildi \u2713", "Reported \u2713") : t("\u{1F44E} S\u0259hv cavab", "\u{1F44E} Hatal\u0131 yan\u0131t", "\u{1F44E} Wrong answer")), /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-copy-message", "aria-label": t("Mesaj\u0131 kopyala", "Mesaj\u0131 kopyala", "Copy message"), disabled: copying, onClick: () => copy(PsStockAssistant.chatTranscript([m], lang, false), "message:" + i) }, copied === "message:" + i ? t("Kopyaland\u0131", "Kopyaland\u0131", "Copied") : t("Kopyala", "Kopyala", "Copy")))), mode === "assistant" && !demoReports && accessOpen && /* @__PURE__ */ psH("aside", { className: "ps-support-access-card" }, /* @__PURE__ */ psH("h2", null, t("X\xFCsusi giri\u015F", "\xD6zel eri\u015Fim", "Special access")), accessOn ? /* @__PURE__ */ psH("p", null, t("Bu sessiyada icaz\u0259 aktivdir.", "Bu oturumda yetki etkin.", "Access is active for this session.")) : /* @__PURE__ */ psH("form", { autoComplete: "off", onSubmit: confirmAccess }, /* @__PURE__ */ psH("label", null, t("X\xFCsusi kod", "\xD6zel kod", "Access code"), /* @__PURE__ */ psH("input", { type: "password", value: accessCode, onChange: (event) => setAccessCode(event.target.value), autoComplete: "off", maxLength: 128, required: true, autoFocus: true })), /* @__PURE__ */ psH("button", { type: "submit", disabled: !accessCode || accessBusy }, t("\u0130caz\u0259ni aktiv et", "Yetkiyi etkinle\u015Ftir", "Activate access"))), accessError && /* @__PURE__ */ psH("p", { role: "alert" }, accessError), /* @__PURE__ */ psH("button", { type: "button", onClick: () => {
+  } }, t("Tarixl\u0259ri d\u0259yi\u015F", "Tarihleri de\u011Fi\u015Ftir", "Change dates")), " ", /* @__PURE__ */ psH(OpsButton, { tone: "quiet", disabled: reportBusy, onClick: cancelReportReview }, t("\u0130mtina", "\u0130ptal", "Cancel")))), offline && /* @__PURE__ */ psH("div", { role: "status", className: "ps-support-offline" }, t("\u0130nternet yoxdur. K\xF6m\u0259k\xE7i yaln\u0131z internet olanda i\u015Fl\u0259yir; internet qay\u0131danda yaza bil\u0259rsiniz.", "\u0130nternet yok. Yard\u0131mc\u0131 yaln\u0131zca internet varken \xE7al\u0131\u015F\u0131r.", "No internet. The assistant works only online; you can write again when it is back.")), askClear && /* @__PURE__ */ psH("div", { className: "ps-support-delete-confirm", role: "alertdialog", "aria-label": t("S\xF6hb\u0259ti sil", "Sohbeti sil", "Delete conversation") }, /* @__PURE__ */ psH("p", null, t("Bu komp\xFCterd\u0259 saxlanan k\xF6m\u0259k\xE7i s\xF6hb\u0259ti silinsin?", "Bu bilgisayardaki yard\u0131mc\u0131 sohbeti silinsin mi?", "Delete the assistant conversation saved on this computer?")), /* @__PURE__ */ psH("button", { type: "button", disabled: busy, onClick: () => void clearChat() }, t("Sil", "Sil", "Delete")), /* @__PURE__ */ psH("button", { type: "button", disabled: busy, onClick: () => setAskClear(false) }, t("L\u0259\u011Fv et", "\u0130ptal", "Cancel"))), /* @__PURE__ */ psH("div", { className: "ps-support-messages", ref: list, role: "log", "aria-live": "polite", "aria-busy": loading }, loading && /* @__PURE__ */ psH("p", { role: "status" }, t("S\xF6hb\u0259t a\xE7\u0131l\u0131r\u2026", "Sohbet a\xE7\u0131l\u0131yor\u2026", "Loading conversation\u2026")), !loading && !rows.length && /* @__PURE__ */ psH("div", { className: "ps-support-welcome" }, /* @__PURE__ */ psH("p", null, mode === "assistant" ? t("Salam! Siz\u0259 nec\u0259 k\xF6m\u0259k ed\u0259 bil\u0259r\u0259m?", "Merhaba! Nas\u0131l yard\u0131mc\u0131 olabilirim?", "Hello! How can I help?") : t("D\u0259st\u0259k \u0259m\u0259kda\u015F\u0131na mesaj\u0131n\u0131z\u0131 yaz\u0131n.", "Destek temsilcisine mesaj\u0131n\u0131z\u0131 yaz\u0131n.", "Write your message to the support team.")), mode === "assistant" && /* @__PURE__ */ psH("div", { className: "ps-support-chat-choices" }, ["Anbar\u0131mda n\u0259 var?", "Bug\xFCnk\xFC sat\u0131\u015F", "Kassada n\u0259 q\u0259d\u0259r pul var?"].map((value) => /* @__PURE__ */ psH("button", { key: value, disabled: busy || offline, onClick: () => send(value) }, value)))), rows.map((m, i) => /* @__PURE__ */ psH("article", { key: m.id || i, className: m.author === "me" || m.authorKind === "customer" ? "is-me" : "is-helper" }, /* @__PURE__ */ psH("small", null, m.author === "me" || m.authorKind === "customer" ? t("Siz", "Siz", "You") : m.authorKind === "admin" ? t("D\u0259st\u0259k \u0259m\u0259kda\u015F\u0131", "Destek temsilcisi", "Support agent") : t("K\xF6m\u0259k\xE7i", "Yard\u0131mc\u0131", "Assistant"), m.ai && /* @__PURE__ */ psH("span", { className: "ps-support-ai", title: t("Bu sual\u0131 s\xFCni intellekt (Groq) oxudu", "Bu soruyu yapay zek\xE2 (Groq) okudu", "This question was read by AI (Groq)") }, "AI")), mode === "assistant" && m.author === "helper" ? /* @__PURE__ */ psH(PsAssistantReplyBody, { body: m.body, animate: animatedId === m.id, onProgress: followReply, showFullLabel: t("Cavab\u0131 tam g\xF6st\u0259r", "Yan\u0131t\u0131n tamam\u0131n\u0131 g\xF6ster", "Show full answer") }) : /* @__PURE__ */ psH("p", null, m.body), m.files?.length > 0 && /* @__PURE__ */ psH("div", { className: "ps-chat-files" }, m.files.map((f) => /* @__PURE__ */ psH("div", { key: f.path, className: "ps-chat-file" }, /* @__PURE__ */ psH("svg", { className: "ps-chat-file-icon", viewBox: "0 0 32 40", "aria-hidden": "true" }, /* @__PURE__ */ psH("path", { d: "M4 1.5h16l8.5 8.5v26.5a2 2 0 0 1-2 2h-22.5a2 2 0 0 1-2-2v-33a2 2 0 0 1 2-2z", fill: "#fff", stroke: "#c8362e", strokeWidth: "1.5" }), /* @__PURE__ */ psH("path", { d: "M20 1.5v8.5h8.5", fill: "none", stroke: "#c8362e", strokeWidth: "1.5" }), /* @__PURE__ */ psH("rect", { x: "2", y: "22", width: "22", height: "10", rx: "2", fill: "#c8362e" }), /* @__PURE__ */ psH("text", { x: "13", y: "29.6", textAnchor: "middle", fontSize: "7.5", fontWeight: "700", fill: "#fff", fontFamily: "Arial,sans-serif" }, "PDF")), /* @__PURE__ */ psH("span", { className: "ps-chat-file-meta" }, /* @__PURE__ */ psH("strong", { title: f.name }, f.name), /* @__PURE__ */ psH("small", null, f.bytes >= 1048576 ? (f.bytes / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round((f.bytes || 0) / 1024)) + " KB", " \xB7 ", t("S\u0259n\u0259dl\u0259r \u2192 Possistem \u2192 K\xF6m\u0259k\xE7i", "Belgeler \u2192 Possistem \u2192 K\xF6m\u0259k\xE7i", "Documents \u2192 Possistem \u2192 K\xF6m\u0259k\xE7i"))), /* @__PURE__ */ psH("span", { className: "ps-chat-file-actions" }, /* @__PURE__ */ psH("button", { type: "button", className: "is-primary", onClick: () => void openFile(f, "open") }, t("A\xE7", "A\xE7", "Open")), /* @__PURE__ */ psH("button", { type: "button", onClick: () => void openFile(f, "folder") }, t("Qovluqda g\xF6st\u0259r", "Klas\xF6rde g\xF6ster", "Show in folder")), /* @__PURE__ */ psH("button", { type: "button", onClick: () => void openFile(f, "saveAs") }, t("Ba\u015Fqa yer\u0259 saxla", "Ba\u015Fka yere kaydet", "Save a copy")))))), m.cards?.length > 0 && /* @__PURE__ */ psH("div", { className: "ps-chat-cards" }, m.cards.map((card) => /* @__PURE__ */ psH("button", { key: card.value + card.title, type: "button", className: "ps-chat-card" + (card.tone ? " is-" + card.tone : ""), disabled: !card.value.startsWith("nav:") && (busy || offline), onClick: () => card.value.startsWith("nav:") ? void (window.location.hash = "#" + card.value.slice(4)) : send(card.value, card.title) }, /* @__PURE__ */ psH("strong", null, card.title), card.meta && /* @__PURE__ */ psH("small", null, card.meta)))), m.meta?.attachment && /* @__PURE__ */ psH("p", null, t("\u018Flav\u0259 fayl", "Ek dosya", "Attachment"), ": ", m.meta.attachment.fileName), m.createdAt && /* @__PURE__ */ psH("time", { dateTime: m.createdAt }, new Date(m.createdAt).toLocaleString(lang === "en" ? "en-GB" : lang === "tr" ? "tr-TR" : "az-AZ")), mode === "assistant" && m.choices?.length > 0 && /* @__PURE__ */ psH("div", { className: "ps-support-chat-choices" }, m.choices.map((choice) => /* @__PURE__ */ psH("button", { key: choice.value, type: "button", disabled: busy || offline || !choicesActive || i !== local.length - 1, onClick: () => choice.value.startsWith("nav:") ? void (window.location.hash = "#" + choice.value.slice(4)) : send(choice.value, choice.label) }, choice.label))), mode === "assistant" && m.author === "helper" && m.id && /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-report", disabled: busy || offline || reported.includes(m.id), "aria-label": t("Bu cavab\u0131 s\u0259hv kimi bildir", "Bu yan\u0131t\u0131 hatal\u0131 olarak bildir", "Report this answer as wrong"), onClick: () => void chat.current?.report(m.id) }, reported.includes(m.id) ? t("Bildirildi \u2713", "Bildirildi \u2713", "Reported \u2713") : t("\u{1F44E} S\u0259hv cavab", "\u{1F44E} Hatal\u0131 yan\u0131t", "\u{1F44E} Wrong answer")), /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-copy-message", "aria-label": t("Mesaj\u0131 kopyala", "Mesaj\u0131 kopyala", "Copy message"), disabled: copying, onClick: () => copy(PsStockAssistant.chatTranscript([m], lang, false), "message:" + i) }, copied === "message:" + i ? t("Kopyaland\u0131", "Kopyaland\u0131", "Copied") : t("Kopyala", "Kopyala", "Copy")))), mode === "assistant" && !demoReports && accessOpen && /* @__PURE__ */ psH("aside", { className: "ps-support-access-card" }, /* @__PURE__ */ psH("h2", null, t("X\xFCsusi giri\u015F", "\xD6zel eri\u015Fim", "Special access")), accessOn ? /* @__PURE__ */ psH("p", null, t("Bu sessiyada icaz\u0259 aktivdir.", "Bu oturumda yetki etkin.", "Access is active for this session.")) : /* @__PURE__ */ psH("form", { autoComplete: "off", onSubmit: confirmAccess }, /* @__PURE__ */ psH("label", null, t("X\xFCsusi kod", "\xD6zel kod", "Access code"), /* @__PURE__ */ psH("input", { type: "password", value: accessCode, onChange: (event) => setAccessCode(event.target.value), autoComplete: "off", maxLength: 128, required: true, autoFocus: true })), /* @__PURE__ */ psH("button", { type: "submit", disabled: !accessCode || accessBusy }, t("\u0130caz\u0259ni aktiv et", "Yetkiyi etkinle\u015Ftir", "Activate access"))), accessError && /* @__PURE__ */ psH("p", { role: "alert" }, accessError), /* @__PURE__ */ psH("button", { type: "button", onClick: () => {
     setAccessOpen(false);
     setAccessCode("");
-  } }, t("Ba\u011Fla", "Kapat", "Close"))), busy && /* @__PURE__ */ psH("div", { role: "status", className: "ps-support-thinking", "aria-label": t("D\xFC\u015F\xFCn\xFCr\u0259m, cavab haz\u0131rlan\u0131r", "D\xFC\u015F\xFCn\xFCyorum, yan\u0131t haz\u0131rlan\u0131yor", "Thinking, preparing a response") }, /* @__PURE__ */ psH("span", { className: "ps-support-thinking-dots", "aria-hidden": "true" }, /* @__PURE__ */ psH("i", null), /* @__PURE__ */ psH("i", null), /* @__PURE__ */ psH("i", null)), /* @__PURE__ */ psH("span", null, mode === "assistant" ? t("D\xFC\u015F\xFCn\xFCr\u0259m\u2026", "D\xFC\u015F\xFCn\xFCyorum\u2026", "Thinking\u2026") : t("G\xF6nd\u0259rilir\u2026", "G\xF6nderiliyor\u2026", "Sending\u2026")))), /* @__PURE__ */ psH("span", { role: "status", className: "ps-support-copy-status" }, copied ? t("Kopyaland\u0131", "Kopyaland\u0131", "Copied") : ""), error && /* @__PURE__ */ psH("div", { role: "alert", className: "ps-support-error" }, error, /* @__PURE__ */ psH("button", { type: "button", disabled: busy, onClick: () => {
+  } }, t("Ba\u011Fla", "Kapat", "Close"))), (mode === "assistant" ? thinking : busy) && /* @__PURE__ */ psH("div", { role: "status", className: "ps-support-thinking" }, /* @__PURE__ */ psH("span", { className: "ps-support-thinking-dots", "aria-hidden": "true" }, /* @__PURE__ */ psH("i", null), /* @__PURE__ */ psH("i", null), /* @__PURE__ */ psH("i", null)), /* @__PURE__ */ psH("span", null, mode === "assistant" ? t("D\xFC\u015F\xFCn\xFCr\u0259m\u2026", "D\xFC\u015F\xFCn\xFCyorum\u2026", "Thinking\u2026") : t("G\xF6nd\u0259rilir\u2026", "G\xF6nderiliyor\u2026", "Sending\u2026")))), /* @__PURE__ */ psH("span", { role: "status", className: "ps-support-copy-status" }, copied ? t("Kopyaland\u0131", "Kopyaland\u0131", "Copied") : ""), error && /* @__PURE__ */ psH("div", { role: "alert", className: "ps-support-error" }, error, /* @__PURE__ */ psH("button", { type: "button", disabled: busy, onClick: () => {
     editDraft(failedInput);
     setError("");
     composer.current?.focus();

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createDemoAccess, assistantAccessIntent, demoRulesCode, isDemoRulesDraft, revealedLength } from './access.mjs';
+import { createDemoAccess, assistantAccessIntent, demoRulesCode, isDemoRulesDraft } from './access.mjs';
 
 test('access commands have to be explicit, and demo sales remain a separate operation', () => {
   assert.equal(assistantAccessIntent('İcazəni aktiv et'), 'activate');
@@ -30,12 +30,6 @@ test('a synthetic demo code activates only the current PIN session, and expires'
   access.unlock('48251076');
   session = { ...session };
   assert.equal(access.active(), false);
-});
-
-test('a new reply reveals incrementally and finishes even for a long answer', () => {
-  assert.equal(revealedLength(100, 0), 0);
-  assert.ok(revealedLength(100, 200) > 0 && revealedLength(100, 200) < 100);
-  assert.equal(revealedLength(10_000, 3220), 10_000);
 });
 
 test('desktop keeps the grant in the main client and clears it for a new PIN session', async () => {

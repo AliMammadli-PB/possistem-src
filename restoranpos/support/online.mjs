@@ -1,6 +1,7 @@
 import {createTools} from './local-tools.mjs';
-export {assistantAccessIntent, demoRulesCode, isDemoRulesDraft, revealedLength} from './access.mjs';
+export {assistantAccessIntent, demoRulesCode, isDemoRulesDraft} from './access.mjs';
 export {copyChatText,chatTranscript} from './clipboard.mjs';
+export {makeReplyTimeline} from './reply-motion.mjs';
 export {isReportStatusQuestion,parseReportDeletion,reportDateRange} from './report-deletion.mjs';
 const methods=['catalogue','read','save','overview','sales','cash','subscription','openPayment','tables','tableOrder','setupRaw','setupMenu','setupRecipe','setupCreateRaw','setupCreateMenu','setupSaveRecipe','setupTables','setupCreateTable','tableLayout','tableApply','tableCreateArea','tableCreateMany','printerList','printerTest','reportX','topProducts','purchases','courierReport','stockValue','writeOff','suppliersList','receiveGoods','dataQuery','zReadiness','reportZ','savePdfTable'];
 const stable=x=>JSON.stringify(x,(_key,value)=>value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.keys(value).sort().map(k=>[k,value[k]])):value);

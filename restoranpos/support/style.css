@@ -11,7 +11,11 @@
 .ps-support-access-card input { min-height: 44px; padding: 8px 10px; border: 1px solid #a9bedb; border-radius: 7px; color: #15293f; background: white; }
 .ps-support-access-card button { margin-inline-end: 5px; }
 .ps-support-access-card :focus-visible { outline: 2px solid #2455a3; outline-offset: 2px; }
-.ps-support-caret { display: inline-block; vertical-align: -.1em; height: 1em; width: 2px; margin-inline-start: 3px; background: currentColor; }
+.ps-support-caret { display: inline-block; vertical-align: -.12em; height: 1em; width: 2px; margin-inline-start: 3px; border-radius: 2px; background: #3166a8; animation: ps-support-caret-pulse 1.35s ease-in-out infinite alternate; }
+.ps-support-page .ps-support-reveal { min-height: 38px; margin-top: 6px; padding: 4px 8px; border-color: transparent; background: transparent; color: #24558e; font-size: .8rem; }
+.ps-support-page .ps-support-reveal:hover { background: #e2ebf8; }
+.ps-support-page .ps-support-reveal:focus-visible { outline: 2px solid #2455a3; outline-offset: 2px; }
+@keyframes ps-support-caret-pulse { from { opacity: .4; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ps-support-caret { display: none; } }
 
 .ps-support-report-offer { flex: 0 0 auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0; }
