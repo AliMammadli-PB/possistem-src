@@ -25,6 +25,8 @@ var PsStockAssistant = (() => {
     chatTranscript: () => chatTranscript,
     copyChatText: () => copyChatText,
     createOnlineConversation: () => createOnlineConversation,
+    demoRulesCode: () => demoRulesCode,
+    isDemoRulesDraft: () => isDemoRulesDraft,
     isReportStatusQuestion: () => isReportStatusQuestion,
     normalize: () => normalize2,
     openLocalConversation: () => openLocalConversation,
@@ -508,6 +510,15 @@ var PsStockAssistant = (() => {
     if (/^(bugunku |bu gunun )?demo satislarini sil$|^delete (today.s )?demo sales$/.test(text)) return "demoSales";
     return null;
   }
+  var demoRules = /^\/rules(?:\s+([\s\S]*))?$/i;
+  function demoRulesCode(message) {
+    const command = demoRules.exec(String(message).trim());
+    return command ? (command[1] ?? "").trim() : null;
+  }
+  function isDemoRulesDraft(message) {
+    const input = String(message).trimStart().toLowerCase();
+    return input.startsWith("/") && ("/rules".startsWith(input) || demoRules.test(input));
+  }
   function revealedLength(total, elapsed) {
     if (elapsed <= 0) return 0;
     const duration = Math.min(3200, Math.max(400, total * 14));
@@ -835,6 +846,7 @@ var PsStockAssistant = (() => {
 })();
 
 /* SUPPORT_KNOWLEDGE_END */
+
 
 
 /* MANAGEMENT_UNIFIED_V1 */
@@ -33419,6 +33431,10 @@ function PsDeliveryTable({ head, rows, empty }) {
 
 
 
+
+
+
+
 /* SUPPORT_COMPONENTS_START */
 function PsAssistantReplyBody({ body, animate, onProgress }) {
   const text = String(body || "");
@@ -33465,12 +33481,12 @@ function SupportPage() {
   const session = useAuthStore((s) => s.session), owner = session?.userId, has = useAuthStore((s) => s.hasPermission) || (() => false), rights = ["inventory.view", "inventory.manage", "inventory.adjust", "catalog.manage", "reports.view", "cash.accounts", "order.view", "recipes.manage", "tables.layout", "receipt.print", "printer.manage", "reports.x", "suppliers.view", "delivery.view", "suppliers.manage", "suppliers.receive", "reports.z"].map((key) => has(key)).join(",");
   const demoReports = Boolean(window.possistemDemoReportMaintenance);
   const canDeleteReports = demoReports ? has("reports.z") : has("database.maintainLocal");
-  const [accessOpen, setAccessOpen] = reactExports.useState(false), [accessCode, setAccessCode] = reactExports.useState(""), [demoCode, setDemoCode] = reactExports.useState("");
+  const [accessOpen, setAccessOpen] = reactExports.useState(false), [accessCode, setAccessCode] = reactExports.useState("");
   const [accessError, setAccessError] = reactExports.useState(""), [accessBusy, setAccessBusy] = reactExports.useState(false), [accessUntil, setAccessUntil] = reactExports.useState(0);
   const [reportOffer, setReportOffer] = reactExports.useState(null), [animatedId, setAnimatedId] = reactExports.useState(null);
   const accessOn = accessUntil > Date.now();
   const submitAccess = (payload) => window.pos.support.assistant(payload);
-  const needsAccess = t("Bu \u0259m\u0259liyyat \xFC\xE7\xFCn icaz\u0259 yoxdur. X\xFCsusi giri\u015Fi aktiv edin.", "Bu i\u015Flem i\xE7in izin yok. \xD6zel eri\u015Fimi etkinle\u015Ftirin.", "This action requires permission. Activate special access.");
+  const needsAccess = t("Buna icaz\u0259 yoxdur.", "Buna izin yok.", "This action is not permitted.");
   const localReply = (input, reply) => {
     if (chat.current?.valid()) chat.current.replyLocal(input, reply);
     else {
@@ -33491,7 +33507,6 @@ function SupportPage() {
       if (!response.success) throw Error(response.error?.message || needsAccess);
       setAccessUntil(response.data.expiresAt);
       setAccessOpen(false);
-      setDemoCode("");
       localReply(t("X\xFCsusi giri\u015F", "\xD6zel eri\u015Fim", "Special access"), t("\u0130caz\u0259 aktivl\u0259\u015Fdi. \u0130ndi hans\u0131 \u0259m\u0259liyyat\u0131 etm\u0259k ist\u0259diyinizi yaz\u0131n.", "Yetki etkin. \u015Eimdi yapmak istedi\u011Finiz i\u015Flemi yaz\u0131n.", "Access is active. Type the action you want to perform."));
     } catch (e) {
       if (current === epoch.current) setAccessError(e.message || needsAccess);
@@ -33524,7 +33539,6 @@ function SupportPage() {
     if (reportLock.current) return;
     if (!canDeleteReports || !accessOn) {
       setReportOffer(null);
-      setAccessOpen(true);
       setReportNotice(needsAccess);
       return;
     }
@@ -33536,10 +33550,7 @@ function SupportPage() {
     try {
       const response = await submitAccess({ action: "access:reports", request: payload });
       if (current !== epoch.current || modeRef.current !== "assistant") return;
-      if (!response.success && response.error?.code === "E_ACCESS_DENIED") {
-        setAccessUntil(0);
-        setAccessOpen(true);
-      }
+      if (!response.success && response.error?.code === "E_ACCESS_DENIED") setAccessUntil(0);
       if (!response.success) throw Error(response.error?.message || t("Yerli \u0259m\u0259liyyat al\u0131nmad\u0131.", "Yerel i\u015Flem ba\u015Far\u0131s\u0131z oldu.", "The local operation failed."));
       const result = response.data;
       if (previewing && result.token) {
@@ -33606,7 +33617,6 @@ function SupportPage() {
     locked.current = false;
     setAccessOpen(false);
     setAccessCode("");
-    setDemoCode("");
     setAccessError("");
     setAccessBusy(false);
     setAccessUntil(0);
@@ -33624,7 +33634,6 @@ function SupportPage() {
         const r = await window.pos.support.assistant({ action: "access:check" });
         if (!r.success) {
           setAccessUntil(0);
-          setAccessOpen(true);
           throw Object.assign(Error(needsAccess), { code: "E_ACCESS_DENIED" });
         }
       },
@@ -33665,8 +33674,30 @@ function SupportPage() {
     };
   }, [session, rights, lang]);
   const editDraft = (value) => {
+    if (demoReports && PsStockAssistant.isDemoRulesDraft(value)) {
+      setDraft(value);
+      return;
+    }
     setDraft(value);
     chat.current?.setDraft(value);
+  };
+  const activateDemo = async (code) => {
+    if (accessBusy) return;
+    const current = epoch.current;
+    editDraft("");
+    setAccessBusy(true);
+    try {
+      const response = await submitAccess({ action: "access:demoRules", code });
+      if (current !== epoch.current) return;
+      if (response.success) {
+        setAccessUntil(response.data.expiresAt);
+        localReply(t("Demo icaz\u0259si", "Demo eri\u015Fimi", "Demo access"), t("\u0130caz\u0259 aktivl\u0259\u015Fdi.", "Yetki etkin.", "Access is active."));
+      } else localReply(t("Demo icaz\u0259si", "Demo eri\u015Fimi", "Demo access"), needsAccess);
+    } catch {
+      if (current === epoch.current) localReply(t("Demo icaz\u0259si", "Demo eri\u015Fimi", "Demo access"), needsAccess);
+    } finally {
+      if (current === epoch.current) setAccessBusy(false);
+    }
   };
   const switchMode = (value) => {
     setReportReview(null);
@@ -33696,16 +33727,23 @@ function SupportPage() {
     const value = input.trim();
     if (!value || locked.current || busy || reportLock.current || reportReview || reportDates) return;
     if (mode === "assistant" && fromComposer) {
+      const demoCode = demoReports ? PsStockAssistant.demoRulesCode(value) : null;
+      if (demoCode !== null) {
+        void activateDemo(demoCode);
+        return;
+      }
       const intent = PsStockAssistant.assistantAccessIntent(value);
       if (intent === "activate") {
-        editDraft("");
-        setAccessOpen(true);
+        if (demoReports) localReply(value, needsAccess);
+        else {
+          editDraft("");
+          setAccessOpen(true);
+        }
         return;
       }
       if (intent === "demoSales" && demoReports) {
         if (!canDeleteReports || !accessOn) {
           localReply(value, needsAccess);
-          setAccessOpen(true);
         } else {
           localReply(value, t("Demo sat\u0131\u015Flar\u0131na baxmaq v\u0259 silm\u0259ni t\u0259sdiql\u0259m\u0259k \xFC\xE7\xFCn kart\u0131 a\xE7\u0131n.", "Sat\u0131\u015Flara bakmak ve silmeyi onaylamak i\xE7in kart\u0131 a\xE7\u0131n.", "Open the card to review and confirm demo sales deletion."));
           setReportOffer({ demoSales: true });
@@ -33727,7 +33765,6 @@ function SupportPage() {
       if (request) {
         if (!canDeleteReports || !accessOn) {
           localReply(value, needsAccess);
-          setAccessOpen(true);
         } else {
           localReply(value, t("Tarix aral\u0131\u011F\u0131n\u0131 yoxlay\u0131b silm\u0259y\u0259 baxmaq \xFC\xE7\xFCn kart\u0131 a\xE7\u0131n.", "Tarih aral\u0131\u011F\u0131n\u0131 kontrol edip silmeyi \xF6nizlemek i\xE7in kart\u0131 a\xE7\u0131n.", "Open the card to review the dates and preview deletion."));
           setReportOffer({ request });
@@ -33799,7 +33836,7 @@ function SupportPage() {
   reactExports.useEffect(() => {
     if (!busy && !accessOpen && local.length) composer.current?.focus({ preventScroll: true });
   }, [busy, local.length]);
-  return /* @__PURE__ */ psH("section", { className: "ps-support-page" }, /* @__PURE__ */ psH("header", null, /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("h1", null, t("K\xF6m\u0259k\xE7i", "Yard\u0131mc\u0131", "Assistant")), /* @__PURE__ */ psH("p", { className: "ps-support-caption" }, t("Anbar, sat\u0131\u015F v\u0259 kassa bar\u0259d\u0259 soru\u015Fun. \u0130caz\u0259li m\u0259lumatlar\u0131n\u0131za bax\u0131m.", "Stok, sat\u0131\u015F ve kasa hakk\u0131nda sorun. Yetkili verilerinizi kontrol edeyim.", "Ask about inventory, sales and cash. I can check your permitted data."))), /* @__PURE__ */ psH("div", { className: "ps-support-header-actions" }, mode === "assistant" && /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-access-link", onClick: () => setAccessOpen((v) => !v), "aria-expanded": accessOpen }, accessOn ? t("\u0130caz\u0259 aktivdir", "Yetki etkin", "Access active") : t("X\xFCsusi giri\u015F", "\xD6zel eri\u015Fim", "Special access")), /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-copy-all", disabled: copying || !rows.length, onClick: () => copy(PsStockAssistant.chatTranscript(rows, lang), "all") }, copied === "all" ? t("Kopyaland\u0131", "Kopyaland\u0131", "Copied") : t("S\xF6hb\u0259ti kopyala", "Sohbeti kopyala", "Copy conversation")), mode === "assistant" && /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-clear", disabled: busy || loading || !scopeValid || !local.length, onClick: () => setAskClear(true) }, t("S\xF6hb\u0259ti sil", "Sohbeti sil", "Delete conversation")), /* @__PURE__ */ psH("div", { role: "tablist", "aria-label": t("D\u0259st\u0259k n\xF6v\xFC", "Destek t\xFCr\xFC", "Support type") }, /* @__PURE__ */ psH("button", { role: "tab", disabled: busy, "aria-selected": mode === "assistant", onClick: () => switchMode("assistant") }, t("K\xF6m\u0259k\xE7i", "Yard\u0131mc\u0131", "Assistant")), /* @__PURE__ */ psH("button", { role: "tab", disabled: busy, "aria-selected": mode === "agent", onClick: () => switchMode("agent") }, t("\u018Fm\u0259kda\u015F", "Temsilci", "Agent"), lastAdmin && /* @__PURE__ */ psH("span", null, " \xB7 ", t("Cavab var", "Yan\u0131t var", "New reply")))))), reportNotice && mode === "assistant" && /* @__PURE__ */ psH("p", { role: "status" }, reportNotice), reportDates && canDeleteReports && accessOn && mode === "assistant" && /* @__PURE__ */ psH(PsAdminDialog, { title: t("Hesabat \xFC\xE7\xFCn tarix aral\u0131\u011F\u0131n\u0131 se\xE7", "Rapor tarih aral\u0131\u011F\u0131n\u0131 se\xE7", "Select the report date range"), busy: reportBusy, onClose: () => setReportDates(null) }, /* @__PURE__ */ psH("form", { onSubmit: (event) => {
+  return /* @__PURE__ */ psH("section", { className: "ps-support-page" }, /* @__PURE__ */ psH("header", null, /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("h1", null, t("K\xF6m\u0259k\xE7i", "Yard\u0131mc\u0131", "Assistant")), /* @__PURE__ */ psH("p", { className: "ps-support-caption" }, t("Anbar, sat\u0131\u015F v\u0259 kassa bar\u0259d\u0259 soru\u015Fun. \u0130caz\u0259li m\u0259lumatlar\u0131n\u0131za bax\u0131m.", "Stok, sat\u0131\u015F ve kasa hakk\u0131nda sorun. Yetkili verilerinizi kontrol edeyim.", "Ask about inventory, sales and cash. I can check your permitted data."))), /* @__PURE__ */ psH("div", { className: "ps-support-header-actions" }, mode === "assistant" && !demoReports && /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-access-link", onClick: () => setAccessOpen((v) => !v), "aria-expanded": accessOpen }, accessOn ? t("\u0130caz\u0259 aktivdir", "Yetki etkin", "Access active") : t("X\xFCsusi giri\u015F", "\xD6zel eri\u015Fim", "Special access")), /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-copy-all", disabled: copying || !rows.length, onClick: () => copy(PsStockAssistant.chatTranscript(rows, lang), "all") }, copied === "all" ? t("Kopyaland\u0131", "Kopyaland\u0131", "Copied") : t("S\xF6hb\u0259ti kopyala", "Sohbeti kopyala", "Copy conversation")), mode === "assistant" && /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-clear", disabled: busy || loading || !scopeValid || !local.length, onClick: () => setAskClear(true) }, t("S\xF6hb\u0259ti sil", "Sohbeti sil", "Delete conversation")), /* @__PURE__ */ psH("div", { role: "tablist", "aria-label": t("D\u0259st\u0259k n\xF6v\xFC", "Destek t\xFCr\xFC", "Support type") }, /* @__PURE__ */ psH("button", { role: "tab", disabled: busy, "aria-selected": mode === "assistant", onClick: () => switchMode("assistant") }, t("K\xF6m\u0259k\xE7i", "Yard\u0131mc\u0131", "Assistant")), /* @__PURE__ */ psH("button", { role: "tab", disabled: busy, "aria-selected": mode === "agent", onClick: () => switchMode("agent") }, t("\u018Fm\u0259kda\u015F", "Temsilci", "Agent"), lastAdmin && /* @__PURE__ */ psH("span", null, " \xB7 ", t("Cavab var", "Yan\u0131t var", "New reply")))))), reportNotice && mode === "assistant" && /* @__PURE__ */ psH("p", { role: "status" }, reportNotice), reportDates && canDeleteReports && accessOn && mode === "assistant" && /* @__PURE__ */ psH(PsAdminDialog, { title: t("Hesabat \xFC\xE7\xFCn tarix aral\u0131\u011F\u0131n\u0131 se\xE7", "Rapor tarih aral\u0131\u011F\u0131n\u0131 se\xE7", "Select the report date range"), busy: reportBusy, onClose: () => setReportDates(null) }, /* @__PURE__ */ psH("form", { onSubmit: (event) => {
     event.preventDefault();
     const range = PsStockAssistant.reportDateRange(reportDates.from, reportDates.through);
     if (range) {
@@ -33824,13 +33861,9 @@ function SupportPage() {
     if (demoSales) void localReportAction({ action: "previewDemoSales" });
     else if (request.current) void localReportAction({ action: "previewCurrentX" }, request);
     else setReportDates({ from: request.from || "", through: request.through || "", kind: request.kind });
-  } }, reportOffer.demoSales ? t("Demo sat\u0131\u015Flar\u0131na bax", "Demo sat\u0131\u015Flar\u0131n\u0131 incele", "Review demo sales") : t("Tarix aral\u0131\u011F\u0131n\u0131 a\xE7", "Tarih aral\u0131\u011F\u0131n\u0131 a\xE7", "Open date range"))), mode === "assistant" && accessOpen && /* @__PURE__ */ psH("aside", { className: "ps-support-access-card" }, /* @__PURE__ */ psH("h2", null, t("X\xFCsusi giri\u015F", "\xD6zel eri\u015Fim", "Special access")), accessOn ? /* @__PURE__ */ psH("p", null, t("Bu sessiyada icaz\u0259 aktivdir.", "Bu oturumda yetki etkin.", "Access is active for this session.")) : /* @__PURE__ */ psH("form", { autoComplete: "off", onSubmit: confirmAccess }, /* @__PURE__ */ psH("label", null, t("X\xFCsusi kod", "\xD6zel kod", "Access code"), /* @__PURE__ */ psH("input", { type: "password", value: accessCode, onChange: (event) => setAccessCode(event.target.value), autoComplete: "off", maxLength: 128, required: true, autoFocus: true })), /* @__PURE__ */ psH("button", { type: "submit", disabled: !accessCode || accessBusy }, t("\u0130caz\u0259ni aktiv et", "Yetkiyi etkinle\u015Ftir", "Activate access"))), demoReports && !accessOn && /* @__PURE__ */ psH("button", { type: "button", onClick: async () => {
-    const r = await submitAccess({ action: "access:demoCode" });
-    if (r.success) setDemoCode(r.data.code || "");
-  } }, t("Demo kodunu g\xF6st\u0259r", "Demo kodunu g\xF6ster", "Show demo code")), demoCode && !accessOn && /* @__PURE__ */ psH("p", null, t("Bu demo sessiyas\u0131n\u0131n kodu", "Bu demo oturumunun kodu", "Code for this demo session"), " ", /* @__PURE__ */ psH("strong", null, demoCode)), accessError && /* @__PURE__ */ psH("p", { role: "alert" }, accessError), /* @__PURE__ */ psH("button", { type: "button", onClick: () => {
+  } }, reportOffer.demoSales ? t("Demo sat\u0131\u015Flar\u0131na bax", "Demo sat\u0131\u015Flar\u0131n\u0131 incele", "Review demo sales") : t("Tarix aral\u0131\u011F\u0131n\u0131 a\xE7", "Tarih aral\u0131\u011F\u0131n\u0131 a\xE7", "Open date range"))), mode === "assistant" && !demoReports && accessOpen && /* @__PURE__ */ psH("aside", { className: "ps-support-access-card" }, /* @__PURE__ */ psH("h2", null, t("X\xFCsusi giri\u015F", "\xD6zel eri\u015Fim", "Special access")), accessOn ? /* @__PURE__ */ psH("p", null, t("Bu sessiyada icaz\u0259 aktivdir.", "Bu oturumda yetki etkin.", "Access is active for this session.")) : /* @__PURE__ */ psH("form", { autoComplete: "off", onSubmit: confirmAccess }, /* @__PURE__ */ psH("label", null, t("X\xFCsusi kod", "\xD6zel kod", "Access code"), /* @__PURE__ */ psH("input", { type: "password", value: accessCode, onChange: (event) => setAccessCode(event.target.value), autoComplete: "off", maxLength: 128, required: true, autoFocus: true })), /* @__PURE__ */ psH("button", { type: "submit", disabled: !accessCode || accessBusy }, t("\u0130caz\u0259ni aktiv et", "Yetkiyi etkinle\u015Ftir", "Activate access"))), accessError && /* @__PURE__ */ psH("p", { role: "alert" }, accessError), /* @__PURE__ */ psH("button", { type: "button", onClick: () => {
     setAccessOpen(false);
     setAccessCode("");
-    setDemoCode("");
   } }, t("Ba\u011Fla", "Kapat", "Close"))), busy && /* @__PURE__ */ psH("div", { role: "status", className: "ps-support-thinking", "aria-label": t("D\xFC\u015F\xFCn\xFCr\u0259m, cavab haz\u0131rlan\u0131r", "D\xFC\u015F\xFCn\xFCyorum, yan\u0131t haz\u0131rlan\u0131yor", "Thinking, preparing a response") }, /* @__PURE__ */ psH("span", { className: "ps-support-thinking-dots", "aria-hidden": "true" }, /* @__PURE__ */ psH("i", null), /* @__PURE__ */ psH("i", null), /* @__PURE__ */ psH("i", null)), /* @__PURE__ */ psH("span", null, mode === "assistant" ? t("D\xFC\u015F\xFCn\xFCr\u0259m\u2026", "D\xFC\u015F\xFCn\xFCyorum\u2026", "Thinking\u2026") : t("G\xF6nd\u0259rilir\u2026", "G\xF6nderiliyor\u2026", "Sending\u2026")))), /* @__PURE__ */ psH("span", { role: "status", className: "ps-support-copy-status" }, copied ? t("Kopyaland\u0131", "Kopyaland\u0131", "Copied") : ""), error && /* @__PURE__ */ psH("div", { role: "alert", className: "ps-support-error" }, error, /* @__PURE__ */ psH("button", { type: "button", disabled: busy, onClick: () => {
     editDraft(failedInput);
     setError("");

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createDemoAccess, assistantAccessIntent, revealedLength } from './access.mjs';
+import { createDemoAccess, assistantAccessIntent, demoRulesCode, isDemoRulesDraft, revealedLength } from './access.mjs';
 
 test('access commands have to be explicit, and demo sales remain a separate operation', () => {
   assert.equal(assistantAccessIntent('İcazəni aktiv et'), 'activate');
@@ -8,11 +8,20 @@ test('access commands have to be explicit, and demo sales remain a separate oper
   assert.equal(assistantAccessIntent('satışları sil'), null);
 });
 
+test('recognizes the demo command without persisting partial or incorrect codes', () => {
+  assert.equal(demoRulesCode(' /RULES azad '), 'azad');
+  assert.equal(demoRulesCode('/rules invalid'), 'invalid');
+  assert.equal(demoRulesCode('/rules'), '');
+  assert.equal(demoRulesCode('hesabatı sil'), null);
+  assert.equal(isDemoRulesDraft('/rul'), true);
+  assert.equal(isDemoRulesDraft(' /rules a'), true);
+  assert.equal(isDemoRulesDraft('hesabatı sil'), false);
+});
+
 test('a synthetic demo code activates only the current PIN session, and expires', () => {
   let now = 100, session = { userId: 'demo', permissions: ['reports.z'] };
-  const access = createDemoAccess(() => session, { now: () => now, codeFactory: () => '48251076' });
+  const access = createDemoAccess(() => session, { now: () => now, code: '48251076' });
   assert.equal(access.active(), false);
-  assert.equal(access.demoCode(), '48251076');
   assert.equal(access.unlock('11111111'), null);
   assert.ok(access.unlock('48251076'));
   assert.equal(access.active(), true);

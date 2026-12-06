@@ -128,14 +128,13 @@ async function invoke({ method, payload, options }) {
     case 'tenant.logout':
     case 'tenant.openPaymentUrl':
     case 'support.assistant':
-      if (body.action === 'access:demoCode') return ok({ code: access.demoCode() });
       if (body.action === 'access:lock') { access.lock(); return ok({}); }
-      if (body.action === 'access:unlock') {
+      if (body.action === 'access:demoRules') {
         const expiresAt = access.unlock(body.code);
-        return expiresAt ? ok({ expiresAt }) : fail('E_ACCESS_DENIED', 'Demo kodu yanlışdır və ya giriş müvəqqəti bağlıdır.');
+        return expiresAt ? ok({ expiresAt }) : fail('E_ACCESS_DENIED', 'Buna icazə yoxdur.');
       }
       if (body.action === 'access:check' || body.action === 'access:reports') {
-        if (!access.active()) return fail('E_ACCESS_DENIED', 'Bu əməliyyat üçün icazə yoxdur. Xüsusi girişi aktiv edin.');
+        if (!access.active()) return fail('E_ACCESS_DENIED', 'Buna icazə yoxdur.');
         if (body.action === 'access:check') return ok({ active: true });
         const action = body.request?.action;
         if (!['previewReports', 'previewCurrentX', 'previewDemoSales', 'delete'].includes(action)) return NOT_IN_DEMO();

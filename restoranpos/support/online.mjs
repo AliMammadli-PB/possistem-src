@@ -1,5 +1,5 @@
 import {createTools} from './local-tools.mjs';
-export {assistantAccessIntent, revealedLength} from './access.mjs';
+export {assistantAccessIntent, demoRulesCode, isDemoRulesDraft, revealedLength} from './access.mjs';
 export {copyChatText,chatTranscript} from './clipboard.mjs';
 export {isReportStatusQuestion,parseReportDeletion,reportDateRange} from './report-deletion.mjs';
 const methods=['catalogue','read','save','overview','sales','cash','subscription','openPayment','tables','tableOrder','setupRaw','setupMenu','setupRecipe','setupCreateRaw','setupCreateMenu','setupSaveRecipe','setupTables','setupCreateTable','tableLayout','tableApply','tableCreateArea','tableCreateMany','printerList','printerTest','reportX','topProducts','purchases','courierReport','stockValue','writeOff','suppliersList','receiveGoods','dataQuery','zReadiness','reportZ','savePdfTable'];
