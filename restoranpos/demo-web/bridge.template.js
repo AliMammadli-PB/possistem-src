@@ -200,6 +200,13 @@ const ipcRenderer = {
 
 // Same renderer, isolated sample tenant: no real account/location picker.
 window.__psCloudBranchMode = true;
+window.possistemDemoReportMaintenance = {
+  run(payload) {
+    if (!session?.permissions?.includes('reports.z')) return Promise.resolve(fail('E_FORBIDDEN', 'Demo hesabatlarını silmək üçün icazə lazımdır.'));
+    return invoke({ method: 'database.localMaintenance', payload });
+  },
+};
+
 const electron = {
   ipcRenderer,
   contextBridge: {

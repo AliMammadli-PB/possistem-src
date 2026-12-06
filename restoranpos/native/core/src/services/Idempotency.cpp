@@ -50,15 +50,19 @@ std::optional<Json> Idempotency::begin(const std::string& key, const std::string
         }
 
         if (status == "completed") {
+            Json stored;
             try {
-                Json stored = Json::parse(response);
+                stored = Json::parse(response);
                 stored["idempotentReplay"] = true;
-                return stored;
             } catch (const std::exception&) {
                 // Unreadable stored response: treat as not-yet-done rather than
                 // failing the caller outright.
                 return std::nullopt;
             }
+            if (stored.value("deletedReport", false)) {
+                throw PosError(std::string(protocol::err::kNotFound), "Bu sorğunun hesabatı silinib.");
+            }
+            return stored;
         }
 
         if (now - createdAt < kStaleInProgressMs) {

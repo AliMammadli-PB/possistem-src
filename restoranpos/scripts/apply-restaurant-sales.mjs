@@ -44,6 +44,10 @@ function cut(src, from, to, repl, label) {
     fs.writeFileSync(MAIN, m);
     console.log('main: sales');
   }
+  if (!m.includes('"sales.purgeLocal":')) {
+    m = replaceOnce(m, 'Cn={', 'Cn={"sales.purgeLocal":{auth:!0,perm:"sales.purgeLocal",timeout:3e4,idempotent:!1},', 'local sale removal policy');
+    fs.writeFileSync(MAIN, m);
+  }
 }
 {
   let p = fs.readFileSync(PRELOAD, 'utf8');
@@ -62,6 +66,14 @@ function cut(src, from, to, repl, label) {
   cashAccounts: {`, 'preload sales');
     fs.writeFileSync(PRELOAD, p);
     console.log('preload: sales');
+  }
+  if (!p.includes('"possistemLocalSalePurge"')) {
+    p += `\nif (typeof process !== "undefined" && process.versions?.electron) {
+  electron.contextBridge.exposeInMainWorld("possistemLocalSalePurge", {
+    remove: (payload) => call("sales.purgeLocal", payload, { timeoutMs: 30000 })
+  });
+}\n`;
+    fs.writeFileSync(PRELOAD, p);
   }
 }
 
@@ -668,5 +680,67 @@ ${MARK}
 @media (max-width: 720px) { .ps-sale-edit-row { grid-template-columns: 1fr 1fr; } .ps-sale-edit-row > .ps-recipe-name { grid-column: 1 / -1; } }
 `;
     fs.writeFileSync(CSS, css);
+  }
+}
+
+
+// The shipped renderer already contains the sales screen. Patch the existing component
+// so subsequent builds retain the other sales and reporting fixes in the renderer.
+{
+  const bundle = fs.readFileSync(BUNDLE, 'utf8');
+  const marker = '/* POS_LOCAL_SALE_PURGE */';
+  if (!bundle.includes(marker)) {
+    const start = bundle.indexOf('function OpsSales() {');
+    const end = bundle.indexOf('function OpsPartners() {', start);
+    if (start < 0 || end < 0) throw Error('Local sale removal: sales component missing');
+    let sales = bundle.slice(start, end);
+    const patch = (a, b) => { sales = replaceOnce(sales, a, b, 'local sale removal'); };
+    patch('  const canDelete = hasPermission("sales.delete");', `  const canDelete = hasPermission("sales.delete");
+  const canPurge = Boolean(window.possistemLocalSalePurge) && hasPermission("sales.purgeLocal");`);
+    patch('  const [del, setDel] = reactExports.useState(null);', `  const [del, setDel] = reactExports.useState(null);
+  const [purge, setPurge] = reactExports.useState(null);`);
+    patch('  const openEdit = async (s) => {', `  const openPurge = async (s) => {
+    const d = await load(s);
+    if (d) { setDetail(null); setPurge({ sale: d, confirmation: "" }); }
+  };
+  const purgeButton = (sale) => canPurge ? jsxRuntimeExports.jsx(OpsButton, {
+    tone: "danger", disabled: busy, onClick: () => void openPurge(sale), children: "Daimi sil"
+  }) : null;
+  const confirmPurge = async () => {
+    if (!purge || busy || purge.confirmation.trim() !== purge.sale.number) return;
+    const result = await run(window.possistemLocalSalePurge.remove({
+      orderId: purge.sale.id, confirmNumber: purge.confirmation.trim(), expectedUpdatedAt: purge.sale.updatedAt
+    }), "Qaimə həmişəlik silindi");
+    if (result) {
+      setPurge(null);
+      if (result.spoolCleared === false) toast("Çap qovluğundakı nüsxəni yoxlayın.", "warning");
+    }
+  };
+  const openEdit = async (s) => {`);
+    patch('children: psText("Sil") }) : null)', `children: psText("Ləğv et") }) : null,
+          purgeButton(s))`);
+    patch('    detail ? jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Satış #") + detail.number, onClose: () => setDetail(null), busy, children: h("div", { className: "space-y-3" },', `    detail ? jsxRuntimeExports.jsx(PsAdminDialog, { title: psText("Satış #") + detail.number, onClose: () => setDetail(null), busy, children: h("div", { className: "space-y-3" },
+      purgeButton(detail),`);
+    patch('    del ? jsxRuntimeExports.jsx(PsAdminDialog,', `    purge ? jsxRuntimeExports.jsx(PsAdminDialog, {
+      title: "Qaiməni həmişəlik sil", onClose: () => setPurge(null), busy,
+      children: h("div", { className: "space-y-3" },
+        h("p", null, "#" + purge.sale.number + " · " + formatMoney(purge.sale.totalMinor ?? 0)),
+        h("p", { className: "text-sm text-muted" }, "Qaimə və ona bağlı sətirlər yerli kassadan silinəcək. Əməliyyat geri qaytarılmır."),
+        h("form", { onSubmit: (e) => { e.preventDefault(); void confirmPurge(); } },
+          jsxRuntimeExports.jsx(OpsField, { label: "Təsdiq üçün qaimənin nömrəsini yazın", value: purge.confirmation,
+            onChange: (v) => setPurge({ ...purge, confirmation: v }) }),
+          h("div", { className: "mt-3 flex gap-2" },
+            h("button", { type: "submit", className: "ps-ops-button ps-ops-button--danger",
+              disabled: busy || purge.confirmation.trim() !== purge.sale.number }, "Həmişəlik sil"),
+            jsxRuntimeExports.jsx(OpsButton, { disabled: busy, onClick: () => setPurge(null), children: "İmtina" })))) }) : null,
+
+    del ? jsxRuntimeExports.jsx(PsAdminDialog,`);
+    const labels = replaceOnce(bundle.slice(0, start) + marker + '\n' + sales + bundle.slice(end),
+      'function _psPermGroupAz(group) {', `Object.assign(_PS_PERM_AZ, {
+  "sales.delete": ["Satışı ləğv etmək", "Qaiməni ləğv edir və tarixçədə saxlayır"],
+  "sales.purgeLocal": ["Qaiməni həmişəlik silmək", "Yalnız əsas Restoran POS kassasında daimi silmə"]
+});
+function _psPermGroupAz(group) {`, 'local sale permission label');
+    fs.writeFileSync(BUNDLE, labels);
   }
 }

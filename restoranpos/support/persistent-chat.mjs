@@ -22,6 +22,12 @@ export async function openLocalConversation(options){
  const controller={valid,generation:()=>generation,get:()=>state,subscribe(fn){listeners.add(fn);fn(state);return()=>listeners.delete(fn);},
   setDraft(value){update({draft:value});clearTimeout(timer);timer=setTimeout(()=>{persist(state.busy).catch(e=>update({error:e.message}));},200);},
   setMode(mode){update({mode});persist(state.busy).catch(e=>update({error:e.message}));},
+  replyLocal(input,body){
+   if(!valid()||state.busy)return;
+   clearTimeout(timer);update({draft:'',error:'',failedInput:'',choicesActive:false});
+   append('me',input);append('helper',body);
+   persist(false).catch(e=>update({error:e.message}));
+  },
   async send(input,display=input){const value=input.trim();if(!value||state.busy)return;if(!valid()){update({error:'Hesab dəyişib.'});return;}if(globalThis.navigator?.onLine===false){update({error:'İnternet yoxdur. Köməkçi yalnız internet olanda işləyir. Mesaj göndərilmədi.',failedInput:value});return;}clearTimeout(timer);update({busy:true,error:'',draft:'',failedInput:'',choicesActive:false});append('me',display);
    try{await persist(true);const [answer]=await Promise.all([online.send(value,state.messages.slice(-100),valid),new Promise(resolve=>setTimeout(resolve,650))]);if(!valid())return;append('helper',answer.body,{reply:answer.reply,choices:answer.choices,...(answer.ai?{ai:true}:{}),...(Array.isArray(answer.files)&&answer.files.length?{files:answer.files.slice(0,4)}:{}),...(Array.isArray(answer.cards)&&answer.cards.length?{cards:answer.cards.slice(0,24)}:{})});update({choicesActive:!!online.snapshot().session});}
    catch(e){if(valid())update({error:e.message||String(e),failedInput:value});}

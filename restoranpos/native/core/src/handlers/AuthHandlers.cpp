@@ -71,6 +71,28 @@ std::string resolveRoleId(Context& ctx, const std::string& wanted,
     return fallback;
 }
 
+constexpr std::string_view kLocalDatabaseGrant = "database.maintainLocal";
+
+bool canAssignLocalDatabase(Context& ctx, const ipc::Request& request) {
+    return !request.scoped && ctx.session().role == "administrator" &&
+           ctx.session().permissions.contains(std::string(kLocalDatabaseGrant));
+}
+
+bool roleGrantsLocalDatabase(Context& ctx, const std::string& roleId) {
+    auto query = ctx.db().prepare(
+        "SELECT 1 FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id "
+        "WHERE rp.role_id=:role AND p.key='database.maintainLocal'");
+    query.bind(":role", roleId);
+    return query.step();
+}
+
+void requireLocalRoleAssignment(Context& ctx, const ipc::Request& request, const std::string& roleId) {
+    if (!canAssignLocalDatabase(ctx, request) && roleGrantsLocalDatabase(ctx, roleId)) {
+        throw PosError(std::string(protocol::err::kForbidden),
+                       "Yerli baza səlahiyyətini yalnız əsas kassadakı administrator verə bilər.");
+    }
+}
+
 /** A staff PIN is exactly four digits: the pad on the login screen has four boxes. */
 void requireValidPin(const std::string& pin) {
     require(pin.size() == 4, "PIN 4 rəqəm olmalıdır");
@@ -458,6 +480,7 @@ void registerAuth(const ContextPtr& ctx) {
             // Looked up rather than hardcoded, so a role an operator created on
             // the roles screen can be assigned like any shipped one.
             const std::string roleId = resolveRoleId(*ctx, roleName, "role-waiter");
+            requireLocalRoleAssignment(*ctx, request, roleId);
 
             if (code.empty()) {
                 // Allocate the next free numeric staff code starting at 2001.
@@ -531,6 +554,7 @@ void registerAuth(const ContextPtr& ctx) {
             require(!fullName.empty(), "Ad tələb olunur");
 
             std::string roleId = resolveRoleId(*ctx, roleName, "");
+            if (roleName != wasRole) requireLocalRoleAssignment(*ctx, request, roleId);
             // Same rule as users.create: nobody is promoted to administrator from the till.
             if (roleId == "role-administrator" && wasRole != "administrator") {
                 throw PosError(std::string(protocol::err::kValidation),
@@ -603,6 +627,15 @@ void registerAuth(const ContextPtr& ctx) {
                     throw PosError(std::string(protocol::err::kForbidden),
                                    "Administratorun PIN-ini yalnız administrator dəyişə bilər");
                 }
+            }
+
+            if (!canAssignLocalDatabase(*ctx, request) && ctx->session().userId != userId) {
+                auto target = ctx->db().prepare(
+                    "SELECT 1 FROM users u JOIN role_permissions rp ON rp.role_id=u.primary_role_id "
+                    "OR rp.role_id IN (SELECT role_id FROM user_roles WHERE user_id=u.id) "
+                    "JOIN permissions p ON p.id=rp.permission_id WHERE u.id=:id AND p.key='database.maintainLocal'");
+                target.bind(":id", userId);
+                if (target.step()) throw PosError::of(protocol::err::kForbidden);
             }
 
             // Sign-in identifies the person by PIN alone, so a duplicate would
@@ -735,14 +768,16 @@ void registerAuth(const ContextPtr& ctx) {
 
             // Replace rather than diff: the screen sends the whole set, and a
             // half-applied grant is worse than a slow one.
+            const bool localGrants = canAssignLocalDatabase(*ctx, request);
             auto clear = ctx->db().prepare(
-                "DELETE FROM role_permissions WHERE role_id = :role");
-            clear.bind(":role", roleId);
+                "DELETE FROM role_permissions WHERE role_id = :role AND "
+                "(:local OR permission_id NOT IN (SELECT id FROM permissions WHERE key='database.maintainLocal'))");
+            clear.bind(":role", roleId).bind(":local", localGrants);
             clear.exec();
 
             int granted = 0;
             for (const auto& entry : request.payload["permissions"]) {
-                if (!entry.is_string()) continue;
+                if (!entry.is_string() || (!localGrants && entry == kLocalDatabaseGrant)) continue;
                 auto grant = ctx->db().prepare(
                     "INSERT OR IGNORE INTO role_permissions (role_id, permission_id) "
                     "SELECT :role, id FROM permissions WHERE key = :key");
@@ -889,12 +924,13 @@ void registerAuth(const ContextPtr& ctx) {
                 }
 
                 auto clear = ctx->db().prepare(
-                    "DELETE FROM role_permissions WHERE role_id = :role");
+                    "DELETE FROM role_permissions WHERE role_id = :role AND permission_id NOT IN "
+                    "(SELECT id FROM permissions WHERE key='database.maintainLocal')");
                 clear.bind(":role", roleId);
                 clear.exec();
 
                 for (const auto& key : role["permissions"]) {
-                    if (!key.is_string()) continue;
+                    if (!key.is_string() || key == kLocalDatabaseGrant) continue;
                     auto grant = ctx->db().prepare(
                         "INSERT OR IGNORE INTO role_permissions (role_id, permission_id) "
                         "SELECT :role, id FROM permissions WHERE key = :key");

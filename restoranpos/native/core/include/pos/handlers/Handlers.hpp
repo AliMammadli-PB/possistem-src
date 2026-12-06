@@ -45,6 +45,8 @@ void registerGuests(const ContextPtr& ctx);
 void registerCashAccounts(const ContextPtr& ctx);
 void registerBusiness(const ContextPtr& ctx);
 void registerSales(const ContextPtr& ctx);
+// Reverses the derived balances for a verified closed sale inside the caller's transaction.
+Json eraseLocalClosedSaleRows(Context& ctx, const std::string& orderId, const std::string& tableId);
 /** Alışlar (purchase orders, receiving, returns); registered by registerInventory. */
 void registerPurchases(const ContextPtr& ctx);
 /** Mallar, Kateqoriyalar, İnventarizasiya import, Qazanc; registered by registerInventory. */
@@ -60,6 +62,7 @@ void registerDelivery(const ContextPtr& ctx);
 /** Reports as CSV, which is what a spreadsheet opens. */
 void registerExport(const ContextPtr& ctx);
 void registerSystem(const ContextPtr& ctx);
+void registerLocalDatabaseMaintenance(const ContextPtr& ctx);
 
 /** Advances queued/retrying print jobs (TCP ESC/POS or virtual spool). */
 int drainPrintQueue(Context& ctx);

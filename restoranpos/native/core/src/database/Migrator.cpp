@@ -665,6 +665,10 @@ void Migrator::ensurePermissionGrants() {
         "('perm-sales-view', 'sales.view', 'See sales invoices'),"
         "('perm-sales-edit', 'sales.edit', 'Correct a closed sale'),"
         "('perm-sales-delete', 'sales.delete', 'Delete a closed sale'),"
+#if !defined(__EMSCRIPTEN__)
+        "('perm-sales-purge-local', 'sales.purgeLocal', 'Permanently remove a local sales invoice'),"
+        "('perm-db-maintain-local', 'database.maintainLocal', 'Manage permanent deletion in the local database'),"
+#endif
         "('perm-purchases-edit', 'purchases.edit', 'Correct a purchase invoice or return'),"
         "('perm-purchases-delete', 'purchases.delete', 'Delete a purchase invoice or return')");
     db_.exec(

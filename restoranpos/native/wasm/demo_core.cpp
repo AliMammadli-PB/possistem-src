@@ -19,6 +19,7 @@
 
 #include "pos/Application.hpp"
 #include "pos/Logging.hpp"
+#include "pos/db/Database.hpp"
 
 namespace {
 
@@ -51,6 +52,16 @@ EMSCRIPTEN_KEEPALIVE const char* pos_boot(const char* dbPath) {
         g_app = std::make_unique<pos::Application>(config);
         g_app->server().useInlineMode();
         g_app->bootstrap();
+        // Seed two sample business days so both ends of a March date selection
+        // can be exercised on the demo without changing the browser clock.
+        g_app->database().exec(
+            "INSERT OR IGNORE INTO business_days(id,business_date,status,opened_at,closed_at,created_at,updated_at) "
+            "SELECT 'demo-march-'||day, strftime('%Y','now','localtime')||'-03-'||day, 'closed', "
+            "unixepoch(strftime('%Y','now','localtime')||'-03-'||day,'utc')*1000, "
+            "unixepoch(strftime('%Y','now','localtime')||'-03-'||day,'utc','+1 day')*1000-1, "
+            "unixepoch(strftime('%Y','now','localtime')||'-03-'||day,'utc')*1000, "
+            "unixepoch(strftime('%Y','now','localtime')||'-03-'||day,'utc')*1000 "
+            "FROM (SELECT '01' AS day UNION ALL SELECT '31')");
         g_app->server().emitReady(POS_CORE_VERSION);
         return joined(g_app->server().drainOutbound());
     } catch (const std::exception& err) {

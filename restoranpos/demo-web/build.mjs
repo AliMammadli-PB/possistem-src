@@ -73,13 +73,16 @@ const bridge = publish(
 
 const indexPath = path.join(OUT, 'index.html');
 const html = fs.readFileSync(indexPath, 'utf8');
-const bundleTag = html.match(/<script type="module"[^>]*src="\.\/assets\/index-[^"]+\.js"><\/script>/);
+const bundleTag = html.match(/<script type="module"[^>]*src="\.\/(assets\/index-[^"]+\.js)"><\/script>/);
 if (!bundleTag) throw new Error('index.html: bundle script tag not found');
+const asset = path.join(OUT, bundleTag[1]);
+const renderer = publish(path.dirname(asset), path.basename(asset), fs.readFileSync(asset));
+const rendererTag = bundleTag[0].replace(bundleTag[1], 'assets/' + renderer);
 fs.writeFileSync(
   indexPath,
   html
     .replace('<title>possistem</title>', '<title>possistem · Restoran POS demo</title>')
-    .replace(bundleTag[0], `<script type="module" src="./demo/${bridge}"></script>\n    ${bundleTag[0]}`),
+    .replace(bundleTag[0], `<script type="module" src="./demo/${bridge}"></script>\n    ${rendererTag}`),
 );
 process.stdout.write(`[demo-web] ${path.relative(process.cwd(), OUT)}\n`);
 

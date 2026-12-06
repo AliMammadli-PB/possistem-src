@@ -180,6 +180,7 @@ Json runZClose(Context& ctx, const ipc::Request& request) {
 }  // namespace
 
 void registerSystem(const ContextPtr& ctx) {
+    registerLocalDatabaseMaintenance(ctx);
     auto& server = ctx->server();
 
     // ------------------------------------------------------------------ shifts

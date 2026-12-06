@@ -1,5 +1,6 @@
 import {createTools} from './local-tools.mjs';
 export {copyChatText,chatTranscript} from './clipboard.mjs';
+export {isReportStatusQuestion,parseReportDeletion,reportDateRange} from './report-deletion.mjs';
 const methods=['catalogue','read','save','overview','sales','cash','subscription','openPayment','tables','tableOrder','setupRaw','setupMenu','setupRecipe','setupCreateRaw','setupCreateMenu','setupSaveRecipe','setupTables','setupCreateTable','tableLayout','tableApply','tableCreateArea','tableCreateMany','printerList','printerTest','reportX','topProducts','purchases','courierReport','stockValue','writeOff','suppliersList','receiveGoods','dataQuery','zReadiness','reportZ','savePdfTable'];
 const stable=x=>JSON.stringify(x,(_key,value)=>value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.keys(value).sort().map(k=>[k,value[k]])):value);
 const writes=new Set(['save','setupCreateRaw','setupCreateMenu','setupSaveRecipe','setupCreateTable','tableApply','tableCreateArea','tableCreateMany','printerTest','reportX','writeOff','receiveGoods','reportZ']);

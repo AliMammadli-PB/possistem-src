@@ -94,5 +94,7 @@ export async function seedDemo(call) {
   }
   for (const entry of OPEN) await bill(entry);
 
+  await signIn(DEMO_STAFF[0].pin);
+  for (const day of ['01', '31']) await must('reports.x', { businessDayId: 'demo-march-' + day });
   await call('auth.logout', {});
 }

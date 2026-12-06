@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(restaurant_pos_core LANGUAGES C CXX VERSION 1.10.46)
+project(restaurant_pos_core LANGUAGES C CXX VERSION 1.10.52)
 
 # The WebAssembly demo build: the core throws PosError for every refusal, and
 # Emscripten turns exception catching off unless asked.
@@ -88,6 +88,11 @@ file(GLOB SPDLOG_SOURCES ${TP}/spdlog/src/*.cpp)
 add_library(tp_spdlog STATIC ${SPDLOG_SOURCES})
 target_include_directories(tp_spdlog PUBLIC ${TP}/spdlog/include)
 target_compile_definitions(tp_spdlog PUBLIC SPDLOG_COMPILED_LIB)
+if(EMSCRIPTEN)
+    # The bundled fmt headers use stdlib allocation before including it.
+    target_compile_options(tp_spdlog PRIVATE -include cstdlib)
+endif()
+
 
 # ---------------------------------------------------------------- core lib ---
 # All logic lives in a static library so the test binary links the real code and

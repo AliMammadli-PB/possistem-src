@@ -12,6 +12,8 @@
 #include <map>
 #include <vector>
 
+#include <filesystem>
+
 #include "pos/Crypto.hpp"
 #include "pos/Error.hpp"
 #include "pos/db/Database.hpp"
@@ -28,7 +30,7 @@ namespace {
 
 constexpr const char* kSaleSelect =
     "SELECT o.id, o.order_number AS number, o.status, o.opened_at AS openedAt, o.closed_at AS closedAt, "
-    "       o.deleted_at AS deletedAt, o.void_reason AS deleteReason, "
+    "       o.updated_at AS updatedAt, o.deleted_at AS deletedAt, o.void_reason AS deleteReason, "
     "       COALESCE(t.label, '') AS tableName, o.user_id AS waiterId, COALESCE(w.full_name, '') AS waiterName, "
     "       COALESCE(o.closed_by, (SELECT p.user_id FROM payments p WHERE p.order_id = o.id "
     "                 AND p.status IN ('approved','refunded','canceled') ORDER BY p.created_at DESC LIMIT 1), "
@@ -152,7 +154,146 @@ Money adjustPayments(Context& ctx, const std::string& orderId, Money delta) {
     return delta;  // what could not be placed
 }
 
+
+#if !defined(__EMSCRIPTEN__)
+Json purgeLocalSale(Context& ctx, const ipc::Request& request) {
+    ctx.requirePermission("sales.purgeLocal");
+    require(!request.scoped, "Daimi silmə yalnız əsas Restoran POS kassasında aparılır.");
+    const auto orderId = getOr<std::string>(request.payload, "orderId", "");
+    const auto number = getOr<std::string>(request.payload, "confirmNumber", "");
+    const auto expectedUpdatedAt = getOr<Timestamp>(request.payload, "expectedUpdatedAt", -1);
+    require(!orderId.empty() && !number.empty() && expectedUpdatedAt >= 0,
+            "Qaimənin nömrəsini yazaraq silməni təsdiqləyin.");
+
+    auto& db = ctx.db();
+    db::Transaction txn(db);
+    const auto query = [&](const std::string& sql) {
+        auto row = db.prepare(sql);
+        row.bind(":order", orderId);
+        return row;
+    };
+
+    std::string tableId;
+    {
+        auto head = query(
+            "SELECT status, order_number, updated_at, deleted_at IS NOT NULL, COALESCE(table_id,'') "
+            "FROM orders WHERE id=:order");
+        if (!head.step()) throw PosError::of(protocol::err::kNotFound);
+        require(head.columnText(1) == number, "Qaimənin nömrəsi düzgün yazılmayıb.");
+        if (head.columnInt(2) != expectedUpdatedAt) {
+            throw PosError(std::string(protocol::err::kConflict), "Qaimə dəyişib. Yenidən açıb yoxlayın.");
+        }
+        const auto status = head.columnText(0);
+        require(status == "closed" || status == "paid" || head.columnInt(3) != 0,
+                "Yalnız bağlanmış və ya ləğv edilmiş satış qaiməsi silinə bilər.");
+        tableId = head.columnText(4);
+    }
+    services::guardSunmiEdit(ctx, orderId);
+    require(!query(
+        "SELECT 1 FROM payments p WHERE p.order_id=:order AND "
+        "(p.qr_payment_id IS NOT NULL OR p.status IN ('pending','processing','unknown') "
+        "OR ((p.method='card' OR EXISTS(SELECT 1 FROM payment_tenders t WHERE t.payment_id=p.id "
+        "AND t.method='card' AND t.amount_minor>0)) AND p.status IN ('approved','refunded','canceled')))").step(),
+        "Bank və ya QR əməliyyatı olan qaimə üçün ödənişi uzlaşdırın.");
+    require(!query("SELECT 1 FROM refunds WHERE order_id=:order").step(),
+            "Bu qaiməyə bağlı qaytarma var.");
+    require(!query(
+        "SELECT 1 FROM external_sales WHERE order_id=:order "
+        "UNION ALL SELECT 1 FROM qr_order_imports WHERE order_id=:order "
+        "UNION ALL SELECT 1 FROM qr_payment_sessions WHERE order_id=:order "
+        "UNION ALL SELECT 1 FROM table_transfer_events WHERE source_order_id=:order OR target_order_id=:order "
+        "UNION ALL SELECT 1 FROM reservations WHERE order_id=:order "
+        "UNION ALL SELECT 1 FROM delivery_orders WHERE order_id=:order").step(),
+        "Qaimə başqa əməliyyata bağlıdır. Bağlı sənədi yoxlayın.");
+    require(!query(
+        "SELECT 1 FROM report_snapshots s JOIN orders o ON o.id=:order "
+        "WHERE (s.business_day_id=o.business_day_id AND s.created_at>=o.closed_at) "
+        "OR EXISTS(SELECT 1 FROM payments p WHERE p.order_id=o.id "
+        "AND p.business_day_id=s.business_day_id AND s.created_at>=p.created_at)").step(),
+        "Bu qaimə saxlanmış X/Z hesabatına daxildir. Satış düzəlişindən istifadə edin.");
+
+    const auto jobs = eraseLocalClosedSaleRows(ctx, orderId, tableId);
+    txn.commit();
+
+    bool spoolCleared = true;
+    const auto spool = std::filesystem::path(db.path()).parent_path() / "receipts";
+    for (const auto& job : jobs) {
+        const auto id = job.at("id").get<std::string>();
+        if (id.empty() || id.find_first_not_of("0123456789abcdef-") != std::string::npos) continue;
+        std::error_code error;
+        std::filesystem::remove(spool / (id + ".txt"), error);
+        if (error) spoolCleared = false;
+    }
+    ctx.server().emitEvent(protocol::event::kOrdersUpdated, Json{{"orderIds", {orderId}}});
+    if (!tableId.empty()) ctx.server().emitEvent(protocol::event::kTablesUpdated, Json{{"tableIds", {tableId}}});
+    return Json{{"removed", true}, {"spoolCleared", spoolCleared}};
+}
+#endif
+
 }  // namespace
+
+Json eraseLocalClosedSaleRows(Context& ctx, const std::string& orderId, const std::string& tableId) {
+    auto& db = ctx.db();
+    const auto query = [&](const std::string& sql) {
+        auto row = db.prepare(sql);
+        row.bind(":order", orderId);
+        return row;
+    };
+    const std::string stock =
+        "SELECT id,ingredient_id,warehouse_id,qty_delta_milli FROM stock_movements WHERE reference_id=:order "
+        "AND (kind='sale' OR (kind='adjustment' AND reason='satış düzəlişi'))";
+    const std::string lotDeltas =
+        "WITH affected AS (SELECT lm.lot_id,SUM(lm.qty_delta_milli) AS quantity "
+        "FROM stock_lot_moves lm JOIN (" + stock + ") m ON m.id=lm.movement_id GROUP BY lm.lot_id) ";
+    require(!query(lotDeltas +
+        "SELECT 1 FROM stock_lots l JOIN affected a ON a.lot_id=l.id WHERE l.qty_milli<a.quantity").step(),
+        "Düzəlişlə anbara qayıdan miqdar başqa əməliyyatda istifadə edilib.");
+    query(lotDeltas +
+        "UPDATE stock_lots AS l SET qty_milli=qty_milli-a.quantity FROM affected a WHERE a.lot_id=l.id").exec();
+    query("WITH affected AS (SELECT ingredient_id,warehouse_id,SUM(qty_delta_milli) AS quantity FROM (" +
+        stock + ") GROUP BY ingredient_id,warehouse_id) "
+        "UPDATE stock_levels AS l SET qty_milli=qty_milli-a.quantity, updated_at=unixepoch('subsec')*1000 "
+        "FROM affected a WHERE a.ingredient_id=l.ingredient_id AND a.warehouse_id=l.warehouse_id").exec();
+    const auto emptiedLots = query(
+        "SELECT DISTINCT l.id FROM stock_lots l JOIN stock_lot_moves lm ON lm.lot_id=l.id JOIN (" + stock +
+        ") m ON m.id=lm.movement_id WHERE l.qty_milli=0 AND lm.qty_delta_milli>0 "
+        "AND l.purchase_id='' AND l.purchase_item_id=''").rows();
+    query("DELETE FROM stock_lot_moves WHERE movement_id IN (SELECT id FROM (" + stock + "))").exec();
+    query("DELETE FROM stock_movements WHERE id IN (SELECT id FROM (" + stock + "))").exec();
+    for (const auto& lot : emptiedLots) {
+        auto remove = db.prepare(
+            "DELETE FROM stock_lots WHERE id=:id AND NOT EXISTS(SELECT 1 FROM stock_lot_moves WHERE lot_id=:id)");
+        remove.bind(":id", lot.at("id").get<std::string>()).exec();
+    }
+
+    const auto customers = query(
+        "SELECT customer_id AS id FROM customer_ledger WHERE order_id=:order "
+        "UNION SELECT customer_id FROM loyalty_ledger WHERE order_id=:order").rows();
+    query("DELETE FROM customer_ledger WHERE order_id=:order").exec();
+    query("DELETE FROM loyalty_ledger WHERE order_id=:order").exec();
+    for (const auto& customer : customers) {
+        const auto id = customer.at("id").get<std::string>();
+        refreshDebt(ctx, id);
+        auto points = db.prepare(
+            "UPDATE customers SET loyalty_points=COALESCE((SELECT SUM(points) FROM loyalty_ledger "
+            "WHERE customer_id=:id),0) WHERE id=:id");
+        points.bind(":id", id).exec();
+    }
+
+    const auto jobs = query("SELECT id FROM print_jobs WHERE order_id=:order OR receipt_id IN "
+                            "(SELECT id FROM receipts WHERE order_id=:order)").rows();
+    query("DELETE FROM print_jobs WHERE order_id=:order OR receipt_id IN "
+          "(SELECT id FROM receipts WHERE order_id=:order)").exec();
+    for (const char* cache : {"idempotency_keys", "sync_outbox"}) {
+        query(std::string("DELETE FROM ") + cache +
+              " WHERE entity_id=:order OR entity_id IN (SELECT id FROM payments WHERE order_id=:order) "
+              "OR entity_id IN (SELECT id FROM receipts WHERE order_id=:order)").exec();
+    }
+    query("DELETE FROM sunmi_outbox WHERE id='sale:' || :order").exec();
+    query("DELETE FROM orders WHERE id=:order").exec();
+    if (!tableId.empty()) services::OrderService(ctx).refreshTableStatus(tableId);
+    return jobs;
+}
 
 void registerSales(const ContextPtr& ctx) {
     auto& server = ctx->server();
@@ -402,6 +543,12 @@ void registerSales(const ContextPtr& ctx) {
         txn.commit();
         return Json{{"orderId", orderId}};
     });
+
+#if !defined(__EMSCRIPTEN__)
+    server.registerHandler("sales.purgeLocal", [ctx](const ipc::Request& request) {
+        return purgeLocalSale(*ctx, request);
+    });
+#endif
 
     // ---------------------------------------------------------- Market sales
     // A sale rung up on the Market till, written here as a closed bill: the

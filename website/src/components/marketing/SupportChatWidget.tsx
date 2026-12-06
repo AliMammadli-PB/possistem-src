@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { useCustomerSession } from '@/components/providers/CustomerSessionProvider';
 import { useI18n } from '@/components/providers/I18nProvider';
 import { type ConversationReply } from '@/lib/support-conversation';
+import { reportDeletionGuide } from '@/lib/support-report-deletion';
 import { whatsappSupportUrl } from '@/lib/whatsapp';
 import { SupportMessageFeedback, SupportReport } from './SupportReport';
 import { Close, ArrowRight } from './DesignIcons';
@@ -147,6 +148,13 @@ export function SupportChatWidget() {
   const body=text.trim().slice(0,1000);if(!body||local.length>=100||answering.current)return;
   const plain=body.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ə/g,'e').replace(/ı/g,'i').toLowerCase();
   if(/^(live\s*agent|canli\s*(destek|emekdas)|operator)$/i.test(plain)){setLocal(old=>[...old,{id:++sequence.current,author:'me',body,createdAt:new Date().toISOString()}]);setDraft('');handoff();return;}
+  const reportGuide=reportDeletionGuide(body,language);
+  if(reportGuide){
+   setLocal(old=>[...old,{id:++sequence.current,author:'me',body:label||body,createdAt:new Date().toISOString()}]);
+   setDraft('');setError('');
+   helperSays(reportGuide,{links:[{href:'/demo/?system=restaurant',label:language==='en'?'Try it in the demo':language==='ru'?'Попробовать в демо':'Demoda sına'}]});
+   return;
+  }
   answering.current=true;setThinking(true);setDraft('');setError('');
   setLocal(old=>[...old,{id:++sequence.current,author:'me',body:label||body,createdAt:new Date().toISOString()}]);
   const epoch=chatEpoch.current;

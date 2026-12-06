@@ -595,3 +595,15 @@ electron.contextBridge.exposeInMainWorld("possistemTablePay",{call:(method,paylo
 
 /* POS_WAITER_PHONES_1124 */
 electron.contextBridge.exposeInMainWorld("possistemPhones",{call:(payload)=>electron.ipcRenderer.invoke(IPC.invoke,{method:"waiter.phones",payload:payload||{},options:{timeoutMs:20000}})});
+
+if (typeof process !== "undefined" && process.versions?.electron) {
+  electron.contextBridge.exposeInMainWorld("possistemLocalSalePurge", {
+    remove: (payload) => call("sales.purgeLocal", payload, { timeoutMs: 30000 })
+  });
+}
+
+if (typeof process !== "undefined" && process.versions?.electron) {
+  electron.contextBridge.exposeInMainWorld("possistemLocalDatabase", {
+    run: (payload) => call("database.localMaintenance", payload, { timeoutMs: 120000 })
+  });
+}
