@@ -53,9 +53,11 @@ if (!loader.includes('"restaurant-pos-core.wasm"')) throw new Error('core loader
 const core = publish(demo, 'restaurant-pos-core.mjs', loader.replaceAll('"restaurant-pos-core.wasm"', `"${wasm}"`));
 const seed = publish(demo, 'seed.js', brandText(fs.readFileSync(path.join(HERE, 'seed.js'), 'utf8')));
 
+const assistant = publish(demo, 'assistant.js', fs.readFileSync(path.join(HERE, 'assistant.js')));
+
 const template = brandBridge(fs.readFileSync(path.join(HERE, 'bridge.template.js'), 'utf8'));
 const preload = fs.readFileSync(PRELOAD, 'utf8');
-for (const slot of ['/*PRELOAD*/', "'./restaurant-pos-core.mjs'", "'./seed.js'"]) {
+for (const slot of ['/*PRELOAD*/', "'./restaurant-pos-core.mjs'", "'./seed.js'", "'./assistant.js'"]) {
   if (!template.includes(slot)) throw new Error(`bridge template lost ${slot}`);
 }
 const bridge = publish(
@@ -65,7 +67,8 @@ const bridge = publish(
     .replace('/*PRELOAD*/', () => preload)
     .replaceAll('__APP_VERSION__', JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version)
     .replace("'./restaurant-pos-core.mjs'", `'./${core}'`)
-    .replace("'./seed.js'", `'./${seed}'`),
+    .replace("'./seed.js'", `'./${seed}'`)
+    .replace("'./assistant.js'", `'./${assistant}'`),
 );
 
 const indexPath = path.join(OUT, 'index.html');

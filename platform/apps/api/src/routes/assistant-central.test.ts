@@ -122,3 +122,48 @@ test('an answer that did not understand files itself once per conversation, with
   const first=await say('qwzx plimbo');assert.equal(first.statusCode,200);assert.equal(f.reports.length,1);assert.match(f.reports[0].reason,/başa düşmədi/);
   await say('salam');await say('zorblat kvintex');assert.equal(f.reports.length,1);const marked=f.reports[0].transcript.filter((l:any)=>l.rating==='bad');assert.equal(marked.length,2);assert.match(f.reports[0].comment,/«qwzx plimbo».*«zorblat kvintex»/);
  }finally{await f.app.close();}});
+
+test('demo uses the restaurant tools with sample results and no access to the visitor’s connected till', async () => {
+  const f = fixture(true);
+  await f.app.register(centralAssistantRoutes);
+  try {
+    const headers = { 'x-fixture-owner': 'signed-in-visitor' };
+    const post = (route: string, payload: unknown) =>
+      f.app.inject({ method: 'POST', url: '/customer/assistant/v1/' + route, payload, headers });
+    const options = { protocol: 1, surface: 'demo', language: 'az', permissions: ['inventory.view', 'order.view'], tools: ['catalogue','overview','tables'] };
+    const created = await post('sessions', options);
+    assert.equal(created.statusCode, 200, created.body);
+    const { sessionId, secret, devices } = created.json();
+    const record = f.sessions.get(sessionId);
+    assert.deepEqual(devices, []);
+    assert.equal(record.customer_id, null);
+    assert.equal(record.device_id, null);
+    assert.equal((await post('sessions', { ...options, deviceId: f.target.id })).statusCode, 400);
+    const send = (text: string, requestId = randomUUID()) => post('message', { text, requestId, sessionId, secret });
+    const forbidden = await send('#device:' + f.target.id);
+    assert.equal(forbidden.statusCode, 403);
+    f.setKnowledge([{ id: randomUUID(), language: 'az', scope: 'both', active: true,
+      patterns: ['necesen'], answer: 'Demo və saytda eyni təlim' }]);
+    assert.equal((await send('necesen')).json().reply.body, 'Demo və saytda eyni təlim');
+    const requestId = randomUUID();
+    let turn = (await send('anbarda mehsullarimin siyahisini ver', requestId)).json();
+    assert.ok(turn.task, 'the demo returns a local tool to the browser');
+    const sampleProduct = { id: 'demo-cola', name: 'Demo Cola', unit: 'ədəd', qtyMilli: 5000 };
+    const toolsUsed = [];
+    while (turn.task) {
+      const { name, id: taskId } = turn.task;
+      assert.ok(['catalogue','overview'].includes(name));
+      assert.ok(toolsUsed.length < 3);
+      toolsUsed.push(name);
+      const value = name === 'catalogue'
+        ? { products: [sampleProduct], warehouses: [{ id:'demo-wh', name:'Demo anbar' }], homeWarehouseId:'demo-wh', version:1 }
+        : { warehouse:{ id:'demo-wh', name:'Demo anbar' }, products:[sampleProduct], readAt: new Date().toISOString() };
+      const next = await post('result', { sessionId, secret, requestId, taskId, outcome: { value } });
+      assert.equal(next.statusCode, 200, next.body);
+      turn = next.json();
+    }
+    assert.deepEqual(toolsUsed, ['catalogue', 'overview']);
+    assert.match(turn.reply.body, /Demo Cola: 5 ədəd/);
+    assert.equal(f.reports.length, 0);
+  } finally { await f.app.close(); }
+});

@@ -22,8 +22,9 @@ const saveReport=(db:any,key:string,customerId:string|null,language:string,reaso
  ON CONFLICT(request_key) DO UPDATE SET transcript=excluded.transcript,comment=excluded.comment,reason=excluded.reason,customer_id=COALESCE(excluded.customer_id,support_assistant_reports.customer_id),status='new',updated_at=now()`);
 const uuid=z.string().uuid(),Lang=z.enum(['az','en','ru','tr']);
 const Entry=z.object({id:uuid,title:z.string().trim().min(1).max(120),language:Lang,patterns:z.array(z.string().trim().min(2).max(200)).min(1).max(30),answer:z.string().trim().min(1).max(4000),scope:z.enum(['site','restaurant','both']),active:z.boolean().default(true)});
-const Entries=z.array(Entry).max(300).refine(items=>new Set(items.map(e=>e.id)).size===items.length,'Təlim ID-ləri təkrar ola bilməz.');
+const Entries=z.array(Entry).max(4000).refine(items=>new Set(items.map(e=>e.id)).size===items.length,'Təlim ID-ləri təkrar ola bilməz.');
 const SessionKey={sessionId:uuid,secret:z.string().min(32).max(128)};
+const demoUnavailableTools=new Set(['subscription','openPayment','printerList','printerTest','printerDiscover','printerUse','savePdfTable']);
 const supported=['inventory.view','inventory.manage','inventory.adjust','catalog.manage','reports.view','cash.accounts','order.view','recipes.manage','tables.layout','receipt.print','printer.manage','reports.x','suppliers.view','delivery.view','suppliers.manage','suppliers.receive','reports.z'];
 async function published(db:any){const [r]=rows(await db.execute(sql`SELECT coalesce(s.published_revision,0)::integer AS revision,coalesce(r.entries,'[]'::jsonb) AS entries FROM assistant_knowledge_state s LEFT JOIN assistant_knowledge_revisions r ON r.id=s.published_revision WHERE s.id=1`));return r||{revision:0,entries:[]};}
 export async function centralAssistantRoutes(app:FastifyInstance){
@@ -37,19 +38,22 @@ export async function centralAssistantRoutes(app:FastifyInstance){
  app.post('/customer/assistant/v1/sessions',options,async(req,reply)=>{
   // Main sends the full native role catalogue (65+ keys), not just assistant tools.
   // Keep a bounded transport list; only supported assistant keys are retained below.
-  const body=parseBody(z.object({protocol:z.literal(1),surface:z.enum(['site','restaurant']),language:Lang.default('az'),deviceId:uuid.optional(),actorId:z.string().max(100).default(''),permissions:z.array(z.string().min(1).max(80)).max(1024).default([]),tools:z.array(z.string().max(60)).max(64).default([])}),req.body,reply);if(!body)return reply;
-  const customerId=identity(req);if(body.surface==='restaurant'&&(!customerId||!req.headers.authorization))return reply.code(401).send({error:'Hesaba yenidən daxil olun.'});
+  const body=parseBody(z.object({protocol:z.literal(1),surface:z.enum(['site','restaurant','demo']),language:Lang.default('az'),deviceId:uuid.optional(),actorId:z.string().max(100).default(''),permissions:z.array(z.string().min(1).max(80)).max(1024).default([]),tools:z.array(z.string().max(60)).max(64).default([])}),req.body,reply);if(!body)return reply;
+  const demo=body.surface==='demo';
+  if(demo&&(body.deviceId||body.actorId))return reply.code(400).send({error:'Demo yalnız sınaq kassası ilə işləyir.'});
+  const customerId=demo?null:identity(req);if(body.surface==='restaurant'&&(!customerId||!req.headers.authorization))return reply.code(401).send({error:'Hesaba yenidən daxil olun.'});
   let restaurantName='';if(body.surface==='restaurant'){const [owner]=rows(await app.db.execute(sql`SELECT active, name FROM customers WHERE id=${customerId}::uuid`));if(!owner?.active)return reply.code(401).send({error:'Hesab aktiv deyil.'});restaurantName=String(owner.name||'').slice(0,120);}
   const devices=customerId?(await ownerBranchDevices(app,customerId)).filter(d=>d.product==='restaurant'):[];
   const target=body.deviceId?devices.find(d=>d.id===body.deviceId):devices.length===1?devices[0]:null;
   if(body.deviceId&&!target)return reply.code(403).send({error:'Kassa bu hesaba aid deyil.'});
   if(body.surface==='restaurant'&&!target)return reply.code(409).send({error:'Aktiv Restoran POS kassası tapılmadı.'});
-  const permissions=body.surface==='restaurant'?[...new Set(body.permissions)].filter(p=>supported.includes(p)):target?supported:[];
-  const tools=body.surface==='restaurant'?body.tools.filter(t=>TOOLS.includes(t)):target?TOOLS.filter(t=>!['openPayment','setupTables','setupCreateTable','tableLayout','tableApply','tableCreateArea','tableCreateMany','printerList','printerTest','reportX','topProducts','purchases','courierReport','stockValue','writeOff','suppliersList','receiveGoods','dataQuery','zReadiness','reportZ','savePdfTable','printerDiscover','printerUse'].includes(t)):[];
-  const doc=newDocument({surface:body.surface,language:body.language,permissions,tools,profile:restaurantName?{name:restaurantName}:null});
+  const permissions=demo||body.surface==='restaurant'?[...new Set(body.permissions)].filter(p=>supported.includes(p)):target?supported:[];
+  const tools=demo?body.tools.filter(t=>TOOLS.includes(t)&&!demoUnavailableTools.has(t)):body.surface==='restaurant'?body.tools.filter(t=>TOOLS.includes(t)):target?TOOLS.filter(t=>!['openPayment','setupTables','setupCreateTable','tableLayout','tableApply','tableCreateArea','tableCreateMany','printerList','printerTest','reportX','topProducts','purchases','courierReport','stockValue','writeOff','suppliersList','receiveGoods','dataQuery','zReadiness','reportZ','savePdfTable','printerDiscover','printerUse'].includes(t)):[];
+  // Reuse the restaurant dialogue in an anonymous record with no tenant or device.
+  const doc=newDocument({surface:demo?'restaurant':body.surface,language:body.language,permissions,tools,profile:demo?{name:'Demo Restoran'}:restaurantName?{name:restaurantName}:null});
   await app.db.execute(sql`DELETE FROM assistant_sessions WHERE id IN (SELECT id FROM assistant_sessions WHERE expires_at<now() ORDER BY expires_at LIMIT 200)`);
   const id=randomUUID(),secret=randomBytes(32).toString('hex');
-  await app.db.execute(sql`INSERT INTO assistant_sessions(id,customer_id,secret_hash,surface,device_id,actor_id,capabilities,state) VALUES(${id}::uuid,${customerId}::uuid,${hash(secret)},${body.surface},${target?.id??null}::uuid,${body.actorId},${JSON.stringify({permissions,tools})}::jsonb,${JSON.stringify(doc)}::jsonb)`);
+  await app.db.execute(sql`INSERT INTO assistant_sessions(id,customer_id,secret_hash,surface,device_id,actor_id,capabilities,state) VALUES(${id}::uuid,${customerId}::uuid,${hash(secret)},${demo?'site':body.surface},${target?.id??null}::uuid,${body.actorId},${JSON.stringify({permissions,tools,...(demo?{demo:true}:{})})}::jsonb,${JSON.stringify(doc)}::jsonb)`);
   return{protocol:1,sessionId:id,secret,devices:body.surface==='site'?devices.map(d=>({id:d.id,name:d.name})):[]};
  });
  const run=async(req:any,reply:any,type:'message'|'result')=>{
@@ -57,31 +61,39 @@ export async function centralAssistantRoutes(app:FastifyInstance){
   const body:any=parseBody<any,any>(schema,req.body,reply);if(!body)return reply;
   try{return await app.db.transaction(async tx=>{
    const [session]=rows(await tx.execute(sql`SELECT * FROM assistant_sessions WHERE id=${body.sessionId}::uuid AND secret_hash=${hash(body.secret)} AND expires_at>now() FOR UPDATE`));
-   if(!session||session.customer_id!==identity(req)||session.surface==='restaurant'&&(req.headers['x-pos-device']!==session.device_id||req.headers['x-pos-actor']!==session.actor_id))return reply.code(404).send({error:'Söhbət tapılmadı. Yenidən başlayın.'});
+   const demo=session?.capabilities?.demo===true;
+   if(!session||(demo?(session.customer_id!==null||session.device_id!==null||session.surface!=='site'):
+    session.customer_id!==identity(req)||session.surface==='restaurant'&&(req.headers['x-pos-device']!==session.device_id||req.headers['x-pos-actor']!==session.actor_id)))return reply.code(404).send({error:'Söhbət tapılmadı. Yenidən başlayın.'});
+   const portal=session.surface==='site'&&!demo;
    if(session.surface==='restaurant'){const [owner]=rows(await tx.execute(sql`SELECT active FROM customers WHERE id=${session.customer_id}::uuid`));if(!owner?.active)return reply.code(401).send({error:'Hesab aktiv deyil.'});}
    const devices=session.customer_id?await ownerBranchDevices(app,session.customer_id):[];
    const target=devices.find(d=>d.id===session.device_id);
    if(session.device_id&&!target)return reply.code(403).send({error:'Kassaya giriş dayandırılıb.'});
    const knowledge=await published(tx);let doc=session.state;
-   if(type==='message'&&body.text.startsWith('#device:')&&session.surface==='site'){
+   if(demo){
+    // The public demo can see published site training. Operator-only training stays in signed-in tills.
+    knowledge.entries=knowledge.entries.filter((e:z.infer<typeof Entry>)=>e.scope!=='restaurant').map((e:z.infer<typeof Entry>)=>({...e,scope:'both'}));
+    if(type==='message'&&body.text.startsWith('#device:'))return reply.code(403).send({error:'Demo yalnız sınaq kassası ilə işləyir.'});
+   }
+   if(type==='message'&&body.text.startsWith('#device:')&&portal){
     const chosen=devices.find(d=>d.id===body.text.slice(8)&&d.product==='restaurant');if(!chosen)return reply.code(403).send({error:'Kassa tapılmadı.'});
     doc=newDocument({surface:'site',language:doc.language,permissions:supported,tools:TOOLS.filter(t=>!['openPayment','setupTables','setupCreateTable','tableLayout','tableApply','tableCreateArea','tableCreateMany','printerList','printerTest','reportX','topProducts','purchases','courierReport','stockValue','writeOff','suppliersList','receiveGoods','dataQuery','zReadiness','reportZ','savePdfTable','printerDiscover','printerUse'].includes(t))});
     await tx.execute(sql`UPDATE assistant_sessions SET device_id=${chosen.id}::uuid,state=${JSON.stringify(doc)}::jsonb WHERE id=${session.id}::uuid`);
     return{protocol:1,reply:{body:`${chosen.name} seçildi. Nə etmək istəyirsiniz?`,choices:[]}};
    }
    const event=type==='message'?{type,requestId:body.requestId,text:body.text}:{type,requestId:body.requestId,taskId:body.taskId,outcome:body.outcome};
-   if(session.surface==='site'&&type==='result')return reply.code(403).send({error:'Sayt üçün yerli nəticə qəbul edilmir.'});
+   if(portal&&type==='result')return reply.code(403).send({error:'Sayt üçün yerli nəticə qəbul edilmir.'});
    // Facts never pass through a second account/command engine on the desktop.
    const help=async(text:string)=>{
     const fallback=await assistantReply(app,text,doc.language==='tr'?'en':doc.language,null);
     const r=fallback.reply;
     // Desktop identity was validated above. Do not route informational fallback
     // through the legacy customer command engine: native tools re-check staff permissions.
-    if(session.customer_id&&(r.id==='account_login'||r.needLogin))return{id:'account_context',needLogin:false,links:[],chips:[],body:doc.language==='tr'?'Hesabınıza zaten giriş yaptınız. Stok, satış, kasa veya masa bilgilerinden hangisini kontrol edelim?':doc.language==='en'?'You are already signed in. Which data should I check: inventory, sales, cash or tables?':doc.language==='ru'?'Вы уже вошли в аккаунт. Что проверить: склад, продажи, кассу или столы?':'Hesabınıza artıq daxil olmusunuz. Anbar, satış, kassa və ya masa məlumatlarından hansını yoxlayaq?'};
+    if((session.customer_id||demo)&&(r.id==='account_login'||r.needLogin))return{id:'account_context',needLogin:false,links:[],chips:[],body:doc.language==='tr'?'Hesabınıza zaten giriş yaptınız. Stok, satış, kasa veya masa bilgilerinden hangisini kontrol edelim?':doc.language==='en'?'You are already signed in. Which data should I check: inventory, sales, cash or tables?':doc.language==='ru'?'Вы уже вошли в аккаунт. Что проверить: склад, продажи, кассу или столы?':'Hesabınıza artıq daxil olmusunuz. Anbar, satış, kassa və ya masa məlumatlarından hansını yoxlayaq?'};
     return{...r,body:r.text};
    };
    let output=await advance(doc,event,{...knowledge,help,understand,writeSql});
-   if(session.surface==='site'){
+   if(portal){
     for(let n=0;output.result.task&&n<24;n++){
      const task=output.result.task;
      if(!target||!branchOnline(target))throw Error('Kassa onlayn deyil. Heç bir yeni dəyişiklik göndərilmədi.');
@@ -92,7 +104,7 @@ export async function centralAssistantRoutes(app:FastifyInstance){
     }
     if(!target&&devices.length>1&&output.result.reply)output.result.reply.choices=devices.filter(d=>d.product==='restaurant').map(d=>({label:d.name,value:'#device:'+d.id}));
    }
-   if(type==='message'&&output.result.reply?.missed){
+   if(!demo&&type==='message'&&output.result.reply?.missed){
     const doc2:any=output.document,missed=[...new Set([...(doc2.missed||[]),doc2.history.length-1])].slice(-30);doc2.missed=missed;
     const from=Math.max(0,doc2.history.length-60),lines=doc2.history.slice(from).map((m:any,i:number)=>({author:m.author,body:String(m.body).slice(0,16000)||'—',...(missed.includes(from+i)?{flag:'miss' as const}:{})}));
     const asked=doc2.history.filter((_m:any,i:number)=>missed.includes(i+1)).map((m:any)=>`«${String(m.body).slice(0,120)}»`).slice(-10).join(', ');

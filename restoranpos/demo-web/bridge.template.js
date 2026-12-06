@@ -9,6 +9,7 @@
  */
 import createCore from './restaurant-pos-core.mjs';
 import { seedDemo } from './seed.js';
+import { createDemoAssistant } from './assistant.js';
 
 /** Passes a string through the heap: ccall's 'string' goes on the 2 MB stack, and a catalogue import does not fit. */
 function callWithString(module, fn, text) {
@@ -54,6 +55,7 @@ const TENANT = {
 let coreStatus = { state: 'starting', seq: 1, attempt: 0, pid: 1, corePath: 'wasm', coreVersion: '', lastExitCode: null,
   lastError: null, sinceMs: 0, stage: { key: 'db.open', message: 'Connecting to local database…', progress: 20 }, busy: null };
 let session = null;
+const assistant = createDemoAssistant(() => session);
 let core = null;
 let seq = 0;
 let requestNo = 0;
@@ -123,6 +125,10 @@ async function invoke({ method, payload, options }) {
     case 'tenant.login':
     case 'tenant.logout':
     case 'tenant.openPaymentUrl':
+    case 'support.assistant':
+      return assistant(body);
+    case 'support.thread':
+      return ok({ messages: [] });
     case 'support.request':
     case 'support.active':
     case 'support.send':
