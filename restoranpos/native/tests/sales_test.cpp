@@ -181,6 +181,8 @@ TEST_CASE("a local sale is erased after explicit confirmation and a dedicated gr
     auto& fixture = f.fixture();
     const pos::Json confirmed{{"orderId", erase}, {"confirmNumber", sale.at("number")},
         {"expectedUpdatedAt", sale.value("updatedAt", 0LL)}};
+    fixture.db().exec("INSERT INTO users(id,code,full_name,pin_hash,primary_role_id,created_at,updated_at) "
+                      "VALUES('unprivileged-cashier','QA-PURGE','Test cashier','test','role-cashier',1,1)");
     auto& session = fixture.ctx().session();
     session.userId = "unprivileged-cashier";
     fixture.ctx().loadPermissions(session, "role-cashier");
@@ -201,6 +203,11 @@ TEST_CASE("a local sale is erased after explicit confirmation and a dedicated gr
     session.userId = "unprivileged-cashier";
     fixture.ctx().loadPermissions(session, "role-cashier");
     REQUIRE(f.call("sales.purgeLocal", confirmed).at("removed") == true);
+    auto audit = fixture.db().prepare("SELECT actor_user_id FROM audit_logs "
+                                     "WHERE action='sales.purgeLocal' AND entity_id=:order");
+    audit.bind(":order", erase);
+    REQUIRE(audit.step());
+    REQUIRE(audit.columnText(0) == "unprivileged-cashier");
     session.userId = "usr-admin";
     fixture.ctx().loadPermissions(session, "role-administrator");
     REQUIRE_THROWS_AS(f.sale(erase), pos::PosError);

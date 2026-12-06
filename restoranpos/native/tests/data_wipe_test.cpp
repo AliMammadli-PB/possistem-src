@@ -65,9 +65,9 @@ TEST_CASE("wiping leaves a new install that is still licensed, with a copy of th
     // A new install can sign in; reports and the audit log still refuse to be rewritten.
     REQUIRE(count(db, "SELECT COUNT(*) FROM users WHERE id = 'usr-admin'") == 1);
 
-    // Only the fresh copy remains, and it really holds the old data.
-    REQUIRE_FALSE(fs::exists(dir / "backups" / "pos-pre-migration-v1-to-v2-1-x.db"));
-    REQUIRE_FALSE(fs::exists(dir / "audit-archive"));
+    // Existing recovery files remain alongside the new copy.
+    REQUIRE(fs::exists(dir / "backups" / "pos-pre-migration-v1-to-v2-1-x.db"));
+    REQUIRE(fs::exists(dir / "audit-archive" / "2026-01.ndjson"));
     REQUIRE(fs::exists(dir / "backups" / kept));
     pos::db::Database old;
     old.open((dir / "backups" / kept).string());

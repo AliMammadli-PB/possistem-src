@@ -22,6 +22,19 @@ constexpr std::string_view kPermission = "database.maintainLocal";
 constexpr std::size_t kSelectionLimit = 200;
 constexpr Timestamp kPreviewLifetime = 5 * 60 * 1000;
 
+bool allowsIndividualDeletion(const std::string& table) {
+    static const std::set<std::string> protectedTables = {
+        "audit_logs", "business_days", "shifts", "orders", "order_items", "payments", "payment_tenders",
+        "refunds", "refund_items", "receipts", "payment_events", "cash_movements", "cash_account_moves",
+        "cash_transfer_documents", "document_cash_links", "external_sales", "qr_payment_sessions",
+        "qr_order_imports", "report_snapshots", "x_reports", "z_reports", "stock_levels", "stock_movements",
+        "stock_lots", "stock_lot_moves", "loyalty_ledger", "customer_ledger", "supplier_ledger",
+        "sunmi_outbox", "sync_outbox", "idempotency_keys",
+        "roles", "role_permissions", "user_roles", "permissions"
+    };
+    return !protectedTables.contains(table);
+}
+
 std::string identifier(const std::string& name) {
     std::string quoted = "\"";
     for (const char c : name) {
@@ -101,7 +114,7 @@ Json listRows(db::Database& db, const Json& request) {
     auto rows = q.rows();
     const bool hasMore = rows.size() == 51;
     if (hasMore) rows.erase(rows.end() - 1);
-    return {{"rows", rows}, {"hasMore", hasMore}, {"dateFilter", !dateColumn.empty()}};
+    return {{"rows", rows}, {"hasMore", hasMore}, {"dateFilter", !dateColumn.empty()}, {"canDelete", allowsIndividualDeletion(table)}};
 }
 
 using Row = std::pair<std::string, std::int64_t>;
@@ -123,7 +136,19 @@ std::set<Row> parseSelection(db::Database& db, const Json& payload) {
         } catch (const std::logic_error&) {
             throw PosError(std::string(protocol::err::kValidation), "Sətir nömrəsi düzgün deyil.");
         }
-        if (checkedTables.insert(table).second) requireTable(db, table);
+        if (checkedTables.insert(table).second) {
+            requireTable(db, table);
+            require(allowsIndividualDeletion(table), "Bu qeyd öz bölməsindən idarə olunur.");
+        }
+        if (table == "app_settings") {
+            auto setting = db.prepare("SELECT key FROM app_settings WHERE rowid=:row");
+            setting.bind(":row", rowId);
+            if (setting.step()) {
+                const auto key = setting.columnText(0);
+                require(!key.starts_with("audit.") && !key.starts_with("security."),
+                        "Audit və təhlükəsizlik ayarları bu paneldən silinmir.");
+            }
+        }
         rows.emplace(table, rowId);
     }
     return rows;
@@ -349,7 +374,7 @@ Json deleteSelection(Context& ctx, const std::set<Row>& rows, std::string& effec
     db.exec("PRAGMA defer_foreign_keys=ON");
     std::vector<std::pair<std::string, std::string>> triggers;
     static constexpr std::pair<std::string_view, std::string_view> protectedTables[] = {
-        {"audit_logs", "audit_logs_no_delete"}, {"report_snapshots", "report_snapshots_no_delete"},
+        {"report_snapshots", "report_snapshots_no_delete"},
         {"x_reports", "x_reports_no_delete"}, {"z_reports", "z_reports_no_delete"}
     };
     for (const auto& [table, name] : protectedTables) {
@@ -489,10 +514,39 @@ void registerLocalDatabaseMaintenance(const ContextPtr& ctx) {
 
         const auto approved = std::move(**pending);
         pending->reset();
+        const auto requireCurrentPreview = [&] {
+            if ((approved.reports && reportSelection(db, *approved.reports) != approved.rows) ||
+                fingerprint(db, approved.rows) != approved.content) {
+                throw PosError(std::string(protocol::err::kConflict), "Seçilmiş qeydlər dəyişib. Yenidən yoxlayın.");
+            }
+        };
+        Json audit;
+#if !defined(__EMSCRIPTEN__)
+        requireCurrentPreview();
+        const auto source = std::filesystem::path(db.path());
+        const auto backup = source.parent_path() / "backups" /
+            (source.stem().string() + "-before-report-maintenance-" + approved.token + ".db");
+        db.backupTo(backup.string());
+        audit["backup"] = backup.filename().string();
+#endif
         db::Transaction transaction(db);
-        if ((approved.reports && reportSelection(db, *approved.reports) != approved.rows) ||
-            fingerprint(db, approved.rows) != approved.content) {
-            throw PosError(std::string(protocol::err::kConflict), "Seçilmiş qeydlər dəyişib. Yenidən yoxlayın.");
+        requireCurrentPreview();
+        if (approved.reports) {
+            audit["from"] = approved.reports->from;
+            audit["through"] = approved.reports->through;
+            audit["kind"] = approved.reports->kind;
+            audit["snapshotIds"] = Json::array();
+            for (const auto& [table, row] : approved.rows) {
+                if (table != "report_snapshots") continue;
+                auto snapshot = db.prepare("SELECT id FROM report_snapshots WHERE rowid=:row");
+                snapshot.bind(":row", row);
+                if (snapshot.step()) audit["snapshotIds"].push_back(snapshot.columnText(0));
+            }
+        } else {
+            audit["selected"] = Json::array();
+            for (const auto& [table, row] : approved.rows) {
+                audit["selected"].push_back({{"table", table}, {"rowId", row}});
+            }
         }
         const auto spool = approved.reports ? reportSpoolFiles(db, approved.rows) : std::vector<std::filesystem::path>{};
         std::string effects;
@@ -500,7 +554,9 @@ void registerLocalDatabaseMaintenance(const ContextPtr& ctx) {
         if (!result.at("blockers").empty() || effects != approved.effects) {
             throw PosError(std::string(protocol::err::kConflict), "Bağlı qeydlər dəyişib. Yenidən yoxlayın.");
         }
-        ctx->auditRequired("database.localDelete", "database", "", {{"removed", result.at("removed")}});
+        audit["removed"] = result.at("removed");
+        audit["deleted"] = result.at("deleted");
+        ctx->auditRequired("database.localDelete", "database", approved.token, std::move(audit));
         transaction.commit();
         bool spoolCleared = true;
         for (const auto& file : spool) {

@@ -46,7 +46,7 @@ void writeSetting(Context& ctx, const char* key, const std::string& value) {
 }
 
 bool isProtectedSetting(const std::string& key) {
-    return key.rfind("security.", 0) == 0 && key != "security.autoLogoutSeconds";
+    return key.starts_with("audit.") || (key.starts_with("security.") && key != "security.autoLogoutSeconds");
 }
 
 /**
@@ -1047,7 +1047,20 @@ void registerSystem(const ContextPtr& ctx) {
         std::string(protocol::method::kReportsList), [ctx](const ipc::Request& request) {
             ctx->requirePermission("reports.view");
             const auto id = getOr<std::string>(request.payload, "businessDayId", "");
-            return services::ReportService(*ctx).listReports(id);
+            const auto from = getOr<std::string>(request.payload, "from", "");
+            const auto through = getOr<std::string>(request.payload, "through", "");
+            if (from.empty() && through.empty()) return services::ReportService(*ctx).listReports(id);
+            auto query = ctx->db().prepare(
+                "SELECT s.id,s.kind,s.sequence_no AS sequenceNo,d.business_date AS businessDate,"
+                "s.totals_json AS totalsJson,s.created_at AS createdAt "
+                "FROM report_snapshots s JOIN business_days d ON d.id=s.business_day_id "
+                "WHERE d.business_date BETWEEN :from AND :through "
+                "ORDER BY d.business_date DESC,s.created_at DESC,s.id DESC LIMIT 101");
+            query.bind(":from", from).bind(":through", through);
+            auto rows = query.rows();
+            const bool truncated = rows.size() > 100;
+            if (truncated) rows.erase(100);
+            return Json{{"snapshots", rows}, {"truncated", truncated}};
         });
 
     server.registerHandler(
@@ -1446,6 +1459,8 @@ void registerSystem(const ContextPtr& ctx) {
 
     // Reached only from the main process, for a signed data.wipeAll command.
     server.registerHandler("system.wipeAllData", [ctx](const ipc::Request& request) {
+        require(!request.scoped && !getOr<std::string>(request.payload, "commandId", "").empty(),
+                "Tam sıfırlama əsas kassada təsdiqlənmiş əmr tələb edir.");
         const auto kept = services::DataWipe::run(ctx->db());
         // Whoever was signed in no longer exists in this database.
         ctx->session() = {};

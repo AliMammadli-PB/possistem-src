@@ -213,6 +213,8 @@ Json purgeLocalSale(Context& ctx, const ipc::Request& request) {
         "Bu qaimə saxlanmış X/Z hesabatına daxildir. Satış düzəlişindən istifadə edin.");
 
     const auto jobs = eraseLocalClosedSaleRows(ctx, orderId, tableId);
+    ctx.auditRequired("sales.purgeLocal", "order", orderId,
+                      {{"orderNumber", number}, {"orderUpdatedAt", expectedUpdatedAt}});
     txn.commit();
 
     bool spoolCleared = true;

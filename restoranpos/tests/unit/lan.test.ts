@@ -41,10 +41,12 @@ const scope = {
   Wt: () => fs.mkdtempSync(path.join(os.tmpdir(), 'lan-')),
   c: { BrowserWindow: { getAllWindows: () => [] }, app: { whenReady: () => Promise.reject() } },
   v: { info() {}, warn() {} },
+  _psPhonesGet: () => ({ serve: () => false, enabled: () => false }),
   d,
   Cn: {
     'tables.list': { auth: true, timeout: 3000, idempotent: false },
     'auth.login': { auth: false, timeout: 3000, idempotent: false },
+    'auth.logout': { auth: true, timeout: 3000, idempotent: false },
     'backup.restore': { auth: true, timeout: 3000, idempotent: true },
   },
 };
@@ -79,7 +81,10 @@ describe('the host', () => {
   });
 
   it('runs a signed call as the terminal staff member', async () => {
-    const res = await rpc(JSON.stringify({ method: 'tables.list', payload: {}, actor: { userId: 'usr-waiter' } }));
+    const terminal = { id: 'qa-terminal', name: 'Test terminal' };
+    const signedIn = await rpc(JSON.stringify({ method: 'auth.login', payload: { pin: '5678' }, terminal }));
+    expect(signedIn.json.success).toBe(true);
+    const res = await rpc(JSON.stringify({ method: 'tables.list', payload: {}, sessionToken: signedIn.json.lanSessionToken, terminal }));
     expect(res.json.success).toBe(true);
     expect(res.json.data.actor).toBe('usr-waiter');
   });
@@ -99,11 +104,13 @@ describe('a terminal', () => {
   it('follows the PIN typed on it, and routes through the host', async () => {
     // One process plays both PCs: the host keeps listening, the route points at it.
     (lan._psLan as { hostAddress?: string }).hostAddress = '127.0.0.1:43180';
-    const out = await lan._psLanRoute('auth.login', { pin: '1234' });
+    const out = await lan._psLanRoute('auth.login', { pin: '5678' });
     expect(out?.success).toBe(true);
     expect(lan._psLan.actor).toBe('usr-waiter');
     const list = await lan._psLanRoute('tables.list', {});
     expect((list?.data as { actor: string }).actor).toBe('usr-waiter');
+    expect((await lan._psLanRoute('auth.logout', {}))?.success).toBe(true);
+    expect((await lan._psLanRoute('tables.list', {}))?.error?.code).toBe('E_UNAUTHORIZED');
   });
 
   it('keeps its own heartbeat local', () => {

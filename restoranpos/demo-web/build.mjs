@@ -71,6 +71,7 @@ const bridge = publish(
     .replace("'./assistant.js'", `'./${assistant}'`),
 );
 
+const systemStyles = publish(OUT, 'possistem-system.css', fs.readFileSync(path.join(OUT, 'possistem-system.css')));
 const indexPath = path.join(OUT, 'index.html');
 const html = fs.readFileSync(indexPath, 'utf8');
 const bundleTag = html.match(/<script type="module"[^>]*src="\.\/(assets\/index-[^"]+\.js)"><\/script>/);
@@ -82,6 +83,7 @@ fs.writeFileSync(
   indexPath,
   html
     .replace('<title>possistem</title>', '<title>possistem · Restoran POS demo</title>')
+    .replace('href="./possistem-system.css"', `href="./${systemStyles}"`)
     .replace(bundleTag[0], `<script type="module" src="./demo/${bridge}"></script>\n    ${rendererTag}`),
 );
 process.stdout.write(`[demo-web] ${path.relative(process.cwd(), OUT)}\n`);

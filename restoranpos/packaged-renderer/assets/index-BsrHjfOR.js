@@ -16654,7 +16654,7 @@ function _psNavTabMatches(to, location) {
   const wanted = new URLSearchParams(to.slice(q)).get("tab");
   return wanted === new URLSearchParams(location.search || "").get("tab");
 }
-const _PS_BUILD = "1.10.52 · 330cfc5";
+const _PS_BUILD = "1.10.53 · 8ee46e3";
 function RefundByCodePage() {
   const [code, setCode] = reactExports.useState("");
   const [found, setFound] = reactExports.useState(null);
@@ -18956,6 +18956,10 @@ function AdminGiftsPage() {
 }
 function AdminReportsPage() {
   const { t } = useI18n();
+  const canX = useAuthStore((state) => state.hasPermission("reports.x"));
+  const canZ = useAuthStore((state) => state.hasPermission("businessDay.manage"));
+  const [businessDate, setBusinessDate] = reactExports.useState("");
+  const [revision, setRevision] = reactExports.useState(0);
   const [businessDayId, setBusinessDayId] = reactExports.useState(null);
   const [readiness, setReadiness] = reactExports.useState(null);
   const [loading, setLoading] = reactExports.useState(true);
@@ -18974,11 +18978,13 @@ function AdminReportsPage() {
     const id = day && typeof day === "object" && "id" in day ? day.id : void 0;
     if (!id || day.status && day.status !== "open") {
       setBusinessDayId(null);
+      setBusinessDate("");
       setReadiness(null);
       setLoading(false);
       return;
     }
     setBusinessDayId(id);
+    setBusinessDate(day.businessDate ?? day.business_date ?? "");
     const readyRes = await window.pos.businessDay.readiness(id);
     if (readyRes.success) {
       setReadiness(readyRes.data);
@@ -19002,6 +19008,7 @@ function AdminReportsPage() {
     }
     const payload = res.data;
     setXReport(payload.canonical ?? null);
+    setRevision((value) => value + 1);
     toast(t.reportsAdmin.xSuccess, "success");
   };
   const openZModal = async () => {
@@ -19031,6 +19038,7 @@ function AdminReportsPage() {
       return;
     }
     setZModalOpen(false);
+    setRevision((value) => value + 1);
     toast(t.reportsAdmin.zSuccess, "success");
     await refresh();
   };
@@ -19043,56 +19051,12 @@ function AdminReportsPage() {
       /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "font-display text-2xl text-cream", children: t.reportsAdmin.title }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "gold-rule mt-3 w-28 opacity-50" })
     ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto w-full max-w-3xl space-y-6 overflow-auto p-6", children: !businessDayId ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "glass rounded-2xl p-8 text-center text-muted", children: t.reportsAdmin.noBusinessDay }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "glass rounded-2xl p-5", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs uppercase tracking-wide text-faint", children: t.reportsAdmin.day }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 font-mono text-sm text-cream", children: businessDayId }),
-        readiness && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-sm text-muted", children: visibleBlockers.length === 0 ? t.reportsAdmin.ready : t.reportsAdmin.notReady })
-      ] }),
-      visibleBlockers.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "glass rounded-2xl p-5", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-lg text-cream", children: t.reportsAdmin.blockers }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "gold-rule mt-2 w-20 opacity-50" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-4 space-y-2", children: visibleBlockers.map((b) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "li",
-          {
-            className: "rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning",
-            children: [
-              b.message,
-              b.count != null ? psTemplate([" (",")"], [b.count]) : ""
-            ]
-          },
-          b.code
-        )) })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-4 sm:grid-cols-2", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "button",
-          {
-            type: "button",
-            disabled: busy,
-            onClick: () => void runXReport(),
-            className: "touch-target rounded-2xl border border-gold/40 bg-gold/15 px-6 py-8 text-left hover:bg-gold/25 disabled:opacity-50",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-lg text-gold", children: t.reportsAdmin.xReport }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-2 block text-sm font-normal text-muted", children: t.reportsAdmin.xHint })
-            ]
-          }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "button",
-          {
-            type: "button",
-            disabled: busy,
-            onClick: () => void openZModal(),
-            className: "touch-target rounded-2xl border border-hairline bg-elevated/80 px-6 py-8 text-left hover:border-gold/40 disabled:opacity-50",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-lg text-cream", children: t.reportsAdmin.zClose }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-2 block text-sm font-normal text-muted", children: t.reportsAdmin.zHint })
-            ]
-          }
-        )
-      ] })
-    ] }) }),
+    psH(PsReportsWorkspace, {
+      businessDate, revision, controls: businessDayId ? [
+        canX && psH("button", { key: "x", type: "button", disabled: busy, onClick: runXReport, title: t.reportsAdmin.xHint }, t.reportsAdmin.xReport),
+        canZ && psH("button", { key: "z", type: "button", disabled: busy, onClick: openZModal }, t.reportsAdmin.zClose)
+      ] : null
+    }),
     zModalOpen && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-4 backdrop-blur-sm", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "glass w-full max-w-md rounded-2xl p-6", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-xl text-cream", children: t.reportsAdmin.zClose }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "gold-rule mt-2 w-20 opacity-50" }),
@@ -33886,3 +33850,164 @@ function SupportPage() {
 }
 
 /* SUPPORT_COMPONENTS_END */
+
+/* REPORT_WORKSPACE_START */
+function PsReportsWorkspace({ businessDate, revision, controls }) {
+  const { lang, t } = useI18n();
+  const say = (az, tr, en) => lang === "en" ? en : lang === "tr" ? tr : az;
+  const canDeleteDemo = useAuthStore((state) => state.hasPermission("reports.z"));
+  const canDeleteLocal = useAuthStore((state) => state.hasPermission("database.maintainLocal"));
+  const canPrint = useAuthStore((state) => state.hasPermission("receipt.print"));
+  const demo = window.possistemDemoReportMaintenance;
+  const removal = demo && canDeleteDemo ? demo : canDeleteLocal ? window.possistemLocalDatabase : null;
+  const today = toDateInput(/* @__PURE__ */ new Date());
+  const [draft, setDraft] = reactExports.useState(() => ({ from: today, through: today }));
+  const [range, setRange] = reactExports.useState(draft);
+  const [reload, setReload] = reactExports.useState(0);
+  const [data, setData] = reactExports.useState(null);
+  const [error, setError] = reactExports.useState("");
+  const [status, setStatus] = reactExports.useState("");
+  const [kind, setKind] = reactExports.useState("");
+  const [preview, setPreview] = reactExports.useState(null);
+  const [busy, setBusy] = reactExports.useState(false);
+  const [confirmation, setConfirmation] = reactExports.useState("");
+  const [detail, setDetail] = reactExports.useState(null);
+  const modal = reactExports.useRef(null);
+  const activeRange = draft.from === range.from && draft.through === range.through;
+  reactExports.useEffect(() => {
+    let current = true;
+    setData(null);
+    setError("");
+    const get = async () => {
+      try {
+        const [sales2, history] = await Promise.all([
+          window.pos.reports.period({ from: dayRange(range.from).from, to: dayRange(range.through).to }),
+          window.pos.reports.list(range)
+        ]);
+        if (!sales2.success || !history.success) throw new Error(sales2.error?.message || history.error?.message);
+        if (current) setData({ sales: sales2.data, items: history.data.snapshots, truncated: history.data.truncated });
+      } catch (failure) {
+        if (current) setError(failure.message);
+      }
+    };
+    void get();
+    return () => {
+      current = false;
+    };
+  }, [range, revision, reload]);
+  reactExports.useEffect(() => {
+    if ((preview || detail) && !modal.current?.open) modal.current?.showModal();
+    else if (!preview && !detail) modal.current?.close();
+  }, [preview, detail]);
+  function applyRange(event) {
+    event.preventDefault();
+    if (!draft.from || !draft.through || draft.from > draft.through) {
+      setStatus(say("Tarix aral\u0131\u011F\u0131n\u0131 yoxlay\u0131n.", "Tarih aral\u0131\u011F\u0131n\u0131 kontrol edin.", "Check the date range."));
+      return;
+    }
+    setStatus("");
+    setRange({ ...draft });
+  }
+  function preset(month) {
+    const now = /* @__PURE__ */ new Date();
+    const next = month ? { from: toDateInput(new Date(now.getFullYear(), now.getMonth(), 1)), through: toDateInput(new Date(now.getFullYear(), now.getMonth() + 1, 0)) } : { from: today, through: today };
+    setDraft(next);
+    setRange(next);
+    setStatus("");
+  }
+  async function removeReports() {
+    if (!removal || busy) return;
+    const deleting = Boolean(preview);
+    setBusy(true);
+    setStatus("");
+    try {
+      const result = await removal.run(deleting ? { action: "delete", token: preview.token, confirmation } : { action: "previewReports", ...range, kind });
+      if (!result.success) throw new Error(result.error?.message);
+      if (deleting) {
+        setPreview(null);
+        setReload((value) => value + 1);
+        setStatus(result.data.spoolCleared === false ? say("Hesabatlar silindi. \xC7ap fayl\u0131n\u0131 yoxlay\u0131n.", "Raporlar silindi. Yazd\u0131rma dosyas\u0131n\u0131 kontrol edin.", "Reports deleted. Check the print file.") : say("Se\xE7ilmi\u015F hesabatlar yerli bazadan silindi.", "Se\xE7ili raporlar yerel veritaban\u0131ndan silindi.", "Selected reports deleted from the local database."));
+      } else if (result.data.token) {
+        setConfirmation("");
+        setPreview(result.data);
+      } else {
+        setStatus(result.data.blockers?.length ? say("Ba\u011Fl\u0131 qeydl\u0259r silm\u0259y\u0259 mane olur.", "Ba\u011Fl\u0131 kay\u0131tlar silmeyi engelliyor.", "Linked records prevent deletion.") : say("Bu aral\u0131qda silin\u0259c\u0259k hesabat yoxdur.", "Bu aral\u0131kta silinecek rapor yok.", "There are no reports to delete in this range."));
+      }
+    } catch (failure) {
+      setPreview(null);
+      setStatus(failure.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function printPeriod() {
+    setBusy(true);
+    try {
+      const response = await window.pos.print.enqueue(
+        { kind: "period_report", from: dayRange(range.from).from, to: dayRange(range.through).to },
+        { idempotencyKey: newIdempotencyKey() }
+      );
+      if (!response.success) throw new Error(response.error?.message);
+      setStatus(t.reportsAdmin.periodQueued);
+    } catch (failure) {
+      setStatus(failure.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function showRecord(row) {
+    setStatus("");
+    try {
+      const result = await window.pos.reports.getSnapshot(row.id);
+      if (!result.success) throw new Error(result.error?.message);
+      setDetail({ row, report: JSON.parse(result.data.canonicalJson) });
+    } catch (failure) {
+      setStatus(failure.message);
+    }
+  }
+  const sales = data?.sales?.sales ?? {};
+  const visible = (data?.items ?? []).filter((item) => !kind || item.kind === kind);
+  const amounts = new Intl.NumberFormat(say("az-AZ", "tr-TR", "en-GB"), {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  const money = (minor) => amounts.formatToParts((minor ?? 0) / 100).map(({ type, value }) => {
+    if (type === "decimal" && lang !== "en") return ",";
+    if (type === "group" && lang === "az") return "\xA0";
+    return value;
+  }).join("") + " \u20BC";
+  const payType = (method) => ({
+    cash: t.reportsAdmin.cash,
+    card: t.reportsAdmin.card,
+    account: say("Nisy\u0259", "Veresiye", "On account"),
+    qr: "QR",
+    transfer: say("K\xF6\xE7\xFCrm\u0259", "Havale", "Transfer")
+  })[method] ?? say("Dig\u0259r", "Di\u011Fer", "Other");
+  const reportLabel = (row) => `${row.kind.toUpperCase()}${row.sequenceNo ? " \u2116" + row.sequenceNo : ""}`;
+  const shortDate = (value) => value ? value.split("-").reverse().join(".") : "\u2014";
+  const actions = [
+    [t.reportsAdmin.totalSales, sales.grossMinor],
+    [say("Qaytarma", "\u0130ade", "Refunds"), sales.refundMinor],
+    [say("Orta \xE7ek", "Ortalama fi\u015F", "Average receipt"), data?.sales?.orders?.averageMinor]
+  ];
+  const previewLabels = {
+    x_reports: say("X hesabatlar\u0131", "X raporlar\u0131", "X reports"),
+    z_reports: say("Z hesabatlar\u0131", "Z raporlar\u0131", "Z reports"),
+    receipts: say("Hesabat \xE7ekl\u0259ri", "Rapor fi\u015Fleri", "Report print copies"),
+    print_jobs: say("\xC7ap qeydl\u0259ri", "Yazd\u0131rma kay\u0131tlar\u0131", "Print records")
+  };
+  const cancel = () => {
+    if (!busy) {
+      setPreview(null);
+      setDetail(null);
+    }
+  };
+  return /* @__PURE__ */ psH("div", { className: "ps-reports" }, /* @__PURE__ */ psH("form", { className: "ps-reports-filter", onSubmit: applyRange }, /* @__PURE__ */ psH("label", null, say("Ba\u015Flan\u011F\u0131c tarixi", "Ba\u015Flang\u0131\xE7 tarihi", "Start date"), /* @__PURE__ */ psH("input", { type: "date", value: draft.from, max: draft.through || void 0, required: true, onChange: (event) => setDraft({ ...draft, from: event.target.value }) })), /* @__PURE__ */ psH("label", null, say("Son tarix", "Biti\u015F tarihi", "End date"), /* @__PURE__ */ psH("input", { type: "date", value: draft.through, min: draft.from || void 0, required: true, onChange: (event) => setDraft({ ...draft, through: event.target.value }) })), /* @__PURE__ */ psH("button", { className: "ps-reports-primary", type: "submit" }, say("G\xF6st\u0259r", "G\xF6ster", "Apply")), /* @__PURE__ */ psH("div", { className: "ps-reports-presets" }, /* @__PURE__ */ psH("button", { type: "button", onClick: () => preset(false) }, say("Bu g\xFCn", "Bug\xFCn", "Today")), /* @__PURE__ */ psH("button", { type: "button", onClick: () => preset(true) }, say("Bu ay", "Bu ay", "This month")))), error ? /* @__PURE__ */ psH("p", { role: "alert", className: "ps-reports-message" }, error, " ", /* @__PURE__ */ psH("button", { type: "button", onClick: () => setReload((value) => value + 1) }, say("Yenid\u0259n yoxla", "Tekrar dene", "Retry"))) : !data ? /* @__PURE__ */ psH("p", { role: "status" }, t.common.loading) : /* @__PURE__ */ psH("section", { className: "ps-reports-summary", "aria-label": say("Sat\u0131\u015F yekunu", "Sat\u0131\u015F \xF6zeti", "Sales summary") }, /* @__PURE__ */ psH("div", { className: "ps-reports-net" }, /* @__PURE__ */ psH("span", null, say("Xalis sat\u0131\u015F", "Net sat\u0131\u015F", "Net sales")), /* @__PURE__ */ psH("strong", null, money(sales.netMinor)), /* @__PURE__ */ psH("small", null, data.sales.orders?.count ?? 0, " ", say("\xF6d\u0259ni\u015Fli sifari\u015F", "\xF6denen sipari\u015F", "paid orders"))), /* @__PURE__ */ psH("dl", { className: "ps-reports-metrics" }, actions.map(([label, minor]) => /* @__PURE__ */ psH("div", { key: label }, /* @__PURE__ */ psH("dt", null, label), /* @__PURE__ */ psH("dd", null, money(minor))))), /* @__PURE__ */ psH("div", { className: "ps-reports-methods" }, /* @__PURE__ */ psH("h2", null, say("\xD6d\u0259ni\u015F n\xF6vl\u0259ri", "\xD6deme t\xFCrleri", "Payment methods")), sales.byMethod?.length ? /* @__PURE__ */ psH("dl", null, sales.byMethod.map((row) => /* @__PURE__ */ psH("div", { key: row.method }, /* @__PURE__ */ psH("dt", null, payType(row.method)), /* @__PURE__ */ psH("dd", null, money(row.totalMinor))))) : /* @__PURE__ */ psH("p", null, say("Se\xE7ilmi\u015F aral\u0131qda \xF6d\u0259ni\u015F yoxdur.", "Se\xE7ili aral\u0131kta \xF6deme yok.", "No payments in the selected range.")))), /* @__PURE__ */ psH("section", { className: "ps-reports-archive" }, /* @__PURE__ */ psH("div", { className: "ps-reports-section-heading" }, /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("h2", null, say("Hesabat tarix\xE7\u0259si", "Rapor ge\xE7mi\u015Fi", "Report history")), /* @__PURE__ */ psH("p", null, shortDate(range.from), " \u2013 ", shortDate(range.through))), /* @__PURE__ */ psH("div", { className: "ps-reports-select" }, /* @__PURE__ */ psH("select", { "aria-label": say("Hesabat n\xF6v\xFC", "Rapor t\xFCr\xFC", "Report type"), value: kind, onChange: (event) => setKind(event.target.value) }, /* @__PURE__ */ psH("option", { value: "" }, say("B\xFCt\xFCn hesabatlar", "T\xFCm raporlar", "All reports")), /* @__PURE__ */ psH("option", { value: "x" }, "X"), /* @__PURE__ */ psH("option", { value: "z" }, "Z")), canPrint && /* @__PURE__ */ psH("button", { type: "button", disabled: !activeRange || busy || !data, onClick: printPeriod }, say("Aral\u0131q hesabat\u0131n\u0131 \xE7ap et", "Aral\u0131k raporunu yazd\u0131r", "Print period report")), removal && /* @__PURE__ */ psH("button", { className: "ps-reports-danger", type: "button", disabled: !activeRange || busy || !data, onClick: removeReports }, say("Aral\u0131qdak\u0131 hesabatlar\u0131 sil", "Aral\u0131ktaki raporlar\u0131 sil", "Delete reports in range")))), status && /* @__PURE__ */ psH("p", { role: "status", className: "ps-reports-message" }, status), visible.length > 0 ? /* @__PURE__ */ psH("div", { className: "ps-reports-scroll" }, /* @__PURE__ */ psH("table", null, /* @__PURE__ */ psH("thead", null, /* @__PURE__ */ psH("tr", null, /* @__PURE__ */ psH("th", null, t.reportsAdmin.title), /* @__PURE__ */ psH("th", null, t.reportsAdmin.day), /* @__PURE__ */ psH("th", null, t.reportsAdmin.time), /* @__PURE__ */ psH("th", null, say("A\xE7", "A\xE7", "Open")))), /* @__PURE__ */ psH("tbody", null, visible.map((row) => /* @__PURE__ */ psH("tr", { key: row.id }, /* @__PURE__ */ psH("th", { scope: "row" }, reportLabel(row)), /* @__PURE__ */ psH("td", null, shortDate(row.businessDate)), /* @__PURE__ */ psH("td", null, new Date(row.createdAt).toLocaleTimeString(void 0, { hour: "2-digit", minute: "2-digit" })), /* @__PURE__ */ psH("td", null, /* @__PURE__ */ psH("button", { type: "button", onClick: () => showRecord(row) }, say("Bax", "G\xF6r\xFCnt\xFCle", "View")))))))) : data && /* @__PURE__ */ psH("p", { className: "ps-reports-empty" }, say("Bu aral\u0131qda saxlanm\u0131\u015F X/Z hesabat\u0131 yoxdur.", "Bu aral\u0131kta kay\u0131tl\u0131 X/Z raporu yok.", "No saved X/Z reports in this range.")), data?.truncated && /* @__PURE__ */ psH("p", { className: "ps-reports-empty" }, say("Son 100 hesabat g\xF6st\u0259rilir. Qalanlar\u0131 g\xF6rm\u0259k \xFC\xE7\xFCn aral\u0131\u011F\u0131 darald\u0131n.", "Son 100 rapor g\xF6steriliyor. Di\u011Ferleri i\xE7in aral\u0131\u011F\u0131 daralt\u0131n.", "Showing the latest 100 reports. Narrow the date range to see older reports."))), /* @__PURE__ */ psH("section", { className: "ps-reports-operations" }, /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("h2", null, say("Kassa g\xFCn\xFC", "Kasa g\xFCn\xFC", "Business day")), /* @__PURE__ */ psH("p", null, businessDate ? shortDate(businessDate) + " \xB7 " + say("A\xE7\u0131qd\u0131r", "A\xE7\u0131k", "Open") : t.reportsAdmin.noBusinessDay)), /* @__PURE__ */ psH("div", null, controls)), /* @__PURE__ */ psH("dialog", { className: "ps-reports-dialog", ref: modal, "aria-labelledby": "ps-report-dialog-title", onCancel: (event) => {
+    event.preventDefault();
+    cancel();
+  } }, preview && /* @__PURE__ */ psH(reactExports.Fragment, null, /* @__PURE__ */ psH("h2", { id: "ps-report-dialog-title" }, say("Hesabatlar\u0131 sil", "Raporlar\u0131 sil", "Delete reports")), /* @__PURE__ */ psH("p", null, shortDate(range.from), " \u2013 ", shortDate(range.through), kind && " \xB7 " + kind.toUpperCase()), /* @__PURE__ */ psH("dl", null, Object.entries(previewLabels).filter(([key]) => preview.deleted?.[key]).map(([key, label]) => /* @__PURE__ */ psH("div", { key }, /* @__PURE__ */ psH("dt", null, label), /* @__PURE__ */ psH("dd", null, preview.deleted[key])))), /* @__PURE__ */ psH("p", null, say("Sat\u0131\u015Flar v\u0259 \xF6d\u0259ni\u015Fl\u0259r saxlan\u0131r. Davam etm\u0259k \xFC\xE7\xFCn S\u0130L yaz\u0131n.", "Sat\u0131\u015Flar ve \xF6demeler saklan\u0131r. Devam etmek i\xE7in S\u0130L yaz\u0131n.", "Sales and payments are kept. Enter S\u0130L to continue.")), /* @__PURE__ */ psH("form", { onSubmit: (event) => {
+    event.preventDefault();
+    if (confirmation === "S\u0130L") void removeReports();
+  } }, /* @__PURE__ */ psH("label", null, say("T\u0259sdiq", "Onay", "Confirmation"), /* @__PURE__ */ psH("input", { autoFocus: true, value: confirmation, onChange: (event) => setConfirmation(event.target.value) })), /* @__PURE__ */ psH("div", { className: "ps-reports-dialog-actions" }, /* @__PURE__ */ psH("button", { type: "button", onClick: cancel, disabled: busy }, t.order.cancel), /* @__PURE__ */ psH("button", { type: "submit", className: "ps-reports-danger", disabled: confirmation !== "S\u0130L" || busy }, say("Hesabatlar\u0131 sil", "Raporlar\u0131 sil", "Delete reports"))))), detail && /* @__PURE__ */ psH(reactExports.Fragment, null, /* @__PURE__ */ psH("h2", { id: "ps-report-dialog-title" }, reportLabel(detail.row)), /* @__PURE__ */ psH("p", null, shortDate(detail.row.businessDate)), /* @__PURE__ */ psH("dl", null, /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("dt", null, t.reportsAdmin.totalSales), /* @__PURE__ */ psH("dd", null, money(detail.report.sales?.grossMinor))), /* @__PURE__ */ psH("div", null, /* @__PURE__ */ psH("dt", null, say("Xalis sat\u0131\u015F", "Net sat\u0131\u015F", "Net sales")), /* @__PURE__ */ psH("dd", null, money(detail.report.sales?.netMinor))), detail.report.sales?.byMethod?.map((row) => /* @__PURE__ */ psH("div", { key: row.method }, /* @__PURE__ */ psH("dt", null, payType(row.method)), /* @__PURE__ */ psH("dd", null, money(row.totalMinor))))), /* @__PURE__ */ psH("button", { type: "button", onClick: cancel }, t.reportsAdmin.closePreview))));
+}
+/* REPORT_WORKSPACE_END */

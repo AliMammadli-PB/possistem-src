@@ -96,25 +96,22 @@ TEST_CASE("maintenance previews cascades and requires selection of restricted de
     REQUIRE(scalar(f, "SELECT COUNT(*) FROM qa_child") == 0);
 }
 
-TEST_CASE("explicit local maintenance can remove selected X reports with their snapshots",
+TEST_CASE("X reports are removed with their snapshots through the report operation",
           "[local-database]") {
     ServiceFixture f;
     pos::handlers::registerSystem(f.contextPtr());
     f.openTill();
     const auto day = pos::services::BusinessDayService(f.ctx()).requireOpenTill();
     const auto first = pos::services::ReportService(f.ctx()).createXReport(day);
-    const auto second = pos::services::ReportService(f.ctx()).createXReport(day);
-    auto selected = selectRows(f, "report_snapshots", first.at("snapshotId").get<std::string>());
-    for (const auto& row : selectRows(f, "x_reports", first.at("snapshotId").get<std::string>())) {
-        selected.push_back(row);
-    }
-    REQUIRE(selected.size() == 2);
-    const auto preview = maintenance(f, "preview", {{"selected", selected}});
-    REQUIRE(maintenance(f, "delete", {{"token", preview.at("token")}, {"confirmation", "SİL"}}).at("removed") == 2);
-    REQUIRE(scalar(f, "SELECT count(*) FROM report_snapshots") == 1);
-    auto untouched = f.db().prepare("SELECT id FROM report_snapshots");
-    REQUIRE(untouched.step());
-    REQUIRE(untouched.columnText(0) == second.at("snapshotId").get<std::string>());
+    pos::services::ReportService(f.ctx()).createXReport(day);
+    const auto selected = selectRows(f, "report_snapshots", first.at("snapshotId").get<std::string>());
+    REQUIRE_THROWS_AS(maintenance(f, "preview", {{"selected", selected}}), pos::PosError);
+    const auto preview = maintenance(f, "previewCurrentX");
+    REQUIRE(preview.at("deleted").at("report_snapshots") == 2);
+    REQUIRE(preview.at("deleted").at("x_reports") == 2);
+    maintenance(f, "delete", {{"token", preview.at("token")}, {"confirmation", "SİL"}});
+    REQUIRE(scalar(f, "SELECT count(*) FROM report_snapshots") == 0);
+    REQUIRE(pos::services::BusinessDayService(f.ctx()).requireOpenTill() == day);
 }
 
 TEST_CASE("a database operator can remove a menu item and a user without disabling the administrator",
@@ -179,16 +176,16 @@ TEST_CASE("assistant report deletion previews the inclusive period and deletes o
     ServiceFixture f;
     pos::handlers::registerSystem(f.contextPtr());
     f.db().exec("INSERT INTO business_days(id,business_date,status,opened_at,created_at,updated_at) VALUES"
-               "('march-first','2026-03-01','closed',1,1,1),"
-               "('march-last','2026-03-30','closed',1,1,1),"
-               "('march-outside','2026-03-31','closed',1,1,1),('april-first','2026-04-01','closed',1,1,1);"
+               "('december-first','2026-12-01','closed',1,1,1),"
+               "('december-30','2026-12-30','closed',1,1,1),"
+               "('december-31','2026-12-31','closed',1,1,1),('january-first','2027-01-01','closed',1,1,1);"
                "INSERT INTO report_snapshots(id,business_day_id,kind,canonical_json,content_sha256,created_at) VALUES"
-               "('inside-x','march-first','x','{}','x',1),"
-               "('inside-z','march-last','z','{}','z',1),"
-               "('outside-x','march-outside','x','{}','outside',1);"
+               "('inside-x','december-first','x','{}','x',1),"
+               "('inside-z','december-30','z','{}','z',1),"
+               "('outside-x','december-31','x','{}','outside',1);"
                "INSERT INTO x_reports(id,business_day_id,snapshot_id,sequence_no,created_at) VALUES"
-               "('x1','march-first','inside-x',1,1),('x2','march-outside','outside-x',1,1);"
-               "INSERT INTO z_reports(id,business_day_id,snapshot_id,created_at) VALUES('z1','march-last','inside-z',1);"
+               "('x1','december-first','inside-x',1,1),('x2','december-31','outside-x',1,1);"
+               "INSERT INTO z_reports(id,business_day_id,snapshot_id,created_at) VALUES('z1','december-30','inside-z',1);"
                "INSERT INTO receipts(id,kind,number,report_snapshot_id,created_at) VALUES"
                "('inside-print','z_report','Z-1','inside-z',1),"
                "('outside-print','x_report','X-2','outside-x',1),"
@@ -197,22 +194,22 @@ TEST_CASE("assistant report deletion previews the inclusive period and deletes o
                "('abcd-1111','inside-print','z_report',1,1),"
                "('customer-job','saved-customer','customer_receipt',1,1);"
                "INSERT INTO receipts(id,kind,number,content_json,created_at) VALUES("
-               "'period-copy','period_report','P-1',json_object('from',unixepoch('2026-03-02','utc')*1000,"
-               "'to',unixepoch('2026-03-05','utc')*1000),1)");
+               "'period-copy','period_report','P-1',json_object('from',unixepoch('2026-12-02','utc')*1000,"
+               "'to',unixepoch('2026-12-05','utc')*1000),1)");
     pos::services::Idempotency commands(f.ctx());
     const auto zPayload = pos::Json::object();
     REQUIRE_FALSE(commands.begin("qa-z-retry", "reports.z", zPayload).has_value());
-    commands.complete("qa-z-retry", {{"zReport", {{"snapshotId", "inside-z"}}}}, "business_day", "march-last");
+    commands.complete("qa-z-retry", {{"zReport", {{"snapshotId", "inside-z"}}}}, "business_day", "december-30");
     const auto spool = std::filesystem::path(f.db().path()).parent_path() / "receipts" / "abcd-1111.txt";
     std::filesystem::create_directories(spool.parent_path());
     std::ofstream(spool) << "Saved printer output";
-    const pos::Json dates{{"from", "2026-03-01"}, {"through", "2026-03-30"}};
-    const auto onlyX = maintenance(f, "previewReports", {{"from", "2026-03-01"}, {"through", "2026-03-30"}, {"kind", "x"}});
+    const pos::Json dates{{"from", "2026-12-01"}, {"through", "2026-12-30"}};
+    const auto onlyX = maintenance(f, "previewReports", {{"from", "2026-12-01"}, {"through", "2026-12-30"}, {"kind", "x"}});
     REQUIRE(onlyX.at("deleted").at("report_snapshots") == 1);
     REQUIRE_FALSE(onlyX.at("deleted").contains("z_reports"));
     REQUIRE_THROWS_AS(maintenance(f, "previewDemoSales"), pos::PosError);
     REQUIRE_THROWS_AS(maintenance(f, "previewReports", dates, true), pos::PosError);
-    REQUIRE_THROWS_AS(maintenance(f, "previewReports", {{"from", "2026-02-30"}, {"through", "2026-03-30"}}), pos::PosError);
+    REQUIRE_THROWS_AS(maintenance(f, "previewReports", {{"from", "2026-02-30"}, {"through", "2026-12-30"}}), pos::PosError);
     const auto preview = maintenance(f, "previewReports", dates);
     REQUIRE(preview.at("deleted").at("report_snapshots") == 2);
     REQUIRE(preview.at("deleted").at("receipts") == 2);
@@ -222,7 +219,7 @@ TEST_CASE("assistant report deletion previews the inclusive period and deletes o
 
     // A new report in the selected interval requires a new preview.
     f.db().exec("INSERT INTO report_snapshots(id,business_day_id,kind,sequence_no,canonical_json,content_sha256,created_at) "
-                "VALUES('new-x','march-first','x',2,'{}','new',2)");
+                "VALUES('new-x','december-first','x',2,'{}','new',2)");
     REQUIRE_THROWS_AS(maintenance(f, "delete", {{"token", preview.at("token")}, {"confirmation", "SİL"}}), pos::PosError);
     REQUIRE(scalar(f, "SELECT count(*) FROM report_snapshots") == 4);
     const auto fresh = maintenance(f, "previewReports", dates);
@@ -241,15 +238,30 @@ TEST_CASE("assistant report deletion previews the inclusive period and deletes o
     REQUIRE(scalar(f, "SELECT count(*) FROM business_days") == 4);
 
     f.db().exec("INSERT INTO report_snapshots(id,business_day_id,kind,canonical_json,content_sha256,created_at) "
-                "VALUES('april-x','april-first','x','{}','april',1);"
+                "VALUES('january-x','january-first','x','{}','april',1);"
                 "INSERT INTO idempotency_keys(key,method,request_hash,status,response_json,entity_type,entity_id,created_at,expires_at)"
                 " VALUES('qa-cache','reports.x','qa-hash','completed',json_object('snapshotId','outside-x'),"
                 "'report_snapshot','outside-x',1,9999999999999);");
-    const auto endOfMonth = maintenance(f, "previewReports", {{"from", "2026-03-01"}, {"through", "2026-03-31"}});
+    pos::ipc::Request history;
+    history.method = "reports.list";
+    history.payload = {{"from", "2026-12-01"}, {"through", "2026-12-31"}};
+    const auto archive = f.server().callHandler(history).at("snapshots");
+    REQUIRE(archive.size() == 1);
+    REQUIRE(archive.at(0).at("businessDate") == "2026-12-31");
+    const auto endOfMonth = maintenance(f, "previewReports", {{"from", "2026-12-01"}, {"through", "2026-12-31"}});
     REQUIRE(endOfMonth.at("deleted").at("report_snapshots") == 1);
     REQUIRE(endOfMonth.at("updated").at("idempotency_keys") == 1);
     maintenance(f, "delete", {{"token", endOfMonth.at("token")}, {"confirmation", "SİL"}});
     REQUIRE(scalar(f, "SELECT count(*) FROM report_snapshots WHERE id='outside-x'") == 0);
-    REQUIRE(scalar(f, "SELECT count(*) FROM report_snapshots WHERE id='april-x'") == 1);
+    REQUIRE(scalar(f, "SELECT count(*) FROM report_snapshots WHERE id='january-x'") == 1);
+    REQUIRE(f.server().callHandler(history).at("snapshots").empty());
     REQUIRE(scalar(f, "SELECT json_extract(response_json,'$.deletedReport') FROM idempotency_keys WHERE key='qa-cache'") == 1);
+    REQUIRE(scalar(f, "SELECT count(*) FROM audit_logs WHERE action='database.localDelete' "
+                      "AND json_extract(data,'$.through')='2026-12-31' "
+                      "AND json_array_length(json_extract(data,'$.snapshotIds'))=1") == 1);
+    REQUIRE_THROWS_AS(maintenance(f, "preview", {{"selected", selectRows(f, "audit_logs")}}), pos::PosError);
+    REQUIRE(scalar(f, "SELECT count(*) FROM audit_logs WHERE action='database.localDelete' "
+                      "AND json_extract(data,'$.backup') LIKE '%-before-report-maintenance-%.db'") >= 1);
+
+
 }

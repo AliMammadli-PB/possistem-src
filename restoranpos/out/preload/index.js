@@ -519,7 +519,7 @@ const api = {
     // Same operation as businessDay.close; the core now registers it for real
     // rather than this being an alias.
     z: (businessDayId, note, options) => call("reports.z", { businessDayId, note }, options),
-    list: (businessDayId) => call("reports.list", { businessDayId }),
+    list: (scope) => call("reports.list", typeof scope === "string" ? { businessDayId: scope } : scope),
     getSnapshot: (snapshotId) => call("reports.getSnapshot", { snapshotId })
   },
   payments: {

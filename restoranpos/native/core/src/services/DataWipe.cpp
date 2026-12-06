@@ -68,12 +68,6 @@ std::string DataWipe::run(db::Database& db) {
     }
     removeWithSidecars(fresh);
 
-    std::error_code ec;
-    for (const auto& entry : fs::directory_iterator(dir, ec)) {
-        if (entry.path() != copy && entry.is_regular_file(ec)) fs::remove(entry.path(), ec);
-    }
-    fs::remove_all(source.parent_path() / "audit-archive", ec);
-
     logger()->warn("all data wiped; previous database kept as {}", copy.filename().string());
     return copy.filename().string();
 }

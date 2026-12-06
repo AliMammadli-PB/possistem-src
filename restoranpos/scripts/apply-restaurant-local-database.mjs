@@ -139,12 +139,13 @@ function PsLocalDatabasePanel() {
       page?.dateFilter ? field("Son tarix", h("input", { className: control, type: "date", value: filters.end, onChange: change("end") })) : null,
       h("div", { className: "self-end" }, h("button", { type: "submit", className: "btn primary", disabled: busy }, "Axtar"))),
     error && !review ? h("p", { role: "alert", className: "text-sm text-danger" }, error) : null,
+    page?.canDelete === false ? h("p", { className: "text-sm text-muted" }, "Bu qeydlər öz bölməsindən idarə olunur.") : null,
     page ? jsxRuntimeExports.jsx(OpsTable, {
       head: ["Seç", "Qeyd", "Məbləğ", "Sətir №", "Tarix"],
       empty: "Bu axtarış üzrə qeyd yoxdur",
       rows: page.rows.map((row) => [
         h("input", { type: "checkbox", checked: isSelected(query.table, row.rowId),
-          disabled: busy || (selected.length >= 200 && !isSelected(query.table, row.rowId)),
+          disabled: busy || page.canDelete === false || (selected.length >= 200 && !isSelected(query.table, row.rowId)),
           "aria-label": "Seç " + psLocalRowLabel(row), onChange: () => choose(row) }),
         h("span", { title: [row.id, row.order_id].filter(Boolean).join(" · ") }, psLocalRowLabel(row), row.status ? " · " + row.status : ""),
         row.total_minor != null || row.amount_minor != null ? formatMoney(Number(row.total_minor ?? row.amount_minor)) : "—",

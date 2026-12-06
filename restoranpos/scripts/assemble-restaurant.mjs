@@ -189,6 +189,8 @@ export const PATCH_ORDER = [
   'apply-restaurant-1045.mjs',
   'apply-restaurant-watchdog.mjs',
   'apply-restaurant-local-database.mjs',
+  'apply-restaurant-report-workspace.mjs',
+  'apply-restaurant-lan-sessions.mjs',
 ];
 
 const STAGE = path.join(ROOT, 'packaged-renderer');
