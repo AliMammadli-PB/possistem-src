@@ -36,6 +36,18 @@ function SupportPage(){
  const [accessError,setAccessError]=reactExports.useState(''),[accessBusy,setAccessBusy]=reactExports.useState(false),[accessUntil,setAccessUntil]=reactExports.useState(0);
  const [reportOffer,setReportOffer]=reactExports.useState(null),[animatedId,setAnimatedId]=reactExports.useState(null);
  const accessOn=accessUntil>Date.now();
+ const offeredRange=reportOffer?.request;
+ reactExports.useEffect(()=>{
+  if(!demoReports||!offeredRange?.from||!offeredRange.through)return;
+  let current=true;
+  void window.pos.businessDay.current().then(result=>{
+   const day=result.success?result.data?.businessDay:null;
+   if(!current||day?.status!=='open'||day.businessDate<offeredRange.from||day.businessDate>offeredRange.through)return;
+   setReportOffer(offer=>offer?.request===offeredRange?{...offer,demoDay:day}:offer);
+  }).catch(()=>{});
+  return()=>{current=false;};
+ },[demoReports,offeredRange]);
+
  const submitAccess=payload=>window.pos.support.assistant(payload);
  const needsAccess=t('Buna icazə yoxdur.','Buna izin yok.','This action is not permitted.');
  const localReply=(input,reply)=>{
@@ -82,15 +94,17 @@ function SupportPage(){
     setReportReview({...dateRange,...result,demoSales:payload.action==='previewDemoSales'});
     editDraft('');
    }else if(previewing&&result.blockers?.length){
-    reportError(t('Bağlı qeydlərə görə silmə dayandırıldı. Ayarlar → Yerli baza bölməsində yoxlayın.','Bağlı kayıtlar nedeniyle silme durduruldu. Ayarlar → Yerel veritabanı bölümünde kontrol edin.','Linked records block deletion. Check Settings → Local database.'));
+    localReply('',t('Bağlı qeydlər silməyə mane olur.','Bağlı kayıtlar silmeyi engelliyor.','Linked records prevent deletion.'));
    }else if(previewing){
-    toast(t('Bu aralıqda saxlanmış hesabat yoxdur. Satış cəmləri satış əməliyyatlarından hesablanır.','Bu aralıkta kayıtlı rapor yok. Satış toplamları işlemlerden hesaplanır.','There are no saved reports in this range. Sales totals are calculated from transactions.'),'warning');
+    localReply('',t('Bu aralıqda saxlanmış hesabat yoxdur. Satış cəmləri satış əməliyyatlarından hesablanır.','Bu aralıkta kayıtlı rapor yok. Satış toplamları işlemlerden hesaplanır.','There are no saved reports in this range. Sales totals are calculated from transactions.'));
    }else{
     const removedDemo=reportReview?.demoSales;
     setReportOutcome(removedDemo?'demoSales':'removed');
     setReportReview(null);
-    if(removedDemo)toast(t('Bugünkü demo satışları və cari X hesabatları silindi. Kassa günü açıqdır.','Bugünkü demo satışları ve X raporları silindi. İş günü açık.','Today’s demo sales and X reports were deleted. The business day is open.'),'success');
-    else toast(t('Hesabatlar yerli bazadan silindi.','Raporlar yerel veritabanından silindi.','Reports were deleted from the local database.'),'success');
+    setReportOffer(!removedDemo&&reportOffer?.demoDay?{demoSales:true,demoDay:reportOffer.demoDay}:null);
+    localReply('',removedDemo
+      ? t('Bugünkü demo satışları və cari X hesabatları silindi. Kassa günü açıqdır.','Bugünkü demo satışları ve X raporları silindi. İş günü açık.','Today’s demo sales and X reports were deleted. The business day is open.')
+      : t('Hesabatlar yerli bazadan silindi. Satış məbləği ödənilmiş qaimələrdən hesablanır.','Raporlar silindi. Satış toplamı ödenmiş fişlerden hesaplanır.','Reports were deleted. Sales totals are calculated from paid orders.'));
     if(result.spoolCleared===false)toast(t('Qalan çap faylını yoxlayın.','Kalan baskı dosyasını kontrol edin.','Check the remaining print file.'),'warning');
    }
   }catch(e){
@@ -128,7 +142,7 @@ function SupportPage(){
   }finally{if(current===epoch.current)setAccessBusy(false);}
  };
  const switchMode=value=>{setReportReview(null);setReportDates(null);setReportOffer(null);setAccessOpen(false);setAccessCode('');chat.current?.setMode(value);setMode(value);setError('');setCopied('');if(value==='agent')void pull();};
- const clearChat=async()=>{const current=epoch.current;try{await chat.current?.clear();if(current===epoch.current)setAskClear(false);}catch(e){if(current===epoch.current)setError(e.message||String(e));}};
+ const clearChat=async()=>{const current=epoch.current;try{await chat.current?.clear();if(current===epoch.current){setAskClear(false);setReportOffer(null);setReportOutcome('');}}catch(e){if(current===epoch.current)setError(e.message||String(e));}};
  reactExports.useEffect(()=>{list.current?.scrollTo({top:list.current.scrollHeight,behavior:'auto'})},[messages,local,mode,busy,error,accessOpen,reportOffer]);
  const send=(input=draft,display=input,fromComposer=false)=>{
   const value=input.trim();if(!value||locked.current||busy||reportLock.current||reportReview||reportDates)return;
@@ -160,13 +174,13 @@ function SupportPage(){
     if(!canDeleteReports||!accessOn){localReply(value,needsAccess);}
     else{
      localReply(value,t('Tarix aralığını yoxlayıb silməyə baxmaq üçün kartı açın.','Tarih aralığını kontrol edip silmeyi önizlemek için kartı açın.','Open the card to review the dates and preview deletion.'));
-     setReportOffer({request});
+     setReportOutcome('');setReportOffer({request});
     }
     return;
    }
   }
   if(loading||!chat.current)return;
-  setReportOutcome('');setReportNotice('');setReportOffer(null);
+  setReportNotice('');
   if(mode==='assistant'&&!/^(live agent|operator|canli destek|emekdas)$/i.test(PsStockAssistant.normalize(value))){void chat.current.send(value,display);return;}
   locked.current=true;setBusy(true);setError('');const current=epoch.current;
   void(async()=>{try{const transcript=mode==='assistant'?local.slice(-12).map(m=>(m.author==='me'?'Müştəri: ':'Köməkçi: ')+m.body).join('\n'):'';
@@ -222,15 +236,6 @@ function SupportPage(){
 {askClear&&<div className="ps-support-delete-confirm" role="alertdialog" aria-label={t('Söhbəti sil','Sohbeti sil','Delete conversation')}><p>{t('Bu kompüterdə saxlanan köməkçi söhbəti silinsin?','Bu bilgisayardaki yardımcı sohbeti silinsin mi?','Delete the assistant conversation saved on this computer?')}</p><button type="button" disabled={busy} onClick={()=>void clearChat()}>{t('Sil','Sil','Delete')}</button><button type="button" disabled={busy} onClick={()=>setAskClear(false)}>{t('Ləğv et','İptal','Cancel')}</button></div>}
  <div className="ps-support-messages" ref={list} role="log" aria-live="polite" aria-busy={busy}>{loading&&<p role="status">{t('Söhbət açılır…','Sohbet açılıyor…','Loading conversation…')}</p>}{!loading&&!rows.length&&<div className="ps-support-welcome"><p>{mode==='assistant'?t('Salam! Sizə necə kömək edə bilərəm?','Merhaba! Nasıl yardımcı olabilirim?','Hello! How can I help?'):t('Dəstək əməkdaşına mesajınızı yazın.','Destek temsilcisine mesajınızı yazın.','Write your message to the support team.')}</p>{mode==='assistant'&&<div className="ps-support-chat-choices">{['Anbarımda nə var?','Bugünkü satış','Kassada nə qədər pul var?'].map(value=><button key={value} disabled={busy||offline} onClick={()=>send(value)}>{value}</button>)}</div>}</div>}
  {rows.map((m,i)=><article key={m.id||i} className={(m.author==='me'||m.authorKind==='customer')?'is-me':'is-helper'}><small>{m.author==='me'||m.authorKind==='customer'?t('Siz','Siz','You'):m.authorKind==='admin'?t('Dəstək əməkdaşı','Destek temsilcisi','Support agent'):t('Köməkçi','Yardımcı','Assistant')}{m.ai&&<span className="ps-support-ai" title={t('Bu sualı süni intellekt (Groq) oxudu','Bu soruyu yapay zekâ (Groq) okudu','This question was read by AI (Groq)')}>AI</span>}</small>{mode==='assistant'&&m.author==='helper'?<PsAssistantReplyBody body={m.body} animate={animatedId===m.id} onProgress={followReply}/>:<p>{m.body}</p>}{m.files?.length>0&&<div className="ps-chat-files">{m.files.map(f=><div key={f.path} className="ps-chat-file"><svg className="ps-chat-file-icon" viewBox="0 0 32 40" aria-hidden="true"><path d="M4 1.5h16l8.5 8.5v26.5a2 2 0 0 1-2 2h-22.5a2 2 0 0 1-2-2v-33a2 2 0 0 1 2-2z" fill="#fff" stroke="#c8362e" strokeWidth="1.5"/><path d="M20 1.5v8.5h8.5" fill="none" stroke="#c8362e" strokeWidth="1.5"/><rect x="2" y="22" width="22" height="10" rx="2" fill="#c8362e"/><text x="13" y="29.6" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#fff" fontFamily="Arial,sans-serif">PDF</text></svg><span className="ps-chat-file-meta"><strong title={f.name}>{f.name}</strong><small>{f.bytes>=1048576?(f.bytes/1048576).toFixed(1)+' MB':Math.max(1,Math.round((f.bytes||0)/1024))+' KB'} · {t('Sənədlər → Possistem → Köməkçi','Belgeler → Possistem → Köməkçi','Documents → Possistem → Köməkçi')}</small></span><span className="ps-chat-file-actions"><button type="button" className="is-primary" onClick={()=>void openFile(f,'open')}>{t('Aç','Aç','Open')}</button><button type="button" onClick={()=>void openFile(f,'folder')}>{t('Qovluqda göstər','Klasörde göster','Show in folder')}</button><button type="button" onClick={()=>void openFile(f,'saveAs')}>{t('Başqa yerə saxla','Başka yere kaydet','Save a copy')}</button></span></div>)}</div>}{m.cards?.length>0&&<div className="ps-chat-cards">{m.cards.map(card=><button key={card.value+card.title} type="button" className={'ps-chat-card'+(card.tone?' is-'+card.tone:'')} disabled={!card.value.startsWith('nav:')&&(busy||offline)} onClick={()=>card.value.startsWith('nav:')?void(window.location.hash='#'+card.value.slice(4)):send(card.value,card.title)}><strong>{card.title}</strong>{card.meta&&<small>{card.meta}</small>}</button>)}</div>}{m.meta?.attachment&&<p>{t('Əlavə fayl','Ek dosya','Attachment')}: {m.meta.attachment.fileName}</p>}{m.createdAt&&<time dateTime={m.createdAt}>{new Date(m.createdAt).toLocaleString(lang==='en'?'en-GB':lang==='tr'?'tr-TR':'az-AZ')}</time>}{mode==='assistant'&&m.choices?.length>0&&<div className="ps-support-chat-choices">{m.choices.map(choice=><button key={choice.value} type="button" disabled={busy||offline||!choicesActive||i!==local.length-1} onClick={()=>choice.value.startsWith('nav:')?void(window.location.hash='#'+choice.value.slice(4)):send(choice.value,choice.label)}>{choice.label}</button>)}</div>}{mode==='assistant'&&m.author==='helper'&&m.id&&<button type="button" className="ps-support-report" disabled={busy||offline||reported.includes(m.id)} aria-label={t('Bu cavabı səhv kimi bildir','Bu yanıtı hatalı olarak bildir','Report this answer as wrong')} onClick={()=>void chat.current?.report(m.id)}>{reported.includes(m.id)?t('Bildirildi ✓','Bildirildi ✓','Reported ✓'):t('👎 Səhv cavab','👎 Hatalı yanıt','👎 Wrong answer')}</button>}<button type="button" className="ps-support-copy-message" aria-label={t('Mesajı kopyala','Mesajı kopyala','Copy message')} disabled={copying} onClick={()=>copy(PsStockAssistant.chatTranscript([m],lang,false),'message:'+i)}>{copied==='message:'+i?t('Kopyalandı','Kopyalandı','Copied'):t('Kopyala','Kopyala','Copy')}</button></article>)}
- {mode==='assistant'&&reportOffer&&accessOn&&<aside className="ps-support-access-card">
-  <p>{reportOffer.demoSales?t('Yalnız bu demo sessiyasının satışları','Yalnız bu demo oturumunun satışları','Sales in this demo session'):t('Hesabat sənədləri və bağlı çap qeydləri','Raporlar ve bağlı baskı kayıtları','Saved reports and linked printing records')}</p>
-  <button type="button" disabled={reportBusy} onClick={()=>{
-   const {request,demoSales}=reportOffer;setReportOffer(null);
-   if(demoSales)void localReportAction({action:'previewDemoSales'});
-   else if(request.current)void localReportAction({action:'previewCurrentX'},request);
-   else setReportDates({from:request.from||'',through:request.through||'',kind:request.kind});
-  }}>{reportOffer.demoSales?t('Demo satışlarına bax','Demo satışlarını incele','Review demo sales'):t('Tarix aralığını aç','Tarih aralığını aç','Open date range')}</button>
- </aside>}
  {mode==='assistant'&&!demoReports&&accessOpen&&<aside className="ps-support-access-card">
   <h2>{t('Xüsusi giriş','Özel erişim','Special access')}</h2>
   {accessOn?<p>{t('Bu sessiyada icazə aktivdir.','Bu oturumda yetki etkin.','Access is active for this session.')}</p>:<form autoComplete="off" onSubmit={confirmAccess}>
@@ -242,5 +247,18 @@ function SupportPage(){
  </aside>}
  {busy&&<div role="status" className="ps-support-thinking" aria-label={t('Düşünürəm, cavab hazırlanır','Düşünüyorum, yanıt hazırlanıyor','Thinking, preparing a response')}><span className="ps-support-thinking-dots" aria-hidden="true"><i/><i/><i/></span><span>{mode==='assistant'?t('Düşünürəm…','Düşünüyorum…','Thinking…'):t('Göndərilir…','Gönderiliyor…','Sending…')}</span></div>}
  </div><span role="status" className="ps-support-copy-status">{copied?t('Kopyalandı','Kopyalandı','Copied'):''}</span>{error&&<div role="alert" className="ps-support-error">{error}<button type="button" disabled={busy} onClick={()=>{editDraft(failedInput);setError('');composer.current?.focus()}}>{t('Yenidən yoxla','Yeniden dene','Try again')}</button></div>}
+ {mode==='assistant'&&reportOffer&&accessOn&&<aside className="ps-support-access-card ps-support-report-offer" aria-label={t('Silmə sorğusu','Silme isteği','Deletion request')}>
+  {!reportOffer.demoSales&&<button type="button" disabled={busy||reportBusy||!!reportReview||!!reportDates} onClick={()=>{
+   const {request}=reportOffer;
+   if(request.current)void localReportAction({action:'previewCurrentX'},request);
+   else setReportDates({from:request.from||'',through:request.through||'',kind:request.kind});
+  }}>{t('Tarix aralığını aç','Tarih aralığını aç','Open date range')}</button>}
+  {(reportOffer.demoSales||reportOffer.demoDay)&&<button type="button" disabled={busy||reportBusy||!!reportReview||!!reportDates}
+   onClick={()=>void localReportAction({action:'previewDemoSales',...(reportOffer.demoDay?{expectedBusinessDay:reportOffer.demoDay.id}:{})})}>
+   {t('Demo satışlarına bax','Demo satışlarını incele','Review demo sales')}
+  </button>}
+  <p>{reportOffer.demoSales?t('Bu demo sessiyasının ödənilmiş satışları','Bu demo oturumunun ödenmiş satışları','Paid sales in this demo session')
+    :t('Tarix üzrə silmə saxlanmış hesabatlara aiddir.','Tarih aralığı kayıtlı raporları kapsar.','Date range deletion applies to saved reports.')}</p>
+ </aside>}
  <form onSubmit={e=>{e.preventDefault();send(draft,draft,true)}}><textarea ref={composer} aria-label={t('Mesaj','Mesaj','Message')} rows="2" maxLength="4000" value={draft} disabled={busy||reportBusy||!!reportReview||!!reportDates||(!canDeleteReports&&(loading||offline||!chat.current))} onChange={e=>editDraft(e.target.value)} placeholder={t('Mesajınızı yazın…','Mesajınızı yazın…','Write a message…')} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send(draft,draft,true)}}}/><button type="submit" disabled={busy||reportBusy||!!reportReview||!!reportDates||(!canDeleteReports&&(loading||offline||!chat.current))||!draft.trim()}>{busy?'…':t('Göndər','Gönder','Send')}</button></form></section>;
 }

@@ -25,7 +25,8 @@ export async function openLocalConversation(options){
   replyLocal(input,body){
    if(!valid()||state.busy)return;
    clearTimeout(timer);update({draft:'',error:'',failedInput:'',choicesActive:false});
-   append('me',input);append('helper',body);
+   if(input)append('me',input);
+   append('helper',body);
    persist(false).catch(e=>update({error:e.message}));
   },
   async send(input,display=input){const value=input.trim();if(!value||state.busy)return;if(!valid()){update({error:'Hesab dəyişib.'});return;}if(globalThis.navigator?.onLine===false){update({error:'İnternet yoxdur. Köməkçi yalnız internet olanda işləyir. Mesaj göndərilmədi.',failedInput:value});return;}clearTimeout(timer);update({busy:true,error:'',draft:'',failedInput:'',choicesActive:false});append('me',display);

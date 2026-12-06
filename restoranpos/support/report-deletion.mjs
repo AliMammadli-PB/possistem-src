@@ -50,6 +50,11 @@ export function parseReportDeletion(input, now = new Date()) {
   const month = matchedMonths.length === 1 ? matchedMonths[0] : null;
   const range = text.match(days);
   if (!month || !range) {
+    if (!matchedMonths.length && !/\d/.test(text) && /\b(?:bu\s*gun(?:ku|ki|un)?|today)\b/.test(text)) {
+      const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+        .map(part => String(part).padStart(2, '0')).join('-');
+      return pack(reportDateRange(date, date));
+    }
     if (type === 'x' && !/\d/.test(text) && matchedMonths.length === 0) return {current:true,kind:'x'};
     return pack(null);
   }

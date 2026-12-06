@@ -42,3 +42,13 @@ test('keeps X and Z separate and handles a follow-up about the last X report', a
   assert.equal(isReportStatusQuestion('silindi?', '', 'removed'),true);
   assert.equal(isReportStatusQuestion('silinmiş sifarişlərin sayı', 'X hesabatı №1'),false);
 });
+
+test('prefills the single calendar day for colloquial requests to delete today’s reports', () => {
+  const today = {from:'2026-12-07', through:'2026-12-07'};
+  const now = new Date(2026, 11, 7, 1, 54);
+  for (const text of ['bu gunki hesabati sil','bugünkü hesabatı sil','bu günün hesabatını sil']) {
+    assert.deepEqual(parseReportDeletion(text, now), today);
+  }
+  assert.deepEqual(parseReportDeletion('bugünkü Z hesabatını sil', now), {...today, kind:'z'});
+  assert.deepEqual(parseReportDeletion('bu günün X hesabatını sil', now), {...today, kind:'x'});
+});

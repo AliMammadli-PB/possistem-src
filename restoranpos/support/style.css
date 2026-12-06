@@ -13,3 +13,6 @@
 .ps-support-access-card :focus-visible { outline: 2px solid #2455a3; outline-offset: 2px; }
 .ps-support-caret { display: inline-block; vertical-align: -.1em; height: 1em; width: 2px; margin-inline-start: 3px; background: currentColor; }
 @media (prefers-reduced-motion: reduce) { .ps-support-caret { display: none; } }
+
+.ps-support-report-offer { flex: 0 0 auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0; }
+.ps-support-report-offer p { margin: 0; font-size: .875rem; }

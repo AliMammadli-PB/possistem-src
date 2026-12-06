@@ -138,6 +138,12 @@ async function invoke({ method, payload, options }) {
         if (body.action === 'access:check') return ok({ active: true });
         const action = body.request?.action;
         if (!['previewReports', 'previewCurrentX', 'previewDemoSales', 'delete'].includes(action)) return NOT_IN_DEMO();
+        if (action === 'previewDemoSales' && body.request.expectedBusinessDay) {
+          const day = coreCall('businessDay.current').data?.businessDay;
+          if (day?.id !== body.request.expectedBusinessDay || day.status !== 'open') {
+            return fail('E_CONFLICT', 'Kassa günü dəyişib. Silmə sorğusunu yenidən göndərin.');
+          }
+        }
         return coreCall('database.localMaintenance', body.request);
       }
       return assistant(body);
