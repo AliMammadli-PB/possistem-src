@@ -26,8 +26,11 @@ std::shared_ptr<spdlog::logger> logger() {
 
 using services::PaymentStatus;
 
+// RRN is optional: the till asks for it only when the SUNMI e-kassa needs it for
+// the fiscal receipt. When given it must be a real 12-digit bank reference.
 std::string bankReceipt(const Json& payload) {
     const auto rrn = getOr<std::string>(payload, "rrn", "");
+    if (rrn.empty()) return rrn;
     require(rrn.size() == 12 && std::all_of(rrn.begin(), rrn.end(), [](unsigned char c) {
         return c >= '0' && c <= '9';
     }), "Bank terminalında təsdiqlənmiş əməliyyatın 12 rəqəmli RRN nömrəsini Restoran POS kassasında yazın");
@@ -35,6 +38,7 @@ std::string bankReceipt(const Json& payload) {
 }
 
 void linkBankReceipt(Context& ctx, const std::string& paymentId, const std::string& rrn) {
+    if (rrn.empty()) return;
     auto duplicate = ctx.db().prepare("SELECT 1 FROM payments WHERE bank_rrn=:rrn AND id<>:id");
     duplicate.bind(":rrn", rrn).bind(":id", paymentId);
     require(!duplicate.step(), "Bu bank RRN nömrəsi artıq istifadə edilib");

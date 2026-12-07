@@ -31,7 +31,7 @@ async function call(method, payload, options) {
     const externalCard = method === 'payments.createCard' ||
       (method === 'payments.createMixed' && payload?.tenders?.some(tender => tender.method === 'card')) ||
       (method === 'payments.reconcile' && payload?.resolution === 'approved');
-    if (externalCard) payload = await _sunmiPreparePayment(payload || {}, false, false, true);
+    if (externalCard) payload = await _sunmiPreparePayment(payload || {});
     if(method==='payments.refund')payload=await _sunmiPrepareRefund(payload||{});
     const result = await electron.ipcRenderer.invoke(IPC.invoke, { method, payload, options });
     if (result && result.success === false && result.error && result.error.code === "E_FORBIDDEN") {
@@ -576,7 +576,7 @@ async function _sunmiPreparePayment(payload,market=false,refund=false,required=f
 async function _sunmiPrepareRefund(payload,market=false){
  const cfg=await electron.ipcRenderer.invoke('possistem:sunmi',{action:'get'});if(market&&(!cfg?.ok||!cfg.data?.config?.enabled))return payload;
  const original=await electron.ipcRenderer.invoke(market?'market:invoke':'pos:invoke',{method:market?'sale.receipt':'payments.get',payload:market?{saleId:payload.saleId}:{paymentId:payload.paymentId}});
- if(original?.success&&(market?original.data?.cardMinor>0:original.data?.method==='card'))return _sunmiPreparePayment(payload,market,true,!market);
+ if(original?.success&&(market?original.data?.cardMinor>0:original.data?.method==='card'))return _sunmiPreparePayment(payload,market,true);
  return payload;
 }
 

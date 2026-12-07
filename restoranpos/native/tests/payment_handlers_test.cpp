@@ -78,11 +78,31 @@ private:
     ServiceFixture fixture_;
 };
 
-TEST_CASE("a live card payment requires a bank receipt and binds it to the payment", "[payments][1045]") {
+TEST_CASE("a live card payment goes through without an RRN", "[payments][rrn-optional]") {
+    PaymentFixture f(false);
+    const auto plain = f.call("payments.createCard",
+        {{"orderId", f.makeOrder(900, "NO-RRN")}, {"amountMinor", 900}}, "no-rrn-card");
+    CHECK(plain.at("payment").at("status") == "approved");
+    auto none = f.fixture().db().prepare("SELECT bank_rrn IS NULL FROM payments WHERE id=:id");
+    none.bind(":id", plain.at("payment").at("id").get<std::string>());
+    REQUIRE(none.step());
+    CHECK(none.columnInt(0) == 1);
+    // A second RRN-less card payment must not trip the duplicate-RRN guard.
+    CHECK(f.call("payments.createCard", {{"orderId", f.makeOrder(500, "NO-RRN-2")}, {"amountMinor", 500}},
+                 "no-rrn-card-2").at("payment").at("status") == "approved");
+    const auto mixed = f.call("payments.createMixed", {{"orderId", f.makeOrder(1000, "NO-RRN-MIX")},
+        {"tenders", pos::Json::array({{{"method", "cash"}, {"amountMinor", 400}, {"tenderedMinor", 400}},
+                                      {{"method", "card"}, {"amountMinor", 600}}})}}, "no-rrn-mixed");
+    CHECK(mixed.at("payment").at("status") == "approved");
+    // A typed RRN is still validated.
+    REQUIRE_THROWS_AS(f.call("payments.createCard",
+        {{"orderId", f.makeOrder(900, "BAD-RRN")}, {"amountMinor", 900}, {"rrn", "12345"}}), pos::PosError);
+}
+
+TEST_CASE("a live card payment binds a typed bank receipt to the payment", "[payments][1045]") {
     PaymentFixture f(false);
     const auto order = f.makeOrder(900, "LIVE-1");
     const pos::Json base{{"orderId", order}, {"amountMinor", 900}};
-    REQUIRE_THROWS_AS(f.call("payments.createCard", base), pos::PosError);
     const auto rrn = "123456780045";
     auto confirmed = base;
     confirmed["rrn"] = rrn;
@@ -114,14 +134,13 @@ TEST_CASE("a live card payment requires a bank receipt and binds it to the payme
     }
 }
 
-TEST_CASE("a mixed live payment needs bank proof and can replay a previously completed request", "[payments][1045]") {
+TEST_CASE("a mixed live payment stores bank proof and can replay a previously completed request", "[payments][1045]") {
     PaymentFixture f(false);
     const auto order = f.makeOrder(1000, "MIX-1");
     pos::Json body{{"orderId", order}, {"tenders", pos::Json::array({
         {{"method", "cash"}, {"amountMinor", 400}, {"tenderedMinor", 400}},
         {{"method", "card"}, {"amountMinor", 600}},
     })}};
-    REQUIRE_THROWS_AS(f.call("payments.createMixed", body), pos::PosError);
     {
         auto& ctx = f.fixture().ctx();
         pos::db::Transaction txn(ctx.db());
