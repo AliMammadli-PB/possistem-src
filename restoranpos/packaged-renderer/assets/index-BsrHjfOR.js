@@ -895,10 +895,6 @@ var PsStockAssistant = (() => {
 
 /* SUPPORT_KNOWLEDGE_END */
 
-
-
-
-
 /* MANAGEMENT_UNIFIED_V1 */
 function PsSizeVariants({rows,onChange,price,disabled,unit='sm',onUnit}) {
  const h=psH,{lang}=useI18n(),L=(a,t,e)=>psBizText(lang,a,t,e);
@@ -16738,7 +16734,7 @@ function _psNavTabMatches(to, location) {
   const wanted = new URLSearchParams(to.slice(q)).get("tab");
   return wanted === new URLSearchParams(location.search || "").get("tab");
 }
-const _PS_BUILD = "1.10.53 · 8ee46e3";
+const _PS_BUILD = "1.10.54 · 8032b2f";
 function RefundByCodePage() {
   const [code, setCode] = reactExports.useState("");
   const [found, setFound] = reactExports.useState(null);
@@ -33476,22 +33472,6 @@ function PsDeliveryTable({ head, rows, empty }) {
 }
 
 /* MANAGEMENT_COMPONENTS_END */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* SUPPORT_COMPONENTS_START */
 function PsAssistantReplyBody({ body, animate, onProgress, showFullLabel }) {

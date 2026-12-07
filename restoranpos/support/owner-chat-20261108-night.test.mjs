@@ -8,7 +8,7 @@ test('"doneri 24 et menfide olmasin" plans stock 24, not the negative list',asyn
  const r=await c.send('doneri 24 et menfide olmasin');assert.match(r.body,/-16 ədəd → 24 ədəd/);assert.doesNotMatch(r.body,/Yalnız mənfi/);
  await c.send('Faktiki sayım');await c.send('Təsdiq et');assert.equal(c.state.levels['i-dn'],24000);});
 test('"nələr edə bilirsən" and "imkanları de" describe this assistant, never the Market knowledge-base text',async()=>{const c=chat({help:unknown});
- for(const q of ['neler ede bilirsen','imkanlari de']){const r=await c.send(q);assert.match(r.body,/Restoranınızda bunları edə bilərəm/);assert.match(r.body,/panda zalına 5 masa əlavə et/);assert.doesNotMatch(r.body,/Market|şifrə ilə/);}});
+ for(const q of ['neler ede bilirsen','imkanlari de']){const r=await c.send(q);assert.match(r.body,/Bu sessiyada aşağıdakılara/);assert.match(r.body,/panda zalına 5 masa əlavə et/);assert.doesNotMatch(r.body,/Market|şifrə ilə/);}});
 test('a Z report Groq files as unsupported goes into the real Z flow',async()=>{const c=chat({help:unknown,understand:async()=>({kind:'commands',commands:[],unsupported:['Z hesabatı çıxar'],reply:''})});
  assert.match((await c.send('gunun sonunu cixar z ile')).body,/Günü hələ bağlamaq olmur|günü bağla/);assert.equal(c.state.z,undefined);});
 test('a new question while a stock plan waits for confirmation is still read by Groq',async()=>{const seen=[];

@@ -34,7 +34,7 @@ test('the pasted chat: "salam kalkulasiyada neler var ve qaimeleri mene goster" 
  const understand=ai({'salam kalkulasiyada neler var ve qaimeleri mene goster':{kind:'commands',commands:['kalkulyasiyaları göstər'],unsupported:['qaimələri göstər'],understood:'',reply:''}});
  const c=chat({help:unknown,understand});c.state.recipes['m-dn']=[{ingredientId:'i-un',qtyMilli:150}];
  const r=await c.send('salam kalkulasiyada neler var ve qaimeleri mene goster');assert.doesNotMatch(r.body,/“salam” adlı yemək/);
- assert.match(r.body,/Kalkulyasiyalar · 3 yeməkdən 1-nin kalkulyasiyası var/);assert.match(r.body,/• doner: 1 tərkib · maya 0,18 ₼/);assert.match(r.body,/Kalkulyasiyası olmayanlar: acili doner, lahmacun/);
+ assert.match(r.body,/Kalkulyasiyalar · Yoxlanılan 3 məhsuldan 1-də kalkulyasiya var/);assert.match(r.body,/• doner: 1 tərkib · maya 0,18 ₼/);assert.match(r.body,/Kalkulyasiyası olmayanlar: acili doner, lahmacun/);
  assert.match(r.body,/Alış qaimələri · cəmi 2/);assert.doesNotMatch(r.body,/edə bilmir/);assert.equal(understand.seen.length,1);});
 test('without the AI, a greeting is still never taken as a dish name',async()=>{const c=chat({help:unknown});
  const r=await c.send('salam kalkulasiyada neler var');assert.doesNotMatch(r.body,/“salam”/);assert.match(r.body,/Kalkulyasiyalar ·/);});

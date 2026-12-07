@@ -74,6 +74,7 @@ export function restaurantDialogue(text, { language, available, intent, history 
     const features = [
       ['sales', t('Satış: bugünkü, dünənki və aylıq satış, ödənişlər və qaytarmalar.', 'Satışlar, ödemeler ve iadeler.', 'Sales, payments and refunds by period.')],
       ['tables', t('Masalar: açıq hesabların məbləği və masadakı məhsullar.', 'Masalar: açık hesaplar ve ürünler.', 'Tables: open bills and their items.')],
+      ['tableCreateMany', t('Masa əlavə etmək: məsələn, “panda zalına 5 masa əlavə et”.', 'Masa eklemek: örneğin “Panda salonuna 5 masa ekle”.', 'Add tables: for example, “add 5 tables to the Panda room”.')],
       ['overview', t('Anbar: qalıq, bitmiş və mənfi qalıqdakı mallar.', 'Depo: stok, tükenen ve negatif ürünler.', 'Inventory: current, out-of-stock and negative quantities.')],
       ['setupRecipe', t('Kalkulyasiya: məhsulun tərkibinə və maya dəyərinə baxmaq.', 'Reçete: malzeme ve maliyet bilgisi.', 'Recipes: ingredients and costs.')],
       ['reportX', t('X hesabatı: iş günü açıq qalmaqla cari hesabatı hazırlamaq.', 'X raporu: iş gününü kapatmadan rapor almak.', 'X report: create a report while the business day stays open.')],

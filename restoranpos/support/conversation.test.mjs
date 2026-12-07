@@ -73,6 +73,6 @@ test('overview asks warehouse, errors are not zero and new question cancels pend
 test('sales and cash summaries use exact read-only values and recheck access',async()=>{
  const f=fixture();f.api.reports={period:async({from,to})=>{assert.ok(to>=from);return{success:true,data:{sales:{grossMinor:4500,refundMinor:1000,netMinor:3500}}}}};
  f.api.cashAccounts={list:async()=>({success:true,data:{accounts:[{name:'Kassa',balanceMinor:12500}]}})};
- const a=await f.chat.send('bugünkü satış');assert.match(a.body,/35[.,]00/);assert.match(a.body,/mənfəət deyil/);
+ const a=await f.chat.send('bugünkü satış');assert.match(a.body,/35[.,]00/);assert.match(a.body,/Mənfəət hesablananda xərclər ayrıca nəzərə alınır/);
  assert.match((await f.chat.send('kassada nə qədər pul var')).body,/125[.,]00/);assert.equal(f.writes.length,0);
 });
