@@ -55,11 +55,11 @@ export async function advance(document,event,{revision,entries=[],help,understan
  // The query for a data question is written once per turn as well, with today's Baku date for "bu gün / keçən həftə".
  // Each data question in a turn ("SUAL: …" parts included) is written once and kept, so replays ask Groq nothing new.
  const askSql=async(question=turn.text)=>{turn.sqls=turn.sqls||{};if(!(question in turn.sqls)){let out=null;try{out=writeSql?await writeSql(question):null;}catch{out=null;}turn.sqls[question]=out;}return turn.sqls[question];};
- const chat=createConversation({tools:proxy,language:doc.language,makeKey:()=>key(turn.id,1000+keys++),help:()=>turn.help,understand:understand?read:null,askSql:writeSql?askSql:null,profile:doc.profile||null});chat.restore(doc.state?clone(doc.state):null);
+ const chat=createConversation({tools:proxy,language:doc.language,makeKey:()=>key(turn.id,1000+keys++),help:()=>turn.help,understand:understand?read:null,askSql:writeSql?askSql:null,profile:doc.profile||null,surface:doc.surface,available:name=>doc.tools.includes(name)});chat.restore(doc.state?clone(doc.state):null);
  let answer;
  try{answer=turn.recheck?await chat.recheck():await chat.send(turn.text,doc.history);}catch(e){if(!e.pendingTool)throw e;return{document:doc,result:{protocol:1,requestId:turn.id,revision:doc.revision,task:e.pendingTool}};}
  // Published training is authoritative for informational replies, never for a write flow.
- const trained=trainingReply(entries,turn.text,doc.language,doc.surface);if(trained&&!chat.approval()&&!doc.state?.pending&&!doc.state?.setup?.flow)answer={body:trained.body,choices:[],reply:trained};
+ const trained=trainingReply(entries,turn.text,doc.language,doc.surface);if(trained&&!answer.reply?.id?.startsWith('dialogue:')&&!chat.approval()&&!doc.state?.pending&&!doc.state?.setup?.flow)answer={body:trained.body,choices:[],reply:trained};
  doc.state=chat.snapshot();doc.approvalFormat=1;const result={protocol:1,requestId:turn.id,revision:doc.revision,reply:answer,approval:canonical(chat.approval())};
  doc.history.push({author:'me',body:turn.text},{author:'helper',body:answer.body});doc.last={requestId:turn.id,result};doc.receipts=doc.receipts||{};doc.receipts[turn.id]=result;doc.turn=null;
  return{document:doc,result};

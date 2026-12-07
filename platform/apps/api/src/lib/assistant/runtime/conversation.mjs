@@ -1,4 +1,5 @@
 import {createPrinterConversation} from './printer-conversation.mjs';
+import {restaurantDialogue} from './restaurant-dialogue.mjs';
 import {createTableConversation} from './table-conversation.mjs';
 import {createSetupConversation} from './setup-conversation.mjs';
 import {createStockOps} from './stock-ops.mjs';
@@ -7,7 +8,7 @@ import {screensFor,SCREENS} from './app-map.mjs';
 import {interpret,normalize,nameVariants,rankProducts,parseDecimal,parseQuantity,quantityInStockUnit,compactHelp,suggestCorrection,splitRequests,findByName} from './stock-assistant.mjs';
 
 // Conversation owns the pending operation. The UI only renders messages and choices.
-export function createConversation({tools,help,understand=null,askSql=null,profile=null,language='az',makeKey=()=>crypto.randomUUID()}){
+export function createConversation({tools,help,understand=null,askSql=null,profile=null,language='az',surface=null,available=name=>typeof tools[name]==='function',makeKey=()=>crypto.randomUUID()}){
  const printerOps=createPrinterConversation({tools,makeKey});
  const tableOps=createTableConversation({tools,language,makeKey});
  const setup=createSetupConversation({tools,language,makeKey});
@@ -148,7 +149,7 @@ ${products.length?lines.join('\n'):negativeOnly?t('Mənfi qalıqda mal yoxdur.',
     rows.push({dish,has,count:r.lines.length+r.components.length,cost:known&&cost?cost:null});}
    const done=rows.filter(r=>r.has),missing=rows.filter(r=>!r.has);
    if(!menu.products.length)return result(t('Menyuda hələ yemək yoxdur, ona görə kalkulyasiya da yoxdur.','Menüde ürün yok.','There are no dishes yet.'));
-   return result(t(`Kalkulyasiyalar · ${menu.products.length} yeməkdən ${done.length}-nin kalkulyasiyası var${menu.products.length>shown.length?` (ilk ${shown.length} yeməyə baxdım)`:''}.`,`Reçeteler: ${done.length} / ${menu.products.length}.`,`Recipes: ${done.length} of ${menu.products.length}.`)
+   return result(t(`Kalkulyasiyalar · Yoxlanılan ${shown.length} məhsuldan ${done.length}-də kalkulyasiya var.${menu.products.length>shown.length?` Menyuda cəmi ${menu.products.length} məhsul var.`:''}`,`Kontrol edilen ${shown.length} üründen ${done.length} tanesinin reçetesi var.`,`Recipes found for ${done.length} of the ${shown.length} dishes checked.`)
     +(done.length?'\n\n'+done.map(r=>`• ${r.dish.name}: ${r.count} tərkib${r.cost?` · maya ${fmt(r.cost,100)} ₼`:''}`).join('\n'):'')
     +(missing.length?'\n\n'+t(`Kalkulyasiyası olmayanlar: ${missing.map(r=>r.dish.name).join(', ')}. Bunlar satılanda anbardan tərkib silinmir.`,`Reçetesi olmayanlar: ${missing.map(r=>r.dish.name).join(', ')}.`,`Without a recipe: ${missing.map(r=>r.dish.name).join(', ')}.`):''),
     [...done.slice(0,4).map(r=>choice(r.dish.name,`${r.dish.name} kalkulyasiyasını göstər`)),...missing.slice(0,3).map(r=>choice(t(`${r.dish.name}: yarat`,`${r.dish.name}: oluştur`,`${r.dish.name}: create`),`${r.dish.name} kalkulyasiya yarat`))]);
@@ -186,6 +187,14 @@ ${products.length?lines.join('\n'):negativeOnly?t('Mənfi qalıqda mal yoxdur.',
   const typed=!choices.some(c=>c.value===String(input).trim())&&choices.find(c=>c.value!==c.label&&normalize(c.label)&&normalize(c.label)===normalize(input));
   if(typed)return respond(typed.value,history,valid,inner);
   const raw=String(input).trim(),text=normalize(raw),plan=interpret(raw),picked=choices.find(c=>c.value===raw);
+  if(surface==='restaurant'){
+   const aligned=restaurantDialogue(text,{language,available,intent:plan.intent,history});
+   if(aligned?.command&&normalize(aligned.command)!==text)return respond(aligned.command,history,valid,true);
+   if(aligned?.body){
+    clear();queue=[];
+    return result(aligned.body,aligned.choices,{id:aligned.id,body:aligned.body});
+   }
+  }
   // A product search left open by an earlier answer does not swallow a new sentence.
   if(!inner&&!picked&&pending?.kind==='product'&&text.split(' ').length>=3&&plan.intent!=='unknown')pending=null;
   // A new sentence of several requests ("1 masada nə var, masa 99-u sil, …") is not an answer to the open step: that step is dropped, the message read afresh.
@@ -312,11 +321,15 @@ ${products.length?lines.join('\n'):negativeOnly?t('Mənfi qalıqda mal yoxdur.',
    const name={today:t('Bu gün','Bugün','Today'),yesterday:t('Dünən','Dün','Yesterday'),week:t('Bu həftə','Bu hafta','This week'),month:t('Bu ay','Bu ay','This month'),lastweek:t('Keçən həftə','Geçen hafta','Last week'),lastmonth:t('Keçən ay','Geçen ay','Last month')}[plan.period]||'';
    let open=[];try{open=(await tools.tables()).filter(r=>r.orderId);}catch(error){if(error?.pendingTool)throw error;}if(!valid())throw Error('stale conversation');
    const openNote=plan.period==='today'&&open.length?'\n'+t(`Açıq masalarda hələ ${open.length} hesab var (${fmt(open.reduce((n,r)=>n+(Number(r.totalMinor)||0),0),100)} ₼). Onlar bağlanana qədər bu rəqəmə düşmür.`,`Açık ${open.length} hesap (${fmt(open.reduce((n,r)=>n+(Number(r.totalMinor)||0),0),100)} ₼) kapanınca eklenir.`,`${open.length} open bills (${fmt(open.reduce((n,r)=>n+(Number(r.totalMinor)||0),0),100)} ₼) are added when closed.`):'';
-   return result(`${t('Satış hesabatı','Satış raporu','Sales report')} · ${name?name+', ':''}${plan.period==='today'?`${day(from)}, 00:00 – ${clock(to)}`:`${day(from)} – ${day(to)}`} (${t('Bakı vaxtı','Bakü saati','Baku time')})
+   const fromDay=day(from),toDay=day(to);
+   const dates=plan.period==='today'?`${fromDay}, 00:00 – ${clock(to)}`:fromDay===toDay?fromDay:`${fromDay} – ${toDay}`;
+   const paymentNames={cash:t('Nağd','Nakit','Cash'),card:t('Kart','Kart','Card'),account:t('Nisyə','Veresiye','On account')};
+   const methods=(report.sales.byMethod||[]).map(p=>`• ${paymentNames[p.method]||t('Digər','Diğer','Other')}: ${fmt(p.totalMinor,100)} ₼`);
+   return result(`${t('Satış hesabatı','Satış raporu','Sales report')} · ${name?name+', ':''}${dates} (${t('Bakı vaxtı','Bakü saati','Baku time')})
 ${t('Ümumi satış','Brüt satış','Gross sales')}: ${fmt(report.sales.grossMinor,100)} ₼
 ${t('Qaytarma','İade','Refunds')}: ${fmt(report.sales.refundMinor,100)} ₼
 ${t('Xalis satış','Net satış','Net sales')}: ${fmt(report.sales.netMinor,100)} ₼
-${t('Canlı yerli hesabat; xalis satış mənfəət deyil.','Canlı yerel rapor; net satış kâr değildir.','Live local report; net sales is not profit.')}${openNote}`,open.length&&plan.period==='today'?[choice(t('Açıq masalar','Açık masalar','Open tables'),'açıq masalar nə qədər işləyib')]:[]);}
+${methods.length?t('Ödəniş növləri','Ödeme türleri','Payment methods')+':\n'+methods.join('\n')+'\n':''}${t('Canlı yerli satış məlumatı.','Canlı yerel satış verisi.','Live local sales data.')}${openNote}`,open.length&&plan.period==='today'?[choice(t('Açıq masalar','Açık masalar','Open tables'),'açıq masalar nə qədər işləyib')]:[]);}
   // Z closes the day for good: readiness first, then the person types "günü bağla", then a last "Təsdiq et".
   if(pending?.kind==='zphrase'&&/^gunu bagla$/.test(text)){pending=null;approval={kind:'tool',name:'reportZ',args:[makeKey()]};return result(t('Son təsdiq: Z hesabatı çıxarılacaq, çap olunacaq və kassa günü bağlanacaq. Bundan sonra satış üçün yeni gün açılmalıdır. Təsdiq edirsiniz?','Son onay: Z raporu alınacak ve gün kapanacak. Onaylıyor musunuz?','Last check: the Z report is taken and the day closes. Confirm?'),[choice(confirm,'confirm'),choice(cancel,'cancel')]);}
   if(plan.intent==='z_report'){clear();const ready=await tools.zReadiness();if(!valid())throw Error('stale conversation');
