@@ -23660,8 +23660,8 @@ function PsPaymentController() {
   const saveDeposit = async () => {
     if (!order || busy || depositLock.current || !depositConfirmed) return;
     const amountMinor = parseMoneyInput(depositInput);
-    if (!amountMinor || amountMinor < 0 || (depositMode==="card"&&!/^\d{12}$/.test(depositRrn))) {
-      toast(psText("Depozitin məbləğini və bank çekinin RRN nömrəsini yoxlayın."), "warning");
+    if (!amountMinor || amountMinor < 0) {
+      toast(psText("Depozitin məbləğini yoxlayın."), "warning");
       return;
     }
     const fingerprint = [order.id,depositMode,amountMinor,depositRrn].join("/");
@@ -23849,10 +23849,6 @@ function PsPaymentController() {
               psH("label",{className:"block text-sm"},psText("Ödəniş üsulu"),psH("select",{className:psField,value:depositMode,
                 onChange:e=>{setDepositMode(e.target.value);setDepositConfirmed(false);}},
                 psH("option",{value:"cash"},psText("Nağd")),psH("option",{value:"card"},psText("Bank terminalı ilə kart")))),
-              depositMode==="card"?psH("label",{className:"block text-sm"},
-                psText("Əvvəl bank terminalında ödənişi qəbul edin. Çekdəki 12 rəqəmli RRN-i yazın."),
-                psH("input",{className:psField,inputMode:"numeric",maxLength:12,autoComplete:"off",value:depositRrn,
-                  onChange:e=>{setDepositRrn(e.target.value.replace(/[^0-9]/g,""));setDepositConfirmed(false);}})):null,
               psH("label",{className:"flex items-center gap-2 text-sm"},psH("input",{type:"checkbox",checked:depositConfirmed,
                 onChange:e=>setDepositConfirmed(e.target.checked)}),psText("Məbləği müştəridən aldım")),
               psH("button",{type:"button",className:"ps-ops-button",disabled:busy||!depositConfirmed,

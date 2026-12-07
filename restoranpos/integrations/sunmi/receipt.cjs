@@ -50,7 +50,7 @@ function buildReceipt(snapshot,config,parent){
  const data={documentUUID:documentUuid(config.deviceId+':'+snapshot.id),cashPayment:azn(cash),cardPayment:azn(card),creditPayment:azn(credit),bonusPayment:azn(bonus),depositPayment:azn(deposit),items,cashierName:String(snapshot.cashierName||'Kassir'),currency:'AZN',note:String(snapshot.note||'')};
  if(snapshot.customerName)data.clientName=String(snapshot.customerName);
  if(credit){data.creditContract=String(snapshot.saleId||snapshot.id);data.creditPayer=String(snapshot.customerName||'Müştəri');}
- if(card){if(!/^\d{12}$/.test(String(payments.rrn||'')))invalid('Kart fiskallaşdırması üçün bank çekindəki 12 rəqəmli RRN lazımdır.');data.rrn=String(payments.rrn);}
+ if(card&&/^\d{12}$/.test(String(payments.rrn||'')))data.rrn=String(payments.rrn); // ponytail: RRN optional until the e-kassa card flow is revisited
  if(snapshot.kind==='refund'){
   if(!parent?.result?.fiscalReceiptId)invalid('İlkin satışın fiskal nəticəsi gözlənilir.');
   data.parentDocumentId=parent.result.fiscalReceiptId;data.moneyBackType=0;data.isManual=false;

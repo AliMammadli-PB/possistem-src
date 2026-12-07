@@ -174,7 +174,7 @@ Json recordDeposit(Context& ctx, const ipc::Request& request, const std::string&
     require(!request.idempotencyKey.empty(),"Əməliyyat açarı tələb olunur");
     require(getOr<Money>(input,"tipMinor",0)==0 && getOr<std::string>(input,"splitPartId","").empty(),
             "Depozitə bəxşiş və ya hesab bölgüsü əlavə edilə bilməz");
-    if(method=="card") {
+    if(method=="card" && !rrn.empty()) {
         require(rrn.size()==12 && std::all_of(rrn.begin(),rrn.end(),[](unsigned char c){return c>='0'&&c<='9';}),
                 "Təsdiqlənmiş bank çekinin 12 rəqəmli RRN nömrəsini yazın");
     }
@@ -197,7 +197,7 @@ Json recordDeposit(Context& ctx, const ipc::Request& request, const std::string&
         auto split=ctx.db().prepare("SELECT 1 FROM bill_splits WHERE order_id=:id AND status IN ('open','partial')");
         split.bind(":id",orderId);
         require(!split.step(),"Depozit üçün əvvəl hesab bölgüsünü bağlayın");
-        if(method=="card") {
+        if(method=="card" && !rrn.empty()) {
             auto duplicate=ctx.db().prepare("SELECT 1 FROM payments WHERE bank_rrn=:rrn");
             duplicate.bind(":rrn",rrn);
             require(!duplicate.step(),"Bu bank RRN nömrəsi artıq istifadə edilib");
@@ -207,7 +207,7 @@ Json recordDeposit(Context& ctx, const ipc::Request& request, const std::string&
                                     request.idempotencyKey,input,day);
         services::PaymentService payments(ctx);
         payments.applyTransition(id,PaymentStatus::Approved,method=="card"?"Bank çeki ilə təsdiqlənmiş depozit":"Nağd depozit",rrn);
-        if(method=="card") {
+        if(method=="card" && !rrn.empty()) {
             auto proof=ctx.db().prepare("UPDATE payments SET bank_rrn=:rrn WHERE id=:id");
             proof.bind(":rrn",rrn).bind(":id",id).exec();
         }

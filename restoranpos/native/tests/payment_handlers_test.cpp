@@ -375,9 +375,9 @@ TEST_CASE("prepaid table deposit is recorded once and covers the minimum without
     REQUIRE(f.call("payments.list",{{"orderId",orderId}}).at("outstandingMinor")==std::max<pos::Money>(subtotal,1000));
     pos::Json deposit{{"orderId",orderId},{"amountMinor",1000},{"isDeposit",true}};
     const auto route = "payments.create"+std::string(method=="cash"?"Cash":"Card");
-    if(method=="card") {
-        REQUIRE_THROWS_AS(f.call(route,deposit),pos::PosError);
-        deposit["rrn"]="123456789012";
+    if(method=="card") {  // RRN is optional, but a typed one must be 12 digits
+        auto bad=deposit; bad["rrn"]="123";
+        REQUIRE_THROWS_AS(f.call(route,bad),pos::PosError);
     }
     const auto saved = f.call(route,deposit,"deposit-once");
     REQUIRE(saved.at("order").at("status")=="open");

@@ -28,11 +28,7 @@ async function call(method, payload, options) {
     if (staffReads.has(method) && !(await electron.ipcRenderer.invoke(IPC.sessionGet))?.userId) {
       return { success: false, data: null, error: { code: 'E_UNAUTHORIZED', message: 'Növbəyə daxil olun.', retryable: false } };
     }
-    const externalCard = method === 'payments.createCard' ||
-      (method === 'payments.createMixed' && payload?.tenders?.some(tender => tender.method === 'card')) ||
-      (method === 'payments.reconcile' && payload?.resolution === 'approved');
-    if (externalCard) payload = await _sunmiPreparePayment(payload || {});
-    if(method==='payments.refund')payload=await _sunmiPrepareRefund(payload||{});
+    // No RRN dialog on card payments or refunds, with or without the SUNMI e-kassa (owner's call).
     const result = await electron.ipcRenderer.invoke(IPC.invoke, { method, payload, options });
     if (result && result.success === false && result.error && result.error.code === "E_FORBIDDEN") {
       result.error.message = "Buna icazəniz yoxdur";
