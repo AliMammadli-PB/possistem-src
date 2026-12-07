@@ -453,6 +453,12 @@ var PsStockAssistant = (() => {
       if (typeof api.suppliers?.purchases !== "function") throw Error("Qaim\u0259l\u0259r bu t\u0259tbiqd\u0259 \u0259l\xE7atan deyil.");
       return requireList(dataOf(await api.suppliers.purchases())?.purchases, "Qaim\u0259l\u0259r").slice(0, 200).map((p) => ({ id: p.id, number: p.number, supplierName: p.supplierName, warehouseName: p.warehouseName, status: p.status, totalMinor: p.totalMinor, dueMinor: p.dueMinor, invoiceNo: p.invoiceNo, createdAt: p.createdAt, receivedAt: p.receivedAt }));
     };
+    const cancelPurchase = async (purchaseId) => {
+      need("purchases.delete");
+      if (typeof api.suppliers?.deletePurchase !== "function") throw Error("Qaim\u0259ni l\u0259\u011Fv etm\u0259k bu t\u0259tbiqd\u0259 \u0259l\xE7atan deyil.");
+      dataOf(await api.suppliers.deletePurchase(String(purchaseId)));
+      return { id: String(purchaseId) };
+    };
     const courierReport = async (period) => {
       need("delivery.view");
       if (typeof api.delivery?.courierReport !== "function") throw Error("Kuryer hesabat\u0131 bu t\u0259tbiqd\u0259 \u0259l\xE7atan deyil.");
@@ -498,7 +504,7 @@ var PsStockAssistant = (() => {
       if (!Array.isArray(data?.columns) || !Array.isArray(data?.rows)) throw Error("M\u0259lumat al\u0131nmad\u0131.");
       return data;
     };
-    return { catalogue, read, save, overview, sales, cash, subscription, openPayment, tables, tableOrder, dataQuery, savePdfTable, zReadiness, reportZ, writeOff, suppliersList, receiveGoods, reportX, topProducts, purchases, courierReport, stockValue, ...createSetupTools(api, has, { normalize }), ...createTableTools(api, has, { normalize }), ...createPrinterTools(api, has) };
+    return { catalogue, read, save, overview, sales, cash, subscription, openPayment, tables, tableOrder, dataQuery, savePdfTable, zReadiness, reportZ, writeOff, suppliersList, receiveGoods, reportX, topProducts, purchases, cancelPurchase, courierReport, stockValue, ...createSetupTools(api, has, { normalize }), ...createTableTools(api, has, { normalize }), ...createPrinterTools(api, has) };
   }
 
   // support/access.mjs
@@ -818,9 +824,9 @@ var PsStockAssistant = (() => {
   }
 
   // support/online.mjs
-  var methods = ["catalogue", "read", "save", "overview", "sales", "cash", "subscription", "openPayment", "tables", "tableOrder", "setupRaw", "setupMenu", "setupRecipe", "setupCreateRaw", "setupCreateMenu", "setupSaveRecipe", "setupTables", "setupCreateTable", "tableLayout", "tableApply", "tableCreateArea", "tableCreateMany", "printerList", "printerTest", "reportX", "topProducts", "purchases", "courierReport", "stockValue", "writeOff", "suppliersList", "receiveGoods", "dataQuery", "zReadiness", "reportZ", "savePdfTable"];
+  var methods = ["catalogue", "read", "save", "overview", "sales", "cash", "subscription", "openPayment", "tables", "tableOrder", "setupRaw", "setupMenu", "setupRecipe", "setupCreateRaw", "setupCreateMenu", "setupSaveRecipe", "setupTables", "setupCreateTable", "tableLayout", "tableApply", "tableCreateArea", "tableCreateMany", "printerList", "printerTest", "reportX", "topProducts", "purchases", "courierReport", "stockValue", "writeOff", "suppliersList", "receiveGoods", "dataQuery", "zReadiness", "reportZ", "savePdfTable", "cancelPurchase"];
   var stable = (x) => JSON.stringify(x, (_key, value) => value && typeof value === "object" && !Array.isArray(value) ? Object.fromEntries(Object.keys(value).sort().map((k) => [k, value[k]])) : value);
-  var writes = /* @__PURE__ */ new Set(["save", "setupCreateRaw", "setupCreateMenu", "setupSaveRecipe", "setupCreateTable", "tableApply", "tableCreateArea", "tableCreateMany", "printerTest", "reportX", "writeOff", "receiveGoods", "reportZ"]);
+  var writes = /* @__PURE__ */ new Set(["save", "setupCreateRaw", "setupCreateMenu", "setupSaveRecipe", "setupCreateTable", "tableApply", "tableCreateArea", "tableCreateMany", "printerTest", "reportX", "writeOff", "receiveGoods", "reportZ", "cancelPurchase"]);
   var normalize2 = (x) => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ə/g, "e").replace(/ı/g, "i").replace(/ş/g, "s").replace(/ç/g, "c").trim();
   function createOnlineConversation({ api, has, billing, transport, language = "az", initialState = null, authorizeWrite }) {
     const tools = createTools(api, has, { billing });
@@ -16734,7 +16740,7 @@ function _psNavTabMatches(to, location) {
   const wanted = new URLSearchParams(to.slice(q)).get("tab");
   return wanted === new URLSearchParams(location.search || "").get("tab");
 }
-const _PS_BUILD = "1.10.54 · 8032b2f";
+const _PS_BUILD = "1.10.55 · 8032b2f";
 function RefundByCodePage() {
   const [code, setCode] = reactExports.useState("");
   const [found, setFound] = reactExports.useState(null);
