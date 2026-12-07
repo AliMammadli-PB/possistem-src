@@ -1,5 +1,6 @@
 import {createPrinterConversation} from './printer-conversation.mjs';
 import {restaurantDialogue} from './restaurant-dialogue.mjs';
+import {ownerTopic,ownerReport,ownerFact} from './owner-report.mjs';
 import {createTableConversation} from './table-conversation.mjs';
 import {createSetupConversation} from './setup-conversation.mjs';
 import {createStockOps} from './stock-ops.mjs';
@@ -8,7 +9,7 @@ import {screensFor,SCREENS} from './app-map.mjs';
 import {interpret,normalize,nameVariants,rankProducts,parseDecimal,parseQuantity,quantityInStockUnit,compactHelp,suggestCorrection,splitRequests,findByName} from './stock-assistant.mjs';
 
 // Conversation owns the pending operation. The UI only renders messages and choices.
-export function createConversation({tools,help,understand=null,askSql=null,profile=null,language='az',surface=null,available=name=>typeof tools[name]==='function',makeKey=()=>crypto.randomUUID()}){
+export function createConversation({tools,help,understand=null,askSql=null,say=null,profile=null,language='az',surface=null,available=name=>typeof tools[name]==='function',makeKey=()=>crypto.randomUUID()}){
  const printerOps=createPrinterConversation({tools,makeKey});
  const tableOps=createTableConversation({tools,language,makeKey});
  const setup=createSetupConversation({tools,language,makeKey});
@@ -169,24 +170,52 @@ ${products.length?lines.join('\n'):negativeOnly?t('Mənfi qalıqda mal yoxdur.',
   const price=Number(dish.priceMinor);
   return result(`${t('Kalkulyasiya','Reçete','Recipe')} · ${dish.name} · ${t('1 porsiya','1 porsiyon','1 portion')}\n${[...lines,...parts].join('\n')}${known&&cost?'\n'+t(`Maya dəyəri: ${fmt(cost,100)} ₼`,`Maliyet: ${fmt(cost,100)} ₼`,`Cost: ${fmt(cost,100)} ₼`)+(Number.isSafeInteger(price)&&price>0?t(` · satış qiyməti ${fmt(price,100)} ₼ · qazanc ${fmt(price-cost,100)} ₼`,` · satış ${fmt(price,100)} ₼`,` · price ${fmt(price,100)} ₼`):''):'\n'+t('Bəzi xammalların maya qiyməti yazılmayıb, ona görə ümumi maya dəyərini hesablamadım.','Bazı maliyetler eksik.','Some costs are missing.')}\n${t('Satış olanda bu miqdarlar anbardan avtomatik silinir. Dəyişmək üçün Kalkulyasiya bölməsində bu yeməyi açın.','Satışta stoktan düşer.','Sales consume these amounts.')}`);
  }
- // A question about the restaurant's own records: Groq writes one read-only query, the till runs it with its own limits.
+ // A question about the restaurant's own records: Groq writes a read-only query, the till runs it with its own limits.
+ // A query the till rejects, or one that matches nothing while filtering by a typed name, is rewritten (at most 3 queries).
  async function answerData(question,valid){
-    const q=await askSql(question);
-    if(!q?.sql)return{...miss(result(t('Bu sualı məlumatla cavablandıra bilmədim. Başqa sözlə yazın və ya daha dar soruşun, məsələn “keçən həftə hansı ofisiant ən çox satıb”.','Bu soruyu verilerle yanıtlayamadım.','I could not answer that from the data.'),scopeChoices())),ai:true};
-    let data;try{data=await tools.dataQuery(q.sql);}catch(error){if(error?.pendingTool)throw error;return{...miss(result(t(`Məlumatı oxumaq alınmadı: ${error?.message||error}. Sualı başqa cür yazın.`,'Veri okunamadı.','Could not read the data.'),scopeChoices())),ai:true};}
-    if(!valid())throw Error('stale conversation');
-    const cell=v=>v===null||v===undefined?'—':typeof v==='number'?v.toLocaleString(language==='en'?'en-GB':language==='tr'?'tr-TR':'az-AZ',{maximumFractionDigits:3}):String(v);
-    // SUM over nothing is one row of NULLs: that is "no data", not a dash.
-    if(data.rows.length&&data.rows.every(r=>r.every(v=>v===null||v===undefined)))data={...data,rows:[]};
-    const lines=data.rows.slice(0,20).map((row,i)=>data.columns.length===1?`• ${cell(row[0])}`:`${i+1}. `+data.columns.map((c,j)=>`${c}: ${cell(row[j])}`).join(' · '));
+    const tries=[];let best=null;
+    for(let n=0;n<3;n++){
+     const q=await askSql(question,tries);
+     if(!q?.sql||q.sql===tries.at(-1)?.sql)break;
+     let data;try{data=await tools.dataQuery(q.sql);}catch(error){if(error?.pendingTool)throw error;tries.push({sql:q.sql,error:String(error?.message||error).slice(0,300)});continue;}
+     if(!valid())throw Error('stale conversation');
+     // SUM over nothing is one row of NULLs: that is "no data", not a dash.
+     if(data.rows.length&&data.rows.every(r=>r.every(v=>v===null||v===undefined)))data={...data,rows:[]};
+     best={q,data};
+     if(data.rows.length||!/'[^']{2,}'/.test(q.sql))break;
+     tries.push({sql:q.sql,error:'0 rows'});
+    }
+    const failed=tries.filter(x=>x.error!=='0 rows').at(-1);
+    if(!best&&failed)return{...miss(result(t(`Məlumatı oxumaq alınmadı: ${failed.error}. Sualı başqa cür yazın.`,'Veri okunamadı.','Could not read the data.'),scopeChoices())),ai:true};
+    if(!best)return{...miss(result(t('Bu sualı məlumatla cavablandıra bilmədim. Başqa sözlə yazın və ya daha dar soruşun, məsələn “keçən həftə hansı ofisiant ən çox satıb”.','Bu soruyu verilerle yanıtlayamadım.','I could not answer that from the data.'),scopeChoices())),ai:true};
+    const {q,data}=best;
+    const locale=language==='en'?'en-GB':language==='tr'?'tr-TR':'az-AZ',isMoney=c=>/₼|manat|azn/i.test(String(c)),label=c=>String(c).replace(/\s*\((?:₼|manat|azn)\)\s*$/i,'');
+    const cell=(v,c)=>v===null||v===undefined?'—':typeof v==='number'?isMoney(c)?v.toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:2})+' ₼':v.toLocaleString(locale,{maximumFractionDigits:3}):String(v);
+    const lines=data.rows.length===1?data.columns.map((c,j)=>`• ${label(c)}: ${cell(data.rows[0][j],c)}`):data.rows.slice(0,20).map((row,i)=>`${i+1}. `+data.columns.map((c,j)=>data.columns.length===1?cell(row[j],c):`${label(c)}: ${cell(row[j],c)}`).join(' · '));
+    // The plain-sentence answer sits above the rows it was written from, so every figure in it can be checked.
+    const lead=data.rows.length&&say?await say(question,data):null;if(!valid())throw Error('stale conversation');
     lastData={title:String(q.explain||question).replace(/[.\s]+$/,'').slice(0,80),sql:q.sql,question:String(question).trim()};
-    return{...result((q.explain?q.explain+'\n\n':'')+(data.rows.length?lines.join('\n')+(data.rows.length>20||data.truncated?'\n'+t(`… daha çox sətir var; sualı daraldın.`,'… daha fazla satır var.','… more rows.'):''):t('Bu suala uyğun məlumat tapılmadı.','Uygun veri yok.','No matching data.'))+'\n'+t('Canlı məlumat, yalnız oxunub; heç nə dəyişməyib.','Canlı veri, yalnızca okundu.','Live data, read only.'),data.rows.length?[choice(t('📄 PDF kimi yüklə','📄 PDF olarak indir','📄 Download as PDF'),'pdf:last')]:[]),ai:true};
+    return{...result((lead||q.explain?(lead||q.explain)+'\n\n':'')+(data.rows.length?lines.join('\n')+(data.rows.length>20||data.truncated?'\n'+t(`… daha çox sətir var; sualı daraldın.`,'… daha fazla satır var.','… more rows.'):''):t('Bu suala uyğun məlumat tapılmadı.','Uygun veri yok.','No matching data.'))+'\n'+t('Canlı məlumat, yalnız oxunub; heç nə dəyişməyib.','Canlı veri, yalnızca okundu.','Live data, read only.'),data.rows.length?[choice(t('📄 PDF kimi yüklə','📄 PDF olarak indir','📄 Download as PDF'),'pdf:last')]:[]),ai:true,live:true};
+ }
+ async function analyse(valid,kind='analysis'){
+  const run=sql=>tools.dataQuery(sql),fact=kind.replace(/-worst$/,'');
+  let report;try{report=kind==='analysis'?await ownerReport(run,{language}):await ownerFact(fact,run,{language,worst:kind.endsWith('-worst')});}catch(error){if(error?.pendingTool)throw error;return result(t(`Analiz üçün məlumat oxunmadı: ${String(error?.message||error).slice(0,200)}`,'Analiz için veri okunamadı.','Could not read the data for the review.'));}
+  if(!valid())throw Error('stale conversation');
+  if(report.table)lastData={title:report.table.title,sql:report.table.sql,question:report.table.title};
+  return{...result(report.body+'\n\n'+t('Canlı məlumat, yalnız oxunub; heç nə dəyişməyib.','Canlı veri, yalnızca okundu.','Live data, read only.'),report.table?[choice(t('📄 PDF kimi yüklə','📄 PDF olarak indir','📄 Download as PDF'),'pdf:last')]:[]),ai:true,live:true};
  }
  async function respond(input,history,valid,inner=false){
   // A choice typed as it reads on screen ("11 · panda") is the same as tapping it.
   const typed=!choices.some(c=>c.value===String(input).trim())&&choices.find(c=>c.value!==c.label&&normalize(c.label)&&normalize(c.label)===normalize(input));
   if(typed)return respond(typed.value,history,valid,inner);
   const raw=String(input).trim(),text=normalize(raw),plan=interpret(raw),picked=choices.find(c=>c.value===raw);
+  // The owner's questions about money, expenses, profit, debts, comparisons and reviews read the till's data before the
+  // phrase rules, which would take "xərc" for the cash balance or "maya dəyəri" for a product name.
+  const owner=!inner&&!picked&&idle()&&!/^[a-z]+:[\w:.-]+$/i.test(raw)?ownerTopic(text,raw):null;
+  if(owner?.startsWith('sales:')&&available('sales'))return respond(owner.slice(6),history,valid,true);
+  if(owner==='analysis'&&available('dataQuery')){clear();queue=[];return analyse(valid);}
+  if(owner?.startsWith('fact:')&&available('dataQuery')){clear();queue=[];return analyse(valid,owner.slice(5));}
+  if(owner==='data'&&askSql&&available('dataQuery')){clear();queue=[];return answerData(raw,valid);}
   if(surface==='restaurant'){
    const aligned=restaurantDialogue(text,{language,available,intent:plan.intent,history});
    if(aligned?.command&&normalize(aligned.command)!==text)return respond(aligned.command,history,valid,true);
@@ -255,8 +284,9 @@ ${products.length?lines.join('\n'):negativeOnly?t('Mənfi qalıqda mal yoxdur.',
    const same=commands.length===1&&!weak&&!cannot&&!refused&&!skipped&&plan.intent!=='help'&&!splitRequests(raw).length;
    if(commands.length===1&&!same){const answer=await respond(commands[0],history,valid,true);return flag({...answer,body:said+'\n\n'+answer.body,ai:true});}
    if(commands.length>1){const answer=await many(commands,history,valid,true);if(answer)return flag({...answer,body:said+'\n'+answer.body,ai:true});}
-   // A question about the restaurant's own records: Groq writes one read-only query, the till runs it with its own limits.
-   if(reading?.kind==='data_question'&&!commands.length&&(weak||plan.intent==='help'||['tables','lookup'].includes(plan.intent)&&!plan.money&&!plan.table)&&askSql&&tools.dataQuery)return answerData(raw,valid);
+   // A question about the restaurant's own records: Groq writes a read-only query, the till runs it with its own limits.
+   // A fixed report the rules matched by a word ("satmışıq" → today's sales) gives way when Groq finds a question no listed form covers ("çoban salatını neçə dəfə satmışıq").
+   if(reading?.kind==='data_question'&&!commands.length&&(weak||plan.intent==='help'||['tables','lookup','sales','top_products','cash','overview','stock_value','purchases','courier_report'].includes(plan.intent)&&!plan.money&&!plan.table)&&askSql&&tools.dataQuery)return answerData(raw,valid);
    if(cannot&&(weak||plan.intent==='help'))return{...miss(result(cannot.trim()+(doors.length?'\n'+t(`Bunu proqramda özünüz edə bilərsiniz: ${doors.map(d=>d.where).join('; ')}.`,'',''):''),doors.length?doors:scopeChoices())),ai:true};
    if(weak&&reading?.kind==='off_topic')return{...result(scope(),scopeChoices()),ai:true};
    // An app question: a curated answer wins; otherwise the AI's short answer, marked and filed for the admin to check.
@@ -283,7 +313,7 @@ ${products.length?lines.join('\n'):negativeOnly?t('Mənfi qalıqda mal yoxdur.',
   if(plan.intent==='recipe_create'&&sameDraft(plan.name)){const answer=setup.continueDraft();if(answer)return result(answer.body,answer.choices);}
   // "Xarab olub" answering "niyə silinir?" names no item: it answers the open step.
   const stockAnswer=stockOps.active&&['waste','receive'].includes(plan.intent)&&!plan.name;
-  if(['waste','receive'].includes(plan.intent)&&!stockAnswer){tableOps.cancel();setup.cancel();printerOps.cancel();clear();selected=null;const answer=await stockOps.start(plan,valid);return result(answer.body,answer.choices);}
+  if(['waste','receive','purchase_cancel'].includes(plan.intent)&&!stockAnswer){tableOps.cancel();setup.cancel();printerOps.cancel();clear();selected=null;const answer=await stockOps.start(plan,valid);return result(answer.body,answer.choices);}
   if(stockOps.active&&(stockAnswer||raw.startsWith('stockops:')||plan.intent==='unknown'||plan.intent==='confirm'||plan.intent==='edit'&&/^\d/.test(raw))){const answer=await stockOps.send(raw,valid);if(answer)return result(answer.body,answer.choices);}
   if(stockOps.active&&plan.intent!=='social')stockOps.cancel();
   // "unun kilosu 3 manat": the cost price changes through a goods receipt, so that is what the assistant offers.

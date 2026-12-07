@@ -17,6 +17,8 @@ export function interpret(input){
  if(/^(legv( et)?|imtina|dayan|vaz kec|cancel|iptal)$/.test(text))return{intent:'cancel',query:''};
  if(/^(tesdiq( et|le|leyirem)?|beli|he|onayla|evet|confirm|yes)$/.test(text))return{intent:'confirm',query:''};
  if(/^(salam|sa|sea|seaa|slm|salamlar|selam|merhaba|hello|hi|hey|sabahiniz xeyir|axsaminiz xeyir)( necesen| necesiz| nasilsin| nasilsiniz| how are you)?$/.test(text)||/^(necesen|necesiz|yaxsiyam|ela|normalam|sag ol|sagol|cox sag ol|tesekkur\w*|thanks|thank you|helelik|bye|how are you|nasilsin|nasilsiniz)$/.test(text))return{intent:'social',query:''};
+ // "15 nömrəli qaiməni ləğv et", "Q-00015 qaiməsini sil", "mart qaimələrini sil": cancelled after one confirmation, never erased.
+ if(/\bqaime\w*/.test(text)&&/\b(?:sil|silin|legv)\b/.test(text)&&!/\bkuryer\w*/.test(text)){const m=['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'].findIndex(x=>new RegExp('\\b'+x+'\\w*').test(text));return{intent:'purchase_cancel',number:(text.match(/\d+/)||[''])[0].replace(/^0+/,''),month:m>=0?m+1:null,query:''};}
  if(/\b(?:sen kimsen|kimsen|sen nesen|seni kim (?:yarad|duzelt|qur)\w*|adin nedir|sen robot\w*|sen insan\w*)\b/.test(text))return{intent:'identity',query:''};
  if(/\b(?:restoran\w*|kafe\w*|obyekt\w*|biznes\w*|sirket\w*)\b.*\bad(?:i|in|imiz)?\b|\badimiz nedir\b/.test(text))return{intent:'profile',query:''};
  if(/ne bacar|ne ede bil|neler ede bil|neler edirsen|neler bacar|ne is gor|nece komek|what can you do|ne yapabil|^(?:senin |komekcinin )?imkanlar\w*(?: de| nedir| goster)?$/.test(text))return{intent:'capabilities',query:''};

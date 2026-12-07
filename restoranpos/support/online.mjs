@@ -3,9 +3,9 @@ export {assistantAccessIntent, demoRulesCode, isDemoRulesDraft} from './access.m
 export {copyChatText,chatTranscript} from './clipboard.mjs';
 export {makeReplyTimeline} from './reply-motion.mjs';
 export {isReportStatusQuestion,parseReportDeletion,reportDateRange} from './report-deletion.mjs';
-const methods=['catalogue','read','save','overview','sales','cash','subscription','openPayment','tables','tableOrder','setupRaw','setupMenu','setupRecipe','setupCreateRaw','setupCreateMenu','setupSaveRecipe','setupTables','setupCreateTable','tableLayout','tableApply','tableCreateArea','tableCreateMany','printerList','printerTest','reportX','topProducts','purchases','courierReport','stockValue','writeOff','suppliersList','receiveGoods','dataQuery','zReadiness','reportZ','savePdfTable'];
+const methods=['catalogue','read','save','overview','sales','cash','subscription','openPayment','tables','tableOrder','setupRaw','setupMenu','setupRecipe','setupCreateRaw','setupCreateMenu','setupSaveRecipe','setupTables','setupCreateTable','tableLayout','tableApply','tableCreateArea','tableCreateMany','printerList','printerTest','reportX','topProducts','purchases','courierReport','stockValue','writeOff','suppliersList','receiveGoods','dataQuery','zReadiness','reportZ','savePdfTable','cancelPurchase'];
 const stable=x=>JSON.stringify(x,(_key,value)=>value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.keys(value).sort().map(k=>[k,value[k]])):value);
-const writes=new Set(['save','setupCreateRaw','setupCreateMenu','setupSaveRecipe','setupCreateTable','tableApply','tableCreateArea','tableCreateMany','printerTest','reportX','writeOff','receiveGoods','reportZ']);
+const writes=new Set(['save','setupCreateRaw','setupCreateMenu','setupSaveRecipe','setupCreateTable','tableApply','tableCreateArea','tableCreateMany','printerTest','reportX','writeOff','receiveGoods','reportZ','cancelPurchase']);
 export const normalize=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ə/g,'e').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ç/g,'c').trim();
 export function createOnlineConversation({api,has,billing,transport,language='az',initialState=null,authorizeWrite}){
  const tools=createTools(api,has,{billing});let session=null,approval=null,locked=false,startedAt=0;

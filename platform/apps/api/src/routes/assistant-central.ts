@@ -11,7 +11,7 @@ import {assistantReply} from './assistant.js';
 import {Billing} from '../lib/billing/service.js';
 import {advance,newDocument,trainingReply,TOOLS} from '../lib/assistant/central-engine.mjs';
 import {createTools} from '../lib/assistant/runtime/local-tools.mjs';
-import {createUnderstand,createSqlWriter} from '../lib/assistant/understand.mjs';
+import {createUnderstand,createSqlWriter,createDataSayer} from '../lib/assistant/understand.mjs';
 const rows=(r:any):any[]=>Array.isArray(r)?r:r?.rows||[];
 const hash=(s:string)=>createHash('sha256').update(s).digest('hex');
 const keyOf=(s:string)=>{const h=hash(s);return `${h.slice(0,8)}-${h.slice(8,12)}-4${h.slice(13,16)}-a${h.slice(17,20)}-${h.slice(20,32)}`;};
@@ -32,6 +32,7 @@ export async function centralAssistantRoutes(app:FastifyInstance){
  const aiLog=(event:string)=>/_ok$/.test(event)?app.log.info({event},'assistant_ai'):app.log.warn({event},'assistant_ai');
  const understand=createUnderstand({apiKey:process.env.GROQ_API_KEY,model:process.env.GROQ_MODEL||undefined,log:aiLog})||undefined;
  const writeSql=createSqlWriter({apiKey:process.env.GROQ_API_KEY,model:process.env.GROQ_MODEL||undefined,log:aiLog})||undefined;
+ const sayData=createDataSayer({apiKey:process.env.GROQ_API_KEY,model:process.env.GROQ_MODEL||undefined,log:aiLog})||undefined;
  app.addHook('onSend',async(_req,reply,payload)=>{reply.header('Cache-Control','private, no-store');return payload;});
  const identity=(req:any)=>req.customer?.id||resolveTenantToken(String(req.headers.authorization||'').replace(/^Bearer\s+/i,''))?.customerId||null;
  const options={preHandler:async(req:any,reply:any)=>{const origin=req.headers.origin;if(origin&&origin!=='https://possistem.az'&&process.env.NODE_ENV==='production')return reply.code(403).send({error:'Origin not allowed'});},bodyLimit:1500000,config:{rateLimit:{max:120,timeWindow:'1 minute'}}};
@@ -92,7 +93,7 @@ export async function centralAssistantRoutes(app:FastifyInstance){
     if((session.customer_id||demo)&&(r.id==='account_login'||r.needLogin))return{id:'account_context',needLogin:false,links:[],chips:[],body:doc.language==='tr'?'Hesabınıza zaten giriş yaptınız. Stok, satış, kasa veya masa bilgilerinden hangisini kontrol edelim?':doc.language==='en'?'You are already signed in. Which data should I check: inventory, sales, cash or tables?':doc.language==='ru'?'Вы уже вошли в аккаунт. Что проверить: склад, продажи, кассу или столы?':'Hesabınıza artıq daxil olmusunuz. Anbar, satış, kassa və ya masa məlumatlarından hansını yoxlayaq?'};
     return{...r,body:r.text};
    };
-   let output=await advance(doc,event,{...knowledge,help,understand,writeSql});
+   let output=await advance(doc,event,{...knowledge,help,understand,writeSql,sayData});
    if(portal){
     for(let n=0;output.result.task&&n<24;n++){
      const task=output.result.task;
@@ -100,7 +101,7 @@ export async function centralAssistantRoutes(app:FastifyInstance){
      const api=portalApi(app,req,target,session.customer_id,task.id);
      const tools:any=createTools(api,()=>true,{});tools.subscription=async()=>{const data=await new Billing(app.db).listSubscriptions(session.customer_id);return{subscription:data.subscriptions.find(s=>s.product==='restaurant')||null,paymentsAvailable:data.paymentsAvailable,paymentUrl:'/pos/app/abunelik'};};let outcome;
      try{outcome={value:await tools[task.name](...task.args)};}catch(e:any){outcome={error:e.message||'Kassa cavab vermədi.'};}
-     output=await advance(output.document,{type:'result',requestId:body.requestId,taskId:task.id,outcome},{...knowledge,help,understand,writeSql});
+     output=await advance(output.document,{type:'result',requestId:body.requestId,taskId:task.id,outcome},{...knowledge,help,understand,writeSql,sayData});
     }
     if(!target&&devices.length>1&&output.result.reply)output.result.reply.choices=devices.filter(d=>d.product==='restaurant').map(d=>({label:d.name,value:'#device:'+d.id}));
    }

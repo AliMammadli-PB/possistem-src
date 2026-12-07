@@ -55,6 +55,8 @@ export const COMMANDS=[
  ['sən kimsən','who the assistant is, who made it'],
  ['restoranımın adı nədir','the restaurant\'s own name'],
  ['masa <NÖMRƏ> masasında nə var','the items on one table\'s open bill'],
+ ['qaimə <NÖMRƏ> ləğv et','cancel one supplier purchase invoice (also "sil"): it stays in history as cancelled and its stock goes back out, after a confirmation'],
+ ['<AY> qaimələrini ləğv et','choose a purchase invoice of that month (mart, aprel…) to cancel'],
  ['qaimələri PDF ver','purchase invoices as a downloadable PDF'],
  ['<DÖVR> satışını PDF ver','sales of a period (bu gün, dünən, son 4 gün, bu ay, keçən ay) as a PDF; also "nə qədər qazanmışam" in a PDF'],
  ['<DÖVR> ödənişlərini PDF ver','payments of a period as a PDF'],
@@ -108,12 +110,13 @@ export function createUnderstand({apiKey,model='openai/gpt-oss-120b',fetchImpl=f
 // A data question becomes one read-only SQLite query. The till runs it on a read-only connection that admits only
 // business tables and refuses secrets (see AssistantQuery.hpp), so a wrong query can fail but never change or leak.
 const SCHEMA_TEXT=`Restaurant till, SQLite. Money columns *_minor are qəpik (divide by 100.0 for manat). Quantities *_milli are thousandths (divide by 1000.0). Times are epoch milliseconds; Baku local time = datetime(x/1000,'unixepoch','+4 hours').
-orders(id, order_number, table_id→restaurant_tables.id, user_id→users.id waiter, status: 'open','submitted','paid','closed','voided', guest_count, subtotal_minor, discount_minor, service_minor, total_minor, paid_minor, tip_minor, customer_id→customers.id, opened_at, closed_at, deleted_at, business_day_id)
-  A sale = orders with status IN ('paid','closed') AND deleted_at IS NULL; use closed_at for its time.
+orders(id, order_number, table_id→restaurant_tables.id, user_id→users.id waiter, status: 'open','sent' (open bill on a table),'paid','closed','voided', guest_count, subtotal_minor, discount_minor, service_minor, total_minor, paid_minor, tip_minor, customer_id→customers.id, opened_at, closed_at, deleted_at, business_day_id)
+  A sale = orders with status IN ('paid','closed') AND deleted_at IS NULL; use closed_at for its time. An open bill = status NOT IN ('paid','closed','voided') AND deleted_at IS NULL.
 order_items(order_id, product_id→menu_items.id, name_snapshot, quantity (whole count, not milli), unit_price_minor, line_total_minor, status ('voided' = not sold), complimentary, is_gift)
 payments(order_id, method: 'cash','card','account','mixed', status: settled = 'approved','refunded', amount_minor, tip_minor, user_id, created_at, is_deposit)
 refunds(order_id, amount_minor, reason, status 'completed', created_at)
-menu_items(id, category_id→menu_categories.id, name_az, price_minor, cost_minor, active, archived)
+menu_items(id, category_id→menu_categories.id, name_az, price_minor, cost_minor (usually 0, do not use), active, archived)
+menu_item_ingredients(menu_item_id→menu_items.id, ingredient_id→ingredients.id, qty_milli used by one portion) = recipes. Cost of one portion = SUM(r.qty_milli*i.cost_minor)/1000.0 over its recipe lines; profit of a sold line = line_total_minor - quantity*that cost. Stock value = SUM(stock_levels.qty_milli*ingredients.cost_minor)/1000.0.
 menu_categories(id, name_az, parent_id)
 ingredients(id, name, unit, cost_minor, sale_price_minor, min_qty_milli, active)
 stock_levels(ingredient_id, warehouse_id→warehouses.id, qty_milli)
@@ -122,10 +125,10 @@ warehouses(id, name)
 restaurant_tables(id, area_id→restaurant_areas.id, label, seats, active)
 restaurant_areas(id, name_az)
 users(id, full_name, primary_role_id, active) staff
-business_days(id, business_date, status, opened_at, closed_at, opening_float_minor, counted_cash_minor)
+business_days(id, business_date 'YYYY-MM-DD', status ('closed' = its Z report was taken), opened_at, closed_at, opening_float_minor, counted_cash_minor). A Z report = one closed business day: show its date, closing time and that day's sales, payments by method, expenses and orders.
 delivery_orders(order_id, courier_id→couriers.id, customer_name, address, fee_minor, status, delivered_at)
 couriers(id, name)
-purchase_orders(id, number, supplier_id→suppliers.id, total_minor, due_minor = what we still owe the supplier, stage ('cancelled' = ignore), created_at, received_at)
+purchase_orders(id, number, supplier_id→suppliers.id, total_minor, due_minor = what we still owe the supplier, stage ('received' = goods taken; 'draft' = an automatic reorder suggestion for items below their minimum, owes nothing; 'cancelled' = ignore), note, created_at, received_at). Supplier debt = SUM(due_minor) WHERE stage NOT IN ('draft','cancelled').
 suppliers(id, name)
 cash_movements(kind, amount_minor, reason, created_at, deleted_at; expenses/xərclər are kind='expense' AND deleted_at IS NULL, there is no expenses table)
 customers(id, name, phone, debt_minor, loyalty_points)
@@ -135,19 +138,22 @@ ${SCHEMA_TEXT}
 Rules: one SELECT or WITH…SELECT, no other statements and no trailing text; list columns explicitly (never *); give every column a short, human Azerbaijani alias in double quotes (money ones end with " (₼)"); never return id columns, show names instead; money in manat with ROUND(x/100.0,2), *_milli with ROUND(x/1000.0,3).
 Periods: compare the epoch-ms columns with the numbers given in the question (for example o.closed_at >= TODAY_START); never use 'now' or 'localtime'. Filter by a period ONLY when the question names one (bu gün, dünən, bu həftə, keçən həftə, bu ay, keçən ay, a date or hour); questions like "hansı masada orta çek ən böyükdür" or "ən çox hansı saatlarda satış olur" name none and cover all time. Say the period in explain. Hour of day = strftime('%H', x/1000, 'unixepoch', '+4 hours').
 At most 50 rows with an ORDER BY that answers the question. If the schema cannot answer it, sql = "".
+Names the owner typed (a dish, waiter, supplier, table) may be misspelt, shortened or typed without Azerbaijani letters (e→ə, i→ı, c→ç, s→ş, g→ğ, o→ö, u→ü): never compare names with =; match a short distinctive part with LIKE, e.g. name_az LIKE '%oban%' for "coban salati". Guess the most likely meaning of a vague question rather than returning "".
 explain: one short Azerbaijani sentence saying what the query counts.`;
 const SQL_JSON={type:'object',properties:{sql:{type:'string'},explain:{type:'string'}},required:['sql','explain'],additionalProperties:false};
 /**
  * @param {{apiKey?:string,model?:string,fetchImpl?:typeof fetch,timeoutMs?:number,now?:()=>number,log?:(event:string)=>void}} [options]
- * @returns {null | ((question:string, today?:string) => Promise<{sql:string,explain:string}|null>)}
+ * @returns {null | ((question:string, tries?:{sql:string,error:string}[]) => Promise<{sql:string,explain:string}|null>)}
  */
 export function createSqlWriter({apiKey,model='openai/gpt-oss-120b',fetchImpl=fetch,timeoutMs=10000,now=Date.now,log=_event=>{}}={}){
  if(!apiKey)return null;
- return async(question,today)=>{
+ // tries: earlier queries for this question that failed on the till or found nothing; the next one is written knowing why.
+ return async(question,tries=[])=>{
   try{
+   const earlier=tries.map(x=>`Earlier query: ${x.sql}\nTill answered: ${x.error}`).join('\n');
    const response=await fetchImpl('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{authorization:'Bearer '+apiKey,'content-type':'application/json'},signal:AbortSignal.timeout(timeoutMs),
     body:JSON.stringify({model,temperature:0,max_completion_tokens:900,...(model.startsWith('openai/gpt-oss')?{reasoning_effort:'low'}:{}),response_format:{type:'json_schema',json_schema:{name:'pos_sql',strict:true,schema:SQL_JSON}},
-     messages:[{role:'system',content:SQL_SYSTEM},{role:'user',content:`${periods(now())}\nQuestion: ${String(question).slice(0,600)}`}]})});
+     messages:[{role:'system',content:SQL_SYSTEM},{role:'user',content:`${periods(now())}\nQuestion: ${String(question).slice(0,600)}${earlier?`\n${earlier}\nWrite a corrected query: fix the error, or match names more loosely when nothing was found.`:''}`}]})});
    if(!response.ok){log('groq_sql_http_'+response.status);return null;}
    const out=JSON.parse((await response.json())?.choices?.[0]?.message?.content||'null');
    if(!out||typeof out.sql!=='string')return null;
@@ -156,5 +162,28 @@ export function createSqlWriter({apiKey,model='openai/gpt-oss-120b',fetchImpl=fe
    if(sql&&!/^(?:select|with)\b/i.test(sql))return{sql:'',explain:''};
    log('groq_sql_ok');return{sql:sql.slice(0,4000),explain:typeof out.explain==='string'?out.explain.slice(0,300):''};
   }catch(error){log('groq_sql_failed:'+(error?.name||'error'));return null;}
+ };
+}
+
+const SAY_JSON={type:'object',properties:{answer:{type:'string'}},required:['answer'],additionalProperties:false};
+/**
+ * One or two plain sentences answering the owner's question from the rows the till returned. Numbers come only from the rows.
+ * @param {{apiKey?:string,model?:string,fetchImpl?:typeof fetch,timeoutMs?:number,log?:(event:string)=>void}} [options]
+ * @returns {null | ((question:string, data:{columns:string[],rows:unknown[][]}, language?:string) => Promise<string|null>)}
+ */
+export function createDataSayer({apiKey,model='openai/gpt-oss-120b',fetchImpl=fetch,timeoutMs=8000,log=_event=>{}}={}){
+ if(!apiKey)return null;
+ return async(question,data,language='az')=>{
+  try{
+   const table=JSON.stringify({columns:data.columns,rows:data.rows.slice(0,20)}).slice(0,3000);
+   const response=await fetchImpl('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{authorization:'Bearer '+apiKey,'content-type':'application/json'},signal:AbortSignal.timeout(timeoutMs),
+    body:JSON.stringify({model,temperature:0,max_completion_tokens:400,...(model.startsWith('openai/gpt-oss')?{reasoning_effort:'low'}:{}),response_format:{type:'json_schema',json_schema:{name:'pos_answer',strict:true,schema:SAY_JSON}},
+     messages:[{role:'system',content:`You answer a restaurant owner's question from rows their till just returned. Write 1-2 short, plain sentences in ${language==='tr'?'Turkish':language==='en'?'English':'Azerbaijani'} that answer it directly (the top name, the total, the comparison) and name the period if the question has one. Use only numbers present in the rows, written as they are, with ₼ for manat. No markdown, no guessing beyond the rows; if the rows do not answer the question, say what they do show.`},
+      {role:'user',content:`Question: ${String(question).slice(0,600)}\nRows: ${table}`}]})});
+   if(!response.ok){log('groq_say_http_'+response.status);return null;}
+   const out=JSON.parse((await response.json())?.choices?.[0]?.message?.content||'null');
+   const answer=typeof out?.answer==='string'?out.answer.trim().slice(0,500):'';
+   log(answer?'groq_say_ok':'groq_say_empty');return answer||null;
+  }catch(error){log('groq_say_failed:'+(error?.name||'error'));return null;}
  };
 }

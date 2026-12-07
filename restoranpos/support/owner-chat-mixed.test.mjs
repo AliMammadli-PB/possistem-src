@@ -17,7 +17,7 @@ test('a new several-part sentence drops an open confirmation and is read afresh'
  assert.equal(calls,2);assert.match(r.body,/2 istək/);assert.equal(c.state.jobs.length,0);});
 test('a sum over nothing is "no data", not a dash',async()=>{
  const c=chat({help:unknown,understand:async()=>({kind:'data_question',commands:[],unsupported:[],ignored:[],reply:''}),writeSql:async()=>({sql:'SELECT NULL AS "Xərc (₼)"',explain:'Bu ayın xərcləri.'})});
- assert.match((await c.send('bu ay xerclerim ne qederdir')).body,/uyğun məlumat tapılmadı/);});
+ assert.match((await c.send('bu il endirimlerim ne qederdir')).body,/uyğun məlumat tapılmadı/);});
 test('a part Groq dropped is put back (rules first, else a data question); "sən kimsən" in ignored is answered',async()=>{const asked=[];
  const c=chat({help:unknown,understand:async()=>({kind:'commands',commands:['ən çox satılan mallar'],unsupported:[],ignored:['salam sen kimsen'],reply:''}),writeSql:async q=>{asked.push(q);return{sql:'SELECT 12.5 AS "Orta çek (₼)"',explain:'Orta çek.'};}});
  const r=await c.send('salam sen kimsen, en cox satilan yemekler, ortalama cek ne qederdir');
