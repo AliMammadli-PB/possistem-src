@@ -74,6 +74,9 @@ export default function ChatPage({ standalone = false }: { standalone?: boolean 
   const scrollerRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  // While the user is typing, a 12s poll must not yank the viewport / steal the
+  // keyboard. Auto-scroll is suppressed unless the move is the user's own (force).
+  const composingRef = useRef(false);
 
   const messages = useMemo(() => {
     const server = state.data?.messages ?? [];
@@ -92,9 +95,11 @@ export default function ChatPage({ standalone = false }: { standalone?: boolean 
   const lastMessage = messages[messages.length - 1];
   const scrollKey = `${messages.length}:${lastMessage?.id ?? ''}:${lastMessage?.body.length ?? 0}:${sending ? 1 : 0}`;
 
-  const scrollToBottom = useCallback(() => {
+  const scrollToBottom = useCallback((force = false) => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
+    // A background poll must not scroll while the composer is focused.
+    if (!force && composingRef.current) return;
     // Always jump to the last bubble (welcome → … → SON HESABAT / MASALAR).
     const max = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
     scroller.scrollTop = max;
@@ -138,7 +143,7 @@ export default function ChatPage({ standalone = false }: { standalone?: boolean 
     };
     setOptimistic((prev) => [...prev, pending]);
     setDraft('');
-    scrollToBottom();
+    scrollToBottom(true);
 
     try {
       const result = await botMessage(trimmed, id);
@@ -149,7 +154,7 @@ export default function ChatPage({ standalone = false }: { standalone?: boolean 
       );
       await state.reload();
       setOptimistic([]);
-      scrollToBottom();
+      scrollToBottom(true);
     } catch (error) {
       setOptimistic((prev) => prev.filter((m) => m.clientMessageId !== id));
       setLocalError(
@@ -161,7 +166,7 @@ export default function ChatPage({ standalone = false }: { standalone?: boolean 
     } finally {
       setSending(false);
       inputRef.current?.focus();
-      scrollToBottom();
+      scrollToBottom(true);
     }
   }
 
@@ -299,6 +304,8 @@ export default function ChatPage({ standalone = false }: { standalone?: boolean 
             value={draft}
             disabled={sending}
             placeholder="Mesaj yazın… məs: X HESABAT"
+            onFocus={() => { composingRef.current = true; }}
+            onBlur={() => { composingRef.current = false; }}
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === 'Enter' && !event.shiftKey) {
