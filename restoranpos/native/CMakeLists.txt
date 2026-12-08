@@ -50,7 +50,10 @@ if(MSVC)
     set(POS_WARNING_FLAGS /W4 /wd4100)
 else()
     add_compile_options(-Wno-unknown-pragmas)
-    add_link_options(-static -static-libgcc -static-libstdc++)
+    # macOS has no static libSystem; the system C++ runtime ships with every Mac.
+    if(NOT APPLE)
+        add_link_options(-static -static-libgcc -static-libstdc++)
+    endif()
     set(POS_WARNING_FLAGS -Wall -Wextra -Wno-unused-parameter)
 endif()
 
