@@ -3,28 +3,33 @@
 function createAssistantClient({credentials,fetchImpl=fetch,historyStore,runReports}){
  const clean=c=>JSON.stringify([c.customerId,c.deviceId,c.actorId,c.loginAt,[...(c.permissions||[])].sort()]);
  let grant=null;
- const accessDenied=()=>Object.assign(Error('Bu əməliyyat üçün icazə yoxdur. Xüsusi girişi aktiv edin.'),{code:'E_ACCESS_DENIED'});
+ const accessDenied=(message='Bu əməliyyat üçün xüsusi icazə lazımdır. Çatda “/rules kod” yazın.')=>Object.assign(Error(message),{code:'E_ACCESS_DENIED'});
  async function requestAccess(action,payload,before,scope){
   if(action==='access:lock'){grant=null;return {};}
   const unlock=action==='access:unlock';
   if(!unlock&&!['access:check','access:reports'].includes(action))throw accessDenied();
-  if(!unlock&&(!grant||grant.scope!==scope||grant.expiresAt<=Date.now()))throw accessDenied();
-  const startGrant=grant;
-  const body=unlock?{code:payload.code}:{token:grant.token};
+  // access:check names the action, so the server can apply the admin's rule even without a code (free / off).
+  const task=action==='access:check'&&typeof payload.task==='string'&&/^[A-Za-z]{1,40}$/.test(payload.task)?payload.task:null;
+  const live=!!grant&&grant.scope===scope&&grant.expiresAt>Date.now();
+  if(!unlock&&!live&&!task)throw accessDenied();
+  const startGrant=live?grant:null;
+  const body=unlock?{code:payload.code}:{...(live?{token:grant.token}:{}),...(task?{action:task}:{})};
   const base=new URL(before.baseUrl);
   if(base.protocol!=='https:'||base.hostname!=='possistem.az')throw accessDenied();
   const response=await fetchImpl(base.href.replace(/\/$/,'')+'/customer/assistant/v1/access/'+(unlock?'unlock':'check'),{
    method:'POST',redirect:'error',headers:{authorization:'Bearer '+before.token,'content-type':'application/json',
     'x-pos-device':before.deviceId,'x-pos-actor':before.actorId},body:JSON.stringify(body),signal:AbortSignal.timeout(10000),
   });
-  if(clean(await credentials())!==scope||!response.ok){if(!unlock&&grant===startGrant)grant=null;throw accessDenied();}
-  const data=await response.json();
+  if(clean(await credentials())!==scope)throw accessDenied();
+  const data=await response.json().catch(()=>({}));
+  if(data.code==='ACTION_OFF')throw accessDenied(typeof data.error==='string'?data.error.slice(0,200):'Bu əməliyyat bağlanıb.');
+  if(!response.ok){if(unlock)throw accessDenied('Xüsusi kod yanlışdır və ya bu restoran üçün qurulmayıb.');if(startGrant&&grant===startGrant)grant=null;throw accessDenied();}
   if(unlock){
    if(typeof data.token!=='string'||!Number.isSafeInteger(data.expiresAt))throw accessDenied();
    grant={token:data.token,expiresAt:data.expiresAt,scope};
    return{expiresAt:data.expiresAt};
   }
-  if(grant!==startGrant||data.active!==true)throw accessDenied();
+  if((startGrant&&grant!==startGrant)||data.active!==true)throw accessDenied();
   if(action==='access:check')return {active:true};
   if(!before.permissions?.includes('database.maintainLocal')||
    !['previewReports','previewCurrentX','delete'].includes(payload.request?.action)||!runReports)throw accessDenied();

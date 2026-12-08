@@ -867,7 +867,7 @@ var PsStockAssistant = (() => {
             if (task.protocol !== 1 || !methods.includes(task.name) || !Array.isArray(task.args) || task.args.length > 5) throw Error("Server uy\u011Fun olmayan \u0259m\u0259liyyat ist\u0259di.");
             const write = writes.has(task.name);
             if (write && (!/^(confirm|tesdiq( et|le|leyirem)?|beli|he|yes|setup:save)$/.test(normalize2(input)) || !approved || approved.name !== task.name || stable(approved.args) !== stable(task.args))) throw Error("D\u0259yi\u015Fiklik \u0259vv\u0259lc\u0259d\u0259n g\xF6st\u0259ril\u0259n planla uy\u011Fun deyil. Yenid\u0259n plan qurun.");
-            if ((write || task.name === "openPayment") && authorizeWrite) await authorizeWrite();
+            if ((write || task.name === "openPayment") && authorizeWrite) await authorizeWrite(task.name);
             if (task.name === "openPayment" && input !== "subscription:pay") throw Error("\xD6d\u0259ni\u015F a\xE7maq \xFC\xE7\xFCn d\xFCym\u0259ni se\xE7in.");
             let outcome;
             try {
@@ -882,7 +882,7 @@ var PsStockAssistant = (() => {
             response = await call("result", { sessionId: session.sessionId, secret: session.secret, requestId, taskId: task.id, outcome });
           }
           if (!valid()) throw Error("Hesab d\u0259yi\u015Fib.");
-          if (response.approval && writes.has(response.approval.name) && authorizeWrite) await authorizeWrite();
+          if (response.approval && writes.has(response.approval.name) && authorizeWrite) await authorizeWrite(response.approval.name);
           approval = response.approval || null;
           return response.reply;
         } catch (e) {
@@ -16740,7 +16740,7 @@ function _psNavTabMatches(to, location) {
   const wanted = new URLSearchParams(to.slice(q)).get("tab");
   return wanted === new URLSearchParams(location.search || "").get("tab");
 }
-const _PS_BUILD = "1.10.57 · 8032b2f";
+const _PS_BUILD = "1.10.58 · 8032b2f";
 function RefundByCodePage() {
   const [code, setCode] = reactExports.useState("");
   const [found, setFound] = reactExports.useState(null);
@@ -33686,11 +33686,11 @@ function SupportPage() {
       has: (key) => useAuthStore.getState?.()?.hasPermission?.(key) ?? has(key),
       billing: window.possistemBilling,
       transport: (payload) => window.pos.support.assistant(payload),
-      authorizeWrite: async () => {
-        const r = await window.pos.support.assistant({ action: "access:check" });
+      // The server applies the admin's rule for this action (free / code / off) for this restaurant.
+      authorizeWrite: async (task) => {
+        const r = await window.pos.support.assistant({ action: "access:check", task });
         if (!r.success) {
-          setAccessUntil(0);
-          throw Object.assign(Error(needsAccess), { code: "E_ACCESS_DENIED" });
+          throw Object.assign(Error(r.error?.message || needsAccess), { code: "E_ACCESS_DENIED" });
         }
       },
       valid

@@ -58,3 +58,39 @@ test('desktop keeps the grant in the main client and clears it for a new PIN ses
   loginAt++;
   await assert.rejects(client.request({ action: 'access:check' }), { code: 'E_ACCESS_DENIED' });
 });
+
+test('access:check names the action so the admin rule applies without a code', async () => {
+  const { createAssistantClient } = await import('./online-client.cjs');
+  const requests = [];
+  let answer = { status: 200, body: { active: true } };
+  const client = createAssistantClient({
+    credentials: async () => ({ token: 'fixture-bearer', baseUrl: 'https://possistem.az/pos/api',
+      customerId: 'c', deviceId: 'd', actorId: 'a', permissions: ['reports.z'], loginAt: 1 }),
+    fetchImpl: async (url, options) => {
+      requests.push(JSON.parse(options.body));
+      if (url.endsWith('/unlock')) return { ok: true, json: async () => ({ token: 'grant', expiresAt: Date.now() + 5000 }) };
+      return { ok: answer.status === 200, json: async () => answer.body };
+    },
+  });
+  // free: no code sent, server allows
+  assert.deepEqual(await client.request({ action: 'access:check', task: 'reportZ' }), { active: true });
+  assert.deepEqual(requests.at(-1), { action: 'reportZ' });
+  // off: the admin's message reaches the chat
+  answer = { status: 403, body: { error: 'Bu əməliyyat admin tərəfindən bağlanıb.', code: 'ACTION_OFF' } };
+  await assert.rejects(client.request({ action: 'access:check', task: 'writeOff' }), { code: 'E_ACCESS_DENIED', message: /admin tərəfindən bağlanıb/ });
+  // code needed and none given: tells how to unlock
+  answer = { status: 403, body: { error: 'denied' } };
+  await assert.rejects(client.request({ action: 'access:check', task: 'save' }), { message: /\/rules kod/ });
+  // with a grant, token and action both go to the server; an "off" answer keeps the grant
+  await client.request({ action: 'access:unlock', code: 'fixture-code-12' });
+  answer = { status: 403, body: { error: 'Bağlıdır', code: 'ACTION_OFF' } };
+  await assert.rejects(client.request({ action: 'access:check', task: 'writeOff' }), { message: 'Bağlıdır' });
+  answer = { status: 200, body: { active: true } };
+  await client.request({ action: 'access:check', task: 'save' });
+  assert.deepEqual(requests.at(-1), { token: 'grant', action: 'save' });
+  // a malformed action name is never forwarded
+  await client.request({ action: 'access:lock' });
+  const before = requests.length;
+  await assert.rejects(client.request({ action: 'access:check', task: '../x' }), { code: 'E_ACCESS_DENIED' });
+  assert.equal(requests.length, before);
+});

@@ -1,16 +1,31 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { api } from '../lib/api';
 
+type Mode = 'free' | 'code' | 'off';
+const groups: Array<[string, string]> = [
+  ['reportX', 'X hesabat'],
+  ['reportZ', 'Z hesabat (günü bağlamaq)'],
+  ['stock', 'Anbar: qalıq, silmə, mal qəbulu, alışı ləğv'],
+  ['menu', 'Menyu, xammal və resept yaratmaq'],
+  ['tables', 'Masa və zal dəyişiklikləri'],
+  ['printer', 'Printer testi'],
+  ['payment', 'Abunə ödənişini açmaq'],
+];
+const modeLabels: Array<[Mode, string]> = [['free', 'Sərbəst'], ['code', 'Xüsusi kodla'], ['off', 'Bağlı']];
+
 export function CustomerAssistantAccess({ customerId, email }: { customerId: string; email?: string | null }) {
   const [enabled, setEnabled] = useState<boolean | null>(null);
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [modes, setModes] = useState<Record<string, Mode> | null>(null);
+  const [policyBusy, setPolicyBusy] = useState(false);
+  const [policyMessage, setPolicyMessage] = useState('');
   const url = `/customers/${customerId}/assistant-access`;
   useEffect(() => {
     let current = true;
-    void api<{ enabled: boolean }>(url).then(result => {
-      if (current) setEnabled(result.enabled);
+    void api<{ enabled: boolean; modes?: Record<string, Mode> }>(url).then(result => {
+      if (current) { setEnabled(result.enabled); setModes(result.modes ?? null); }
     }).catch(() => {
       if (current) setMessage('Köməkçi icazəsinin vəziyyəti alınmadı.');
     });
@@ -32,6 +47,21 @@ export function CustomerAssistantAccess({ customerId, email }: { customerId: str
       setBusy(false);
     }
   }
+  async function changeMode(group: string, value: Mode) {
+    if (!modes || policyBusy) return;
+    const next = { ...modes, [group]: value };
+    setPolicyBusy(true);
+    setPolicyMessage('');
+    try {
+      const result = await api<{ modes: Record<string, Mode> }>(`/customers/${customerId}/assistant-policy`, { method: 'PUT', body: JSON.stringify({ modes: next }) });
+      setModes(result.modes);
+      setPolicyMessage('Saxlanıldı. Kassada dərhal qüvvədədir.');
+    } catch {
+      setPolicyMessage('Qayda saxlanmadı. Yenidən yoxlayın.');
+    } finally {
+      setPolicyBusy(false);
+    }
+  }
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (code.length >= 12) void save(code);
@@ -48,5 +78,17 @@ export function CustomerAssistantAccess({ customerId, email }: { customerId: str
       {enabled && <button className="btn" type="button" disabled={busy} onClick={() => void save(null)}>Xüsusi girişi söndür</button>}
     </form>
     {message && <p role="status">{message}</p>}
+    <h3>Köməkçi nəyi edə bilər</h3>
+    <p className="muted">Sərbəst: kod istəmir, yalnız işçinin öz kassa icazəsi lazımdır. Xüsusi kodla: chat-də “/rules kod” yazılmalıdır. Bağlı: köməkçi bunu heç etmir. Kassa 1.10.58 və yenisində işləyir.</p>
+    {modes ? <div className="table-wrap"><table>
+      <tbody>{groups.map(([group, label]) => <tr key={group}>
+        <td>{label}</td>
+        <td><select aria-label={label} value={modes[group] ?? 'code'} disabled={policyBusy}
+          onChange={event => void changeMode(group, event.target.value as Mode)}>
+          {modeLabels.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+        </select></td>
+      </tr>)}</tbody>
+    </table></div> : enabled !== null && <p className="muted">Qaydalar yüklənmədi.</p>}
+    {policyMessage && <p role="status">{policyMessage}</p>}
   </section>;
 }

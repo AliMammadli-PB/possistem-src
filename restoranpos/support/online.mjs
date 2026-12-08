@@ -29,14 +29,14 @@ export function createOnlineConversation({api,has,billing,transport,language='az
     if(task.protocol!==1||!methods.includes(task.name)||!Array.isArray(task.args)||task.args.length>5)throw Error('Server uyğun olmayan əməliyyat istədi.');
     const write=writes.has(task.name);
     if(write&&(!/^(confirm|tesdiq( et|le|leyirem)?|beli|he|yes|setup:save)$/.test(normalize(input))||!approved||approved.name!==task.name||stable(approved.args)!==stable(task.args)))throw Error('Dəyişiklik əvvəlcədən göstərilən planla uyğun deyil. Yenidən plan qurun.');
-    if((write||task.name==='openPayment')&&authorizeWrite)await authorizeWrite();
+    if((write||task.name==='openPayment')&&authorizeWrite)await authorizeWrite(task.name);
     if(task.name==='openPayment'&&input!=='subscription:pay')throw Error('Ödəniş açmaq üçün düyməni seçin.');
     let outcome;try{sentWrite=sentWrite||write;if(write)lastWrite=task.name;const value=await tools[task.name](...task.args,...(['openPayment','setupCreateRaw','setupCreateMenu','setupSaveRecipe','setupCreateTable','tableApply','tableCreateArea','tableCreateMany','printerTest','reportX','writeOff','receiveGoods','reportZ'].includes(task.name)?[valid]:[]));outcome={value};}catch(e){outcome={error:e.message||'Yerli əməliyyat alınmadı.'};}
     if(!valid())throw Error('Hesab dəyişib.');
     response=await call('result',{sessionId:session.sessionId,secret:session.secret,requestId,taskId:task.id,outcome});
    }
    if(!valid())throw Error('Hesab dəyişib.');
-   if(response.approval&&writes.has(response.approval.name)&&authorizeWrite)await authorizeWrite();
+   if(response.approval&&writes.has(response.approval.name)&&authorizeWrite)await authorizeWrite(response.approval.name);
    approval=response.approval||null;return response.reply;
   }catch(e){session=null;approval=null;if(e.code==='E_ACCESS_DENIED')throw e;throw Error((e.message||'Bağlantı yoxdur.')+(!sentWrite&&/^(?:İnternet yoxdur|Köməkçi serverinə)/.test(e.message||'')?' Heç bir əmr icra olunmadı, kassada heç nə dəyişmədi.':'')+(sentWrite?' Nəticəni '+(lastWrite==='printerTest'?'Parametrlər → Printerdən':['tableApply','tableCreateArea','setupCreateTable'].includes(lastWrite)?'Masa idarəsindən':lastWrite==='setupSaveRecipe'?'Kalkulyasiyadan':'Anbardan')+' yoxlayın; əməliyyat avtomatik təkrarlanmayacaq.':''));}finally{locked=false;}
  }};
