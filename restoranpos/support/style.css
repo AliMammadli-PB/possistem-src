@@ -20,3 +20,4 @@
 
 .ps-support-report-offer { flex: 0 0 auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0; }
 .ps-support-report-offer p { margin: 0; font-size: .875rem; }
+.ps-support-dates{display:flex;align-items:end;flex-wrap:wrap;gap:10px;padding:10px 12px;border:1px solid #d4dfef;border-radius:10px;background:#f7faff}.ps-support-dates label{display:grid;gap:4px;font-size:13px;font-weight:600}.ps-support-dates input{min-height:44px;padding:8px 10px;border:1px solid #cbd9ef;border-radius:8px;color:#12325b;background:white}

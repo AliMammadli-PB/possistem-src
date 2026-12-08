@@ -16740,7 +16740,7 @@ function _psNavTabMatches(to, location) {
   const wanted = new URLSearchParams(to.slice(q)).get("tab");
   return wanted === new URLSearchParams(location.search || "").get("tab");
 }
-const _PS_BUILD = "1.10.59 · 8032b2f";
+const _PS_BUILD = "1.10.60 · 8032b2f";
 function RefundByCodePage() {
   const [code, setCode] = reactExports.useState("");
   const [found, setFound] = reactExports.useState(null);
@@ -33529,6 +33529,7 @@ function SupportPage() {
   const session = useAuthStore((s) => s.session), owner = session?.userId, has = useAuthStore((s) => s.hasPermission) || (() => false), rights = ["inventory.view", "inventory.manage", "inventory.adjust", "catalog.manage", "reports.view", "cash.accounts", "order.view", "recipes.manage", "tables.layout", "receipt.print", "printer.manage", "reports.x", "suppliers.view", "delivery.view", "suppliers.manage", "suppliers.receive", "reports.z"].map((key) => has(key)).join(",");
   const demoReports = Boolean(window.possistemDemoReportMaintenance);
   const canDeleteReports = demoReports ? has("reports.z") : has("database.maintainLocal");
+  const [pickDates, setPickDates] = reactExports.useState(null);
   const [accessBusy, setAccessBusy] = reactExports.useState(false), [accessUntil, setAccessUntil] = reactExports.useState(0);
   const [reportOffer, setReportOffer] = reactExports.useState(null), [animatedId, setAnimatedId] = reactExports.useState(null);
   const accessOn = accessUntil > Date.now();
@@ -33763,6 +33764,7 @@ function SupportPage() {
     }
   };
   const switchMode = (value) => {
+    setPickDates(null);
     setReportReview(null);
     setReportDates(null);
     setReportOffer(null);
@@ -33935,10 +33937,15 @@ function SupportPage() {
       onClick: () => void localReportAction({ action: "previewDemoSales", ...reportOffer.demoDay ? { expectedBusinessDay: reportOffer.demoDay.id } : {} })
     },
     t("Demo sat\u0131\u015Flar\u0131na bax", "Demo sat\u0131\u015Flar\u0131n\u0131 incele", "Review demo sales")
-  ), /* @__PURE__ */ psH("p", null, reportOffer.demoSales ? t("Bu demo sessiyas\u0131n\u0131n \xF6d\u0259nilmi\u015F sat\u0131\u015Flar\u0131", "Bu demo oturumunun \xF6denmi\u015F sat\u0131\u015Flar\u0131", "Paid sales in this demo session") : t("Tarix \xFCzr\u0259 silm\u0259 saxlanm\u0131\u015F hesabatlara aiddir.", "Tarih aral\u0131\u011F\u0131 kay\u0131tl\u0131 raporlar\u0131 kapsar.", "Date range deletion applies to saved reports."))), /* @__PURE__ */ psH("form", { onSubmit: (e) => {
+  ), /* @__PURE__ */ psH("p", null, reportOffer.demoSales ? t("Bu demo sessiyas\u0131n\u0131n \xF6d\u0259nilmi\u015F sat\u0131\u015Flar\u0131", "Bu demo oturumunun \xF6denmi\u015F sat\u0131\u015Flar\u0131", "Paid sales in this demo session") : t("Tarix \xFCzr\u0259 silm\u0259 saxlanm\u0131\u015F hesabatlara aiddir.", "Tarih aral\u0131\u011F\u0131 kay\u0131tl\u0131 raporlar\u0131 kapsar.", "Date range deletion applies to saved reports."))), pickDates && /* @__PURE__ */ psH("div", { className: "ps-support-dates" }, /* @__PURE__ */ psH("label", null, t("Ba\u015Flan\u011F\u0131c", "Ba\u015Flang\u0131\xE7", "From"), /* @__PURE__ */ psH("input", { type: "date", value: pickDates.from, max: pickDates.to || void 0, onChange: (e) => setPickDates((d) => ({ ...d, from: e.target.value })) })), /* @__PURE__ */ psH("label", null, t("Son", "Biti\u015F", "To"), /* @__PURE__ */ psH("input", { type: "date", value: pickDates.to, min: pickDates.from || void 0, onChange: (e) => setPickDates((d) => ({ ...d, to: e.target.value })) })), /* @__PURE__ */ psH("button", { type: "button", disabled: !pickDates.from, onClick: () => {
+    const az = (v) => v.split("-").reverse().join("."), to = pickDates.to || pickDates.from, range = to === pickDates.from ? az(to) : az(pickDates.from) + " - " + az(to);
+    editDraft((draft.trim() + " " + range).trim());
+    setPickDates(null);
+    composer.current?.focus();
+  } }, t("Suala \u0259lav\u0259 et", "Soruya ekle", "Add to question")), /* @__PURE__ */ psH("button", { type: "button", onClick: () => setPickDates(null) }, t("Ba\u011Fla", "Kapat", "Close"))), /* @__PURE__ */ psH("form", { onSubmit: (e) => {
     e.preventDefault();
     send(draft, draft, true);
-  } }, /* @__PURE__ */ psH("textarea", { ref: composer, "aria-label": t("Mesaj", "Mesaj", "Message"), rows: "2", maxLength: "4000", value: draft, disabled: busy || reportBusy || !!reportReview || !!reportDates || mode === "assistant" && !canDeleteReports && (loading || offline || !chat.current), onChange: (e) => editDraft(e.target.value), placeholder: t("Mesaj\u0131n\u0131z\u0131 yaz\u0131n\u2026", "Mesaj\u0131n\u0131z\u0131 yaz\u0131n\u2026", "Write a message\u2026"), onKeyDown: (e) => {
+  } }, mode === "assistant" && /* @__PURE__ */ psH("button", { type: "button", className: "ps-support-date-toggle", "aria-expanded": !!pickDates, disabled: busy || reportBusy || !!reportReview || !!reportDates, onClick: () => setPickDates((d) => d ? null : { from: "", to: "" }) }, t("Tarix", "Tarih", "Date")), /* @__PURE__ */ psH("textarea", { ref: composer, "aria-label": t("Mesaj", "Mesaj", "Message"), rows: "2", maxLength: "4000", value: draft, disabled: busy || reportBusy || !!reportReview || !!reportDates || mode === "assistant" && !canDeleteReports && (loading || offline || !chat.current), onChange: (e) => editDraft(e.target.value), placeholder: t("Mesaj\u0131n\u0131z\u0131 yaz\u0131n\u2026", "Mesaj\u0131n\u0131z\u0131 yaz\u0131n\u2026", "Write a message\u2026"), onKeyDown: (e) => {
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       send(draft, draft, true);
