@@ -1,18 +1,34 @@
 'use strict';
 // Main process only. Tokens never reach the renderer or conversation payload.
-function createAssistantClient({credentials,fetchImpl=fetch,historyStore,runReports}){
+// The special-code grant lasts until the admin changes or disables the code. It belongs to this
+// till + staff member and survives PIN logins and restarts (saved only when OS encryption is available).
+function createGrantStore(){
+ let electron=null;const fs=require('node:fs'),path=require('node:path');
+ const file=key=>{electron??=require('electron');return path.join(electron.app.getPath('userData'),'assistant-access',key+'.json');};
+ const crypt=()=>{electron??=require('electron');return electron.safeStorage?.isEncryptionAvailable?.()?electron.safeStorage:null;};
+ return{
+  load(key){try{const c=crypt();if(!c)return null;const g=JSON.parse(c.decryptString(Buffer.from(fs.readFileSync(file(key),'utf8'),'base64')));return typeof g.token==='string'&&Number.isSafeInteger(g.expiresAt)?g:null;}catch{return null;}},
+  save(key,g){try{const c=crypt();if(!c)return;fs.mkdirSync(path.dirname(file(key)),{recursive:true,mode:0o700});fs.writeFileSync(file(key),c.encryptString(JSON.stringify({token:g.token,expiresAt:g.expiresAt})).toString('base64'),{mode:0o600});}catch{/* memory only */}},
+  clear(key){try{fs.unlinkSync(file(key));}catch{/* nothing saved */}},
+ };
+}
+function createAssistantClient({credentials,fetchImpl=fetch,historyStore,runReports,grantStore}){
  const clean=c=>JSON.stringify([c.customerId,c.deviceId,c.actorId,c.loginAt,[...(c.permissions||[])].sort()]);
+ const crypto=require('node:crypto'),grantKey=c=>crypto.createHash('sha256').update(JSON.stringify(['assistant-access',c.customerId,c.deviceId,c.actorId])).digest('hex');
  let grant=null;
+ const grantFor=key=>{if(grant?.key!==key){grantStore??=createGrantStore();const saved=grantStore.load(key);grant=saved?{...saved,key}:null;}return grant&&grant.expiresAt>Date.now()?grant:null;};
+ const dropGrant=key=>{if(grant?.key===key)grant=null;grantStore?.clear(key);};
  const accessDenied=(message='Bu əməliyyat üçün xüsusi icazə lazımdır. Çatda “/rules kod” yazın.')=>Object.assign(Error(message),{code:'E_ACCESS_DENIED'});
  async function requestAccess(action,payload,before,scope){
-  if(action==='access:lock'){grant=null;return {};}
+  const key=grantKey(before);
+  if(action==='access:lock'){dropGrant(key);return {};}
+  if(action==='access:status')return {expiresAt:grantFor(key)?.expiresAt||0};
   const unlock=action==='access:unlock';
   if(!unlock&&!['access:check','access:reports'].includes(action))throw accessDenied();
   // access:check names the action, so the server can apply the admin's rule even without a code (free / off).
   const task=action==='access:check'&&typeof payload.task==='string'&&/^[A-Za-z]{1,40}$/.test(payload.task)?payload.task:null;
-  const live=!!grant&&grant.scope===scope&&grant.expiresAt>Date.now();
+  const startGrant=unlock?null:grantFor(key),live=!!startGrant;
   if(!unlock&&!live&&!task)throw accessDenied();
-  const startGrant=live?grant:null;
   const body=unlock?{code:payload.code}:{...(live?{token:grant.token}:{}),...(task?{action:task}:{})};
   const base=new URL(before.baseUrl);
   if(base.protocol!=='https:'||base.hostname!=='possistem.az')throw accessDenied();
@@ -23,10 +39,10 @@ function createAssistantClient({credentials,fetchImpl=fetch,historyStore,runRepo
   if(clean(await credentials())!==scope)throw accessDenied();
   const data=await response.json().catch(()=>({}));
   if(data.code==='ACTION_OFF')throw accessDenied(typeof data.error==='string'?data.error.slice(0,200):'Bu əməliyyat bağlanıb.');
-  if(!response.ok){if(unlock)throw accessDenied('Xüsusi kod yanlışdır və ya bu restoran üçün qurulmayıb.');if(startGrant&&grant===startGrant)grant=null;throw accessDenied();}
+  if(!response.ok){if(unlock)throw accessDenied('Xüsusi kod yanlışdır və ya bu restoran üçün qurulmayıb.');if(startGrant&&grant===startGrant)dropGrant(key);throw accessDenied();}
   if(unlock){
    if(typeof data.token!=='string'||!Number.isSafeInteger(data.expiresAt))throw accessDenied();
-   grant={token:data.token,expiresAt:data.expiresAt,scope};
+   grant={token:data.token,expiresAt:data.expiresAt,key};grantStore??=createGrantStore();grantStore.save(key,grant);
    return{expiresAt:data.expiresAt};
   }
   if((startGrant&&grant!==startGrant)||data.active!==true)throw accessDenied();

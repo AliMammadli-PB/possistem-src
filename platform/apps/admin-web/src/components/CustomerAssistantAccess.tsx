@@ -73,7 +73,7 @@ export function CustomerAssistantAccess({ customerId, email }: { customerId: str
     <form onSubmit={submit} autoComplete="off">
       <label>Yeni xüsusi kod<input type="password" value={code} onChange={event => setCode(event.target.value)}
         minLength={12} maxLength={128} required autoComplete="new-password" /></label>
-      <p className="muted">Ən azı 12 simvol. Aktivləşdirilən icazə 15 dəqiqə davam edir.</p>
+      <p className="muted">Ən azı 12 simvol. Kassada bir dəfə “/rules kod” yazılan icazə həmin işçi və kassa üçün müddətsiz qalır; yeni kod saxlamaq və ya xüsusi girişi söndürmək bütün icazələri bağlayır.</p>
       <button className="btn primary" type="submit" disabled={busy || enabled === null || code.length < 12}>Kodu saxla</button>
       {enabled && <button className="btn" type="button" disabled={busy} onClick={() => void save(null)}>Xüsusi girişi söndür</button>}
     </form>

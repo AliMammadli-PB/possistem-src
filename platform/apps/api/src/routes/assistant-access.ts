@@ -13,7 +13,8 @@ const derive = promisify(scrypt);
 const digest = (value: string) => createHash('sha256').update(value).digest('hex');
 const id = z.string().uuid();
 const code = z.string().min(12).max(128);
-const lifetime = 15 * 60_000;
+// A grant lasts until the admin sets a new code or turns special access off (generation / cascade).
+const lifetime = 3650 * 24 * 60 * 60_000;
 const denial = { error: 'Bu əməliyyat üçün icazə yoxdur. Xüsusi giriş kodunu yoxlayın.' };
 // Each till action belongs to one group; the admin picks per customer: free (no code), code, or off.
 export const actionGroups: Record<string, readonly string[]> = {

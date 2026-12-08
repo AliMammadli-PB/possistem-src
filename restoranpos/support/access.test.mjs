@@ -32,21 +32,24 @@ test('a synthetic demo code activates only the current PIN session, and expires'
   assert.equal(access.active(), false);
 });
 
-test('desktop keeps the grant in the main client and clears it for a new PIN session', async () => {
+test('desktop keeps the grant in the main client across PIN logins and restarts, per till and staff member', async () => {
   const { createAssistantClient } = await import('./online-client.cjs');
-  let loginAt = 20;
+  let loginAt = 20, actorId = 'fixture-worker';
+  const saved = new Map();
+  const grantStore = { load: key => saved.get(key) ?? null, save: (key, g) => saved.set(key, { token: g.token, expiresAt: g.expiresAt }), clear: key => saved.delete(key) };
   const requests = [];
   const handled = [];
   const client = createAssistantClient({
     credentials: async () => ({ token: 'fixture-bearer', baseUrl: 'https://possistem.az/pos/api',
-      customerId: 'fixture-customer', deviceId: 'fixture-device', actorId: 'fixture-worker',
+      customerId: 'fixture-customer', deviceId: 'fixture-device', actorId,
       permissions: ['database.maintainLocal'], loginAt }),
     fetchImpl: async (url, options) => {
       requests.push({ url, body: JSON.parse(options.body) });
       return { ok: true, json: async () => url.endsWith('/unlock')
-        ? { token: 'fixture-main-only', expiresAt: Date.now() + 5000 } : { active: true } };
+        ? { token: 'fixture-main-only', expiresAt: Date.now() + 3650 * 86400000 } : { active: true } };
     },
     runReports: async request => { handled.push(request); return { removed: 0 }; },
+    grantStore,
   });
   await assert.rejects(client.request({ action: 'access:reports', request: { action: 'previewCurrentX' } }), { code: 'E_ACCESS_DENIED' });
   const activation = await client.request({ action: 'access:unlock', code: 'fixture-demo-only' });
@@ -55,8 +58,24 @@ test('desktop keeps the grant in the main client and clears it for a new PIN ses
   assert.deepEqual(handled, [{ action: 'previewCurrentX' }]);
   assert.deepEqual(requests.map(item => new URL(item.url).pathname.split('/').at(-1)), ['unlock', 'check']);
   assert.deepEqual(requests[1].body, { token: 'fixture-main-only' });
+  // A new PIN login keeps the grant; so does a restart (a fresh client reading the saved grant).
   loginAt++;
+  assert.deepEqual(await client.request({ action: 'access:check' }), { active: true });
+  const restarted = createAssistantClient({ credentials: async () => ({ token: 'fixture-bearer', baseUrl: 'https://possistem.az/pos/api',
+    customerId: 'fixture-customer', deviceId: 'fixture-device', actorId, permissions: [], loginAt }),
+    fetchImpl: async () => ({ ok: true, json: async () => ({ active: true }) }), grantStore });
+  assert.ok((await restarted.request({ action: 'access:status' })).expiresAt > Date.now() + 3600 * 86400000);
+  // Another staff member on the same till does not inherit it.
+  actorId = 'other-worker';
   await assert.rejects(client.request({ action: 'access:check' }), { code: 'E_ACCESS_DENIED' });
+  assert.equal((await client.request({ action: 'access:status' })).expiresAt, 0);
+  // Locking clears the saved grant.
+  actorId = 'fixture-worker';
+  await client.request({ action: 'access:lock' });
+  assert.equal((await client.request({ action: 'access:status' })).expiresAt, 0);
+  const afterLock = createAssistantClient({ credentials: async () => ({ token: 'fixture-bearer', baseUrl: 'https://possistem.az/pos/api',
+    customerId: 'fixture-customer', deviceId: 'fixture-device', actorId, permissions: [], loginAt }), fetchImpl: async () => ({ ok: true }), grantStore });
+  assert.equal((await afterLock.request({ action: 'access:status' })).expiresAt, 0);
 });
 
 test('access:check names the action so the admin rule applies without a code', async () => {

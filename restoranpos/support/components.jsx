@@ -75,7 +75,9 @@ function SupportPage(){
  };
  reactExports.useEffect(()=>{
   if(!accessUntil)return;
-  const timer=setTimeout(()=>{setAccessUntil(0);setReportOffer(null);setReportDates(null);setReportReview(null);},Math.max(0,accessUntil-Date.now()));
+  // setTimeout fires at once past ~24.8 days, so a long-lived grant gets no timer.
+  const wait=accessUntil-Date.now();if(wait>2**31-1)return;
+  const timer=setTimeout(()=>{setAccessUntil(0);setReportOffer(null);setReportDates(null);setReportReview(null);},Math.max(0,wait));
   return ()=>clearTimeout(timer);
  },[accessUntil]);
  const [reportReview,setReportReview]=reactExports.useState(null),[reportDates,setReportDates]=reactExports.useState(null),[reportBusy,setReportBusy]=reactExports.useState(false);
@@ -121,6 +123,8 @@ function SupportPage(){
  const pull=async()=>{const current=epoch.current;try{const r=await window.pos.support.thread();if(current!==epoch.current)return;if(!r.success)throw Error(r.error?.message||t('Dəstək açıla bilmədi','Destek açılamadı','Support could not open'));const next=r.data.messages||[];setMessages(old=>old.length===next.length&&old.at(-1)?.id===next.at(-1)?.id?old:next);}catch(e){if(current===epoch.current&&modeRef.current==='agent')setError(e.message||String(e))}};
  reactExports.useEffect(()=>{const current=++epoch.current;let unsubscribe;chat.current=null;setLoading(true);setLocal([]);setDraft('');setError('');setMessages([]);setBusy(false);setThinking(false);setAskClear(false);setReportReview(null);setReportDates(null);setReportBusy(false);setReportOutcome('');setReportNotice('');reportLock.current=false;setCopied('');setCopying(false);copyLock.current=false;locked.current=false;
   setAccessBusy(false);setAccessUntil(0);setReportOffer(null);setAnimatedId(null);
+  // A saved special-code grant (till + staff) shows as active again after a restart or PIN login.
+  if(!demoReports)void submitAccess({action:'access:status'}).then(r=>{if(current===epoch.current&&r?.success&&r.data?.expiresAt>Date.now())setAccessUntil(r.data.expiresAt);}).catch(()=>{});
   let previousReply=null,historyLoaded=false;
   // Same user + same rights = same chat. A policy heartbeat re-sends an equal session object; that must not reset the chat.
   const valid=()=>useAuthStore.getState?.()?.session?.userId===owner&&['inventory.view','inventory.manage','inventory.adjust','catalog.manage','reports.view','cash.accounts','order.view','recipes.manage','tables.layout','receipt.print','printer.manage','reports.x','suppliers.view','delivery.view','suppliers.manage','suppliers.receive','reports.z'].map(k=>useAuthStore.getState?.()?.hasPermission?.(k)??has(k)).join(',')===rights;

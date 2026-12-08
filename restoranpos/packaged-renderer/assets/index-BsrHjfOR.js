@@ -16740,7 +16740,7 @@ function _psNavTabMatches(to, location) {
   const wanted = new URLSearchParams(to.slice(q)).get("tab");
   return wanted === new URLSearchParams(location.search || "").get("tab");
 }
-const _PS_BUILD = "1.10.58 · 8032b2f";
+const _PS_BUILD = "1.10.59 · 8032b2f";
 function RefundByCodePage() {
   const [code, setCode] = reactExports.useState("");
   const [found, setFound] = reactExports.useState(null);
@@ -33573,12 +33573,14 @@ function SupportPage() {
   };
   reactExports.useEffect(() => {
     if (!accessUntil) return;
+    const wait = accessUntil - Date.now();
+    if (wait > 2 ** 31 - 1) return;
     const timer = setTimeout(() => {
       setAccessUntil(0);
       setReportOffer(null);
       setReportDates(null);
       setReportReview(null);
-    }, Math.max(0, accessUntil - Date.now()));
+    }, Math.max(0, wait));
     return () => clearTimeout(timer);
   }, [accessUntil]);
   const [reportReview, setReportReview] = reactExports.useState(null), [reportDates, setReportDates] = reactExports.useState(null), [reportBusy, setReportBusy] = reactExports.useState(false);
@@ -33678,6 +33680,10 @@ function SupportPage() {
     setAccessUntil(0);
     setReportOffer(null);
     setAnimatedId(null);
+    if (!demoReports) void submitAccess({ action: "access:status" }).then((r) => {
+      if (current === epoch.current && r?.success && r.data?.expiresAt > Date.now()) setAccessUntil(r.data.expiresAt);
+    }).catch(() => {
+    });
     let previousReply = null, historyLoaded = false;
     const valid = () => useAuthStore.getState?.()?.session?.userId === owner && ["inventory.view", "inventory.manage", "inventory.adjust", "catalog.manage", "reports.view", "cash.accounts", "order.view", "recipes.manage", "tables.layout", "receipt.print", "printer.manage", "reports.x", "suppliers.view", "delivery.view", "suppliers.manage", "suppliers.receive", "reports.z"].map((k) => useAuthStore.getState?.()?.hasPermission?.(k) ?? has(k)).join(",") === rights;
     void PsStockAssistant.openLocalConversation({
