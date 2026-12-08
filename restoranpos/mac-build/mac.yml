@@ -1,0 +1,53 @@
+name: macOS build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build core (arm64 + x86_64)
+        run: |
+          cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+          cmake --build native/build --target restaurant_pos_core -j 4
+          lipo -info native/build/restaurant-pos-core
+      - name: Install packager
+        run: npm install --no-audit --no-fund --ignore-scripts
+      - name: Package
+        run: npx electron-builder --mac --config electron-builder-mac.yml --publish never
+      - name: Check app
+        run: |
+          for d in release-mac/mac*/possistem.app; do codesign --verify --deep --strict "$d" && echo "ok $d"; file "$d/Contents/Resources/native/win32-x64/restaurant-pos-core.exe"; done
+      - name: Smoke test (launch the app)
+        run: |
+          APP=release-mac/mac-arm64/possistem.app
+          "$APP/Contents/MacOS/possistem" > /tmp/app.log 2>&1 &
+          PID=$!
+          sleep 40
+          echo "--- processes"; ps -axo pid,command | grep -i "possistem\|restaurant-pos-core" | grep -v grep || true
+          echo "--- app log"; tail -40 /tmp/app.log || true
+          echo "--- user data"; ls -R ~/Library/Application\ Support/possistem 2>/dev/null | head -40 || true
+          find ~/Library/Application\ Support/possistem -name "*.log" -exec tail -25 {} \; 2>/dev/null | head -80 || true
+          screencapture -x /tmp/smoke.png || true
+          kill -0 $PID && echo "APP ALIVE"
+          pgrep -f restaurant-pos-core && echo "CORE ALIVE"
+          kill $PID || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smoke-screenshot
+          path: /tmp/smoke.png
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Possistem-Mac
+          path: app/release-mac/*.dmg
+          retention-days: 30

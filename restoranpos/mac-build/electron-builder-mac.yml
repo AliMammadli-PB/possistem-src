@@ -1,0 +1,46 @@
+# Restaurant POS for macOS (test builds). Renderer/main in out/ are assembled on the Linux build machine;
+# only the C++ core is compiled here.
+appId: com.cyberplus.maisonaurelia.pos
+productName: possistem
+executableName: possistem
+copyright: Copyright © 2026 Ali Mammadli / possistem
+electronVersion: 43.8.3
+directories:
+  output: release-mac
+  buildResources: build
+files:
+  - out/**/*
+  - build/icon.png
+  - package.json
+extraResources:
+  # ponytail: out/main hardcodes resources/native/win32-x64/restaurant-pos-core.exe; the macOS binary is
+  # placed at that path so main needs no change. Rename both when macOS becomes a supported platform.
+  - from: native/build/restaurant-pos-core
+    to: native/win32-x64/restaurant-pos-core.exe
+  - from: database/migrations
+    to: native/migrations
+  - from: database/seed
+    to: native/seed
+mac:
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  category: public.app-category.business
+  icon: build/icon-mac.png
+  identity: null
+  hardenedRuntime: false
+  artifactName: Possistem-Mac-${version}-${arch}.${ext}
+dmg:
+  artifactName: Possistem-Mac-${version}-${arch}.${ext}
+afterPack: scripts/mac-adhoc-sign.cjs
+asar: true
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+compression: maximum
+publish: null
