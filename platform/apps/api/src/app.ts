@@ -12,6 +12,7 @@ import { supportServiceRoutes } from './routes/support-service.js';
 import { assistantRoutes } from './routes/assistant.js';
 import { centralAssistantRoutes } from './routes/assistant-central.js';
 import { assistantAccessRoutes } from './routes/assistant-access.js';
+import { customerPasswordRoutes } from './routes/customer-password.js';
 import cookie from '@fastify/cookie';
 import cors from '@fastify/cors';
 import multipart from '@fastify/multipart';
@@ -138,6 +139,7 @@ export async function buildApp() {
       await api.register(assistantRoutes);
       await api.register(centralAssistantRoutes);
       await api.register(assistantAccessRoutes);
+      await api.register(customerPasswordRoutes);
       await api.register(mailAdminRoutes);
       await api.register(adminProductRoutes);
       await api.register(posRoleAdminRoutes);
