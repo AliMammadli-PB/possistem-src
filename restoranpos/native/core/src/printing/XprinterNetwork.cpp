@@ -189,7 +189,9 @@ public:
     fd_set ready;
     FD_ZERO(&ready);
     FD_SET(s, &ready);
-    timeval wait{static_cast<long>(waitMs / 1000), static_cast<long>((waitMs % 1000) * 1000)};
+    timeval wait{};
+    wait.tv_sec = static_cast<decltype(wait.tv_sec)>(waitMs / 1000);
+    wait.tv_usec = static_cast<decltype(wait.tv_usec)>((waitMs % 1000) * 1000);
     if (select(static_cast<int>(s) + 1, &ready, nullptr, nullptr, &wait) <= 0)
       return -1;
     const int n = recv(s, reinterpret_cast<char *>(buffer), size, 0);
