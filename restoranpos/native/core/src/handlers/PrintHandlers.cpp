@@ -5,6 +5,8 @@
 #include <filesystem>
 #include <fstream>
 #include <map>
+#include <memory>
+#include <set>
 #include <vector>
 
 #include "pos/Crypto.hpp"
@@ -92,11 +94,14 @@ constexpr Timestamp kPrintWaitsMs = 2 * 60 * 60 * 1000;
 constexpr Timestamp kDrainBudgetMs = 4000;
 constexpr std::string_view kPrinterNotConfigured = "E_PRINTER_NOT_CONFIGURED";
 
-/** Exponential backoff between print attempts. */
+/**
+ * Exponential backoff between print attempts: 2 s, 4 s, 8 s ... capped at 5 min.
+ * The old 60 s cap tried a dead printer ~120 times in its two hours (1390 log
+ * lines from 13 kitchen tickets at Yanar Dönər).
+ */
 Timestamp backoffFor(int attempts) {
-    static constexpr Timestamp kDelays[] = {2000, 5000, 15000, 60000, 60000};
-    const int index = std::min(attempts, 4);
-    return kDelays[index];
+    const int doublings = std::clamp(attempts - 1, 0, 8);
+    return std::min<Timestamp>(Timestamp{2000} << doublings, 5 * 60 * 1000);
 }
 
 std::filesystem::path spoolDirectory(Context& ctx) {
@@ -325,15 +330,32 @@ void rememberNetworkPrinter(Context& ctx, const std::string& target) {
  * destination stays in the retry queue; the local text copy is diagnostic and
  * never counts as a successful physical print.
  */
-DeliveryReport deliver(Context& ctx, const std::string& printerName, const std::string& jobId,
-                       const RenderedPayload& payload, const std::string& settingKey) {
+/**
+ * A delivery in three steps, so the slow middle one - the device write, up to
+ * 95 s on a stalled USB printer in production - can run off the worker thread:
+ *   prepareDelivery (worker)  settings, bytes, the cases that need no device
+ *   sendOnce        (lane)    the write itself, no database
+ *   finishDelivery  (worker)  spool copy, remembered printer, the report
+ */
+struct PreparedDelivery {
     DeliveryReport report;
-    const auto started = monotonicMs();
+    /** Nothing to send: offline, unassigned, spool-only or a layout error. `report` is final. */
+    bool done = false;
+    std::vector<std::uint8_t> bytes;
+    std::int64_t started = 0;
+};
+
+PreparedDelivery prepareDelivery(Context& ctx, const std::string& printerName, const std::string& jobId,
+                                 const RenderedPayload& payload, const std::string& settingKey) {
+    PreparedDelivery prepared;
+    DeliveryReport& report = prepared.report;
+    prepared.started = monotonicMs();
+    prepared.done = true;
 
     if (printerName == "offline") {
         report.errorCode = "E_PRINTER_OFFLINE";
         report.errorMessage = "Printer offline-dır";
-        return report;
+        return prepared;
     }
 
     auto opts = escPosOptionsFor(ctx, payload);
@@ -343,47 +365,13 @@ DeliveryReport deliver(Context& ctx, const std::string& printerName, const std::
         built = payload.lines.empty() ? printing::buildEscPosText(payload.text, opts)
                                       : printing::buildEscPos(payload.lines, opts);
     } catch (const std::exception& error) {
-        report.errorCode = "E_PRINT_LAYOUT"; report.errorMessage = error.what(); return report;
+        report.errorCode = "E_PRINT_LAYOUT"; report.errorMessage = error.what(); return prepared;
     }
 
     if (!isSpoolTarget(printerName)) {
         report.usedMode = built.usedMode;
         report.payloadBytes = built.bytes.size();
         report.note = built.note;
-
-        std::string lastError;
-
-        const auto attempt = [&](const std::string& target) {
-            std::string error;
-            if (!sendOnce(target, built.bytes, error)) {
-                lastError = target + ": " + error;
-                logger()->warn("print job {} could not reach {}: {}", jobId, target, error);
-                return false;
-            }
-
-            writeSpoolCopy(ctx, jobId, payload.text);
-            report.ok = true;
-            report.physical = true;
-            report.usedTarget = target;
-            report.durationMs = monotonicMs() - started;
-
-            rememberNetworkPrinter(ctx, target);
-
-            logger()->info(
-                "print job {} sent: printer={} paper={}mm cols={} mode={} bytes={} items={} "
-                "subtotalMinor={} taxMinor={} totalMinor={} durationMs={} result=ok",
-                jobId, target, printing::paperWidthMm(payload.paperWidth), payload.charsPerLine,
-                printing::renderModeToString(built.usedMode), built.bytes.size(),
-                payload.itemCount, payload.subtotalMinor, payload.taxMinor, payload.totalMinor,
-                report.durationMs);
-            if (!built.note.empty()) logger()->info("print job {} note: {}", jobId, built.note);
-            return true;
-        };
-
-        // Fast path: the printer the till is configured for. Discovery - which
-        // now includes a LAN sweep - only runs when this does not answer, so a
-        // working till never pays for a scan.
-        if (!isAutoTarget(printerName) && attempt(printerName)) return report;
 
         // A sale may never guess a different physical destination. Kitchen,
         // till and warehouse are operator assignments, even when a single
@@ -392,20 +380,13 @@ DeliveryReport deliver(Context& ctx, const std::string& printerName, const std::
         if (isAutoTarget(printerName)) {
             report.errorCode=kPrinterNotConfigured;
             report.errorMessage=settingKey+": Bu çek üçün printer seçilməyib. Parametrlər → Printerlər bölməsində təyin edin.";
-            report.durationMs=monotonicMs()-started;
+            report.durationMs=monotonicMs()-prepared.started;
             writeSpoolCopy(ctx,jobId,payload.text);
-            return report;
+            return prepared;
         }
-
-        if (lastError.empty()) lastError = "Heç bir printer tapılmadı";
-
-        // Nothing answered. Keep the paper copy on disk so the bill is not lost
-        // and the job can be retried once the printer is back.
-        writeSpoolCopy(ctx, jobId, payload.text);
-        report.errorCode = "E_PRINTER_SEND";
-        report.errorMessage = lastError;
-        report.durationMs = monotonicMs() - started;
-        return report;
+        prepared.bytes = std::move(built.bytes);
+        prepared.done = false;
+        return prepared;
     }
 
     try {
@@ -414,7 +395,7 @@ DeliveryReport deliver(Context& ctx, const std::string& printerName, const std::
         if (!out) {
             report.errorCode = "E_PRINTER_SPOOL";
             report.errorMessage = "Çap faylı açıla bilmədi";
-            return report;
+            return prepared;
         }
         out << payload.text;
         out.close();
@@ -422,7 +403,7 @@ DeliveryReport deliver(Context& ctx, const std::string& printerName, const std::
         report.physical = false;
         report.usedTarget = "virtual";
         report.payloadBytes = payload.text.size();
-        report.durationMs = monotonicMs() - started;
+        report.durationMs = monotonicMs() - prepared.started;
         report.note = report.note.empty()
                           ? "yalnız fayla yazıldı - fiziki çap olmadı"
                           : report.note + "; yalnız fayla yazıldı - fiziki çap olmadı";
@@ -430,12 +411,54 @@ DeliveryReport deliver(Context& ctx, const std::string& printerName, const std::
             "print job {} written to {} ({} bytes) result=spool-only - NO PAPER, target is "
             "'{}'",
             jobId, file.string(), payload.text.size(), printerName.empty() ? "virtual" : printerName);
-        return report;
+        return prepared;
     } catch (const std::exception& err) {
         report.errorCode = "E_PRINTER_SPOOL";
         report.errorMessage = err.what();
-        return report;
+        return prepared;
     }
+}
+
+void finishDelivery(Context& ctx, PreparedDelivery& prepared, const std::string& jobId,
+                    const RenderedPayload& payload, const std::string& target, bool sent,
+                    const std::string& error) {
+    DeliveryReport& report = prepared.report;
+    report.durationMs = monotonicMs() - prepared.started;
+    // Keep the paper copy on disk either way: the bill is never lost and a failed
+    // job can be retried once the printer is back.
+    writeSpoolCopy(ctx, jobId, payload.text);
+    if (!sent) {
+        logger()->warn("print job {} could not reach {}: {} durationMs={}", jobId, target, error,
+                       report.durationMs);
+        report.errorCode = "E_PRINTER_SEND";
+        report.errorMessage = target + ": " + (error.empty() ? std::string("Heç bir printer tapılmadı") : error);
+        return;
+    }
+    report.ok = true;
+    report.physical = true;
+    report.usedTarget = target;
+
+    rememberNetworkPrinter(ctx, target);
+
+    logger()->info(
+        "print job {} sent: printer={} paper={}mm cols={} mode={} bytes={} items={} "
+        "subtotalMinor={} taxMinor={} totalMinor={} durationMs={} result=ok",
+        jobId, target, printing::paperWidthMm(payload.paperWidth), payload.charsPerLine,
+        printing::renderModeToString(report.usedMode), report.payloadBytes,
+        payload.itemCount, payload.subtotalMinor, payload.taxMinor, payload.totalMinor,
+        report.durationMs);
+    if (!report.note.empty()) logger()->debug("print job {} note: {}", jobId, report.note);
+}
+
+/** All three steps on the calling thread: the settings screen's explicit prints. */
+DeliveryReport deliver(Context& ctx, const std::string& printerName, const std::string& jobId,
+                       const RenderedPayload& payload, const std::string& settingKey) {
+    auto prepared = prepareDelivery(ctx, printerName, jobId, payload, settingKey);
+    if (prepared.done) return prepared.report;
+    std::string error;
+    const bool sent = sendOnce(printerName, prepared.bytes, error);
+    finishDelivery(ctx, prepared, jobId, payload, printerName, sent, error);
+    return prepared.report;
 }
 
 /** Loads settings, honouring a per-job paper width and render-mode override. */
@@ -572,9 +595,144 @@ Json jobOptions(const std::string& raw) {
     return options.is_object() ? options : Json::object();
 }
 
+struct DueJob {
+    std::string id, orderId, kind, printer, receiptId, options;
+    int attempts, maxAttempts;
+    Timestamp createdAt;
+};
+
+/**
+ * Jobs whose bytes are on a printer lane right now. Worker thread only. Their
+ * rows stay `processing`; every other `processing` row was left by a core that
+ * stopped mid-print.
+ */
+std::set<std::string>& inflightJobs() {
+    static std::set<std::string> jobs;
+    return jobs;
+}
+
+std::string laneFor(const std::string& destination) { return "printer:" + destination; }
+
+Json jobRow(Context& ctx, const std::string& jobId) {
+    auto stmt = ctx.db().prepare(
+        "SELECT id, status, attempts, last_error AS lastError, target_printer AS printer FROM print_jobs "
+        "WHERE id = :jobId");
+    stmt.bind(":jobId", jobId);
+    stmt.step();
+    return stmt.row();
+}
+
+/**
+ * print.enqueue/print.retry callers waiting for a job that is on a printer
+ * lane. The screens read the job's final status from that reply (a test page
+ * says "printed" or why not), so it is sent when the lane finishes - or, for a
+ * printer slower than kReplyWaitMs, with the status as it stands then, before
+ * the caller's 20 s timeout. Worker thread only.
+ */
+struct ReplyWaiter {
+    std::string jobId;
+    std::function<void(Json)> reply;
+    Timestamp since;
+};
+std::vector<ReplyWaiter>& replyWaiters() {
+    static std::vector<ReplyWaiter> waiters;
+    return waiters;
+}
+constexpr Timestamp kReplyWaitMs = 12000;
+
+/** Answers the waiters for `jobId`, or (empty id) every waiter older than kReplyWaitMs. */
+void answerWaiters(Context& ctx, const std::string& jobId) {
+    auto& waiters = replyWaiters();
+    const auto now = monotonicMs();
+    for (auto it = waiters.begin(); it != waiters.end();) {
+        if (jobId.empty() ? now - it->since < kReplyWaitMs : it->jobId != jobId) { ++it; continue; }
+        auto reply = std::move(it->reply);
+        const auto id = it->jobId;
+        it = waiters.erase(it);
+        reply(jobRow(ctx, id));
+    }
+}
+
+/** The reply for a just-queued job: now, or when its printer lane is done. */
+Json replyWithJob(Context& ctx, const std::string& jobId) {
+    if (ctx.server().threaded() && inflightJobs().count(jobId) != 0) {
+        replyWaiters().push_back({jobId, ctx.server().deferReply(), monotonicMs()});
+        return Json();
+    }
+    return jobRow(ctx, jobId);
+}
+
+/** Writes the outcome of one delivery onto its job row. */
+void recordDelivery(Context& ctx, const DueJob& job, const std::string& destination, const DeliveryReport& report) {
+    const std::string error =
+        report.errorMessage.empty() ? report.note
+                                    : report.errorCode + ": " + report.errorMessage;
+    const int attempts = job.attempts + 1;
+
+    db::Transaction txn(ctx.db());
+
+    if (report.ok) {
+        // Record where it really printed: with auto-detection that is not
+        // always the target the job was queued against.
+        //
+        // A spool-only job is `completed` because nothing failed, but the
+        // note is kept so the jobs list can say so out loud instead of
+        // showing a clean success for a receipt no guest ever received.
+        auto update = ctx.db().prepare(
+            "UPDATE print_jobs SET status = 'completed', attempts = :attempts, "
+            "       target_printer = COALESCE(NULLIF(:used, ''), target_printer), "
+            "       last_error = :note, updated_at = :now WHERE id = :jobId");
+        update.bind(":attempts", attempts)
+            .bind(":used", report.usedTarget)
+            .bind(":note", report.physical ? std::string() : report.note)
+            .bind(":now", nowMs())
+            .bind(":jobId", job.id);
+        update.exec();
+
+        if (!report.physical) {
+            logger()->warn("print job {} completed WITHOUT paper: {}", job.id, report.note);
+        }
+    } else {
+        // Exhausted retries become `failed`, which surfaces in the UI with its
+        // retry button. The order itself is never lost - the job row keeps
+        // everything needed to reprint once the printer is back.
+        // A test page is for now; anything else waits for paper or a printer back on
+        // for kPrintWaitsMs - with the backoff above, about 30 tries.
+        const bool giveUp = job.kind == "test_page" ? attempts >= job.maxAttempts
+                                                    : nowMs() - job.createdAt >= kPrintWaitsMs;
+        const bool needsPrinter = report.errorCode == kPrinterNotConfigured && job.kind != "test_page";
+        const Timestamp next = needsPrinter ? job.createdAt + kPrintWaitsMs : nowMs() + backoffFor(attempts);
+        auto update = ctx.db().prepare(
+            "UPDATE print_jobs SET status = :status, attempts = :attempts, "
+            "       last_error = :error, next_attempt_at = :next, updated_at = :now "
+            "WHERE id = :jobId");
+        update.bind(":status", giveUp ? "failed" : "retrying")
+            .bind(":attempts", attempts)
+            .bind(":error", error)
+            .bind(":next", next)
+            .bind(":now", nowMs())
+            .bind(":jobId", job.id);
+        update.exec();
+
+        logger()->warn("print job {} attempt {} failed{}: {}", job.id, attempts,
+                       giveUp ? " (gave up - retry it from the print screen)" : "", error);
+        // A printer that did not answer is not tried again before its next turn:
+        // its other jobs wait with it instead of each paying the timeout.
+        if (!needsPrinter && !giveUp) {
+            auto later = ctx.db().prepare(
+                "UPDATE print_jobs SET next_attempt_at = :next WHERE status IN ('queued','retrying') "
+                "AND target_printer = :target AND id <> :jobId AND (next_attempt_at IS NULL OR next_attempt_at < :next)");
+            later.bind(":next", next).bind(":target", destination).bind(":jobId", job.id).exec();
+        }
+    }
+
+    txn.commit();
+}
+
 int drainQueue(Context& ctx) {
     const auto now = nowMs();
     const auto started = monotonicMs();
+    answerWaiters(ctx, "");  // the 5 s print tick answers callers of a slow printer
 
     // `processing` lives only inside this call (one worker thread). A row left in
     // it belongs to a core that was killed mid-print: it was never retried, and
@@ -589,10 +747,15 @@ int drainQueue(Context& ctx) {
             "       last_error = 'Vaxtında çap olunmadı (2 saatdan köhnədir), avtomatik çap edilmədi' "
             "WHERE status IN ('queued','retrying','processing') AND kind <> 'test_page' AND created_at <= :old");
         expired.bind(":now", now).bind(":old", now - kPrintWaitsMs).exec();
-        auto stranded = ctx.db().prepare(
-            "UPDATE print_jobs SET status = 'retrying', next_attempt_at = :now, updated_at = :now "
-            "WHERE status = 'processing'");
-        stranded.bind(":now", now).exec();
+        auto processing = ctx.db().prepare("SELECT id FROM print_jobs WHERE status = 'processing'");
+        for (const auto& row : processing.rows()) {
+            const auto id = row.at("id").get<std::string>();
+            if (inflightJobs().count(id) != 0) continue;  // on a printer lane right now
+            auto stranded = ctx.db().prepare(
+                "UPDATE print_jobs SET status = 'retrying', next_attempt_at = :now, updated_at = :now "
+                "WHERE id = :id AND status = 'processing'");
+            stranded.bind(":now", now).bind(":id", id).exec();
+        }
     }
 
     // Refresh parked jobs from current assignments, including assignments changed
@@ -622,12 +785,7 @@ int drainQueue(Context& ctx) {
         "ORDER BY created_at LIMIT 20");
     due.bind(":now", now);
 
-    struct Pending {
-        std::string id, orderId, kind, printer, receiptId, options;
-        int attempts, maxAttempts;
-        Timestamp createdAt;
-    };
-    std::vector<Pending> jobs;
+    std::vector<DueJob> jobs;
     while (due.step()) {
         jobs.push_back({due.columnText(0), due.columnText(1), due.columnText(2), due.columnText(3),
                         due.columnText(6), due.columnText(7), static_cast<int>(due.columnInt(4)),
@@ -635,9 +793,6 @@ int drainQueue(Context& ctx) {
     }
 
     int processed = 0;
-    // A printer that did not answer is not tried again in the same pass: its
-    // other jobs wait for its next turn instead of each paying the timeout.
-    std::map<std::string, Timestamp> unreachable;
 
     for (const auto& job : jobs) {
         // Ping and every other request wait behind this pass on the one worker
@@ -657,12 +812,13 @@ int drainQueue(Context& ctx) {
         const std::string settingKey = stationJob ? std::string() : printerRoleFor(job.kind);
         const auto destination = jobDestination(ctx, job.kind, job.printer, overrides);
         if(destination!=job.printer){auto reroute=ctx.db().prepare("UPDATE print_jobs SET target_printer=:target WHERE id=:id");reroute.bind(":target",destination).bind(":id",job.id).exec();}
-        if (const auto down = unreachable.find(destination); down != unreachable.end()) {
-            // Wait with that printer, out of the due window: left due, 20 jobs
-            // for one dead printer hid every later ticket from this query.
+        if (ctx.server().laneBusy(laneFor(destination))) {
+            // That printer is still taking an earlier page. Wait a moment out of
+            // the due window: left due, 20 jobs for one slow printer hid every
+            // later ticket for the others from this query.
             auto later = ctx.db().prepare(
                 "UPDATE print_jobs SET next_attempt_at = :next, updated_at = :now WHERE id = :jobId");
-            later.bind(":next", down->second).bind(":now", nowMs()).bind(":jobId", job.id).exec();
+            later.bind(":next", nowMs() + 2000).bind(":now", nowMs()).bind(":jobId", job.id).exec();
             continue;
         }
 
@@ -820,63 +976,34 @@ int drainQueue(Context& ctx) {
             continue;
         }
 
-        const DeliveryReport report = deliver(ctx, destination, job.id, payload, settingKey);
-        const std::string error =
-            report.errorMessage.empty() ? report.note
-                                        : report.errorCode + ": " + report.errorMessage;
-        const int attempts = job.attempts + 1;
-
-        db::Transaction txn(ctx.db());
-
-        if (report.ok) {
-            // Record where it really printed: with auto-detection that is not
-            // always the target the job was queued against.
-            //
-            // A spool-only job is `completed` because nothing failed, but the
-            // note is kept so the jobs list can say so out loud instead of
-            // showing a clean success for a receipt no guest ever received.
-            auto update = ctx.db().prepare(
-                "UPDATE print_jobs SET status = 'completed', attempts = :attempts, "
-                "       target_printer = COALESCE(NULLIF(:used, ''), target_printer), "
-                "       last_error = :note, updated_at = :now WHERE id = :jobId");
-            update.bind(":attempts", attempts)
-                .bind(":used", report.usedTarget)
-                .bind(":note", report.physical ? std::string() : report.note)
-                .bind(":now", nowMs())
-                .bind(":jobId", job.id);
-            update.exec();
-
-            if (!report.physical) {
-                logger()->warn("print job {} completed WITHOUT paper: {}", job.id, report.note);
-            }
-        } else {
-            // Exhausted retries become `failed`, which surfaces in the UI. The
-            // order itself is never lost - the job row keeps everything needed
-            // to reprint once the printer is back.
-            // A test page is for now; anything else waits for paper or a printer back on.
-            const bool giveUp = job.kind == "test_page" ? attempts >= job.maxAttempts
-                                                        : nowMs() - job.createdAt >= kPrintWaitsMs;
-            const bool needsPrinter = report.errorCode == kPrinterNotConfigured && job.kind != "test_page";
-            const Timestamp next = needsPrinter ? job.createdAt + kPrintWaitsMs : nowMs() + backoffFor(attempts);
-            auto update = ctx.db().prepare(
-                "UPDATE print_jobs SET status = :status, attempts = :attempts, "
-                "       last_error = :error, next_attempt_at = :next, updated_at = :now "
-                "WHERE id = :jobId");
-            update.bind(":status", giveUp ? "failed" : "retrying")
-                .bind(":attempts", attempts)
-                .bind(":error", error)
-                .bind(":next", next)
-                .bind(":now", nowMs())
-                .bind(":jobId", job.id);
-            update.exec();
-
-            logger()->warn("print job {} attempt {} failed: {}", job.id, attempts, error);
-            // Each unassigned role has its own operator message and spool copy.
-            if (!needsPrinter) unreachable[destination] = next;
+        auto prepared = std::make_shared<PreparedDelivery>(
+            prepareDelivery(ctx, destination, job.id, payload, settingKey));
+        processed++;
+        if (prepared->done) {
+            recordDelivery(ctx, job, destination, prepared->report);
+            continue;
         }
 
-        txn.commit();
-        processed++;
+        // The device write runs on the printer's own lane, never on the worker
+        // thread: a stalled USB printer once held a card payment for 95 s and
+        // timed out every ping, login and table list behind it. The sale is
+        // already committed; only the job row waits for the paper.
+        inflightJobs().insert(job.id);
+        auto shared = std::make_shared<RenderedPayload>(std::move(payload));
+        Context* context = &ctx;
+        ctx.server().runOffWorker(laneFor(destination), [context, prepared, shared, job, destination]() {
+            std::string error;
+            const bool sent = sendOnce(destination, prepared->bytes, error);
+            return std::function<void()>([context, prepared, shared, job, destination, sent, error]() {
+                inflightJobs().erase(job.id);
+                finishDelivery(*context, *prepared, job.id, *shared, destination, sent, error);
+                recordDelivery(*context, job, destination, prepared->report);
+                answerWaiters(*context, job.id);
+                if (context->server().threaded()) {
+                    context->server().emitEvent(protocol::event::kPrintUpdated, Json{{"jobId", job.id}});
+                }
+            });
+        });
     }
 
     return processed;
@@ -1379,16 +1506,8 @@ void registerPrinting(const ContextPtr& ctx) {
             }
 
             drainQueue(*ctx);
-
-            auto stmt = ctx->db().prepare(
-                "SELECT id, status, attempts, last_error AS lastError, target_printer AS printer FROM print_jobs "
-                "WHERE id = :jobId");
-            stmt.bind(":jobId", jobId);
-            stmt.step();
-            Json job = stmt.row();
-
             ctx->server().emitEvent(protocol::event::kPrintUpdated, Json{{"jobId", jobId}});
-            return job;
+            return replyWithJob(*ctx, jobId);
         });
 
     server.registerHandler(
@@ -1457,16 +1576,8 @@ void registerPrinting(const ContextPtr& ctx) {
             }
 
             drainQueue(*ctx);
-
-            auto stmt = ctx->db().prepare(
-                "SELECT id, status, attempts, last_error AS lastError, target_printer AS printer FROM print_jobs "
-                "WHERE id = :jobId");
-            stmt.bind(":jobId", jobId);
-            stmt.step();
-            Json job = stmt.row();
-
             ctx->server().emitEvent(protocol::event::kPrintUpdated, Json{{"jobId", jobId}});
-            return job;
+            return replyWithJob(*ctx, jobId);
         });
 
     server.registerHandler(

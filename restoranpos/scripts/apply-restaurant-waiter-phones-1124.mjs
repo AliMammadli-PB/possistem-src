@@ -43,7 +43,7 @@ const addresses=_psLanAddresses();let out;try{out=phones.config(action==="firewa
 if(action==="enable"||action==="disable"||action==="rotate"){_psLanApply({station:_psLan.station,lanHost:_psLan.host,hostAddress:_psLan.hostAddress,lanKey:_psLan.key},false)}
 const qr=require("./ps-qr.cjs");let apkUrl=PS_WAITER_APK;try{const r=await fetch(PS_WAITER_APK+"latest.json",{signal:AbortSignal.timeout(5e3)});if(r.ok){const j=await r.json();if(typeof j.apkUrl==="string"&&j.apkUrl.startsWith(PS_WAITER_APK))apkUrl=j.apkUrl}}catch{}
 return y({...out,pairing:void 0,waiters,tables,addresses,firewall:await _psPhonesFirewall(false),pairingQr:out.pairing?qr.psQrDataUrl(out.pairing):"",apkUrl,apkQr:qr.psQrDataUrl(apkUrl)})}catch(error){return d("E_INTERNAL",error instanceof Error?error.message:String(error))}}
-async function _psPhonesCloud(){try{const tenant=ft(),device=await J();return tenant?.customerId&&device?.deviceId?{customerId:tenant.customerId,deviceId:device.deviceId}:null}catch{return null}}
+async function _psPhonesCloud(){try{const tenant=ft(),device=await J();const customerId=tenant?.customerId||device?.customerId;return customerId&&device?.deviceId?{customerId,deviceId:device.deviceId}:null}catch{return null}}
 /* Phones reach port 43180; a shop network is often "Public" in Windows, so the rule is for every profile (calls are signed). */
 const _psPhonesRule="possistem Ofisiant";
 function _psPhonesRuleOk(){if(process.platform!=="win32")return Promise.resolve(!0);return new Promise(r=>require("node:child_process").execFile("netsh.exe",["advfirewall","firewall","show","rule","name="+_psPhonesRule],{windowsHide:!0},x=>r(!x)))}

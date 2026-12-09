@@ -191,6 +191,7 @@ export const PATCH_ORDER = [
   'apply-restaurant-local-database.mjs',
   'apply-restaurant-report-workspace.mjs',
   'apply-restaurant-lan-sessions.mjs',
+  'apply-restaurant-log-fixes.mjs',
 ];
 
 const STAGE = path.join(ROOT, 'packaged-renderer');

@@ -26,6 +26,21 @@ std::string fingerprint(const std::string& method, const Json& payload) {
 
 }  // namespace
 
+void Idempotency::refuseIfAlreadyWritten(const std::string& key) {
+    auto payment = ctx_.db().prepare("SELECT 1 FROM payments WHERE idempotency_key = :key LIMIT 1");
+    payment.bind(":key", key);
+    if (payment.step()) {
+        throw PosError(std::string(protocol::err::kPaymentUnknownPending),
+                       "Bu ödəniş artıq qeydə alınıb. Sifarişi yeniləyib ödənişin vəziyyətini yoxlayın.");
+    }
+    auto order = ctx_.db().prepare("SELECT 1 FROM orders WHERE idempotency_key = :key LIMIT 1");
+    order.bind(":key", key);
+    if (order.step()) {
+        throw PosError(std::string(protocol::err::kConflict),
+                       "Bu sifariş artıq yaradılıb. Siyahını yeniləyin.");
+    }
+}
+
 std::optional<Json> Idempotency::begin(const std::string& key, const std::string& method,
                                        const Json& payload) {
     if (key.empty()) return std::nullopt;
@@ -70,6 +85,12 @@ std::optional<Json> Idempotency::begin(const std::string& key, const std::string
         }
 
         // Abandoned by a crash - take it over.
+        // A claim this old was left by a core that stopped between writing and
+        // answering. If the payment or order behind it was already written, a
+        // second write is how a guest is charged twice or a ticket cooked twice:
+        // refuse, and let the till show what is stored.
+        refuseIfAlreadyWritten(key);
+
         auto clear = ctx_.db().prepare("DELETE FROM idempotency_keys WHERE key = :key");
         clear.bind(":key", key);
         clear.exec();

@@ -76,7 +76,9 @@ describe('restaurant remote commands', () => {
   it('runs the signed copy once', () => {
     const verify = load();
     expect(verify(cmd(), till)).toEqual({ id: 'c1', command: 'report.z', args: { a: 1 } });
-    expect(verify(cmd(), till)).toBeNull();
+    // A second delivery of the same command (fast poll + sync poll) is skipped
+    // quietly, not reported back as a bad signature.
+    expect(verify(cmd(), till)).toEqual({ seen: true });
   });
 
   it('refuses unsigned, foreign-key and other-till commands', () => {
@@ -88,7 +90,7 @@ describe('restaurant remote commands', () => {
   });
 
   it('reports refused commands instead of running them', () => {
-    expect(main).toContain('const ok=_psVerifyCommand(cmd,e);if(ok){u.push(ok);continue}');
+    expect(main).toContain('const ok=_psVerifyCommand(cmd,e);if(ok&&ok.seen){v.debug("command_duplicate_skipped",{id:cmd.id});continue}if(ok){u.push(ok);continue}');
     expect(main).toContain('errorCode:"E_COMMAND_SIGNATURE"');
     expect(main).not.toContain('const u=i.data?.commands??[];u.length>0&&await Ps(u,');
   });

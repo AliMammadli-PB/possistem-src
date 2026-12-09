@@ -161,3 +161,18 @@ TEST_CASE("several branches keep their own warehouses", "[repair][warehouse][110
     REQUIRE(x.scalar("SELECT active FROM warehouses WHERE id='wh-bir'") == 1);
     REQUIRE(x.scalar("SELECT active FROM warehouses WHERE id='wh-iki'") == 1);
 }
+
+TEST_CASE("merging the main warehouse keeps the stricter reorder rule", "[repair][warehouse][prodlog]") {
+    Repair x;
+    x.raw("meat");
+    x.raw("bread");
+    x.branch("filial");
+    x.exec("INSERT INTO stock_rules(ingredient_id,warehouse_id,min_qty_milli,target_qty_milli,reorder_qty_milli,updated_at) "
+           "VALUES('meat','wh-main',5000,20000,1000,1),('meat','wh-filial',2000,30000,0,1),('bread','wh-main',700,900,100,1)");
+    REQUIRE(pos::services::repairStockData(x.f.ctx()).at("mainWarehouseMergedInto") == "wh-filial");
+    CHECK(x.scalar("SELECT min_qty_milli FROM stock_rules WHERE ingredient_id='meat' AND warehouse_id='wh-filial'") == 5000);
+    CHECK(x.scalar("SELECT target_qty_milli FROM stock_rules WHERE ingredient_id='meat' AND warehouse_id='wh-filial'") == 30000);
+    CHECK(x.scalar("SELECT reorder_qty_milli FROM stock_rules WHERE ingredient_id='meat' AND warehouse_id='wh-filial'") == 1000);
+    CHECK(x.scalar("SELECT min_qty_milli FROM stock_rules WHERE ingredient_id='bread' AND warehouse_id='wh-filial'") == 700);
+    CHECK(x.scalar("SELECT COUNT(*) FROM stock_rules WHERE warehouse_id='wh-main'") == 0);
+}

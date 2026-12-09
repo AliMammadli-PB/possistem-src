@@ -1,5 +1,6 @@
 #include "pos/ipc/StdioServer.hpp"
 
+#include <chrono>
 #include <cstdio>
 #include <string>
 #include <vector>
@@ -55,6 +56,114 @@ StdioServer::~StdioServer() {
     requestStop();
     if (workerThread_.joinable()) workerThread_.join();
     if (writerThread_.joinable()) writerThread_.join();
+    stopLanes();
+}
+
+bool StdioServer::post(std::function<void()> task) {
+    Request request;
+    request.method = "__task";
+    request.task = std::move(task);
+    request.enqueuedAtMs = monotonicMs();
+    // A full inbound queue only means a burst of requests: the result of a print
+    // already on paper must not be lost to it, so the lane waits its turn.
+    while (!inbound_.tryPush(request)) {
+        if (inbound_.closed()) return false;
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    }
+    return true;
+}
+
+void StdioServer::runOffWorker(const std::string& name, std::function<std::function<void()>()> io) {
+    if (!threaded()) {
+        // Tests and the WASM demo have no worker thread: same work, inline.
+        if (auto done = io()) done();
+        return;
+    }
+    Lane* lane = nullptr;
+    {
+        std::lock_guard<std::mutex> lock(lanesMutex_);
+        auto& slot = lanes_[name];
+        if (!slot) {
+            slot = std::make_unique<Lane>();
+            Lane* fresh = slot.get();
+            fresh->thread = std::thread([fresh] {
+                while (auto job = fresh->jobs.pop()) (*job)();
+            });
+        }
+        lane = slot.get();
+    }
+    lane->pending.fetch_add(1);
+    lanesPending_.fetch_add(1);
+    auto job = [this, lane, name, io = std::move(io)]() {
+        std::function<void()> done;
+        try {
+            done = io();
+        } catch (const std::exception& err) {
+            logger()->error("lane {} job threw: {}", name, err.what());
+        } catch (...) {
+            logger()->error("lane {} job threw a non-standard exception", name);
+        }
+        if (done && !post(std::move(done))) logger()->warn("lane {}: core stopping, result dropped", name);
+        lane->pending.fetch_sub(1);
+        lanesPending_.fetch_sub(1);
+    };
+    if (!lane->jobs.tryPush(std::move(job))) {
+        lane->pending.fetch_sub(1);
+        lanesPending_.fetch_sub(1);
+        logger()->error("lane {} is full - job not started", name);
+    }
+}
+
+bool StdioServer::laneBusy(const std::string& name) const {
+    std::lock_guard<std::mutex> lock(lanesMutex_);
+    const auto it = lanes_.find(name);
+    return it != lanes_.end() && it->second->pending.load() > 0;
+}
+
+bool StdioServer::waitLanesIdle(std::int64_t timeoutMs) {
+    const auto deadline = monotonicMs() + timeoutMs;
+    while (lanesPending_.load() > 0) {
+        if (monotonicMs() >= deadline) return false;
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    }
+    return true;
+}
+
+void StdioServer::stopLanes() {
+    std::lock_guard<std::mutex> lock(lanesMutex_);
+    for (auto& [name, lane] : lanes_) {
+        lane->jobs.close();
+        if (!lane->thread.joinable()) continue;
+        if (lane->pending.load() == 0) {
+            lane->thread.join();
+        } else {
+            // ponytail: a printer write cannot be interrupted; at exit the lane is
+            // left to the OS rather than holding the process open for its timeout.
+            lane->thread.detach();
+            (void)lane.release();
+        }
+    }
+    lanes_.clear();
+}
+
+Json StdioServer::pingReply() const {
+    std::string method;
+    std::int64_t since = 0;
+    {
+        std::lock_guard<std::mutex> lock(busyMutex_);
+        method = busyMethod_;
+        since = busySinceMs_;
+    }
+    const std::int64_t busyMs = method.empty() ? 0 : monotonicMs() - since;
+    // Under a second is ordinary work, not worth a status change on the screen.
+    const bool busy = busyMs >= 1000;
+    Json reply{{"pong", true}, {"coreTime", nowMs()}, {"busy", busy},
+               {"queued", static_cast<std::int64_t>(inbound_.size())}};
+    if (busy) {
+        reply["busyMethod"] = method;
+        reply["busyMs"] = busyMs;
+    }
+    return reply;
 }
 
 void StdioServer::registerHandler(std::string method, Handler handler) {
@@ -117,6 +226,14 @@ void StdioServer::emitReady(const std::string& version) {
                        )}});
 }
 
+std::function<void(Json)> StdioServer::deferReply() {
+    replyDeferred_ = true;
+    return [this, requestId = currentRequestId_](Json data) {
+        enqueueOutbound(serialize(Json{
+            {"requestId", requestId}, {"success", true}, {"data", std::move(data)}, {"error", nullptr}}));
+    };
+}
+
 void StdioServer::respondError(const std::string& requestId, const std::string& code,
                                const std::string& message, bool retryable, const Json& details) {
     Json error{{"code", code}, {"message", message}, {"retryable", retryable}};
@@ -134,6 +251,10 @@ void StdioServer::writerLoop() {
     while (true) {
         auto frame = outbound_.pop();
         if (!frame) break;
+        if (sink_) {
+            sink_(*frame);
+            continue;
+        }
 
         frame->push_back('\n');
         std::fwrite(frame->data(), 1, frame->size(), stdout);
@@ -153,7 +274,24 @@ void StdioServer::workerLoop() {
     }
 }
 
+namespace {
+/** Runs posted work; a throw is logged, it never stops the worker. */
+void runTask(const std::function<void()>& task) {
+    try {
+        task();
+    } catch (const std::exception& err) {
+        logger()->error("posted task threw: {}", err.what());
+    } catch (...) {
+        logger()->error("posted task threw a non-standard exception");
+    }
+}
+}  // namespace
+
 void StdioServer::dispatch(const Request& request) {
+    if (request.task) {
+        runTask(request.task);
+        return;
+    }
     const auto it = handlers_.find(request.method);
     if (it == handlers_.end()) {
         logger()->warn("unknown method: {}", request.method);
@@ -163,16 +301,27 @@ void StdioServer::dispatch(const Request& request) {
     }
 
     const auto started = monotonicMs();
+    const auto queuedMs = request.enqueuedAtMs > 0 ? started - request.enqueuedAtMs : 0;
+    {
+        std::lock_guard<std::mutex> lock(busyMutex_);
+        busyMethod_ = request.method;
+        busySinceMs_ = started;
+    }
+    const char* result = "ok";
 
+    currentRequestId_ = request.requestId;
+    replyDeferred_ = false;
     try {
         Json data = invoke(it->second, request);
-        enqueueOutbound(serialize(Json{
+        if (replyDeferred_) result = "deferred";
+        else enqueueOutbound(serialize(Json{
             {"requestId", request.requestId},
             {"success", true},
             {"data", std::move(data)},
             {"error", nullptr},
         }));
     } catch (const PosError& err) {
+        result = "error";
         logger()->warn("{} failed [{}]: {}", request.method, err.code(), err.message());
         respondError(request.requestId, err.code(), err.message(), err.retryable(), err.details());
 
@@ -183,9 +332,11 @@ void StdioServer::dispatch(const Request& request) {
     } catch (const std::exception& err) {
         // A bad request must never take the process down: the exception boundary
         // is here, at dispatch, so every handler is implicitly protected.
+        result = "threw";
         logger()->error("{} threw: {}", request.method, err.what());
         respondError(request.requestId, std::string(protocol::err::kInternal), err.what(), false);
     } catch (...) {
+        result = "threw";
         logger()->error("{} threw a non-standard exception", request.method);
         respondError(request.requestId, std::string(protocol::err::kInternal),
                      "Unhandled internal error", false);
@@ -193,9 +344,17 @@ void StdioServer::dispatch(const Request& request) {
 
     handled_.fetch_add(1);
 
+    {
+        std::lock_guard<std::mutex> lock(busyMutex_);
+        busyMethod_.clear();
+    }
+
+    // The same fields the Electron side logs for a timeout, so the two lines can
+    // be matched by requestId: was it the handler, or the queue in front of it?
     const auto elapsed = monotonicMs() - started;
-    if (elapsed > 500) {
-        logger()->warn("slow handler {} took {}ms", request.method, elapsed);
+    if (elapsed > 500 || queuedMs > 1000) {
+        logger()->warn("slow handler {} took {}ms queued={}ms requestId={} result={}", request.method,
+                       elapsed, queuedMs, request.requestId, result);
     }
 }
 
@@ -242,6 +401,15 @@ void StdioServer::handleLine(const std::string& line) {
         return;
     }
 
+    // Liveness is answered here, on the reader thread: a busy worker is reported
+    // as busy (with what and for how long) instead of looking like a dead core.
+    if (request.method == "core.ping" && started_.load() && threaded()) {
+        enqueueOutbound(serialize(Json{{"requestId", request.requestId}, {"success", true},
+                                       {"data", pingReply()}, {"error", nullptr}}));
+        return;
+    }
+
+    request.enqueuedAtMs = monotonicMs();
     if (!inbound_.tryPush(std::move(request))) {
         // Reject rather than grow without bound; the client sees a retryable error.
         respondError(envelope.value("requestId", ""), std::string(protocol::err::kQueueFull),
@@ -294,6 +462,11 @@ void StdioServer::run() {
     }
 
     logger()->info("stdin closed - draining");
+
+    // A receipt half way to the printer finishes and is recorded, so it is not
+    // printed a second time on the next start. Bounded: Electron kills the core
+    // 2.5 s after closing its stdin.
+    if (!waitLanesIdle(2000)) logger()->warn("a printer lane is still busy at shutdown");
 
     // Ordered shutdown: stop accepting work, let the worker finish what it has,
     // then let the writer flush every remaining response.

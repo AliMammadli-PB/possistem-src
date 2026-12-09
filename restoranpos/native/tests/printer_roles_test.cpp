@@ -422,3 +422,24 @@ TEST_CASE("a paper stranded weeks ago is not printed after an update", "[printer
     f.call("print.retry", {{"jobId", oldId}});
     CHECK(row(oldId).second == 1);
 }
+
+TEST_CASE("a dead printer is retried with growing gaps, not once a minute", "[printer][queue][prodlog]") {
+    // Yanar Dönər: 13 kitchen tickets tried 123 times each, one minute apart.
+    PrinterRoleFixture f;
+    f.call("print.setPrinter",{{"target","receipt"},{"printerName","tcp:127.0.0.1:9"}});
+    const auto order=f.call("orders.create",{{"tableId","tbl-01"},{"guestCount",1}});
+    const auto id=f.call("print.enqueue",{{"kind","customer_receipt"},{"orderId",order.at("id")}}).at("id").get<std::string>();
+    const auto gap=[&](int attempts){
+        auto q=f.fixture().db().prepare("UPDATE print_jobs SET attempts=:a,next_attempt_at=0,status='retrying' WHERE id=:id");
+        q.bind(":a",attempts).bind(":id",id).exec();
+        f.call("print.drain",pos::Json::object());
+        auto r=f.fixture().db().prepare("SELECT next_attempt_at-updated_at,status FROM print_jobs WHERE id=:id");
+        r.bind(":id",id);r.step();
+        REQUIRE(r.columnText(1)=="retrying");
+        return r.columnInt(0);};
+    const auto near=[](std::int64_t got,std::int64_t want){return got<=want&&got>=want-50;};
+    CHECK(near(gap(0),2000));
+    CHECK(near(gap(1),4000));
+    CHECK(near(gap(3),16000));
+    CHECK(near(gap(20),5*60*1000));
+}

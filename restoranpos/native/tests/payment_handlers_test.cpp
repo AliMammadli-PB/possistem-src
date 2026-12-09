@@ -411,3 +411,25 @@ TEST_CASE("prepaid table deposit is recorded once and covers the minimum without
     REQUIRE(payload.at("payment").at("cardMinor")== (method=="card"?1000:0));
     REQUIRE(payload.at("payment").at("cashMinor")== (method=="cash"?1000:0)+remaining);
 }
+
+TEST_CASE("a payment written before a crash is never written again by its retry", "[payments][idempotency][prodlog]") {
+    // The claim is left in_progress when the core stops between writing the
+    // payment and answering. After 30 s the claim used to be retaken.
+    PaymentFixture f;
+    const std::string orderId = f.makeOrder(5000, "CRASH-1");
+    f.call("payments.createCash", pos::Json{{"orderId", orderId}, {"amountMinor", 2000}, {"tenderedMinor", 2000}},
+           "pay-key-crash");
+    f.fixture().db().exec("UPDATE idempotency_keys SET status='in_progress', response_json=NULL, "
+                          "created_at=created_at-60000 WHERE key='pay-key-crash'");
+    try {
+        f.call("payments.createCash", pos::Json{{"orderId", orderId}, {"amountMinor", 2000}, {"tenderedMinor", 2000}},
+               "pay-key-crash");
+        FAIL("the retry wrote a second payment");
+    } catch (const pos::PosError& err) {
+        CHECK(err.code() == "E_PAYMENT_UNKNOWN_PENDING");
+    }
+    auto count = f.fixture().db().prepare("SELECT COUNT(*) FROM payments WHERE order_id=:id");
+    count.bind(":id", orderId);
+    REQUIRE(count.step());
+    CHECK(count.columnInt(0) == 1);
+}

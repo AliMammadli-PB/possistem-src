@@ -2,7 +2,9 @@
 
 #include <atomic>
 #include <functional>
+#include <map>
 #include <memory>
+#include <mutex>
 #include <string>
 #include <thread>
 #include <unordered_map>
@@ -41,6 +43,15 @@ struct Request {
      */
     std::string terminalId;
     std::string terminalName;
+
+    /** When the reader queued it (monotonic ms): how long it waited for the worker is logged. */
+    std::int64_t enqueuedAtMs = 0;
+
+    /**
+     * Not a request: work handed back to the worker thread, which alone touches
+     * the database (the result of a print sent on a printer lane).
+     */
+    std::function<void()> task;
 };
 
 using Handler = std::function<Json(const Request&)>;
@@ -133,7 +144,47 @@ public:
 
     std::size_t handledCount() const { return handled_.load(); }
 
+    /** Tests: frames go here instead of stdout, and lines are fed in without stdin. */
+    void setOutputSink(std::function<void(const std::string&)> sink) { sink_ = std::move(sink); }
+    void receiveLine(const std::string& line) { handleLine(line); }
+
+    /** True when handlers run on the worker thread (production), false in tests and the WASM demo. */
+    bool threaded() const { return workerThread_.joinable(); }
+
+    /** Runs task on the worker thread, after what is already queued. Thread-safe. */
+    bool post(std::function<void()> task);
+
+    /**
+     * Slow device I/O off the worker thread, so a printer can never hold up a
+     * sale, a ping or a login. `io` runs on the lane named `lane` (one job at a
+     * time per lane, lanes in parallel) and returns what to run back on the
+     * worker thread with its result. Without a worker thread both run inline.
+     */
+    void runOffWorker(const std::string& lane, std::function<std::function<void()>()> io);
+
+    /**
+     * Inside a handler on the worker thread: no reply is sent when it returns;
+     * the returned callback sends it later (call it on the worker, once).
+     */
+    std::function<void(Json)> deferReply();
+
+    /** Lanes with work queued or running. */
+    bool laneBusy(const std::string& lane) const;
+
+    /** Waits up to timeoutMs for every lane to finish; false when one is still busy. */
+    bool waitLanesIdle(std::int64_t timeoutMs);
+
 private:
+    struct Lane {
+        BoundedQueue<std::function<void()>> jobs{256};
+        std::thread thread;
+        std::atomic<int> pending{0};
+    };
+    void stopLanes();
+    std::string currentRequestId_;
+    bool replyDeferred_ = false;
+    Json pingReply() const;
+
     void writerLoop();
     void workerLoop();
     void handleLine(const std::string& line);
@@ -155,11 +206,21 @@ private:
     std::atomic<bool> started_{false};
     std::atomic<std::size_t> handled_{0};
     std::function<void()> shutdownHook_;
+    std::function<void(const std::string&)> sink_;
     RequestScope scope_;
     std::function<void(Request&)> requestFilter_;
     std::function<void(const Request&, Json&)> responseFilter_;
     std::string currentTerminalId_;
     std::string currentTerminalName_;
+
+    // What the worker is doing right now, answered by core.ping from the reader thread.
+    mutable std::mutex busyMutex_;
+    std::string busyMethod_;
+    std::int64_t busySinceMs_ = 0;
+
+    mutable std::mutex lanesMutex_;
+    std::map<std::string, std::unique_ptr<Lane>> lanes_;
+    std::atomic<int> lanesPending_{0};
 };
 
 }  // namespace pos::ipc

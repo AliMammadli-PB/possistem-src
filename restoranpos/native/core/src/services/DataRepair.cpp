@@ -106,6 +106,17 @@ std::string mergeMainWarehouse(db::Database& db) {
         "  qty_milli = stock_levels.qty_milli + excluded.qty_milli, updated_at = excluded.updated_at");
     levels.bind(":target", target).bind(":now", nowMs()).exec();
     db.exec("DELETE FROM stock_levels WHERE warehouse_id = 'wh-main'");
+    // A goods line with a reorder rule in both stores keeps the stricter one:
+    // the UPDATE OR IGNORE below cannot move it and the main store's copy is
+    // deleted after, which silently lost that rule.
+    auto rules = db.prepare(
+        "UPDATE stock_rules SET "
+        "  min_qty_milli = MAX(min_qty_milli, (SELECT m.min_qty_milli FROM stock_rules m WHERE m.warehouse_id = 'wh-main' AND m.ingredient_id = stock_rules.ingredient_id)), "
+        "  target_qty_milli = MAX(target_qty_milli, (SELECT m.target_qty_milli FROM stock_rules m WHERE m.warehouse_id = 'wh-main' AND m.ingredient_id = stock_rules.ingredient_id)), "
+        "  reorder_qty_milli = MAX(reorder_qty_milli, (SELECT m.reorder_qty_milli FROM stock_rules m WHERE m.warehouse_id = 'wh-main' AND m.ingredient_id = stock_rules.ingredient_id)), "
+        "  updated_at = :now "
+        "WHERE warehouse_id = :target AND ingredient_id IN (SELECT ingredient_id FROM stock_rules WHERE warehouse_id = 'wh-main')");
+    rules.bind(":target", target).bind(":now", nowMs()).exec();
     for (const char* table : {"stock_movements", "stock_lots", "stock_rules", "stock_locations", "stocktakes",
                               "purchase_orders", "purchase_receipts", "purchase_returns", "waste_documents",
                               "user_warehouse_access"}) {

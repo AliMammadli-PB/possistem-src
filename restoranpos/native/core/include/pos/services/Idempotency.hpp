@@ -45,6 +45,9 @@ public:
     static int purgeExpired(db::Database& db);
 
 private:
+    /** Throws when a payment or order already carries this key. */
+    void refuseIfAlreadyWritten(const std::string& key);
+
     handlers::Context& ctx_;
 };
 

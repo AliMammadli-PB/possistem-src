@@ -374,8 +374,10 @@ EscPosResult buildEscPos(const std::vector<ReceiptLine>& lines, const EscPosOpti
             appendFooter(out, options);
 
             result.usedMode = RenderMode::Raster;
+            // Informational: these glyphs are drawn into the image, so they do
+            // print. The old wording read like a failure on every receipt.
             result.note = covered ? "raster requested"
-                                  : "raster: code page cannot render " +
+                                  : "raster: drawn as image (not in printer code page): " +
                                         unsupportedCharacters(joined);
             return result;
         }
