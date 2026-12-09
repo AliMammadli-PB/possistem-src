@@ -100,3 +100,53 @@ if (!source.includes(marker)) {
 
   fs.writeFileSync(url, source);
 }
+
+/*
+ * Kitchen ticket not printed (1.10.62). Yanar Dönər's kitchen printer dropped off the Wi-Fi;
+ * the till said "sent", nothing printed, the waiter sent the dish again, and when the
+ * printer came back both tickets printed: the kitchen made it twice. After "send" the
+ * till now watches this round's kitchen tickets and keeps a red warning up while one is
+ * waiting for its printer (the core also marks such a ticket "GECİKMİŞ ÇEK" on paper).
+ */
+const rmarker = '/* POS_KITCHEN_PRINT_WARN_1062 */';
+const rurl = new URL('../index-DAmHwBc4.js', import.meta.url);
+let renderer = fs.readFileSync(rurl, 'utf8');
+if (!renderer.includes(rmarker)) {
+  const once = (from, to) => {
+    const parts = renderer.split(from);
+    if (parts.length !== 2) throw new Error(`Unexpected renderer (${parts.length - 1}x): ${from.slice(0, 90)}`);
+    renderer = parts[0] + to + parts[1];
+  };
+  once('function toast(message, tone = "info") {', `${rmarker}
+async function psWatchKitchen(orderId, since) {
+  const stuckText = psText("Mətbəx çeki ÇAP OLUNMADI: printer əlçatmazdır. Sifariş qeydə alınıb, YENİDƏN GÖNDƏRMƏYİN — printer qoşulanda çek özü çıxacaq.");
+  let warned = false;
+  for (let waited = 0; waited < 90000; waited += 3000) {
+    await new Promise((r) => setTimeout(r, 3000));
+    const res = await window.pos.print.jobs({ limit: 40 }).catch(() => null);
+    if (!res?.success) return;
+    const mine = (res.data?.jobs ?? []).filter((j) => j.orderId === orderId && j.kind === "kitchen_ticket" && j.createdAt >= since - 5000);
+    if (!mine.length) return;
+    if (mine.every((j) => j.status === "completed")) {
+      if (warned) toast(psText("Mətbəx çeki çap olundu."), "success");
+      return;
+    }
+    if (mine.some((j) => j.status === "retrying" || j.status === "failed")) {
+      warned = true;
+      toast(stuckText, "danger");
+    }
+  }
+}
+function toast(message, tone = "info") {`);
+  once(`    const res = await window.pos.orders.submit(order.id, {
+      idempotencyKey: ensureSubmitKey(order.id)
+    });`, `    const psSentAt = Date.now();
+    const res = await window.pos.orders.submit(order.id, {
+      idempotencyKey: ensureSubmitKey(order.id)
+    });`);
+  once(`    rotateSubmitKey(order.id);
+    toast(t.order.sent, "success");`, `    rotateSubmitKey(order.id);
+    toast(t.order.sent, "success");
+    void psWatchKitchen(order.id, psSentAt);`);
+  fs.writeFileSync(rurl, renderer);
+}

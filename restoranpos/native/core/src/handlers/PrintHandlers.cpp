@@ -611,6 +611,9 @@ std::set<std::string>& inflightJobs() {
     return jobs;
 }
 
+/** A kitchen ticket printed this long after it was sent is marked late on the paper. */
+constexpr Timestamp kLateKitchenTicketMs = 60000;
+
 std::string laneFor(const std::string& destination) { return "printer:" + destination; }
 
 Json jobRow(Context& ctx, const std::string& jobId) {
@@ -903,7 +906,12 @@ int drainQueue(Context& ctx) {
                 payload.renderMode = printing::RenderMode::Raster;
                 receiptId = printing::storeReceipt(ctx, job.orderId, job.kind, rendered);
             } else if (job.kind == "kitchen_ticket") {
-                const auto rendered = builder.kitchenTicket(job.orderId, overrides);
+                // A ticket that waited for an unreachable kitchen printer says so on the
+                // paper: the waiter, seeing nothing print, had often sent the dish again,
+                // and the cook made it twice (Yanar Dönər, printer .110 offline).
+                Json kitchenOptions = overrides;
+                if (now - job.createdAt >= kLateKitchenTicketMs) kitchenOptions["queuedAt"] = job.createdAt;
+                const auto rendered = builder.kitchenTicket(job.orderId, kitchenOptions);
                 payload.text = rendered.text;
                 // As lines, so the Auto mode can switch to raster like the guest receipt: as plain text the
                 // code page turned "MƏTBƏX" into "METBEX" and every ə in dish and guest names into e.

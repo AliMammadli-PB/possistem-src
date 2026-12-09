@@ -16648,6 +16648,26 @@ const useToastStore = create((set, get) => ({
     set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) }));
   }
 }));
+/* POS_KITCHEN_PRINT_WARN_1062 */
+async function psWatchKitchen(orderId, since) {
+  const stuckText = psText("Mətbəx çeki ÇAP OLUNMADI: printer əlçatmazdır. Sifariş qeydə alınıb, YENİDƏN GÖNDƏRMƏYİN — printer qoşulanda çek özü çıxacaq.");
+  let warned = false;
+  for (let waited = 0; waited < 90000; waited += 3000) {
+    await new Promise((r) => setTimeout(r, 3000));
+    const res = await window.pos.print.jobs({ limit: 40 }).catch(() => null);
+    if (!res?.success) return;
+    const mine = (res.data?.jobs ?? []).filter((j) => j.orderId === orderId && j.kind === "kitchen_ticket" && j.createdAt >= since - 5000);
+    if (!mine.length) return;
+    if (mine.every((j) => j.status === "completed")) {
+      if (warned) toast(psText("Mətbəx çeki çap olundu."), "success");
+      return;
+    }
+    if (mine.some((j) => j.status === "retrying" || j.status === "failed")) {
+      warned = true;
+      toast(stuckText, "danger");
+    }
+  }
+}
 function toast(message, tone = "info") {
   useToastStore.getState().push(message, tone);
 }
@@ -16740,7 +16760,7 @@ function _psNavTabMatches(to, location) {
   const wanted = new URLSearchParams(to.slice(q)).get("tab");
   return wanted === new URLSearchParams(location.search || "").get("tab");
 }
-const _PS_BUILD = "1.10.61 · e5cdfd4";
+const _PS_BUILD = "1.10.62 · 318b30d";
 function RefundByCodePage() {
   const [code, setCode] = reactExports.useState("");
   const [found, setFound] = reactExports.useState(null);
@@ -22902,6 +22922,7 @@ function PsOriginalOrderPage() {
     setSubmitting(true);
     if (psNotePending.current) await psNotePending.current;
     /* POS_DESKTOP_1045 */
+    const psSentAt = Date.now();
     const res = await window.pos.orders.submit(order.id, {
       idempotencyKey: ensureSubmitKey(order.id)
     });
@@ -22918,6 +22939,7 @@ function PsOriginalOrderPage() {
     }
     rotateSubmitKey(order.id);
     toast(t.order.sent, "success");
+    void psWatchKitchen(order.id, psSentAt);
     await loadOrder(order.id);
     setSubmitting(false);
   };

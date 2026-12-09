@@ -25,9 +25,13 @@ test('the patch is applied once and the bundle still parses', () => {
   const copy = path.join(require('node:os').tmpdir(), `log-fixes-${process.pid}`);
   fs.mkdirSync(path.join(copy, 'scripts'), {recursive: true});
   fs.writeFileSync(path.join(copy, 'index.js'), main);
+  const renderer = fs.readFileSync(path.join(ROOT, 'index-DAmHwBc4.js'), 'utf8');
+  assert.equal(renderer.split('/* POS_KITCHEN_PRINT_WARN_1062 */').length, 2);
+  fs.writeFileSync(path.join(copy, 'index-DAmHwBc4.js'), renderer);
   fs.copyFileSync(path.join(ROOT, 'scripts/apply-restaurant-log-fixes.mjs'), path.join(copy, 'scripts/apply-restaurant-log-fixes.mjs'));
   execFileSync(process.execPath, [path.join(copy, 'scripts/apply-restaurant-log-fixes.mjs')]);
   assert.equal(fs.readFileSync(path.join(copy, 'index.js'), 'utf8'), main, 'idempotent');
+  assert.equal(fs.readFileSync(path.join(copy, 'index-DAmHwBc4.js'), 'utf8'), renderer, 'renderer idempotent');
   fs.rmSync(copy, {recursive: true, force: true});
 });
 
@@ -88,4 +92,26 @@ test('a second program start does no start-up work', () => {
   assert.ok(main.includes('c.app.whenReady().then(()=>{if(globalThis.__psSecondInstance)return;'));
   assert.ok(main.includes('function _psLanStart(){if(_psLan.server||globalThis.__psSecondInstance)return;'));
   assert.ok(main.includes('c.app.once?.("will-quit",()=>{try{_psLanStop()}catch{}})'));
+});
+
+test('after "send" the till warns while a kitchen ticket waits for its printer', async () => {
+  const renderer = fs.readFileSync(path.join(ROOT, 'index-DAmHwBc4.js'), 'utf8');
+  const start = renderer.indexOf('async function psWatchKitchen(');
+  const body = renderer.slice(start, renderer.indexOf('function toast(message', start));
+  const run = async (states) => {
+    const toasts = [];
+    let call = 0;
+    const ctx = {
+      psText: (s) => s, toast: (m, tone) => toasts.push(tone), setTimeout: (f) => f(),
+      window: {pos: {print: {jobs: async () => ({success: true, data: {jobs: (states[Math.min(call++, states.length - 1)])
+        .map((status) => ({orderId: 'o1', kind: 'kitchen_ticket', createdAt: 1000, status}))}})}}},
+    };
+    vm.runInNewContext(body + ';this.watch=psWatchKitchen', ctx);
+    await ctx.watch('o1', 1000);
+    return toasts;
+  };
+  assert.deepEqual(await run([['completed']]), []);                                  // printed: nothing to say
+  assert.deepEqual(await run([['retrying'], ['retrying'], ['completed']]), ['danger', 'danger', 'success']);
+  assert.equal((await run([['retrying']])).length, 30);                              // stays up for 90 s, then stops
+  assert.ok(renderer.includes('void psWatchKitchen(order.id, psSentAt);'));
 });

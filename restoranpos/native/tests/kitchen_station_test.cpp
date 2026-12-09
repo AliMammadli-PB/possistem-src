@@ -454,3 +454,25 @@ TEST_CASE("an oven printer with ticked dishes and no main kitchen prints only th
     REQUIRE(ticket.find("lavaş") != std::string::npos);
     REQUIRE(ticket.find("Fanta") == std::string::npos);
 }
+
+TEST_CASE("a kitchen ticket that waited for its printer says it is late, not a new order", "[printing][stations][prodlog]") {
+    // Yanar Dönər: printer .110 was off the Wi-Fi, the ticket printed minutes later next to
+    // the dish the waiter had sent again, and the kitchen made it twice.
+    StationFixture f;
+    const auto [category, dish] = f.dish("Dönər");
+    (void)category;
+    const auto order = f.call(pos::protocol::method::kOrdersCreate, {{"tableId", "tbl-03"}, {"guestCount", 1}});
+    const std::string orderId = order["id"];
+    f.call(pos::protocol::method::kOrdersAddItem, {{"orderId", orderId}, {"productId", dish}, {"quantity", 1}});
+    f.call(pos::protocol::method::kOrdersSubmit, {{"orderId", orderId}});
+
+    pos::printing::ReceiptBuilder builder(f.fixture().ctx());
+    const auto onTime = builder.kitchenTicket(orderId).text;
+    CHECK(onTime.find("GECİKMİŞ") == std::string::npos);
+
+    const auto late = builder.kitchenTicket(orderId, {{"queuedAt", pos::nowMs() - 7 * 60000}}).text;
+    CHECK(late.find("*** GECİKMİŞ ÇEK ***") != std::string::npos);
+    CHECK(late.find("7 dəq gecikib") != std::string::npos);
+    CHECK(late.find("YENİ SİFARİŞ DEYİL") != std::string::npos);
+    CHECK(late.find("1 x Dönər") != std::string::npos);
+}

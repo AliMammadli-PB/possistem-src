@@ -550,6 +550,18 @@ RenderedReceipt ReceiptBuilder::kitchenTicket(const std::string& orderId, const 
                                 width)
         << "\n";
     out << layout::renderSeparator('=', width) << "\n";
+    // Printed late because the printer was unreachable: not a new order.
+    const Timestamp queuedAt = options.is_object() ? options.value("queuedAt", Timestamp{0}) : Timestamp{0};
+    if (queuedAt > 0 && !isVoid) {
+        const auto minutes = std::max<Timestamp>(1, (nowMs() - queuedAt) / 60000);
+        out << layout::renderSeparator('#', width) << "\n";
+        out << layout::centerColumn("*** GECİKMİŞ ÇEK ***", width) << "\n";
+        out << layout::centerColumn("Göndərilib: " + formatTimestamp(queuedAt), width) << "\n";
+        out << layout::centerColumn(std::to_string(minutes) + " dəq gecikib", width) << "\n";
+        out << layout::centerColumn("printer əlçatmaz idi", width) << "\n";
+        out << layout::centerColumn("YENİ SİFARİŞ DEYİL", width) << "\n";
+        out << layout::renderSeparator('#', width) << "\n";
+    }
     // A delivery is packed, not served: the kitchen sees whose it is and what the guest asked.
     std::string deliveryNote;
     {
