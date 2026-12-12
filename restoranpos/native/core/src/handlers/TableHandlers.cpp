@@ -166,7 +166,7 @@ void registerTables(const ContextPtr& ctx) {
 
                     orders.recalculate(orderId);
                     orders.logEvent(orderId, "order.voided", Json{{"reason", "table_cleared"}});
-                    ctx->audit("order.void", "order", orderId, Json{{"reason", "table_cleared"}});
+                    ctx->auditRequired("order.void", "order", orderId, Json{{"reason", "table_cleared"}});
                     ctx->enqueueSync("order", orderId, "update", Json{{"status", "voided"}});
                     voidedOrderId = orderId;
                 }
@@ -267,7 +267,7 @@ void registerTables(const ContextPtr& ctx) {
                 orders.refreshTableStatus(toTableId);
                 orders.logEvent(orderId, "order.transferred",
                                 Json{{"from", fromTableId}, {"to", toTableId}});
-                ctx->audit("table.transfer", "order", orderId,
+                ctx->auditRequired("table.transfer", "order", orderId,
                            Json{{"from", fromTableId}, {"to", toTableId}});
 
                 auto event = ctx->db().prepare(
@@ -438,7 +438,7 @@ void registerTables(const ContextPtr& ctx) {
                 orders.logEvent(sourceOrderId, "order.split",
                                 Json{{"toTable", toTableId},
                                      {"itemCount", static_cast<std::int64_t>(itemIds.size())}});
-                ctx->audit("table.split", "order", sourceOrderId,
+                ctx->auditRequired("table.split", "order", sourceOrderId,
                            Json{{"toTable", toTableId}, {"itemIds", itemIds}});
 
                 result = Json{{"sourceOrder", orders.load(sourceOrderId)},

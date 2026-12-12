@@ -236,3 +236,62 @@ TEST_CASE("stock movement pages preserve warehouse and tie order", "[inventory][
     }
     REQUIRE(f.call("inventory.movements", {{"warehouseId", "other"}}).at("movements").empty());
 }
+
+TEST_CASE("staff audit distinguishes the operator from approval and keeps order coordinates", "[audit][staff]") {
+    StockFixture f;
+    auto& fixture = f.fixture();
+    pos::handlers::registerSystem(fixture.contextPtr());
+    const auto orderId = f.burgerOrder(1).first;
+    auto table = fixture.db().prepare("UPDATE orders SET table_id='tbl-01' WHERE id=:id");
+    table.bind(":id", orderId).exec();
+    fixture.db().exec("INSERT INTO users(id,code,full_name,pin_hash,primary_role_id,created_at,updated_at) "
+                      "SELECT 'fixture-audit-waiter','AUDIT-WAITER','Test Waiter',pin_hash,'role-waiter',0,0 "
+                      "FROM users WHERE id='usr-admin'");
+    const auto reader = fixture.ctx().session();
+    fixture.ctx().session().userId = "fixture-audit-waiter";
+    fixture.ctx().session().fullName = "Test Waiter";
+    fixture.ctx().session().role = "waiter";
+    fixture.ctx().auditRequired("order.void", "order", orderId, {{"reason", "guest left"}}, "usr-admin");
+    fixture.ctx().session() = reader;
+    fixture.ctx().auditRequired("payment.cash", "payment", "fixture-payment", {{"orderId", orderId}, {"amountMinor", 700}, {"tenderedMinor", 1000}, {"changeMinor", 300}});
+    fixture.ctx().auditRequired("settings.change", "settings", "unrelated");
+    auto raw = f.call("audit.list", {{"action", "order.void"}});
+    REQUIRE(raw.at("entries").size() == 1);
+    const auto tracked = pos::Json::parse(raw.at("entries").front().at("data").get<std::string>());
+    REQUIRE(tracked.at("_operatorName") == "Test Waiter");
+    REQUIRE(tracked.at("_operatorRole") == "waiter");
+    REQUIRE(tracked.at("_approverId") == "usr-admin");
+    REQUIRE(tracked.at("_approverName") == raw.at("entries").front().at("actorName"));
+    REQUIRE(tracked.at("_orderNumber").is_string());
+    REQUIRE(tracked.at("_tableLabel") == "1");
+    auto risk = f.call("audit.list", {{"scope", "staff"}, {"riskOnly", true}, {"orderSearch", tracked.at("_orderNumber")}});
+    REQUIRE(risk.at("total") == 1);
+    REQUIRE(risk.at("entries").front().at("action") == "order.void");
+    REQUIRE(f.call("audit.list", {{"scope", "staff"}, {"actor", "Test Waiter"}}).at("total") == 1);
+    auto staff = f.call("audit.list", {{"scope", "staff"}, {"action", "payment.cash"}});
+    REQUIRE(staff.at("total") == 1);
+    auto detail = pos::Json::parse(staff.at("entries").front().at("data").get<std::string>());
+    REQUIRE(detail.at("changeMinor") == 300);
+    fixture.ctx().session().permissions.erase("audit.view");
+    REQUIRE_THROWS(f.call("audit.list", {{"scope", "staff"}}));
+}
+
+TEST_CASE("removing an order item rolls back when its audit write fails", "[audit][staff]") {
+    StockFixture f;
+    const auto orderId = f.burgerOrder(1).first;
+    auto& db = f.fixture().db();
+    auto setup = db.prepare("UPDATE order_items SET status='draft' WHERE order_id=:id");
+    setup.bind(":id", orderId).exec();
+    auto line = db.prepare("SELECT id FROM order_items WHERE order_id=:id");
+    line.bind(":id", orderId);
+    REQUIRE(line.step());
+    const auto itemId = line.columnText(0);
+    db.exec("CREATE TRIGGER fixture_fail_house_audit BEFORE INSERT ON audit_logs "
+            "WHEN NEW.action = 'order.removeItem' BEGIN SELECT RAISE(ABORT, 'fixture audit failure'); END;");
+    REQUIRE_THROWS_WITH(f.call("orders.removeItem", {{"orderId", orderId}, {"itemId", itemId}}),
+                        "Audit trail write failed; the operation was aborted");
+    auto left = db.prepare("SELECT COUNT(*) FROM order_items WHERE id=:id");
+    left.bind(":id", itemId);
+    REQUIRE(left.step());
+    REQUIRE(left.columnInt(0) == 1);
+}

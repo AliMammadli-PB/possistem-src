@@ -88,6 +88,9 @@ public:
                      std::string_view operation, Json payload);
 
 private:
+    void appendAudit(std::string_view action, std::string_view entityType, std::string_view entityId,
+                     Json data, const std::string& actorOverride);
+
     ipc::StdioServer& server_;
     db::Database& database_;
     const bool paymentSimulation_;

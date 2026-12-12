@@ -194,6 +194,7 @@ export const PATCH_ORDER = [
   'apply-restaurant-log-fixes.mjs',
   'apply-restaurant-nba.mjs',
   'apply-restaurant-movement-history.mjs',
+  'apply-restaurant-staff-audit.mjs',
 ];
 
 const STAGE = path.join(ROOT, 'packaged-renderer');

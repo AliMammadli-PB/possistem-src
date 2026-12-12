@@ -208,7 +208,7 @@ void registerOrders(const ContextPtr& ctx) {
 
             orders.logEvent(orderId, "order.created", Json{{"tableId", tableId}});
             orders.refreshTableStatus(tableId);
-            ctx->audit("order.create", "order", orderId,
+            ctx->auditRequired("order.create", "order", orderId,
                        Json{{"tableId", tableId}, {"guestCount", guestCount}});
 
             Json order = orders.load(orderId);
@@ -434,7 +434,7 @@ void registerOrders(const ContextPtr& ctx) {
             orders.recalculate(orderId);
             orders.logEvent(orderId, "item.added",
                             Json{{"itemId", itemId}, {"productId", productId}, {"quantity", quantity}});
-            ctx->audit("order.addItem", "order_item", itemId,
+            ctx->auditRequired("order.addItem", "order_item", itemId,
                        Json{{"orderId", orderId},
                             {"productId", productId},
                             {"name", name},
@@ -491,7 +491,7 @@ void registerOrders(const ContextPtr& ctx) {
                             Json{{"itemId", itemId}, {"quantity", quantity}});
             // Both quantities, because "it was two, now it is one" is the whole
             // question when a bill is disputed.
-            ctx->audit("order.updateItemQuantity", "order_item", itemId,
+            ctx->auditRequired("order.updateItemQuantity", "order_item", itemId,
                        Json{{"orderId", orderId},
                             {"name", item.value("name_snapshot", "")},
                             {"from", oldQuantity},
@@ -595,7 +595,7 @@ void registerOrders(const ContextPtr& ctx) {
             orders.logEvent(orderId, "item.removed", Json{{"itemId", itemId}});
             // The row is gone, so the audit entry is the only surviving record of
             // what was on the order and for how much.
-            ctx->audit("order.removeItem", "order_item", itemId,
+            ctx->auditRequired("order.removeItem", "order_item", itemId,
                        Json{{"orderId", orderId},
                             {"name", item.value("name_snapshot", "")},
                             {"quantity", item.value("quantity", 0)},
@@ -714,8 +714,13 @@ void registerOrders(const ContextPtr& ctx) {
                 orders.logEvent(orderId, "item.voided",
                                 Json{{"itemId", itemId}, {"reason", reason}, {"approvedBy", approver},
                                      {"quantity", partial ? voidQuantity : lineQuantity}, {"kitchenTicket", kitchenHasIt}});
-                ctx->audit("order.void_item", "order_item", itemId,
-                           Json{{"orderId", orderId}, {"reason", reason}}, approver);
+                ctx->auditRequired("order.void_item", "order_item", itemId,
+                           Json{{"orderId", orderId}, {"reason", reason}, {"name", name},
+                                {"quantity", partial ? voidQuantity : lineQuantity},
+                                {"lineTotalMinor", partial
+                                    ? services::lineTotal(item.value("unit_price_minor", Money{0}),
+                                        item.value("modifier_total_minor", Money{0}) / lineQuantity, voidQuantity)
+                                    : item.value("line_total_minor", Money{0})}}, approver);
             }
 
             // "Masada qalır": what is still on this bill of the same dish, across all its lines.
@@ -780,8 +785,9 @@ void registerOrders(const ContextPtr& ctx) {
             orders.recalculate(orderId);
             orders.logEvent(orderId, "item.price",
                             Json{{"itemId", itemId}, {"fromMinor", oldPrice}, {"toMinor", unitPrice}, {"reason", reason}});
-            ctx->audit("order.set_item_price", "order_item", itemId,
-                       Json{{"orderId", orderId}, {"fromMinor", oldPrice}, {"toMinor", unitPrice}, {"reason", reason}},
+            ctx->auditRequired("order.set_item_price", "order_item", itemId,
+                       Json{{"orderId", orderId}, {"name", item.value("name_snapshot", "")},
+                            {"fromMinor", oldPrice}, {"toMinor", unitPrice}, {"quantity", quantity}, {"reason", reason}},
                        approver);
 
             Json order = orders.load(orderId);
@@ -839,11 +845,12 @@ void registerOrders(const ContextPtr& ctx) {
             const auto totals = orders.recalculate(orderId);
             orders.logEvent(orderId, "order.discount",
                             Json{{"type", type}, {"value", value}, {"reason", reason}});
-            ctx->audit("order.discount", "order", orderId,
+            ctx->auditRequired("order.discount", "order", orderId,
                        Json{{"type", type},
                             {"value", value},
                             {"reason", reason},
-                            {"discountMinor", totals.discount}},
+                            {"discountMinor", totals.discount}, {"beforeMinor", editable.value("totalMinor", Money{0})},
+                            {"afterMinor", totals.total}},
                        approver);
 
             Json order = orders.load(orderId);
@@ -1118,7 +1125,7 @@ void registerOrders(const ContextPtr& ctx) {
                 orders.logEvent(orderId, "order.submitted",
                                 Json{{"itemCount", static_cast<std::int64_t>(lines.size())}});
                 ctx->enqueueSync("order", orderId, "update", Json{{"status", "sent"}});
-                ctx->audit("order.submit", "order", orderId,
+                ctx->auditRequired("order.submit", "order", orderId,
                            Json{{"itemCount", static_cast<std::int64_t>(lines.size())}});
 
                 result = orders.load(orderId);
@@ -1224,7 +1231,7 @@ void registerOrders(const ContextPtr& ctx) {
                         debt.bind(":id", customerId).bind(":now", stamp);
                         debt.exec();
                         account += remainder;
-                        ctx->audit("order.toAccount", "order", orderId,
+                        ctx->auditRequired("order.toAccount", "order", orderId,
                                    Json{{"customerId", customerId}, {"amountMinor", remainder}});
                     }
                 }
@@ -1282,7 +1289,7 @@ void registerOrders(const ContextPtr& ctx) {
                 }
                 orders.logEvent(orderId, "order.closed", Json{{"totalMinor", totals.total}});
                 ctx->enqueueSync("order", orderId, "update", Json{{"status", "closed"}});
-                ctx->audit("order.close", "order", orderId, Json{{"totalMinor", totals.total}});
+                ctx->auditRequired("order.close", "order", orderId, Json{{"totalMinor", totals.total}});
 
                 result = orders.load(orderId);
                 idempotency.complete(request.idempotencyKey, result, "order", orderId);
@@ -1381,7 +1388,7 @@ void registerOrders(const ContextPtr& ctx) {
                 orders.recalculate(orderId);
                 orders.refreshTableStatus(tableId);
                 orders.logEvent(orderId, "order.voided", Json{{"reason", reason}});
-                ctx->audit("order.void", "order", orderId, Json{{"reason", reason}}, approver);
+                ctx->auditRequired("order.void", "order", orderId, Json{{"reason", reason}, {"amountMinor", order.value("totalMinor", Money{0})}}, approver);
 
                 result = orders.load(orderId);
                 txn.commit();

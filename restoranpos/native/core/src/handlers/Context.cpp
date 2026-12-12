@@ -1,3 +1,4 @@
+#include "StaffAudit.hpp"
 #include <map>
 #include "pos/handlers/Context.hpp"
 
@@ -103,52 +104,75 @@ std::string Context::requireManagerApproval(std::string_view permission,
     throw PosError(std::string(protocol::err::kInvalidPin), "Manager PIN was not recognised");
 }
 
+void Context::appendAudit(std::string_view action, std::string_view entityType,
+                          std::string_view entityId, Json data, const std::string& actorOverride) {
+    const bool staff = staff_audit::tracks(action);
+    if (staff && data.is_object()) {
+        for (const auto key : {"_approverId", "_approverName", "_orderNumber", "_tableLabel", "_afterBill"}) data.erase(key);
+        data["_operatorId"] = session_.userId;
+        data["_operatorName"] = session_.fullName;
+        data["_operatorRole"] = session_.role;
+        data["_terminalName"] = saleTerminalName();
+        const std::string approver = actorOverride.empty() ? getOr<std::string>(data, "approvedBy", "") : actorOverride;
+        if (!approver.empty()) {
+            auto user = database_.prepare("SELECT full_name FROM users WHERE id=:id");
+            user.bind(":id", approver);
+            data["_approverId"] = approver;
+            if (user.step()) data["_approverName"] = user.columnText(0);
+        }
+
+        auto orderId = entityType == "order" ? std::string(entityId) : getOr<std::string>(data, "orderId", "");
+        if (orderId.empty() && entityType == "payment") {
+            auto payment = database_.prepare("SELECT order_id FROM payments WHERE id=:id");
+            payment.bind(":id", std::string(entityId));
+            if (payment.step()) orderId = payment.columnText(0);
+        }
+        if (!orderId.empty()) {
+            auto order = database_.prepare(
+                "SELECT o.order_number, t.label FROM orders o LEFT JOIN restaurant_tables t ON t.id=o.table_id WHERE o.id=:id");
+            order.bind(":id", orderId);
+            if (order.step()) {
+                data["orderId"] = orderId;
+                data["_orderNumber"] = order.columnText(0);
+                if (!order.columnIsNull(1)) data["_tableLabel"] = order.columnText(1);
+            }
+            if (action == "order.void" || action == "order.void_item" || action == "order.discount" || action == "order.set_item_price") {
+                auto bill = database_.prepare("SELECT 1 FROM print_jobs WHERE order_id=:id "
+                                              "AND kind='customer_bill' AND status IN ('sent','completed') LIMIT 1");
+                bill.bind(":id", orderId);
+                data["_afterBill"] = bill.step();
+            }
+        }
+    }
+    const std::string actor = actorOverride.empty() ? session_.userId : actorOverride;
+    auto stmt = database_.prepare(
+        "INSERT INTO audit_logs (id, actor_user_id, action, entity_type, entity_id, data,"
+        "                        terminal_id, created_at) "
+        "VALUES (:id, :actor, :action, :entityType, :entityId, :data, :terminal, :now)");
+    stmt.bind(":id", crypto::uuid4())
+        .bindOptional(":actor", actor)
+        .bind(":action", std::string(action))
+        .bind(":entityType", std::string(entityType))
+        .bind(":entityId", std::string(entityId))
+        .bind(":data", serialize(data))
+        .bind(":terminal", staff ? saleTerminalId() : terminalId())
+        .bind(":now", nowMs());
+    stmt.exec();
+}
+
 void Context::audit(std::string_view action, std::string_view entityType,
                     std::string_view entityId, Json data, const std::string& actorOverride) {
     try {
-        auto stmt = database_.prepare(
-            "INSERT INTO audit_logs (id, actor_user_id, action, entity_type, entity_id, data,"
-            "                        terminal_id, created_at) "
-            "VALUES (:id, :actor, :action, :entityType, :entityId, :data, :terminal, :now)");
-
-        const std::string actor = actorOverride.empty() ? session_.userId : actorOverride;
-
-        stmt.bind(":id", crypto::uuid4())
-            .bindOptional(":actor", actor)
-            .bind(":action", std::string(action))
-            .bind(":entityType", std::string(entityType))
-            .bind(":entityId", std::string(entityId))
-            .bind(":data", serialize(data))
-            .bind(":terminal", terminalId())
-            .bind(":now", nowMs());
-        stmt.exec();
+        appendAudit(action, entityType, entityId, std::move(data), actorOverride);
     } catch (const std::exception& err) {
-        // A failed audit write must not abort the operation being audited;
-        // it is logged loudly instead.
         logger()->error("audit write failed for {}: {}", action, err.what());
     }
 }
 
 void Context::auditRequired(std::string_view action, std::string_view entityType,
-                            std::string_view entityId, Json data,
-                            const std::string& actorOverride) {
+                            std::string_view entityId, Json data, const std::string& actorOverride) {
     try {
-        auto stmt = database_.prepare(
-            "INSERT INTO audit_logs (id, actor_user_id, action, entity_type, entity_id, data,"
-            "                        terminal_id, created_at) "
-            "VALUES (:id, :actor, :action, :entityType, :entityId, :data, :terminal, :now)");
-
-        const std::string actor = actorOverride.empty() ? session_.userId : actorOverride;
-
-        stmt.bind(":id", crypto::uuid4())
-            .bindOptional(":actor", actor)
-            .bind(":action", std::string(action))
-            .bind(":entityType", std::string(entityType))
-            .bind(":entityId", std::string(entityId))
-            .bind(":data", serialize(data))
-            .bind(":terminal", terminalId())
-            .bind(":now", nowMs());
-        stmt.exec();
+        appendAudit(action, entityType, entityId, std::move(data), actorOverride);
     } catch (const std::exception& err) {
         logger()->error("required audit write failed for {}: {}", action, err.what());
         throw PosError(std::string(protocol::err::kInternal),

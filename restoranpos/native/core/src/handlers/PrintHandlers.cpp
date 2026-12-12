@@ -1505,7 +1505,7 @@ void registerPrinting(const ContextPtr& ctx) {
                 // A reprint keeps its own louder action name - it is the one a
                 // manager looks for - but a first print is recorded too, so the
                 // history can answer "was this bill ever printed, and by whom".
-                ctx->audit(isReprint ? "print.reprint" : "print.enqueue", "print_job", jobId,
+                ctx->auditRequired(isReprint ? "print.reprint" : "print.enqueue", "print_job", jobId,
                            Json{{"orderId", orderId}, {"kind", kind}, {"printer", printer}});
 
                 idempotency.complete(request.idempotencyKey, Json{{"jobId", jobId}}, "print_job",

@@ -1,3 +1,4 @@
+#include "StaffAudit.hpp"
 #include <algorithm>
 #include <array>
 #include <cctype>
@@ -250,12 +251,12 @@ void registerSystem(const ContextPtr& ctx) {
                 .bind(":now", nowMs());
             insert.exec();
 
-            ctx->session().shiftId = shiftId;
-            ctx->audit("shift.open", "shift", shiftId, Json{{"openingFloatMinor", openingFloat}});
+            ctx->auditRequired("shift.open", "shift", shiftId, Json{{"openingFloatMinor", openingFloat}});
 
             Json result{{"shiftId", shiftId}, {"openingFloatMinor", openingFloat}};
             idempotency.complete(request.idempotencyKey, result, "shift", shiftId);
             txn.commit();
+            ctx->session().shiftId = shiftId;
             return result;
         });
 
@@ -317,8 +318,7 @@ void registerSystem(const ContextPtr& ctx) {
             printing::ReceiptBuilder builder(*ctx);
             auto report = builder.shiftReport(shiftId);
 
-            ctx->session().shiftId.clear();
-            ctx->audit("shift.close", "shift", shiftId,
+            ctx->auditRequired("shift.close", "shift", shiftId,
                        Json{{"closingCashMinor", closingCash},
                             {"expectedCashMinor", expected},
                             {"varianceMinor", closingCash - expected}});
@@ -330,6 +330,7 @@ void registerSystem(const ContextPtr& ctx) {
                         {"report", Json{{"number", report.number}, {"text", report.text}}}};
             idempotency.complete(request.idempotencyKey, result, "shift", shiftId);
             txn.commit();
+            ctx->session().shiftId.clear();
             return result;
         });
 
@@ -551,10 +552,23 @@ void registerSystem(const ContextPtr& ctx) {
             const auto action = getOr<std::string>(request.payload, "action", "");
             const auto terminalId = getOr<std::string>(request.payload, "terminalId", "");
             const auto actor = getOr<std::string>(request.payload, "actor", "");
+            const auto orderSearch = getOr<std::string>(request.payload, "orderSearch", "");
+            const bool staff = getOr<std::string>(request.payload, "scope", "") == "staff";
+            const bool riskOnly = staff && getOr<bool>(request.payload, "riskOnly", false);
+            const std::string safeData = "CASE WHEN json_valid(a.data) THEN a.data ELSE '{}' END";
+            const auto detail = [&](std::string_view key) {
+                return "json_extract(" + safeData + ", '$." + std::string(key) + "')";
+            };
+            const std::string orderNumber = "COALESCE(" + detail("_orderNumber") + ", o.order_number, '')";
+            const std::string tableLabel = "COALESCE(" + detail("_tableLabel") + ", t.label, '')";
+            const std::string sources = " FROM audit_logs a LEFT JOIN users u ON u.id=a.actor_user_id "
+                "LEFT JOIN payments pay ON a.entity_type='payment' AND pay.id=a.entity_id "
+                "LEFT JOIN orders o ON o.id=CASE WHEN a.entity_type='order' THEN a.entity_id ELSE COALESCE(" +
+                detail("orderId") + ", pay.order_id) END LEFT JOIN restaurant_tables t ON t.id=o.table_id";
             const auto from = getOr<std::int64_t>(request.payload, "from", 0);
             const auto to = getOr<std::int64_t>(request.payload, "to", 0);
             const auto limit =
-                std::min<std::int64_t>(getOr<std::int64_t>(request.payload, "limit", 100), 500);
+                std::clamp<std::int64_t>(getOr<std::int64_t>(request.payload, "limit", 100), 1, 500);
             const auto offset = std::max<std::int64_t>(0, getOr<std::int64_t>(request.payload, "offset", 0));
 
             // Built once and shared by the page and the count, so the two can
@@ -563,7 +577,14 @@ void registerSystem(const ContextPtr& ctx) {
             std::string where = " WHERE 1=1";
             if (!action.empty()) where += " AND a.action LIKE :action";
             if (!terminalId.empty()) where += " AND a.terminal_id = :terminal";
-            if (!actor.empty()) where += " AND u.full_name = :actor";
+            if (staff) where += " AND (" + staff_audit::filter(riskOnly) + ")";
+            if (!actor.empty()) {
+                if (staff) where += " AND (instr(lower(COALESCE(" + detail("_operatorName") + ", u.full_name, '')), lower(:actor)) > 0"
+                                    " OR instr(lower(COALESCE(" + detail("_approverName") + ", '')), lower(:actor)) > 0)";
+                else where += " AND u.full_name = :actor";
+            }
+            if (staff && !orderSearch.empty()) where += " AND (instr(lower(" + orderNumber + "), lower(:orderSearch)) > 0"
+                " OR instr(lower(" + tableLabel + "), lower(:orderSearch)) > 0)";
             if (from > 0) where += " AND a.created_at >= :from";
             if (to > 0) where += " AND a.created_at <= :to";
 
@@ -571,6 +592,7 @@ void registerSystem(const ContextPtr& ctx) {
                 if (!action.empty()) stmt.bind(":action", action + "%");
                 if (!terminalId.empty()) stmt.bind(":terminal", terminalId);
                 if (!actor.empty()) stmt.bind(":actor", actor);
+                if (staff && !orderSearch.empty()) stmt.bind(":orderSearch", orderSearch);
                 if (from > 0) stmt.bind(":from", from);
                 if (to > 0) stmt.bind(":to", to);
             };
@@ -578,21 +600,21 @@ void registerSystem(const ContextPtr& ctx) {
             auto stmt = ctx->db().prepare(
                 "SELECT a.id, a.action, a.entity_type AS entityType, a.entity_id AS entityId, "
                 "       a.data, a.terminal_id AS terminalId, a.created_at AS createdAt, "
-                "       u.full_name AS actorName "
-                "FROM audit_logs a LEFT JOIN users u ON u.id = a.actor_user_id" +
-                where + " ORDER BY a.created_at DESC, a.id DESC LIMIT :limit OFFSET :offset");
+                "       u.full_name AS actorName, " + orderNumber + " AS orderNumber, " + tableLabel +
+                " AS tableLabel, pay.method AS paymentMethod, pay.tendered_minor AS tenderedMinor, "
+                "pay.change_minor AS changeMinor" + sources + where +
+                " ORDER BY a.created_at DESC, a.id DESC LIMIT :limit OFFSET :offset");
             bindFilters(stmt);
             stmt.bind(":limit", limit).bind(":offset", offset);
 
             auto total = ctx->db().prepare(
-                "SELECT COUNT(*) FROM audit_logs a "
-                "LEFT JOIN users u ON u.id = a.actor_user_id" + where);
+                "SELECT COUNT(*)" + sources + where);
             bindFilters(total);
 
             // The distinct action names actually present, so the filter offers
             // real choices instead of a hardcoded list that drifts.
             auto actions = ctx->db().prepare(
-                "SELECT DISTINCT action FROM audit_logs ORDER BY action");
+                "SELECT DISTINCT a.action FROM audit_logs a" + (staff ? " WHERE (" + staff_audit::filter(riskOnly) + ")" : "") + " ORDER BY a.action");
             Json actionNames = Json::array();
             while (actions.step()) actionNames.push_back(actions.columnText(0));
 

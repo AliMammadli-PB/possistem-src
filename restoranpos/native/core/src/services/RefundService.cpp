@@ -248,7 +248,8 @@ Json RefundService::createRefund(const std::string& paymentId, Money amountMinor
     if (!openDeposit) queueSunmiRefund(ctx_, orderId, refundId, refundAmount, method, bankRrn);
 
     Json audit{{"paymentId", paymentId}, {"orderId", orderId}, {"amountMinor", refundAmount},
-               {"reason", std::string(reason)}, {"remainingMinor", remainingRefundable(paymentId)}};
+               {"reason", std::string(reason)}, {"method", method}, {"approvedBy", approvedBy},
+               {"remainingMinor", remainingRefundable(paymentId)}};
     if (method == "card" && !bankRrn.empty()) audit["bankRrn"] = bankRrn;
     ctx_.auditRequired("payment.refund", "refund", refundId, std::move(audit));
 

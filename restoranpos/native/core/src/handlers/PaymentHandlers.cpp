@@ -319,7 +319,8 @@ void registerPayments(const ContextPtr& ctx) {
                 queueReceiptIfSettled(*ctx, orderId);
 
                 ctx->auditRequired("payment.cash", "payment", paymentId,
-                           Json{{"orderId", orderId}, {"amountMinor", amountMinor}});
+                           Json{{"orderId", orderId}, {"method", "cash"}, {"amountMinor", amountMinor},
+                                {"tenderedMinor", tenderedMinor}, {"changeMinor", change}, {"tipMinor", tipMinor}});
                 ctx->enqueueSync("payment", paymentId, "create", Json{{"method", "cash"}});
 
                 result = Json{{"payment", payments.load(paymentId)},
