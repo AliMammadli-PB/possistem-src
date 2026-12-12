@@ -299,12 +299,12 @@ const handlers = {
 };
 
 const ipcRenderer = {
-  async invoke(channel, arg) {
+  async invoke(channel, ...args) {
     const handler = handlers[channel];
     if (!handler) throw new Error(NOT_IN_DEMO);
     await ready;
     try {
-      return await handler(arg);
+      return await handler(...args);
     } catch (err) {
       throw new Error(`Error invoking remote method '${channel}': Error: ${err?.message ?? err}`);
     }
