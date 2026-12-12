@@ -18,7 +18,7 @@ try{for(const width of [390,1366]){
  const p=await b.newPage({viewport:{width,height:900}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(`http://127.0.0.1:${server.address().port}/`);await p.waitForTimeout(500);
  const read=await p.evaluate(()=>{const r=document.querySelector('[data-sunmi-settings]').shadowRoot;return{cards:[...r.querySelectorAll('[data-integration]')].map(c=>[c.dataset.integration,c.querySelector('i').textContent,c.querySelectorAll('input,select').length]),groups:[...r.querySelectorAll('h2.group')].map(h=>h.textContent),forms:r.querySelectorAll('form').length,text:r.textContent,overflow:document.documentElement.scrollWidth>innerWidth+1,order:[...r.children].filter(e=>e.tagName!=='STYLE').map(e=>e.tagName+(e.className?'.'+e.className.split(' ')[0]:''))}});
  assert.deepEqual(read.groups,['Vergi kassası (e-kassa)','Bonus']);
- assert.deepEqual(read.cards,[['Caspos (SUNMI)','İşləyir',0],['AzSmart','Sənəd gözləyir',0],['Omnitech','Sənəd gözləyir',0],['NBA Technologies','Sənəd gözləyir',0],['WizarPOS','Sənəd gözləyir',0],['Umico','Sənəd gözləyir',0]]);
+ assert.deepEqual(read.cards,[['Caspos (SUNMI)','İşləyir',0],['AzSmart','Sənəd gözləyir',0],['Omnitech','Sənəd gözləyir',0],['NBA Technologies','İşləyir',0],['WizarPOS','Sənəd gözləyir',0],['Umico','Sənəd gözləyir',0]]);
  assert.equal(read.forms,1,'only Caspos takes settings');
  assert.deepEqual(read.order.slice(0,2),['H2.group','DIV.ints']);assert.deepEqual(read.order.slice(-2),['H2.group','DIV.ints']);
  assert.deepEqual([...read.text.replace(/\.[a-zA-Z-]+\{[^}]*\}/g,'').matchAll(/SUNMI/g)].length,2,'SUNMI only as the name of the Caspos device');

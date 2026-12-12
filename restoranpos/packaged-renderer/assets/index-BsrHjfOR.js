@@ -900,6 +900,7 @@ var PsStockAssistant = (() => {
 })();
 
 /* SUPPORT_KNOWLEDGE_END */
+/* POSSISTEM_NBA_v1 */
 
 /* MANAGEMENT_UNIFIED_V1 */
 function PsSizeVariants({rows,onChange,price,disabled,unit='sm',onUnit}) {
@@ -16760,7 +16761,7 @@ function _psNavTabMatches(to, location) {
   const wanted = new URLSearchParams(to.slice(q)).get("tab");
   return wanted === new URLSearchParams(location.search || "").get("tab");
 }
-const _PS_BUILD = "1.10.62 · 318b30d";
+const _PS_BUILD = "1.10.66 · d115182";
 function RefundByCodePage() {
   const [code, setCode] = reactExports.useState("");
   const [found, setFound] = reactExports.useState(null);
@@ -25072,7 +25073,7 @@ function OpsStock() {
     ] }),
     psNegativeBanner(levels),
     jsxRuntimeExports.jsx(PsExpiryBanner, { warehouseId, onOpen: () => setStockView("lots") }, "exp-" + warehouseId),
-    psH("div", { className: "flex flex-wrap gap-2" }, [["levels", psText("Qalıqlar")], ["lots", psText("Partiyalar")], ["locations", psText("Yerləşmələr")], ["rules", psText("Sifariş qaydaları")], ["loss", psText("İtkilər")]].map(([k, l]) =>
+    psH("div", { className: "flex flex-wrap gap-2" }, [["levels", psText("Qalıqlar")], ["movements", psText("Hərəkətlər")], ["lots", psText("Partiyalar")], ["locations", psText("Yerləşmələr")], ["rules", psText("Sifariş qaydaları")], ["loss", psText("İtkilər")]].map(([k, l]) =>
       psH("button", { key: k, type: "button", "aria-pressed": stockView === k, className: "ps-period-chip" + (stockView === k ? " is-on" : ""), onClick: () => setStockView(k) }, l))),
     stockView !== "levels" ? jsxRuntimeExports.jsx(PsStockViews, { view: stockView, warehouseId, onChanged: reload }) : null,
 
@@ -26611,8 +26612,60 @@ function PsStockLoss({ warehouseId }) {
       h("p", { className: "text-xs text-muted" }, psText("Dəyər partiyanın öz maya dəyəri ilə, partiya olmayanda seçilmiş üsulla (") + ({ average: "çəkili orta", fifo: "FIFO", last: "son qiymət" }[data.method] || data.method) + psText(") hesablanır."))));
 }
 
+/* POS_STOCK_MOVEMENT_HISTORY */
+function PsStockMovements({ warehouseId }) {
+  const h = psH;
+  const range = usePsRange("all");
+  const [search, setSearch] = reactExports.useState("");
+  const [result, setResult] = reactExports.useState({ rows: [], next: null, loading: true, error: "" });
+  const latest = reactExports.useRef(0);
+  const load = reactExports.useCallback(async (cursor = null) => {
+    const request = ++latest.current;
+    setResult((previous) => ({ rows: cursor ? previous.rows : [], next: previous.next, loading: true, error: "" }));
+    try {
+      const period = range.period === "all" ? {} : { from: range.from, to: range.to };
+      const response = await window.pos.inventory.movements({ warehouseId, ...period, search: search.trim(), limit: 100, ...cursor });
+      if (request !== latest.current) return;
+      if (!response.success) throw new Error(response.error?.message || psText("Anbar məlumatları alınmadı"));
+      setResult((previous) => ({
+        rows: cursor ? [...previous.rows, ...(response.data.movements ?? [])] : (response.data.movements ?? []),
+        next: response.data.next ?? null, loading: false, error: ""
+      }));
+    } catch (error) {
+      if (request === latest.current) setResult((previous) => ({ ...previous, loading: false, error: error?.message || psText("Bağlantı xətası") }));
+    }
+  }, [warehouseId, range.period, range.from, range.to, search]);
+  const refresh = reactExports.useCallback(() => { void load(); }, [load]);
+  reactExports.useEffect(() => { refresh(); return () => { ++latest.current; }; }, [refresh]);
+  usePsCatalogRefresh(refresh);
+
+  const names = {
+    sale: psAdminText("Satış", "Satış", "Sale"), receipt: psAdminText("Mal qəbulu", "Mal kabulü", "Receipt"),
+    transfer_in: psAdminText("Transfer girişi", "Transfer girişi", "Transfer in"),
+    transfer_out: psAdminText("Transfer çıxışı", "Transfer çıkışı", "Transfer out"),
+    adjustment: psAdminText("Düzəliş", "Düzeltme", "Adjustment"), waste: psAdminText("İtki", "Fire", "Waste"),
+    refund: psAdminText("Qaytarma", "İade", "Refund"), production: psAdminText("İstehsal", "Üretim", "Production")
+  };
+  return h("section", { className: "space-y-3", "aria-label": psText("Hərəkətlər") },
+    h("div", { className: "flex flex-wrap items-center gap-2" },
+      h("button", { type: "button", "aria-pressed": range.period === "all", className: "ps-period-chip" + (range.period === "all" ? " is-on" : ""), onClick: () => range.setPeriod("all") }, psAdminText("Bütün tarixlər", "Tüm tarihler", "All dates")),
+      ...psRangeBar(range),
+      psSearchBox(search, setSearch, psAdminText("Məhsul, barkod və ya səbəb", "Ürün, barkod veya neden", "Product, barcode or reason")),
+      jsxRuntimeExports.jsx(OpsButton, { tone: "quiet", disabled: result.loading, onClick: refresh, children: psText("Yenilə") })),
+    result.error ? jsxRuntimeExports.jsx(PsOpsLoadState, { error: result.error, retry: () => void load(result.rows.length ? result.next : null) }) : null,
+    result.loading && !result.rows.length ? h("p", { role: "status", className: "text-sm text-muted" }, psText("Yüklənir…")) : null,
+    result.rows.length || (!result.loading && !result.error) ? jsxRuntimeExports.jsx(OpsTable, {
+      head: [psText("Tarix"), psText("Məhsul"), psText("Anbar"), psText("Növ"), psText("Miqdar"), psText("Səbəb"), psAdminText("İstifadəçi", "Kullanıcı", "Operator")],
+      empty: psAdminText("Bu seçim üzrə anbar hərəkəti yoxdur", "Bu seçimde stok hareketi yok", "No stock movements match these filters"),
+      rows: result.rows.map((row) => [opsWhen(row.createdAt), row.ingredientName, row.warehouseName,
+        names[row.kind] || row.kind, (row.qtyDeltaMilli > 0 ? "+" : "") + opsQty(row.qtyDeltaMilli) + (row.unit ? " " + row.unit : ""), row.reason || "—", row.actorName || "—"])
+    }) : null,
+    result.next && !result.error ? jsxRuntimeExports.jsx(OpsButton, { disabled: result.loading, onClick: () => void load(result.next), children: psAdminText("Daha köhnə hərəkətlər", "Daha eski hareketler", "Older movements") }) : null);
+}
+
 function PsStockViews({ view, warehouseId, onChanged }) {
   if (!warehouseId) return null;
+  if (view === "movements") return jsxRuntimeExports.jsx(PsStockMovements, { warehouseId }, "movements-" + warehouseId);
   if (view === "lots") return jsxRuntimeExports.jsx(PsStockLots, { warehouseId, onChanged }, "lots-" + warehouseId);
   if (view === "locations") return jsxRuntimeExports.jsx(PsStockLocations, { warehouseId }, "loc-" + warehouseId);
   if (view === "rules") return jsxRuntimeExports.jsx(PsStockRules, { warehouseId }, "rules-" + warehouseId);
@@ -30394,6 +30447,7 @@ function PsManagementSettingsContent() {
       settingsSection === "qr-orders" && jsxRuntimeExports.jsx(PsQrSettings, {}),
       settingsSection === "qr-pay" && jsxRuntimeExports.jsx(PsQrPaySettings, {}),
       settingsSection === "sunmi" && jsxRuntimeExports.jsx("div", {"data-sunmi-settings":""}),
+      settingsSection === "sunmi" && jsxRuntimeExports.jsx("div", {"data-nba-settings":""}),
       /* @__PURE__ */ jsxRuntimeExports.jsxs(SettingsAccordion, { id: "restaurant", title: t.settings.sectionRestaurant, hint: t.settings.sectionRestaurantHint, children: [
       tenant && hasPermission("settings.manage") ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "account-ribbon", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "avatar", children: String(tenant.customerName || tenant.email || "?").trim().charAt(0).toUpperCase() || "?" }),

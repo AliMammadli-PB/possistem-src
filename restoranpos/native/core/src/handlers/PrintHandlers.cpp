@@ -1738,24 +1738,54 @@ void registerPrinting(const ContextPtr& ctx) {
             payload.fontWidthPx = config.fontWidthPx;
             payload.sideMarginPx = config.sideMarginPx;
             payload.lines = printing::formatReceipt(doc);
-            payload.text = printing::renderPlainText(payload.lines, doc.charsPerLine);
             payload.qrPayload = doc.printQr ? doc.qrPayload : "";
+            // Fiscal (NBA e-kassa) receipts and reports: the token dictates every
+            // line and the QR (qr_code_url + document_id), so the caller sends the
+            // finished lines and the venue layout must not rewrite them.
+            const bool fixedLines = request.payload.contains("lines") && request.payload["lines"].is_array();
+            if (fixedLines) {
+                payload.lines.clear();
+                for (const auto& raw : request.payload["lines"]) {
+                    printing::ReceiptLine line;
+                    line.text = getOr<std::string>(raw, "text", "");
+                    const auto align = getOr<std::string>(raw, "align", "left");
+                    line.align = align == "center" ? printing::LineAlign::Center
+                               : align == "right"  ? printing::LineAlign::Right
+                                                   : printing::LineAlign::Left;
+                    line.bold = getOr<bool>(raw, "bold", false);
+                    line.doubleWidth = getOr<bool>(raw, "wide", false);
+                    line.qr = getOr<bool>(raw, "qr", false);
+                    payload.lines.push_back(std::move(line));
+                }
+                payload.qrPayload = getOr<std::string>(request.payload, "qrPayload", "");
+                payload.openCashDrawer = getOr<bool>(request.payload, "openCashDrawer", false);
+                payload.showBrand = false;
+            }
+            payload.text = printing::renderPlainText(payload.lines, doc.charsPerLine);
             // When this till has its own receipt printer chosen (Parametrlər →
             // Printer, the same screen as Restoran POS), it prints here, exactly
             // as a restaurant receipt does; otherwise Market prints the bytes.
+            // deliverAuto: Restoran POS has no printer of its own outside the core,
+            // so "auto" is resolved by discovery here as for every other job.
+            std::string deliveryError;
             if (getOr<bool>(request.payload, "deliver", false)) {
-                const auto printer = ctx->setting("printer.receipt", "");
-                if (!isSpoolTarget(printer) && !isAutoTarget(printer) && printer != "offline") {
+                const auto printer = ctx->setting("printer.receipt", fixedLines ? "auto" : "");
+                const bool autoAllowed = fixedLines && getOr<bool>(request.payload, "deliverAuto", false);
+                if (!isSpoolTarget(printer) && (autoAllowed || !isAutoTarget(printer)) && printer != "offline") {
                     const auto report = deliver(*ctx, printer, "mkt-" + crypto::uuid4().substr(0, 12), payload, "printer.receipt");
                     if (report.ok && report.physical) return Json{{"printed", true}, {"text", payload.text}};
                     logger()->warn("market receipt: {} - Market prints it", report.errorMessage);
+                    deliveryError = report.errorMessage.empty() ? "Printer cavab vermədi" : report.errorMessage;
+                } else if (fixedLines) {
+                    deliveryError = "Kassada çek printeri seçilməyib (Parametrlər → Printer)";
                 }
             }
             const auto built = printing::buildEscPos(payload.lines, escPosOptionsFor(*ctx, payload));
             return Json{{"printed", false}, {"bytes", base64Of(built.bytes)},
                         {"text", payload.text},
                         {"html", printing::renderHtml(doc, builder.logoPngBase64())},
-                        {"renderMode", printing::renderModeToString(built.usedMode)}};
+                        {"renderMode", printing::renderModeToString(built.usedMode)},
+                        {"error", deliveryError}};
         });
 
     server.registerHandler(

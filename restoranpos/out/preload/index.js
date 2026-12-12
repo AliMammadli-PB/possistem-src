@@ -597,3 +597,6 @@ if (typeof process !== "undefined" && process.versions?.electron) {
     remove: (payload) => call("sales.purgeLocal", payload, { timeoutMs: 30000 })
   });
 }
+
+/* POSSISTEM_NBA_v1 */
+electron.contextBridge.exposeInMainWorld("nbaApi",{call:input=>electron.ipcRenderer.invoke("possistem:nba",input),onStatus:handler=>{const listener=(_event,value)=>handler(value);electron.ipcRenderer.on("possistem:nba-status",listener);return()=>electron.ipcRenderer.removeListener("possistem:nba-status",listener)}});

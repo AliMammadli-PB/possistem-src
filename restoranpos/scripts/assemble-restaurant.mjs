@@ -192,6 +192,8 @@ export const PATCH_ORDER = [
   'apply-restaurant-report-workspace.mjs',
   'apply-restaurant-lan-sessions.mjs',
   'apply-restaurant-log-fixes.mjs',
+  'apply-restaurant-nba.mjs',
+  'apply-restaurant-movement-history.mjs',
 ];
 
 const STAGE = path.join(ROOT, 'packaged-renderer');
@@ -225,6 +227,7 @@ function copy(from, to) {
 
 function stageRenderer() {
   copy('sunmi-renderer.js', path.join(STAGE, 'sunmi-renderer.js'));
+  copy('nba-renderer.js', path.join(STAGE, 'nba-renderer.js'));
 
   fs.cpSync(path.join(ROOT, 'assets/nav'), path.join(STAGE, 'assets/nav'), {recursive:true});
   fs.cpSync(path.join(ROOT, 'assets/modules'), path.join(STAGE, 'assets/modules'), {recursive:true});
@@ -252,6 +255,7 @@ function buildOut() {
   fs.copyFileSync(path.join(ROOT,'../platform/packages/security/cloud-backup.cjs'),path.join(OUT,'main/cloud-backup-format.cjs'));
 
   fs.cpSync(path.join(ROOT,'integrations/sunmi'),path.join(OUT,'main/sunmi'),{recursive:true});
+  fs.cpSync(path.join(ROOT,'integrations/nba'),path.join(OUT,'main/nba'),{recursive:true,filter:f=>!/(mock\.cjs|\.md)$/.test(f)});
 
   copy('cloud-branches/object-selection.cjs', path.join(OUT,'main','object-selection.cjs'));
   copy('cloud-branches/client.cjs', path.join(OUT, 'main', 'cloud-branches.cjs'));

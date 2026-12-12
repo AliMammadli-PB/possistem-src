@@ -194,6 +194,7 @@ TEST_CASE("SUNMI source snapshot commits with payment, preserves amounts and is 
  REQUIRE(pending.size()==1);
  REQUIRE(pending[0]["totalMinor"]==1400);
  REQUIRE(pending[0]["payment"]["cashMinor"]==1400);
+ REQUIRE(pending[0]["payment"]["cashChangeMinor"]==600);
  REQUIRE(pending[0]["items"][0]["quantityMilli"]==2000);
  REQUIRE(pending[0]["items"][0]["name"].is_string());
  REQUIRE_THROWS(f.call("payments.createCash",pos::Json{{"orderId",orderId},{"amountMinor",1400}}));
@@ -206,4 +207,32 @@ TEST_CASE("refused payment never commits a SUNMI source document", "[sunmi]") {
  StockFixture f;pos::handlers::registerSunmi(f.fixture().contextPtr());const auto [orderId, meat]=f.burgerOrder(1);
  REQUIRE_THROWS(f.call("payments.createCash",pos::Json{{"orderId",orderId},{"amountMinor",999999},{"tenderedMinor",999999}}));
  REQUIRE(f.call("sunmi.pending",pos::Json{{"since",0}}).empty());
+}
+
+TEST_CASE("stock movement pages preserve warehouse and tie order", "[inventory][movements]") {
+    StockFixture f;
+    pos::handlers::registerInventory(f.fixture().contextPtr());
+    const auto warehouse = f.store();
+    const auto ingredient = f.burgerOrder(1).second;
+    auto& db = f.fixture().db();
+    pos::services::InventoryService(f.fixture().ctx()).move(ingredient, warehouse, 1000, "receipt", "first", "first receipt");
+    pos::services::InventoryService(f.fixture().ctx()).move(ingredient, warehouse, -100, "waste", "second", "second movement");
+    pos::services::InventoryService(f.fixture().ctx()).move(ingredient, warehouse, 150, "adjustment", "third", "third movement");
+    auto sameTime = db.prepare("UPDATE stock_movements SET created_at=2000 WHERE ingredient_id=:id");
+    sameTime.bind(":id", ingredient).exec();
+    const pos::Json filter{{"warehouseId", warehouse}, {"ingredientId", ingredient}, {"from", 1000}, {"to", 3000}, {"limit", 2}};
+    const auto first = f.call("inventory.movements", filter);
+    REQUIRE(first.at("movements").size() == 2);
+    const auto cursor = first.at("next");
+    REQUIRE(cursor.at("beforeAt") == 2000);
+    auto nextFilter = filter;
+    nextFilter.update(cursor);
+    const auto second = f.call("inventory.movements", nextFilter);
+    REQUIRE(second.at("movements").size() == 1);
+    REQUIRE(second.at("next").is_null());
+    for (const auto& row : first.at("movements")) {
+        REQUIRE(row.at("warehouseId") == warehouse);
+        REQUIRE(row.at("id") != second.at("movements").front().at("id"));
+    }
+    REQUIRE(f.call("inventory.movements", {{"warehouseId", "other"}}).at("movements").empty());
 }

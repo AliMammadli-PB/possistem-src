@@ -28,7 +28,8 @@ inline void queueSunmiSale(handlers::Context& ctx,const std::string& orderId){
   "SELECT COALESCE(SUM(CASE WHEN p.method='cash' THEN p.amount_minor WHEN p.method='mixed' THEN "
   "(SELECT SUM(t.amount_minor) FROM payment_tenders t WHERE t.payment_id=p.id AND t.method='cash') ELSE 0 END),0) AS cashMinor,"
   "COALESCE(SUM(CASE WHEN p.method='card' THEN p.amount_minor WHEN p.method='mixed' THEN "
-  "(SELECT SUM(t.amount_minor) FROM payment_tenders t WHERE t.payment_id=p.id AND t.method='card') ELSE 0 END),0) AS cardMinor "
+  "(SELECT SUM(t.amount_minor) FROM payment_tenders t WHERE t.payment_id=p.id AND t.method='card') ELSE 0 END),0) AS cardMinor,"
+  "COALESCE(SUM(CASE WHEN p.method IN ('cash','mixed') THEN p.change_minor ELSE 0 END),0) AS cashChangeMinor "
   "FROM payments p WHERE p.order_id=:id AND p.status IN ('approved','refunded')");p.bind(":id",orderId);p.step();
  Json pay=p.row();
  auto rrn=ctx.db().prepare("SELECT bank_rrn FROM payments WHERE order_id=:id AND method IN ('card','mixed') AND bank_rrn IS NOT NULL ORDER BY created_at DESC LIMIT 1");rrn.bind(":id",orderId);if(rrn.step())pay["rrn"]=rrn.columnText(0);

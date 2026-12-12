@@ -467,11 +467,13 @@ void registerInventory(const ContextPtr& ctx) {
             ctx->requirePermission("inventory.view");
             const auto ingredientId = getOr<std::string>(request.payload, "ingredientId", "");
             const auto limit =
-                std::min<std::int64_t>(getOr<std::int64_t>(request.payload, "limit", 100), 5000);
+                std::clamp<std::int64_t>(getOr<std::int64_t>(request.payload, "limit", 100), 1, 5000);
             const auto search = getOr<std::string>(request.payload, "search", "");
+            const auto beforeId = getOr<std::string>(request.payload, "beforeId", "");
+            const auto beforeAt = getOr<std::int64_t>(request.payload, "beforeAt", 0);
 
             auto stmt = ctx->db().prepare(
-                "SELECT m.id, m.ingredient_id AS ingredientId, i.name AS ingredientName, "
+                "SELECT m.id, m.ingredient_id AS ingredientId, i.name AS ingredientName, i.unit, "
                 "       m.warehouse_id AS warehouseId, w.name AS warehouseName, m.kind, "
                 "       m.qty_delta_milli AS qtyDeltaMilli, m.reference_id AS referenceId, "
                 "       m.reason, u.full_name AS actorName, m.created_at AS createdAt "
@@ -483,14 +485,23 @@ void registerInventory(const ContextPtr& ctx) {
                 "  AND m.created_at >= :from AND m.created_at < :to "
                 "  AND (:warehouse = '' OR m.warehouse_id = :warehouse) AND (:kind = '' OR m.kind = :kind) "
                 "  AND (:q = '' OR i.name LIKE :like OR i.barcode LIKE :like OR m.reason LIKE :like) "
-                "ORDER BY m.created_at DESC LIMIT :limit");
-            stmt.bind(":ingredient", ingredientId).bind(":limit", limit)
+                "  AND (:before_id = '' OR (m.created_at, m.id) < (:before_at, :before_id)) "
+                "ORDER BY m.created_at DESC, m.id DESC LIMIT :limit");
+            stmt.bind(":ingredient", ingredientId).bind(":limit", limit + 1)
                 .bind(":from", getOr<std::int64_t>(request.payload, "from", 0))
                 .bind(":to", getOr<std::int64_t>(request.payload, "to", nowMs() + 86400000LL))
                 .bind(":warehouse", getOr<std::string>(request.payload, "warehouseId", ""))
                 .bind(":kind", getOr<std::string>(request.payload, "kind", ""))
+                .bind(":before_id", beforeId).bind(":before_at", beforeAt)
                 .bind(":q", search).bind(":like", "%" + search + "%");
-            return Json{{"movements", stmt.rows()}};
+            auto movements = stmt.rows();
+            Json next = nullptr;
+            if (movements.size() > static_cast<std::size_t>(limit)) {
+                movements.erase(movements.size() - 1);
+                const auto& last = movements.back();
+                next = {{"beforeAt", last.at("createdAt")}, {"beforeId", last.at("id")}};
+            }
+            return Json{{"movements", std::move(movements)}, {"next", std::move(next)}};
         });
 
     server.registerHandler(
