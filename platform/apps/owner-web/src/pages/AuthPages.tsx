@@ -25,7 +25,7 @@ function AuthShell({
       <section className="auth-panel">
         <div className="auth-panel-inner">
           <header className="corek-auth-brand">
-            <img src={`${import.meta.env.BASE_URL}icon-192.png`} alt="" width={42} height={42} />
+            <img src={`${import.meta.env.BASE_URL}corek-icon-192.png`} alt="" width={42} height={42} />
             <div><strong>Çörək POS</strong><small>Sahibkar paneli</small></div>
           </header>
           <h1>{eyebrow === 'Müştəri girişi' ? 'Hesabınıza daxil olun' : title}</h1>

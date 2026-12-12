@@ -4,6 +4,8 @@ project=$(cd "$(dirname "$0")" && pwd)
 out=${1:?Provide an output folder}
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
+version=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' "$project/AndroidManifest.xml")
+: "${version:?Set the Android versionName in the manifest}"
 : "${ANDROID_SDK_ROOT:?Set Android SDK path}"
 : "${JAVA_HOME:?Set JDK path}"
 : "${ANDROID_KEYSTORE_PATH:?Set the Android release keystore path}"
@@ -30,5 +32,5 @@ PY
 "$tool/zipalign" -f 4 "$work/unsigned.apk" "$work/aligned.apk"
 "$tool/apksigner" sign --ks "$ANDROID_KEYSTORE_PATH" --ks-key-alias "$ANDROID_KEY_ALIAS" \
   --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD \
-  --out "$out/CorekPos-Sahibkar-1.0.0.apk" "$work/aligned.apk"
-"$tool/apksigner" verify --verbose "$out/CorekPos-Sahibkar-1.0.0.apk"
+  --out "$out/CorekPos-Sahibkar-$version.apk" "$work/aligned.apk"
+"$tool/apksigner" verify --verbose "$out/CorekPos-Sahibkar-$version.apk"

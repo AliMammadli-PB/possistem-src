@@ -28,7 +28,7 @@ export default defineConfig({
   plugins: [react(), rewriteFontBase(), {
     name: 'owner-edition',
     transformIndexHtml(html) {
-      return corek ? html.replace('/marketpos/manifest.webmanifest',base+'corek-manifest.webmanifest').replaceAll('/marketpos/',base).replaceAll('Market POS','Çörək POS') : html;
+      return corek ? html.replace('/marketpos/manifest.webmanifest',base+'corek-manifest.webmanifest').replace('/marketpos/apple-touch-icon.png',base+'corek-icon-192.png').replace('/marketpos/icon-192.png',base+'corek-icon-192.png').replaceAll('/marketpos/',base).replaceAll('Market POS','Çörək POS') : html;
     },
   }],
   base,
