@@ -19,21 +19,22 @@ const { authorizeCorePayload } = (function () {
 })();
 
 const DEMO_PINS = { 'u-manager': '1234', 'u-head': '4444', 'u-cashier': '2222', 'u-warehouse': '3333' };
+const staffPrefix = snapshot.settings.storeName === 'Demo Çörək Mağazası' ? 'Demo' : 'MarketPos';
 let staff = [
-  { id: 'u-manager', name: 'MarketPos Müdir', role: 'manager', active: true, registerIds: ['reg-1', 'reg-2', 'reg-3'], warehouseIds: ['wh-main', 'wh-cold', 'wh-sales'] },
-  { id: 'u-head', name: 'MarketPos Baş kassir', role: 'head_cashier', active: true, registerIds: ['reg-1', 'reg-2', 'reg-3'], warehouseIds: ['wh-sales'] },
-  { id: 'u-cashier', name: 'MarketPos Kassir', role: 'cashier', active: true, registerIds: ['reg-2'], warehouseIds: ['wh-sales'] },
-  { id: 'u-warehouse', name: 'MarketPos Anbar', role: 'warehouse', active: true, registerIds: [], warehouseIds: ['wh-main', 'wh-cold', 'wh-sales'] },
+  { id: 'u-manager', name: staffPrefix + ' Müdir', role: 'manager', active: true, registerIds: ['reg-1', 'reg-2', 'reg-3'], warehouseIds: ['wh-main', 'wh-cold', 'wh-sales'] },
+  { id: 'u-head', name: staffPrefix + ' Baş kassir', role: 'head_cashier', active: true, registerIds: ['reg-1', 'reg-2', 'reg-3'], warehouseIds: ['wh-sales'] },
+  { id: 'u-cashier', name: staffPrefix + ' Kassir', role: 'cashier', active: true, registerIds: ['reg-2'], warehouseIds: ['wh-sales'] },
+  { id: 'u-warehouse', name: staffPrefix + ' Anbar', role: 'warehouse', active: true, registerIds: [], warehouseIds: ['wh-main', 'wh-cold', 'wh-sales'] },
 ].map((row) => ({ ...row, pin: DEMO_PINS[row.id] }));
 
 const publicStaff = ({ pin, ...profile }) => ({ ...profile, mustChangePin: false });
 const now = Date.now();
 const ACTIVATION = {
-  mode: 'active', customerName: 'Demo Market', customerId: 'demo', deviceId: 'demo', serverDeviceId: 'demo',
+  mode: 'active', customerName: snapshot.settings.storeName, customerId: 'demo', deviceId: 'demo', serverDeviceId: 'demo',
   createdAt: now, validUntil: now + 365 * 864e5, controlUrl: 'https://possistem.az/pos/api',
 };
 const TENANT = {
-  authenticated: true, email: 'demo@possistem.az', customerId: 'demo', customerName: 'Demo Market',
+  authenticated: true, email: 'demo@possistem.az', customerId: 'demo', customerName: snapshot.settings.storeName,
   expiresAt: now + 365 * 864e5, paymentUrl: null, licenses: [],
 };
 const NOT_IN_DEMO = 'Demo versiyada bu funksiya işləmir';
@@ -142,6 +143,15 @@ const handlers = {
   'market:branches:list':()=>({objects:[],branches:[]}),
   'market:branches:selection':()=>({required:false,objects:[],branches:[],current:{name:'Demo filial'}}),
   'market:branches:stock':()=>({own:stockSnapshot(),branches:[]}),
+  'market:corek-assistant': (token, question) => {
+    const staff = requireSession(token);
+    if (/sat[ıi]ş|sales|продаж/i.test(String(question))) {
+      const reply = coreInvoke('report.dailySales', { actorId:staff.id, role:staff.role });
+      if (!reply.success) return { body: 'Satış hesabatına baxmaq üçün işçi icazəsi lazımdır.' };
+      return { body: 'Demo kassasında satış cəmi: ' + ((reply.data?.revenueMinor || 0)/100).toFixed(2) + ' ₼.' };
+    }
+    return { body: 'Kalkulyasiyaya baxmaq üçün İdarə → Mallar və anbar → Kalkulyasiya seçin. Məhsulları satmaq üçün Satış bölməsini açın. Bu köməkçi demo kassasında işləyir.' };
+  },
   'market:ops:categories':()=>[...new Set(snapshot.products.map(p=>p.category))],
   'market:ops:status':()=>({state:'ready',host:true}),
   'market:ops:sync':()=>{syncGoods();syncRegisters();return ok({});},

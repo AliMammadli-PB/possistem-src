@@ -1,4 +1,5 @@
-import { Package, Warehouse, ArrowLeftRight, ShoppingCart, ClipboardList, Tags, Handshake, Receipt, Landmark, Banknote, Coins, FileText, BarChart3, Download, Shield, PackageCheck, type LucideIcon } from 'lucide-react';
+import { isCorek } from './edition';
+import { Calculator, Package, Warehouse, ArrowLeftRight, ShoppingCart, ClipboardList, Tags, Handshake, Receipt, Landmark, Banknote, Coins, FileText, BarChart3, Download, Shield, PackageCheck, type LucideIcon } from 'lucide-react';
 import { opsText } from './opsApi';
 import type { Lang } from './types';
 
@@ -18,11 +19,12 @@ export function marketOperations(lang: Lang) {
   {id:'expenses',name:t('Xərclər','Расходы','Expenses'),frame:true,rights:['OPS_EXPENSES']},
   {id:'salary',name:t('Maaşlar','Зарплаты','Salaries'),frame:true,rights:['OPS_SALARY']},
   {id:'documents',name:t('Ödəniş qaimələri','Платёжные документы','Payment documents'),rights:['OPS_DOCUMENTS']},
+  ...(isCorek?[{id:'costing',name:t('Kalkulyasiya','Калькуляция','Costing'),frame:false,rights:['OPS_GOODS','OPS_PROFIT']}]:[]),
   {id:'income',name:t('Qazanc','Доход','Profit'),frame:true,rights:['OPS_PROFIT']},
   {id:'export',name:t('İxrac','Экспорт','Export'),frame:true,rights:['OPS_EXPORT']},
   {id:'users',name:t('İstifadəçilər','Пользователи','Users'),rights:['OPS_USERS']},
  ] satisfies {id:string;name:string;frame?:boolean;rights:string[]}[];
- const icons:Record<string, LucideIcon>={goods:Package,receiving:PackageCheck,stock:Warehouse,transfers:ArrowLeftRight,purchases:ShoppingCart,stocktake:ClipboardList,categories:Tags,vendors:Handshake,sales:Receipt,kassa:Landmark,expenses:Banknote,salary:Coins,documents:FileText,income:BarChart3,export:Download,users:Shield};
+ const icons:Record<string, LucideIcon>={costing:Calculator,goods:Package,receiving:PackageCheck,stock:Warehouse,transfers:ArrowLeftRight,purchases:ShoppingCart,stocktake:ClipboardList,categories:Tags,vendors:Handshake,sales:Receipt,kassa:Landmark,expenses:Banknote,salary:Coins,documents:FileText,income:BarChart3,export:Download,users:Shield};
  const hints:Record<string,[string,string,string]> = {
   goods:['Ad, barkod və məhsul kartları','Названия, штрихкоды и карточки','Names, barcodes and product cards'],
   receiving:['Təchizatçı və qəbul qaiməsi','Поставщик и документ приёмки','Supplier and receipt document'],
@@ -37,11 +39,12 @@ export function marketOperations(lang: Lang) {
   expenses:['Mağazanın xərcləri','Расходы магазина','Store expenses'],
   salary:['İşçilərin hesablaşmaları','Расчёты с сотрудниками','Employee payments'],
   documents:['Ödənişlərin sənədləri','Платёжные документы','Payment records'],
+  costing:['Çörək üzrə alış, istehsal və maya dəyəri','Закупка, выпечка и себестоимость','Bread purchase, production and unit cost'],
   income:['Maya dəyəri və mənfəət','Себестоимость и прибыль','Cost of goods and profit'],
   export:['Cədvəlləri fayla çıxarın','Выгрузка таблиц','Export spreadsheets'],
   users:['İşçilər, rollar və giriş','Сотрудники, роли и доступ','Staff, roles and access'],
  };
- const area=(id:string)=>['goods','receiving','stock','transfers','stocktake','categories'].includes(id)
+ const area=(id:string)=>['goods','receiving','stock','transfers','stocktake','categories','costing'].includes(id)
   ? t('Mallar və anbar','Товары и склад','Inventory')
   : ['purchases','sales','vendors'].includes(id)
   ? t('Ticarət','Торговля','Trade')

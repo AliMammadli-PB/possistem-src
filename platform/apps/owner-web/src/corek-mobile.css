@@ -1,0 +1,10 @@
+.corek-auth-shell{min-height:100dvh}
+.corek-auth-shell .auth-panel{width:min(100%,460px);min-height:100dvh;margin:auto;padding:clamp(16px,5vw,30px);align-items:stretch}
+.corek-auth-shell .auth-panel-inner{width:100%;max-width:none;align-self:stretch}
+.corek-auth-shell h1{margin:18px 0 8px;font-size:clamp(23px,7vw,34px);line-height:1.14}
+.corek-auth-brand{display:flex;align-items:center;gap:12px}
+.corek-auth-brand img{border-radius:9px}
+.corek-auth-brand strong,.corek-auth-brand small{display:block}
+.corek-auth-brand strong{font-size:17px}
+.corek-auth-brand small{font-size:13px}
+.corek-auth-shell .auth-panel footer{padding-top:20px}

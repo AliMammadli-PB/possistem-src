@@ -9,7 +9,7 @@ export default defineConfig({
   plugins: [offlineBrand({ appRoot: resolve(__dirname) }), react()],
   server: { port: 5190, strictPort: true },
   build: {
-    outDir: resolve(__dirname, process.env.VITE_BRAND === 'offline' ? 'dist-offline' : 'dist'),
+    outDir: resolve(__dirname, process.env.VITE_POS_DEMO === 'true' && process.env.VITE_POS_EDITION === 'corek' ? 'dist-corek-demo' : process.env.VITE_BRAND === 'offline' ? 'dist-offline' : 'dist'),
     emptyOutDir: true,
     target: 'chrome120',
   },

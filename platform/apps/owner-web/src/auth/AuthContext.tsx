@@ -41,7 +41,7 @@ function loadSession() {
   return bootstrapRequest;
 }
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+export function AuthProvider({ children, requiredProduct }: { children: ReactNode; requiredProduct?: api.OwnerProduct }) {
   const [status, setStatus] = useState<AuthStatus>('loading');
   const [customer, setCustomer] = useState<api.Customer | null>(null);
   const [onboardingComplete, setOnboardingComplete] = useState(false);
@@ -52,7 +52,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [availableProducts, setAvailableProducts] = useState<Array<api.OwnerProduct>>([]);
 
   const apply = useCallback((payload: api.SessionPayload) => {
-    const choices=(payload.availableProducts?.length?payload.availableProducts:payload.licenseProduct?[payload.licenseProduct]:[]).filter(p=>p in api.ownerProductLabels);
+    const products=(payload.availableProducts?.length?payload.availableProducts:payload.licenseProduct?[payload.licenseProduct]:[]).filter(p=>Object.hasOwn(api.ownerProductLabels,p));
+    const choices=requiredProduct?products.filter(p=>p===requiredProduct):products;
     let stored:api.OwnerProduct|null=null;try{stored=localStorage.getItem('possistem-owner-product:'+payload.customer.id) as api.OwnerProduct|null;}catch{}
     const previous=selected.current?.owner===payload.customer.id?selected.current.product:null;
     const next=previous&&choices.includes(previous)?previous:stored&&choices.includes(stored)?stored:choices[0]??null;
@@ -63,7 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLicenseProduct(payload.licenseProduct ?? null);
     setAvailableProducts(choices);
     setStatus('authenticated');
-  }, []);
+  }, [requiredProduct]);
 
   const clear = useCallback(() => {
     selected.current=null;api.setPortalProduct(null);setSelectedProduct(null);

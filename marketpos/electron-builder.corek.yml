@@ -5,7 +5,7 @@ executableName: CorekPos
 electronVersion: 43.8.3
 extraMetadata:
   name: corekpos
-  version: 1.0.0
+  version: 1.0.2
   possistemEdition: corek
   description: Çörək mağazaları üçün Possistem
 directories:

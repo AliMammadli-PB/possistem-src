@@ -23,7 +23,10 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const OUT = path.resolve(process.argv[2] ?? path.join(HERE, 'dist'));
 const WASM = path.resolve(process.argv[3] ?? path.join(ROOT, 'native', 'build-wasm'));
-const DIST = path.join(ROOT, process.env.VITE_BRAND === 'offline' ? 'dist-offline' : 'dist');
+const corek = process.env.VITE_POS_EDITION === 'corek';
+const version = corek ? fs.readFileSync(path.join(ROOT, 'electron-builder.corek.yml'), 'utf8').match(/^  version: (\d+\.\d+\.\d+)$/m)?.[1] : JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
+if (!version) throw new Error('Missing demo edition version');
+const DIST = path.join(ROOT, corek ? 'dist-corek-demo' : process.env.VITE_BRAND === 'offline' ? 'dist-offline' : 'dist');
 
 /**
  * Writes `content` under a content-addressed name. Cloudflare gives .js files
@@ -52,7 +55,7 @@ if (!loader.includes('"market-pos-core.wasm"')) throw new Error('core loader: wa
 const core = publish(demo, 'market-pos-core.mjs', loader.replaceAll('"market-pos-core.wasm"', `"${wasm}"`));
 
 // Seed sample records only in the browser build. Production keeps its empty defaults.
-const sampleBundle = await build({entryPoints:[path.join(ROOT,'src/data.demo.ts')],bundle:true,write:false,format:'esm',platform:'node'});
+const sampleBundle = await build({entryPoints:[path.join(ROOT,corek?'src/bakery/demo.ts':'src/data.demo.ts')],bundle:true,write:false,format:'esm',platform:'node'});
 const sampleModule = await import('data:text/javascript;base64,'+Buffer.from(sampleBundle.outputFiles[0].text).toString('base64'));
 const snapshot = sampleModule.createDemoState();
 // The public demo shows no alcohol or tobacco (owner's request, 2026-10-21); the desktop catalogue is unchanged.
@@ -64,7 +67,7 @@ snapshot.products = snapshot.products.filter((p) => !RESTRICTED_CATEGORIES.has(p
 const categories = [...new Set(snapshot.products.map(p=>p.category))];
 snapshot.products = categories.flatMap(category=>snapshot.products.filter(p=>p.category===category).slice(0,6)).slice(0,144);
 snapshot.sales=[];snapshot.purchaseOrders=[];snapshot.audits=[];
-snapshot.settings={...snapshot.settings,storeName:'Demo Market',deviceRegisterId:'reg-2'};
+snapshot.settings={...snapshot.settings,storeName:corek?'Demo Çörək Mağazası':'Demo Market',deviceRegisterId:'reg-2'};
 const sample = publish(demo, 'sample.js', 'export default '+JSON.stringify(snapshot));
 const opsWasmDir = path.resolve(process.argv[4] ?? path.join(ROOT,'../restoranpos/native/build-wasm'));
 const opsWasm = publish(demo,'ops-core.wasm',fs.readFileSync(path.join(opsWasmDir,'restaurant-pos-core.wasm')));
@@ -84,7 +87,7 @@ const bridge = publish(
     .replace("'./ops.js'", `'./${ops}'`)
     .replace('/*CORE_PAYLOAD*/', () => read('core-payload.cjs'))
     .replace('/*PRELOAD*/', () => read('preload.cjs'))
-    .replaceAll('__APP_VERSION__', JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version)
+    .replaceAll('__APP_VERSION__', version)
     .replace("'./market-pos-core.mjs'", `'./${core}'`),
 );
 
@@ -113,9 +116,9 @@ html = html
   .replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com")
   // possistem.az is behind Cloudflare, which injects its analytics beacon.
   .replace("connect-src 'self'", "connect-src 'self' https://cloudflareinsights.com")
-  .replace('<title>MarketPos</title>', '<title>possistem · Market POS demo</title>')
+  .replace('<title>MarketPos</title>', corek ? '<title>possistem · Çörək POS demo</title>' : '<title>possistem · Market POS demo</title>')
   .replace(bundleTag[0], `<script type="module" src="./demo/${bridge}"></script>\n    ${bundleTag[0]}`);
 fs.writeFileSync(indexPath, html);
 process.stdout.write(`[market demo-web] ${OUT}\n`);
 
-publishBrowserAssets(OUT, JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8')).version);
+publishBrowserAssets(OUT, version);

@@ -35,3 +35,7 @@ marketpos/electron/sunmi/
 
 # Generated owner iframe assets; rebuilt from Restaurant POS sources.
 platform/apps/owner-web/public/warehouse-20261020/
+
+# Bakery installer assets are generated in the two build trees.
+/marketpos/dist-corek-demo/
+/platform/apps/owner-web/dist-corek-mobil/

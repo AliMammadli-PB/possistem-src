@@ -1,0 +1,24 @@
+.bakery-costing{padding:18px;max-width:1180px;margin-inline:auto;width:100%;color:var(--ink,#172b42)}
+.bakery-modes,.bakery-fields,.bakery-ingredients>div{display:grid;gap:10px}
+.bakery-modes{display:flex;flex-wrap:wrap;margin-bottom:12px}
+.bakery-modes button{min-height:42px;padding:0 12px;border:1px solid #9eafc1;border-radius:7px;background:#fff;color:#234563}
+.bakery-modes button[aria-pressed="true"]{background:#214f6f;color:white;border-color:#214f6f}
+.bakery-costing-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.bakery-costing-grid>section,.bakery-costing-grid>aside{min-width:0;background:#fbfdff;border:1px solid #cbd6e3;border-radius:10px;padding:16px}
+.bakery-costing h3{font-size:1.05rem;margin:0 0 12px}
+.bakery-costing h3:not(:first-child){margin-top:20px}
+.bakery-costing label{display:grid;gap:5px;min-width:0}
+.bakery-fields{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.bakery-costing input,.bakery-costing select{width:100%;min-height:41px;padding:7px 9px;margin:0;border:1px solid #aabaca;border-radius:6px;background:#fff;color:#182d40}
+.bakery-input{display:flex;align-items:center;position:relative}
+.bakery-input input{padding-right:26px}
+.bakery-input>span{position:absolute;right:9px;pointer-events:none;color:#52647a}
+.bakery-ingredients>div{align-items:end;grid-template-columns:minmax(58px,1fr) repeat(2,minmax(55px,1.3fr)) minmax(50px,1fr);margin-bottom:9px}
+.bakery-ingredients b,.bakery-ingredients output{padding-bottom:9px}
+.bakery-costing dl{margin:0}
+.bakery-costing dl div{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #d8e1ea}
+.bakery-costing dd{margin:0;font-weight:650;white-space:nowrap;color:#183f59}
+.bakery-costing dd[data-loss="true"]{color:#982529}
+.bakery-note{font-size:.88rem;line-height:1.4;color:#53647a;margin:10px 0}
+.bakery-note a{color:#155384;text-decoration:underline}
+@media(max-width:700px){.bakery-costing-grid{grid-template-columns:1fr}.bakery-costing{padding:10px}}

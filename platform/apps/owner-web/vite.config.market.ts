@@ -6,6 +6,9 @@ import react from '@vitejs/plugin-react';
  * Rewriting them here keeps that file untouched for the /pos/app build while the
  * market bundle still resolves its own copy under public-market/fonts.
  */
+const corek = process.env.POS_MOBILE_EDITION === 'corek';
+const base = corek ? '/corekpos/mobil/' : '/marketpos/';
+
 function rewriteFontBase(): Plugin {
   return {
     name: 'marketpos-font-base',
@@ -14,7 +17,7 @@ function rewriteFontBase(): Plugin {
       for (const asset of Object.values(bundle)) {
         if (asset.type !== 'asset' || !asset.fileName.endsWith('.css')) continue;
         const css = typeof asset.source === 'string' ? asset.source : asset.source.toString();
-        asset.source = css.replaceAll('/pos/app/fonts/', '/marketpos/fonts/');
+        asset.source = css.replaceAll('/pos/app/fonts/', base + 'fonts/');
       }
     },
   };
@@ -22,8 +25,13 @@ function rewriteFontBase(): Plugin {
 
 /** Market POS owner panel at https://possistem.az/marketpos/ */
 export default defineConfig({
-  plugins: [react(), rewriteFontBase()],
-  base: '/marketpos/',
+  plugins: [react(), rewriteFontBase(), {
+    name: 'owner-edition',
+    transformIndexHtml(html) {
+      return corek ? html.replace('/marketpos/manifest.webmanifest',base+'corek-manifest.webmanifest').replaceAll('/marketpos/',base).replaceAll('Market POS','Çörək POS') : html;
+    },
+  }],
+  base,
   publicDir: 'public-market',
   server: {
     port: 5176,
@@ -35,7 +43,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: 'dist-market',
+    outDir: corek ? 'dist-corek-mobil' : 'dist-market',
     emptyOutDir: true,
     rollupOptions: {
       input: 'market.html',

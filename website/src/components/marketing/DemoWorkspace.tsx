@@ -11,6 +11,7 @@ const DEMO_RELEASE = 'current-20261021-r1';
 const SYSTEMS = [
   { id: 'restaurant', name: 'Restoran POS', path: 'restoran', icon: Utensils },
   { id: 'market', name: 'Market POS', path: 'market', icon: Store },
+  { id: 'corek', name: 'Çörək POS', path: 'corek', icon: Store },
   { id: 'topdan', name: 'Topdan POS', path: 'topdan', icon: Store },
   { id: 'aptek', name: 'Aptek POS', path: 'aptek', icon: Monitor },
   { id: 'geyim', name: 'Geyim POS', path: 'geyim', icon: Store },

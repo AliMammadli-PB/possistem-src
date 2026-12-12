@@ -1,3 +1,4 @@
+import { BakeryCosting } from './bakery/BakeryCosting';
 import './operations1570.css';
 import { LayoutGrid, X, PanelTopClose, PanelTopOpen, Settings } from 'lucide-react';
 import './workflow1535.css';
@@ -11,7 +12,7 @@ import { DocumentsPage } from './DocumentsPage';
 import { BranchStockView, BranchRegisters, type BranchStockMode } from './BranchStockView';
 import { Modal } from './forms';
 import { opsText } from './opsApi';
-import type { Lang, SessionUser } from './types';
+import type { Lang, Product, SessionUser } from './types';
 
 export type RemoteObject = { objectId: string; deviceId: string; name: string; product: 'market' | 'restaurant' };
 
@@ -21,7 +22,7 @@ export type RemoteObject = { objectId: string; deviceId: string; name: string; p
  * no second header. With `remote`, the frame shows another object's till over
  * the internet and Market's local pages are left out.
  */
-export function OperationsWorkspace({session,lang,notify,initial='warehouse',registers,users,canUsers,remote=null,stockView=null,can=()=>true,objectSwitch=null,onSettings,onTabChange}:{onTabChange?:(tab:string)=>void;onSettings?:()=>void;stockView?:BranchStockMode|null;session:SessionUser;lang:Lang;notify:(text:string)=>void;initial?:string;registers:ReactNode;users:ReactNode;canUsers:boolean;remote?:RemoteObject|null;can?:(keys:string[])=>boolean;objectSwitch?:ReactNode}) {
+export function OperationsWorkspace({session,lang,notify,products=[],initial='warehouse',registers,users,canUsers,remote=null,stockView=null,can=()=>true,objectSwitch=null,onSettings,onTabChange}:{products?:Product[];onTabChange?:(tab:string)=>void;onSettings?:()=>void;stockView?:BranchStockMode|null;session:SessionUser;lang:Lang;notify:(text:string)=>void;initial?:string;registers:ReactNode;users:ReactNode;canUsers:boolean;remote?:RemoteObject|null;can?:(keys:string[])=>boolean;objectSwitch?:ReactNode}) {
  const first=initial==='registers'?'kassa':initial==='warehouse'||initial==='catalog'?'':initial;
  const [tab,setTab]=useState(first),[opened,setOpened]=useState<string[]>(first?[first]:[]),[tabsHidden,setTabsHidden]=useState(false);
  const openTab=(id:string)=>{setOpened(old=>old.includes(id)?old:[...old,id]);setTab(id);};
@@ -85,6 +86,7 @@ export function OperationsWorkspace({session,lang,notify,initial='warehouse',reg
     return <iframe ref={tab === current.id ? remoteFrame : undefined} className="ops-frame" title={remote.name + ' · ' + current.name}
       src={`./cloud-branches/${remote.product === 'market' ? 'remote-market' : 'remote'}/index.html?${query}#/operations?tab=${receiving ? 'purchases' : current.id}`}/>;
   }
+  if (current.id==='costing') return <BakeryCosting products={products} lang={lang}/>;
   if (current.id==='receiving') return <OpsFrame session={session} lang={lang} notify={notify} initialTab="purchases" startReceipt/>;
    return <>
    {current.id==='income'&&<ProfitSummary lang={lang}/>}
