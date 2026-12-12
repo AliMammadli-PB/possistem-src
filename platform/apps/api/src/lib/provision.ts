@@ -20,7 +20,7 @@ const DEFAULT_FEATURES: Record<string, unknown> = {
   kds: true,
 };
 
-/* geyim-product: type */ export type ActivationProduct = 'restaurant' | 'market' | 'geyim' | 'aptek' | 'topdan'; /* topdan-product: type */ /* aptek-product: type */
+/* geyim-product: type */ export type ActivationProduct = 'restaurant' | 'market' | 'geyim' | 'aptek' | 'topdan' | 'corek'; /* topdan-product: type */ /* aptek-product: type */
 
 export function activationProductFromSale(input: {
   plan?: string | null;
@@ -84,7 +84,7 @@ export async function createSale(db: Db, input: SaleInput): Promise<SaleResult> 
   const rawPlan = input.plan?.trim() || '';
   const normalizedPlan =
     rawPlan === 'standard' ? 'standart' : rawPlan;
-  const marketFamily = product === 'market' || product === 'geyim' || product === 'aptek' || product === 'topdan'; /* topdan-product: family */ /* aptek-product: family */ /* geyim-product: plan */
+  const marketFamily = product === 'market' || product === 'geyim' || product === 'aptek' || product === 'topdan' || product === 'corek'; /* topdan-product: family */ /* aptek-product: family */ /* geyim-product: plan */
   const plan =
     marketFamily
       ? 'market'
@@ -111,7 +111,7 @@ export async function createSale(db: Db, input: SaleInput): Promise<SaleResult> 
     features.kds = false;
     // The till, the portal and /market-pos/* see a market licence; the key and
     // the installer say Geyim POS. /* geyim-product: features */
-    if (product === 'geyim' || product === 'aptek' || product === 'topdan') features.vertical = product; /* topdan-product: vertical */ /* aptek-product: vertical */
+    if (product === 'geyim' || product === 'aptek' || product === 'topdan' || product === 'corek') features.vertical = product; /* topdan-product: vertical */ /* aptek-product: vertical */
   } else {
     features.product = 'restaurant';
   }

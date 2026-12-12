@@ -2127,7 +2127,16 @@ void Application::registerHandlers(ipc::StdioServer& server) {
         "COALESCE(SUM(CASE WHEN refunded=0 THEN total_minor ELSE 0 END),0) AS netMinor "
         "FROM sales WHERE created_at >= ? AND created_at <= ?",
         {}, {from, to});
-    return rows.empty() ? nlohmann::json::object() : rows[0];
+    auto result = rows.empty() ? nlohmann::json::object() : rows[0];
+    const auto refunds = db_.queryInt(
+        "SELECT COALESCE(SUM(amount_minor),0) FROM refund_lines WHERE created_at >= ? AND created_at <= ?",
+        {}, {from, to});
+    const auto legacyRefunds = db_.queryInt(
+        "SELECT COALESCE(SUM(s.total_minor),0) FROM sales s WHERE s.refunded=1 "
+        "AND s.created_at >= ? AND s.created_at <= ? "
+        "AND NOT EXISTS(SELECT 1 FROM refund_lines r WHERE r.sale_id=s.id)", {}, {from, to});
+    result["periodRefundsMinor"] = refunds + legacyRefunds;
+    return result;
   });
   server.on("report.inventory", [this](const nlohmann::json& p) {
     requirePermission(db_, p, "VIEW_REPORTS");

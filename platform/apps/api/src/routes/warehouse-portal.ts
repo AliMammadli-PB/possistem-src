@@ -12,7 +12,7 @@ const Call=z.object({method:z.string().min(1).max(64),payload:z.record(z.unknown
 const Body=z.object({deviceId:z.string().uuid(),requestId:z.string().uuid(),calls:z.array(Call).min(1).max(16),defer:z.boolean().optional(),fresh:z.boolean().optional()});
 type CallType=z.infer<typeof Call>;
 const nativeProduct=(d:any)=>d.product==='market'?'market':'restaurant';
-const product=(d:any)=>['restaurant','market','geyim','aptek','topdan'].includes(d.licensed_product)?d.licensed_product:nativeProduct(d);
+const product=(d:any)=>['restaurant','market','geyim','aptek','topdan', 'corek'].includes(d.licensed_product)?d.licensed_product:nativeProduct(d);
 const readable=(grants:string[]|null)=>grants===null||['anbar','restoran','product','enter','loss','move','inventory','stock','supply','purchaseorder','demand','demandreturns','customerorders','customer','transactions','settlements','cashtransactions','shifts','retailsales','retailreturns','credittransaction','cashins','cashouts','salepoints','salereports','profit','dailyreports','producttransactions','comprehensive','cashes','stockbalance'].some(a=>areaAllowed(grants,a));
 /** Method grants are checked independently of the requested UI tab. */
 export function warehouseArea(c:CallType):string[]{

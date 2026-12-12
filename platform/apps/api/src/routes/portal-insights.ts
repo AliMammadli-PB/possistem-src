@@ -7,7 +7,7 @@ import {surfaceAccess} from './access.js';
 import {areaAllowed} from '../lib/access-areas.js';
 import {ownerBranchDevices,branchOnline,branchVersionSupported,branchRpc} from './cloud-branches.js';
 
-const products=['restaurant','market','geyim','aptek','topdan'] as const;
+const products=['restaurant','market','geyim','aptek','topdan', 'corek'] as const;
 const rows=(r:any):any[]=>Array.isArray(r)?r:r?.rows||[];
 const number=(v:unknown)=>Number.isFinite(Number(v))?Math.max(0,Math.round(Number(v))):0;
 export const portalDeviceProduct=(d:any)=>products.includes(d.licensed_product)?d.licensed_product:d.product;

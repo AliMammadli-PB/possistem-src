@@ -6,7 +6,7 @@ export type DocumentKind='invoice'|'agreement'|'evidence';
 const font=(name:string)=>fileURLToPath(new URL('../../../assets/fonts/'+name,import.meta.url));
 const date=(x:string|Date|null)=>x?new Date(x).toLocaleString('az-AZ',{timeZone:'Asia/Baku',hour12:false}):'Qeyd yoxdur';
 const money=(x:string|number)=>new Intl.NumberFormat('az-AZ',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(x)/100)+' AZN';
-const productNames:Record<string,string>={restaurant:'Restoran POS',market:'Market POS',geyim:'Geyim POS',aptek:'Aptek POS',topdan:'Topdan POS'};
+const productNames:Record<string,string>={restaurant:'Restoran POS',market:'Market POS',geyim:'Geyim POS',aptek:'Aptek POS',topdan:'Topdan POS', corek: 'Çörək POS'};
 const statusNames:Record<string,string>={paid:'Ödənilib',refunded:'Geri qaytarılıb',refund_pending:'Geri qaytarma gözlənilir',paid_review:'Ödəniş yoxlanılır',failed:'Uğursuz',awaiting_payment:'Ödəniş gözlənilir',processing:'Emal olunur',unknown:'Nəticə qeyri-müəyyəndir',expired:'Vaxtı bitib'};
 
 /** Server-generated PDF with embedded Azerbaijani glyphs. It is a record extract, not a fabricated bank certificate/signature. */

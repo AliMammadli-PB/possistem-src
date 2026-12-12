@@ -33,7 +33,7 @@ async function transferPlaces({ops,network,remote,activation,scope,deviceId='',s
  const cloud=await network(),target=(cloud.branches||[]).find(d=>d.deviceId===deviceId);
  if(!target||target.product!=='market')throw Error('Qəbul edən filial bu sahibkara bağlı deyil');
  if(!target.online)throw Error('Qəbul edən filial oflayndır. POS-u açıb internetə qoşun və yeniləyin.');
- if(String(target.version).localeCompare('1.5.29',undefined,{numeric:true})<0)throw Error('Qəbul edən Market POS-u yeniləyin');
+ if(String(target.version).localeCompare(target.edition==='corek'?'1.0.0':'1.5.29',undefined,{numeric:true})<0)throw Error('Qəbul edən Market POS-u yeniləyin');
  const batch=await remote(deviceId,[{method:'warehouses.list',payload:{}},{method:'cashAccounts.list',payload:{}},{method:'__session',payload:{}}]);
  const result=batch.results?.[0];if(!result?.success)throw Error(result?.error?.message||'Qəbul edən filialın anbarları alınmadı');
  const objects=batch.results?.[1]?.data?.objects||[];

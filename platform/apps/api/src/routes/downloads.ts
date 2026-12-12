@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { resolveSetupInfo } from '../lib/setup-feed.js';
-import { isPosProduct } from '../lib/pos-product.js';
+import { isOwnerPosProduct } from '../lib/pos-product.js';
 import { requireSuperadmin } from '../plugins/auth.js';
 
 export async function downloadRoutes(app: FastifyInstance) {
@@ -11,7 +11,7 @@ export async function downloadRoutes(app: FastifyInstance) {
     // ?product=market returns the MarketPos feed; default stays restaurant so
     // existing callers are unaffected.
     const { product } = req.query as { product?: string };
-    const result = await resolveSetupInfo(isPosProduct(product) || product === 'geyim' || product === 'aptek' /* aptek-product */ || product === 'topdan' /* topdan-product */ ? product : 'restaurant'); /* geyim-product */
+    const result = await resolveSetupInfo(isOwnerPosProduct(product) ? product : 'restaurant'); /* geyim-product */
     if (!result.ok) return reply.code(502).send(result.error);
     return result.info;
   });

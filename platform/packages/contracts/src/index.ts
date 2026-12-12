@@ -52,7 +52,7 @@ export const ResellerLoginSchema = z.object({
 });
 export type ResellerLogin = z.infer<typeof ResellerLoginSchema>;
 
-/* geyim-product */ export const PosProductSchema = z.enum(['restaurant', 'market', 'geyim', 'aptek', 'topdan']); /* aptek-product */ /* topdan-product: enum */
+/* geyim-product */ export const PosProductSchema = z.enum(['restaurant', 'market', 'geyim', 'aptek', 'topdan', 'corek']); /* aptek-product */ /* topdan-product: enum */
 export type PosProduct = z.infer<typeof PosProductSchema>;
 
 /** Boş string gönderilen istəyə bağlı sahələri NULL sayır. */
@@ -127,7 +127,7 @@ export const ContactLeadCreateSchema = z.object({
     .regex(/^[+\d()\s-]+$/, 'telefon formatı düzgün deyil'),
   city: optionalLeadText(120),
   message: optionalLeadText(2000),
-  /* topdan-product: lead */ product: z.enum(['restaurant', 'market', 'geyim', 'aptek', 'topdan']).optional(),
+  /* topdan-product: lead */ product: z.enum(['restaurant', 'market', 'geyim', 'aptek', 'topdan', 'corek']).optional(),
   source: z.string().trim().min(1).max(120).default('website'),
   /** Botlar üçün görünməyən honeypot sahəsi; real istifadəçidə boş qalır. */
   website: z.string().max(200).optional().default(''),

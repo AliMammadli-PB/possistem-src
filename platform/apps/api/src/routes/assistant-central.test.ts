@@ -8,14 +8,14 @@ import {fileURLToPath} from 'node:url';
 import {createOnlineConversation} from '../../../../../restoranpos/support/online.mjs';
 const jsonb=(input:string)=>JSON.parse(input,(_k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort((a,b)=>a.length-b.length||a.localeCompare(b)).map(k=>[k,v[k]])):v);
 const dialect=new PgDialect();
-function fixture(restaurant=false){const target={id:randomUUID(),name:'Fixture restaurant',product:'restaurant',app_version:'1.10.21',last_seen_at:new Date()};const sessions=new Map<string,any>(),reports:any[]=[];let revision=0,entries:any[]=[];const owner=randomUUID();
+function fixture(restaurant=false,bakery=false){const target={id:randomUUID(),name:bakery?'Fixture bakery':'Fixture restaurant',product:bakery?'market':'restaurant',license_features:bakery?{vertical:'corek'}:{},app_version:bakery?'1.0.0':'1.10.21',last_seen_at:new Date()};const sessions=new Map<string,any>(),reports:any[]=[];let revision=0,entries:any[]=[];const owner=randomUUID();
  const execute=async(q:any)=>{const {sql:s,params:p}=dialect.sqlToQuery(q);
   if(s.includes('DELETE FROM assistant_sessions'))return[];
   if(s.includes('INSERT INTO assistant_sessions')){const [id,customer_id,secret_hash,surface,device_id,actor_id,capabilities,state]=p;sessions.set(String(id),{id,customer_id,secret_hash,surface,device_id,actor_id,capabilities:JSON.parse(String(capabilities)),state:jsonb(String(state))});return[];}
   if(s.includes('FROM assistant_sessions')){const r=sessions.get(String(p[0]));return r&&r.secret_hash===p[1]?[r]:[];}
   if(s.includes('assistant_knowledge_state s'))return[{revision,entries}];
   if(s.includes('UPDATE assistant_sessions SET state')){const r=sessions.get(String(p[2]));r.state=jsonb(String(p[0]));return[];}
-  if(s.includes('FROM devices d JOIN licenses'))return restaurant?[target]:[];
+  if(s.includes('FROM devices d JOIN licenses'))return restaurant||bakery?[target]:[];
   if(s.includes('FROM customers WHERE id'))return[{active:true,name:'Test Restoran'}];
   if(s.includes('INSERT INTO support_assistant_reports')){const [key,customer,language,reason,comment,transcript]=p;const old=reports.findIndex(r=>r.key===key),row={key,customer,language,reason,comment,transcript:JSON.parse(String(transcript))};if(old>=0)reports[old]=row;else reports.push(row);return[];}
   throw Error('Unexpected test SQL '+s);
@@ -166,4 +166,26 @@ test('demo uses the restaurant tools with sample results and no access to the vi
     assert.match(turn.reply.body, /Demo Cola: 5 ədəd/);
     assert.equal(f.reports.length, 0);
   } finally { await f.app.close(); }
+});
+
+test('bakery sessions require an owned bakery device and advertise only reporting', async () => {
+ const f=fixture(false,true);
+ await f.app.register(centralAssistantRoutes);
+ try {
+  const headers={authorization:'Bearer fixture','x-fixture-owner':'fixture','x-pos-device':f.target.id,'x-pos-actor':'cashier'};
+  const payload={protocol:1,surface:'corek',deviceId:f.target.id,actorId:'cashier',permissions:['reports.view','inventory.manage'],tools:['sales','save','reportZ']};
+  const create=(body:unknown)=>f.app.inject({method:'POST',url:'/customer/assistant/v1/sessions',headers,payload:body});
+  assert.equal((await create({...payload,deviceId:randomUUID()})).statusCode,403);
+  assert.equal((await create({...payload,surface:'restaurant'})).statusCode,403);
+  const response=await create(payload);
+  assert.equal(response.statusCode,200);
+  const {sessionId,secret}=response.json();
+  assert.deepEqual(f.sessions.get(sessionId).capabilities,{permissions:['reports.view'],tools:['sales'],bakery:true});
+  const event={sessionId,secret,requestId:randomUUID(),text:'bu gün satış nə qədərdir'};
+  const inject=(h:Record<string,string>)=>f.app.inject({method:'POST',url:'/customer/assistant/v1/message',headers:h,payload:event});
+  assert.equal((await inject({...headers,'x-pos-actor':'another'})).statusCode,404);
+  const report=await inject(headers);
+  assert.equal(report.statusCode,200);
+  assert.equal(report.json().task?.name,'sales');
+ } finally { await f.app.close(); }
 });

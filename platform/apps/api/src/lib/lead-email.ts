@@ -28,7 +28,7 @@ export async function sendLeadNotificationEmail(
     { label: 'Biznes', value: input.businessName },
     { label: 'Telefon', value: input.phone },
     { label: 'Şəhər', value: input.city ?? '' },
-    { label: 'Məhsul', value: ({ restaurant: 'Restoran POS', market: 'Market POS', geyim: 'Geyim POS', aptek: 'Aptek POS', topdan: 'Topdan POS' } as Record<string, string>)[input.product ?? ''] ?? 'seçilməyib' }, /* topdan-product: row */
+    { label: 'Məhsul', value: ({ restaurant: 'Restoran POS', market: 'Market POS', geyim: 'Geyim POS', aptek: 'Aptek POS', topdan: 'Topdan POS', corek: 'Çörək POS' } as Record<string, string>)[input.product ?? ''] ?? 'seçilməyib' }, /* topdan-product: row */
     { label: 'Mənbə', value: input.source ?? 'sayt' },
   ];
 

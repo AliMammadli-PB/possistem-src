@@ -7,7 +7,7 @@ import { env } from '../env.js';
  * Hardcoded links went stale the moment a release shipped: the portal was still
  * handing out MarketPos 1.4.2 while the feed had moved on.
  */
-/* geyim-product: type */ export type SetupProduct = 'restaurant' | 'market' | 'geyim' | 'aptek' | 'topdan'; /* topdan-product: type */ /* aptek-product: type */
+/* geyim-product: type */ export type SetupProduct = 'restaurant' | 'market' | 'geyim' | 'aptek' | 'topdan' | 'corek'; /* topdan-product: type */ /* aptek-product: type */
 
 const FEEDS: Record<SetupProduct, { publicBase: string; localFile: string; localHttp: string; productName: string }> = {
   restaurant: {
@@ -35,6 +35,12 @@ const FEEDS: Record<SetupProduct, { publicBase: string; localFile: string; local
     localFile: '/var/www/aptekpos/updates/latest.yml',
     localHttp: 'http://127.0.0.1/aptekpos/updates',
     productName: 'AptekPos',
+  },
+  corek: {
+    publicBase: 'https://possistem.az/corekpos/updates',
+    localFile: '/var/www/corekpos/updates/latest.yml',
+    localHttp: 'http://127.0.0.1/corekpos/updates',
+    productName: 'CorekPos',
   },
   /* topdan-product: feed */
   topdan: {

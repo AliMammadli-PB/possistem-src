@@ -43,9 +43,9 @@ export function licensePosProduct(license: {
 }
 
 // Public product identity is distinct from the shared Market execution surface.
-export type OwnerPosProduct = PosProduct | 'geyim' | 'aptek' | 'topdan';
+export type OwnerPosProduct = PosProduct | 'geyim' | 'aptek' | 'topdan' | 'corek';
 export function isOwnerPosProduct(value: unknown): value is OwnerPosProduct {
- return ['restaurant','market','geyim','aptek','topdan'].includes(String(value));
+ return ['restaurant','market','geyim','aptek','topdan', 'corek'].includes(String(value));
 }
 export function licenseOwnerProduct(license:{plan:string;features?:Record<string,unknown>|null},keyProduct?:unknown):OwnerPosProduct {
  if(isOwnerPosProduct(keyProduct))return keyProduct;

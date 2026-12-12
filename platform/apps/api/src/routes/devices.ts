@@ -165,7 +165,7 @@ const TenantActivateSchema = z.object({
   hostname: z.string().max(255).optional(),
   appVersion: z.string().max(64).optional(),
   devicePublicKey: z.string().regex(/^[0-9a-fA-F]{64}$/),
-  product: z.literal('market'),
+  product: z.enum(['market', 'corek']),
   signedAt: z.string().datetime({ offset: true }),
   nonce: z.string().regex(/^[0-9a-fA-F]{32}$/),
   deviceSignature: z.string().regex(/^[0-9a-fA-F]{128}$/),
@@ -183,6 +183,7 @@ export function verifyTenantActivateSignature(body: z.infer<typeof TenantActivat
     });
     const canonical = stableStringify({
       purpose: 'tenant-activate',
+      ...(body.product === 'corek' ? { product: body.product } : {}),
       deviceFingerprint: body.deviceFingerprint,
       devicePublicKey: body.devicePublicKey,
       signedAt: body.signedAt,
@@ -232,7 +233,7 @@ export async function redeemWithKey(
   if (keyRow.product !== body.product) {
     return {
       /* geyim-product: redeem */
-      error: `Bu aktivləşdirmə açarı ${({ restaurant: 'Restoran POS', market: 'Market POS', geyim: 'Geyim POS', aptek: 'Aptek POS' /* aptek-product */, topdan: 'Topdan POS' /* topdan-product */ } as Record<string, string>)[keyRow.product ?? 'restaurant'] ?? 'başqa POS'} üçündür`,
+      error: `Bu aktivləşdirmə açarı ${({ restaurant: 'Restoran POS', market: 'Market POS', geyim: 'Geyim POS', aptek: 'Aptek POS' /* aptek-product */, topdan: 'Topdan POS' /* topdan-product */, corek: 'Çörək POS' } as Record<string, string>)[keyRow.product ?? 'restaurant'] ?? 'başqa POS'} üçündür`,
       status: 403 as const,
     };
   }
@@ -585,7 +586,7 @@ export async function activationRoutes(app: FastifyInstance) {
           and(
             eq(licenses.customerId, customer.id),
             eq(licenses.status, 'active'),
-            eq(activationKeys.product, 'market'),
+            eq(activationKeys.product, body.product),
             sql`(${licenses.features} ->> 'product' = 'market' OR ${licenses.plan} = 'market')`,
             sql`(${licenses.validUntil} IS NULL OR ${licenses.validUntil} >= now())`,
             sql`${activationKeys.revokedAt} IS NULL`,
@@ -596,12 +597,12 @@ export async function activationRoutes(app: FastifyInstance) {
         .for('update')
         .limit(1);
       if (!row) {
-        return { error: 'Bu hesab üçün aktiv Market POS lisenziyası yoxdur', status: 403 as const };
+        return { error: `Bu hesab üçün aktiv ${body.product === 'corek' ? 'Çörək POS' : 'Market POS'} lisenziyası yoxdur`, status: 403 as const };
       }
       return redeemWithKey(
         tx,
         row.key,
-        { ...body, product: 'market' },
+        body,
         (max) => `Bu hesabda boş kompüter yeri qalmayıb (${max}). Admin yer əlavə etməlidir.`,
       );
     });

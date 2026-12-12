@@ -4,7 +4,7 @@ import { billingRequest } from '../api';
 import { billingDate } from './BillingPage';
 
 type Card={id:string;card_mask:string;created_at:string;last_used_at:string|null;source:'shop'|'subscription';product:string|null};
-const product:Record<string,string>={market:'Market POS',restaurant:'Restoran POS',geyim:'Geyim POS',aptek:'Aptek POS',topdan:'Topdan POS'};
+const product:Record<string,string>={market:'Market POS',restaurant:'Restoran POS',geyim:'Geyim POS',aptek:'Aptek POS',topdan:'Topdan POS', corek: 'Çörək POS'};
 
 /** Saved cards: shop cards pay later purchases without the bank page; subscription cards renew the plan. */
 export default function CardsPage(){

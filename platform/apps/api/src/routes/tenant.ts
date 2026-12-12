@@ -137,7 +137,7 @@ export async function tenantRoutes(app: FastifyInstance) {
   // Reuse the normal customer, product and hardware checks when a password-
   // authenticated billing session gains access. Never turn a browser redirect
   // or a different customer's/device's grant into a POS login.
-  type Resume={customerId:string;email:string;product:'restaurant'|'market'|'geyim'|'aptek'|'topdan';hwid:string;expiresAt:number};
+  type Resume={customerId:string;email:string;product:'restaurant'|'market'|'geyim'|'aptek'|'topdan' | 'corek';hwid:string;expiresAt:number};
   const login=async(req:FastifyRequest,reply:FastifyReply,resume?:Resume)=>{
       const body = resume ? {email:resume.email,password:'',client:'pos' as const,product:resume.product,hwid:resume.hwid} : parseBody(TenantLoginRequestSchema, req.body, reply);
       if (!body) return;
@@ -187,7 +187,7 @@ export async function tenantRoutes(app: FastifyInstance) {
           if (managed) { const details=await licenseBilling(app.db,String((managed as {id:unknown}).id)); billingOnly=!(details?.hasAccess||details?.billingEnforced===false); }
           else return reply.code(403).send({
             /* geyim-product: login */
-            error: `Bu hesab üçün ${({ restaurant: 'Restoran POS', market: 'Market POS', geyim: 'Geyim POS', aptek: 'Aptek POS' /* aptek-product */, topdan: 'Topdan POS' /* topdan-product */ } as Record<string, string>)[requestedProduct]} lisenziyası yoxdur`,
+            error: `Bu hesab üçün ${({ restaurant: 'Restoran POS', market: 'Market POS', geyim: 'Geyim POS', aptek: 'Aptek POS' /* aptek-product */, topdan: 'Topdan POS' /* topdan-product */, corek: 'Çörək POS' } as Record<string, string>)[requestedProduct]} lisenziyası yoxdur`,
             code: 'POS_PRODUCT_NOT_LICENSED',
           });
         }
@@ -291,10 +291,10 @@ export async function tenantRoutes(app: FastifyInstance) {
     if(!session||session.client!=='billing')return reply.code(401).send({error:'Yenidən daxil olun.'});
     const [revocation]=await billingQuery(app.db,sql`SELECT token_hash FROM tenant_session_revocations WHERE token_hash=${hashSessionToken(raw)} AND expires_at>now()`);
     if(revocation)return reply.code(401).send({error:'Yenidən daxil olun.'});
-    const parsed=z.object({product:z.enum(['restaurant','market','geyim','aptek','topdan']),hwid:z.string().trim().min(8).max(512)}).strict().safeParse(req.body);
+    const parsed=z.object({product:z.enum(['restaurant','market','geyim','aptek','topdan', 'corek']),hwid:z.string().trim().min(8).max(512)}).strict().safeParse(req.body);
     if(!parsed.success)return reply.code(400).send({error:'POS və kompüter məlumatını yoxlayın.'});
     const {product,hwid}=parsed.data;
-    const [managed]=await billingQuery<{id:string}>(app.db,sql`SELECT l.id FROM billing_subscriptions s JOIN billing_license_links b ON b.subscription_id=s.id JOIN licenses l ON l.id=b.license_id JOIN customers c ON c.id=l.customer_id WHERE s.customer_id=${session.customerId}::uuid AND l.customer_id=${session.customerId}::uuid AND c.active=true AND s.product=${product} AND COALESCE(l.features->>'vertical',l.features->>'product',CASE WHEN l.plan IN ('market','geyim','aptek','topdan') THEN l.plan ELSE 'restaurant' END)=${product} AND l.status NOT IN ('revoked','suspended') LIMIT 1`);
+    const [managed]=await billingQuery<{id:string}>(app.db,sql`SELECT l.id FROM billing_subscriptions s JOIN billing_license_links b ON b.subscription_id=s.id JOIN licenses l ON l.id=b.license_id JOIN customers c ON c.id=l.customer_id WHERE s.customer_id=${session.customerId}::uuid AND l.customer_id=${session.customerId}::uuid AND c.active=true AND s.product=${product} AND COALESCE(l.features->>'vertical',l.features->>'product',CASE WHEN l.plan IN ('market','geyim','aptek','topdan','corek') THEN l.plan ELSE 'restaurant' END)=${product} AND l.status NOT IN ('revoked','suspended') LIMIT 1`);
     if(!managed||!(await licenseBilling(app.db,managed.id))?.hasAccess)return reply.code(403).send({code:'POS_ACCESS_PENDING',error:'Aktiv istifadə icazəsi yoxdur.'});
     return login(req,reply,{...session,product,hwid});
   });

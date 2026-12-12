@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { eq } from 'drizzle-orm';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import { customerSessions, customers } from '@milioner/database';
 import { hashPassword } from '@milioner/security';
 import { requireSuperadmin, currentUser } from '../plugins/auth.js';

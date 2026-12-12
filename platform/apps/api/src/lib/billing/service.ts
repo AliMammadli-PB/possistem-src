@@ -77,7 +77,7 @@ export class Billing {
       await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${'billing:'+input.customerId+':'+input.product}))`);
       const [customer]=await query(tx,sql`SELECT id FROM customers WHERE id=${input.customerId}::uuid AND active FOR SHARE`);
       if(!customer)reject('customer_missing','Aktiv müştəri tapılmadı.',404);
-      const owned=await query<{id:string;valid_until:string|null;billing_managed:boolean}>(tx,sql`SELECT id,valid_until,COALESCE((features->>'billingManaged')::boolean,false) AS billing_managed FROM licenses WHERE customer_id=${input.customerId}::uuid AND COALESCE(features->>'vertical',features->>'product',CASE WHEN plan IN ('market','geyim','aptek','topdan') THEN plan ELSE 'restaurant' END)=${input.product} AND status NOT IN ('revoked','suspended') ORDER BY id`);
+      const owned=await query<{id:string;valid_until:string|null;billing_managed:boolean}>(tx,sql`SELECT id,valid_until,COALESCE((features->>'billingManaged')::boolean,false) AS billing_managed FROM licenses WHERE customer_id=${input.customerId}::uuid AND COALESCE(features->>'vertical',features->>'product',CASE WHEN plan IN ('market','geyim','aptek','topdan','corek') THEN plan ELSE 'restaurant' END)=${input.product} AND status NOT IN ('revoked','suspended') ORDER BY id`);
       if(!owned.length)reject('license_missing','Əvvəl bu hesaba uyğun POS lisenziyası əlavə edin.');
       let [sub]=await query<Subscription>(tx,sql`SELECT * FROM billing_subscriptions WHERE customer_id=${input.customerId}::uuid AND product=${input.product}`);
       if(sub)await lockSubscription(tx,sub.id);

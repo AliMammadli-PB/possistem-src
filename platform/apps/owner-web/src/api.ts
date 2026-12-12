@@ -1,5 +1,5 @@
-export type OwnerProduct='restaurant'|'market'|'geyim'|'aptek'|'topdan';
-export const ownerProductLabels:Record<OwnerProduct,string>={restaurant:'Restoran POS',market:'Market POS',geyim:'Geyim POS',aptek:'Aptek POS',topdan:'Topdan POS'};
+export type OwnerProduct='restaurant'|'market'|'geyim'|'aptek'|'topdan' | 'corek';
+export const ownerProductLabels:Record<OwnerProduct,string>={restaurant:'Restoran POS',market:'Market POS',geyim:'Geyim POS',aptek:'Aptek POS',topdan:'Topdan POS', corek: 'Çörək POS'};
 let portalProduct:OwnerProduct|null=null;
 export function setPortalProduct(value:OwnerProduct|null){portalProduct=value;}
 const API = '/pos/api';

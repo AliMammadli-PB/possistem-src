@@ -39,22 +39,24 @@ export async function centralAssistantRoutes(app:FastifyInstance){
  app.post('/customer/assistant/v1/sessions',options,async(req,reply)=>{
   // Main sends the full native role catalogue (65+ keys), not just assistant tools.
   // Keep a bounded transport list; only supported assistant keys are retained below.
-  const body=parseBody(z.object({protocol:z.literal(1),surface:z.enum(['site','restaurant','demo']),language:Lang.default('az'),deviceId:uuid.optional(),actorId:z.string().max(100).default(''),permissions:z.array(z.string().min(1).max(80)).max(1024).default([]),tools:z.array(z.string().max(60)).max(64).default([])}),req.body,reply);if(!body)return reply;
+  const body=parseBody(z.object({protocol:z.literal(1),surface:z.enum(['site','restaurant','demo','corek']),language:Lang.default('az'),deviceId:uuid.optional(),actorId:z.string().max(100).default(''),permissions:z.array(z.string().min(1).max(80)).max(1024).default([]),tools:z.array(z.string().max(60)).max(64).default([])}),req.body,reply);if(!body)return reply;
   const demo=body.surface==='demo';
+  const bakery=body.surface==='corek';
+  const desktop=body.surface==='restaurant'||bakery;
   if(demo&&(body.deviceId||body.actorId))return reply.code(400).send({error:'Demo yalnız sınaq kassası ilə işləyir.'});
-  const customerId=demo?null:identity(req);if(body.surface==='restaurant'&&(!customerId||!req.headers.authorization))return reply.code(401).send({error:'Hesaba yenidən daxil olun.'});
-  let restaurantName='';if(body.surface==='restaurant'){const [owner]=rows(await app.db.execute(sql`SELECT active, name FROM customers WHERE id=${customerId}::uuid`));if(!owner?.active)return reply.code(401).send({error:'Hesab aktiv deyil.'});restaurantName=String(owner.name||'').slice(0,120);}
-  const devices=customerId?(await ownerBranchDevices(app,customerId)).filter(d=>d.product==='restaurant'):[];
+  const customerId=demo?null:identity(req);if(desktop&&(!customerId||!req.headers.authorization))return reply.code(401).send({error:'Hesaba yenidən daxil olun.'});
+  let restaurantName='';if(desktop){const [owner]=rows(await app.db.execute(sql`SELECT active, name FROM customers WHERE id=${customerId}::uuid`));if(!owner?.active)return reply.code(401).send({error:'Hesab aktiv deyil.'});restaurantName=String(owner.name||'').slice(0,120);}
+  const devices=customerId?(await ownerBranchDevices(app,customerId)).filter(d=>bakery?d.product==='market'&&d.license_features?.vertical==='corek':d.product==='restaurant'):[];
   const target=body.deviceId?devices.find(d=>d.id===body.deviceId):devices.length===1?devices[0]:null;
   if(body.deviceId&&!target)return reply.code(403).send({error:'Kassa bu hesaba aid deyil.'});
-  if(body.surface==='restaurant'&&!target)return reply.code(409).send({error:'Aktiv Restoran POS kassası tapılmadı.'});
-  const permissions=demo||body.surface==='restaurant'?[...new Set(body.permissions)].filter(p=>supported.includes(p)):target?supported:[];
-  const tools=demo?body.tools.filter(t=>TOOLS.includes(t)&&!demoUnavailableTools.has(t)):body.surface==='restaurant'?body.tools.filter(t=>TOOLS.includes(t)):target?TOOLS.filter(t=>!['openPayment','setupTables','setupCreateTable','tableLayout','tableApply','tableCreateArea','tableCreateMany','printerList','printerTest','reportX','topProducts','purchases','courierReport','stockValue','writeOff','suppliersList','receiveGoods','dataQuery','zReadiness','reportZ','savePdfTable','printerDiscover','printerUse'].includes(t)):[];
+  if(desktop&&!target)return reply.code(409).send({error:`Aktiv ${bakery?'Çörək POS':'Restoran POS'} kassası tapılmadı.`});
+  const permissions=bakery?body.permissions.filter(p=>p==='reports.view'):demo||desktop?[...new Set(body.permissions)].filter(p=>supported.includes(p)):target?supported:[];
+  const tools=bakery?permissions.includes('reports.view')&&body.tools.includes('sales')?['sales']:[]:demo?body.tools.filter(t=>TOOLS.includes(t)&&!demoUnavailableTools.has(t)):body.surface==='restaurant'?body.tools.filter(t=>TOOLS.includes(t)):target?TOOLS.filter(t=>!['openPayment','setupTables','setupCreateTable','tableLayout','tableApply','tableCreateArea','tableCreateMany','printerList','printerTest','reportX','topProducts','purchases','courierReport','stockValue','writeOff','suppliersList','receiveGoods','dataQuery','zReadiness','reportZ','savePdfTable','printerDiscover','printerUse'].includes(t)):[];
   // Reuse the restaurant dialogue in an anonymous record with no tenant or device.
-  const doc=newDocument({surface:demo?'restaurant':body.surface,language:body.language,permissions,tools,profile:demo?{name:'Demo Restoran'}:restaurantName?{name:restaurantName}:null});
+  const doc=newDocument({surface:demo||desktop?'restaurant':body.surface,language:body.language,permissions,tools,profile:demo?{name:'Demo Restoran'}:restaurantName?{name:restaurantName,...(bakery?{product:'corek'}:{})}:null});
   await app.db.execute(sql`DELETE FROM assistant_sessions WHERE id IN (SELECT id FROM assistant_sessions WHERE expires_at<now() ORDER BY expires_at LIMIT 200)`);
   const id=randomUUID(),secret=randomBytes(32).toString('hex');
-  await app.db.execute(sql`INSERT INTO assistant_sessions(id,customer_id,secret_hash,surface,device_id,actor_id,capabilities,state) VALUES(${id}::uuid,${customerId}::uuid,${hash(secret)},${demo?'site':body.surface},${target?.id??null}::uuid,${body.actorId},${JSON.stringify({permissions,tools,...(demo?{demo:true}:{})})}::jsonb,${JSON.stringify(doc)}::jsonb)`);
+  await app.db.execute(sql`INSERT INTO assistant_sessions(id,customer_id,secret_hash,surface,device_id,actor_id,capabilities,state) VALUES(${id}::uuid,${customerId}::uuid,${hash(secret)},${desktop?'restaurant':'site'},${target?.id??null}::uuid,${body.actorId},${JSON.stringify({permissions,tools,...(demo?{demo:true}:{}),...(bakery?{bakery:true}:{})})}::jsonb,${JSON.stringify(doc)}::jsonb)`);
   return{protocol:1,sessionId:id,secret,devices:body.surface==='site'?devices.map(d=>({id:d.id,name:d.name})):[]};
  });
  const run=async(req:any,reply:any,type:'message'|'result')=>{
@@ -69,7 +71,7 @@ export async function centralAssistantRoutes(app:FastifyInstance){
    if(session.surface==='restaurant'){const [owner]=rows(await tx.execute(sql`SELECT active FROM customers WHERE id=${session.customer_id}::uuid`));if(!owner?.active)return reply.code(401).send({error:'Hesab aktiv deyil.'});}
    const devices=session.customer_id?await ownerBranchDevices(app,session.customer_id):[];
    const target=devices.find(d=>d.id===session.device_id);
-   if(session.device_id&&!target)return reply.code(403).send({error:'Kassaya giriş dayandırılıb.'});
+   if(session.device_id&&(!target||session.capabilities?.bakery===true&&target.license_features?.vertical!=='corek'))return reply.code(403).send({error:'Kassaya giriş dayandırılıb.'});
    const knowledge=await published(tx);let doc=session.state;
    if(demo){
     // The public demo can see published site training. Operator-only training stays in signed-in tills.
@@ -86,6 +88,14 @@ export async function centralAssistantRoutes(app:FastifyInstance){
    if(portal&&type==='result')return reply.code(403).send({error:'Sayt üçün yerli nəticə qəbul edilmir.'});
    // Facts never pass through a second account/command engine on the desktop.
    const help=async(text:string)=>{
+    if(session.capabilities?.bakery===true&&/lisenziy|aktivl[əe]|licen[cs]|activat|лиценз|активац/i.test(text)){
+     const guides={
+      az:'Çörək POS-da müştəri hesabınızla daxil olun. Hesabınıza Çörək POS lisenziyası ayrılıbsa, Kassa aktivləşdirmə ekranında davam edin və ya Çörək POS açarını daxil edin. Ödəniş tələb olunursa, müştəri panelində Abunəlik bölməsini açın.',
+      en:'Sign in to Çörək POS with your customer account. With a Çörək POS licence, continue on the activation screen or enter your activation key. If payment is due, open Subscription in the customer portal.',
+      ru:'Войдите в Çörək POS через аккаунт клиента. При наличии лицензии Çörək POS продолжите активацию или введите её ключ. Для оплаты откройте раздел подписки в кабинете клиента.',
+     };
+     return {id:'bakery_activation',body:guides[doc.language as keyof typeof guides]||guides.az,links:[],chips:[]};
+    }
     const fallback=await assistantReply(app,text,doc.language==='tr'?'en':doc.language,null);
     const r=fallback.reply;
     // Desktop identity was validated above. Do not route informational fallback

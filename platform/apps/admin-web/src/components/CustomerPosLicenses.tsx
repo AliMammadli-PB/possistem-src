@@ -2,7 +2,7 @@ import {BillingAccessControls} from './BillingAccessControls';
 import { useLiveEffect } from '../lib/live';
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import {api} from '../lib/api';
-const products={restaurant:'Restoran POS',market:'Market POS',geyim:'Geyim POS',aptek:'Aptek POS',topdan:'Topdan POS'};
+const products={restaurant:'Restoran POS',market:'Market POS',geyim:'Geyim POS',aptek:'Aptek POS',topdan:'Topdan POS', corek: 'Çörək POS'};
 type Product=keyof typeof products;
 type Pack={customer:{email:string;active:boolean};branches:Array<{id:string;name:string}>;licenses:Array<{id:string;product:Product;branchId:string|null;status:string;validUntil:string|null;seats:number}>};
 export function CustomerPosLicenses({customerId}:{customerId:string}){
@@ -33,7 +33,7 @@ export function CustomerPosLicenses({customerId}:{customerId:string}){
    {!branch&&<label className="span-2">Yeni filialın adı<input value={name} onChange={e=>setName(e.target.value)} minLength={2} maxLength={120} required placeholder="Məsələn, Nərimanov restoranı"/></label>}
    <label>Müddət (gün)<input type="number" min={1} max={36500} required value={days} onChange={e=>setDays(e.target.value)}/></label>
    <label>Kompüter sayı<input type="number" min={1} max={100000} required value={seats} onChange={e=>setSeats(e.target.value)}/></label>
-   {(product==='restaurant'||product==='market')&&<label>Aylıq haqq · ₼<input inputMode="decimal" value={monthlyFee} onChange={e=>setMonthlyFee(e.target.value)} placeholder="Mövcud abunəlik varsa boş saxlayın"/><small>Həmin proqram üzrə mövcud aylıq haqq saxlanılır.</small></label>}
+   {(product==='restaurant'||product==='market'||product==='corek')&&<label>Aylıq haqq · ₼<input inputMode="decimal" value={monthlyFee} onChange={e=>setMonthlyFee(e.target.value)} placeholder="Mövcud abunəlik varsa boş saxlayın"/><small>Həmin proqram üzrə mövcud aylıq haqq saxlanılır.</small></label>}
    <div className="span-2 button-row"><button className="btn primary" disabled={busy}>{busy?'Əlavə edilir…':'POS-u əlavə et'}</button><button type="button" className="btn" disabled={busy} onClick={()=>setOpen(false)}>Bağla</button></div>
   </form>}
   {issued&&<div className="owner-pos-issued" role="status"><strong>{products[issued.product]} əlavə edildi</strong><p>Yeni POS-u bu sahibkarın e-poçtu və mövcud parolu ilə açın. Aktivasiya açarı:</p><code>{issued.activationKey}</code><button type="button" className="btn" onClick={()=>void navigator.clipboard.writeText(issued.activationKey)}>Açarı kopyala</button></div>}

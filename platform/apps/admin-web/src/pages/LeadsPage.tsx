@@ -148,7 +148,7 @@ export function LeadsPage() {
                     <span className="lead-status-dot" />
                     <div>
                       <h3>{lead.businessName}</h3>
-                      <p>{lead.name}{lead.city ? ` · ${lead.city}` : ''}{/* topdan-product: badge */}{lead.product ? <strong className="lead-product"> · {({ restaurant: 'Restoran POS', market: 'Market POS', geyim: 'Geyim POS', aptek: 'Aptek POS', topdan: 'Topdan POS' } as Record<string, string>)[lead.product] ?? lead.product}</strong> : null}</p>
+                      <p>{lead.name}{lead.city ? ` · ${lead.city}` : ''}{/* topdan-product: badge */}{lead.product ? <strong className="lead-product"> · {({ restaurant: 'Restoran POS', market: 'Market POS', geyim: 'Geyim POS', aptek: 'Aptek POS', topdan: 'Topdan POS', corek: 'Çörək POS' } as Record<string, string>)[lead.product] ?? lead.product}</strong> : null}</p>
                     </div>
                   </div>
                   {lead.message && <blockquote>{lead.message}</blockquote>}

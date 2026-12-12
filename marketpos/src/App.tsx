@@ -16,6 +16,8 @@ import {MarketBilling,SubscriptionPaymentScreen} from './MarketBilling';
 import { printStationTickets } from './KitchenStations';
 import { canAccess, findBarcode, parseMoneyInput, ROLE_VIEWS, stockOf } from './domain';
 import { auditActionLabel, auditDetailLabel, roleLabel, tr, unitLabel, viewLabel } from './i18n';
+import { CorekAssistant } from './CorekAssistant';
+import { isCorek, posLabel } from './edition';
 import { marketCoreClient } from './core/client';
 import { ProductVisual } from './ProductVisual';
 import { RolePermissionsPanel } from './RolePermissionsPanel';
@@ -794,8 +796,8 @@ export default function App() {
         onPointerLeave={() => setRailHover(false)} onKeyDown={event => {
           if (event.key === 'Escape') { setRailOpen(false); setRailHover(false); event.currentTarget.querySelector<HTMLButtonElement>('button.rail-toggle')?.focus(); }
         }}>
-        <button className="brand-mark" type="button" onClick={() => safeSetView('management')} aria-label="Market POS">
-          <img src="./assets/brand-mark.png" alt=""/><span className="market-brand-wide"><strong>possistem</strong><small>MARKET POS</small></span>
+        <button className="brand-mark" type="button" onClick={() => safeSetView('management')} aria-label={posLabel}>
+          <img src="./assets/brand-mark.png" alt=""/><span className="market-brand-wide"><strong>possistem</strong><small>{posLabel.toLocaleUpperCase('az-AZ')}</small></span>
         </button>
         <nav aria-label={scopeLabel('Əsas menyu', 'Основное меню', 'Main menu')}>
           {nav.filter(item => allowedViews.includes(item.id)).map(({ id, icon: Icon, active }) => <button key={id} type="button"
@@ -805,6 +807,7 @@ export default function App() {
           </button>)}
         </nav>
         <div className="rail-footer">
+          {isCorek && window.marketSystem?.corekAssistant && <CorekAssistant key={session.sessionToken} sessionToken={session.sessionToken} lang={lang} />}
           <SupportButton lang={lang} variant="rail"/>
           <button className="rail-user" type="button" onClick={() => void logout()} title={t('logout')} aria-label={t('logout')}>
             <RoleAvatar role={session.role} name={session.name} compact />
@@ -817,7 +820,7 @@ export default function App() {
       <section className="workspace">
         <header className="topbar">
           <div className="store-title">{state.settings.logoUrl && <img className="market-shop-logo" src={state.settings.logoUrl} alt="" />}
-            <div><h1>{view === 'management' ? state.settings.storeName || 'Market POS' : viewLabel(view, lang)}</h1>{view !== 'management' && <p>{state.settings.storeName || 'Market POS'}</p>}</div></div>
+            <div><h1>{view === 'management' ? state.settings.storeName || posLabel : viewLabel(view, lang)}</h1>{view !== 'management' && <p>{state.settings.storeName || posLabel}</p>}</div></div>
           <div className="top-actions">
             <button className="icon-button" onClick={() => void window.marketSystem?.display.toggleFullscreen()} title="F11"><Expand /></button>
           </div>
@@ -1216,7 +1219,7 @@ function LoginScreen({ lang, onLogin, onTenantLogout }: {
         <section className="mp-staff-brand">
           <div className="mp-staff-brand-mark">
             <span className="mp-staff-tile" aria-hidden="true"><img src="./assets/brand-mark.png" alt="" draggable={false} /></span>
-            <p className="mp-staff-product">Market POS</p>
+            <p className="mp-staff-product">{posLabel}</p>
           </div>
           <div className="mp-staff-welcome">
             <p className="mp-staff-kicker">{tr(lang, 'staffSignIn')}</p>

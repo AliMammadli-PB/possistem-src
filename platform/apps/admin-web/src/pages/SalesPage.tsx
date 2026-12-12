@@ -26,7 +26,7 @@ type Sale = {
   validUntil: string | null;
   licenseId: string | null;
   activationKeyId: string | null;
-  product: 'restaurant' | 'market' | 'geyim' | 'aptek' | 'topdan' | null; /* topdan-product: type */ /* aptek-product: type */ /* geyim-product: type */
+  product: 'restaurant' | 'market' | 'geyim' | 'aptek' | 'topdan' | 'corek' | null; /* topdan-product: type */ /* aptek-product: type */ /* geyim-product: type */
   keyLabel: string | null;
   maxDevices: number | null;
   redeemCount: number | null;
@@ -63,7 +63,7 @@ function formatDate(iso: string | null): string {
 }
 
 function productLabel(product: Sale['product']): string {
-  return product === 'topdan' ? 'Topdan POS' /* topdan-product: label */ : product === 'aptek' ? 'Aptek POS' /* aptek-product: label */ : product === 'geyim' ? 'Geyim POS' : product === 'market' ? 'Market POS' : 'Restoran POS'; /* geyim-product: label */
+  return product === 'corek' ? 'Çörək POS' : product === 'topdan' ? 'Topdan POS' /* topdan-product: label */ : product === 'aptek' ? 'Aptek POS' /* aptek-product: label */ : product === 'geyim' ? 'Geyim POS' : product === 'market' ? 'Market POS' : 'Restoran POS'; /* geyim-product: label */
 }
 
 function daysLeftLabel(validUntil: string | null): string {
@@ -186,8 +186,8 @@ export function SalesPage() {
         total: rows.length,
         online: rows.filter((row) => liveSummary[row.customerId]?.connected).length,
         active: rows.filter((row) => row.status === 'active').length,
-        market: rows.filter((row) => row.product === 'market' || row.product === 'geyim' || row.product === 'aptek' || row.product === 'topdan').length, /* topdan-product: counts */ /* aptek-product: counts */ /* geyim-product: counts */
-        restaurant: rows.filter((row) => row.product !== 'market' && row.product !== 'geyim' && row.product !== 'aptek' && row.product !== 'topdan').length, /* topdan-product: restaurant */ /* aptek-product: restaurant */
+        market: rows.filter((row) => row.product === 'market' || row.product === 'geyim' || row.product === 'aptek' || row.product === 'topdan' || row.product === 'corek').length, /* topdan-product: counts */ /* aptek-product: counts */ /* geyim-product: counts */
+        restaurant: rows.filter((row) => row.product !== 'market' && row.product !== 'geyim' && row.product !== 'aptek' && row.product !== 'topdan' && row.product !== 'corek').length, /* topdan-product: restaurant */ /* aptek-product: restaurant */
       }
     : null;
 
@@ -209,6 +209,7 @@ export function SalesPage() {
               {/* geyim-product: option */}<option value="geyim">Geyim POS</option>
               {/* aptek-product: option */}<option value="aptek">Aptek POS</option>
               {/* topdan-product: option */}<option value="topdan">Topdan POS</option>
+              <option value="corek">Çörək POS</option>
             </select>
           </label>
           <label>

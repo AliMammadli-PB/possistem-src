@@ -25,7 +25,7 @@ export async function ownerBranchDevices(app:FastifyInstance,customerId:string){
  return rows(await app.db.execute(sql`
  SELECT d.id,d.branch_id,d.hostname,d.register_name,d.app_version,d.last_seen_at,l.features->>'product' AS licensed_product,l.features AS license_features,
  COALESCE(m.updated_at,d.last_seen_at) AS updated_at,
- CASE WHEN m.device_id IS NOT NULL OR l.features->>'product' IN ('market','geyim','aptek','topdan') OR l.features->>'market'='true' THEN 'market' ELSE 'restaurant' END AS product,
+ CASE WHEN m.device_id IS NOT NULL OR l.features->>'product' IN ('market','geyim','aptek','topdan','corek') OR l.features->>'market'='true' THEN 'market' ELSE 'restaurant' END AS product,
  COALESCE(b.name,m.payload->>'branchName',d.register_name,d.hostname,'Filial') AS name,
  COALESCE(m.daily_sales_minor,0) AS daily_sales_minor
  FROM devices d JOIN licenses l ON l.id=d.license_id
@@ -37,11 +37,11 @@ export async function ownerBranchDevices(app:FastifyInstance,customerId:string){
  `));
 }
 export function branchOnline(d:Record<string,any>,now=Date.now()){const seen=Date.parse(d.last_seen_at instanceof Date?d.last_seen_at.toISOString():String(d.last_seen_at||''));return Number.isFinite(seen)&&now-seen<300000;}
-export function branchVersionSupported(d:Record<string,any>){const version=String(d.app_version||'').split('.').map(Number);const min=d.product==='market'?[1,5,19]:[1,9,2];for(let i=0;i<3;i++){if(!Number.isFinite(version[i]))return false;if(version[i]!==min[i])return version[i]>min[i];}return true;}
+export function branchVersionSupported(d:Record<string,any>){const version=String(d.app_version||'').split('.').map(Number);const min=d.product==='market'?(d.license_features?.vertical==='corek'?[1,0,0]:[1,5,19]):[1,9,2];for(let i=0;i<3;i++){if(!Number.isFinite(version[i]))return false;if(version[i]!==min[i])return version[i]>min[i];}return true;}
 /** The checks, queueing and wait of a branch RPC once the caller has resolved the customer and both devices.
   source is the till the request comes from, or null for the owner website (no transfer.* then). */
 export function branchTransferSupported(device:Record<string,any>){
- const minimum=device.product==='market'?'1.5.29':'1.10.1';
+ const minimum=device.product==='market'?(device.license_features?.vertical==='corek'?'1.0.0':'1.5.29'):'1.10.1';
  return String(device.app_version||'').localeCompare(minimum,undefined,{numeric:true})>=0;
 }
 export async function branchRpc(app:FastifyInstance,req:any,reply:any,{customerId,source,target,body,auditAction,validateOnly=false,timeoutMs=40000}:{customerId:string;source:Record<string,any>|null;target:Record<string,any>;body:{requestId:string;calls:Array<{method:string;payload?:Record<string,unknown>;idempotencyKey?:string}>};auditAction:string;validateOnly?:boolean;timeoutMs?:number}){
@@ -125,7 +125,7 @@ export async function cloudBranchRoutes(app:FastifyInstance){
   const query=z.object({sourceDeviceId:z.string().uuid()}).safeParse(req.query);if(!query.success)return reply.code(400).send({error:'Mənbə kassa seçilməyib'});
   const devices=await ownerBranchDevices(app,who.customerId);if(!devices.some(d=>d.id===query.data.sourceDeviceId))return reply.code(403).send({error:'Kassa bu sahibkara bağlı deyil və ya lisenziya aktiv deyil'});
   const objects=rows(await app.db.execute(sql`SELECT id,name FROM branches WHERE customer_id=${who.customerId}::uuid AND active=true ORDER BY name,id`));
-  return {serverTime:new Date().toISOString(),onlineTimeoutMs:300000,objects,branches:devices.map(d=>({deviceId:d.id,branchId:d.branch_id,name:d.name,terminalName:d.register_name||d.hostname,product:d.product,version:d.app_version,online:branchOnline(d),supported:branchVersionSupported(d),updatedAt:d.updated_at,lastSeenAt:d.last_seen_at,local:d.id===query.data.sourceDeviceId,dailySalesMinor:Number(d.daily_sales_minor)||0}))};
+  return {serverTime:new Date().toISOString(),onlineTimeoutMs:300000,objects,branches:devices.map(d=>({deviceId:d.id,branchId:d.branch_id,name:d.name,terminalName:d.register_name||d.hostname,product:d.product,version:d.app_version,...(d.license_features?.vertical==='corek'?{edition:'corek'}:{}),online:branchOnline(d),supported:branchVersionSupported(d),updatedAt:d.updated_at,lastSeenAt:d.last_seen_at,local:d.id===query.data.sourceDeviceId,dailySalesMinor:Number(d.daily_sales_minor)||0}))};
  });
  app.post('/tenant/pos/branches/objects',{config:{rateLimit:{max:30,timeWindow:'1 minute'}}},async(req,reply)=>{
   const who=authenticate(req,reply);if(!who)return;

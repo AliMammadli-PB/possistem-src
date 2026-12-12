@@ -247,7 +247,7 @@ export async function resellerRoutes(app: FastifyInstance) {
 export async function salesRoutes(app: FastifyInstance) {
   app.get('/sales', async (req, reply) => {
     if (!requireSuperadmin(req, reply)) return;
-    const query = req.query as { resellerId?: string; product?: 'restaurant' | 'market' | 'geyim' | 'aptek' | 'topdan'; limit?: string }; /* topdan-product: type */ /* aptek-product: type */ /* geyim-product: type */
+    const query = req.query as { resellerId?: string; product?: 'restaurant' | 'market' | 'geyim' | 'aptek' | 'topdan' | 'corek'; limit?: string }; /* topdan-product: type */ /* aptek-product: type */ /* geyim-product: type */
     const limit = Math.min(Number(query.limit ?? 200) || 200, 500);
 
     const filters = [
@@ -256,7 +256,7 @@ export async function salesRoutes(app: FastifyInstance) {
         : query.resellerId
           ? eq(customers.resellerId, query.resellerId)
           : undefined,
-      query.product === 'market' || query.product === 'geyim' || query.product === 'aptek' || query.product === 'topdan' /* topdan-product: filter */ /* aptek-product: filter */ /* geyim-product: filter */
+      query.product === 'market' || query.product === 'geyim' || query.product === 'aptek' || query.product === 'topdan' || query.product === 'corek' /* topdan-product: filter */ /* aptek-product: filter */ /* geyim-product: filter */
         ? eq(activationKeys.product, query.product)
         : query.product === 'restaurant'
           ? sql`coalesce(${activationKeys.product}, 'restaurant') = 'restaurant'`
@@ -317,12 +317,12 @@ export async function salesRoutes(app: FastifyInstance) {
   app.post('/customers/:id/pos-licenses',async(req,reply)=>{
     if(!requireSuperadmin(req,reply))return;
     const id=z.string().uuid().safeParse((req.params as {id:string}).id);
-    const parsed=z.object({requestId:z.string().uuid(),product:z.enum(['restaurant','market','geyim','aptek','topdan']),monthlyAmountMinor:z.number().int().min(1).max(100000000).optional(),branchId:z.string().uuid().optional(),branchName:z.string().trim().min(2).max(120).optional(),days:z.number().int().min(1).max(36500),maxDevices:z.number().int().min(1).max(100000),plan:z.enum(['standart','biznes','premium']).default('standart')}).refine(b=>Boolean(b.branchId||b.branchName),'Filial seçin və ya adını yazın').safeParse(req.body);
+    const parsed=z.object({requestId:z.string().uuid(),product:z.enum(['restaurant','market','geyim','aptek','topdan', 'corek']),monthlyAmountMinor:z.number().int().min(1).max(100000000).optional(),branchId:z.string().uuid().optional(),branchName:z.string().trim().min(2).max(120).optional(),days:z.number().int().min(1).max(36500),maxDevices:z.number().int().min(1).max(100000),plan:z.enum(['standart','biznes','premium']).default('standart')}).refine(b=>Boolean(b.branchId||b.branchName),'Filial seçin və ya adını yazın').safeParse(req.body);
     if(!id.success||!parsed.success)return reply.code(400).send({error:'POS növü, filial, müddət və kompüter sayını düzgün daxil edin'});
     const [customer]=await app.db.select().from(customers).where(eq(customers.id,id.data)).limit(1);
     if(!customer?.active||!customer.email)return reply.code(404).send({error:'Aktiv sahibkar hesabı tapılmadı'});
     const b=parsed.data;
-    if((b.product==='market'||b.product==='restaurant')&&!b.monthlyAmountMinor){const current=await app.db.execute(sql`SELECT id FROM billing_subscriptions WHERE customer_id=${customer.id}::uuid AND product=${b.product} AND enabled=true`);if(!current.length)return reply.code(400).send({error:'Bu proqram üçün aylıq haqqı daxil edin.'});}
+    if((b.product==='market'||b.product==='restaurant'||b.product==='corek')&&!b.monthlyAmountMinor){const current=await app.db.execute(sql`SELECT id FROM billing_subscriptions WHERE customer_id=${customer.id}::uuid AND product=${b.product} AND enabled=true`);if(!current.length)return reply.code(400).send({error:'Bu proqram üçün aylıq haqqı daxil edin.'});}
     try{
       const result=await createSale(app.db,{...b,existingCustomerId:customer.id,name:customer.name,email:customer.email,password:'',address:customer.address||'',phone:customer.phone,seats:b.maxDevices,resellerId:null});
       if(!result.ok)return reply.code(409).send({error:'POS əlavə edilmədi'});
@@ -336,7 +336,7 @@ export async function salesRoutes(app: FastifyInstance) {
     if (!requireSuperadmin(req, reply)) return;
     const body = parseBody(SaleCreateSchema, req.body, reply);
     if (!body) return;
-    if ((body.product === 'market' || body.product === 'restaurant') && !body.monthlyAmountMinor) return reply.code(400).send({error:'Aylıq abunə haqqını daxil edin.'});
+    if ((body.product === 'market' || body.product === 'restaurant' || body.product === 'corek') && !body.monthlyAmountMinor) return reply.code(400).send({error:'Aylıq abunə haqqını daxil edin.'});
 
     const result = await createSale(app.db, {
       name: body.name,

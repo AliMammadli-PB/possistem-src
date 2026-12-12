@@ -20,7 +20,7 @@ type Settings={enforcement_enabled:boolean;enabled:boolean;recurring_enabled:boo
 type Customer={id:string;name:string;email:string};
 const money=(v:string|number)=>new Intl.NumberFormat('az-AZ',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v)/100)+' ₼';
 const date=(v:string|null)=>v?new Date(v).toLocaleString('az-AZ'):'İlk ödəniş gözlənilir';
-const productName:Record<string,string>={market:'Market POS',restaurant:'Restoran POS',geyim:'Geyim POS',aptek:'Aptek POS',topdan:'Topdan POS'};
+const productName:Record<string,string>={market:'Market POS',restaurant:'Restoran POS',geyim:'Geyim POS',aptek:'Aptek POS',topdan:'Topdan POS', corek: 'Çörək POS'};
 const statusName:Record<string,string>={awaiting_payment:'Ödəniş gözlənilir',processing:'Emal olunur',unknown:'Nəticə qeyri-müəyyəndir',paid:'Ödənilib',paid_review:'Admin həlli lazımdır',failed:'Uğursuz',expired:'Vaxtı bitib',refunded:'Geri qaytarılıb',refund_pending:'Geri qaytarma gözlənilir',sending:'Göndərilir',redirect:'Bank səhifəsi açılıb',pending:'Gözlənilir',succeeded:'Təsdiqlənib'};
 // Draft texts so only the seller's legal details are left to fill; the admin reviews them before publishing.
 const initialLegal:Legal={version:'2026-10-27',sellerName:'',voen:'',address:'',phone:'+994 51 333 35 55',

@@ -13,9 +13,12 @@ import {APP_DIR, ARTIFACT_NAME, CORE_NAME, ICON_FILE, POS_APP} from './pos-app.m
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MARKET = APP_DIR;
 const BUILD = path.join(MARKET, 'build');
-const RELEASE = path.join(MARKET, 'release');
+const corek = POS_APP === 'marketpos' && process.env.VITE_POS_EDITION === 'corek';
+const RELEASE = path.join(MARKET, corek ? 'release-corek' : 'release');
+const artifact = corek ? 'CorekPos' : ARTIFACT_NAME;
 const marketPackage = JSON.parse(fs.readFileSync(path.join(MARKET, 'package.json'), 'utf8'));
-const marketVersion = marketPackage.version;
+const marketVersion = corek ? fs.readFileSync(path.join(MARKET, 'electron-builder.corek.yml'), 'utf8').match(/^  version: (\d+\.\d+\.\d+)$/m)?.[1] : marketPackage.version;
+if (!marketVersion) throw new Error('POS build version is missing');
 const allowUnsigned = process.argv.includes('--allow-unsigned');
 const signingConfigured = Boolean(process.env.CSC_LINK || process.env.WIN_CSC_LINK);
 
@@ -62,9 +65,9 @@ await generateIcon();
 run(process.execPath, [path.join(ROOT, 'scripts', 'build-market-core.mjs')]);
 const coreExe = path.join(MARKET, 'native', 'build', `${CORE_NAME}.exe`);
 const coreLinux = path.join(MARKET, 'native', 'build', CORE_NAME);
-let builderConfig = 'electron-builder.yml';
+let builderConfig = corek ? 'electron-builder.corek.yml' : 'electron-builder.yml';
 if (!fs.existsSync(coreExe)) {
-  if (fs.existsSync(coreLinux) && process.platform !== 'win32') {
+  if (!corek && fs.existsSync(coreLinux) && process.platform !== 'win32') {
     process.stdout.write('[market-package] WARNING: market-pos-core.exe missing (Linux host without mingw). Packaging Electron UI without native sidecar resource.\n');
     const raw = fs.readFileSync(path.join(MARKET, 'electron-builder.yml'), 'utf8');
     const stripped = raw.replace(/\nextraResources:[\s\S]*?\nwin:/, '\nwin:');
@@ -96,11 +99,11 @@ run(process.execPath, [
   '--publish',
   'never',
 ], MARKET);
-verifyMarketModules({archive:true});
+verifyMarketModules({archive:true, releaseDir: RELEASE});
 
 const expected = [
-  path.join(RELEASE, `${ARTIFACT_NAME}-Setup-${marketVersion}.exe`),
-  path.join(RELEASE, `${ARTIFACT_NAME}-Portable-${marketVersion}.exe`),
+  path.join(RELEASE, `${artifact}-Setup-${marketVersion}.exe`),
+  path.join(RELEASE, `${artifact}-Portable-${marketVersion}.exe`),
 ];
 for (const file of expected) {
   if (!fs.existsSync(file)) fail(`Missing artifact: ${file}`);
@@ -108,4 +111,4 @@ for (const file of expected) {
   process.stdout.write(`[market-package] ready: ${file}\n`);
 }
 
-writeReleaseReceipt({release:RELEASE,app:path.basename(MARKET).replace(/pos$/,''),version:marketVersion,installer:expected[0],config:path.resolve(MARKET,builderConfig)});
+writeReleaseReceipt({release:RELEASE,app:corek ? 'corek' : path.basename(MARKET).replace(/pos$/,''),version:marketVersion,installer:expected[0],config:path.resolve(MARKET,builderConfig)});

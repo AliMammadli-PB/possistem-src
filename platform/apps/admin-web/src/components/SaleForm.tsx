@@ -13,7 +13,7 @@ type SaleResult = {
   activationKey: string;
 };
 
-/* geyim-product: type */ type PosProduct = "restaurant" | "market" | "geyim" | "aptek" | "topdan"; /* topdan-product: type */ /* aptek-product: type */
+/* geyim-product: type */ type PosProduct = "restaurant" | "market" | "geyim" | "aptek" | "topdan" | "corek"; /* topdan-product: type */ /* aptek-product: type */
 
 /**
  * Müştəri + aktivasiya açarı yaradan form.
@@ -38,7 +38,7 @@ export function SaleForm({ onCreated }: { onCreated?: () => void }) {
   const [notes, setNotes] = useState("");
   const [days, setDays] = useState("30");
   const [monthlyFee,setMonthlyFee]=useState("");
-  const monthly = product === "market" || product === "restaurant";
+  const monthly = product === "market" || product === "restaurant" || product === "corek";
   const [maxDevices, setMaxDevices] = useState("1");
   const [loyaltyRate, setLoyaltyRate] = useState("1.00");
   const [busy, setBusy] = useState(false);
@@ -156,7 +156,7 @@ export function SaleForm({ onCreated }: { onCreated?: () => void }) {
   };
 
   const productLabel = (value: PosProduct) =>
-    value === "topdan" ? "Topdan POS" /* topdan-product: label */ : value === "aptek" ? "Aptek POS" /* aptek-product: label */ : value === "geyim" ? "Geyim POS" : value === "market" ? t.sale.productMarket : t.sale.productRestaurant; /* geyim-product: label */
+    value === "corek" ? "Çörək POS" : value === "topdan" ? "Topdan POS" /* topdan-product: label */ : value === "aptek" ? "Aptek POS" /* aptek-product: label */ : value === "geyim" ? "Geyim POS" : value === "market" ? t.sale.productMarket : t.sale.productRestaurant; /* geyim-product: label */
   const selectedSetupUrl = setupUrl;
 
   const handoutText = () =>
@@ -234,6 +234,10 @@ export function SaleForm({ onCreated }: { onCreated?: () => void }) {
                 <strong>Aptek POS</strong>
                 <small>Apteklər · seriya və son istifadə tarixi, resept, qutu/ədəd satışı</small>
               </span>
+            </label>
+            <label data-active={product === "corek" ? "1" : "0"}>
+              <input type="radio" name="product" value="corek" checked={product === "corek"} onChange={() => setProduct("corek")} />
+              <span>Çörək POS</span>
             </label>
             {/* topdan-product: radio */}
             <label data-active={product === "topdan" ? "1" : "0"}>

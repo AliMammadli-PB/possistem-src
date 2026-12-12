@@ -1,0 +1,21 @@
+extends: ./electron-builder.yml
+appId: az.possistem.corek.pos
+productName: CorekPos
+executableName: CorekPos
+electronVersion: 43.8.3
+extraMetadata:
+  name: corekpos
+  version: 1.0.0
+  possistemEdition: corek
+  description: Çörək mağazaları üçün Possistem
+directories:
+  output: release-corek
+nsis:
+  artifactName: CorekPos-Setup-${version}.${ext}
+  shortcutName: Çörək POS
+  uninstallDisplayName: Çörək POS
+portable:
+  artifactName: CorekPos-Portable-${version}.${ext}
+publish:
+  provider: generic
+  url: https://possistem.az/corekpos/updates/

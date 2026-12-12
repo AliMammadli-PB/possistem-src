@@ -44,7 +44,7 @@ export default function DownloadsPage() {
     return <ErrorState title="Yükləmə məlumatı əlçatan deyil" description={error || 'Bir qədər sonra yenidən yoxlayın.'} action={<Button icon="refresh" onClick={() => void load()}>Yenidən yoxla</Button>} />;
   }
 
-  const productLabel = ({ possistem: 'Restoran POS', MarketPos: 'Market POS', GeyimPos: 'Geyim POS', AptekPos: 'Aptek POS', TopdanPos: 'Topdan POS' } as Record<string, string>)[setup.productName] || setup.productName;
+  const productLabel = ({ possistem: 'Restoran POS', MarketPos: 'Market POS', GeyimPos: 'Geyim POS', AptekPos: 'Aptek POS', TopdanPos: 'Topdan POS', CorekPos: 'Çörək POS' } as Record<string, string>)[setup.productName] || setup.productName;
   return (
     <div className="page-stack">
       <PageHeader

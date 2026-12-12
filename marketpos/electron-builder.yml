@@ -18,7 +18,8 @@ files:
   # own dependencies and every till failed to require it - no auto-update.
   # The closure is listed by hand; scripts/verify-market-package.mjs checks it.
   - { from: node_modules/electron-updater, to: node_modules/electron-updater }
-  # A nested node_modules is skipped by the copy above; electron-updater pins its own semver.
+  # Copy semver in either location, depending on the dependency layout.
+  - { from: node_modules/semver, to: node_modules/semver }
   - { from: node_modules/electron-updater/node_modules/semver, to: node_modules/electron-updater/node_modules/semver }
   - { from: node_modules/builder-util-runtime, to: node_modules/builder-util-runtime }
   - { from: node_modules/fs-extra, to: node_modules/fs-extra }

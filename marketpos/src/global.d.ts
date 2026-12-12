@@ -19,6 +19,7 @@ declare global {
       cashSummary(sessionToken: string): Promise<PosResult<{ accounts: Array<{ id: string; name: string; kind: string; terminalId: string; balanceMinor: number; todayCashMinor: number; todayCardMinor: number }>; registerNames: Record<string, string> }>>;
     };
     marketSystem?: {
+      corekAssistant?(token: string, question: string, language: string): Promise<{ body: string }>;
       /** 1.5.84: banner published from the possistem.az admin panel (data URL, cached by main). */
       ads?: { current(): Promise<{ id: string; title: string; dataUrl: string } | null>; list?(): Promise<Array<{ id: string; title: string; dataUrl: string }>> };
       billing:{status(verify?:boolean):Promise<{activationMode?: ActivationStatus['mode']; subscriptions:{monthlyAmountMinor:number;paidUntil:string|null;state:string;hasAccess?:boolean;accessStatus?:string;accessUntil?:string|null;hasPaidSubscription?:boolean;autoRenew?:boolean;lastPaymentStatus?:string|null}[];billingOnly:boolean;paymentsAvailable:boolean;recurringAvailable?:boolean;enforcementEnabled:boolean}>;open(mode?:'manual'|'automatic'):Promise<{opened:boolean}>};

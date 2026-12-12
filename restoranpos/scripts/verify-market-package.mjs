@@ -10,7 +10,7 @@ import {APP_DIR} from './pos-app.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MARKET = APP_DIR;
 const ELECTRON = path.join(MARKET, 'electron');
-const packagePath = path.join(MARKET, 'release', 'win-unpacked', 'resources', 'app.asar');
+
 
 function sources(dir) {
   return fs.readdirSync(dir, {withFileTypes:true}).flatMap(entry => {
@@ -19,7 +19,8 @@ function sources(dir) {
   });
 }
 
-export function verifyMarketModules({archive = false} = {}) {
+export function verifyMarketModules({archive = false, releaseDir = path.join(MARKET, 'release')} = {}) {
+  const packagePath = path.join(releaseDir, 'win-unpacked', 'resources', 'app.asar');
   const expected = new Set();
   const packages = new Set();
   for (const file of sources(ELECTRON)) {

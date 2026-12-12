@@ -3,7 +3,7 @@
  * Publishes a built installer to its update feed on possistem.az, over the
  * `pos` SSH alias (key auth only; no password is ever used or stored).
  *
- *   node scripts/publish-release.mjs restaurant|market|geyim|aptek|topdan
+ *   node scripts/publish-release.mjs restaurant|market|geyim|aptek|topdan|corek
  *
  * Uploads the Setup .exe and .blockmap (resumable, retried), then latest.yml as
  * latest.yml.new. The swap only happens on the server once the sha512 in the
@@ -22,6 +22,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = (dir) => JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8')).version;
 const APPS = {
   restaurant: () => ({ release: path.join(ROOT, `release-${pkg(ROOT)}`), feed: '/var/www/pos-updates' }),
+  corek: () => ({ release: path.join(ROOT, '..', 'marketpos', 'release-corek'), feed: '/var/www/corekpos/updates' }),
   market: () => ({ release: path.join(ROOT, '..', 'marketpos', 'release'), feed: '/var/www/marketpos/updates' }),
   geyim: () => ({ release: path.join(ROOT, '..', 'geyimpos', 'release'), feed: '/var/www/geyimpos/updates' }),
   aptek: () => ({ release: path.join(ROOT, '..', 'aptekpos', 'release'), feed: '/var/www/aptekpos/updates' }),
@@ -59,7 +60,7 @@ const signature=crypto.sign(null,Buffer.from(JSON.stringify(payload)),fs.readFil
 const signed=path.join(release,'signed.json');fs.writeFileSync(signed,JSON.stringify({payload,signature})+'\n');
 
 
-const publicFeed={restaurant:'pos-updates',market:'marketpos/updates',geyim:'geyimpos/updates',aptek:'aptekpos/updates',topdan:'topdanpos/updates'}[app];
+const publicFeed={restaurant:'pos-updates',corek:'corekpos/updates',market:'marketpos/updates',geyim:'geyimpos/updates',aptek:'aptekpos/updates',topdan:'topdanpos/updates'}[app];
 // 2026-11-27: another line had published Market 1.5.82 and this script replaced it with an older 1.5.81.
 // Never move a live feed backwards or sideways: parallel release lines must bump past what is live.
 {const live=/^version:\s*(\S+)/m.exec(await (await fetch(`https://possistem.az/${publicFeed}/latest.yml?t=${Date.now()}`,{headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(15000)})).text())?.[1];

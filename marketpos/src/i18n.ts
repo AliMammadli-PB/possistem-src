@@ -1,3 +1,4 @@
+import { isCorek, posLabel } from './edition';
 import { aisleLabel } from './catalogCategories';
 import { CATALOG_AISLES } from './catalogCategories';
 import type { Lang, Role, View } from './types';
@@ -69,7 +70,12 @@ Object.assign(ru, { checkoutStationFailed: 'Кухонный принтер не
 Object.assign(en, { checkoutStationFailed: 'Kitchen printer did not respond' });
 Object.assign(az, {returns: 'Geri qaytarma'});
 export const dictionaries: Record<Lang, Record<string, string>> = { az, ru, en };
-export const tr = (lang: Lang, key: string): string => dictionaries[lang][key] ?? az[key] ?? key;
+export const tr = (lang: Lang, key: string): string => {
+  const text = dictionaries[lang][key] ?? az[key] ?? key;
+  if (!isCorek) return text;
+  if (key === 'gateTitle') return lang === 'ru' ? 'Вход в Çörək POS' : lang === 'en' ? 'Çörək POS sign-in' : 'Çörək POS girişi';
+  return text.replaceAll('Market POS', posLabel);
+};
 
 const legacyCategories: Record<string, Record<Lang, string>> = {
   Süd: { az: 'Süd', ru: 'Молочные', en: 'Dairy' },

@@ -15,7 +15,7 @@ import {billingLicenseRefresh} from '../lib/billing/license-refresh.js';
 import { epointConfig } from '../lib/billing/epoint.js';
 import {billingDocumentPdf} from '../lib/billing/document-pdf.js';
 
-const uuid=z.string().uuid(), product=z.enum(['market','restaurant','geyim','aptek','topdan']);
+const uuid=z.string().uuid(), product=z.enum(['market','restaurant','geyim','aptek','topdan', 'corek']);
 const idOf=(req:FastifyRequest)=>uuid.parse((req.params as {id:string}).id);
 const digest=(s:string)=>createHash('sha256').update(s).digest('hex');
 const COOKIE='possistem_billing_handoff';
@@ -208,10 +208,10 @@ export async function billingRoutes(app:FastifyInstance,opts:{billing?:Billing;w
     const [active]=await query(app.db,sql`SELECT id FROM customers WHERE id=${who.customerId}::uuid AND active=true`);if(!active)return reply.code(401).send({error:'Hesab deaktivdir.'});
     const check=b.refresh?await billing.checkPayments(who.customerId,b.product):{checked:0,checkedAt:new Date().toISOString()};
     const data=await billing.listSubscriptions(who.customerId);
-    const products=await query<{product:string}>(app.db,sql`SELECT DISTINCT COALESCE(features->>'vertical',features->>'product',CASE WHEN plan IN ('market','geyim','aptek','topdan') THEN plan ELSE 'restaurant' END) AS product FROM licenses WHERE customer_id=${who.customerId}::uuid AND status NOT IN ('revoked','suspended')`);
+    const products=await query<{product:string}>(app.db,sql`SELECT DISTINCT COALESCE(features->>'vertical',features->>'product',CASE WHEN plan IN ('market','geyim','aptek','topdan','corek') THEN plan ELSE 'restaurant' END) AS product FROM licenses WHERE customer_id=${who.customerId}::uuid AND status NOT IN ('revoked','suspended')`);
     let licenseRefresh=null;
     if(b.deviceId){
-      const [owned]=await query(app.db,sql`SELECT d.id FROM devices d JOIN licenses l ON l.id=d.license_id WHERE d.id=${b.deviceId}::uuid AND l.customer_id=${who.customerId}::uuid AND COALESCE(l.features->>'vertical',l.features->>'product',CASE WHEN l.plan IN ('market','geyim','aptek','topdan') THEN l.plan ELSE 'restaurant' END)=${b.product}`);
+      const [owned]=await query(app.db,sql`SELECT d.id FROM devices d JOIN licenses l ON l.id=d.license_id WHERE d.id=${b.deviceId}::uuid AND l.customer_id=${who.customerId}::uuid AND COALESCE(l.features->>'vertical',l.features->>'product',CASE WHEN l.plan IN ('market','geyim','aptek','topdan','corek') THEN l.plan ELSE 'restaurant' END)=${b.product}`);
       if(owned)licenseRefresh=await billingLicenseRefresh(app.db,b.deviceId);
     }
     return {...data,subscriptions:data.subscriptions.filter(s=>s.product===b.product),availableProducts:products.map(p=>p.product),productAssigned:products.some(p=>p.product===b.product),billingOnly:who.client==='billing',...check,licenseRefresh};

@@ -6,10 +6,12 @@ const { hostname } = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
+const { resolveEdition, acceptsLicense } = require('./edition.cjs');
+const edition = resolveEdition(require('../package.json').possistemEdition);
 const APP_ORIGIN = 'market-pos://app/';
-const UPDATE_URL = process.env.MARKET_POS_UPDATE_URL || 'https://possistem.az/marketpos/updates/';
+const UPDATE_URL = process.env.MARKET_POS_UPDATE_URL || edition.feed;
 const DEFAULT_CONTROL_API = 'https://possistem.az/pos/api';
-const MARKET_INSTALLATION_ID = 'market-pos';
+const MARKET_INSTALLATION_ID = edition.installationId;
 /** Must match Restaurant POS owner bind salt (`Zt("tenant-bind")`). */
 const RESTAURANT_TENANT_BIND_ID = 'tenant-bind';
 const SPKI_PREFIX = Buffer.from('302a300506032b6570032100', 'hex');
@@ -154,20 +156,20 @@ if (/^\d{4,5}$/.test(process.env.MARKET_POS_AUTOMATION_PORT || '')) {
   app.commandLine.appendSwitch('remote-debugging-port', process.env.MARKET_POS_AUTOMATION_PORT);
 }
 
-if (!app.requestSingleInstanceLock()) app.quit();
-app.setAppUserModelId('com.cyberplus.market.pos');
-app.setName('MarketPos');
-// Isolate Market POS data from Restaurant POS (%APPDATA%/POSSISTEM/MarketPOS).
+app.setAppUserModelId(edition.appId);
+app.setName(edition.name);
+// Each edition has its own database, preferences, and session storage.
 {
   const automationData = process.env.MARKET_POS_AUTOMATION_PORT
     ? process.env.MARKET_POS_AUTOMATION_USER_DATA
     : null;
   const isolated = automationData
     ? path.resolve(automationData)
-    : path.join(app.getPath('appData'), 'POSSISTEM', 'MarketPOS');
+    : path.join(app.getPath('appData'), 'POSSISTEM', edition.dataFolder);
   mkdirSync(isolated, { recursive: true });
   app.setPath('userData', isolated);
 }
+if (!app.requestSingleInstanceLock()) app.quit();
 
 const { CoreSupervisor } = require('./core-supervisor.cjs');
 const { MarketSyncService } = require('./sync-service.cjs');
@@ -244,7 +246,7 @@ function defaultSecureState() {
     tenant: null,
     activation: {
       mode: 'unlicensed',
-      customerName: 'MarketPos',
+      customerName: edition.name,
       deviceId: deviceFingerprint(MARKET_INSTALLATION_ID),
       createdAt,
       validUntil: 0,
@@ -361,7 +363,7 @@ function loadSecureState() {
     if (renamed) {
       parsed.staff = parsed.staff.map((user) => ({ ...user, name: LEGACY_STAFF_NAMES[user.name] || user.name }));
       if (parsed.activation.customerName === 'CyberPlus Supermarket' || parsed.activation.customerName === 'MarketPos Supermarket') {
-        parsed.activation.customerName = 'MarketPos';
+        parsed.activation.customerName = edition.name;
       }
       dirty = true;
     }
@@ -394,7 +396,7 @@ function saveSecureState(state) {
 
 function backupFileName(now = new Date()) {
   const stamp = now.toISOString().replace(/[:.]/g, '-');
-  return `MarketPos-${stamp}.mposbak`;
+  return `${edition.name}-${stamp}.mposbak`;
 }
 
 function encryptDatabase(bytes, password) {
@@ -435,7 +437,7 @@ async function createEncryptedBackup(reason = 'manual') {
     state.backup.lastBackupAt = Date.now();
     saveSecureState(state);
     const keepAfter = Date.now() - Math.max(1, Number(state.backup.retentionDays || 30)) * 86400000;
-    for (const name of readdirSync(state.backup.directory).filter((name) => /^MarketPos-.*\.mposbak$/.test(name))) {
+    for (const name of readdirSync(state.backup.directory).filter((name) => name.startsWith(edition.name + '-') && name.endsWith('.mposbak'))) {
       const candidate = path.join(state.backup.directory, name);
       if (statSync(candidate).mtimeMs < keepAfter) unlinkSync(candidate);
     }
@@ -831,7 +833,7 @@ function collectSupportDiagnostics() {
   const activation = state.activation || {};
   const sync = syncService?.status || {};
   const diagnostics = {
-    app: `MarketPos ${app.getVersion()}`,
+    app: `${edition.label} ${app.getVersion()}`,
     platform: `${process.platform} ${process.arch}`,
     hostname: hostname(),
     license: activation.mode || 'unknown',
@@ -990,7 +992,7 @@ async function initAutoUpdater() {
     autoUpdater.on('download-progress', (p) => setUpdateStatus({ state: 'downloading', percent: Math.round(p.percent) }));
     autoUpdater.on('update-downloaded', (info) => setUpdateStatus({ state: 'downloaded', version: info.version }));
     autoUpdater.on('error', updateErrorStatus);
-  require('./secure-updater.cjs').attach(autoUpdater,{app:'market',feed:UPDATE_URL});
+  require('./secure-updater.cjs').attach(autoUpdater,{app:edition.product,feed:UPDATE_URL});
     setTimeout(() => void autoUpdater.checkForUpdates().catch(() => {}), 8000);
     setInterval(() => void autoUpdater.checkForUpdates().catch(() => {}), 30 * 60 * 1000);
   } catch (error) { updateErrorStatus(error); }
@@ -1018,8 +1020,9 @@ function verifyOnlineLicense(body, state, allowEnded=false) {
   const validUntil = expiresAt > 0 ? expiresAt : Number.isFinite(isoExpiry) ? isoExpiry : Date.UTC(2099, 11, 31);
   if (validUntil <= billingPolicy.now() && !allowEnded) throw new Error('Lisenziyanın vaxtı bitib');
   const features = envelope.payload.features && typeof envelope.payload.features === 'object' ? envelope.payload.features : {};
+  if (!acceptsLicense(edition, features)) throw new Error('Bu lisenziya Çörək POS üçün deyil');
   const branding = features.branding && typeof features.branding === 'object' ? features.branding : null;
-  const customerName = String(branding?.productName || body.restaurant?.name || 'Market').slice(0, 120);
+  const customerName = String(branding?.productName || body.restaurant?.name || edition.label).slice(0, 120);
   state.pinnedLicenseKey = { keyId, publicKeyHex: key.publicKeyHex };
   const previous = state.activation;
   const sameDevice = previous.serverDeviceId === body.device.id && previous.customerId === envelope.payload.customerId;
@@ -1109,7 +1112,7 @@ async function redeemMarketActivation(state, activationKey) {
       hostname: hostname(),
       appVersion: app.getVersion(),
       devicePublicKey: state.deviceProof.publicKeyHex,
-      product: 'market',
+      product: edition.product,
     }),
     signal: AbortSignal.timeout(12000),
   });
@@ -1132,9 +1135,9 @@ async function tenantActivateMarket(state) {
   const nonce = randomBytes(16).toString('hex');
   const body = {
     deviceFingerprint: state.activation.deviceId, hostname: hostname(), appVersion: app.getVersion(),
-    devicePublicKey: state.deviceProof.publicKeyHex, product: 'market', signedAt, nonce,
+    devicePublicKey: state.deviceProof.publicKeyHex, product: edition.product, signedAt, nonce,
   };
-  const canonical = stableStringify({ purpose: 'tenant-activate', deviceFingerprint: body.deviceFingerprint, devicePublicKey: body.devicePublicKey, signedAt, nonce });
+  const canonical = stableStringify({ purpose: 'tenant-activate', ...(edition.product === 'corek' ? {product: edition.product} : {}), deviceFingerprint: body.deviceFingerprint, devicePublicKey: body.devicePublicKey, signedAt, nonce });
   const privateKey = createPrivateKey({ key: Buffer.from(state.deviceProof.privateKeyPkcs8, 'base64'), type: 'pkcs8', format: 'der' });
   body.deviceSignature = signPayload(null, Buffer.from(canonical, 'utf8'), privateKey).toString('hex');
   const response = await fetch(controlApi('/tenant/pos/activate'), {
@@ -1173,13 +1176,46 @@ async function forgetPreviousAccount(state) {
   return true;
 }
 
+const corekAssistant = edition.product === 'corek' ? require('./corek-assistant.cjs').createCorekAssistant({
+  credentials: async (token) => {
+    const staff = requireSession(token);
+    const state = loadSecureState();
+    if (!state.tenant?.token || !state.activation.serverDeviceId ||
+        state.activation.customerId !== state.tenant.customerId) throw Error('Kassanı aktivləşdirib yenidən daxil olun.');
+    return {
+      token: state.tenant.token, actorId: staff.id, deviceId: state.activation.serverDeviceId, customerId: state.tenant.customerId,
+      canReport: (await rightsOf(staff)).includes('VIEW_REPORTS'),
+    };
+  },
+  readSales: async (token, fromMs, toMs) => {
+    const staff = await requireCorePermission(token, 'VIEW_REPORTS');
+    const result = await coreSupervisor.invoke('report.dailySales', { fromMs, toMs, actorId: staff.id, role: staff.role });
+    if (!result.success) throw Error('Yerli satış hesabatı alınmadı.');
+    return result.data;
+  },
+  request: async (route, body, who) => {
+    const response = await fetch(controlApi('/customer/assistant/v1/' + route), {
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(25000),
+      headers: { authorization: 'Bearer ' + who.token, 'content-type': 'application/json', 'x-pos-device': who.deviceId, 'x-pos-actor': who.actorId },
+      body: JSON.stringify(body),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw Error(String(result.error || 'Köməkçi hazırda cavab vermir.').slice(0, 240));
+    return result;
+  },
+}) : null;
+
 function registerIpc() {
   require('./ipc-budget.cjs').install(ipcMain);
+  if (corekAssistant) ipcMain.handle('market:corek-assistant', (event, token, question, language) => {
+    assertTrusted(event);
+    return corekAssistant(token, question, language);
+  });
   ipcMain.handle('market:ads:current', (event) => { assertTrusted(event); const ad = readMarketAds()[0]; return ad ? { id: ad.id, title: ad.title, dataUrl: ad.dataUrl } : null; });
   ipcMain.handle('market:ads:list', (event) => { assertTrusted(event); return readMarketAds().map(ad => ({ id: ad.id, title: ad.title, dataUrl: ad.dataUrl })); });
   ipcMain.handle('market:billing:status',async (event,verify=false)=>{
     assertTrusted(event);const state=loadSecureState();if(!state.tenant?.token)throw Error('Hesaba daxil olun');
-    const response=await fetch(controlApi('/billing/desktop/status'),{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+state.tenant.token},body:JSON.stringify({product:'market',refresh:!!verify,...(state.activation?.serverDeviceId?{deviceId:state.activation.serverDeviceId}:{})}),signal:AbortSignal.timeout(15000)});
+    const response=await fetch(controlApi('/billing/desktop/status'),{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+state.tenant.token},body:JSON.stringify({product:edition.product,refresh:!!verify,...(state.activation?.serverDeviceId?{deviceId:state.activation.serverDeviceId}:{})}),signal:AbortSignal.timeout(15000)});
     const data=await response.json();
     if(!response.ok)throw Error(data.error||'İcazə məlumatı alınmadı');
     billingPolicy.observeServerTime(response.headers.get('date'));
@@ -1190,7 +1226,7 @@ function registerIpc() {
   ipcMain.handle('market:billing:open',async (event,mode='manual')=>{
     if(!['manual','automatic'].includes(mode))throw Error('Ödəniş üsulu düzgün deyil');
     assertTrusted(event);const state=loadSecureState();if(!state.tenant?.token)throw Error('Hesaba daxil olun');
-    const response=await fetch(controlApi('/billing/desktop/handoff'),{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+state.tenant.token},body:JSON.stringify({product:'market'}),signal:AbortSignal.timeout(10000)});
+    const response=await fetch(controlApi('/billing/desktop/handoff'),{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+state.tenant.token},body:JSON.stringify({product:edition.product}),signal:AbortSignal.timeout(10000)});
     const data=await response.json();if(!response.ok)throw Error(data.error||'Ödəniş açıla bilmədi');const target=new URL(billingPolicy.paymentUrl(data.url));target.searchParams.set('mode',mode);await shell.openExternal(target.toString());return {opened:true};
   });
   ipcMain.handle('market:staff:list', (event) => { assertTrusted(event); return loadSecureState().staff.map(publicStaff); });
@@ -1394,14 +1430,14 @@ function registerIpc() {
     const password = String(input?.password || '');
     if (!email || !password) throw new Error('Email və parol tələb olunur');
     const hwid = tenantBindFingerprint();
-    const payload = await require('./tenant-auth.cjs').tenantLogin({endpoint:controlApi('/tenant/login'),email,password,hwid});
+    const payload = await require('./tenant-auth.cjs').tenantLogin({endpoint:controlApi('/tenant/login'),email,password,hwid,product:edition.product});
     const customer = payload.customer || {};
     const state = loadSecureState();
     state.tenant = {
       token: String(payload.token || ''),
       email: String(customer.email || email),
       customerId: String(customer.id || ''),
-      customerName: String(customer.name || 'Market POS'),
+      customerName: String(customer.name || edition.label),
       expiresAt: Number(payload.expiresAt) || 0,
       paymentUrl: payload.paymentUrl || null,
       billingOnly:Boolean(payload.billingOnly),billing:payload.billing||null,
@@ -1544,7 +1580,7 @@ function registerIpc() {
     scaleUser(event, input);
     const c = scaleCfg();
     const goods = await opsEngine.invoke('goods.list', {}, { timeoutMs: 60000 }).catch(() => null);
-    const header = [`time ${new Date().toISOString()}`, `MarketPos ${app.getVersion()}, Electron ${process.versions.electron}, ${process.platform} ${require('node:os').release()}`];
+    const header = [`time ${new Date().toISOString()}`, `${edition.label} ${app.getVersion()}, Electron ${process.versions.electron}, ${process.platform} ${require('node:os').release()}`];
     const result = await require('./scale-lan.cjs').diagnose({ ip: c.ip, prefix: c.prefix || '20', goods: goods?.success ? goods.data?.goods ?? [] : [], header });
     const file = path.join(app.getPath('userData'), 'scale-diagnostics.txt');
     try { writeFileSync(file, result.log, 'utf8'); result.log += `\n\nsaved to ${file}`; } catch { /* log still shown */ }
@@ -1590,7 +1626,7 @@ function registerIpc() {
     if (!['active', 'expired', 'revoked'].includes(state.activation.mode) || !state.activation.serverDeviceId) return state.activation;
     try {
       const body = signedMarketHeartbeat(state, {
-        storeName: state.activation.customerName || 'MarketPos',
+        storeName: state.activation.customerName || edition.name,
         terminalName: 'license-check',
         dailySalesMinor: 0,
         transactionCount: 0,
@@ -1656,7 +1692,7 @@ function registerIpc() {
     assertTrusted(event); await requireCorePermission(input?.sessionToken, 'BACKUP_MANAGE');
     let directory = String(input?.directory || '');
     if (!directory) {
-      const selected = await dialog.showOpenDialog(mainWindow, { title: 'Market POS backup qovluğu', properties: ['openDirectory', 'createDirectory'] });
+      const selected = await dialog.showOpenDialog(mainWindow, { title: edition.label + ' backup qovluğu', properties: ['openDirectory', 'createDirectory'] });
       if (selected.canceled || !selected.filePaths[0]) return null;
       directory = selected.filePaths[0];
     }
@@ -1669,12 +1705,12 @@ function registerIpc() {
   ipcMain.handle('market:backup:list', (event) => {
     assertTrusted(event); const backup = loadSecureState().backup;
     if (!backup?.directory || !existsSync(backup.directory)) return [];
-    return readdirSync(backup.directory).filter((name) => /^MarketPos-.*\.mposbak$/.test(name)).map((name) => { const fullPath = path.join(backup.directory, name); const stat = statSync(fullPath); return { name, path: fullPath, sizeBytes: stat.size, createdAt: stat.mtimeMs }; }).sort((a, b) => b.createdAt - a.createdAt);
+    return readdirSync(backup.directory).filter((name) => name.startsWith(edition.name + '-') && name.endsWith('.mposbak')).map((name) => { const fullPath = path.join(backup.directory, name); const stat = statSync(fullPath); return { name, path: fullPath, sizeBytes: stat.size, createdAt: stat.mtimeMs }; }).sort((a, b) => b.createdAt - a.createdAt);
   });
   ipcMain.handle('market:backup:restore', async (event, input) => {
     assertTrusted(event); await requireCorePermission(input?.sessionToken, 'BACKUP_MANAGE');
     let file = String(input?.file || '');
-    if (!file) { const selected = await dialog.showOpenDialog(mainWindow, { title: 'Market POS backup bərpası', properties: ['openFile'], filters: [{ name: 'Market POS Backup', extensions: ['mposbak'] }] }); if (selected.canceled || !selected.filePaths[0]) return null; file = selected.filePaths[0]; }
+    if (!file) { const selected = await dialog.showOpenDialog(mainWindow, { title: edition.label + ' backup bərpası', properties: ['openFile'], filters: [{ name: edition.label + ' Backup', extensions: ['mposbak'] }] }); if (selected.canceled || !selected.filePaths[0]) return null; file = selected.filePaths[0]; }
     const state = loadSecureState(); const password = String(input?.password || state.backup?.password || '');
     const restored = decryptDatabase(readFileSync(file), password); const customerId = state.activation?.customerId || '_default';
     if (restored.subarray(0, 16).toString('ascii') !== 'SQLite format 3\u0000') throw new Error('Backup SQLite bazası deyil');
@@ -1940,7 +1976,7 @@ function registerIpc() {
     const docsOnly = !opsRole && (await can('DOCS_VIEW') || await can('DOCS_CREATE') || await can('DOCS_EDIT') || await can('DOCS_DELETE') || await can('MANAGE_USERS') || await can('EDIT_STOCK') || await can('RECEIVE_PURCHASE') || await can('STOCK_ADJUSTMENT'));
     if (!opsRole && !docsOnly) return opsFail('E_FORBIDDEN', 'Əməliyyatlara icazəniz yoxdur');
     if (!(await require('./operation-access.cjs').allowsOperation(method, input?.payload || {}, can))) return opsFail('E_FORBIDDEN', 'Bu əməliyyat üçün icazəniz yoxdur');
-    if (!billingPolicy.canInvokeOps(loadSecureState().activation, method, input?.payload)) return opsFail('E_SUBSCRIPTION_EXPIRED', 'Market POS icazəsini internetə qoşulub yeniləyin. Məlumatlara baxmaq mümkündür.');
+    if (!billingPolicy.canInvokeOps(loadSecureState().activation, method, input?.payload)) return opsFail('E_SUBSCRIPTION_EXPIRED', edition.label + ' icazəsini internetə qoşulub yeniləyin. Məlumatlara baxmaq mümkündür.');
     if (opsEngine.core.state !== 'ready') {
       try { await opsEngine.start(loadSecureState().activation?.customerId || '_default'); }
       catch (error) { return opsFail('E_CORE_DOWN', error?.message || 'Anbar sistemi açıla bilmədi'); }
@@ -2082,7 +2118,7 @@ function createWindow() {
   mainWindow = new BrowserWindow({
     width: prefs.width, height: prefs.height, minWidth: 800, minHeight: 560, show: false,
     fullscreen: prefs.mode === 'fullscreen', backgroundColor: '#071713', autoHideMenuBar: true,
-    icon: path.join(__dirname, '..', 'build', 'icon.png'), title: 'MarketPos',
+    icon: path.join(__dirname, '..', 'build', 'icon.png'), title: edition.label,
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, spellcheck: false },
   });
   mainWindow.setMenu(null);

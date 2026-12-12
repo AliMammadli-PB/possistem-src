@@ -96,7 +96,7 @@ export async function advance(document, event, { revision, entries = [], help, u
     }
     // Pure website chat has no POS tools — never fall through to the restaurant refuse path.
     if (doc.surface === 'site' && !doc.tools.length) {
-        const answer = { body: turn.help.body, choices: turn.help.chips || [], reply: turn.help };
+        const answer = { body: turn.help.body, choices: turn.help.chips || [], reply: turn.help, ...(turn.help.id === 'unknown' ? { missed: true } : {}) };
         const result = { protocol: 1, requestId: turn.id, revision: doc.revision, reply: answer, approval: null };
         doc.receipts = doc.receipts || {};
         doc.receipts[turn.id] = result;

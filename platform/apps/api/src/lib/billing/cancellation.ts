@@ -8,7 +8,7 @@ import type { Billing } from './service.js';
 const reject=(code:string,message:string,status=409):never=>{throw new BillingError(code,message,status);};
 // Same advisory key as Billing so a renewal and a cancellation never interleave.
 const lockSubscription=(db:Executor,id:string)=>db.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${'billing-sub:'+id}))`);
-const productName:Record<string,string>={market:'Market POS',restaurant:'Restoran POS',geyim:'Geyim POS',aptek:'Aptek POS',topdan:'Topdan POS'};
+const productName:Record<string,string>={market:'Market POS',restaurant:'Restoran POS',geyim:'Geyim POS',aptek:'Aptek POS',topdan:'Topdan POS', corek: 'Çörək POS'};
 const bakuDate=(v:string|Date)=>new Date(v).toLocaleDateString('az-AZ',{timeZone:'Asia/Baku',day:'2-digit',month:'2-digit',year:'numeric'});
 const money=(minor:number)=>(minor/100).toFixed(2)+' ₼';
 

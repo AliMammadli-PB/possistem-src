@@ -107,6 +107,18 @@ export const SITE_KB: Entry[] = [
     chips: ['hardware', 'pricing', 'branches', 'debt'],
   },
   {
+    id: 'bakery_pos',
+    title: t('Çörək mağazası üçün', 'For bakeries', 'Для пекарен'),
+    q: ['corek pos', 'corek magazasi', 'corek dukani', 'sirniyyat magazasi', 'bakery pos', 'bread shop', 'пекарня', 'хлебный магазин'],
+    a: t(
+      'Çörək POS çörək və şirniyyat mağazalarında barkod və çəki ilə satış, anbar qalığı və kassa növbəsi üçün hazırlanıb. Quraşdırıcını Possistem.az saytında /corekpos/ səhifəsindən yükləyin. İdarəçi Çörək POS lisenziyası ayırandan sonra kassa müştəri hesabı ilə aktivləşdirilir. Kassadakı köməkçi hesabat icazəsi olan işçiyə satış cəmini göstərə bilir.',
+      'Çörək POS supports barcode and weighed sales, stock, and till shifts in bakeries. Download it from the /corekpos/ page on Possistem.az. After the administrator assigns the licence, activate the till with your customer account. The assistant can show sales totals to authorised staff.',
+      'Çörək POS поддерживает продажи по штрихкоду и весу, остатки и кассовые смены. Скачайте установщик на странице /corekpos/ сайта Possistem.az. После выдачи лицензии активируйте кассу через аккаунт клиента. Помощник показывает суммы продаж сотрудникам с правом на отчёты.',
+    ),
+    links: [link('/corekpos/', 'Çörək POS quraşdırması', 'Çörək POS setup', 'Установка Çörək POS')],
+    chips: ['hardware', 'pricing'],
+  },
+  {
     id: 'pharmacy_pos',
     title: t('Aptek üçün', 'For pharmacies', 'Для аптек'),
     q: ['aptek ucun program', 'aptek pos', 'eczane ucun', 'pharmacy software', 'программа для аптеки'],

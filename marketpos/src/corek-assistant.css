@@ -1,0 +1,44 @@
+.corek-assistant-launch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.corek-assistant-launch svg { width: 20px; flex-shrink: 0; }
+.corek-assistant-launch span { display: none; }
+.corek-assistant-launch:hover, .corek-assistant-launch:focus-visible { background: #416b971a; }
+.corek-assistant {
+  width: min(510px, calc(100vw - 32px));
+  height: min(570px, calc(100dvh - 32px));
+  padding: 0;
+  border: 1px solid #d8e0e7;
+  border-radius: 14px;
+  color: #172a40;
+  background: #fbfcfe;
+  box-shadow: 0 18px 65px #132d4c3b;
+}
+.corek-assistant[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.corek-assistant::backdrop { background: #12274377; }
+.corek-assistant header, .corek-assistant form { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: white; }
+.corek-assistant header { justify-content: space-between; border-bottom: 1px solid #d8e0e7; }
+.corek-assistant h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.corek-assistant button { min-height: 40px; border-radius: 7px; cursor: pointer; }
+.corek-assistant header button { border: 0; background: #eaf0f6; min-width: 40px; }
+.corek-assistant-log { overflow: auto; padding: 16px; }
+.corek-assistant-log p { white-space: pre-wrap; overflow-wrap: anywhere; padding: 10px 12px; margin: 0 0 12px; border-radius: 9px; background: #eef2f7; }
+.corek-assistant-log p[data-author="operator"] { margin-left: 35px; background: #deebfb; }
+.corek-assistant-log small[role="alert"] { color: #a02021; }
+.corek-assistant-prompts { display: grid; gap: 8px; }
+.corek-assistant-prompts button { padding: 8px 10px; border: 1px solid #cddceb; background: white; text-align: left; color: #1d4166; }
+.corek-assistant form { border-top: 1px solid #d8e0e7; }
+.corek-assistant input { width: 100%; min-height: 43px; border-radius: 8px; border: 1px solid #a4b5c7; padding: 7px 10px; background: white; color: #172a40; }
+.corek-assistant form button { border: 0; min-width: 43px; background: #16559e; color: white; }
+.corek-assistant form button:disabled { opacity: .42; cursor: default; }

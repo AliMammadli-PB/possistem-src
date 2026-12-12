@@ -36,6 +36,7 @@
     "market:typecheck": "tsc --noEmit -p ../marketpos/tsconfig.json",
     "market:test": "vitest run tests/unit/market-pos-domain.test.ts",
     "market:package:win": "node scripts/package-market-win.mjs",
+    "corek:package:win": "VITE_POS_EDITION=corek node scripts/package-market-win.mjs",
     "market:build:core": "node scripts/build-market-core.mjs",
     "market:test:core": "ctest --test-dir ../marketpos/native/build --output-on-failure",
     "geyim:dev": "vite --config ../geyimpos/vite.config.ts",
